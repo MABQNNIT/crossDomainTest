@@ -10,6 +10,7 @@ using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 using System;
 using System.Threading.Tasks;
+using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests
 {
@@ -46,6 +47,7 @@ namespace Star.CrossDomainTest.Tests
                 .StartAll();
         }
 
+        //Execute in cmd "dotnet test --filter Test2" in admin mode
         [Test]
         public async Task Test2()
         {
@@ -69,7 +71,7 @@ namespace Star.CrossDomainTest.Tests
                 Assert.AreEqual("København Ø", cv.CvProfile.AddressContactInfo.DistrictName);
 
                 // 2. Opdatér adresse i BI og afvikl EventPublisher
-                await executor.InEksterneData().InsertAddresseOpdateretEventData("Gærtorvet", "1", "1799", "København");
+                await executor.InEksterneData().ExecuteSql((db, testPerson) => InsertAddresseOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
                 await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // 3. Afvent eventhåndtering

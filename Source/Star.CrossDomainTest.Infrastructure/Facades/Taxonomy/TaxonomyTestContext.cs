@@ -14,5 +14,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy
         {
             return new TaxonomyImpersonatedTestContext(new TaxonomyFacades(testPerson, securityContext, serviceProvider));
         }
+
+        protected override string GetConnectionString() => throw new NotImplementedException();
     }
 }

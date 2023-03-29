@@ -10,6 +10,7 @@ using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 using System;
 using System.Threading.Tasks;
+using FluentAssertions;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests
@@ -65,10 +66,7 @@ namespace Star.CrossDomainTest.Tests
                 // 1. Hent borgers CV og verificér korrekt adresse
                 GetCvResponseDto cv = await executor.InJobSearch().AsJobCenter().Call(x => x.V2.Cv.GetCv());
 
-                Assert.AreEqual("Vermundsgade", cv.CvProfile.AddressContactInfo.StreetName);
-                Assert.AreEqual("38", cv.CvProfile.AddressContactInfo.StreetBuildingIdentifier);
-                Assert.AreEqual("2100", cv.CvProfile.AddressContactInfo.PostCodeIdentifier);
-                Assert.AreEqual("København Ø", cv.CvProfile.AddressContactInfo.DistrictName);
+                VerifyAddress(cv, "Vermundsgade", "38", "2100", "København Ø");
 
                 // 2. Opdatér adresse i BI og afvikl EventPublisher
                 await executor.InEksterneData().ExecuteSql((db, testPerson) => InsertAddresseOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
@@ -79,13 +77,18 @@ namespace Star.CrossDomainTest.Tests
                 {
                     // 4. Hent CV igen og verificér at adresse er opdateret
                     GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.V2.Cv.GetCv());
-
-                    Assert.AreEqual("Gærtorvet", cvAfterUpdate.CvProfile.AddressContactInfo.StreetName);
-                    Assert.AreEqual("1", cvAfterUpdate.CvProfile.AddressContactInfo.StreetBuildingIdentifier);
-                    Assert.AreEqual("1799", cvAfterUpdate.CvProfile.AddressContactInfo.PostCodeIdentifier);
-                    Assert.AreEqual("København", cvAfterUpdate.CvProfile.AddressContactInfo.DistrictName);
+                    VerifyAddress(cvAfterUpdate, "Gærtorvet", "1", "1799", "København");
                 });
             }
+        }
+
+        private static void VerifyAddress(GetCvResponseDto cv, string streetName, string streetBuildingIdentifier, string postCodeIdentifier, string districtName)
+        {
+            var actual = cv.CvProfile.AddressContactInfo;
+            actual.StreetName.Should().Be(streetName);
+            actual.StreetBuildingIdentifier.Should().Be(streetBuildingIdentifier);
+            actual.PostCodeIdentifier.Should().Be(postCodeIdentifier);
+            actual.DistrictName.Should().Be(districtName);
         }
 
 

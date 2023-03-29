@@ -1,0 +1,138 @@
+using Moq;
+using NUnit.Framework;
+using Star.CrossDomainTest.Infrastructure;
+using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
+using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.Foundation.Framework.Security;
+using Star.JobSearch.ClientApi.V2.Cv;
+using Star.Taxonomy.Esco.Services.ClientApi.Shared;
+using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
+using System;
+using System.Threading.Tasks;
+
+namespace Star.CrossDomainTest.Tests
+{
+    public class CrossDomainTest
+    {
+        [Test]
+        public async Task Test3()
+        {
+            await new ContainerEnvironmentBuilder()
+                .WithRabbitMq()
+                .WithStagingDwh()
+                .WithEksterneDataEventPublisher(new BorgerstamdataOpdateretEventV2BatchJob(Mock.Of<ICorrelationIdCollector>()), Guid.NewGuid())
+                .Build()
+                .StartAll();
+        }
+
+        [Test]
+        public async Task StartJobSearchDb()
+        {
+            await new ContainerEnvironmentBuilder()
+                .WithJobSearchDb()
+                .Build()
+                .StartAll();
+        }
+
+        [Test]
+        public async Task StartJobSearchEventReceiver()
+        {
+            await new ContainerEnvironmentBuilder()
+                .WithJobSearchDb()
+                .WithRabbitMq()
+                .WithJobSearchEventReceiver()
+                .Build()
+                .StartAll();
+        }
+
+        [Test]
+        public async Task Test2()
+        {
+            TestPersonBuilder builder = TestPersonBuilder.Create()
+                .InJobCenter("10100")
+                .WithPersonName()
+                .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
+                .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+                .WithCv();
+
+            ContainerEnvironmentBuilder environment = GetDefaultEnvironment();
+
+            using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            {
+                // 1. Hent borgers CV og verificér korrekt adresse
+                GetCvResponseDto cv = await executor.InJobSearch().AsJobCenter().Call(x => x.V2.Cv.GetCv());
+
+                Assert.AreEqual("Vermundsgade", cv.CvProfile.AddressContactInfo.StreetName);
+                Assert.AreEqual("38", cv.CvProfile.AddressContactInfo.StreetBuildingIdentifier);
+                Assert.AreEqual("2100", cv.CvProfile.AddressContactInfo.PostCodeIdentifier);
+                Assert.AreEqual("København Ø", cv.CvProfile.AddressContactInfo.DistrictName);
+
+                // 2. Opdatér adresse i BI og afvikl EventPublisher
+                await executor.InEksterneData().InsertAddresseOpdateretEventData("Gærtorvet", "1", "1799", "København");
+                await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
+
+                // 3. Afvent eventhåndtering
+                executor.InJobSearch().OnEventHandledFrom(StarApplication.EksterneData, async () =>
+                {
+                    // 4. Hent CV igen og verificér at adresse er opdateret
+                    GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.V2.Cv.GetCv());
+
+                    Assert.AreEqual("Gærtorvet", cvAfterUpdate.CvProfile.AddressContactInfo.StreetName);
+                    Assert.AreEqual("1", cvAfterUpdate.CvProfile.AddressContactInfo.StreetBuildingIdentifier);
+                    Assert.AreEqual("1799", cvAfterUpdate.CvProfile.AddressContactInfo.PostCodeIdentifier);
+                    Assert.AreEqual("København", cvAfterUpdate.CvProfile.AddressContactInfo.DistrictName);
+                });
+            }
+        }
+
+
+        [Test]
+        [Ignore("Denne test er afventer at Taxonomy kommer ind i rammeværket")]
+        public async Task Test1()
+        {
+            TestPersonBuilder builder = TestPersonBuilder.Create()
+                .InJobCenter("10100")
+                .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+                .WithCv();
+
+            ContainerEnvironmentBuilder environment = GetDefaultEnvironment();
+
+            using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            {
+                // 1. Hent stillingsbetegnelsen 'Helikoptorpilot' fra Taxonomy
+                OccupationDto occupation = await executor.InTaxonomy().AsStar().Call(x => x.V2.EscoStar.GetOccupation("http://data.star.dk/esco/occupation/713b3b6a-7f49-405c-adfd-52f761bd70d6"));
+
+                // 2. Opret 'Jeg søger job som' som 'Helikoptorpilot' i JobSearch
+                await executor.InJobSearch().AsCitizen().Call(x => x.V1.Joboenske.CreateJoboensker(occupation.ConceptUriDa));
+
+                // 3. Deaktiver stillingsbetegnelsen 'Helikoptorpilot' i Taxonomy
+                UpdateOccupationDto updateOccupationDto = new UpdateOccupationDto(occupation.AdditionalInformation, occupation.ConceptUriDa, occupation.DescriptionDa, EscoStarStatusCodeList.Inaktiv, occupation.EscoStarType, EuEscoStatusTypeCodeList.Opdateret, occupation.PreferredLabelDa);
+                await executor.InTaxonomy().AsStar().Call(x => x.V2.EscoStar.UpdateOccupation(updateOccupationDto));
+
+                // 4. Afvent callback fra eventhandler
+                executor.InJobSearch().OnEventHandledFrom(StarApplication.Taxonomy, async () =>
+                {
+                    // 5. Opret 'Jeg søger job som' som 'Helikoptorpilot' i JobSearch og forvent fejl
+                    int expectedErrorCode = 8282;
+                    await executor.InJobSearch().AsCitizen().ExpectErrorCode(expectedErrorCode, x => x.V1.Joboenske.CreateJoboensker(occupation.ConceptUriDa));
+                });
+
+                await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
+            }
+        }
+
+        private ContainerEnvironmentBuilder GetDefaultEnvironment()
+        {
+            return new ContainerEnvironmentBuilder()
+                //.InitCaCertificates()
+                .WithProfileData()
+                .WithStagingDwh()
+                .WithRabbitMq()
+                .WithJobSearchDb()
+                .WithJobSearchWebApi()
+                .WithJobSearchEventReceiver();
+            //.WithEksterneDataEventPublisher();
+        }
+    }
+}

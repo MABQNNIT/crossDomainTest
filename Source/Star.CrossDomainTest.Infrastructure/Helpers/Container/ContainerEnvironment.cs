@@ -19,11 +19,8 @@ public class ContainerEnvironment : IDisposable
 
     public void Dispose()
     {
-        foreach (var container in _containers)
-        {
-            container.Container.StopAsync().GetAwaiter().GetResult();
-        }
-
+        Task.WhenAll(_containers.Select(x => x.Container.StopAsync()).ToArray()).GetAwaiter().GetResult();
+        
         _network.DeleteAsync().GetAwaiter().GetResult();
     }
 
@@ -31,9 +28,10 @@ public class ContainerEnvironment : IDisposable
     {
         await _network.CreateAsync().ConfigureAwait(false);
 
+        await Task.WhenAll(_containers.Select(x => x.Container.StartAsync()).ToArray());
+
         foreach (ContainerDefinition container in _containers)
         {
-            await container.Container.StartAsync().ConfigureAwait(false);
             if (container.OnCreated != null)
             {
                 await container.OnCreated.Invoke(container.Container);

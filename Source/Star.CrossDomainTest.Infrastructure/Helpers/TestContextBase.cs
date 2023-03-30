@@ -77,5 +77,12 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             ReturnCode returnCode = await batchJob.Execute();
             return returnCode;
         }
+
+        protected abstract string GetConnectionString();
+        public async Task ExecuteSql(Func<DbHelper, ITestPerson, Task> action)
+        {
+            var dbHelper = new DbHelper(GetConnectionString());
+            await action(dbHelper, _testPerson);
+        }
     }
 }

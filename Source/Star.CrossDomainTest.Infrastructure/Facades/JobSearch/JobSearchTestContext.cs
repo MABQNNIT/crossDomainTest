@@ -14,5 +14,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
         {
             return new JobSearchImpersonatedTestContext(new JobSearchFacades(testPerson, securityContext, serviceProvider));
         }
+
+        protected override string GetConnectionString() => Constants.GetJobSearchUserConnectionString(true);
     }
 }

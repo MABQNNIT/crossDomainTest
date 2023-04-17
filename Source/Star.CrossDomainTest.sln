@@ -3,9 +3,11 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.1.32407.343
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Star.CrossDomainTest.Tests", "Star.CrossDomainTest.Tests\Star.CrossDomainTest.Tests.csproj", "{9E19597F-7026-47B1-9BA0-96451914793F}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.Tests", "Star.CrossDomainTest.Tests\Star.CrossDomainTest.Tests.csproj", "{9E19597F-7026-47B1-9BA0-96451914793F}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Star.CrossDomainTest.Infrastructure", "Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj", "{6D44C570-38F1-42C7-AB3A-9BFE19B058EA}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.Infrastructure", "Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj", "{6D44C570-38F1-42C7-AB3A-9BFE19B058EA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrossDomainTest.WebApp", "CrossDomainTest.WebApp\CrossDomainTest.WebApp.csproj", "{44BEB474-D071-4075-B2A7-ACEAA808ACF7}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -21,6 +23,10 @@ Global
 		{6D44C570-38F1-42C7-AB3A-9BFE19B058EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6D44C570-38F1-42C7-AB3A-9BFE19B058EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6D44C570-38F1-42C7-AB3A-9BFE19B058EA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{44BEB474-D071-4075-B2A7-ACEAA808ACF7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{44BEB474-D071-4075-B2A7-ACEAA808ACF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{44BEB474-D071-4075-B2A7-ACEAA808ACF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{44BEB474-D071-4075-B2A7-ACEAA808ACF7}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

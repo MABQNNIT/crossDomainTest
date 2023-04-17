@@ -1,3 +1,4 @@
+using FluentAssertions;
 using Moq;
 using NUnit.Framework;
 using Star.CrossDomainTest.Infrastructure;
@@ -10,7 +11,6 @@ using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 using System;
 using System.Threading.Tasks;
-using FluentAssertions;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests

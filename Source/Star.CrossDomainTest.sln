@@ -7,8 +7,6 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.Tests"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.Infrastructure", "Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj", "{6D44C570-38F1-42C7-AB3A-9BFE19B058EA}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "CrossDomainTest.WebApp", "CrossDomainTest.WebApp\CrossDomainTest.WebApp.csproj", "{44BEB474-D071-4075-B2A7-ACEAA808ACF7}"
-EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "WebApp", "WebApp", "{72CD1517-A102-4C7D-A4A6-0819AE52F4FE}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.WebApp.Shared", "Star.CrossDomainTest.WebApp\Star.CrossDomainTest.WebApp.Shared\Star.CrossDomainTest.WebApp.Shared.csproj", "{4EC0E1F0-BC79-4391-89C0-43753C12F120}"
@@ -31,10 +29,6 @@ Global
 		{6D44C570-38F1-42C7-AB3A-9BFE19B058EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6D44C570-38F1-42C7-AB3A-9BFE19B058EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6D44C570-38F1-42C7-AB3A-9BFE19B058EA}.Release|Any CPU.Build.0 = Release|Any CPU
-		{44BEB474-D071-4075-B2A7-ACEAA808ACF7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{44BEB474-D071-4075-B2A7-ACEAA808ACF7}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{44BEB474-D071-4075-B2A7-ACEAA808ACF7}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{44BEB474-D071-4075-B2A7-ACEAA808ACF7}.Release|Any CPU.Build.0 = Release|Any CPU
 		{4EC0E1F0-BC79-4391-89C0-43753C12F120}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{4EC0E1F0-BC79-4391-89C0-43753C12F120}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4EC0E1F0-BC79-4391-89C0-43753C12F120}.Release|Any CPU.ActiveCfg = Release|Any CPU

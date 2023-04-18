@@ -99,3 +99,9 @@ h1:focus {
     .loading-progress-text:after {
         content: var(--blazor-load-percentage-text, "Loading");
     }
+
+.ellipsis{
+    text-overflow:ellipsis;
+    overflow:hidden;
+    white-space:nowrap;
+}

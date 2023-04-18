@@ -10,11 +10,17 @@
                 @foreach (var action in _actions)
                 {
                     <div class="list-group-item list-group-item-action">
-                        <strong>@action.Method.MethodName</strong>
-                        <span style="padding-left:10px;" class="small text-muted">@action.ArgumentString</span>
-                        <div class="float-end">
-                            <button class="btn btn-sm btn-outline-secondary" @onclick="@(x => SetCurrentAction(@action.Id))" data-bs-toggle="modal" data-bs-target="#editActionDialog"><i class="fas fa-cog"></i></button>
-                            <button class="btn btn-sm btn-outline-secondary" @onclick="@(x => RemoveAction(@action.Method.MethodId))"><i class="fas fa-trash"></i></button>
+                        <div class="d-flex">
+                            <div>
+                                <strong>@action.Method.MethodName</strong>
+                            </div>
+                            <div class="ellipsis">
+                                <span style="padding-left:10px;" class="small text-muted ellipsis">@action.ArgumentString</span>
+                            </div>
+                            <div class="ms-auto text-end" style="min-width:70px;">
+                                <button class="btn btn-sm btn-outline-secondary" @onclick="@(x => SetCurrentAction(@action.Id))" data-bs-toggle="modal" data-bs-target="#editActionDialog"><i class="fas fa-cog"></i></button>
+                                <button class="btn btn-sm btn-outline-secondary" @onclick="@(x => RemoveAction(@action.Method.MethodId))"><i class="fas fa-trash"></i></button>
+                            </div>
                         </div>
                     </div>
                 }
@@ -22,7 +28,7 @@
             <div class="mt-3">
                 <button class="btn btn-primary" @onclick="ShowModal" data-bs-toggle="modal" style="min-width:200px;" data-bs-target="#addActionDialog"><i class="fas fa-plus"></i> Add action</button>
                 <button class="btn btn-primary" @onclick="Build" style="min-width:200px;"><i class="fas fa-rocket"></i> Build</button>
-                <button class="btn btn-primary" onclick="savePersona()" style="min-width:200px;"><i class="fas fa-save"></i> Save persona</button>
+                <button class="btn btn-primary" @onclick="SavePersona" style="min-width:200px;"><i class="fas fa-save"></i> Save persona</button>
             </div>
         </div>
         <div class="col-md-3">
@@ -49,7 +55,7 @@
                 }
             </div>
             <div>
-                <input type="file" id="selectedFile" style="display: none;" onchange="uploadPersona();" />
+                <InputFile id="selectedFile" OnChange="UploadPersona" style="display:none;"></InputFile>
                 <input type="button" class="btn btn-primary" value="Load persona" onclick="document.getElementById('selectedFile').click();" />
             </div>
         </div>
@@ -79,8 +85,8 @@
                         @foreach (var parameter in _currentModel.Arguments)
                         {
                             <div class="row pb-2">
-                                <div class="col-md-3 text-lg-end pt-1">
-                                    <label class="form-label align-content-end text-end ellipsis">@parameter.Name</label>
+                                <div class="col-md-3 text-md-end pt-1 ellipsis">
+                                    <label class="form-label">@parameter.Name</label>
                                 </div>
                                 <div class="col-md-9">
                                     @if (parameter.IsCodeList)
@@ -125,8 +131,8 @@
                         @foreach (var parameter in _currentModel.Arguments)
                         {
                             <div class="row pb-2">
-                                <div class="col-md-3 text-lg-end pt-1">
-                                    <label class="form-label align-content-end text-end ellipsis">@parameter.Name</label>
+                                <div class="col-md-3 text-md-end pt-1 ellipsis">
+                                    <label class="form-label" style="display:block">@parameter.Name</label>
                                 </div>
                                 <div class="col-md-9">
                                     @if (parameter.IsCodeList)

@@ -1,7 +1,10 @@
 ﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.JSInterop;
 using Star.CrossDomainTest.WebApp.Shared;
 using System.Net.Http.Json;
+using System.Text;
+using System.Text.Json;
 
 namespace Star.CrossDomainTest.WebApp.Client.Pages
 {
@@ -16,22 +19,19 @@ namespace Star.CrossDomainTest.WebApp.Client.Pages
         public HttpClient Http { get; set; }
 
         [Inject]
-        public IJSRuntime JSRuntime { get; set; }
+        public IJSRuntime JavaScriptExecutor { get; set; }
 
         protected override async Task OnInitializedAsync()
         {
-            List<MethodDefinitionModel> methods = (await Http.GetFromJsonAsync<List<MethodDefinitionModel>>("GetMethodDefinitions")).ToList();
-            methods.Insert(0, GetDefaultMethodDefinition());
-            _methods = methods;
-
-            _personas = await Http.GetFromJsonAsync<List<PersonaModel>>("GetPersonas");
+            _methods = await Http.GetFromJsonAsync<List<MethodDefinitionModel>>("GetMethodDefinitions") ?? throw new ArgumentNullException();
+            _methods.Insert(0, GetDefaultMethodDefinition());
+            _personas = await Http.GetFromJsonAsync<List<PersonaModel>>("GetPersonas") ?? throw new ArgumentNullException();
         }
 
         private async void Build()
         {
-            var response = await Http.PostAsJsonAsync("Build", _actions);
-
-            var body = await response.Content.ReadAsStringAsync();
+            HttpResponseMessage response = await Http.PostAsJsonAsync("Build", _actions);
+            string body = await response.Content.ReadAsStringAsync();
             response.EnsureSuccessStatusCode();
         }
 
@@ -53,13 +53,49 @@ namespace Star.CrossDomainTest.WebApp.Client.Pages
         private async Task OnAddActionDialogSubmitted()
         {
             _actions.Add(new BuilderActionModel { Id = Guid.NewGuid(), Method = _currentModel });
-            await JSRuntime.InvokeVoidAsync("resetActionPickerDropdown");
+            await JavaScriptExecutor.InvokeVoidAsync("resetActionPickerDropdown");
             _currentModel = GetNullMethod();
         }
 
         private void OnEditActionDialogSubmitted()
         {
             _currentModel = GetNullMethod();
+        }
+
+        private async Task SavePersona()
+        {
+            var methodCalls = _actions.Select(x => x.Method).ToList();
+
+            string? name = await JavaScriptExecutor.InvokeAsync<string?>("prompt", "Please provide a name for the persona");
+            if (name == null)
+            {
+                return;
+            }
+
+            PersonaModel persona = new PersonaModel
+            {
+                MethodCalls = methodCalls,
+                Cpr = methodCalls.SelectMany(x => x.Arguments).FirstOrDefault(x => x.Name == "cpr")?.Value ?? string.Empty,
+                Name = name,
+                Age = 0
+            };
+
+            string json = JsonSerializer.Serialize(persona);
+            var bytes = Encoding.UTF8.GetBytes(json);
+            var fileStream = new MemoryStream(bytes);
+            var fileName = $"{name}.json";
+
+            using DotNetStreamReference streamReference = new DotNetStreamReference(stream: fileStream);
+            await JavaScriptExecutor.InvokeVoidAsync("downloadFileFromStream", fileName, streamReference);
+        }
+
+        private async Task UploadPersona(InputFileChangeEventArgs e)
+        {
+            using StreamReader streamReader = new StreamReader(e.File.OpenReadStream());
+            string json = await streamReader.ReadToEndAsync();
+
+            PersonaModel persona = JsonSerializer.Deserialize<PersonaModel>(json) ?? throw new ApplicationException("Unable to deserialize");
+            _personas.Add(persona);
         }
 
         private void OnActionChanged(ChangeEventArgs eventArgs)
@@ -72,7 +108,12 @@ namespace Star.CrossDomainTest.WebApp.Client.Pages
         private void ApplyPersona(Guid personaId)
         {
             PersonaModel persona = _personas.Single(x => x.Id == personaId);
-            _actions = persona.Actions.ToList();
+            _actions = persona.MethodCalls
+                .Select(x => new BuilderActionModel
+                {
+                    Id = Guid.NewGuid(),
+                    Method = x
+                }).ToList();
         }
 
         private static MethodModel MapMethodModel(MethodDefinitionModel method)

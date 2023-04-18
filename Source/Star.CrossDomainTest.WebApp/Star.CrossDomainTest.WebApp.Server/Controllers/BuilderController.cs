@@ -37,16 +37,13 @@ namespace Star.CrossDomainTest.WebApp.Server.Controllers
                 new PersonaModel
                 {
                     Id = Guid.NewGuid(),
-                    Age = 32, Cpr = "0101010000", Name = "Hans-Age", Actions = new List<BuilderActionModel>
+                    Age = 32, Cpr = "0101010000", Name = "Hans-Age", MethodCalls = new List<MethodModel>
                     {
-                        new BuilderActionModel
+                        new MethodModel
                         {
-                            Id = Guid.NewGuid(), Method = new MethodModel
+                            MethodId = "a", MethodName = "WithCpr", Arguments = new List<MethodArgumentModel>
                             {
-                                MethodId = "a", MethodName = "WithCpr", Arguments = new List<MethodArgumentModel>
-                                {
-                                    new MethodArgumentModel { Name = "cpr", Value = "0101010000" }
-                                }
+                                new MethodArgumentModel { Name = "cpr", Value = "0101010000" }
                             }
                         }
                     }

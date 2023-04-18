@@ -27,4 +27,8 @@
     <PackageReference Include="Star.JobSearch.ClientApi" Version="2023.2.0.51" />
     <PackageReference Include="TestContainers" Version="3.0.0" />
   </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Star.CrossDomainTest.SourceGenerator\Star.CrossDomainTest.SourceGenerator.csproj" PrivateAssets="all" ReferenceOutputAssembly="false" OutputItemType="Analyzer" SetTargetFramework="TargetFramework=netstandard2.0" />
+  </ItemGroup>
 </Project>

@@ -1,34 +1,38 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net7.0</TargetFramework>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net7.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<EmitCompilerGeneratedFiles>true</EmitCompilerGeneratedFiles>
+		<CompilerGeneratedFilesOutputPath>$(BaseIntermediateOutputPath)\GeneratedFiles</CompilerGeneratedFilesOutputPath>
+	</PropertyGroup>
 
-  <ItemGroup>
-    <EmbeddedResource Include="local-ca.crt" />
-    <EmbeddedResource Include="local.pfx" />
-    <EmbeddedResource Include="Modernisering funktionscertifikat.pfx" />
-    <EmbeddedResource Include="stardfdg-ca.crt" />
-  </ItemGroup>
+	<ItemGroup>
+		<EmbeddedResource Include="local-ca.crt" />
+		<EmbeddedResource Include="local.pfx" />
+		<EmbeddedResource Include="Modernisering funktionscertifikat.pfx" />
+		<EmbeddedResource Include="stardfdg-ca.crt" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Star.Foundation.Framework" Version="2023.3.0.2" />
-    <PackageReference Include="Star.Foundation.Security" Version="2023.3.0.2" />
-    <PackageReference Include="Star.Foundation.DataAccess" Version="2023.3.0.2" />
-    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2023.3.0.2" />
-    <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2023.2.0.51" />
-    <PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2023.3.0.1" />
-    <PackageReference Include="System.ServiceModel.Duplex" Version="4.10.2" />
-    <PackageReference Include="System.ServiceModel.Federation" Version="4.10.2" />
-    <PackageReference Include="System.ServiceModel.Http" Version="4.10.2" />
-    <PackageReference Include="System.ServiceModel.NetTcp" Version="4.10.2" />
-    <PackageReference Include="System.ServiceModel.Security" Version="4.10.2" />
-    <PackageReference Include="Star.JobSearch.ClientApi" Version="2023.2.0.51" />
-    <PackageReference Include="TestContainers" Version="3.0.0" />
-  </ItemGroup>
+	<ItemGroup>
+		<PackageReference Include="Star.Foundation.Framework" Version="2023.3.0.2" />
+		<PackageReference Include="Star.Foundation.Security" Version="2023.3.0.2" />
+		<PackageReference Include="Star.Foundation.DataAccess" Version="2023.3.0.2" />
+		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2023.3.0.2" />
+		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2023.2.0.51" />
+		<PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2023.3.0.1" />
+		<PackageReference Include="System.ServiceModel.Duplex" Version="4.10.2" />
+		<PackageReference Include="System.ServiceModel.Federation" Version="4.10.2" />
+		<PackageReference Include="System.ServiceModel.Http" Version="4.10.2" />
+		<PackageReference Include="System.ServiceModel.NetTcp" Version="4.10.2" />
+		<PackageReference Include="System.ServiceModel.Security" Version="4.10.2" />
+		<PackageReference Include="Star.JobSearch.ClientApi" Version="2023.2.0.51" />
+		<PackageReference Include="TestContainers" Version="3.0.0" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Star.CrossDomainTest.SourceGenerator\Star.CrossDomainTest.SourceGenerator.csproj" PrivateAssets="all" ReferenceOutputAssembly="false" OutputItemType="Analyzer" SetTargetFramework="TargetFramework=netstandard2.0" />
-  </ItemGroup>
+	<ItemGroup>
+		<ProjectReference Include="..\Star.CrossDomainTest.SourceGenerator\Star.CrossDomainTest.SourceGenerator.csproj"
+		                  PrivateAssets="all" ReferenceOutputAssembly="false" OutputItemType="Analyzer"
+		                  SetTargetFramework="TargetFramework=netstandard2.0" />
+	</ItemGroup>
 </Project>

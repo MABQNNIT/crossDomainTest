@@ -9,6 +9,10 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.Infras
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.SourceGenerator", "Star.CrossDomainTest.SourceGenerator\Star.CrossDomainTest.SourceGenerator.csproj", "{4CB04630-F083-45EE-A60A-7DB29EE7E2E7}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Star.CrossDomainTest.ClientApiGenerator", "Star.CrossDomainTest.ClientApiGenerator\Star.CrossDomainTest.ClientApiGenerator.csproj", "{4D958BA6-E972-4588-84DE-D48381E56026}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Star.CrossDomainTest.ClientApiGenerator.Tests", "Star.CrossDomainTest.ClientApiGenerator.Tests\Star.CrossDomainTest.ClientApiGenerator.Tests.csproj", "{5D1E22B8-2335-419D-B627-AE50B2EB2FD2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +31,14 @@ Global
 		{4CB04630-F083-45EE-A60A-7DB29EE7E2E7}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4CB04630-F083-45EE-A60A-7DB29EE7E2E7}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4CB04630-F083-45EE-A60A-7DB29EE7E2E7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4D958BA6-E972-4588-84DE-D48381E56026}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4D958BA6-E972-4588-84DE-D48381E56026}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4D958BA6-E972-4588-84DE-D48381E56026}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4D958BA6-E972-4588-84DE-D48381E56026}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5D1E22B8-2335-419D-B627-AE50B2EB2FD2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5D1E22B8-2335-419D-B627-AE50B2EB2FD2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5D1E22B8-2335-419D-B627-AE50B2EB2FD2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5D1E22B8-2335-419D-B627-AE50B2EB2FD2}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

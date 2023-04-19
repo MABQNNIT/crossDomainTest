@@ -12,6 +12,8 @@ public class IndentationStringBuilder
         _indentation = indentation;
     }
 
+    public Indentation Indentation  => _indentation;
+
     public IndentationStringBuilder AppendLine(string? value)
     {
         _builder.AppendLine($"{_indentation.ToString()}{value}");

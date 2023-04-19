@@ -127,7 +127,7 @@ public class ContainerEnvironmentBuilder
     public ContainerEnvironmentBuilder WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId)
     {
         var container = new ContainerBuilder()
-            .WithImage("starplatform.azurecr.io/eksternedata-eventpublisher")
+            .WithImage("starplatform.azurecr.io/eksternedata-eventpublisher:latest-stable")
             .WithName("eksternedata-eventpublisher")
             .WithCleanUp(true)
             .WithNetwork(Network)

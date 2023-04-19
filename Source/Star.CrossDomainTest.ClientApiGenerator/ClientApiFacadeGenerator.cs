@@ -2,18 +2,13 @@
 
 public class ClientApiFacadeGenerator
 {
-    private readonly Indentation _indentation;
-
-    public ClientApiFacadeGenerator()
-    {
-        _indentation = new Indentation("\t");
-    }
 
     public async Task<string?> Generate(ClientApiClassInfo clientApiClassInfo)
     {
-        _indentation.Reset();
+        var indentation = new Indentation("\t");
+        indentation.Reset();
 
-        var builder = new IndentationStringBuilder(_indentation);
+        var builder = new IndentationStringBuilder(indentation);
 
         GenerateUsings(clientApiClassInfo, builder);
         GenerateNamespace(clientApiClassInfo, builder);
@@ -27,9 +22,9 @@ public class ClientApiFacadeGenerator
         builder.AppendLine($"public class {clientApiClassInfo.Name}");
         builder.AppendLine("{");
 
-        _indentation.Increase();
+        builder.Indentation.Increase();
         CreateMethods(clientApiClassInfo.Methods, builder);
-        _indentation.Decrease();
+        builder.Indentation.Decrease();
 
         builder.AppendLine("}");
 
@@ -52,10 +47,10 @@ public class ClientApiFacadeGenerator
     {
         builder.AppendLine($"{clientApiMethodInfo.Visibility}{clientApiMethodInfo.Async}{clientApiMethodInfo.ReturnType}{clientApiMethodInfo.Name}()");
         builder.AppendLine("{");
-        _indentation.Increase();
+        builder.Indentation.Increase();
         builder.AppendLine("// method body");
         builder.AppendLine("// method body");
-        _indentation.Decrease();
+        builder.Indentation.Decrease();
         builder.AppendLine("}");
         builder.AppendLine();
 

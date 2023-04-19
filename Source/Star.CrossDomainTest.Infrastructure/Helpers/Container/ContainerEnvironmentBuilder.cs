@@ -160,7 +160,6 @@ public class ContainerEnvironmentBuilder
             .Build();
         _containers.Add(new ContainerDefinition(container, InstallCertificates));
         return this;
-        //white space
     }
 
     public ContainerEnvironmentBuilder WithRabbitMq()

@@ -20,19 +20,21 @@ public class ContainerEnvironmentBuilder
 
     public ContainerEnvironmentBuilder WithProfileData()
     {
-        return WithDatabase("profiledata-db", 1434);
+        return WithDatabase("starplatform.azurecr.io/profiledata-db:1", "profiledata-db", 1434);
     }
 
     #region JobSearch
     public ContainerEnvironmentBuilder WithJobSearchDb()
     {
-        return WithDatabase("jobsearch-db", 1435);
+        return WithDatabase("starplatform.azurecr.io/jobsearch-db:1", "jobsearch-db", 1435);
     }
 
     public ContainerEnvironmentBuilder WithJobSearchWebApi()
     {
         var container = new ContainerBuilder()
-            .WithImageAndName("jobsearch-webapi")
+            .WithImage("starplatform.azurecr.io/jobsearch-webapi:latest-stable")
+            .WithName("jobsearch-webapi")
+            .WithCleanUp(true)
             .WithNetwork(Network)
             .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
             .WithEnvironment("DOTNET_ENVIRONMENT", "Development")
@@ -56,14 +58,16 @@ public class ContainerEnvironmentBuilder
     public ContainerEnvironmentBuilder WithJobSearchEventReceiver()
     {
         var container = new ContainerBuilder()
-            .WithImageAndName("jobsearch-eksternedata-eventreceiver")
+            .WithImage("starplatform.azurecr.io/jobsearch-eksternedata-eventreceiver:latest-stable")
+            .WithName("jobsearch-eksternedata-eventreceiver")
+            .WithCleanUp(true)
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
             .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetJobSearchUserConnectionString(false))
             .WithEnvironment("CrossDomainTest_Enabled", "true")
             .WithEnvironment("CrossDomainTest_TestExecutorWebHost", Constants.CallbackUrl)
             .Build();
-        _containers.Add(new ContainerDefinition(container));
+        _containers.Add(new ContainerDefinition(container)); //no cert install?
 
         return this;
     }
@@ -72,13 +76,15 @@ public class ContainerEnvironmentBuilder
     #region EksternKommunikation
     public ContainerEnvironmentBuilder WithEksternKommunikationDb()
     {
-        return WithDatabase("eksternkommunikation-db", 1437);
+        return WithDatabase("starplatform.azurecr.io/eksternkommunikation-db", "eksternkommunikation-db", 1437); //TODO find image in repo
     }
 
     public ContainerEnvironmentBuilder WithEksternKommunikationWebApi()
     {
         var container = new ContainerBuilder()
-            .WithImageAndName("eksternkommunikation-webapi")
+            .WithImage("starplatform.azurecr.io/eksternkommunikation-webapi") //TODO find image in repo
+            .WithName("eksternkommunikation-webapi")
+            .WithCleanUp(true)
             .WithNetwork(Network)
             .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
             .WithEnvironment("DOTNET_ENVIRONMENT", "Development")
@@ -102,14 +108,16 @@ public class ContainerEnvironmentBuilder
     public ContainerEnvironmentBuilder WithEksternKommunikationEventReceiver()
     {
         var container = new ContainerBuilder()
-            .WithImageAndName("eksternkommunikation-eventreceiver")
+            .WithImage("starplatform.azurecr.io/eksternkommunikation-eventreceiver") //TODO find image in repo
+            .WithName("eksternkommunikation-eventreceiver")
+            .WithCleanUp(true)
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
             .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetEksternKommunikationUserConnectionString(false))
             .WithEnvironment("CrossDomainTest_Enabled", "true")
             .WithEnvironment("CrossDomainTest_TestExecutorWebHost", Constants.CallbackUrl)
             .Build();
-        _containers.Add(new ContainerDefinition(container));
+        _containers.Add(new ContainerDefinition(container)); //no certs?
 
         return this;
     }
@@ -119,7 +127,9 @@ public class ContainerEnvironmentBuilder
     public ContainerEnvironmentBuilder WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId)
     {
         var container = new ContainerBuilder()
-            .WithImageAndName("eksternedata-eventpublisher")
+            .WithImage("starplatform.azurecr.io/eksternedata-eventpublisher")
+            .WithName("eksternedata-eventpublisher")
+            .WithCleanUp(true)
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
             .WithEnvironment("BiStaging", Constants.GetStagingDwhConnectionString(false))
@@ -127,21 +137,23 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("CorrelationId", correlationId.ToString())
             .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJob.Name)
             .Build();
-        _containers.Add(new ContainerDefinition(container));
+        _containers.Add(new ContainerDefinition(container)); //no certs?
 
         return this;
     }
     public ContainerEnvironmentBuilder WithStagingDwh()
     {
-        return WithDatabase("staging_dwh-db", 1436);
+        return WithDatabase("starplatform.azurecr.io/staging_dwh-db:latest-stable", "staging_dwh-db", 1436);
     }
     #endregion
 
-    private ContainerEnvironmentBuilder WithDatabase(string imageName, int port)
+    private ContainerEnvironmentBuilder WithDatabase(string imageName, string Name, int port)
     {
         IContainer container = new ContainerBuilder()
             .WithNetwork(Network)
-            .WithImageAndName(imageName)
+            .WithImage(imageName)
+            .WithName(Name)
+            .WithCleanUp(true)
             .WithPortBinding(port, 1433)
             .WithExposedPort(port)
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new SqlServerWaitStrategy()))
@@ -155,12 +167,12 @@ public class ContainerEnvironmentBuilder
         var container = new ContainerBuilder()
             .WithName("myrabbitMq")
             .WithNetwork(Network)
-            .WithImage("rabbitmq:management")
+            .WithImage("starplatform.azurecr.io/rabbitmq:management")
             .WithPortBinding(15672, 15672)
             .WithPortBinding(5672, 5672)
             .WithCleanUp(true)
             .Build();
-        _containers.Add(new ContainerDefinition(container));
+        _containers.Add(new ContainerDefinition(container)); //no certs?
 
         return this;
     }

@@ -20,20 +20,20 @@ public class ContainerEnvironmentBuilder
 
     public ContainerEnvironmentBuilder WithProfileData()
     {
-        return WithDatabase("starplatform.azurecr.io/profiledata-db:1", "profiledata-db", 1434);
+        return WithDatabase("starplatform.azurecr.io/profiledata-db:1", "profiledata-db.star.localhost", 1434);
     }
 
     #region JobSearch
     public ContainerEnvironmentBuilder WithJobSearchDb()
     {
-        return WithDatabase("starplatform.azurecr.io/jobsearch-db:1", "jobsearch-db", 1435);
+        return WithDatabase("starplatform.azurecr.io/jobsearch-db:1", "jobsearch-db.star.localhost", 1435);
     }
 
     public ContainerEnvironmentBuilder WithJobSearchWebApi()
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/jobsearch-webapi:latest-stable")
-            .WithName("jobsearch-webapi")
+            .WithName("jobsearch-webapi.star.localhost")
             .WithCleanUp(true)
             .WithNetwork(Network)
             .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
@@ -59,7 +59,7 @@ public class ContainerEnvironmentBuilder
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/jobsearch-eksternedata-eventreceiver:latest-stable")
-            .WithName("jobsearch-eksternedata-eventreceiver")
+            .WithName("jobsearch-eksternedata-eventreceiver.star.localhost")
             .WithCleanUp(true)
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
@@ -76,14 +76,14 @@ public class ContainerEnvironmentBuilder
     #region EksternKommunikation
     public ContainerEnvironmentBuilder WithEksternKommunikationDb()
     {
-        return WithDatabase("starplatform.azurecr.io/eksternkommunikation-db", "eksternkommunikation-db", 1437); //TODO find image in repo
+        return WithDatabase("starplatform.azurecr.io/eksternkommunikation-db", "eksternkommunikation-db.star.localhost", 1437); //TODO find image in repo
     }
 
     public ContainerEnvironmentBuilder WithEksternKommunikationWebApi()
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternkommunikation-webapi") //TODO find image in repo
-            .WithName("eksternkommunikation-webapi")
+            .WithName("eksternkommunikation-webapi.star.localhost")
             .WithCleanUp(true)
             .WithNetwork(Network)
             .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
@@ -109,7 +109,7 @@ public class ContainerEnvironmentBuilder
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternkommunikation-eventreceiver") //TODO find image in repo
-            .WithName("eksternkommunikation-eventreceiver")
+            .WithName("eksternkommunikation-eventreceiver.star.localhost")
             .WithCleanUp(true)
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
@@ -128,7 +128,7 @@ public class ContainerEnvironmentBuilder
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternedata-eventpublisher:latest-stable")
-            .WithName("eksternedata-eventpublisher")
+            .WithName("eksternedata-eventpublisher.star.localhost")
             .WithCleanUp(true)
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
@@ -143,7 +143,7 @@ public class ContainerEnvironmentBuilder
     }
     public ContainerEnvironmentBuilder WithStagingDwh()
     {
-        return WithDatabase("starplatform.azurecr.io/staging_dwh-db:latest-stable", "staging_dwh-db", 1436);
+        return WithDatabase("starplatform.azurecr.io/staging_dwh-db:latest-stable", "staging_dwh-db.star.localhost", 1436);
     }
     #endregion
 
@@ -165,7 +165,7 @@ public class ContainerEnvironmentBuilder
     public ContainerEnvironmentBuilder WithRabbitMq()
     {
         var container = new ContainerBuilder()
-            .WithName("myrabbitMq")
+            .WithName("myrabbitMq.star.localhost")
             .WithNetwork(Network)
             .WithImage("starplatform.azurecr.io/rabbitmq:management")
             .WithPortBinding(15672, 15672)

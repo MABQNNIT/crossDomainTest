@@ -164,7 +164,7 @@ INSERT [dbo].[Company] ([Id], [Name], [Cvr]) VALUES (3, N'AMS', N'12345678')
 INSERT [dbo].[Company] ([Id], [Name], [Cvr]) VALUES (14, N'Cyberdyne Systems', N'11223344')
 SET IDENTITY_INSERT [dbo].[Company] OFF
 SET IDENTITY_INSERT [dbo].[User] ON 
-INSERT [dbo].[User] ([Id], [OrganisationId], [CompanyId], [UserName], [SamAccountName], [DisplayName], [Email], [IsDisabled], [CreatedDateTime], [LastModifiedDateTime], [DisabledDateTime], [IsInternal], [NewUserName]) VALUES (9, 1, 2, N'{user}', N'', N'Visma - Thomas Ingwersen', N'noreply@star.com', 0, CAST(N'2023-01-12T10:20:47.8933333' AS DateTime2), CAST(N'2023-01-12T10:20:47.8933333' AS DateTime2), NULL, 0, N'{user}')
+INSERT [dbo].[User] ([Id], [OrganisationId], [CompanyId], [UserName], [SamAccountName], [DisplayName], [Email], [IsDisabled], [CreatedDateTime], [LastModifiedDateTime], [DisabledDateTime], [IsInternal], [NewUserName]) VALUES (9, 1, 2, N'{user}', N'', N'Modernisering funktionscertifikat', N'noreply@star.com', 0, CAST(N'2023-01-12T10:20:47.8933333' AS DateTime2), CAST(N'2023-01-12T10:20:47.8933333' AS DateTime2), NULL, 0, N'{user}')
 SET IDENTITY_INSERT [dbo].[User] OFF
 SET IDENTITY_INSERT [dbo].[UserOrganisationTypeRole] ON 
 INSERT [dbo].[UserOrganisationTypeRole] ([Id], [UserId], [OrganisationTypeRoleId]) VALUES (554, 9, 2)

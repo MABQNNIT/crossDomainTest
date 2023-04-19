@@ -11,11 +11,4 @@ public static class ContainerEnvironmentBuilderExtensions
             .WithEnvironment("RabbitMq__Password", "guest")
             .WithEnvironment("RabbitMq__VirtualHost", "/");
     }
-
-    public static ContainerBuilder WithImageAndName(this ContainerBuilder container, string imageNameAndName)
-    {
-        return container.WithName(imageNameAndName)
-            .WithImage(imageNameAndName)
-            .WithCleanUp(true);
-    }
 }

@@ -1,6 +1,7 @@
 ﻿using DotNet.Testcontainers.Networks;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -28,10 +29,9 @@ public class ContainerEnvironment : IDisposable
     {
         await _network.CreateAsync().ConfigureAwait(false);
 
-        await Task.WhenAll(_containers.Select(x => x.Container.StartAsync()).ToArray());
-
         foreach (ContainerDefinition container in _containers)
         {
+            await container.Container.StartAsync();
             if (container.OnCreated != null)
             {
                 await container.OnCreated.Invoke(container.Container);

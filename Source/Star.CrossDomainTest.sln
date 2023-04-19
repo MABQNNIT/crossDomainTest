@@ -9,11 +9,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.Infras
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "WebApp", "WebApp", "{72CD1517-A102-4C7D-A4A6-0819AE52F4FE}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.WebApp.Shared", "Star.CrossDomainTest.WebApp\Star.CrossDomainTest.WebApp.Shared\Star.CrossDomainTest.WebApp.Shared.csproj", "{4EC0E1F0-BC79-4391-89C0-43753C12F120}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.WebApp.Client", "Star.CrossDomainTest.WebApp\Star.CrossDomainTest.WebApp.Client\Star.CrossDomainTest.WebApp.Client.csproj", "{FAE68E78-52BF-4703-B686-D2A753CF0916}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.WebApp.Server", "Star.CrossDomainTest.WebApp\Star.CrossDomainTest.WebApp.Server\Star.CrossDomainTest.WebApp.Server.csproj", "{47DE320B-120D-4D26-9DEB-188FFBCE201E}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.WebApp", "Star.CrossDomainTest.WebApp\Star.CrossDomainTest.WebApp.csproj", "{759F6445-2617-4D95-9539-7A59B7937DE4}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -29,26 +25,16 @@ Global
 		{6D44C570-38F1-42C7-AB3A-9BFE19B058EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6D44C570-38F1-42C7-AB3A-9BFE19B058EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6D44C570-38F1-42C7-AB3A-9BFE19B058EA}.Release|Any CPU.Build.0 = Release|Any CPU
-		{4EC0E1F0-BC79-4391-89C0-43753C12F120}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{4EC0E1F0-BC79-4391-89C0-43753C12F120}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{4EC0E1F0-BC79-4391-89C0-43753C12F120}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{4EC0E1F0-BC79-4391-89C0-43753C12F120}.Release|Any CPU.Build.0 = Release|Any CPU
-		{FAE68E78-52BF-4703-B686-D2A753CF0916}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{FAE68E78-52BF-4703-B686-D2A753CF0916}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{FAE68E78-52BF-4703-B686-D2A753CF0916}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{FAE68E78-52BF-4703-B686-D2A753CF0916}.Release|Any CPU.Build.0 = Release|Any CPU
-		{47DE320B-120D-4D26-9DEB-188FFBCE201E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{47DE320B-120D-4D26-9DEB-188FFBCE201E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{47DE320B-120D-4D26-9DEB-188FFBCE201E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{47DE320B-120D-4D26-9DEB-188FFBCE201E}.Release|Any CPU.Build.0 = Release|Any CPU
+		{759F6445-2617-4D95-9539-7A59B7937DE4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{759F6445-2617-4D95-9539-7A59B7937DE4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{759F6445-2617-4D95-9539-7A59B7937DE4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{759F6445-2617-4D95-9539-7A59B7937DE4}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
-		{4EC0E1F0-BC79-4391-89C0-43753C12F120} = {72CD1517-A102-4C7D-A4A6-0819AE52F4FE}
-		{FAE68E78-52BF-4703-B686-D2A753CF0916} = {72CD1517-A102-4C7D-A4A6-0819AE52F4FE}
-		{47DE320B-120D-4D26-9DEB-188FFBCE201E} = {72CD1517-A102-4C7D-A4A6-0819AE52F4FE}
+		{759F6445-2617-4D95-9539-7A59B7937DE4} = {72CD1517-A102-4C7D-A4A6-0819AE52F4FE}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {35F8AD50-B2C7-43B3-B3FA-F4A67C68DB90}

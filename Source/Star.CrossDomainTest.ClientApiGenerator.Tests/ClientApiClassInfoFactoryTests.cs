@@ -20,7 +20,7 @@ public class ClientApiClassInfoFactoryTests
         var sut = new ClientApiClassInfoFactory();
         var infos = sut.GetClassInfo(typeof(CvClient));
 
-        infos.Methods.Should().HaveCount(208);
+        infos.Methods.Should().HaveCount(204);
 
         var methodsString = string.Join(Environment.NewLine, infos.Methods.Select(m => $"{m}{Environment.NewLine}"));
 

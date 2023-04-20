@@ -10,7 +10,10 @@ public class ClientApiClassInfoFactory
     {
         var methodInfos = type.GetMethods(BindingFlags.Instance | BindingFlags.Public);
         var clientApiMethodInfos = methodInfos
-            .Where(m => (m.MemberType == MemberTypes.Method) & (m.IsSpecialName == false) & m.DeclaringType != typeof(object))
+            .Where(m => 
+                m.MemberType == MemberTypes.Method 
+                && m.IsSpecialName == false // filter property methods eg. Get_MyProperty().
+                && m.DeclaringType != typeof(object)) // filter methods defined by Object, eg. Equals(), ToString().
             .Select(m => new ClientApiMethodInfo
             {
                 Name = m.Name,

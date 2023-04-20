@@ -2,7 +2,6 @@
 @if (Method is not null)
 {
     <EditForm id="@FormElementId" Model="Method" OnSubmit="OnSubmit">
-    
     @foreach (var parameter in Method.Arguments)
     {
         <div class="row pb-2">
@@ -13,7 +12,7 @@
                 @if (parameter.IsCodeList)
                 {
                     <InputSelect class="form-control" @bind-Value="parameter.Value">
-                        @foreach (var codeListItem in parameter.CodeListItems)
+                        @foreach (var codeListItem in parameter.CodeListItems!)
                         {
                             <option value="@codeListItem.Value">@codeListItem.Name (@codeListItem.Value)</option>
                         }

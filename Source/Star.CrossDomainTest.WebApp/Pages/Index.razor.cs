@@ -27,9 +27,20 @@ namespace Star.CrossDomainTest.WebApp.Pages
             _personas = dataProvider.GetPersonas().ToList();
         }
 
-        private async void Build()
+        private async Task Build()
         {
-            await new DataProvider().Build(_actions);
+            try
+            {
+                // Tasken kan ikke awaites direkte, da det giver deadlocks
+                await Task.Run(() => new DataProvider().Build(_actions.ToArray()));
+
+                _actions.Clear();
+                await JavaScriptExecutor.InvokeVoidAsync("alert", "Person successfully created");
+            }
+            catch (Exception ex)
+            {
+                await JavaScriptExecutor.InvokeVoidAsync("alert", ex.Message);
+            }
         }
 
         private void ShowModal()

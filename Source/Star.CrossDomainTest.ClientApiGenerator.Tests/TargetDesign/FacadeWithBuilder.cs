@@ -13,8 +13,16 @@ public class FacadeWithBuilder : ServiceFacadeBase<CvClient>
     {
     }
 
+    public async Task CreatePreviousJobExperience(params Func<GenericBuilder<CreatePreviousJobExperienceInput>, GenericBuilder<CreatePreviousJobExperienceInput>>[] builderConfigs)
+    {
+        var builder = new GenericBuilder<CreatePreviousJobExperienceInput>().Default();
+        builderConfigs.ToList().ForEach(c => c.Invoke(builder));
+        await CreatePreviousJobExperience(builder);
+    }
+
     public async Task CreatePreviousJobExperience(GenericBuilder<CreatePreviousJobExperienceInput>? builder = null)
     {
+        // Hvis builder ikke er specificeret, brug default. Default() metoden er en extension metode.
         builder ??= new GenericBuilder<CreatePreviousJobExperienceInput>().Default();
 
         var wrapper = builder.Build();
@@ -23,11 +31,15 @@ public class FacadeWithBuilder : ServiceFacadeBase<CvClient>
         var requestUserMetadata = wrapper.RequestUserMetadata;
         var requestId = wrapper.RequestId;
 
+        // CreateRequestDto er ligeledes en extensionmetode, der bruges til at generere den konkrete Dto type (CreatePreviousJobExperienceRequestDto),
+        // som bruges i ClientAPIet, ud fra det, der er specificeret i builder. Dtoen kan ikke bruges direkte i builderen, da den ikke tillader delvis 
+        // konstruktion via object initializers.
+        // Det kan være vi lige skal finde en bedre måde at gøre dette!
         var requestDto = builder.CreateRequestDto();
 
         Debugger.Break();
 
-        // Commented out due to lacking context.
+        // Udkommenteret, fordi jeg ikke gad sætte alle afhængigheder op.
         //await Execute(x => x.CreatePreviousJobExperienceAsync(civilRegistrationIdentifier, activeOrganisation,
         //    requestUserMetadata, requestId.ToString(), requestDto));
     }
@@ -41,4 +53,5 @@ public class FacadeWithBuilder : ServiceFacadeBase<CvClient>
     {
         throw new NotImplementedException();
     }
+
 }

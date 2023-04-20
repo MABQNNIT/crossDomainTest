@@ -1,5 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using Moq;
+﻿using Moq;
 using Star.CrossDomainTest.ClientApiGenerator.Tests.TargetDesign;
 using Star.CrossDomainTest.ClientApiGenerator.Tests.TargetDesign.GenericBuilder;
 using Star.CrossDomainTest.Infrastructure.Helpers;
@@ -10,49 +9,30 @@ namespace Star.CrossDomainTest.ClientApiGenerator.Tests;
 
 public class FacadeWithBuilderTests
 {
+    /**************************************************************************************
+     * Kør denne test i debug mode og se hvordan data ser ud inde i Facaden.
+     * Der er sat et Debugger.Break statement ind, så man kan inspicere det korrekte sted
+     **************************************************************************************/
+
     [Fact]
-    public async Task TestGenericBuilder()
+    public async Task CreatePreviousJobExperience_should_accept_multiple_expressions()
     {
         var testPersonMock = new Mock<ITestPerson>();
         var testDataSecurityContextMock = new Mock<ISecurityContext>();
         var serviceProviderMock = new Mock<IServiceProvider>();
         
         var facade = new FacadeWithBuilder(testPersonMock.Object, testDataSecurityContextMock.Object, serviceProviderMock.Object);
-        
+
         // Default builder.
         await facade.CreatePreviousJobExperience();
 
-        // bruger defineret builder (samme som ovenfor).
-        var builder = new GenericBuilder<CreatePreviousJobExperienceInput>()
-            .Default();
-        await facade.CreatePreviousJobExperience(builder);
+        // bruger defineret builder, med et specifikt cprnummer.
+        await facade.CreatePreviousJobExperience(b => b.With(_ => _.CivilRegistrationIdentifier = "0123456789"));
+        
+        // bruger defineret builder, med et ugyldigt cprnummer override.
+        await facade.CreatePreviousJobExperience(b=> b.ForKortCpr());
 
-        // bruger defineret builder, med et ugyldigt cprnummer.
-        builder
-            .Default()
-            .ForKortCpr();
-        await facade.CreatePreviousJobExperience(builder);
-
-        // bruger defineret builder, med en specifik navngiven configuration.
-        builder
-            .Default()
-            .HansemannLuchter();
-        await facade.CreatePreviousJobExperience(builder);
-
+        // bruger defineret builder, med en specifik navngiven configuration, plus en override.
+        await facade.CreatePreviousJobExperience(b=> b.HansemannLuchter(), b => b.ForLangtCpr());
     }
-}
-
-public class ServiceScopeDummy : IServiceScope
-{
-    public ServiceScopeDummy(IServiceProvider serviceProvider)
-    {
-        ServiceProvider = serviceProvider;
-    }
-
-    public void Dispose()
-    {
-        throw new NotImplementedException();
-    }
-
-    public IServiceProvider ServiceProvider { get; }
 }

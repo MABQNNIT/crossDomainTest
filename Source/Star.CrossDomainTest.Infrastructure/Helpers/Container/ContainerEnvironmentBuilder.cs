@@ -44,6 +44,7 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetProfileDataConnectionString(false))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
+            .WithEnvironment("DawaClientOptions:PostalCodesEndpoint", "")
             .WithPortBinding(5010, 443)
             .WithExposedPort(5010)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")

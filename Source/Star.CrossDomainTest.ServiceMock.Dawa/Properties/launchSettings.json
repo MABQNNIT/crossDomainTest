@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Star.CrossDomainTest.ServiceMock.Dawa": {
+      "commandName": "Project"
+    },
+    "Docker": {
+      "commandName": "Docker"
+    }
+  }
+}

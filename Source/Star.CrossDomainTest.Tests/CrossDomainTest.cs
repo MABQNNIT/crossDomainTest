@@ -88,8 +88,8 @@ namespace Star.CrossDomainTest.Tests
         public async Task DawaTest()
         {
             TestPersonBuilder builder = TestPersonBuilder.Empty();
-            
-            var dawa = new CustomMockServerEndpoint("WireMock_Dawa", 8080);
+
+            var dawa = new CustomMockServerEndpoint("WireMock_Dawa", 8080, "/Mappings/dawa_mappings.json", "/Mappings/dawa_response.json");
             ContainerEnvironmentBuilder environment = new ContainerEnvironmentBuilder()
                 .WithJobSearchDb()
                 .WithProfileData()

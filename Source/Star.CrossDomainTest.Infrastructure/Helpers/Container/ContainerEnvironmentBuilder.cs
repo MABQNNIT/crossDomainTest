@@ -188,8 +188,8 @@ public class ContainerEnvironmentBuilder
             .WithExposedPort(8080)
             //.WithExposedPort(8443)
             //.WithCommand("--https-port", "8443")
-            .WithBindMount(configPath + "/Mappings", "/home/wiremock/mappings", AccessMode.ReadWrite)
-            .WithBindMount(configPath + "/Responses", "/home/wiremock/__files", AccessMode.ReadWrite)
+            .WithBindMount(configPath + endpoint.MappingFilePath, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)
+            .WithBindMount(configPath + endpoint.ResponsePath, "/home/wiremock/__files/dawa_response.json", AccessMode.ReadWrite)
             .Build();
 
         _containers.Add(new ContainerDefinition(container));

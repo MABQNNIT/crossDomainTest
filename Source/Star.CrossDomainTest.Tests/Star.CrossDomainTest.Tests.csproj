@@ -24,12 +24,16 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Mappings\mappings.json">
+    <None Update="Mappings\dawa_mappings.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Responses\dawa_response.json">
+    <None Update="Mappings\dawa_response.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Responses\" />
   </ItemGroup>
 
 </Project>

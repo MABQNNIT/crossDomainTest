@@ -3,6 +3,7 @@ using Star.CrossDomainTest.Infrastructure.EventHandling;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
+using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.CrossDomainTestFramework;
 using Star.JobSearch.CrossDomainTest;
@@ -51,6 +52,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             services.AddCrossSiteTestFramework();
             services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
             services.AddSingleton<EventHandlerManager>();
+            services.AddHttpClient();
             return services.BuildServiceProvider();
         }
 
@@ -75,6 +77,11 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
         {
             ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
             return new EksterneDataTestContext(TestPerson, new EksterneDataBatchJobFacade(correlationIdCollector), ServiceProvider);
+        }
+
+        public WireMockTestContext InCustomMockServer(CustomMockServerEndpoint endpoint)
+        {
+            return new WireMockTestContext(ServiceProvider, endpoint);
         }
     }
 }

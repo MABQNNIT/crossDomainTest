@@ -29,6 +29,11 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             return new TestPersonBuilder();
         }
 
+        public static TestPersonBuilder Empty()
+        {
+            return Create();
+        }
+
         public TestPersonBuilder WithCpr(string cpr)
         {
             _cpr = cpr;

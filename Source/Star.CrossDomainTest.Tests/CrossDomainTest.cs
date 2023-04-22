@@ -12,6 +12,7 @@ using System;
 using System.Text;
 using System.Threading.Tasks;
 using FluentAssertions;
+using Star.CrossDomainTest.Infrastructure.Facades.WireMock.ApiClient;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests
@@ -86,19 +87,17 @@ namespace Star.CrossDomainTest.Tests
         [Test]
         public async Task DawaTest()
         {
-            TestPersonBuilder builder = TestPersonBuilder.Create()
-                .InJobCenter("10100")
-                .WithPersonName()
-                .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
-                .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
-                .WithCv();
-
+            TestPersonBuilder builder = TestPersonBuilder.Empty();
+            
+            var dawa = new CustomMockServerEndpoint("WireMock_Dawa", 8080);
             ContainerEnvironmentBuilder environment = new ContainerEnvironmentBuilder()
-                .WithJobSearchWebApi("http://WireMock_Dawa:8080/postnumre?landpostnumre")
-                .WithCustomMockServer("WireMock_Dawa", 8080);
+                .WithJobSearchWebApi($"{dawa.ToHttpEndpoint()}/postnumre?landpostnumre")
+                .WithJobSearchDb()
+                .WithCustomMockServer(dawa);
 
             using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
+                var response = await executor.InCustomMockServer(dawa).GetRequests();
                 StringBuilder sb = new StringBuilder();
                 await executor.InJobSearch().AsCitizen().Call(x => x.V1.CvSoege.FritekstsoegningAsync());
             }

@@ -11,6 +11,12 @@ using System.Linq;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
+public record CustomMockServerEndpoint(string ContainerName, int Port)
+{
+    public Uri ToHttpEndpoint() => new($"http://{ContainerName}:{Port}");
+    public Uri ToLocalHttpEndpoint() => new($"http://localhost:{Port}");
+}
+
 public class ContainerEnvironmentBuilder
 {
     public const string
@@ -174,21 +180,23 @@ public class ContainerEnvironmentBuilder
         return this;
     }
 
-    public ContainerEnvironmentBuilder WithCustomMockServer(string name, int port)
+    public ContainerEnvironmentBuilder WithCustomMockServer(CustomMockServerEndpoint endpoint)
     {
         var configPath = Path.GetFullPath(".");
 
+        //https://hub.docker.com/r/wiremock/wiremock
         IContainer container = new ContainerBuilder()
             .WithNetwork(Network)
             .WithImage("wiremock/wiremock:2.32.0-alpine")
-            .WithName(name)
-            .WithPortBinding(port, 8080)
+            .WithName(endpoint.ContainerName)
+            .WithPortBinding(endpoint.Port, 8080)
             .WithExposedPort(8080)
             //.WithExposedPort(8443)
             //.WithCommand("--https-port", "8443")
             .WithBindMount(configPath + "/Mappings", "/home/wiremock/mappings", AccessMode.ReadWrite)
             .WithBindMount(configPath + "/Responses", "/home/wiremock/__files", AccessMode.ReadWrite)
             .Build();
+
         _containers.Add(new ContainerDefinition(container));
         return this;
     }

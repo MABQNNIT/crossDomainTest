@@ -91,8 +91,9 @@ namespace Star.CrossDomainTest.Tests
             
             var dawa = new CustomMockServerEndpoint("WireMock_Dawa", 8080);
             ContainerEnvironmentBuilder environment = new ContainerEnvironmentBuilder()
-                //.WithJobSearchDb()
-                .WithJobSearchWebApi($"{dawa.ToHttpEndpoint()}/postnumre?landpostnumre")
+                .WithJobSearchDb()
+                .WithProfileData()
+                .WithJobSearchWebApi($"{dawa.ToDockerHttpEndpoint()}postnumre?landpostnumre")
                 .WithCustomMockServer(dawa);
 
             using (TestExecutor executor = await TestExecutor.Create(builder, environment))

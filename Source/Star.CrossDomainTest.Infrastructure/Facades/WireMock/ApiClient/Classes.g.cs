@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 
-//http://localhost:8080/__admin/requests
 namespace Star.CrossDomainTest.Infrastructure.Facades.WireMock.ApiClient
 {
     public class RequestModel

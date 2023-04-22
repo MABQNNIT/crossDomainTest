@@ -27,4 +27,13 @@ public class WireMockTestContext
         ApiResponse response = (await httpClient.GetFromJsonAsync<ApiResponse>("__admin/requests"))!;
         action(response);
     }
+
+    public async Task DeleteRequestLog()
+    {
+        var httpClient = _factory.CreateClient();
+        httpClient.BaseAddress = _endpoint.ToLocalHttpEndpoint();
+
+        var response = await httpClient.DeleteAsync("__admin/requests");
+        response.EnsureSuccessStatusCode();
+    }
 }

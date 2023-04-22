@@ -18,7 +18,6 @@ public class CvSoegeV1Facade : ServiceFacadeBase<CvSoegeClient>
     {
         ActiveOrganisationDto activeOrganisation = JobSearchHeaderFactory.CreateActiveOrganisation();
         RequestUserMetadataDto requestUserMetadata = JobSearchHeaderFactory.CreateRequestUserMetadata(SecurityContext);
-
         var body = new SearchTextInputDto(
             akasseSamling: null,
             alternativSoegestreng: null,
@@ -32,7 +31,7 @@ public class CvSoegeV1Facade : ServiceFacadeBase<CvSoegeClient>
             cvStatusSamling: null,
             fraBreddegrad: null,
             fraLaengdegrad: null,
-            graenseForGrupper: 0,
+            graenseForGrupper: 1,
             jobcenterSamling: null,
             joboenskeMedErfaringIndenfor2AarSamling: null,
             joboenskeMedErfaringIndenfor5AarSamling: null,
@@ -48,9 +47,9 @@ public class CvSoegeV1Facade : ServiceFacadeBase<CvSoegeClient>
             opdateretFoer: null,
             personkategoriSamling: null,
             postdistriktsSamling: null,
-            resultatPrSide: 0,
-            sidenummer: 0,
-            soegeid: Guid.Empty,
+            resultatPrSide: 3,
+            sidenummer: 1,
+            soegeid: Guid.NewGuid(),
             soegeradius: null,
             soegestreng: null,
             soegningFraBynavn: null,
@@ -64,5 +63,5 @@ public class CvSoegeV1Facade : ServiceFacadeBase<CvSoegeClient>
 
     protected override CvSoegeClient GetServiceClient(HttpClient httpClient) => new CvSoegeClient(httpClient);
 
-    protected override string GetEndpoint() => "https://localhost:6001/";
+    protected override string GetEndpoint() => "https://localhost:5010/";
 }

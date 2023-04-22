@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Polly.Extensions.Http;
 using Star.CrossDomainTest.Infrastructure.EventHandling;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
@@ -6,10 +7,11 @@ using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.CrossDomainTestFramework;
-using Star.JobSearch.CrossDomainTest;
 using System;
-using System.Security;
+using System.Net.Http;
 using System.Threading.Tasks;
+using Polly;
+using Polly.Retry;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers
 {
@@ -52,8 +54,17 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             services.AddCrossSiteTestFramework();
             services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
             services.AddSingleton<EventHandlerManager>();
-            services.AddHttpClient();
+            services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
             return services.BuildServiceProvider();
+        }
+
+        private static AsyncRetryPolicy<HttpResponseMessage> GetRetryPolicy()
+        {
+            var retryPolicy = HttpPolicyExtensions
+                .HandleTransientHttpError()
+                .WaitAndRetryAsync(3, retryAttempt => TimeSpan.FromSeconds(Math.Pow(2, retryAttempt)));
+            return retryPolicy;
+
         }
 
         public void Dispose()
@@ -81,7 +92,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
 
         public WireMockTestContext InCustomMockServer(CustomMockServerEndpoint endpoint)
         {
-            return new WireMockTestContext(ServiceProvider, endpoint);
+            return new WireMockTestContext(ServiceProvider.GetRequiredService<IHttpClientFactory>(), endpoint);
         }
     }
 }

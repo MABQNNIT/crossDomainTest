@@ -91,15 +91,18 @@ namespace Star.CrossDomainTest.Tests
             
             var dawa = new CustomMockServerEndpoint("WireMock_Dawa", 8080);
             ContainerEnvironmentBuilder environment = new ContainerEnvironmentBuilder()
+                //.WithJobSearchDb()
                 .WithJobSearchWebApi($"{dawa.ToHttpEndpoint()}/postnumre?landpostnumre")
-                .WithJobSearchDb()
                 .WithCustomMockServer(dawa);
 
             using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
-                var response = await executor.InCustomMockServer(dawa).GetRequests();
-                StringBuilder sb = new StringBuilder();
                 await executor.InJobSearch().AsCitizen().Call(x => x.V1.CvSoege.FritekstsoegningAsync());
+
+                await executor.InCustomMockServer(dawa).Verify(apiResponse =>
+                {
+                    apiResponse.Requests.Count.Should().Be(1);
+                });
             }
         }
 

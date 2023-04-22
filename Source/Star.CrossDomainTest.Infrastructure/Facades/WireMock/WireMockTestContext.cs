@@ -1,29 +1,30 @@
-﻿using System;
-using Star.CrossDomainTest.Infrastructure.Facades.WireMock.ApiClient;
+﻿using Star.CrossDomainTest.Infrastructure.Facades.WireMock.ApiClient;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using System;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
-using Microsoft.Extensions.DependencyInjection;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 
 public class WireMockTestContext 
 {
-    private readonly IServiceProvider _serviceProvider;
+    private readonly IHttpClientFactory _factory;
     private readonly CustomMockServerEndpoint _endpoint;
 
-    public WireMockTestContext(IServiceProvider serviceProvider, CustomMockServerEndpoint endpoint)
+    public WireMockTestContext(IHttpClientFactory factory, CustomMockServerEndpoint endpoint)
     {
-        _serviceProvider = serviceProvider;
+        _factory = factory;
         _endpoint = endpoint;
     }
 
     //Fully documented here: https://wiremock.org/docs/api/ and in https://wiremock.org/assets/js/wiremock-admin-api.json
-    public async Task<ApiResponse> GetRequests()
+    public async Task Verify(Action<ApiResponse> action)
     {
-        var httpClient = _serviceProvider.GetRequiredService<IHttpClientFactory>().CreateClient();
+        var httpClient = _factory.CreateClient();
         httpClient.BaseAddress = _endpoint.ToLocalHttpEndpoint();
-        return (await httpClient.GetFromJsonAsync<ApiResponse>("__admin/requests"))!;
+
+        ApiResponse response = (await httpClient.GetFromJsonAsync<ApiResponse>("__admin/requests"))!;
+        action(response);
     }
 }

@@ -161,6 +161,7 @@ public class ContainerEnvironmentBuilder
             .WithExposedPort(port)
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new SqlServerWaitStrategy()))
             .Build();
+
         _containers.Add(new ContainerDefinition(container, InstallCertificates));
         return this;
     }

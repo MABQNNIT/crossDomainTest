@@ -9,6 +9,7 @@ using Star.JobSearch.ClientApi.V2.Cv;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 using System;
+using System.Text;
 using System.Threading.Tasks;
 using FluentAssertions;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
@@ -79,6 +80,27 @@ namespace Star.CrossDomainTest.Tests
                     GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.V2.Cv.GetCv());
                     VerifyAddress(cvAfterUpdate, "Gærtorvet", "1", "1799", "København");
                 });
+            }
+        }
+
+        [Test]
+        public async Task DawaTest()
+        {
+            TestPersonBuilder builder = TestPersonBuilder.Create()
+                .InJobCenter("10100")
+                .WithPersonName()
+                .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
+                .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+                .WithCv();
+
+            ContainerEnvironmentBuilder environment = new ContainerEnvironmentBuilder()
+                .WithJobSearchWebApi("http://WireMock_Dawa:8080/postnumre?landpostnumre")
+                .WithCustomMockServer("WireMock_Dawa", 8080);
+
+            using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            {
+                StringBuilder sb = new StringBuilder();
+                await executor.InJobSearch().AsCitizen().Call(x => x.V1.CvSoege.FritekstsoegningAsync());
             }
         }
 

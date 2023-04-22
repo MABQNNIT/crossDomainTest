@@ -5,7 +5,9 @@ using Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.CrossDomainTestFramework;
+using Star.JobSearch.CrossDomainTest;
 using System;
+using System.Security;
 using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers
@@ -33,9 +35,12 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             TestExecutor executor = new TestExecutor();
             executor._containerEnvironment = environmentBuilder.Build();
             await executor._containerEnvironment.StartAll();
-            executor.TestPerson = await builder.Build();
-            
-            new ProfileDataBuilder(Constants.GetProfileDataConnectionString(true)).Build(Constants.ModerniseringFunktionscertifikatFid);
+            executor.TestPerson = await builder.Build(environmentBuilder);
+
+            if (environmentBuilder.HasItem(x => x.Container.Name == ContainerEnvironmentBuilder.ProfileDataDb))
+            {
+                new ProfileDataBuilder(Constants.GetProfileDataConnectionString(true)).Build(Constants.ModerniseringFunktionscertifikatFid);
+            }
             return executor;
         }
 

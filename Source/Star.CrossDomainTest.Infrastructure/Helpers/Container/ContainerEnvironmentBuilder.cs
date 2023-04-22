@@ -6,11 +6,17 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
+using System.IO;
+using System.Linq;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public class ContainerEnvironmentBuilder
 {
+    public const string
+        JobSearchDb = "jobsearch-db",
+        ProfileDataDb = "profiledata-db";
+
     private static readonly INetwork Network = new NetworkBuilder()
             .WithDriver(NetworkDriver.Bridge)
             .WithName("cross-domain-test-network-" + Guid.NewGuid().ToString("D").Substring(0, 6))
@@ -20,16 +26,18 @@ public class ContainerEnvironmentBuilder
 
     public ContainerEnvironmentBuilder WithProfileData()
     {
-        return WithDatabase("profiledata-db", 1434);
+        return WithDatabase(ProfileDataDb, 1434);
     }
+
+    public bool HasItem(Func<ContainerDefinition, bool> predicate) => _containers.Any(predicate);
 
     #region JobSearch
     public ContainerEnvironmentBuilder WithJobSearchDb()
     {
-        return WithDatabase("jobsearch-db", 1435);
+        return WithDatabase(JobSearchDb, 1435);
     }
 
-    public ContainerEnvironmentBuilder WithJobSearchWebApi()
+    public ContainerEnvironmentBuilder WithJobSearchWebApi(string? dawaEndpoint = null)
     {
         var container = new ContainerBuilder()
             .WithImageAndName("jobsearch-webapi")
@@ -44,7 +52,7 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetProfileDataConnectionString(false))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
-            .WithEnvironment("DawaClientOptions:PostalCodesEndpoint", "")
+            .WithEnvironment("DawaClientOptions:PostalCodesEndpoint", dawaEndpoint)
             .WithPortBinding(5010, 443)
             .WithExposedPort(5010)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
@@ -163,6 +171,25 @@ public class ContainerEnvironmentBuilder
             .Build();
         _containers.Add(new ContainerDefinition(container));
 
+        return this;
+    }
+
+    public ContainerEnvironmentBuilder WithCustomMockServer(string name, int port)
+    {
+        var configPath = Path.GetFullPath(".");
+
+        IContainer container = new ContainerBuilder()
+            .WithNetwork(Network)
+            .WithImage("wiremock/wiremock:2.32.0-alpine")
+            .WithName(name)
+            .WithPortBinding(port, 8080)
+            .WithExposedPort(8080)
+            //.WithExposedPort(8443)
+            //.WithCommand("--https-port", "8443")
+            .WithBindMount(configPath + "/Mappings", "/home/wiremock/mappings", AccessMode.ReadWrite)
+            .WithBindMount(configPath + "/Responses", "/home/wiremock/__files", AccessMode.ReadWrite)
+            .Build();
+        _containers.Add(new ContainerDefinition(container));
         return this;
     }
 

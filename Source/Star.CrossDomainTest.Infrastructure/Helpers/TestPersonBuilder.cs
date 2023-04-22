@@ -6,6 +6,7 @@ using Star.JobSearch.CrossDomainTest;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers
 {
@@ -77,7 +78,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             return this;
         }
 
-        public async Task<ITestPerson> Build()
+        public async Task<ITestPerson> Build(ContainerEnvironmentBuilder builder)
         {
             string cpr = _cpr ?? new RandomCprGenerator().Generate(_age, cpr => false);
 
@@ -89,7 +90,11 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
 
             IBuilderInput input = new BuilderInput(cpr);
 
-            await _jobSearchTestPersonCreator.Create(input, securityContext);
+            //only insert data into this container if it is a part of the environment
+            if (builder.HasItem(x => x.Container.Name == ContainerEnvironmentBuilder.JobSearchDb))
+            {
+                await _jobSearchTestPersonCreator.Create(input, securityContext);
+            }
 
             foreach (var action in _actions)
             {

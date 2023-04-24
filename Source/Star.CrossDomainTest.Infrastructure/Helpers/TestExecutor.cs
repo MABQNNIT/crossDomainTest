@@ -12,6 +12,7 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using Polly;
 using Polly.Retry;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers
 {

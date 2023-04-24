@@ -24,10 +24,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Mappings\dawa_mappings.json">
+    <None Update="Mappings\Dawa\section1_simple\mappings.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Mappings\dawa_response.json">
+    <None Update="Mappings\Dawa\section1_simple\response.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>

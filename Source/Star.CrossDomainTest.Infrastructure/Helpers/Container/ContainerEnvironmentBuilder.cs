@@ -8,18 +8,20 @@ using System.Threading.Tasks;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 using System.IO;
 using System.Linq;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public class ContainerEnvironmentBuilder
 {
+    public static string GetRandomSuffix() => Guid.NewGuid().ToString("D").Substring(0, 6);
     public const string
         JobSearchDb = "jobsearch-db",
         ProfileDataDb = "profiledata-db";
 
     private static readonly INetwork Network = new NetworkBuilder()
             .WithDriver(NetworkDriver.Bridge)
-            .WithName("cross-domain-test-network-" + Guid.NewGuid().ToString("D").Substring(0, 6))
+            .WithName("cross-domain-test-network-" + GetRandomSuffix())
             .Build();
 
     private readonly List<ContainerDefinition> _containers = new();
@@ -37,8 +39,9 @@ public class ContainerEnvironmentBuilder
         return WithDatabase(JobSearchDb, 1435);
     }
 
-    public ContainerEnvironmentBuilder WithJobSearchWebApi(string? dawaEndpoint = null)
+    public ContainerEnvironmentBuilder WithJobSearchWebApi(DawaMockServerEndpointImpl? dawa = null)
     {
+        string? dawaEndpoint = dawa?.GetEndpoint().ToString();
         var container = new ContainerBuilder()
             .WithImageAndName("jobsearch-webapi")
             .WithNetwork(Network)
@@ -175,10 +178,19 @@ public class ContainerEnvironmentBuilder
         return this;
     }
 
-    public ContainerEnvironmentBuilder WithCustomMockServer(CustomMockServerEndpoint endpoint)
+    public ContainerEnvironmentBuilder WithCustomMockServer(ICustomMockServerEndpoint endpoint)
     {
-        var configPath = Path.GetFullPath(".");
-
+        var configPath = Path.GetFullPath("./Mappings/Dawa/" + endpoint.Key);
+        string mappingFile = Path.Combine(configPath, "mappings.json");
+        string responseFile = Path.Combine(configPath, "response.json");
+        if (!File.Exists(mappingFile))
+        {
+            throw new FileNotFoundException(mappingFile);
+        }
+        if (!File.Exists(responseFile))
+        {
+            throw new FileNotFoundException(responseFile);
+        }
         //https://hub.docker.com/r/wiremock/wiremock
         IContainer container = new ContainerBuilder()
             .WithNetwork(Network)
@@ -188,8 +200,8 @@ public class ContainerEnvironmentBuilder
             .WithExposedPort(8080)
             //.WithExposedPort(8443)
             //.WithCommand("--https-port", "8443")
-            .WithBindMount(configPath + endpoint.MappingFilePath, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)
-            .WithBindMount(configPath + endpoint.ResponsePath, "/home/wiremock/__files/dawa_response.json", AccessMode.ReadWrite)
+            .WithBindMount(mappingFile, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)
+            .WithBindMount(responseFile, "/home/wiremock/__files/dawa_response.json", AccessMode.ReadWrite)
             .Build();
 
         _containers.Add(new ContainerDefinition(container));

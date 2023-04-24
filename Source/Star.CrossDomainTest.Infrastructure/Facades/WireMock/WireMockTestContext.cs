@@ -1,5 +1,5 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Facades.WireMock.ApiClient;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using System;
 using System.Net.Http;
 using System.Net.Http.Json;
@@ -10,9 +10,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 public class WireMockTestContext 
 {
     private readonly IHttpClientFactory _factory;
-    private readonly CustomMockServerEndpoint _endpoint;
+    private readonly ICustomMockServerEndpoint _endpoint;
 
-    public WireMockTestContext(IHttpClientFactory factory, CustomMockServerEndpoint endpoint)
+    public WireMockTestContext(IHttpClientFactory factory, ICustomMockServerEndpoint endpoint)
     {
         _factory = factory;
         _endpoint = endpoint;

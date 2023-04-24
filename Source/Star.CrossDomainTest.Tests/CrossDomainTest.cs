@@ -9,9 +9,12 @@ using Star.JobSearch.ClientApi.V2.Cv;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 using System;
+using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading.Tasks;
 using FluentAssertions;
+using Microsoft.VisualStudio.TestPlatform.ObjectModel;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock.ApiClient;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
@@ -89,11 +92,12 @@ namespace Star.CrossDomainTest.Tests
         {
             TestPersonBuilder builder = TestPersonBuilder.Empty();
 
-            var dawa = new CustomMockServerEndpoint("WireMock_Dawa", 8080, "/Mappings/dawa_mappings.json", "/Mappings/dawa_response.json");
+            var dawa = new DawaMockServerEndpointImpl("section1_simple");
+            
             ContainerEnvironmentBuilder environment = new ContainerEnvironmentBuilder()
                 .WithJobSearchDb()
                 .WithProfileData()
-                .WithJobSearchWebApi($"{dawa.ToDockerHttpEndpoint()}postnumre?landpostnumre")
+                .WithJobSearchWebApi(dawa)
                 .WithCustomMockServer(dawa);
 
             using (TestExecutor executor = await TestExecutor.Create(builder, environment))

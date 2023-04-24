@@ -1,0 +1,22 @@
+﻿using System;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
+
+public abstract class CustomMockServerEndpoint : ICustomMockServerEndpoint
+{
+    private static int _port = 9000;
+    public string ContainerName { get; }
+    public int Port { get; }
+    public string Key { get; }
+
+
+    protected CustomMockServerEndpoint(string containerName, string key)
+    {
+        ContainerName = containerName;
+        Port = _port++;
+        Key = key;
+    }
+
+    public Uri ToDockerHttpEndpoint() => new($"http://{ContainerName}:{Port}");
+    public Uri ToLocalHttpEndpoint() => new($"http://localhost:{Port}");
+}

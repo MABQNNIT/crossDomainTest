@@ -2,6 +2,7 @@
 using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
 using DotNet.Testcontainers.Networks;
+using DotNet.Testcontainers.Volumes;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -15,12 +16,28 @@ public class ContainerEnvironmentBuilder
             .WithDriver(NetworkDriver.Bridge)
             .WithName("cross-domain-test-network-" + Guid.NewGuid().ToString("D").Substring(0, 6))
             .Build();
+    private static readonly IVolume SSLTrustStore = new VolumeBuilder()
+            .WithName("cross-domain-test-SSL-Trust-Store-" + Guid.NewGuid().ToString("D").Substring(0, 6))
+            .Build();
 
     private readonly List<ContainerDefinition> _containers = new();
 
     public ContainerEnvironmentBuilder WithProfileData()
     {
         return WithDatabase("starplatform.azurecr.io/profiledata-db:1", "profiledata-db.star.localhost", 1434);
+    }
+    public ContainerEnvironmentBuilder WithInit()
+    {
+        var container = new ContainerBuilder()
+            .WithImage("starplatform.azurecr.io/initcontainer:temp3")
+            .WithName("init-container")
+            .WithCleanUp(true)
+            .WithNetwork(Network)
+            .WithVolumeMount(SSLTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
+            .Build();
+        _containers.Add(new ContainerDefinition(container));
+
+        return this;
     }
 
     #region JobSearch
@@ -49,8 +66,9 @@ public class ContainerEnvironmentBuilder
             .WithPortBinding(5010, 443)
             .WithExposedPort(5010)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(SSLTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
-        _containers.Add(new ContainerDefinition(container, InstallCertificates));
+        _containers.Add(new ContainerDefinition(container));
 
         return this;
     }
@@ -67,7 +85,7 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("CrossDomainTest_Enabled", "true")
             .WithEnvironment("CrossDomainTest_TestExecutorWebHost", Constants.CallbackUrl)
             .Build();
-        _containers.Add(new ContainerDefinition(container)); //no cert install?
+        _containers.Add(new ContainerDefinition(container));
 
         return this;
     }
@@ -99,8 +117,9 @@ public class ContainerEnvironmentBuilder
             .WithPortBinding(5020, 443)
             .WithExposedPort(5020)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(SSLTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
-        _containers.Add(new ContainerDefinition(container, InstallCertificates));
+        _containers.Add(new ContainerDefinition(container));
 
         return this;
     }
@@ -117,7 +136,7 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("CrossDomainTest_Enabled", "true")
             .WithEnvironment("CrossDomainTest_TestExecutorWebHost", Constants.CallbackUrl)
             .Build();
-        _containers.Add(new ContainerDefinition(container)); //no certs?
+        _containers.Add(new ContainerDefinition(container));
 
         return this;
     }
@@ -137,7 +156,7 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("CorrelationId", correlationId.ToString())
             .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJob.Name)
             .Build();
-        _containers.Add(new ContainerDefinition(container)); //no certs?
+        _containers.Add(new ContainerDefinition(container));
 
         return this;
     }
@@ -157,8 +176,9 @@ public class ContainerEnvironmentBuilder
             .WithPortBinding(port, 1433)
             .WithExposedPort(port)
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new SqlServerWaitStrategy()))
+            .WithVolumeMount(SSLTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
-        _containers.Add(new ContainerDefinition(container, InstallCertificates));
+        _containers.Add(new ContainerDefinition(container));
         return this;
     }
 
@@ -172,23 +192,24 @@ public class ContainerEnvironmentBuilder
             .WithPortBinding(5672, 5672)
             .WithCleanUp(true)
             .Build();
-        _containers.Add(new ContainerDefinition(container)); //no certs?
+        _containers.Add(new ContainerDefinition(container));
 
         return this;
     }
 
     public ContainerEnvironment Build()
     {
-        return new ContainerEnvironment(_containers, Network);
+        return new ContainerEnvironment(_containers, Network, SSLTrustStore);
     }
 
     private static async Task InstallCertificates(IContainer container)
     {
         await container.CopyFileAsync("/usr/local/share/ca-certificates/local-ca.crt", GetLocalCaCertificate()).ConfigureAwait(false);
         await container.CopyFileAsync("/usr/local/share/ca-certificates/stardfdg-ca.crt", GetStarDfdgCaCertificate()).ConfigureAwait(false);
-
-        List<string> updateCaCert = new List<string> { "apk update", "apk add ca-certificates", "apk add --no-cache icu-libs", "rm -rf /var/cache/apk/*" };
+        Console.WriteLine("CA-certificates copied into user store");
+        List<string> updateCaCert = new List<string> { "apk update", "apk add ca-certificates", "apk add --no-cache icu-libs" }; //"rm -rf /var/cache/apk/*"
         await container.ExecAsync(updateCaCert).ConfigureAwait(false);
         await container.ExecAsync(new List<string> { "update-ca-certificates" }).ConfigureAwait(false);
+        Console.WriteLine("CA-certificates updated");
     }
 }

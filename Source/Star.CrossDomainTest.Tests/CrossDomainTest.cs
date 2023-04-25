@@ -131,6 +131,7 @@ namespace Star.CrossDomainTest.Tests
         {
             return new ContainerEnvironmentBuilder()
                 //.InitCaCertificates()
+                .WithInit()
                 .WithProfileData()
                 .WithStagingDwh()
                 .WithRabbitMq()

@@ -1,5 +1,3 @@
-using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Web;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.WebApp.Data;
 
@@ -35,7 +33,7 @@ namespace Star.CrossDomainTest.WebApp
             app.MapBlazorHub();
             app.MapFallbackToPage("/_Host");
 
-            StartContainers();
+            //StartContainers();
 
             app.Run();
         }

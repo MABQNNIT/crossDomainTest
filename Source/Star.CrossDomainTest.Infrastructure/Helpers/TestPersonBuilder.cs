@@ -16,11 +16,15 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
         private string? _cpr = null;
         private int _age = 25;
         private readonly IJobSearchTestPersonCreator _jobSearchTestPersonCreator;
+        private readonly DfdgTestPersonCreator _dfdgTestPersonCreator;
+        private readonly JobnetTestPersonCreator _jobnetTestPersonCreator;
         private readonly List<Action> _actions = new();
 
         private TestPersonBuilder()
         {
-            _jobSearchTestPersonCreator = JobSearchTestPersonCreatorFactory.Create(Constants.GetJobSearchUserConnectionString(true));
+            _dfdgTestPersonCreator = new DfdgTestPersonCreator(@"server=STARGENDBS3AC\T14;User=pjaktass;password=1Kamel2Pukler;database=BrokerServices;Pooling=true;Max Pool Size=60;Min Pool Size=20;TrustServerCertificate=True");
+            _jobnetTestPersonCreator = new JobnetTestPersonCreator(@"server=STARGENDBS3AC\T14;User=ams_db_user;password=}d[X~c2rKKu5au}7EDBQWu3?^;database=AMS_CV;Pooling=true;Max Pool Size=60;Min Pool Size=20;TrustServerCertificate=True");
+            _jobSearchTestPersonCreator = JobSearchTestPersonCreatorFactory.Create(@"Server=stargendbs3ac\T14;Database=JobSearch ;User Id=Jobsearch_User;Password=q$a7%rUw6fqy;Trusted_Connection=False;Pooling=true;TrustServerCertificate=true");
         }
 
         public static TestPersonBuilder Create()
@@ -79,7 +83,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
 
         public async Task<ITestPerson> Build()
         {
-            string cpr = _cpr ?? new RandomCprGenerator().Generate(_age, cpr => false);
+            string cpr = _cpr ?? new RandomCprGenerator().Generate(_age, DoesPersonAlreadyExist);
 
             ISecurityContext securityContext = new SecurityContextBuilder()
                 .WithCallingAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
@@ -89,7 +93,14 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
 
             IBuilderInput input = new BuilderInput(cpr);
 
+            var result = await _jobnetTestPersonCreator.Create(input, securityContext);
+
             await _jobSearchTestPersonCreator.Create(input, securityContext);
+
+            await _dfdgTestPersonCreator
+                .WithJobnetAccountId(result.JobnetAccountId)
+                .Create(input, securityContext);
+
 
             foreach (var action in _actions)
             {
@@ -97,6 +108,12 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             }
 
             return new TestPerson(cpr, _jobCenterCode ?? "10100", _unemploymentFundCode ?? "42");
+        }
+
+        private bool DoesPersonAlreadyExist(string cpr)
+        {
+            bool personExists = _dfdgTestPersonCreator.DoesPersonAlreadyExist(cpr);
+            return personExists;
         }
     }
 }

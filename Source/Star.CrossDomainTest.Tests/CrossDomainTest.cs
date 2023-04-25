@@ -18,6 +18,21 @@ namespace Star.CrossDomainTest.Tests
     public class CrossDomainTest
     {
         [Test]
+        public async Task Test11()
+        {
+            TestPersonBuilder builder = TestPersonBuilder.Create()
+                .InJobCenter("10100")
+                .WithPersonName()
+                .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
+                //.WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Now, null)
+                .WithCv();
+
+            var testPerson = await builder.Build();
+
+            Console.WriteLine("Cpr: " + testPerson.CivilRegistrationIdentifier);
+        }
+
+        [Test]
         public async Task Test3()
         {
             await new ContainerEnvironmentBuilder()

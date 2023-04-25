@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Reflection;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers
@@ -30,6 +31,15 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             using MemoryStream memoryStream = new MemoryStream();
             stream.CopyTo(memoryStream);
             return memoryStream.ToArray();
+        }
+
+        public static void RemoveAll<TKey, TValue>(this IDictionary<TKey, TValue> dictionary, Func<KeyValuePair<TKey, TValue>, bool> predicate)
+        {
+            TKey[] keys = dictionary.Where(predicate).Select(x => x.Key).ToArray();
+            foreach (var key in keys)
+            {
+                dictionary.Remove(key);
+            }
         }
     }
 }

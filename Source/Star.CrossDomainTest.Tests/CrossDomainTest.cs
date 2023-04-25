@@ -9,13 +9,9 @@ using Star.JobSearch.ClientApi.V2.Cv;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 using System;
-using System.Reflection;
-using System.Runtime.CompilerServices;
-using System.Text;
 using System.Threading.Tasks;
 using FluentAssertions;
-using Microsoft.VisualStudio.TestPlatform.ObjectModel;
-using Star.CrossDomainTest.Infrastructure.Facades.WireMock.ApiClient;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests
@@ -92,22 +88,21 @@ namespace Star.CrossDomainTest.Tests
         {
             TestPersonBuilder builder = TestPersonBuilder.Empty();
 
-            var dawa = new DawaMockServerEndpointImpl("section1_simple");
-            
+            var dawa = new DawaMockServerEndpoint("section1_simple");
+            var ankiro = new AnkiroMockServerEndpoint("section1_simple");
+
             ContainerEnvironmentBuilder environment = new ContainerEnvironmentBuilder()
                 .WithJobSearchDb()
                 .WithProfileData()
-                .WithJobSearchWebApi(dawa)
-                .WithCustomMockServer(dawa);
+                .WithJobSearchWebApi(dawa, ankiro)
+                .WithCustomMockServer(dawa)
+                .WithCustomMockServer(ankiro);
 
             using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
                 await executor.InJobSearch().AsCitizen().Call(x => x.V1.CvSoege.FritekstsoegningAsync());
-
-                await executor.InCustomMockServer(dawa).Verify(apiResponse =>
-                {
-                    apiResponse.Requests.Count.Should().Be(1);
-                });
+                await executor.InCustomMockServer(dawa).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
+                await executor.InCustomMockServer(ankiro).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
             }
         }
 

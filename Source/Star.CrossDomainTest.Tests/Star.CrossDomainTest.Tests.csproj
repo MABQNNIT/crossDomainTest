@@ -24,6 +24,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="Mappings\Ankiro\section1_simple\mappings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Mappings\Ankiro\section1_simple\response.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Mappings\Dawa\section1_simple\mappings.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

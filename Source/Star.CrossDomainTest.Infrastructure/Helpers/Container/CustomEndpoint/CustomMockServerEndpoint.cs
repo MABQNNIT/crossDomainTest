@@ -9,6 +9,8 @@ public abstract class CustomMockServerEndpoint : ICustomMockServerEndpoint
     public int Port { get; }
     public string Key { get; }
 
+    public virtual string ResponseExtension => ".json";
+    public abstract string ServiceName { get; }
 
     protected CustomMockServerEndpoint(string containerName, string key)
     {

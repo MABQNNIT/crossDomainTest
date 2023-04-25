@@ -1,0 +1,64 @@
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:data="http://www.ankiro.dk/SearchServer/Data">
+	<soap:Body>
+		<data:GetSearchProfileResponse>
+			<data:SearchProfile>
+				<data:CacheDocumentResults>true</data:CacheDocumentResults>
+				<data:CacheSearchResults>true</data:CacheSearchResults>
+				<data:Created>2023-04-25T00:00:00</data:Created>
+				<data:Definition>
+					<!-- Add SearchProfileDefinition properties here -->
+					<data:Name>Sample definition</data:Name>
+				</data:Definition>
+				<data:Description>Sample description</data:Description>
+				<data:Id>1</data:Id>
+				<data:IndexProperties>
+					<!-- Add ServerIndexProperty properties here -->
+					<data:ServerIndexProperty>
+						<data:Name>Sample index property</data:Name>
+					</data:ServerIndexProperty>
+				</data:IndexProperties>
+				<data:LastSearchIndexUpdate>2023-04-25T00:00:00</data:LastSearchIndexUpdate>
+				<data:MarkupProperties>
+					<!-- Add SearchProfileProperty properties here -->
+					<data:SearchProfileProperty>
+						<data:Name>Sample markup property</data:Name>
+					</data:SearchProfileProperty>
+				</data:MarkupProperties>
+				<data:Name>Sample search profile</data:Name>
+				<data:Parameters>
+					<!-- Add SearchProfileParameter properties here -->
+					<data:SearchProfileParameter>
+						<data:Name>Sample parameter</data:Name>
+					</data:SearchProfileParameter>
+				</data:Parameters>
+				<data:Plugins>
+					<!-- Add SearchProfilePlugin properties here -->
+					<data:SearchProfilePlugin>
+						<data:Name>Sample plugin</data:Name>
+					</data:SearchProfilePlugin>
+				</data:Plugins>
+				<data:Properties>
+					<!-- Add SearchProfileProperty properties here -->
+					<data:SearchProfileProperty>
+						<data:Name>Sample property</data:Name>
+					</data:SearchProfileProperty>
+				</data:Properties>
+				<data:PropertiesInUse>
+					<!-- Add SearchProfileProperty properties here -->
+					<data:SearchProfileProperty>
+						<data:Name>Sample property in use</data:Name>
+					</data:SearchProfileProperty>
+				</data:PropertiesInUse>
+				<data:PublicSearchConfig>Sample public search config</data:PublicSearchConfig>
+				<data:SearchServerNodeId>1</data:SearchServerNodeId>
+				<data:StaticWeightRelativeWeight>0.5</data:StaticWeightRelativeWeight>
+				<data:Thesaurus>
+					<!-- Add Thesaurus properties here -->
+					<data:Name>Sample thesaurus</data:Name>
+				</data:Thesaurus>
+				<data:UseStaticWeight>true</data:UseStaticWeight>
+				<data:Version>1</data:Version>
+			</data:SearchProfile>
+		</data:GetSearchProfileResponse>
+	</soap:Body>
+</soap:Envelope>

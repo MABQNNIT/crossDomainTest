@@ -7,6 +7,8 @@ public interface ICustomMockServerEndpoint
     string ContainerName { get; }
     int Port { get; }
     string Key { get; }
+    string ResponseExtension { get; }
+    string ServiceName { get; }
     Uri ToDockerHttpEndpoint();
     Uri ToLocalHttpEndpoint();
 }

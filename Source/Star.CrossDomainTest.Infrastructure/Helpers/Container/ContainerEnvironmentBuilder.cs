@@ -14,6 +14,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public class ContainerEnvironmentBuilder
 {
+    private const bool IsLocalHost = false;
     public static string GetRandomSuffix() => Guid.NewGuid().ToString("D").Substring(0, 6);
     public const string
         JobSearchDb = "jobsearch-db",
@@ -39,9 +40,8 @@ public class ContainerEnvironmentBuilder
         return WithDatabase(JobSearchDb, 1435);
     }
 
-    public ContainerEnvironmentBuilder WithJobSearchWebApi(DawaMockServerEndpointImpl? dawa = null)
+    public ContainerEnvironmentBuilder WithJobSearchWebApi(DawaMockServerEndpoint? dawa = null, AnkiroMockServerEndpoint? ankiro = null)
     {
-        string? dawaEndpoint = dawa?.GetEndpoint().ToString();
         var container = new ContainerBuilder()
             .WithImageAndName("jobsearch-webapi")
             .WithNetwork(Network)
@@ -51,11 +51,12 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", "1234")
             .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
             .AddEventBrokerConfiguration()
-            .WithEnvironment("JobSearchUserConnectionString", Constants.GetJobSearchUserConnectionString(false))
-            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetProfileDataConnectionString(false))
+            .WithEnvironment("JobSearchUserConnectionString", Constants.GetJobSearchUserConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetProfileDataConnectionString(IsLocalHost))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
-            .WithEnvironment("DawaClientOptions:PostalCodesEndpoint", dawaEndpoint)
+            .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", dawa?.GetEndpoint().ToString())
+            .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress", ankiro?.GetEndpoint().ToString() )
             .WithPortBinding(5010, 443)
             .WithExposedPort(5010)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
@@ -71,7 +72,7 @@ public class ContainerEnvironmentBuilder
             .WithImageAndName("jobsearch-eksternedata-eventreceiver")
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
-            .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetJobSearchUserConnectionString(false))
+            .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetJobSearchUserConnectionString(IsLocalHost))
             .WithEnvironment("CrossDomainTest_Enabled", "true")
             .WithEnvironment("CrossDomainTest_TestExecutorWebHost", Constants.CallbackUrl)
             .Build();
@@ -98,8 +99,8 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", "1234")
             .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
             .AddEventBrokerConfiguration()
-            .WithEnvironment("EksternKommunikationUserConnectionString", Constants.GetEksternKommunikationUserConnectionString(false))
-            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetProfileDataConnectionString(false))
+            .WithEnvironment("EksternKommunikationUserConnectionString", Constants.GetEksternKommunikationUserConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetProfileDataConnectionString(IsLocalHost))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
             .WithPortBinding(5020, 443)
@@ -117,7 +118,7 @@ public class ContainerEnvironmentBuilder
             .WithImageAndName("eksternkommunikation-eventreceiver")
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
-            .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetEksternKommunikationUserConnectionString(false))
+            .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetEksternKommunikationUserConnectionString(IsLocalHost))
             .WithEnvironment("CrossDomainTest_Enabled", "true")
             .WithEnvironment("CrossDomainTest_TestExecutorWebHost", Constants.CallbackUrl)
             .Build();
@@ -134,8 +135,8 @@ public class ContainerEnvironmentBuilder
             .WithImageAndName("eksternedata-eventpublisher")
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
-            .WithEnvironment("BiStaging", Constants.GetStagingDwhConnectionString(false))
-            .WithEnvironment("ConnectionStrings__BiStaging", Constants.GetStagingDwhConnectionString(false))
+            .WithEnvironment("BiStaging", Constants.GetStagingDwhConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__BiStaging", Constants.GetStagingDwhConnectionString(IsLocalHost))
             .WithEnvironment("CorrelationId", correlationId.ToString())
             .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJob.Name)
             .Build();
@@ -180,9 +181,9 @@ public class ContainerEnvironmentBuilder
 
     public ContainerEnvironmentBuilder WithCustomMockServer(ICustomMockServerEndpoint endpoint)
     {
-        var configPath = Path.GetFullPath("./Mappings/Dawa/" + endpoint.Key);
+        var configPath = Path.GetFullPath($"./Mappings/{endpoint.ServiceName}/{endpoint.Key}");
         string mappingFile = Path.Combine(configPath, "mappings.json");
-        string responseFile = Path.Combine(configPath, "response.json");
+        string responseFile = Path.Combine(configPath, $"response{endpoint.ResponseExtension}");
         if (!File.Exists(mappingFile))
         {
             throw new FileNotFoundException(mappingFile);
@@ -201,7 +202,7 @@ public class ContainerEnvironmentBuilder
             //.WithExposedPort(8443)
             //.WithCommand("--https-port", "8443")
             .WithBindMount(mappingFile, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)
-            .WithBindMount(responseFile, "/home/wiremock/__files/dawa_response.json", AccessMode.ReadWrite)
+            .WithBindMount(responseFile, $"/home/wiremock/__files/response{endpoint.ResponseExtension}", AccessMode.ReadWrite)
             .Build();
 
         _containers.Add(new ContainerDefinition(container));
@@ -215,8 +216,8 @@ public class ContainerEnvironmentBuilder
 
     private static async Task InstallCertificates(IContainer container)
     {
-        await container.CopyFileAsync("/usr/local/share/ca-certificates/local-ca.crt", GetLocalCaCertificate()).ConfigureAwait(false);
-        await container.CopyFileAsync("/usr/local/share/ca-certificates/stardfdg-ca.crt", GetStarDfdgCaCertificate()).ConfigureAwait(false);
+        await container.CopyFileAsync("/usr/local/share/ca-certificates/local-ca.crt", GetLocalCaCertificate()).ConfigureAwait(IsLocalHost);
+        await container.CopyFileAsync("/usr/local/share/ca-certificates/stardfdg-ca.crt", GetStarDfdgCaCertificate()).ConfigureAwait(IsLocalHost);
 
         List<string> updateCaCert = new List<string> { "apk update", "apk add ca-certificates", "apk add --no-cache icu-libs", "rm -rf /var/cache/apk/*" };
         await container.ExecAsync(updateCaCert).ConfigureAwait(false);

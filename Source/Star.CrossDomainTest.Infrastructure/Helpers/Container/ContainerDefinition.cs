@@ -1,9 +1,11 @@
 ﻿using DotNet.Testcontainers.Containers;
 using System;
+using System.Diagnostics;
 using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
+[DebuggerDisplay("{Container.Name}")]
 public class ContainerDefinition
 {
     public ContainerDefinition(IContainer container, Func<IContainer, Task>? onCreated = null)

@@ -1,10 +1,12 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.Foundation.Framework.Security;
 using System;
+using System.CodeDom.Compiler;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
 {
-    public class PersonJobSearchStatusFacades
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
+    public partial class PersonJobSearchStatusFacades
     {
         public PersonJobSearchStatusFacades(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {

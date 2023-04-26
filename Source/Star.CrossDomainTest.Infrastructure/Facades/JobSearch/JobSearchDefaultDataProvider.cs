@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
+﻿using System;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
 {
     public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
     {
@@ -209,7 +211,13 @@
 
         public CvSoegeV1Facade.SearchTextInputDtoWrapper GetDefaultDataForFritekstsoegningInCvSoegeV1Facade()
         {
-            throw new System.NotImplementedException();
+            return new CvSoegeV1Facade.SearchTextInputDtoWrapper
+            {
+                Soegeid = Guid.NewGuid(),
+                Sidenummer = 1,
+                ResultatPrSide = 3,
+                GraenseForGrupper = 1
+            };
         }
 
         public CvSoegeV1Facade.SearchTextInputDtoWrapper GetDefaultDataForPerformFritekstsoegningInCvSoegeV1Facade()

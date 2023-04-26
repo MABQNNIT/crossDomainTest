@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿#nullable enable
+using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.Foundation.Framework.Security;
 using Star.JobSearch.ClientApi.Shared;
@@ -7,9 +8,11 @@ using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
+using System.CodeDom.Compiler;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
 {
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
     public partial class CvSoegeV1Facade : ServiceFacadeBase<CvSoegeClient>
     {
         private readonly IJobSearchDefaultDataProvider _defaultDataProvider;

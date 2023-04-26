@@ -72,6 +72,8 @@ namespace Star.CrossDomainTest.Tests
                 await executor.InEksterneData().ExecuteSql((db, testPerson) => InsertAddresseOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
                 await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
+                await executor.InJobSearch().AsCitizen().Call(x => x.CvSoege.V1.Fritekstsoegning());
+
                 // 3. Afvent eventhåndtering
                 executor.InJobSearch().OnEventHandledFrom(StarApplication.EksterneData, async () =>
                 {
@@ -106,21 +108,21 @@ namespace Star.CrossDomainTest.Tests
             using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
                 // 1. Hent stillingsbetegnelsen 'Helikoptorpilot' fra Taxonomy
-                OccupationDto occupation = await executor.InTaxonomy().AsStar().Call(x => x.V2.EscoStar.GetOccupation("http://data.star.dk/esco/occupation/713b3b6a-7f49-405c-adfd-52f761bd70d6"));
+                GetOccupationResponseDto occupation = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupation("http://data.star.dk/esco/occupation/713b3b6a-7f49-405c-adfd-52f761bd70d6"));
 
                 // 2. Opret 'Jeg søger job som' som 'Helikoptorpilot' i JobSearch
-                await executor.InJobSearch().AsCitizen().Call(x => x.Joboenske.V1.CreateJoboensker(occupation.ConceptUriDa));
+                await executor.InJobSearch().AsCitizen().Call(x => x.Joboenske.V1.CreateJoboensker(occupation.Occupation.ConceptUriDa));
 
                 // 3. Deaktiver stillingsbetegnelsen 'Helikoptorpilot' i Taxonomy
-                UpdateOccupationDto updateOccupationDto = new UpdateOccupationDto(occupation.AdditionalInformation, occupation.ConceptUriDa, occupation.DescriptionDa, EscoStarStatusCodeList.Inaktiv, occupation.EscoStarType, EuEscoStatusTypeCodeList.Opdateret, occupation.PreferredLabelDa);
-                await executor.InTaxonomy().AsStar().Call(x => x.V2.EscoStar.UpdateOccupation(updateOccupationDto));
+                UpdateOccupationDto updateOccupationDto = new UpdateOccupationDto(occupation.Occupation.AdditionalInformation, occupation.Occupation.ConceptUriDa, occupation.Occupation.DescriptionDa, EscoStarStatusCodeList.Inaktiv, occupation.Occupation.EscoStarType, EuEscoStatusTypeCodeList.Opdateret, occupation.Occupation.PreferredLabelDa);
+                await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.UpdateOccupation(new UpdateOccupationRequestDto(updateOccupationDto)));
 
                 // 4. Afvent callback fra eventhandler
                 executor.InJobSearch().OnEventHandledFrom(StarApplication.Taxonomy, async () =>
                 {
                     // 5. Opret 'Jeg søger job som' som 'Helikoptorpilot' i JobSearch og forvent fejl
                     int expectedErrorCode = 8282;
-                    await executor.InJobSearch().AsCitizen().ExpectErrorCode(expectedErrorCode, x => x.Joboenske.V1.CreateJoboensker(occupation.ConceptUriDa));
+                    await executor.InJobSearch().AsCitizen().ExpectErrorCode(expectedErrorCode, x => x.Joboenske.V1.CreateJoboensker(occupation.Occupation.ConceptUriDa));
                 });
 
                 await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);

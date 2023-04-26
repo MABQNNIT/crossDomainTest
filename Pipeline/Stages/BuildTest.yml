@@ -1,0 +1,51 @@
+parameters:
+- name: Project
+  type: string
+
+- name: IgnoreIntegrationTestFail
+  type: boolean
+  default: false
+
+- name: BuildCSProjPath
+  type: string
+
+- name: ContainerRegistry
+  type: string
+
+- name: ContainerRegistryPW
+  type: string
+
+- name: SnykOrganization
+  type: string
+
+- name: SnykAllowIssues
+  type: boolean
+  default: false
+
+- name: ProjectSLNFilePath
+  type: string
+
+jobs: 
+  - job: BuildAndTest
+    displayName: Build and Test code
+    steps:
+    - template: ../Steps/BuildAndTest.yml
+      parameters:
+        Project: ${{ parameters.Project }}
+        BuildCSProjPath: ${{ parameters.BuildCSProjPath }}
+        IgnoreIntegrationTestFail: ${{ parameters.IgnoreIntegrationTestFail }}
+        ContainerRegistry: ${{ parameters.ContainerRegistry }}
+        ContainerRegistryPW:  ${{ ContainerRegistryPW }}
+        SnykOrganization: ${{ parameters.SnykOrganization }}
+        SnykAllowIssues: ${{ eq(parameters.SnykAllowIssues, true) }}
+        ProjectSLNFilePath: ${{ parameters.ProjectSLNFilePath }}
+    
+    #All these steps/jobs are not core to the task
+    
+    - template: ../../Steps/General/Scripts/ValidateVersioning.yml
+      parameters:
+        Project: ${{ parameters.Project }}l
+  
+  - template: ../../Jobs/General/Tools/SIG.yml
+
+    

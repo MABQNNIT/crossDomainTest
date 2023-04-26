@@ -94,13 +94,13 @@ public class ContainerEnvironmentBuilder
     #region EksternKommunikation
     public ContainerEnvironmentBuilder WithEksternKommunikationDb()
     {
-        return WithDatabase("starplatform.azurecr.io/eksternkommunikation-db", "eksternkommunikation-db.star.localhost", 1437); //TODO find image in repo
+        return WithDatabase("starplatform.azurecr.io/eksternkommunikation-db", "eksternkommunikation-db.star.localhost", 1437);
     }
 
     public ContainerEnvironmentBuilder WithEksternKommunikationWebApi()
     {
         var container = new ContainerBuilder()
-            .WithImage("starplatform.azurecr.io/eksternkommunikation-webapi") //TODO find image in repo
+            .WithImage("starplatform.azurecr.io/eksternkommunikation-webapi")
             .WithName("eksternkommunikation-webapi.star.localhost")
             .WithCleanUp(true)
             .WithNetwork(Network)
@@ -127,7 +127,7 @@ public class ContainerEnvironmentBuilder
     public ContainerEnvironmentBuilder WithEksternKommunikationEventReceiver()
     {
         var container = new ContainerBuilder()
-            .WithImage("starplatform.azurecr.io/eksternkommunikation-eventreceiver") //TODO find image in repo
+            .WithImage("starplatform.azurecr.io/eksternkommunikation-eventreceiver")
             .WithName("eksternkommunikation-eventreceiver.star.localhost")
             .WithCleanUp(true)
             .WithNetwork(Network)

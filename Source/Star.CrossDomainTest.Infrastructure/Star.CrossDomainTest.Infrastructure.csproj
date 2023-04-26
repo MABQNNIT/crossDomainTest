@@ -6,6 +6,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Facades\JobSearchOld\**" />
+    <EmbeddedResource Remove="Facades\JobSearchOld\**" />
+    <None Remove="Facades\JobSearchOld\**" />
+  </ItemGroup>
+
+  <ItemGroup>
     <EmbeddedResource Include="local-ca.crt" />
     <EmbeddedResource Include="local.pfx" />
     <EmbeddedResource Include="Modernisering funktionscertifikat.pfx" />

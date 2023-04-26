@@ -1,0 +1,18 @@
+﻿using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.Foundation.Framework.Security;
+using System;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
+{
+    public class CvWorkflowFacades
+    {
+        public CvWorkflowFacades(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        {
+            V1 = new CvWorkflowV1Facade(testPerson, securityContext, serviceProvider);
+            V2 = new CvWorkflowV2Facade(testPerson, securityContext, serviceProvider);
+        }
+
+        public CvWorkflowV1Facade V1 { get; }
+        public CvWorkflowV2Facade V2 { get; }
+    }
+}

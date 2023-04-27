@@ -34,7 +34,6 @@ stages:
     BuildCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
     IgnoreIntegrationTestFail: false
     ContainerRegistry: 'starplatform ACR'
-    ContainerRegistryPW: 'container registry pw imported via variable'
     SnykOrganization: starplatform
     SnykAllowIssues: false
     ProjectSLNFilePath: Source/Star.CrossDomainTest.sln

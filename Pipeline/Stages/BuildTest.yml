@@ -12,9 +12,6 @@ parameters:
 - name: ContainerRegistry
   type: string
 
-- name: ContainerRegistryPW
-  type: string
-
 - name: SnykOrganization
   type: string
 

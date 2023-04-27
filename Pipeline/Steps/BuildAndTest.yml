@@ -8,8 +8,6 @@ parameters:
       type: string
     - name: ContainerRegistry
       type: string
-    - name: ContainerRegistryPW
-      type: string
     - name: SnykOrganization
       type: string
     - name: SnykAllowIssues

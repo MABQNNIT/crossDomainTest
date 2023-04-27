@@ -1,54 +1,54 @@
 parameters:
-    - name: Project
-      type: string
-    - name: IgnoreIntegrationTestFail
-      type: boolean
-      default: false
-    - name: BuildCSProjPath
-      type: string
-    - name: ContainerRegistry
-      type: string
-    - name: SnykOrganization
-      type: string
-    - name: SnykAllowIssues
-      type: boolean
-      default: false
-    - name: ProjectSLNFilePath
-      type: string
+- name: Project
+  type: string
+- name: IgnoreIntegrationTestFail
+  type: boolean
+  default: false
+- name: BuildCSProjPath
+  type: string
+- name: ContainerRegistry
+  type: string
+- name: SnykOrganization
+  type: string
+- name: SnykAllowIssues
+  type: boolean
+  default: false
+- name: ProjectSLNFilePath
+  type: string
 
-    steps:
-    - checkout: self
-      fetchDepth: 0
-         
-    - template: ../../Steps/General/Scripts/ProjectVersion.yml
-     #fix this ref
-    - task: NuGetAuthenticate@1
+steps:
+- checkout: self
+  fetchDepth: 0
+      
+- template: ../../Steps/General/Scripts/ProjectVersion.yml
+  #fix this ref
+- task: NuGetAuthenticate@1
 
-    - task: Docker@2
-      displayName: Login to ACR
-      inputs:
-        command: login
-        containerRegistry: ${{ parameters.ContainerRegistry }}
+- task: Docker@2
+  displayName: Login to ACR
+  inputs:
+    command: login
+    containerRegistry: ${{ parameters.ContainerRegistry }}
+
+- task: DotNetCoreCLI@2
+  displayName: Run Tests
+  inputs:
+    command: test
+    projects: '${{ parameters.BuildCSProjPath }}'
+    arguments: '--configuration release --collect:"XPlat Code Coverage;Format=opencover,cobertura" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover,cobertura'
+  condition: ne('${{ parameters.BuildCSProjPath }}', '')
     
-    - task: DotNetCoreCLI@2
-      displayName: Run Tests
-      inputs:
-        command: test
-        projects: '${{ parameters.BuildCSProjPath }}'
-        arguments: '--configuration release --collect:"XPlat Code Coverage;Format=opencover,cobertura" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover,cobertura'
-      condition: ne('${{ parameters.BuildCSProjPath }}', '')
-        
-    - task: PublishCodeCoverageResults@1
-      displayName: 'Publish code coverage report'
-      inputs:
-        codeCoverageTool: 'Cobertura'
-        summaryFileLocation: $(Agent.TempDirectory)/**/coverage.cobertura.xml
-    
-    # - template: ../../Steps/General/Tools/SnykNuget.yml
-    #   parameters:
-    #     ProjectFilePath: ${{ parameters.ProjectFilePath }}
-    #     SnykOrganization: ${{ parameters.SnykOrganization }}
-    #     SnykAllowIssues: ${{ parameters.SnykAllowIssues }}
-    #fix this ref
-    # - template: ../../Jobs/General/Tools/Sonar.yml
-    #fix this ref
+- task: PublishCodeCoverageResults@1
+  displayName: 'Publish code coverage report'
+  inputs:
+    codeCoverageTool: 'Cobertura'
+    summaryFileLocation: $(Agent.TempDirectory)/**/coverage.cobertura.xml
+
+# - template: ../../Steps/General/Tools/SnykNuget.yml
+#   parameters:
+#     ProjectFilePath: ${{ parameters.ProjectFilePath }}
+#     SnykOrganization: ${{ parameters.SnykOrganization }}
+#     SnykAllowIssues: ${{ parameters.SnykAllowIssues }}
+#fix this ref
+# - template: ../../Jobs/General/Tools/Sonar.yml
+#fix this ref

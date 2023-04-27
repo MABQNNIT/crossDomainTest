@@ -27,7 +27,8 @@ parameters:
 
 stages:
 - stage: BuildAndTest
-  pool: vmImage: ubuntu-latest
+  pool:
+    vmImage: ubuntu-latest
   displayName: Build and Test stage
   jobs:
     - job: BuildAndTest

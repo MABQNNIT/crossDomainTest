@@ -2,6 +2,7 @@
 using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
 using DotNet.Testcontainers.Networks;
+using DotNet.Testcontainers.Volumes;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -15,24 +16,42 @@ public class ContainerEnvironmentBuilder
             .WithDriver(NetworkDriver.Bridge)
             .WithName("cross-domain-test-network-" + Guid.NewGuid().ToString("D").Substring(0, 6))
             .Build();
+    private static readonly IVolume SSLTrustStore = new VolumeBuilder()
+            .WithName("cross-domain-test-SSL-Trust-Store-" + Guid.NewGuid().ToString("D").Substring(0, 6))
+            .Build();
 
     private readonly List<ContainerDefinition> _containers = new();
 
     public ContainerEnvironmentBuilder WithProfileData()
     {
-        return WithDatabase("profiledata-db", 1434);
+        return WithDatabase("starplatform.azurecr.io/profiledata-db:1", "profiledata-db.star.localhost", 1434);
+    }
+    public ContainerEnvironmentBuilder WithInit()
+    {
+        var container = new ContainerBuilder()
+            .WithImage("starplatform.azurecr.io/initcontainer:temp3")
+            .WithName("init-container")
+            .WithCleanUp(true)
+            .WithNetwork(Network)
+            .WithVolumeMount(SSLTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
+            .Build();
+        _containers.Add(new ContainerDefinition(container));
+
+        return this;
     }
 
     #region JobSearch
     public ContainerEnvironmentBuilder WithJobSearchDb()
     {
-        return WithDatabase("jobsearch-db", 1435);
+        return WithDatabase("starplatform.azurecr.io/jobsearch-db:1", "jobsearch-db.star.localhost", 1435);
     }
 
     public ContainerEnvironmentBuilder WithJobSearchWebApi()
     {
         var container = new ContainerBuilder()
-            .WithImageAndName("jobsearch-webapi")
+            .WithImage("starplatform.azurecr.io/jobsearch-webapi:latest-stable")
+            .WithName("jobsearch-webapi.star.localhost")
+            .WithCleanUp(true)
             .WithNetwork(Network)
             .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
             .WithEnvironment("DOTNET_ENVIRONMENT", "Development")
@@ -47,8 +66,9 @@ public class ContainerEnvironmentBuilder
             .WithPortBinding(5010, 443)
             .WithExposedPort(5010)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(SSLTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
-        _containers.Add(new ContainerDefinition(container, InstallCertificates));
+        _containers.Add(new ContainerDefinition(container));
 
         return this;
     }
@@ -56,7 +76,9 @@ public class ContainerEnvironmentBuilder
     public ContainerEnvironmentBuilder WithJobSearchEventReceiver()
     {
         var container = new ContainerBuilder()
-            .WithImageAndName("jobsearch-eksternedata-eventreceiver")
+            .WithImage("starplatform.azurecr.io/jobsearch-eksternedata-eventreceiver:latest-stable")
+            .WithName("jobsearch-eksternedata-eventreceiver.star.localhost")
+            .WithCleanUp(true)
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
             .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetJobSearchUserConnectionString(false))
@@ -72,13 +94,15 @@ public class ContainerEnvironmentBuilder
     #region EksternKommunikation
     public ContainerEnvironmentBuilder WithEksternKommunikationDb()
     {
-        return WithDatabase("eksternkommunikation-db", 1437);
+        return WithDatabase("starplatform.azurecr.io/eksternkommunikation-db", "eksternkommunikation-db.star.localhost", 1437);
     }
 
     public ContainerEnvironmentBuilder WithEksternKommunikationWebApi()
     {
         var container = new ContainerBuilder()
-            .WithImageAndName("eksternkommunikation-webapi")
+            .WithImage("starplatform.azurecr.io/eksternkommunikation-webapi")
+            .WithName("eksternkommunikation-webapi.star.localhost")
+            .WithCleanUp(true)
             .WithNetwork(Network)
             .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
             .WithEnvironment("DOTNET_ENVIRONMENT", "Development")
@@ -93,8 +117,9 @@ public class ContainerEnvironmentBuilder
             .WithPortBinding(5020, 443)
             .WithExposedPort(5020)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(SSLTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
-        _containers.Add(new ContainerDefinition(container, InstallCertificates));
+        _containers.Add(new ContainerDefinition(container));
 
         return this;
     }
@@ -102,7 +127,9 @@ public class ContainerEnvironmentBuilder
     public ContainerEnvironmentBuilder WithEksternKommunikationEventReceiver()
     {
         var container = new ContainerBuilder()
-            .WithImageAndName("eksternkommunikation-eventreceiver")
+            .WithImage("starplatform.azurecr.io/eksternkommunikation-eventreceiver")
+            .WithName("eksternkommunikation-eventreceiver.star.localhost")
+            .WithCleanUp(true)
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
             .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetEksternKommunikationUserConnectionString(false))
@@ -119,7 +146,9 @@ public class ContainerEnvironmentBuilder
     public ContainerEnvironmentBuilder WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId)
     {
         var container = new ContainerBuilder()
-            .WithImageAndName("eksternedata-eventpublisher")
+            .WithImage("starplatform.azurecr.io/eksternedata-eventpublisher:latest-stable")
+            .WithName("eksternedata-eventpublisher.star.localhost")
+            .WithCleanUp(true)
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
             .WithEnvironment("BiStaging", Constants.GetStagingDwhConnectionString(false))
@@ -133,29 +162,32 @@ public class ContainerEnvironmentBuilder
     }
     public ContainerEnvironmentBuilder WithStagingDwh()
     {
-        return WithDatabase("staging_dwh-db", 1436);
+        return WithDatabase("starplatform.azurecr.io/staging_dwh-db:latest-stable", "staging_dwh-db.star.localhost", 1436);
     }
     #endregion
 
-    private ContainerEnvironmentBuilder WithDatabase(string imageName, int port)
+    private ContainerEnvironmentBuilder WithDatabase(string imageName, string Name, int port)
     {
         IContainer container = new ContainerBuilder()
             .WithNetwork(Network)
-            .WithImageAndName(imageName)
+            .WithImage(imageName)
+            .WithName(Name)
+            .WithCleanUp(true)
             .WithPortBinding(port, 1433)
             .WithExposedPort(port)
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new SqlServerWaitStrategy()))
+            .WithVolumeMount(SSLTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
-        _containers.Add(new ContainerDefinition(container, InstallCertificates));
+        _containers.Add(new ContainerDefinition(container));
         return this;
     }
 
     public ContainerEnvironmentBuilder WithRabbitMq()
     {
         var container = new ContainerBuilder()
-            .WithName("myrabbitMq")
+            .WithName("myrabbitMq.star.localhost")
             .WithNetwork(Network)
-            .WithImage("rabbitmq:management")
+            .WithImage("starplatform.azurecr.io/rabbitmq:management")
             .WithPortBinding(15672, 15672)
             .WithPortBinding(5672, 5672)
             .WithCleanUp(true)
@@ -167,16 +199,17 @@ public class ContainerEnvironmentBuilder
 
     public ContainerEnvironment Build()
     {
-        return new ContainerEnvironment(_containers, Network);
+        return new ContainerEnvironment(_containers, Network, SSLTrustStore);
     }
 
     private static async Task InstallCertificates(IContainer container)
     {
         await container.CopyFileAsync("/usr/local/share/ca-certificates/local-ca.crt", GetLocalCaCertificate()).ConfigureAwait(false);
         await container.CopyFileAsync("/usr/local/share/ca-certificates/stardfdg-ca.crt", GetStarDfdgCaCertificate()).ConfigureAwait(false);
-
-        List<string> updateCaCert = new List<string> { "apk update", "apk add ca-certificates", "apk add --no-cache icu-libs", "rm -rf /var/cache/apk/*" };
+        Console.WriteLine("CA-certificates copied into user store");
+        List<string> updateCaCert = new List<string> { "apk update", "apk add ca-certificates", "apk add --no-cache icu-libs" }; //"rm -rf /var/cache/apk/*"
         await container.ExecAsync(updateCaCert).ConfigureAwait(false);
         await container.ExecAsync(new List<string> { "update-ca-certificates" }).ConfigureAwait(false);
+        Console.WriteLine("CA-certificates updated");
     }
 }

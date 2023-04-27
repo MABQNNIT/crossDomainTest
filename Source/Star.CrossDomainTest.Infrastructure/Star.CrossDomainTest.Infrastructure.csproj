@@ -6,10 +6,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="local-ca.crt" />
     <EmbeddedResource Include="local.pfx" />
     <EmbeddedResource Include="Modernisering funktionscertifikat.pfx" />
-    <EmbeddedResource Include="stardfdg-ca.crt" />
   </ItemGroup>
 
   <ItemGroup>

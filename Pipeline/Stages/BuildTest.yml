@@ -25,7 +25,7 @@ parameters:
 - name: ProjectSLNFilePath
   type: string
 
-jobs: 
+jobs:
   - job: BuildAndTest
     displayName: Build and Test code
     steps:

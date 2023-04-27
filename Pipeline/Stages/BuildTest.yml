@@ -25,27 +25,31 @@ parameters:
 - name: ProjectSLNFilePath
   type: string
 
-jobs:
-  - job: BuildAndTest
-    displayName: Build and Test code
-    steps:
-    - template: ../Steps/BuildAndTest.yml
-      parameters:
-        Project: ${{ parameters.Project }}
-        BuildCSProjPath: ${{ parameters.BuildCSProjPath }}
-        IgnoreIntegrationTestFail: ${{ parameters.IgnoreIntegrationTestFail }}
-        ContainerRegistry: ${{ parameters.ContainerRegistry }}
-        ContainerRegistryPW:  ${{ ContainerRegistryPW }}
-        SnykOrganization: ${{ parameters.SnykOrganization }}
-        SnykAllowIssues: ${{ eq(parameters.SnykAllowIssues, true) }}
-        ProjectSLNFilePath: ${{ parameters.ProjectSLNFilePath }}
+stages:
+- stage: BuildAndTest
+  pool: vmImage: ubuntu-latest
+  displayName: Build and Test stage
+  jobs:
+    - job: BuildAndTest
+      displayName: Build and Test job
+      steps:
+      - template: ../Steps/BuildAndTest.yml
+        parameters:
+          Project: ${{ parameters.Project }}
+          BuildCSProjPath: ${{ parameters.BuildCSProjPath }}
+          IgnoreIntegrationTestFail: ${{ parameters.IgnoreIntegrationTestFail }}
+          ContainerRegistry: ${{ parameters.ContainerRegistry }}
+          ContainerRegistryPW:  ${{ ContainerRegistryPW }}
+          SnykOrganization: ${{ parameters.SnykOrganization }}
+          SnykAllowIssues: ${{ eq(parameters.SnykAllowIssues, true) }}
+          ProjectSLNFilePath: ${{ parameters.ProjectSLNFilePath }}
+      
+      #All these steps/jobs are not core to the task
+      
+      - template: ../../Steps/General/Scripts/ValidateVersioning.yml
+        parameters:
+          Project: ${{ parameters.Project }}l
     
-    #All these steps/jobs are not core to the task
-    
-    - template: ../../Steps/General/Scripts/ValidateVersioning.yml
-      parameters:
-        Project: ${{ parameters.Project }}l
-  
-  - template: ../../Jobs/General/Tools/SIG.yml
+    - template: ../../Jobs/General/Tools/SIG.yml
 
     

@@ -37,7 +37,6 @@ stages:
           BuildCSProjPath: ${{ parameters.BuildCSProjPath }}
           IgnoreIntegrationTestFail: ${{ parameters.IgnoreIntegrationTestFail }}
           ContainerRegistry: ${{ parameters.ContainerRegistry }}
-          ContainerRegistryPW:  ${{ ContainerRegistryPW }}
           SnykOrganization: ${{ parameters.SnykOrganization }}
           SnykAllowIssues: ${{ eq(parameters.SnykAllowIssues, true) }}
           ProjectSLNFilePath: ${{ parameters.ProjectSLNFilePath }}

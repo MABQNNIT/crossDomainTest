@@ -48,7 +48,7 @@
             return array.Contains(value);
         }
 
-        public static DirectoryInfo FindParent(this DirectoryInfo directory, string name)
+        public static DirectoryInfo FindAncestor(this DirectoryInfo directory, string name)
         {
             var parent = directory.Parent;
             while (parent.Name != name)

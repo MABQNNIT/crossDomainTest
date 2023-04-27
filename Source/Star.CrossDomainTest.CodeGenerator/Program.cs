@@ -10,8 +10,8 @@ namespace Star.CrossDomainTest.CodeGenerator
     {
         static void Main(string[] args)
         {
-            var location = Assembly.GetExecutingAssembly().Location;
-            var root = new FileInfo(location).Directory!.FindParent("Source");
+            string location = Assembly.GetExecutingAssembly().Location;
+            DirectoryInfo root = new FileInfo(location).Directory!.FindAncestor("Source");
 
             string dllPath = Path.Combine(root.FullName, @"Star.CrossDomainTest.Tests\bin");
             string outputPath = Path.Combine(root.FullName, @"Star.CrossDomainTest.Infrastructure\Facades");

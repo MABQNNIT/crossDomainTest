@@ -14,17 +14,28 @@ namespace Star.CrossDomainTest.WebApp.Pages
         private MethodModel _currentModel = GetNullMethod();
         private List<BuilderActionModel> _actions = new List<BuilderActionModel>();
         private List<PersonaModel> _personas = new List<PersonaModel>();
+        private bool _loading = true;
 
         [Inject]
         public IJSRuntime JavaScriptExecutor { get; set; }
 
-        protected override async Task OnInitializedAsync()
+        protected override void OnInitialized()
         {
             var dataProvider = new DataProvider();
 
             _methods = dataProvider.GetMethodDefinitions().ToList();
             _methods.Insert(0, GetDefaultMethodDefinition());
             _personas = dataProvider.GetPersonas().ToList();
+        }
+
+        protected override async Task OnAfterRenderAsync(bool firstRender)
+        {
+            if (firstRender)
+            {
+                await Task.Run(() => EnvironmentLoader.Load());
+                _loading = false;
+                StateHasChanged();
+            }
         }
 
         private async Task Build()

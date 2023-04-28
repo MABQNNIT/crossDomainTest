@@ -2,66 +2,83 @@
 
 <PageTitle>Index</PageTitle>
 
-<div class="mb-5 mt-5">
-    <div class="row">
-        <div class="col-md-9">
-            <h1 class="pb-3">Build a person</h1>
-            <div class="list-group" id="actions">
-                @foreach (var action in _actions)
-                {
-                    <div class="list-group-item list-group-item-action">
-                        <div class="d-flex">
-                            <div>
-                                <strong>@action.Method.MethodName</strong>
-                            </div>
-                            <div class="ellipsis">
-                                <span style="padding-left:10px;" class="small text-muted ellipsis">@action.ArgumentString</span>
-                            </div>
-                            <div class="ms-auto text-end" style="min-width:70px;">
-                                <button class="btn btn-sm btn-outline-secondary" @onclick="@(x => SetCurrentAction(@action.Id))" data-bs-toggle="modal" data-bs-target="#editActionDialog"><i class="fas fa-cog"></i></button>
-                                <button class="btn btn-sm btn-outline-secondary" @onclick="@(x => RemoveAction(@action.Method.MethodId))"><i class="fas fa-trash"></i></button>
-                            </div>
-                        </div>
-                    </div>
-                }
-            </div>
-            <div class="mt-3">
-                <button class="btn btn-primary" @onclick="ShowModal" data-bs-toggle="modal" style="min-width:200px;" data-bs-target="#addActionDialog"><i class="fas fa-plus"></i> Add action</button>
-                <button class="btn btn-primary" @onclick="Build" style="min-width:200px;"><i class="fas fa-rocket"></i> Build</button>
-                <button class="btn btn-primary" @onclick="SavePersona" style="min-width:200px;"><i class="fas fa-download"></i> Save persona</button>
-            </div>
-        </div>
-        <div class="col-md-3">
-            <h3 class="pb-4">Personas</h3>
-            <div id="personas">
-                @foreach (var persona in _personas)
-                {
-                    <div class="card mb-4">
-                        <div class="card-body">
-                            <h5 class="card-title">@persona.Name</h5>
-                            <div class="pb-3">
-                                <div class="row pb-1">
-                                    <div class="col-sm-6">Cpr</div>
-                                    <div class="col-sm-6 text-end">@persona.Cpr</div>
-                                </div>
-                                <div class="row pb-1">
-                                    <div class="col-sm-6">Age</div>
-                                    <div class="col-sm-6 text-end">@persona.Age</div>
-                                </div>
-                            </div>
-                            <button class="btn btn-primary form-control" @onclick="@(x => ApplyPersona(@persona.Id))">Apply</button>
-                        </div>
-                    </div>
-                }
-            </div>
-            <div>
-                <InputFile id="selectedFile" OnChange="UploadPersona" style="display:none;"></InputFile>
-                <button type="button" class="btn btn-primary" value="Load persona" onclick="document.getElementById('selectedFile').click();"><i class="fas fa-upload"></i> Upload persona</button>
+@if (_loading)
+{
+    <div class="mb-5 mt-5">
+        <p>Starting containers</p>
+        <div class="m-auto mt-3">
+            <div class="loader">
+                <div class="loader-inner ball-pulse">
+                    <div class="bg-primary"></div>
+                    <div class="bg-primary"></div>
+                    <div class="bg-primary"></div>
+                </div>
             </div>
         </div>
     </div>
-</div>
-
+}
+else
+{
+    <div class="mb-5 mt-5">
+        <div class="row">
+            <div class="col-md-9">
+                <h1 class="pb-3">Build a person</h1>
+                <div class="list-group" id="actions">
+                    @foreach (var action in _actions)
+                    {
+                        <div class="list-group-item list-group-item-action">
+                            <div class="d-flex">
+                                <div>
+                                    <strong>@action.Method.MethodName</strong>
+                                </div>
+                                <div class="ellipsis">
+                                    <span style="padding-left:10px;" class="small text-muted ellipsis">@action.ArgumentString</span>
+                                </div>
+                                <div class="ms-auto text-end" style="min-width:70px;">
+                                    <button class="btn btn-sm btn-outline-secondary" @onclick="@(x => SetCurrentAction(@action.Id))" data-bs-toggle="modal" data-bs-target="#editActionDialog"><i class="fas fa-cog"></i></button>
+                                    <button class="btn btn-sm btn-outline-secondary" @onclick="@(x => RemoveAction(@action.Method.MethodId))"><i class="fas fa-trash"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div class="mt-3">
+                    <button class="btn btn-primary" @onclick="ShowModal" data-bs-toggle="modal" style="min-width:200px;" data-bs-target="#addActionDialog"><i class="fas fa-plus"></i> Add action</button>
+                    <button class="btn btn-primary" @onclick="Build" style="min-width:200px;"><i class="fas fa-rocket"></i> Build</button>
+                    <button class="btn btn-primary" @onclick="SavePersona" style="min-width:200px;"><i class="fas fa-download"></i> Save persona</button>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <h3 class="pb-4">Personas</h3>
+                <div id="personas">
+                    @foreach (var persona in _personas)
+                    {
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">@persona.Name</h5>
+                                <div class="pb-3">
+                                    <div class="row pb-1">
+                                        <div class="col-sm-6">Cpr</div>
+                                        <div class="col-sm-6 text-end">@persona.Cpr</div>
+                                    </div>
+                                    <div class="row pb-1">
+                                        <div class="col-sm-6">Age</div>
+                                        <div class="col-sm-6 text-end">@persona.Age</div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary form-control" @onclick="@(x => ApplyPersona(@persona.Id))">Apply</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+                <div>
+                    <InputFile id="selectedFile" OnChange="UploadPersona" style="display:none;"></InputFile>
+                    <button type="button" class="btn btn-primary" value="Load persona" onclick="document.getElementById('selectedFile').click();"><i class="fas fa-upload"></i> Upload persona</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
 
 <div class="modal fade" tabindex="-1" id="addActionDialog">
     <div class="modal-dialog modal-lg">

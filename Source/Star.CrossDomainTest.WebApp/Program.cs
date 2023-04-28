@@ -1,5 +1,5 @@
-using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Web;
+using Star.CrossDomainTest.Infrastructure;
+using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.WebApp.Data;
 
@@ -35,7 +35,7 @@ namespace Star.CrossDomainTest.WebApp
             app.MapBlazorHub();
             app.MapFallbackToPage("/_Host");
 
-            StartContainers();
+            //StartContainers();
 
             app.Run();
         }
@@ -43,12 +43,18 @@ namespace Star.CrossDomainTest.WebApp
         private static void StartContainers()
         {
             var environment = new ContainerEnvironmentBuilder()
+                .WithInit()
                 .WithProfileData()
                 .WithStagingDwh()
+                .WithRabbitMq()
                 .WithJobSearchDb()
+                .WithJobSearchWebApi()
+                .WithJobSearchEventReceiver()
                 .Build();
 
             environment.StartAll().GetAwaiter().GetResult();
+
+            new ProfileDataBuilder(Constants.GetProfileDataConnectionString(true)).Build(Constants.ModerniseringFunktionscertifikatFid);
         }
     }
 }

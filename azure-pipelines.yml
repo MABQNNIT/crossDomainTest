@@ -16,7 +16,6 @@ trigger:
 variables:
   - group: SIG
   - group: lib-service-connections
-  #- group: lib-service-connection-azurekeyvault
   - name: ProjectVersion
     value: "" 
 
@@ -30,7 +29,7 @@ resources:
 stages:
 - template: Pipeline/Stages/BuildTest.yml@Templates
   parameters:
-    Project: crossDomainTest #doesn't have to match repo
+    Project: crossDomainTest
     BuildCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
     IgnoreIntegrationTestFail: false
     ContainerRegistry: 'starplatform ACR'

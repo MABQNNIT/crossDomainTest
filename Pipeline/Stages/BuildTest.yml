@@ -43,10 +43,10 @@ stages:
       
       #All these steps/jobs are not core to the task
       
-      - template: ../../Steps/General/Scripts/ValidateVersioning.yml
-        parameters:
-          Project: ${{ parameters.Project }}l
+    #   - template: ../../Steps/General/Scripts/ValidateVersioning.yml
+    #     parameters:
+    #       Project: ${{ parameters.Project }}l
     
-    - template: ../../Jobs/General/Tools/SIG.yml
+    # - template: ../../Jobs/General/Tools/SIG.yml
 
     

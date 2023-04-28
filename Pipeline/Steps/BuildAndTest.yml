@@ -16,12 +16,18 @@ parameters:
 - name: ProjectSLNFilePath
   type: string
 
+resources:
+  repositories:
+  - repository: PipeLineTemplates
+    type: git
+    name: pipelineTemplate
+
 steps:
 - checkout: self
   fetchDepth: 0
-      
-- template: ../../Steps/General/Scripts/ProjectVersion.yml
-  #fix this ref
+  
+- template: Steps/General/Scripts/ProjectVersion.yml@PipeLineTemplates
+
 - task: NuGetAuthenticate@1
 
 - task: Docker@2

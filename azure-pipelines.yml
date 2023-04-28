@@ -25,6 +25,10 @@ resources:
     type: git
     name: crossDomainTest
     ref: pipeline
+  - repository: PipeLineTemplates
+    type: git
+    name: pipelineTemplate
+    
 
 stages:
 - template: Pipeline/Stages/BuildTest.yml@Templates

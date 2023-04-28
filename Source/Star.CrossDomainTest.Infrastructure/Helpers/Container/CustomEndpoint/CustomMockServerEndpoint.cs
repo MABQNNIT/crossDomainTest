@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Threading;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 
@@ -8,14 +9,14 @@ public abstract class CustomMockServerEndpoint : ICustomMockServerEndpoint
     public string ContainerName { get; }
     public int Port { get; }
     public string Key { get; }
-
     public virtual string ResponseExtension => ".json";
     public abstract string ServiceName { get; }
 
     protected CustomMockServerEndpoint(string containerName, string key)
     {
         ContainerName = containerName;
-        Port = _port++;
+        Interlocked.Increment(ref _port);
+        Port = _port;
         Key = key;
     }
 

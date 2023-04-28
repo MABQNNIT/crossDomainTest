@@ -34,7 +34,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             executor._containerEnvironment = environmentBuilder.Build();
             await executor._containerEnvironment.StartAll();
             executor.TestPerson = await builder.Build();
-            
+
             new ProfileDataBuilder(Constants.GetProfileDataConnectionString(true)).Build(Constants.ModerniseringFunktionscertifikatFid);
             return executor;
         }
@@ -46,6 +46,9 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             services.AddCrossSiteTestFramework();
             services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
             services.AddSingleton<EventHandlerManager>();
+            services.AddTransient<IJobSearchDefaultDataProvider, JobSearchDefaultDataProvider>();
+            services.AddTransient<IJobSearchEndpointProvider, JobSearchEndpointProvider>();
+
             return services.BuildServiceProvider();
         }
 

@@ -22,7 +22,7 @@ namespace Star.CrossDomainTest.Tests
         [Test]
         public async Task Test3()
         {
-            await new ContainerEnvironmentBuilder()
+            await ContainerEnvironmentBuilder.Create()
                 .WithRabbitMq()
                 .WithStagingDwh()
                 .WithEksterneDataEventPublisher(new BorgerstamdataOpdateretEventV2BatchJob(Mock.Of<ICorrelationIdCollector>()), Guid.NewGuid())
@@ -33,7 +33,7 @@ namespace Star.CrossDomainTest.Tests
         [Test]
         public async Task StartJobSearchDb()
         {
-            await new ContainerEnvironmentBuilder()
+            await ContainerEnvironmentBuilder.Create()
                 .WithJobSearchDb()
                 .Build()
                 .StartAll();
@@ -42,7 +42,7 @@ namespace Star.CrossDomainTest.Tests
         [Test]
         public async Task StartJobSearchEventReceiver()
         {
-            await new ContainerEnvironmentBuilder()
+            await ContainerEnvironmentBuilder.Create()
                 .WithJobSearchDb()
                 .WithRabbitMq()
                 .WithJobSearchEventReceiver()
@@ -94,7 +94,7 @@ namespace Star.CrossDomainTest.Tests
             var dawa = new DawaMockServerEndpoint("section1_simple");
             var ankiro = new AnkiroMockServerEndpoint("section1_simple");
 
-            ContainerEnvironmentBuilder environment = new ContainerEnvironmentBuilder()
+            ContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.Create()
                 .WithJobSearchDb()
                 .WithProfileData()
                 .WithJobSearchWebApi(dawa, ankiro)
@@ -156,8 +156,7 @@ namespace Star.CrossDomainTest.Tests
 
         private ContainerEnvironmentBuilder GetDefaultEnvironment()
         {
-            return new ContainerEnvironmentBuilder()
-                .WithInit()
+            return ContainerEnvironmentBuilder.Create()
                 .WithProfileData()
                 .WithStagingDwh()
                 .WithRabbitMq()

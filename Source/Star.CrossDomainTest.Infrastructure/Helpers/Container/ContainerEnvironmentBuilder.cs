@@ -15,6 +15,16 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public class ContainerEnvironmentBuilder
 {
+    private ContainerEnvironmentBuilder()
+    {
+        
+    }
+
+    public static ContainerEnvironmentBuilder Create()
+    {
+        return new ContainerEnvironmentBuilder().WithInit();
+    }
+
     private const bool IsLocalHost = false;
     public static string GetRandomSuffix() => Guid.NewGuid().ToString("D").Substring(0, 6);
     public const string
@@ -36,7 +46,7 @@ public class ContainerEnvironmentBuilder
     {
         return WithDatabase("starplatform.azurecr.io/profiledata-db:1", ProfileDataDb, 1434);
     }
-    public ContainerEnvironmentBuilder WithInit()
+    private ContainerEnvironmentBuilder WithInit()
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/initcontainer:temp3")
@@ -229,7 +239,7 @@ public class ContainerEnvironmentBuilder
             .WithImage("wiremock/wiremock:2.32.0-alpine")
             .WithName(endpoint.ContainerName)
             .WithPortBinding(endpoint.Port, 8080)
-            .WithExposedPort(8080)
+            //.WithExposedPort(endpoint.Port)
             //.WithExposedPort(8443)
             //.WithCommand("--https-port", "8443")
             .WithBindMount(mappingFile, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)

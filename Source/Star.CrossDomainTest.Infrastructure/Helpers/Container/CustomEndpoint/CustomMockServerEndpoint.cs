@@ -14,12 +14,12 @@ public abstract class CustomMockServerEndpoint : ICustomMockServerEndpoint
 
     protected CustomMockServerEndpoint(string containerName, string key)
     {
-        ContainerName = containerName;
+        ContainerName = containerName.ToLower();
         Interlocked.Increment(ref _port);
         Port = _port;
         Key = key;
     }
 
-    public Uri ToDockerHttpEndpoint() => new($"http://{ContainerName}:{Port}");
-    public Uri ToLocalHttpEndpoint() => new($"http://localhost:{Port}");
+    public string ToDockerHttpEndpoint() => new($"http://{ContainerName}:{Port}/");
+    public string ToLocalHttpEndpoint() => new($"http://localhost:{Port}/");
 }

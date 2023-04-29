@@ -9,6 +9,6 @@ public interface ICustomMockServerEndpoint
     string Key { get; }
     string ResponseExtension { get; }
     string ServiceName { get; }
-    Uri ToDockerHttpEndpoint();
-    Uri ToLocalHttpEndpoint();
+    string ToDockerHttpEndpoint();
+    string ToLocalHttpEndpoint();
 }

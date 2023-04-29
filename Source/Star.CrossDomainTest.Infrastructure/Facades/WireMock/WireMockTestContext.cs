@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 
-public class WireMockTestContext 
+public class WireMockTestContext
 {
     private readonly IHttpClientFactory _factory;
     private readonly ICustomMockServerEndpoint _endpoint;
@@ -22,7 +22,7 @@ public class WireMockTestContext
     public async Task Verify(Action<ApiResponse> action)
     {
         var httpClient = _factory.CreateClient();
-        httpClient.BaseAddress = _endpoint.ToLocalHttpEndpoint();
+        httpClient.BaseAddress = new Uri(_endpoint.ToLocalHttpEndpoint());
 
         ApiResponse response = (await httpClient.GetFromJsonAsync<ApiResponse>("__admin/requests"))!;
         action(response);
@@ -31,7 +31,7 @@ public class WireMockTestContext
     public async Task DeleteRequestLog()
     {
         var httpClient = _factory.CreateClient();
-        httpClient.BaseAddress = _endpoint.ToLocalHttpEndpoint();
+        httpClient.BaseAddress = new Uri(_endpoint.ToLocalHttpEndpoint());
 
         var response = await httpClient.DeleteAsync("__admin/requests");
         response.EnsureSuccessStatusCode();

@@ -1,5 +1,4 @@
-﻿using System;
-using System.Runtime.CompilerServices;
+﻿using System.Runtime.CompilerServices;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 
@@ -13,5 +12,5 @@ public class AnkiroMockServerEndpoint : CustomMockServerEndpoint
 
     public override string ServiceName => "Ankiro";
 
-    public Uri GetEndpoint() => new($"{ToDockerHttpEndpoint()}Services/ManagementWebService.svc");
+    public string GetEndpoint() => new($"{ToDockerHttpEndpoint()}Services/ManagementWebService.svc");
 }

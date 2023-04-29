@@ -9,5 +9,5 @@ public class DawaMockServerEndpoint : CustomMockServerEndpoint
     {
     }
     public override string ServiceName => "Dawa";
-    public Uri GetEndpoint() => new($"{ToDockerHttpEndpoint()}postnumre?landpostnumre");
+    public string GetEndpoint() => new($"{ToDockerHttpEndpoint()}postnumre?landpostnumre");
 }

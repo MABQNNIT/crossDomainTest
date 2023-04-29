@@ -1,0 +1,18 @@
+﻿using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.Foundation.Framework.Security;
+using System;
+using System.CodeDom.Compiler;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
+{
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
+    public partial class CvPresentationFacades
+    {
+        public CvPresentationFacades(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        {
+            V1 = new CvPresentationV1Facade(testPerson, securityContext, serviceProvider);
+        }
+
+        public CvPresentationV1Facade V1 { get; }
+    }
+}

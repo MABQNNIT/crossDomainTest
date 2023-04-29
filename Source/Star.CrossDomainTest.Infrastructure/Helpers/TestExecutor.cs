@@ -55,6 +55,9 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             services.AddCrossSiteTestFramework();
             services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
             services.AddSingleton<EventHandlerManager>();
+            services.AddTransient<IJobSearchDefaultDataProvider, JobSearchDefaultDataProvider>();
+            services.AddTransient<IJobSearchEndpointProvider, JobSearchEndpointProvider>();
+
             services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
             return services.BuildServiceProvider();
         }

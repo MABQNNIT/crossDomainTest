@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-[DebuggerDisplay("{container.Name}")]
+[DebuggerDisplay("{Container.Name}")]
 public class ContainerDefinition
 {
     public ContainerDefinition(IContainer container, Func<IContainer, Task>? onCreated = null)

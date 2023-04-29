@@ -1,0 +1,115 @@
+﻿#nullable enable
+using Microsoft.Extensions.DependencyInjection;
+using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.Foundation.Framework.Security;
+using Star.Taxonomy.Esco.Services.ClientApi.Shared;
+using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
+using System;
+using System.Collections.Generic;
+using System.Net.Http;
+using System.Threading.Tasks;
+using System.CodeDom.Compiler;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy
+{
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
+    public partial class EscoStarV2Facade : ServiceFacadeBase<EscoStarClient>
+    {
+        private readonly ITaxonomyDefaultDataProvider _defaultDataProvider;
+        private readonly ITaxonomyEndpointProvider _endpointProvider;
+
+        public EscoStarV2Facade(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        {
+            _defaultDataProvider = serviceProvider.GetRequiredService<ITaxonomyDefaultDataProvider>();
+            _endpointProvider = serviceProvider.GetRequiredService<ITaxonomyEndpointProvider>();
+        }
+
+        public async Task<GetOccupationResponseDto> GetOccupation(string conceptUri)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetOccupationAsync(conceptUri, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetOccupationsResponseDto> GetOccupations()
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetOccupationsAsync(activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task UpdateAlias(UpdateAliasRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateAliasAsync(activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateAlias(Action<UpdateAliasRequestDtoWrapper>? action = null)
+        {
+            UpdateAliasRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateAliasInEscoStarV2Facade();
+            action?.Invoke(input);
+            UpdateAliasRequestDto body = input.Build();
+
+            await UpdateAlias(body);
+        }
+
+        public class UpdateAliasRequestDtoWrapper
+        {
+             public UpdateAliasDto Alias { get; set; }
+
+             public UpdateAliasRequestDto Build()
+             {
+                 return new UpdateAliasRequestDto(Alias);
+             }
+        }
+
+        public async Task UpdateOccupation(UpdateOccupationRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateOccupationAsync(activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateOccupation(Action<UpdateOccupationRequestDtoWrapper>? action = null)
+        {
+            UpdateOccupationRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateOccupationInEscoStarV2Facade();
+            action?.Invoke(input);
+            UpdateOccupationRequestDto body = input.Build();
+
+            await UpdateOccupation(body);
+        }
+
+        public class UpdateOccupationRequestDtoWrapper
+        {
+             public UpdateOccupationDto Occupation { get; set; }
+
+             public UpdateOccupationRequestDto Build()
+             {
+                 return new UpdateOccupationRequestDto(Occupation);
+             }
+        }
+
+        protected override EscoStarClient GetServiceClient(HttpClient httpClient) => new EscoStarClient(httpClient);
+
+        protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
+
+        private static ActiveOrganisationDto CreateActiveOrganisation(ISecurityContext securityContext)
+        {
+            return new ActiveOrganisationDto(securityContext.ImpersonatedAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.ImpersonatedAuthority.OrganisationType);
+        }
+
+        private static RequestUserMetadataDto CreateRequestUserMetadata(ISecurityContext securityContext)
+        {
+            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.CallingAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.CallingAuthority.OrganisationType);
+            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Caller.CallerType, securityContext.Caller.Email, securityContext.Caller.Identifier, securityContext.Caller.FullName);
+            return new RequestUserMetadataDto(DateTime.Now, requestOrganisationStructure, requestUserStructure);
+        }
+    }
+}

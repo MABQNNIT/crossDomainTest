@@ -6,10 +6,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="local-ca.crt" />
     <EmbeddedResource Include="local.pfx" />
     <EmbeddedResource Include="Modernisering funktionscertifikat.pfx" />
-    <EmbeddedResource Include="stardfdg-ca.crt" />
   </ItemGroup>
 
   <ItemGroup>
@@ -21,11 +19,6 @@
     <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2023.3.0.2" />
     <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2023.2.0.51" />
     <PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2023.3.0.1" />
-    <PackageReference Include="System.ServiceModel.Duplex" Version="4.10.2" />
-    <PackageReference Include="System.ServiceModel.Federation" Version="4.10.2" />
-    <PackageReference Include="System.ServiceModel.Http" Version="4.10.2" />
-    <PackageReference Include="System.ServiceModel.NetTcp" Version="4.10.2" />
-    <PackageReference Include="System.ServiceModel.Security" Version="4.10.2" />
     <PackageReference Include="Star.JobSearch.ClientApi" Version="2023.2.0.51" />
     <PackageReference Include="TestContainers" Version="3.0.0" />
   </ItemGroup>

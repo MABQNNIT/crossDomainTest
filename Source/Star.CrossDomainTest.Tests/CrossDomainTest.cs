@@ -103,7 +103,7 @@ namespace Star.CrossDomainTest.Tests
 
             using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
-                await executor.InJobSearch().AsCitizen().Call(x => x.V1.CvSoege.FritekstsoegningAsync());
+                await executor.InJobSearch().AsCitizen().Call(x => x.CvSoege.V1.Fritekstsoegning());
                 await executor.InCustomMockServer(dawa).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
                 await executor.InCustomMockServer(ankiro).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
             }
@@ -157,7 +157,6 @@ namespace Star.CrossDomainTest.Tests
         private ContainerEnvironmentBuilder GetDefaultEnvironment()
         {
             return new ContainerEnvironmentBuilder()
-                //.InitCaCertificates()
                 .WithInit()
                 .WithProfileData()
                 .WithStagingDwh()

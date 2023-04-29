@@ -18,8 +18,9 @@ public class ContainerEnvironmentBuilder
     private const bool IsLocalHost = false;
     public static string GetRandomSuffix() => Guid.NewGuid().ToString("D").Substring(0, 6);
     public const string
-        JobSearchDb = "jobsearch-db",
-        ProfileDataDb = "profiledata-db";
+        JobSearchDb = "jobsearch-db.star.localhost",
+        ProfileDataDb = "profiledata-db.star.localhost",
+    JobSearchWebApi = "jobsearch-webapi.star.localhost";
 
     private static readonly INetwork Network = new NetworkBuilder()
             .WithDriver(NetworkDriver.Bridge)
@@ -33,7 +34,7 @@ public class ContainerEnvironmentBuilder
 
     public ContainerEnvironmentBuilder WithProfileData()
     {
-        return WithDatabase("starplatform.azurecr.io/profiledata-db:1", "profiledata-db.star.localhost", 1434);
+        return WithDatabase("starplatform.azurecr.io/profiledata-db:1", ProfileDataDb, 1434);
     }
     public ContainerEnvironmentBuilder WithInit()
     {
@@ -54,14 +55,14 @@ public class ContainerEnvironmentBuilder
     #region JobSearch
     public ContainerEnvironmentBuilder WithJobSearchDb()
     {
-        return WithDatabase("starplatform.azurecr.io/jobsearch-db:1", "jobsearch-db.star.localhost", 1435);
+        return WithDatabase("starplatform.azurecr.io/jobsearch-db:1", JobSearchDb, 1435);
     }
 
     public ContainerEnvironmentBuilder WithJobSearchWebApi(DawaMockServerEndpoint? dawa = null, AnkiroMockServerEndpoint? ankiro = null)
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/jobsearch-webapi:latest-stable")
-            .WithName("jobsearch-webapi.star.localhost")
+            .WithName(JobSearchWebApi)
             .WithCleanUp(true)
             .WithNetwork(Network)
             .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
@@ -85,7 +86,6 @@ public class ContainerEnvironmentBuilder
 
         return this;
     }
-
     public ContainerEnvironmentBuilder WithJobSearchEventReceiver()
     {
         var container = new ContainerBuilder()

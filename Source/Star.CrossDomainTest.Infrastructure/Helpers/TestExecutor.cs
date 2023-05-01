@@ -6,6 +6,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.CrossDomainTestFramework;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers
@@ -14,6 +15,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
     {
         public ITestPerson TestPerson { get; private set; }
         public IServiceProvider ServiceProvider { get; }
+        public Exception? Exception { get; set; }
+
         private ContainerEnvironment? _containerEnvironment;
 
         private readonly EventReceiverExecutedInterceptor _eventReceiverExecutedInterceptor;
@@ -70,6 +73,60 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
         {
             ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
             return new EksterneDataTestContext(TestPerson, new EksterneDataBatchJobFacade(correlationIdCollector), ServiceProvider);
+        }
+        public async Task WaitForRabbitMqToGetEvent(double timeoutInMilliseconds)
+        {
+            var RabbitMqContainer = _containerEnvironment?._containers
+                .SingleOrDefault(x => x.Container.Name == "/myrabbitMq.star.localhost")
+                ?.Container;
+
+            var (stdout, _) = await RabbitMqContainer.GetLogsAsync(timestampsEnabled: false)
+                .ConfigureAwait(false);
+            DateTime expiryTime = DateTime.Now.AddMilliseconds(timeoutInMilliseconds);
+            while (!stdout.Contains("closing AMQP connection"))
+            {
+                if (Exception != null)
+                {
+                    throw Exception;
+                }
+
+                if (DateTime.Now > expiryTime)
+                {
+                    string message = $"RabbitMq did not pickup an event within the specificed timeout of: {timeoutInMilliseconds} milliseconds";
+                    throw new TimeoutException(message);
+                }
+
+                await Task.Delay(100);
+                (stdout, _) = await RabbitMqContainer.GetLogsAsync(timestampsEnabled: false)
+                    .ConfigureAwait(false);
+            }
+        }
+        public async Task WaitForJobSearchEventReceiverConsumeEvent(double timeoutInMilliseconds)
+        {
+            var JobSearchEventReceiverContainer = _containerEnvironment?._containers
+                .SingleOrDefault(x => x.Container.Name == "/jobsearch-eksternedata-eventreceiver.star.localhost")
+                ?.Container;
+
+            var (stdout, _) = await JobSearchEventReceiverContainer.GetLogsAsync(timestampsEnabled: false)
+                .ConfigureAwait(false);
+            DateTime expiryTime = DateTime.Now.AddMilliseconds(timeoutInMilliseconds);
+            while (!stdout.Contains("Finish consuming"))
+            {
+                if (Exception != null)
+                {
+                    throw Exception;
+                }
+
+                if (DateTime.Now > expiryTime)
+                {
+                    string message = $"JobSearch Eventreceiver did not receive an event within the specificed timeout of: {timeoutInMilliseconds} milliseconds";
+                    throw new TimeoutException(message);
+                }
+
+                await Task.Delay(100);
+                (stdout, _) = await JobSearchEventReceiverContainer.GetLogsAsync(timestampsEnabled: false)
+                    .ConfigureAwait(false);
+            }
         }
     }
 }

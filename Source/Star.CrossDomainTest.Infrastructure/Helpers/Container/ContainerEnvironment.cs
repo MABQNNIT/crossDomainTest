@@ -10,7 +10,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public class ContainerEnvironment : IDisposable
 {
-    private readonly ICollection<ContainerDefinition> _containers;
+    public readonly ICollection<ContainerDefinition> _containers;
     private readonly INetwork _network;
     private readonly IVolume _sslTrustStore;
 

@@ -239,7 +239,7 @@ public class ContainerEnvironmentBuilder
             .WithImage("wiremock/wiremock:2.32.0-alpine")
             .WithName(endpoint.ContainerName)
             .WithPortBinding(endpoint.Port, 8080)
-            //.WithExposedPort(endpoint.Port)
+            .WithExposedPort(endpoint.Port)
             //.WithExposedPort(8443)
             //.WithCommand("--https-port", "8443")
             .WithBindMount(mappingFile, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)

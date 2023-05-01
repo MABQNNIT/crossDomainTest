@@ -1,3 +1,10 @@
+resources:
+  repositories:
+  - repository: PipeLineTemplates
+    type: git
+    name: pipelineTemplate
+    ref: main    
+
 parameters:
 - name: Project
   type: string
@@ -15,13 +22,6 @@ parameters:
   default: false
 - name: ProjectSLNFilePath
   type: string
-
-resources:
-  repositories:
-  - repository: PipeLineTemplates
-    type: git
-    name: pipelineTemplate
-    ref: main    
 
 steps:
 - checkout: self

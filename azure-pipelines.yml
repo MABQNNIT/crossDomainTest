@@ -28,7 +28,7 @@ resources:
   - repository: PipeLineTemplates
     type: git
     name: pipelineTemplate
-    
+    ref: main    
 
 stages:
 - template: Pipeline/Stages/BuildTest.yml@Templates

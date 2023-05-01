@@ -24,11 +24,11 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
         public async Task InvokeEventHandler(StarApplication publisher, StarApplication subscriber)
         {
             Key key = new Key(publisher, subscriber);
-            if (_eventHandlers.ContainsKey(key))
+            if (_eventHandlers.TryGetValue(key, out var handler))
             {
                 try
                 {
-                    await _eventHandlers[key].Invoke();
+                    await handler.Invoke();
                     _unhandledEvents.RemoveFirst(x => x.Equals(key));
                 }
                 catch (Exception ex)

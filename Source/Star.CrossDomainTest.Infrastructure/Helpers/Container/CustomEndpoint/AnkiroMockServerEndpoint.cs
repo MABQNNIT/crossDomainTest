@@ -4,7 +4,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 
 public class AnkiroMockServerEndpoint : CustomMockServerEndpoint
 {
-    public AnkiroMockServerEndpoint(string key, [CallerMemberName] string callerName = "") : base("Ankiro_" + callerName, key)
+    public AnkiroMockServerEndpoint(string key, [CallerMemberName] string callerName = "") : base("ankiro-" + callerName, key)
     {
     }
 

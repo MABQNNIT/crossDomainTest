@@ -5,14 +5,13 @@ using Star.CrossDomainTest.Infrastructure;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.Foundation.Framework.Security;
 using Star.JobSearch.ClientApi.V2.Cv;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 using System;
 using System.Threading.Tasks;
-using FluentAssertions;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests

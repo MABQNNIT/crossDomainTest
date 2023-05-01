@@ -23,7 +23,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
             Guid correlationId = Guid.NewGuid();
             _correlationIdCollector.AddCorrelationId(correlationId);
 
-            var result = await ContainerEnvironmentBuilder.Create()
+            var result = await ContainerEnvironmentBuilder.Create(includeInit: false)
                 .WithEksterneDataEventPublisher(this, correlationId)
                 .Build()
                 .Execute();

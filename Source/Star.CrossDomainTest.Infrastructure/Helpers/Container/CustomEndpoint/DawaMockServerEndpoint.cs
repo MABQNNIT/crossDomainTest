@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 
 public class DawaMockServerEndpoint : CustomMockServerEndpoint
 {
-    public DawaMockServerEndpoint(string key, [CallerMemberName] string callerName = "") : base("Dawa_" + callerName, key)
+    public DawaMockServerEndpoint(string key, [CallerMemberName] string callerName = "") : base("dawa-" + callerName, key)
     {
     }
     public override string ServiceName => "Dawa";

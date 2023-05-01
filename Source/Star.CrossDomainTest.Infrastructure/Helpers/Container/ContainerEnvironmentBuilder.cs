@@ -3,13 +3,12 @@ using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
 using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
-using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 using System.IO;
 using System.Linq;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
+using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
@@ -17,28 +16,29 @@ public class ContainerEnvironmentBuilder
 {
     private ContainerEnvironmentBuilder()
     {
-        
     }
 
-    public static ContainerEnvironmentBuilder Create()
+    public static ContainerEnvironmentBuilder Create(bool includeInit = true)
     {
-        return new ContainerEnvironmentBuilder().WithInit();
+        return includeInit ? new ContainerEnvironmentBuilder().WithInit() : new ContainerEnvironmentBuilder();
     }
 
     private const bool IsLocalHost = false;
     public static string GetRandomSuffix() => Guid.NewGuid().ToString("D").Substring(0, 6);
+
     public const string
         JobSearchDb = "jobsearch-db.star.localhost",
         ProfileDataDb = "profiledata-db.star.localhost",
-    JobSearchWebApi = "jobsearch-webapi.star.localhost";
+        JobSearchWebApi = "jobsearch-webapi.star.localhost";
 
     private static readonly INetwork Network = new NetworkBuilder()
-            .WithDriver(NetworkDriver.Bridge)
-            .WithName("cross-domain-test-network-" + GetRandomSuffix())
-            .Build();
-    private static readonly IVolume SSLTrustStore = new VolumeBuilder()
-            .WithName("cross-domain-test-SSL-Trust-Store-" + Guid.NewGuid().ToString("D").Substring(0, 6))
-            .Build();
+        .WithDriver(NetworkDriver.Bridge)
+        .WithName("cross-domain-test-network-" + GetRandomSuffix())
+        .Build();
+
+    private static readonly IVolume SslTrustStore = new VolumeBuilder()
+        .WithName("cross-domain-test-SSL-Trust-Store-" + GetRandomSuffix())
+        .Build();
 
     private readonly List<ContainerDefinition> _containers = new();
 
@@ -53,7 +53,7 @@ public class ContainerEnvironmentBuilder
             .WithName("init-container")
             .WithCleanUp(true)
             .WithNetwork(Network)
-            .WithVolumeMount(SSLTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
+            .WithVolumeMount(SslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
             .Build();
         _containers.Add(new ContainerDefinition(container));
 
@@ -90,7 +90,7 @@ public class ContainerEnvironmentBuilder
             .WithPortBinding(5010, 443)
             .WithExposedPort(5010)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
-            .WithVolumeMount(SSLTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .WithVolumeMount(SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
         _containers.Add(new ContainerDefinition(container));
 
@@ -140,7 +140,7 @@ public class ContainerEnvironmentBuilder
             .WithPortBinding(5020, 443)
             .WithExposedPort(5020)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
-            .WithVolumeMount(SSLTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .WithVolumeMount(SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
         _containers.Add(new ContainerDefinition(container));
 
@@ -199,7 +199,7 @@ public class ContainerEnvironmentBuilder
             .WithPortBinding(port, 1433)
             .WithExposedPort(port)
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new SqlServerWaitStrategy()))
-            .WithVolumeMount(SSLTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .WithVolumeMount(SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
         _containers.Add(new ContainerDefinition(container));
         return this;
@@ -252,17 +252,6 @@ public class ContainerEnvironmentBuilder
 
     public ContainerEnvironment Build()
     {
-        return new ContainerEnvironment(_containers, Network, SSLTrustStore);
-    }
-
-    private static async Task InstallCertificates(IContainer container)
-    {
-        await container.CopyFileAsync("/usr/local/share/ca-certificates/local-ca.crt", GetLocalCaCertificate()).ConfigureAwait(false);
-        await container.CopyFileAsync("/usr/local/share/ca-certificates/stardfdg-ca.crt", GetStarDfdgCaCertificate()).ConfigureAwait(false);
-        Console.WriteLine("CA-certificates copied into user store");
-        List<string> updateCaCert = new List<string> { "apk update", "apk add ca-certificates", "apk add --no-cache icu-libs" }; //"rm -rf /var/cache/apk/*"
-        await container.ExecAsync(updateCaCert).ConfigureAwait(false);
-        await container.ExecAsync(new List<string> { "update-ca-certificates" }).ConfigureAwait(false);
-        Console.WriteLine("CA-certificates updated");
+        return new ContainerEnvironment(_containers, Network, SslTrustStore);
     }
 }

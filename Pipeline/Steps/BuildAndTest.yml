@@ -16,6 +16,13 @@ parameters:
 - name: ProjectSLNFilePath
   type: string
 
+resources:
+  repositories:
+  - repository: PipeLineTemplates
+    type: git
+    name: pipelineTemplate
+    ref: main    
+
 steps:
 - checkout: self
   fetchDepth: 0

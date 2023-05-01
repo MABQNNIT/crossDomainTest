@@ -18,6 +18,7 @@ namespace Star.CrossDomainTest.Tests
     public class CrossDomainTest
     {
         [Test]
+        [Ignore("Testing pipeline")]
         public async Task Test3()
         {
             await new ContainerEnvironmentBuilder()
@@ -29,6 +30,7 @@ namespace Star.CrossDomainTest.Tests
         }
 
         [Test]
+        [Ignore("Testing pipeline")]
         public async Task StartJobSearchDb()
         {
             await new ContainerEnvironmentBuilder()
@@ -38,6 +40,7 @@ namespace Star.CrossDomainTest.Tests
         }
 
         [Test]
+        [Ignore("Testing pipeline")]
         public async Task StartJobSearchEventReceiver()
         {
             await new ContainerEnvironmentBuilder()

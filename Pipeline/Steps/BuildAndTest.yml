@@ -20,7 +20,7 @@ steps:
 - checkout: self
   fetchDepth: 0
   
-- template: ../Scripts/ProjectVersion.yml
+- template: ../../Pipeline/Steps/Scripts/ProjectVersion.yml
 
 - task: NuGetAuthenticate@1
 

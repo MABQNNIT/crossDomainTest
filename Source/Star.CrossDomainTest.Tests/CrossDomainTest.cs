@@ -12,6 +12,7 @@ using System;
 using System.Threading.Tasks;
 using FluentAssertions;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
+using System.Threading;
 
 namespace Star.CrossDomainTest.Tests
 {
@@ -66,6 +67,14 @@ namespace Star.CrossDomainTest.Tests
 
             using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
+                // 3. Afvent eventhåndtering
+                //executor.InJobSearch().OnEventHandledFrom(StarApplication.EksterneData, async () =>
+                //{
+                //    // 4. Hent CV igen og verificér at adresse er opdateret
+                //    GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.V2.Cv.GetCv());
+                //    VerifyAddress(cvAfterUpdate, "Gærtorvet", "1", "1799", "København");
+                //});
+
                 // 1. Hent borgers CV og verificér korrekt adresse
                 GetCvResponseDto cv = await executor.InJobSearch().AsJobCenter().Call(x => x.V2.Cv.GetCv());
 
@@ -75,13 +84,10 @@ namespace Star.CrossDomainTest.Tests
                 await executor.InEksterneData().ExecuteSql((db, testPerson) => InsertAddresseOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
                 await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
-                // 3. Afvent eventhåndtering
-                executor.InJobSearch().OnEventHandledFrom(StarApplication.EksterneData, async () =>
-                {
-                    // 4. Hent CV igen og verificér at adresse er opdateret
-                    GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.V2.Cv.GetCv());
-                    VerifyAddress(cvAfterUpdate, "Gærtorvet", "1", "1799", "København");
-                });
+                Thread.Sleep(5000);
+
+                GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.V2.Cv.GetCv());
+                VerifyAddress(cvAfterUpdate, "Gærtorvet", "1", "1799", "København");
             }
         }
 

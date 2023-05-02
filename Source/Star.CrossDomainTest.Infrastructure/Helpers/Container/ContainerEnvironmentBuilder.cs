@@ -82,8 +82,8 @@ public class ContainerEnvironmentBuilder
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
             .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetJobSearchUserConnectionString(false))
-            .WithEnvironment("CrossDomainTest_Enabled", "true")
-            .WithEnvironment("CrossDomainTest_TestExecutorWebHost", Constants.CallbackUrl)
+            //.WithEnvironment("CrossDomainTest_Enabled", "true")
+            //.WithEnvironment("CrossDomainTest_TestExecutorWebHost", Constants.CallbackUrl)
             .Build();
         _containers.Add(new ContainerDefinition(container));
 
@@ -133,8 +133,8 @@ public class ContainerEnvironmentBuilder
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
             .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetEksternKommunikationUserConnectionString(false))
-            .WithEnvironment("CrossDomainTest_Enabled", "true")
-            .WithEnvironment("CrossDomainTest_TestExecutorWebHost", Constants.CallbackUrl)
+            //.WithEnvironment("CrossDomainTest_Enabled", "true")
+            //.WithEnvironment("CrossDomainTest_TestExecutorWebHost", Constants.CallbackUrl)
             .Build();
         _containers.Add(new ContainerDefinition(container));
 

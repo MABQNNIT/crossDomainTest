@@ -24,7 +24,8 @@ public class ContainerEnvironmentBuilder
     }
 
     private const bool IsLocalHost = false;
-    public static string GetRandomSuffix() => Guid.NewGuid().ToString("D").Substring(0, 6);
+    private const bool DoCleanUp = true;
+    private static string GetRandomSuffix() => Guid.NewGuid().ToString("D").Substring(0, 6);
 
     public const string
         JobSearchDb = "jobsearch-db.star.localhost",
@@ -50,8 +51,8 @@ public class ContainerEnvironmentBuilder
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/initcontainer:temp3")
-            .WithName("init-container")
-            .WithCleanUp(true)
+            .WithName("init-container-" + GetRandomSuffix())
+            .WithCleanUp(DoCleanUp)
             .WithNetwork(Network)
             .WithVolumeMount(SslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
             .Build();
@@ -68,12 +69,16 @@ public class ContainerEnvironmentBuilder
         return WithDatabase("starplatform.azurecr.io/jobsearch-db:1", JobSearchDb, 1435);
     }
 
-    public ContainerEnvironmentBuilder WithJobSearchWebApi(DawaMockServerEndpoint? dawa = null, AnkiroMockServerEndpoint? ankiro = null)
+    public ContainerEnvironmentBuilder WithJobSearchWebApi(
+        DawaMockServerEndpoint? dawa = null, 
+        AnkiroManagementMockServerEndpoint? ankiroManagement = null, 
+        AnkiroSearchMockServerEndpoint? ankiroSearch = null)
     {
         var container = new ContainerBuilder()
-            .WithImage("starplatform.azurecr.io/jobsearch-webapi:latest-stable")
+            //.WithImage("starplatform.azurecr.io/jobsearch-webapi:latest-stable")
+            .WithImage("jobsearch-webapi")
             .WithName(JobSearchWebApi)
-            .WithCleanUp(true)
+            .WithCleanUp(DoCleanUp)
             .WithNetwork(Network)
             .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
             .WithEnvironment("DOTNET_ENVIRONMENT", "Development")
@@ -86,7 +91,8 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
             .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", dawa?.GetEndpoint())
-            .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress", ankiro?.GetEndpoint() )
+            .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress", ankiroManagement?.GetEndpoint())
+            .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress", ankiroSearch?.GetEndpoint())
             .WithPortBinding(5010, 443)
             .WithExposedPort(5010)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
@@ -101,7 +107,7 @@ public class ContainerEnvironmentBuilder
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/jobsearch-eksternedata-eventreceiver:latest-stable")
             .WithName("jobsearch-eksternedata-eventreceiver.star.localhost")
-            .WithCleanUp(true)
+            .WithCleanUp(DoCleanUp)
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
             .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetJobSearchUserConnectionString(IsLocalHost))
@@ -123,7 +129,7 @@ public class ContainerEnvironmentBuilder
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternkommunikation-webapi")
             .WithName("eksternkommunikation-webapi.star.localhost")
-            .WithCleanUp(true)
+            .WithCleanUp(DoCleanUp)
             .WithNetwork(Network)
             .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
             .WithEnvironment("DOTNET_ENVIRONMENT", "Development")
@@ -150,7 +156,7 @@ public class ContainerEnvironmentBuilder
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternkommunikation-eventreceiver")
             .WithName("eksternkommunikation-eventreceiver.star.localhost")
-            .WithCleanUp(true)
+            .WithCleanUp(DoCleanUp)
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
             .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetEksternKommunikationUserConnectionString(IsLocalHost))
@@ -167,7 +173,7 @@ public class ContainerEnvironmentBuilder
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternedata-eventpublisher:latest-stable")
             .WithName("eksternedata-eventpublisher.star.localhost")
-            .WithCleanUp(true)
+            .WithCleanUp(DoCleanUp)
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
             .WithEnvironment("BiStaging", Constants.GetStagingDwhConnectionString(IsLocalHost))
@@ -185,13 +191,13 @@ public class ContainerEnvironmentBuilder
     }
     #endregion
 
-    private ContainerEnvironmentBuilder WithDatabase(string imageName, string Name, int port)
+    private ContainerEnvironmentBuilder WithDatabase(string imageName, string name, int port)
     {
         IContainer container = new ContainerBuilder()
             .WithNetwork(Network)
             .WithImage(imageName)
-            .WithName(Name)
-            .WithCleanUp(true)
+            .WithName(name)
+            .WithCleanUp(DoCleanUp)
             .WithPortBinding(port, 1433)
             .WithExposedPort(port)
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new SqlServerWaitStrategy()))
@@ -210,7 +216,7 @@ public class ContainerEnvironmentBuilder
             .WithPortBinding(15672, 15672)
             .WithPortBinding(5672, 5672)
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new RabbitMqWaitStrategy()))
-            .WithCleanUp(true)
+            .WithCleanUp(DoCleanUp)
             .Build();
         _containers.Add(new ContainerDefinition(container));
 
@@ -235,8 +241,8 @@ public class ContainerEnvironmentBuilder
             .WithNetwork(Network)
             .WithImage("wiremock/wiremock:2.32.0-alpine")
             .WithName(endpoint.ContainerName)
-            .WithPortBinding(endpoint.Port, 8080)
-            .WithExposedPort(endpoint.Port)
+            //.WithPortBinding(endpoint.Port, 8080)
+            //.WithExposedPort(endpoint.Port)
             //.WithExposedPort(8443)
             //.WithCommand("--https-port", "8443")
             .WithBindMount(mappingFile, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)

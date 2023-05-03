@@ -1,0 +1,1543 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+	<s:Header />
+	<s:Body>
+		<GetSearchProfileByNameResponse xmlns="http://www.ankiro.dk/SearchServer">
+			<GetSearchProfileByNameResult xmlns:a="http://www.ankiro.dk/SearchServer/Data" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+				<a:CacheDocumentResults>false</a:CacheDocumentResults>
+				<a:CacheSearchResults i:nil="true" />
+				<a:Created>2022-04-25T12:25:38</a:Created>
+				<a:Definition>
+					<a:EffectiveXmlDefinition i:nil="true" />
+					<a:IsCustomizedDefinition>false</a:IsCustomizedDefinition>
+					<a:Type>XmlDefinition</a:Type>
+					<a:XmlDefinition>
+						&lt;Search spellcheck="enabled" lcid="1030" weightset="6"&gt;
+						&lt;ResultFormat items="all"&gt;
+						&lt;Foreach name="sort-by"&gt;
+						&lt;SortField property="{sort-by}" direction="ascending" empty-on-top="no" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="group-by"&gt;
+						&lt;GroupBy property="{group-by}" max-results="10" max-results-per-group="3" pad-groups="yes" offset="0"
+						prioritize="embedded" min-group-count="3" exclude-empty="no" /&gt;
+						&lt;/Foreach&gt;
+
+						&lt;!-- Generer altid group summations for disse properties --&gt;
+						&lt;GroupSummation property="Competences" /&gt;
+						&lt;GroupSummation property="OccupationNames" /&gt;
+						&lt;GroupSummation property="Languages" /&gt;
+						&lt;GroupSummation property="MaxEducationLevelId" /&gt;
+						&lt;GroupSummation property="City" /&gt;
+						&lt;GroupSummation property="DriversLicenseIds" /&gt;
+						&lt;GroupSummation property="Jobcondition" /&gt;
+						&lt;GroupSummation property="WorkTime" /&gt;
+						&lt;GroupSummation property="WorkStart" /&gt;
+						&lt;GroupSummation property="EmploymentType" /&gt;
+						&lt;GroupSummation property="OccupationNamesWithEducation" /&gt;
+						&lt;GroupSummation property="OccupationNamesWithExperience" /&gt;
+						&lt;GroupSummation property="OccupationNamesWithExperienceWithin2Years" /&gt;
+						&lt;GroupSummation property="OccupationNamesWithExperienceWithin5Years" /&gt;
+
+						&lt;!-- Tillad at group-summation parameter (evt) kan tilfoeje yderligere group summations på sortable properties --&gt;
+						&lt;Foreach name="group-summation"&gt;
+						&lt;GroupSummation property="{group-summation}" /&gt;
+						&lt;/Foreach&gt;
+						&lt;/ResultFormat&gt;
+						&lt;Query operation="and" index="CvJobSearchV2" threshold="0.4"&gt;
+						&lt;Query operation="and-rank" threshold="0.4"&gt;
+						&lt;Query operation="or" threshold="0.4"&gt;
+						&lt;Criterion value="{search-string}" interpretation="normal"&gt;
+						&lt;Property name="Competences" weight="0.98" /&gt;
+						&lt;Property name="DriversLicenses" weight="0.7" /&gt;
+						&lt;Property name="Education" weight="0.7" /&gt;
+						&lt;Property name="Courses" weight="0.7" /&gt;
+						&lt;Property name="Certifications" weight="0.7" /&gt;
+						&lt;Property name="Experience" weight="0.7" /&gt;
+						&lt;Property name="Jobcondition" weight="0.7" /&gt;
+						&lt;Property name="Languages" weight="0.7" /&gt;
+						&lt;Property name="OccupationNames" weight="0.98" /&gt;
+						&lt;Property name="OtherExperience" weight="0.7" /&gt;
+						&lt;Property name="OwnCompetences" weight="0.7" /&gt;
+						&lt;Property name="PersonalPresentation" weight="0.6" /&gt;
+						&lt;/Criterion&gt;
+						&lt;Criterion value="{secondary-search-string}" interpretation="normal"&gt;
+						&lt;Property name="Competences" weight="0.85" /&gt;
+						&lt;Property name="DriversLicenses" weight="0.6" /&gt;
+						&lt;Property name="Education" weight="0.6" /&gt;
+						&lt;Property name="Courses" weight="0.6" /&gt;
+						&lt;Property name="Certifications" weight="0.6" /&gt;
+						&lt;Property name="Experience" weight="0.6" /&gt;
+						&lt;Property name="Jobcondition" weight="0.6" /&gt;
+						&lt;Property name="Languages" weight="0.6" /&gt;
+						&lt;Property name="OccupationNames" weight="0.85" /&gt;
+						&lt;Property name="OtherExperience" weight="0.6" /&gt;
+						&lt;Property name="OwnCompetences" weight="0.6" /&gt;
+						&lt;Property name="PersonalPresentation" weight="0.5" /&gt;
+						&lt;/Criterion&gt;
+						&lt;/Query&gt;
+						&lt;Criterion property='Ankiro.Position' weight='1.0' /&gt;
+						&lt;/Query&gt;
+						&lt;Foreach name="ZipCode" operation="or"&gt;
+						&lt;Criterion value="{ZipCode}" property="ZipCode" interpretation="normal" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="City" operation="or"&gt;
+						&lt;Criterion value="{City}" property="City" interpretation="normal" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="CityExact" operation="or"&gt;
+						&lt;Criterion value="{CityExact}" property="City" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="ContactGroup" operation="or"&gt;
+						&lt;Criterion value="{ContactGroup}" property="ContactGroup" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="PersonCategory" operation="or"&gt;
+						&lt;Criterion value="{PersonCategory}" property="PersonCategory" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="Jobcenter" operation="or"&gt;
+						&lt;Criterion value="{Jobcenter}" property="Jobcenter" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="UnemploymentFund" operation="or"&gt;
+						&lt;Criterion value="{UnemploymentFund}" property="UnemploymentFund" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="PersonExemptions" operation="or"&gt;
+						&lt;Criterion value="{PersonExemptions}" property="PersonExemptions" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="Competences" operation="and"&gt;
+						&lt;Criterion value="{Competences}" property="Competences" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="Certifications" operation="or"&gt;
+						&lt;Criterion value="{Certifications}" property="Certifications" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="DriversLicenses" operation="or"&gt;
+						&lt;Criterion value="{DriversLicenses}" property="DriversLicenses" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="DriversLicenseIds" operation="or"&gt;
+						&lt;Criterion value="{DriversLicenseIds}" property="DriversLicenseIds" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="Jobcondition" operation="or"&gt;
+						&lt;Criterion value="{Jobcondition}" property="Jobcondition" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="Languages" operation="and"&gt;
+						&lt;Criterion value="{Languages}" property="Languages" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="MaxEducationLevelId" operation="or"&gt;
+						&lt;Criterion value="{MaxEducationLevelId}" property="MaxEducationLevelId" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="OccupationNames" operation="or"&gt;
+						&lt;Criterion value="{OccupationNames}" property="OccupationNames" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="UpdatedLaterThan" operation="or"&gt;
+						&lt;CriterionInterval property="LastUpdated" value-from="{UpdatedLaterThan}" value-to="{UpdatedBefore}" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="CvAvailability" operation="or"&gt;
+						&lt;Criterion value="{CvAvailability}" property="CvAvailability" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="CvRequirement" operation="or"&gt;
+						&lt;Criterion value="{CvRequirement}" property="CvRequirement" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="CvStatus" operation="or"&gt;
+						&lt;Criterion value="{CvStatus}" property="CvStatus" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="Enrolled" operation="or"&gt;
+						&lt;Criterion value="{Enrolled}" property="Enrolled" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="OccupationNamesWithEducation" operation="or"&gt;
+						&lt;Criterion value="{OccupationNamesWithEducation}" property="OccupationNamesWithEducation"
+						interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="OccupationNamesWithExperience" operation="or"&gt;
+						&lt;Criterion value="{OccupationNamesWithExperience}" property="OccupationNamesWithExperience"
+						interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="OccupationNamesWithExperienceWithin2Years" operation="or"&gt;
+						&lt;Criterion value="{OccupationNamesWithExperienceWithin2Years}" property="OccupationNamesWithExperienceWithin2Years"
+						interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="OccupationNamesWithExperienceWithin5Years" operation="or"&gt;
+						&lt;Criterion value="{OccupationNamesWithExperienceWithin5Years}" property="OccupationNamesWithExperienceWithin5Years"
+						interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="EmploymentType" operation="or"&gt;
+						&lt;Criterion value="{EmploymentType}" property="EmploymentType" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="WorkStart" operation="or"&gt;
+						&lt;Criterion value="{WorkStart}" property="WorkStart" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="WorkTime" operation="or"&gt;
+						&lt;Criterion value="{WorkTime}" property="WorkTime" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="OccupationNamesWithOutEducation" operation="or"&gt;
+						&lt;Criterion value="{OccupationNamesWithOutEducation}" property="OccupationNamesWithEducation"
+						interpretation="must-not-match-full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="OccupationNamesWithOutExperience" operation="or"&gt;
+						&lt;Criterion value="{OccupationNamesWithOutExperience}" property="OccupationNamesWithExperience"
+						interpretation="must-not-match-full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Optional require="Latitude"&gt;
+						&lt;Optional require="Longitude"&gt;
+						&lt;Query operation="or"&gt;
+						&lt;Query operation="and"&gt;
+						&lt;Foreach name="Latitude" operation="or"&gt;
+						&lt;CriterionInterval property="Latitude" value-from="{Latitude.LatitudeFrom}" value-to="{Latitude.LatitudeTo}" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="Longitude" operation="or"&gt;
+						&lt;CriterionInterval property="Longitude" value-from="{Longitude.LongitudeFrom}" value-to="{Longitude.LongitudeTo}" /&gt;
+						&lt;/Foreach&gt;
+						&lt;/Query&gt;
+						&lt;Query operation="and"&gt;
+						&lt;Foreach name="Latitude" operation="or"&gt;
+						&lt;CriterionInterval property="Latitude" value-from="{Latitude.LatitudeCrossFrom}" value-to="{Latitude.LatitudeCrossTo}" /&gt;
+						&lt;/Foreach&gt;
+						&lt;Foreach name="Longitude" operation="or"&gt;
+						&lt;CriterionInterval property="Longitude" value-from="{Longitude.LongitudeCrossFrom}" value-to="{Longitude.LongitudeCrossTo}" /&gt;
+						&lt;/Foreach&gt;
+						&lt;/Query&gt;
+						&lt;/Query&gt;
+						&lt;/Optional&gt;
+						&lt;/Optional&gt;
+
+
+						&lt;Foreach name="AddressProtected" operation="or"&gt;
+						&lt;Criterion value="{AddressProtected}" property="AddressProtected" interpretation="full-exact" /&gt;
+						&lt;/Foreach&gt;
+						&lt;/Query&gt;
+						&lt;/Search&gt;
+					</a:XmlDefinition>
+				</a:Definition>
+				<a:Description i:nil="true" />
+				<a:Id>14</a:Id>
+				<a:IndexProperties>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>597</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>City</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>598</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>ZipCode</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>602</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>ContactGroup</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>603</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>PersonCategory</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>604</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>Jobcenter</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>605</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>UnemploymentFund</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>606</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>PersonExemptions</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>608</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>Languages</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>611</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>PersonalPresentation</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>false</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>612</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>DriversLicenses</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>613</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>DriversLicenseIds</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>615</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>MaxEducationLevelId</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>616</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>OccupationNames</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>617</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>OccupationNamesWithEducation</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>618</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>OccupationNamesWithExperience</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>619</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>WorkStart</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>620</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>EmploymentType</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>621</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>Jobcondition</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>622</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>WorkTime</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>623</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>Experience</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>624</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>OtherExperience</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>625</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>Competences</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>626</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>OwnCompetences</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>627</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>Education</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>628</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>Courses</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>629</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>Certifications</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>630</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>Enrolled</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>631</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>CvAvailability</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>632</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>CvRequirement</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>633</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>CvStatus</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>634</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>AddressProtected</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>609</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>false</a:IsTextType>
+						<a:Name>Longitude</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>false</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>Float</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>610</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>false</a:IsTextType>
+						<a:Name>Latitude</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>false</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>Float</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-25T12:25:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>607</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>false</a:IsTextType>
+						<a:Name>LastUpdated</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>false</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>DateTime</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-26T18:37:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>635</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>OccupationNamesWithExperienceWithin2Years</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+					<a:ServerIndexProperty>
+						<a:AllowItemLists>false</a:AllowItemLists>
+						<a:Created>2022-04-26T18:37:38</a:Created>
+						<a:DefaultWeight>0</a:DefaultWeight>
+						<a:Id>636</a:Id>
+						<a:IndexData>true</a:IndexData>
+						<a:IsTextType>true</a:IsTextType>
+						<a:Name>OccupationNamesWithExperienceWithin5Years</a:Name>
+						<a:ReturnWithResults>true</a:ReturnWithResults>
+						<a:ServerIndexId>14</a:ServerIndexId>
+						<a:Sortable>true</a:Sortable>
+						<a:TermListSink>0</a:TermListSink>
+						<a:Type>String</a:Type>
+					</a:ServerIndexProperty>
+				</a:IndexProperties>
+				<a:LastSearchIndexUpdate i:nil="true" />
+				<a:MarkupProperties />
+				<a:Name>CvJobSearchV2</a:Name>
+				<a:Parameters>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11214</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>City</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11215</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>CityExact</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11216</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>ContactGroup</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11217</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>PersonCategory</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11218</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>Jobcenter</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11219</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>UnemploymentFund</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11220</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>PersonExemptions</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11221</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>Competences</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11222</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>DriversLicenseIds</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11223</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>Enrolled</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11224</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>Jobcondition</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11225</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>Languages</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11226</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>MaxEducationLevelId</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11227</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>OccupationNames</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11228</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>OccupationNamesWithExperience</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11229</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>OccupationNamesWithEducation</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11230</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>EmploymentType</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11231</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>WorkStart</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11232</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>WorkTime</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11233</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>UpdatedBefore</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11234</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>UpdatedLaterThan</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11235</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>CvAvailability</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11236</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>CvRequirement</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11237</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>CvStatus</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11238</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>AddressProtected</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11239</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>search-string</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11240</a:Id>
+						<a:LogParameterValues>false</a:LogParameterValues>
+						<a:Name>secondary-search-string</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11241</a:Id>
+						<a:LogParameterValues>true</a:LogParameterValues>
+						<a:Name>Certifications</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11242</a:Id>
+						<a:LogParameterValues>true</a:LogParameterValues>
+						<a:Name>DriversLicenses</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11243</a:Id>
+						<a:LogParameterValues>true</a:LogParameterValues>
+						<a:Name>group-by</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11244</a:Id>
+						<a:LogParameterValues>true</a:LogParameterValues>
+						<a:Name>group-summation</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11245</a:Id>
+						<a:LogParameterValues>true</a:LogParameterValues>
+						<a:Name>Latitude</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11246</a:Id>
+						<a:LogParameterValues>true</a:LogParameterValues>
+						<a:Name>Longitude</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11247</a:Id>
+						<a:LogParameterValues>true</a:LogParameterValues>
+						<a:Name>OccupationNamesWithExperienceWithin2Years</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11248</a:Id>
+						<a:LogParameterValues>true</a:LogParameterValues>
+						<a:Name>OccupationNamesWithExperienceWithin5Years</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11249</a:Id>
+						<a:LogParameterValues>true</a:LogParameterValues>
+						<a:Name>OccupationNamesWithOutEducation</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11250</a:Id>
+						<a:LogParameterValues>true</a:LogParameterValues>
+						<a:Name>OccupationNamesWithOutExperience</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11251</a:Id>
+						<a:LogParameterValues>true</a:LogParameterValues>
+						<a:Name>sort-by</a:Name>
+					</a:SearchProfileParameter>
+					<a:SearchProfileParameter>
+						<a:DefaultValue i:nil="true" />
+						<a:Id>11252</a:Id>
+						<a:LogParameterValues>true</a:LogParameterValues>
+						<a:Name>ZipCode</a:Name>
+					</a:SearchProfileParameter>
+				</a:Parameters>
+				<a:Plugins />
+				<a:Properties>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>614</a:Id>
+						<a:IndexPropertyId>597</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>City</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>615</a:Id>
+						<a:IndexPropertyId>598</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>ZipCode</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>619</a:Id>
+						<a:IndexPropertyId>602</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>ContactGroup</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>620</a:Id>
+						<a:IndexPropertyId>603</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>PersonCategory</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>621</a:Id>
+						<a:IndexPropertyId>604</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Jobcenter</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>622</a:Id>
+						<a:IndexPropertyId>605</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>UnemploymentFund</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>623</a:Id>
+						<a:IndexPropertyId>606</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>PersonExemptions</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>624</a:Id>
+						<a:IndexPropertyId>608</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Languages</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>625</a:Id>
+						<a:IndexPropertyId>611</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>PersonalPresentation</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>626</a:Id>
+						<a:IndexPropertyId>612</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>DriversLicenses</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>627</a:Id>
+						<a:IndexPropertyId>613</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>DriversLicenseIds</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>629</a:Id>
+						<a:IndexPropertyId>615</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>MaxEducationLevelId</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>630</a:Id>
+						<a:IndexPropertyId>616</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>OccupationNames</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>631</a:Id>
+						<a:IndexPropertyId>617</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>OccupationNamesWithEducation</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>632</a:Id>
+						<a:IndexPropertyId>618</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>OccupationNamesWithExperience</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>633</a:Id>
+						<a:IndexPropertyId>619</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>WorkStart</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>634</a:Id>
+						<a:IndexPropertyId>620</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>EmploymentType</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>635</a:Id>
+						<a:IndexPropertyId>621</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Jobcondition</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>636</a:Id>
+						<a:IndexPropertyId>622</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>WorkTime</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>637</a:Id>
+						<a:IndexPropertyId>623</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Experience</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>638</a:Id>
+						<a:IndexPropertyId>624</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>OtherExperience</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>639</a:Id>
+						<a:IndexPropertyId>625</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Competences</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>640</a:Id>
+						<a:IndexPropertyId>626</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>OwnCompetences</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>641</a:Id>
+						<a:IndexPropertyId>627</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Education</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>642</a:Id>
+						<a:IndexPropertyId>628</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Courses</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>643</a:Id>
+						<a:IndexPropertyId>629</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Certifications</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>644</a:Id>
+						<a:IndexPropertyId>630</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Enrolled</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>645</a:Id>
+						<a:IndexPropertyId>631</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>CvAvailability</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>646</a:Id>
+						<a:IndexPropertyId>632</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>CvRequirement</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>647</a:Id>
+						<a:IndexPropertyId>633</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>CvStatus</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>648</a:Id>
+						<a:IndexPropertyId>634</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>AddressProtected</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>false</a:GenerateMarkup>
+						<a:Id>649</a:Id>
+						<a:IndexPropertyId>609</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Longitude</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>false</a:GenerateMarkup>
+						<a:Id>650</a:Id>
+						<a:IndexPropertyId>610</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Latitude</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>false</a:GenerateMarkup>
+						<a:Id>651</a:Id>
+						<a:IndexPropertyId>607</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>LastUpdated</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>652</a:Id>
+						<a:IndexPropertyId>635</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>OccupationNamesWithExperienceWithin2Years</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>653</a:Id>
+						<a:IndexPropertyId>636</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>OccupationNamesWithExperienceWithin5Years</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+				</a:Properties>
+				<a:PropertiesInUse>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>625</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Competences</a:Name>
+						<a:Weight>0.98</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>612</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>DriversLicenses</a:Name>
+						<a:Weight>0.7</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>627</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Education</a:Name>
+						<a:Weight>0.7</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>628</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Courses</a:Name>
+						<a:Weight>0.7</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>629</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Certifications</a:Name>
+						<a:Weight>0.7</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>623</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Experience</a:Name>
+						<a:Weight>0.7</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>621</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Jobcondition</a:Name>
+						<a:Weight>0.7</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>608</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Languages</a:Name>
+						<a:Weight>0.7</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>616</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>OccupationNames</a:Name>
+						<a:Weight>0.98</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>624</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>OtherExperience</a:Name>
+						<a:Weight>0.7</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>626</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>OwnCompetences</a:Name>
+						<a:Weight>0.7</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>611</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>PersonalPresentation</a:Name>
+						<a:Weight>0.6</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>598</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>ZipCode</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>597</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>City</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>602</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>ContactGroup</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>603</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>PersonCategory</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>604</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Jobcenter</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>605</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>UnemploymentFund</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>606</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>PersonExemptions</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>613</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>DriversLicenseIds</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>615</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>MaxEducationLevelId</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>false</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>607</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>LastUpdated</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>631</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>CvAvailability</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>632</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>CvRequirement</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>633</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>CvStatus</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>630</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Enrolled</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>617</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>OccupationNamesWithEducation</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>618</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>OccupationNamesWithExperience</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>635</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>OccupationNamesWithExperienceWithin2Years</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>636</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>OccupationNamesWithExperienceWithin5Years</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>620</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>EmploymentType</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>619</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>WorkStart</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>622</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>WorkTime</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>false</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>610</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Latitude</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>false</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>609</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>Longitude</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+					<a:SearchProfileProperty>
+						<a:GenerateMarkup>true</a:GenerateMarkup>
+						<a:Id>0</a:Id>
+						<a:IndexPropertyId>634</a:IndexPropertyId>
+						<a:MarkupLength>200</a:MarkupLength>
+						<a:Name>AddressProtected</a:Name>
+						<a:Weight>0.95</a:Weight>
+					</a:SearchProfileProperty>
+				</a:PropertiesInUse>
+				<a:PublicSearchConfig i:nil="true" />
+				<a:SearchServerNodeId i:nil="true" />
+				<a:StaticWeightRelativeWeight i:nil="true" />
+				<a:Thesaurus i:nil="true" xmlns:b="http://www.ankiro.dk/SearchServer/Data/Language" />
+				<a:UseStaticWeight>false</a:UseStaticWeight>
+				<a:Version>210</a:Version>
+			</GetSearchProfileByNameResult>
+		</GetSearchProfileByNameResponse>
+	</s:Body>
+</s:Envelope>

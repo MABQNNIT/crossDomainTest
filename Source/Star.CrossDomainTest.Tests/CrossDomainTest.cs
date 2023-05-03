@@ -90,21 +90,24 @@ namespace Star.CrossDomainTest.Tests
         {
             TestPersonBuilder builder = TestPersonBuilder.Empty();
 
-            var dawa = new DawaMockServerEndpoint("section1_simple");
-            var ankiro = new AnkiroMockServerEndpoint("section1_simple");
+            var dawa = new DawaMockServerEndpoint("Simple1");
+            var ankiroManagement = new AnkiroManagementMockServerEndpoint("Simple1");
+            var ankiroSearch = new AnkiroSearchMockServerEndpoint("Simple1");
 
             ContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.Create()
                 .WithJobSearchDb()
                 .WithProfileData()
-                .WithJobSearchWebApi(dawa, ankiro)
+                .WithJobSearchWebApi(dawa, ankiroManagement, ankiroSearch)
                 .WithCustomMockServer(dawa)
-                .WithCustomMockServer(ankiro);
+                .WithCustomMockServer(ankiroManagement)
+                .WithCustomMockServer(ankiroSearch);
 
             using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
                 await executor.InJobSearch().AsCitizen().Call(x => x.CvSoege.V1.Fritekstsoegning());
                 await executor.InCustomMockServer(dawa).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
-                await executor.InCustomMockServer(ankiro).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
+                await executor.InCustomMockServer(ankiroManagement).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
+                await executor.InCustomMockServer(ankiroSearch).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
             }
         }
 

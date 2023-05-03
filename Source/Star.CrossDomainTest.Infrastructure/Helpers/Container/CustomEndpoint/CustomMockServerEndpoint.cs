@@ -1,11 +1,9 @@
-﻿using System;
-using System.Threading;
+﻿using System.Threading;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 
 public abstract class CustomMockServerEndpoint : ICustomMockServerEndpoint
 {
-    private static int _port = 9000;
     public string ContainerName { get; }
     public int Port { get; }
     public string Key { get; }
@@ -15,8 +13,8 @@ public abstract class CustomMockServerEndpoint : ICustomMockServerEndpoint
     protected CustomMockServerEndpoint(string containerName, string key)
     {
         ContainerName = containerName.ToLower();
-        Interlocked.Increment(ref _port);
-        Port = _port;
+        //Interlocked.Increment(ref _port);
+        Port = 8080;
         Key = key;
     }
 

@@ -75,8 +75,7 @@ public class ContainerEnvironmentBuilder
         AnkiroSearchMockServerEndpoint? ankiroSearch = null)
     {
         var container = new ContainerBuilder()
-            //.WithImage("starplatform.azurecr.io/jobsearch-webapi:latest-stable")
-            .WithImage("jobsearch-webapi")
+            .WithImage("starplatform.azurecr.io/jobsearch-webapi:latest-stable")
             .WithName(JobSearchWebApi)
             .WithCleanUp(DoCleanUp)
             .WithNetwork(Network)

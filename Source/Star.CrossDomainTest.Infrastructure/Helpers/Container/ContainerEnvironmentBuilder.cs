@@ -25,7 +25,7 @@ public class ContainerEnvironmentBuilder
 
     private const bool IsLocalHost = false;
     private const bool DoCleanUp = true;
-    private static string GetRandomSuffix() => Guid.NewGuid().ToString("D").Substring(0, 6);
+    internal static string GetRandomSuffix() => Guid.NewGuid().ToString("D").Substring(0, 4);
 
     public const string
         JobSearchDb = "jobsearch-db.star.localhost",
@@ -51,7 +51,7 @@ public class ContainerEnvironmentBuilder
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/initcontainer:temp3")
-            .WithName("init-container-" + GetRandomSuffix())
+            .WithUniqueName("init-container-" + GetRandomSuffix())
             .WithCleanUp(DoCleanUp)
             .WithNetwork(Network)
             .WithVolumeMount(SslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
@@ -76,7 +76,7 @@ public class ContainerEnvironmentBuilder
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/jobsearch-webapi:latest-stable")
-            .WithName(JobSearchWebApi)
+            .WithUniqueName(JobSearchWebApi)
             .WithCleanUp(DoCleanUp)
             .WithNetwork(Network)
             .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
@@ -105,7 +105,7 @@ public class ContainerEnvironmentBuilder
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/jobsearch-eksternedata-eventreceiver:latest-stable")
-            .WithName("jobsearch-eksternedata-eventreceiver.star.localhost")
+            .WithUniqueName("jobsearch-eksternedata-eventreceiver.star.localhost")
             .WithCleanUp(DoCleanUp)
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
@@ -127,7 +127,7 @@ public class ContainerEnvironmentBuilder
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternkommunikation-webapi")
-            .WithName("eksternkommunikation-webapi.star.localhost")
+            .WithUniqueName("eksternkommunikation-webapi.star.localhost")
             .WithCleanUp(DoCleanUp)
             .WithNetwork(Network)
             .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
@@ -154,7 +154,7 @@ public class ContainerEnvironmentBuilder
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternkommunikation-eventreceiver")
-            .WithName("eksternkommunikation-eventreceiver.star.localhost")
+            .WithUniqueName("eksternkommunikation-eventreceiver.star.localhost")
             .WithCleanUp(DoCleanUp)
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
@@ -171,7 +171,7 @@ public class ContainerEnvironmentBuilder
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternedata-eventpublisher:latest-stable")
-            .WithName("eksternedata-eventpublisher.star.localhost")
+            .WithUniqueName("eksternedata-eventpublisher.star.localhost")
             .WithCleanUp(DoCleanUp)
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
@@ -195,7 +195,7 @@ public class ContainerEnvironmentBuilder
         IContainer container = new ContainerBuilder()
             .WithNetwork(Network)
             .WithImage(imageName)
-            .WithName(name)
+            .WithUniqueName(name)
             .WithCleanUp(DoCleanUp)
             .WithPortBinding(port, 1433)
             .WithExposedPort(port)
@@ -209,7 +209,7 @@ public class ContainerEnvironmentBuilder
     public ContainerEnvironmentBuilder WithRabbitMq()
     {
         var container = new ContainerBuilder()
-            .WithName("myrabbitMq.star.localhost")
+            .WithUniqueName("myrabbitMq.star.localhost")
             .WithNetwork(Network)
             .WithImage("starplatform.azurecr.io/rabbitmq:management")
             .WithPortBinding(15672, 15672)
@@ -239,7 +239,7 @@ public class ContainerEnvironmentBuilder
         IContainer container = new ContainerBuilder()
             .WithNetwork(Network)
             .WithImage("wiremock/wiremock:2.32.0-alpine")
-            .WithName(endpoint.ContainerName)
+            .WithUniqueName(endpoint.ContainerName)
             //.WithPortBinding(endpoint.Port, 8080)
             //.WithExposedPort(endpoint.Port)
             //.WithExposedPort(8443)

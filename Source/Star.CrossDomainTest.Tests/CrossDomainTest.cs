@@ -16,43 +16,8 @@ using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDa
 
 namespace Star.CrossDomainTest.Tests
 {
-    [Parallelizable(ParallelScope.None)]
     public class CrossDomainTest
     {
-        [Test]
-        [Ignore("Testing pipeline")]
-        public async Task Test3()
-        {
-            await ContainerEnvironmentBuilder.Create()
-                .WithRabbitMq()
-                .WithStagingDwh()
-                .WithEksterneDataEventPublisher(new BorgerstamdataOpdateretEventV2BatchJob(Mock.Of<ICorrelationIdCollector>()), Guid.NewGuid())
-                .Build()
-                .StartAll();
-        }
-
-        [Test]
-        [Ignore("Testing pipeline")]
-        public async Task StartJobSearchDb()
-        {
-            await ContainerEnvironmentBuilder.Create()
-                .WithJobSearchDb()
-                .Build()
-                .StartAll();
-        }
-
-        [Test]
-        [Ignore("Testing pipeline")]
-        public async Task StartJobSearchEventReceiver()
-        {
-            await ContainerEnvironmentBuilder.Create()
-                .WithJobSearchDb()
-                .WithRabbitMq()
-                .WithJobSearchEventReceiver()
-                .Build()
-                .StartAll();
-        }
-
         //Execute in cmd "dotnet test --filter Test2" in admin mode
         [Test]
         public async Task Test2()

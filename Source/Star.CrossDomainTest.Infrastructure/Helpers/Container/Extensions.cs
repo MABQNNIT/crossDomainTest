@@ -8,4 +8,9 @@ public static class Extensions
     {
         return value is null ? builder : builder.WithEnvironment(name, value);
     }
+
+    public static ContainerBuilder WithUniqueName(this ContainerBuilder builder, string name)
+    {
+        return builder.WithName(ContainerEnvironmentBuilder.GetRandomSuffix() + "-" + name);
+    }
 }

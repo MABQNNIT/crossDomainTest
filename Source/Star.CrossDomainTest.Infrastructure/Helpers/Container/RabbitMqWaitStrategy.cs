@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-//copy from https://github.com/testcontainers/testcontainers-dotnet/blob/develop/src/Testcontainers.MsSql/MsSqlBuilder.cs
+//copy from https://github.com/testcontainers/testcontainers-dotnet/blob/develop/src/Testcontainers.RabbitMq/RabbitMqBuilder.cs
 internal sealed class RabbitMqWaitStrategy : IWaitUntil
 {
     /// <inheritdoc />

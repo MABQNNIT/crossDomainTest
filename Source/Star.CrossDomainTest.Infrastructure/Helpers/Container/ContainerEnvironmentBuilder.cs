@@ -213,6 +213,7 @@ public class ContainerEnvironmentBuilder
             .WithImage("starplatform.azurecr.io/rabbitmq:management")
             .WithPortBinding(15672, 15672)
             .WithPortBinding(5672, 5672)
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new RabbitMqWaitStrategy()))
             .WithCleanUp(true)
             .Build();
         _containers.Add(new ContainerDefinition(container));

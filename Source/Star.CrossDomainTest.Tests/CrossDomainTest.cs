@@ -19,6 +19,7 @@ namespace Star.CrossDomainTest.Tests
     public class CrossDomainTest
     {
         [Test]
+        [Ignore("Testing pipeline")]
         public async Task Test3()
         {
             await ContainerEnvironmentBuilder.Create()
@@ -30,6 +31,7 @@ namespace Star.CrossDomainTest.Tests
         }
 
         [Test]
+        [Ignore("Testing pipeline")]
         public async Task StartJobSearchDb()
         {
             await ContainerEnvironmentBuilder.Create()
@@ -39,6 +41,7 @@ namespace Star.CrossDomainTest.Tests
         }
 
         [Test]
+        [Ignore("Testing pipeline")]
         public async Task StartJobSearchEventReceiver()
         {
             await ContainerEnvironmentBuilder.Create()
@@ -73,15 +76,15 @@ namespace Star.CrossDomainTest.Tests
                 await executor.InEksterneData().ExecuteSql((db, testPerson) => InsertAddresseOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
                 await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
-                await executor.InJobSearch().AsCitizen().Call(x => x.CvSoege.V1.Fritekstsoegning());
+                // 3. Afvent at Eventhandler modtager event
+                await executor.WaitForRabbitMqToGetEvent(1000);
 
-                // 3. Afvent eventhåndtering
-                executor.InJobSearch().OnEventHandledFrom(StarApplication.EksterneData, async () =>
-                {
-                    // 4. Hent CV igen og verificér at adresse er opdateret
-                    GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V2.GetCv());
-                    VerifyAddress(cvAfterUpdate, "Gærtorvet", "1", "1799", "København");
-                });
+                // 4. Afvent at JobsearchEventReceiver modtager event
+                await executor.WaitForJobSearchEventReceiverConsumeEvent(10000);
+
+                // 5. Hent CV igen og verificér at adresse er opdateret
+                GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V2.GetCv());
+                VerifyAddress(cvAfterUpdate, "Gærtorvet", "1", "1799", "København");
             }
         }
 

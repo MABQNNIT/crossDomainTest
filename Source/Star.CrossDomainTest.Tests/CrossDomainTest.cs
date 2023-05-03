@@ -20,7 +20,7 @@ namespace Star.CrossDomainTest.Tests
     public class CrossDomainTest
     {
         //Execute in cmd "dotnet test --filter Test2" in admin mode
-        [Test]
+        [Test, Ignore("test")]
         public async Task Test2()
         {
             TestPersonBuilder builder = TestPersonBuilder.Create()

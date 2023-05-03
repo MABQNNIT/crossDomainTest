@@ -1,0 +1,20 @@
+﻿using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.Foundation.Framework.Security;
+using System;
+using System.CodeDom.Compiler;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy
+{
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
+    public partial class TaxonomyFacades : IFacades
+    {
+        public TaxonomyFacades(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        {
+            CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
+            EscoStar = new EscoStarFacades(testPerson, securityContext, serviceProvider);
+        }
+
+        public CodeListsFacades CodeLists { get; }
+        public EscoStarFacades EscoStar { get; }
+    }
+}

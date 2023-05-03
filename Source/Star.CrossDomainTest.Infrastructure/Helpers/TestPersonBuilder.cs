@@ -95,8 +95,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
 
             IBuilderInput input = new BuilderInput(cpr);
 
-            //only insert data into this container if it is a part of the environment
-            if (builder.HasItem(x => x.Container.Name.Contains(ContainerEnvironmentBuilder.JobSearchDb)))
+            //only insert data into this container if it is a part of the environment. 
+            if (builder.JobSearch?.Database?.Name is not null && builder.HasItem(x => x.Container.Name.Contains(builder.JobSearch.Database.Name)))
             {
                 await _jobSearchTestPersonCreator.Create(input, securityContext);
             }

@@ -76,13 +76,10 @@ namespace Star.CrossDomainTest.Tests
                 await executor.InEksterneData().ExecuteSql((db, testPerson) => InsertAddresseOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
                 await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
-                // 3. Afvent at Eventhandler modtager event
-                await executor.WaitForRabbitMqToGetEvent(1000);
-
-                // 4. Afvent at JobsearchEventReceiver modtager event
+                // 3. Afvent at JobsearchEventReceiver modtager event
                 await executor.WaitForJobSearchEventReceiverConsumeEvent(10000);
 
-                // 5. Hent CV igen og verificér at adresse er opdateret
+                // 4. Hent CV igen og verificér at adresse er opdateret
                 GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V2.GetCv());
                 VerifyAddress(cvAfterUpdate, "Gærtorvet", "1", "1799", "København");
             }

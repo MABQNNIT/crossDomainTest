@@ -2,10 +2,9 @@
 {
     public class Constants
     {
-        public const string 
+        public const string
             ModerniseringFunktionscertifikatFid = "CVR:14814833-FID:9200000001043",
-            CertificatePassword = "xuuqxk9791GUWC", //password in source code is by exception accepted as the pw is only used for this cert.
-            CallbackUrl = "http://host.docker.internal:8000/";
+            CertificatePassword = "xuuqxk9791GUWC"; //password in source code is by exception accepted as the pw is only used for this cert.
 
         public static string GetProfileDataConnectionString(bool isLocalhost)
         {

@@ -51,7 +51,7 @@ public class ContainerEnvironmentBuilder
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/initcontainer:temp3")
-            .WithUniqueName("init-container-" + GetRandomSuffix())
+            .WithUniqueName("init-container")
             .WithCleanUp(DoCleanUp)
             .WithNetwork(Network)
             .WithVolumeMount(SslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)

@@ -82,8 +82,6 @@ public class ContainerEnvironmentBuilder
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
             .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetJobSearchUserConnectionString(false))
-            .WithEnvironment("CrossDomainTest_Enabled", "true")
-            .WithEnvironment("CrossDomainTest_TestExecutorWebHost", Constants.CallbackUrl)
             .Build();
         _containers.Add(new ContainerDefinition(container));
 
@@ -133,8 +131,6 @@ public class ContainerEnvironmentBuilder
             .WithNetwork(Network)
             .AddEventBrokerConfiguration()
             .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetEksternKommunikationUserConnectionString(false))
-            .WithEnvironment("CrossDomainTest_Enabled", "true")
-            .WithEnvironment("CrossDomainTest_TestExecutorWebHost", Constants.CallbackUrl)
             .Build();
         _containers.Add(new ContainerDefinition(container));
 
@@ -190,6 +186,7 @@ public class ContainerEnvironmentBuilder
             .WithImage("starplatform.azurecr.io/rabbitmq:management")
             .WithPortBinding(15672, 15672)
             .WithPortBinding(5672, 5672)
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new RabbitMqWaitStrategy()))
             .WithCleanUp(true)
             .Build();
         _containers.Add(new ContainerDefinition(container));

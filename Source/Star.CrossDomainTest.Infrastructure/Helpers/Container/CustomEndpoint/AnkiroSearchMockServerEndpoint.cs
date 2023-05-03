@@ -10,7 +10,7 @@ public class AnkiroSearchMockServerEndpoint : CustomMockServerEndpoint
 
     public override string ResponseExtension => ".xml";
 
-    public override string ServiceName => "Ankiro";
+    public override string ServiceName => "Ankiro/Search";
 
     public string GetEndpoint() => new($"{ToDockerHttpEndpoint()}Services/SearchWebService.svc");
 }

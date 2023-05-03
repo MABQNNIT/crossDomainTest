@@ -16,6 +16,7 @@ using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDa
 
 namespace Star.CrossDomainTest.Tests
 {
+    [Parallelizable(ParallelScope.None)]
     public class CrossDomainTest
     {
         [Test]

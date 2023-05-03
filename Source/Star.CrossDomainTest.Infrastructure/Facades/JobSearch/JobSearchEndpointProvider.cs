@@ -2,6 +2,6 @@
 {
     public class JobSearchEndpointProvider : IJobSearchEndpointProvider
     {
-        public string GetEndpoint() => "https://localhost:6001/";
+        public string GetEndpoint() => "https://localhost:5010/";
     }
 }

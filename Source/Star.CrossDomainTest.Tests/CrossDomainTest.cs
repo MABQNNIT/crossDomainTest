@@ -82,7 +82,7 @@ namespace Star.CrossDomainTest.Tests
                 await executor.WaitForJobSearchEventReceiverConsumeEvent(10000);
 
                 // 5. Hent CV igen og verificér at adresse er opdateret
-                GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.V2.Cv.GetCv());
+                GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V2.GetCv());
                 VerifyAddress(cvAfterUpdate, "Gærtorvet", "1", "1799", "København");
             }
         }

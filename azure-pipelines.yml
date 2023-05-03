@@ -19,19 +19,19 @@ variables:
   - name: ProjectVersion
     value: "" 
 
-# resources:
-#   repositories:
-#   - repository: Templates
-#     type: git
-#     name: crossDomainTest
-#     ref: pipeline
+resources:
+  repositories:
+  - repository: Templates
+    type: git
+    name: crossDomainTest
+    ref: RC
   # - repository: PipeLineTemplates
   #   type: git
   #   name: pipelineTemplate
   #   ref: main    
 
 stages:
-- template: Pipeline/Stages/BuildTest.yml
+- template: Pipeline/Stages/BuildTest.yml@Templates
   parameters:
     Project: crossDomainTest
     BuildCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj

@@ -95,8 +95,6 @@ public class ContainerEnvironmentBuilder
         return this;
     }
 
-    public bool HasItem(Func<ContainerDefinition, bool> predicate) => _containers.Any(predicate);
-
     #region JobSearch
     public ContainerEnvironmentBuilder WithJobSearchDb()
     {
@@ -149,7 +147,7 @@ public class ContainerEnvironmentBuilder
     {
         JobSearch = JobSearch! with
         {
-            EventReceiver = new DockerComponent("jobsearch-eksternedata-eventreceiver.star.localhost")
+            EventReceiver = new DockerComponent(GetUniqueName("jobsearch-eksternedata-eventreceiver.star.localhost"))
         };
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/jobsearch-eksternedata-eventreceiver:latest-stable")
@@ -254,7 +252,7 @@ public class ContainerEnvironmentBuilder
     {
         EksterneData = EksterneData! with
         {
-            Database = new DockerDatabaseComponent(GetUniqueName("staging_dwh-db.star.localhost"), _sqlPortCounter, "EksterneData")
+            Database = new DockerDatabaseComponent(GetUniqueName("staging_dwh-db.star.localhost"), _sqlPortCounter, "Staging_DWH")
         };
         Interlocked.Increment(ref _sqlPortCounter);
         return WithDatabase("starplatform.azurecr.io/staging_dwh-db:latest-stable", EksterneData.Database);
@@ -333,4 +331,6 @@ public class ContainerEnvironmentBuilder
     {
         return new ContainerEnvironment(_containers, _network, _sslTrustStore);
     }
+
+    public bool HasItem(Func<ContainerDefinition, bool> predicate) => _containers.Any(predicate);
 }

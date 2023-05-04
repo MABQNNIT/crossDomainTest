@@ -36,7 +36,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             await executor._containerEnvironment.StartAll();
             executor.TestPerson = await builder.Build(environmentBuilder);
 
-            if (environmentBuilder.ProfileData?.Name is not null && environmentBuilder.HasItem(x => x.Container.Name.Contains(environmentBuilder.ProfileData.Name)))
+            if (environmentBuilder.ProfileData is not null && environmentBuilder.HasItem(x => x.Container.Name.Contains(environmentBuilder.ProfileData.Name)))
             {
                 new ProfileDataBuilder(Constants.GetConnectionString(true, environmentBuilder.ProfileData)).Build(Constants.ModerniseringFunktionscertifikatFid);
             }

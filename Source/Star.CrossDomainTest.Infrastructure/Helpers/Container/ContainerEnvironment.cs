@@ -48,8 +48,8 @@ public class ContainerEnvironment : IDisposable
     {
         var container = _containers.Single().Container;
         await container.StartAsync();
-        long exitCode = await container.GetExitCode();
-        var logs = await container.GetLogs();
+        long exitCode = await container.GetExitCodeAsync();
+        var logs = await container.GetLogsAsync();
         await container.StopAsync();
         await container.DisposeAsync();
 

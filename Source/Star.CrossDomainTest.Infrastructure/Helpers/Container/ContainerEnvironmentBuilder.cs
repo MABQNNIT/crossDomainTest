@@ -15,20 +15,21 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public record RabbitMqComponent(string Name, int ServerPort, int ManagementPort);
 public record DockerComponentWithPort(string Name, int Port);
+public record DockerDatabaseComponent(string Name, int Port, string DatabaseName);
 public record DockerComponent(string Name);
-public record JobSearch(DockerComponentWithPort? WebApi, DockerComponentWithPort? Database, DockerComponent? EventReceiver);
-public record EksterneData(DockerComponentWithPort? WebApi, DockerComponentWithPort? Database, DockerComponent? BatchJob);
-public record EksternKommunikation(DockerComponentWithPort? WebApi, DockerComponentWithPort? Database, DockerComponent? EventReceiver);
+public record JobSearch(DockerComponentWithPort? WebApi, DockerDatabaseComponent? Database, DockerComponent? EventReceiver);
+public record EksterneData(DockerComponentWithPort? WebApi, DockerDatabaseComponent? Database, DockerComponent? BatchJob);
+public record EksternKommunikation(DockerComponentWithPort? WebApi, DockerDatabaseComponent? Database, DockerComponent? EventReceiver);
 
 public class ContainerEnvironmentBuilder
 {
     public JobSearch? JobSearch { get; private set; }
     public EksterneData? EksterneData { get; private set; }
-    public DockerComponentWithPort? ProfileData { get; private set; }
+    public DockerDatabaseComponent? ProfileData { get; private set; }
     public EksternKommunikation? EksternKommunikation { get; private set; }
     public RabbitMqComponent? RabbitMqComponent { get; private set; }
 
-    internal string RandomString { get; }
+    private string RandomString { get; }
     private readonly INetwork _network;
     private readonly IVolume _sslTrustStore;
     private readonly List<ContainerDefinition> _containers = new();
@@ -76,7 +77,7 @@ public class ContainerEnvironmentBuilder
 
     public ContainerEnvironmentBuilder WithProfileData()
     {
-        ProfileData = new DockerComponentWithPort(GetUniqueName("profiledata-db.star.localhost"), _sqlPortCounter);
+        ProfileData = new DockerDatabaseComponent(GetUniqueName("profiledata-db.star.localhost"), _sqlPortCounter, "ProfileData");
         Interlocked.Increment(ref _sqlPortCounter);
         return WithDatabase("starplatform.azurecr.io/profiledata-db:1", ProfileData);
     }
@@ -101,7 +102,7 @@ public class ContainerEnvironmentBuilder
     {
         JobSearch = JobSearch! with
         {
-            Database = new DockerComponentWithPort(GetUniqueName("jobsearch-db.star.localhost"), _sqlPortCounter)
+            Database = new DockerDatabaseComponent(GetUniqueName("jobsearch-db.star.localhost"), _sqlPortCounter, "JobSearch")
         };
         Interlocked.Increment(ref _sqlPortCounter);
         return WithDatabase("starplatform.azurecr.io/jobsearch-db:1", JobSearch.Database);
@@ -128,8 +129,8 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", "1234")
             .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
             .AddEventBrokerConfiguration()
-            .WithEnvironment("JobSearchUserConnectionString", Constants.GetJobSearchUserConnectionString(IsLocalHost, JobSearch!.Database!))
-            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetProfileDataConnectionString(IsLocalHost, ProfileData!))
+            .WithEnvironment("JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch!.Database!))
+            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileData!))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
             .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", dawa?.GetEndpoint())
@@ -156,7 +157,7 @@ public class ContainerEnvironmentBuilder
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration()
-            .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetJobSearchUserConnectionString(IsLocalHost, JobSearch!.Database!))
+            .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch!.Database!))
             .Build();
         _containers.Add(new ContainerDefinition(container));
 
@@ -169,7 +170,7 @@ public class ContainerEnvironmentBuilder
     {
         EksternKommunikation = EksternKommunikation! with
         {
-            Database = new DockerComponentWithPort(GetUniqueName("eksternkommunikation-db.star.localhost"), _sqlPortCounter)
+            Database = new DockerDatabaseComponent(GetUniqueName("eksternkommunikation-db.star.localhost"), _sqlPortCounter, "EksternKommunikation")
         };
         Interlocked.Increment(ref _sqlPortCounter);
         return WithDatabase("starplatform.azurecr.io/eksternkommunikation-db", EksternKommunikation.Database);
@@ -193,8 +194,8 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", "1234")
             .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
             .AddEventBrokerConfiguration()
-            .WithEnvironment("EksternKommunikationUserConnectionString", Constants.GetEksternKommunikationUserConnectionString(IsLocalHost, EksternKommunikation!.Database!))
-            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetProfileDataConnectionString(IsLocalHost, ProfileData!))
+            .WithEnvironment("EksternKommunikationUserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
+            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileData!))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
             .WithPortBinding(EksternKommunikation.WebApi.Port, 443)
@@ -219,7 +220,7 @@ public class ContainerEnvironmentBuilder
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration()
-            .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetEksternKommunikationUserConnectionString(IsLocalHost, EksternKommunikation!.Database!))
+            .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
             .Build();
         _containers.Add(new ContainerDefinition(container));
 
@@ -240,8 +241,8 @@ public class ContainerEnvironmentBuilder
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration()
-            .WithEnvironment("BiStaging", Constants.GetStagingDwhConnectionString(IsLocalHost, EksterneData!.Database!))
-            .WithEnvironment("ConnectionStrings__BiStaging", Constants.GetStagingDwhConnectionString(IsLocalHost, EksterneData!.Database!))
+            .WithEnvironment("BiStaging", Constants.GetConnectionString(IsLocalHost, EksterneData!.Database!))
+            .WithEnvironment("ConnectionStrings__BiStaging", Constants.GetConnectionString(IsLocalHost, EksterneData!.Database!))
             .WithEnvironment("CorrelationId", correlationId.ToString())
             .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJob.Name)
             .Build();
@@ -253,14 +254,14 @@ public class ContainerEnvironmentBuilder
     {
         EksterneData = EksterneData! with
         {
-            Database = new DockerComponentWithPort(GetUniqueName("staging_dwh-db.star.localhost"), _sqlPortCounter)
+            Database = new DockerDatabaseComponent(GetUniqueName("staging_dwh-db.star.localhost"), _sqlPortCounter, "EksterneData")
         };
         Interlocked.Increment(ref _sqlPortCounter);
         return WithDatabase("starplatform.azurecr.io/staging_dwh-db:latest-stable", EksterneData.Database);
     }
     #endregion
 
-    private ContainerEnvironmentBuilder WithDatabase(string imageName, DockerComponentWithPort component)
+    private ContainerEnvironmentBuilder WithDatabase(string imageName, DockerDatabaseComponent component)
     {
         IContainer container = new ContainerBuilder()
             .WithNetwork(_network)

@@ -10,7 +10,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
     {
         protected override string GetConnectionString()
         {
-            return Constants.GetStagingDwhConnectionString(true, ContainerEnvironmentBuilder.EksterneData!.Database!);
+            return Constants.GetConnectionString(true, ContainerEnvironmentBuilder.EksterneData!.Database!);
         }
 
         public EksterneDataTestContext(ITestPerson testPerson, EksterneDataBatchJobFacade batchJobFacade,

@@ -38,7 +38,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
 
             if (environmentBuilder.ProfileData?.Name is not null && environmentBuilder.HasItem(x => x.Container.Name.Contains(environmentBuilder.ProfileData.Name)))
             {
-                new ProfileDataBuilder(Constants.GetProfileDataConnectionString(true, environmentBuilder.ProfileData)).Build(Constants.ModerniseringFunktionscertifikatFid);
+                new ProfileDataBuilder(Constants.GetConnectionString(true, environmentBuilder.ProfileData)).Build(Constants.ModerniseringFunktionscertifikatFid);
             }
             return executor;
         }

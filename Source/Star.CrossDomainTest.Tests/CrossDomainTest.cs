@@ -18,7 +18,7 @@ namespace Star.CrossDomainTest.Tests
     public class CrossDomainTest
     {
         //Execute in cmd "dotnet test --filter Test2" in admin mode
-        [Test, Ignore("test")]
+        [Test]
         public async Task Test2()
         {
             ContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.CreateFullEnvironment();

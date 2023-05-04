@@ -1,43 +1,44 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Polly;
 using Polly.Extensions.Http;
+using Polly.Retry;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using System;
-using System.Net.Http;
-using System.Linq;
-using System.Threading.Tasks;
-using Polly;
-using Polly.Retry;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
+using System;
+using System.Linq;
+using System.Net.Http;
+using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers
 {
     public class TestExecutor : IDisposable
     {
+        private readonly ContainerEnvironmentBuilder _containerEnvironmentBuilder;
         public ITestPerson TestPerson { get; private set; }
         public IServiceProvider ServiceProvider { get; }
-        public Exception? Exception { get; set; }
-
+        public Exception? Exception { get; private set; }
         private ContainerEnvironment? _containerEnvironment;
 
-        private TestExecutor()
+        private TestExecutor(ContainerEnvironmentBuilder containerEnvironmentBuilder)
         {
+            _containerEnvironmentBuilder = containerEnvironmentBuilder;
             ServiceProvider = BuildServiceProvider();
         }
 
         public static async Task<TestExecutor> Create(TestPersonBuilder builder, ContainerEnvironmentBuilder environmentBuilder)
         {
-            TestExecutor executor = new TestExecutor();
+            TestExecutor executor = new TestExecutor(environmentBuilder);
             executor._containerEnvironment = environmentBuilder.Build();
             await executor._containerEnvironment.StartAll();
             executor.TestPerson = await builder.Build(environmentBuilder);
 
-            if (environmentBuilder?.ProfileData?.Name is not null && environmentBuilder.HasItem(x => x.Container.Name.Contains(environmentBuilder.ProfileData.Name)))
+            if (environmentBuilder.ProfileData?.Name is not null && environmentBuilder.HasItem(x => x.Container.Name.Contains(environmentBuilder.ProfileData.Name)))
             {
-                new ProfileDataBuilder(Constants.GetProfileDataConnectionString(true)).Build(Constants.ModerniseringFunktionscertifikatFid);
+                new ProfileDataBuilder(Constants.GetProfileDataConnectionString(true, environmentBuilder.ProfileData)).Build(Constants.ModerniseringFunktionscertifikatFid);
             }
             return executor;
         }
@@ -69,18 +70,18 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
 
         public JobSearchTestContext InJobSearch()
         {
-            return new JobSearchTestContext(TestPerson, new JobSearchBatchJobFacade(), ServiceProvider);
+            return new JobSearchTestContext(TestPerson, new JobSearchBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder);
         }
 
         public TaxonomyTestContext InTaxonomy()
         {
-            return new TaxonomyTestContext(TestPerson, new TaxonomyBatchJobFacade(), ServiceProvider);
+            return new TaxonomyTestContext(TestPerson, new TaxonomyBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder);
         }
 
         public EksterneDataTestContext InEksterneData()
         {
             ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
-            return new EksterneDataTestContext(TestPerson, new EksterneDataBatchJobFacade(correlationIdCollector), ServiceProvider);
+            return new EksterneDataTestContext(TestPerson, new EksterneDataBatchJobFacade(correlationIdCollector), ServiceProvider, _containerEnvironmentBuilder);
         }
         //public async Task WaitForRabbitMqToGetEvent(double timeoutInMilliseconds)
         //{

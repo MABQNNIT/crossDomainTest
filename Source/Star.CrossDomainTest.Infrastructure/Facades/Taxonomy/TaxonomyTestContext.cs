@@ -1,12 +1,13 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.Foundation.Framework.Security;
 using System;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy
 {
     public class TaxonomyTestContext : TestContextBase<TaxonomyImpersonatedTestContext, TaxonomyBatchJobFacade>
     {
-        public TaxonomyTestContext(ITestPerson testPerson, TaxonomyBatchJobFacade batchJobFacade, IServiceProvider serviceProvider) : base(testPerson, StarApplication.Taxonomy, batchJobFacade, serviceProvider)
+        public TaxonomyTestContext(ITestPerson testPerson, TaxonomyBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder) : base(testPerson, StarApplication.Taxonomy, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
         {
         }
 

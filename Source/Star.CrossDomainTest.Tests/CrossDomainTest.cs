@@ -1,8 +1,6 @@
 using FluentAssertions;
-using Moq;
 using NUnit.Framework;
 using Star.CrossDomainTest.Infrastructure;
-using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
@@ -23,14 +21,14 @@ namespace Star.CrossDomainTest.Tests
         [Test, Ignore("test")]
         public async Task Test2()
         {
-            TestPersonBuilder builder = TestPersonBuilder.Create()
+            ContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.CreateFullEnvironment();
+
+            TestPersonBuilder builder = TestPersonBuilder.Create(environment)
                 .InJobCenter("10100")
                 .WithPersonName()
                 .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
                 .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .WithCv();
-
-            ContainerEnvironmentBuilder environment = GetDefaultEnvironment();
 
             using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
@@ -55,8 +53,6 @@ namespace Star.CrossDomainTest.Tests
         [Test]
         public async Task DawaTest()
         {
-            TestPersonBuilder builder = TestPersonBuilder.Empty();
-
             var dawa = new DawaMockServerEndpoint("Simple1");
             var ankiroManagement = new AnkiroManagementMockServerEndpoint("Simple1");
             var ankiroSearch = new AnkiroSearchMockServerEndpoint("Simple1");
@@ -68,6 +64,8 @@ namespace Star.CrossDomainTest.Tests
                 .WithCustomMockServer(dawa)
                 .WithCustomMockServer(ankiroManagement)
                 .WithCustomMockServer(ankiroSearch);
+
+            TestPersonBuilder builder = TestPersonBuilder.Empty();
 
             using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
@@ -92,12 +90,12 @@ namespace Star.CrossDomainTest.Tests
         [Ignore("Denne test er afventer at Taxonomy kommer ind i rammeværket")]
         public async Task Test1()
         {
-            TestPersonBuilder builder = TestPersonBuilder.Create()
+            ContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.CreateFullEnvironment();
+
+            TestPersonBuilder builder = TestPersonBuilder.Create(environment)
                 .InJobCenter("10100")
                 .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .WithCv();
-
-            ContainerEnvironmentBuilder environment = GetDefaultEnvironment();
 
             using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
@@ -121,18 +119,6 @@ namespace Star.CrossDomainTest.Tests
 
                 await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
             }
-        }
-
-        private ContainerEnvironmentBuilder GetDefaultEnvironment()
-        {
-            return ContainerEnvironmentBuilder.Create()
-                .WithProfileData()
-                .WithStagingDwh()
-                .WithRabbitMq()
-                .WithJobSearchDb()
-                .WithJobSearchWebApi()
-                .WithJobSearchEventReceiver();
-            //.WithEksterneDataEventPublisher();
         }
     }
 }

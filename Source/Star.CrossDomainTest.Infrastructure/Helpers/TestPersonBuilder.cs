@@ -1,4 +1,5 @@
-﻿using Star.Foundation.CrossDomainTestFramework;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Security;
 using Star.Foundation.Security.Helpers;
@@ -6,7 +7,6 @@ using Star.JobSearch.CrossDomainTest;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers
 {
@@ -19,19 +19,22 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
         private readonly IJobSearchTestPersonCreator _jobSearchTestPersonCreator;
         private readonly List<Action> _actions = new();
 
-        private TestPersonBuilder()
+        private TestPersonBuilder(ContainerEnvironmentBuilder? containerEnvironmentBuilder)
         {
-            _jobSearchTestPersonCreator = JobSearchTestPersonCreatorFactory.Create(Constants.GetJobSearchUserConnectionString(true));
+            if (containerEnvironmentBuilder is not null)
+            {
+                _jobSearchTestPersonCreator = JobSearchTestPersonCreatorFactory.Create(Constants.GetJobSearchUserConnectionString(true, containerEnvironmentBuilder.JobSearch!.Database!));
+            }
         }
 
-        public static TestPersonBuilder Create()
+        public static TestPersonBuilder Create(ContainerEnvironmentBuilder builder)
         {
-            return new TestPersonBuilder();
+            return new TestPersonBuilder(builder);
         }
 
         public static TestPersonBuilder Empty()
         {
-            return Create();
+            return Create(null);
         }
 
         public TestPersonBuilder WithCpr(string cpr)

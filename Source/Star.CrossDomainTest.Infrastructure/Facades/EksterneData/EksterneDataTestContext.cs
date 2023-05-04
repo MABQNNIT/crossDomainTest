@@ -2,16 +2,20 @@
 using Star.Foundation.Framework.Security;
 using System;
 using System.Threading.Tasks;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
 {
     public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedTestContext, EksterneDataBatchJobFacade>
     {
-        private readonly ITestPerson _testPerson;
-        protected override string GetConnectionString() => Constants.GetStagingDwhConnectionString(true);
-        public EksterneDataTestContext(ITestPerson testPerson, EksterneDataBatchJobFacade batchJobFacade, IServiceProvider serviceProvider) : base(testPerson, StarApplication.EksterneData, batchJobFacade, serviceProvider)
+        protected override string GetConnectionString()
         {
-            _testPerson = testPerson;
+            return Constants.GetStagingDwhConnectionString(true, ContainerEnvironmentBuilder.EksterneData!.Database!);
+        }
+
+        public EksterneDataTestContext(ITestPerson testPerson, EksterneDataBatchJobFacade batchJobFacade,
+            IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder) : base(testPerson, StarApplication.EksterneData, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+        {
         }
 
         protected override EksterneDataImpersonatedTestContext Create(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)

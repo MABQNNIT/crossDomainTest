@@ -20,8 +20,6 @@ public record JobSearch(DockerComponentWithPort? WebApi, DockerComponentWithPort
 public record EksterneData(DockerComponentWithPort? WebApi, DockerComponentWithPort? Database, DockerComponent? BatchJob);
 public record EksternKommunikation(DockerComponentWithPort? WebApi, DockerComponentWithPort? Database, DockerComponent? EventReceiver);
 
-public record ProfileData(DockerComponentWithPort? Database);
-
 public class ContainerEnvironmentBuilder
 {
     public JobSearch? JobSearch { get; private set; }
@@ -62,6 +60,18 @@ public class ContainerEnvironmentBuilder
     public static ContainerEnvironmentBuilder Create(bool includeInit = true)
     {
         return includeInit ? new ContainerEnvironmentBuilder().WithInit() : new ContainerEnvironmentBuilder();
+    }
+
+    public static ContainerEnvironmentBuilder CreateFullEnvironment()
+    {
+        return Create(includeInit: true)
+            .WithProfileData()
+            .WithStagingDwh()
+            .WithRabbitMq()
+            .WithJobSearchDb()
+            .WithJobSearchWebApi()
+            .WithJobSearchEventReceiver();
+        //.WithEksterneDataEventPublisher();
     }
 
     public ContainerEnvironmentBuilder WithProfileData()
@@ -118,8 +128,8 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", "1234")
             .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
             .AddEventBrokerConfiguration()
-            .WithEnvironment("JobSearchUserConnectionString", Constants.GetJobSearchUserConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetProfileDataConnectionString(IsLocalHost))
+            .WithEnvironment("JobSearchUserConnectionString", Constants.GetJobSearchUserConnectionString(IsLocalHost, JobSearch!.Database!))
+            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetProfileDataConnectionString(IsLocalHost, ProfileData!))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
             .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", dawa?.GetEndpoint())
@@ -146,7 +156,7 @@ public class ContainerEnvironmentBuilder
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration()
-            .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetJobSearchUserConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetJobSearchUserConnectionString(IsLocalHost, JobSearch!.Database!))
             .Build();
         _containers.Add(new ContainerDefinition(container));
 
@@ -183,8 +193,8 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", "1234")
             .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
             .AddEventBrokerConfiguration()
-            .WithEnvironment("EksternKommunikationUserConnectionString", Constants.GetEksternKommunikationUserConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetProfileDataConnectionString(IsLocalHost))
+            .WithEnvironment("EksternKommunikationUserConnectionString", Constants.GetEksternKommunikationUserConnectionString(IsLocalHost, EksternKommunikation!.Database!))
+            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetProfileDataConnectionString(IsLocalHost, ProfileData!))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
             .WithPortBinding(EksternKommunikation.WebApi.Port, 443)
@@ -209,7 +219,7 @@ public class ContainerEnvironmentBuilder
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration()
-            .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetEksternKommunikationUserConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetEksternKommunikationUserConnectionString(IsLocalHost, EksternKommunikation!.Database!))
             .Build();
         _containers.Add(new ContainerDefinition(container));
 
@@ -230,8 +240,8 @@ public class ContainerEnvironmentBuilder
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration()
-            .WithEnvironment("BiStaging", Constants.GetStagingDwhConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__BiStaging", Constants.GetStagingDwhConnectionString(IsLocalHost))
+            .WithEnvironment("BiStaging", Constants.GetStagingDwhConnectionString(IsLocalHost, EksterneData!.Database!))
+            .WithEnvironment("ConnectionStrings__BiStaging", Constants.GetStagingDwhConnectionString(IsLocalHost, EksterneData!.Database!))
             .WithEnvironment("CorrelationId", correlationId.ToString())
             .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJob.Name)
             .Build();

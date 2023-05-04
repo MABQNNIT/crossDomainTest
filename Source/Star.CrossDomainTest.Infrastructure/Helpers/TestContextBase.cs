@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Cqs.BatchJob;
 using Star.Foundation.Framework.Security;
@@ -12,6 +13,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
         where T : IImpersonatedTestContext
         where TBatchJobFacade : IBatchJobFacade
     {
+        protected ContainerEnvironmentBuilder ContainerEnvironmentBuilder { get; }
         private readonly ITestPerson _testPerson;
         private readonly StarApplication _application;
         private readonly TBatchJobFacade _batchJobFacade;
@@ -19,8 +21,9 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
 
         protected abstract T Create(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider);
 
-        protected TestContextBase(ITestPerson testPerson, StarApplication application, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider)
+        protected TestContextBase(ITestPerson testPerson, StarApplication application, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder)
         {
+            ContainerEnvironmentBuilder = containerEnvironmentBuilder;
             _testPerson = testPerson;
             _application = application;
             _batchJobFacade = batchJobFacade;

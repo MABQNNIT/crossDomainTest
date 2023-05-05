@@ -16,7 +16,7 @@ public class TestPersonBuilder
     private string? _unemploymentFundCode = null;
     private string? _cpr = null;
     private int _age = 25;
-    private readonly IJobSearchTestPersonCreator? _jobSearchTestPersonCreator;
+    private readonly IJobSearchTestPersonCreator _jobSearchTestPersonCreator;
     private readonly List<Action> _actions = new();
 
     private TestPersonBuilder(ContainerEnvironmentBuilder? containerEnvironmentBuilder)
@@ -89,6 +89,8 @@ public class TestPersonBuilder
     {
         string cpr = _cpr ?? new RandomCprGenerator().Generate(_age, cpr => false);
 
+        Console.WriteLine($"Kasper: Building {cpr} and {_jobSearchTestPersonCreator.GetType().Name}");
+
         ISecurityContext securityContext = new SecurityContextBuilder()
             .WithCallingAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
             .WithImpersonatedAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
@@ -97,7 +99,6 @@ public class TestPersonBuilder
 
         IBuilderInput input = new BuilderInput(cpr);
         await _jobSearchTestPersonCreator.Create(input, securityContext);
-
 
         foreach (var action in _actions)
         {

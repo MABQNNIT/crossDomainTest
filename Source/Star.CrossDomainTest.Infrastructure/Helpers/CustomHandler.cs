@@ -23,7 +23,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             if (response.StatusCode != System.Net.HttpStatusCode.OK)
             {
                 string content = await response.Content.ReadAsStringAsync(cancellationToken);
-                throw new Exception(content);
+                string? reqString = request.RequestUri?.ToString();
+                throw new Exception(reqString + ":" + content);
             }
 
             if (response.Headers.TryGetValues("X-CorrelationId", out IEnumerable<string>? values))

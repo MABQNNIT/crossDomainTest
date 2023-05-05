@@ -7,7 +7,6 @@ using Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using System;
 using System.Linq;
 using System.Net.Http;
@@ -21,7 +20,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
         private readonly ContainerEnvironmentBuilder _containerEnvironmentBuilder;
         public ITestPerson TestPerson { get; private set; }
         public IServiceProvider ServiceProvider { get; }
-        public Exception? Exception { get; private set; }
         private ContainerEnvironment? _containerEnvironment;
 
         private TestExecutor(ContainerEnvironmentBuilder containerEnvironmentBuilder)
@@ -36,6 +34,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             executor._containerEnvironment = environmentBuilder.Build();
             await executor._containerEnvironment.StartAll();
             executor.TestPerson = await builder.Build(environmentBuilder);
+            await Task.Delay(1000); //might me required...(?)
 
             if (environmentBuilder.ProfileData is not null && environmentBuilder.HasItem(x => x.Container.Name.Contains(environmentBuilder.ProfileData.Name)))
             {
@@ -118,14 +117,12 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
                 .Single(x => x.Container.Name == $"/{_containerEnvironmentBuilder.JobSearch!.EventReceiver!.Name}")
                 .Container;
 
-            var (stdout, _) = await jobSearchEventReceiverContainer.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
             DateTime expiryTime = DateTime.Now.AddMilliseconds(timeoutInMilliseconds);
-            while (!stdout.Contains("Finish consuming"))
+            string stdout;
+
+            do
             {
-                if (Exception != null)
-                {
-                    throw Exception;
-                }
+                (stdout, _) = await jobSearchEventReceiverContainer.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
 
                 if (DateTime.Now > expiryTime)
                 {
@@ -134,9 +131,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
                 }
 
                 await Task.Delay(100);
-                (stdout, _) = await jobSearchEventReceiverContainer.GetLogsAsync(timestampsEnabled: false)
-                    .ConfigureAwait(false);
             }
+            while (!stdout.Contains("Finish consuming"));
         }
 
         public WireMockTestContext InCustomMockServer(ILocalEndpoint endpoint)

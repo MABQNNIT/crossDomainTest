@@ -2,21 +2,19 @@
 using DotNet.Testcontainers.Volumes;
 using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Linq;
 using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public class ContainerEnvironment : IDisposable
 {
-    public readonly ICollection<ContainerDefinition> _containers;
+    public ICollection<ContainerDefinition> Containers { get; }
     private readonly INetwork _network;
     private readonly IVolume _sslTrustStore;
 
     public ContainerEnvironment(ICollection<ContainerDefinition> containers, INetwork network, IVolume sslTrustStore)
     {
-        _containers = containers;
+        Containers = containers;
         _network = network;
         _sslTrustStore = sslTrustStore;
     }
@@ -34,7 +32,7 @@ public class ContainerEnvironment : IDisposable
         await _network.CreateAsync().ConfigureAwait(false);
         await _sslTrustStore.CreateAsync().ConfigureAwait(false);
 
-        foreach (ContainerDefinition container in _containers)
+        foreach (ContainerDefinition container in Containers)
         {
             await container.Container.StartAsync();
             if (container.OnCreated != null)
@@ -42,17 +40,5 @@ public class ContainerEnvironment : IDisposable
                 await container.OnCreated.Invoke(container.Container);
             }
         }
-    }
-
-    public async Task<ContainerExecutionResult> Execute()
-    {
-        var container = _containers.Single().Container;
-        await container.StartAsync();
-        long exitCode = await container.GetExitCodeAsync();
-        var logs = await container.GetLogsAsync();
-        await container.StopAsync();
-        await container.DisposeAsync();
-
-        return new ContainerExecutionResult(exitCode, logs.Stdout);
     }
 }

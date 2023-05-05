@@ -17,8 +17,9 @@ public record RabbitMqComponent(string Name, int ServerPort, int ManagementPort)
 public record DockerComponentWithPort(string Name, int Port);
 public record DockerDatabaseComponent(string Name, int Port, string DatabaseName);
 public record DockerComponent(string Name);
+public record BatchJobDockerComponent(string Name);
 public record JobSearch(DockerComponentWithPort? WebApi, DockerDatabaseComponent? Database, DockerComponent? EventReceiver);
-public record EksterneData(DockerComponentWithPort? WebApi, DockerDatabaseComponent? Database, DockerComponent? BatchJob);
+public record EksterneData(DockerComponentWithPort? WebApi, DockerDatabaseComponent? Database, BatchJobDockerComponent? EventPublisherBatchJob);
 public record EksternKommunikation(DockerComponentWithPort? WebApi, DockerDatabaseComponent? Database, DockerComponent? EventReceiver);
 
 public class ContainerEnvironmentBuilder
@@ -29,7 +30,7 @@ public class ContainerEnvironmentBuilder
     public EksternKommunikation? EksternKommunikation { get; private set; }
     public RabbitMqComponent? RabbitMqComponent { get; private set; }
 
-    private string RandomString { get; }
+    private readonly string _randomString;
     private readonly INetwork _network;
     private readonly IVolume _sslTrustStore;
     private readonly List<ContainerDefinition> _containers = new();
@@ -47,14 +48,14 @@ public class ContainerEnvironmentBuilder
         EksternKommunikation = new EksternKommunikation(null, null, null);
         ProfileData = null;
         EksterneData = new EksterneData(null, null, null);
-        RandomString = Guid.NewGuid().ToString("D").Substring(0, 4) + "-";
+        _randomString = Guid.NewGuid().ToString("D").Substring(0, 4) + "-";
         _network = new NetworkBuilder()
-                    .WithDriver(NetworkDriver.Bridge)
-                    .WithName(RandomString + "cross-domain-test-network")
-                    .Build();
+            .WithDriver(NetworkDriver.Bridge)
+            .WithName(_randomString + "cross-domain-test-network")
+            .Build();
 
         _sslTrustStore = new VolumeBuilder()
-            .WithName(RandomString + "cross-domain-test-SSL-Trust-Store")
+            .WithName(_randomString + "cross-domain-test-SSL-Trust-Store")
             .Build();
     }
 
@@ -72,7 +73,6 @@ public class ContainerEnvironmentBuilder
             .WithJobSearchDb()
             .WithJobSearchWebApi()
             .WithJobSearchEventReceiver();
-        //.WithEksterneDataEventPublisher();
     }
 
     public ContainerEnvironmentBuilder WithProfileData()
@@ -126,7 +126,7 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Path", "/https/local.pfx")
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", "1234")
             .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
-            .AddEventBrokerConfiguration()
+            .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch!.Database!))
             .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileData!))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
@@ -154,7 +154,7 @@ public class ContainerEnvironmentBuilder
             .WithName(JobSearch.EventReceiver.Name)
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration()
+            .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch!.Database!))
             .Build();
         _containers.Add(new ContainerDefinition(container));
@@ -191,7 +191,7 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Path", "/https/local.pfx")
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", "1234")
             .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
-            .AddEventBrokerConfiguration()
+            .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("EksternKommunikationUserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
             .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileData!))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
@@ -217,7 +217,7 @@ public class ContainerEnvironmentBuilder
             .WithName(EksternKommunikation.EventReceiver.Name)
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration()
+            .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
             .Build();
         _containers.Add(new ContainerDefinition(container));
@@ -227,26 +227,24 @@ public class ContainerEnvironmentBuilder
     #endregion
 
     #region EksterneData
-    public ContainerEnvironmentBuilder WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId)
+    public ContainerDefinition WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId)
     {
         EksterneData = EksterneData! with
         {
-            BatchJob = new DockerComponent("eksternedata-eventpublisher.star.localhost")
+            EventPublisherBatchJob = new BatchJobDockerComponent(GetUniqueName($"{batchJob.Name}-eksternedata-eventpublisher.star.localhost"))
         };
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternedata-eventpublisher:latest-stable")
-            .WithName(EksterneData.BatchJob.Name)
+            .WithName(EksterneData.EventPublisherBatchJob.Name)
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration()
+            .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("BiStaging", Constants.GetConnectionString(IsLocalHost, EksterneData!.Database!))
             .WithEnvironment("ConnectionStrings__BiStaging", Constants.GetConnectionString(IsLocalHost, EksterneData!.Database!))
             .WithEnvironment("CorrelationId", correlationId.ToString())
             .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJob.Name)
             .Build();
-        _containers.Add(new ContainerDefinition(container));
-
-        return this;
+        return new ContainerDefinition(container);
     }
     public ContainerEnvironmentBuilder WithStagingDwh()
     {
@@ -325,7 +323,7 @@ public class ContainerEnvironmentBuilder
         return this;
     }
 
-    private string GetUniqueName(string containerName) => RandomString + containerName;
+    private string GetUniqueName(string containerName) => _randomString + containerName;
 
     public ContainerEnvironment Build()
     {

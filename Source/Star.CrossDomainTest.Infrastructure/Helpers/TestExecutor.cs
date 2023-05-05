@@ -12,6 +12,7 @@ using System;
 using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
+using DotNet.Testcontainers.Containers;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers
 {
@@ -113,9 +114,9 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
 
         public async Task WaitForJobSearchEventReceiverConsumeEvent(double timeoutInMilliseconds)
         {
-            var jobSearchEventReceiverContainer = _containerEnvironment?._containers
-                .SingleOrDefault(x => x.Container.Name == "/jobsearch-eksternedata-eventreceiver.star.localhost")
-                ?.Container;
+            IContainer jobSearchEventReceiverContainer = _containerEnvironment!.Containers
+                .Single(x => x.Container.Name == $"/{_containerEnvironmentBuilder.JobSearch!.EventReceiver!.Name}")
+                .Container;
 
             var (stdout, _) = await jobSearchEventReceiverContainer.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
             DateTime expiryTime = DateTime.Now.AddMilliseconds(timeoutInMilliseconds);

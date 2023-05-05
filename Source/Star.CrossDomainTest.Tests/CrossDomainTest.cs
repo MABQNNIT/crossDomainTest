@@ -39,8 +39,8 @@ namespace Star.CrossDomainTest.Tests
 
                 // 2. Opdatér adresse i BI og afvikl EventPublisher
                 await executor.InEksterneData().ExecuteSql((db, testPerson) => InsertAddresseOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
-                await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
-
+                await executor.InEksterneData().RunBatchJob(environment, x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
+                
                 // 3. Afvent at JobsearchEventReceiver modtager event
                 await executor.WaitForJobSearchEventReceiverConsumeEvent(10000);
 
@@ -117,7 +117,7 @@ namespace Star.CrossDomainTest.Tests
                     await executor.InJobSearch().AsCitizen().ExpectErrorCode(expectedErrorCode, x => x.Joboenske.V1.CreateJoboensker(occupation.Occupation.ConceptUriDa));
                 });
 
-                await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
+                await executor.InEksterneData().RunBatchJob(environment, x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
             }
         }
     }

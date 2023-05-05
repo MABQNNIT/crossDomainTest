@@ -68,16 +68,10 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             _serviceProvider.GetRequiredService<EventHandlerManager>().AddEventHandler(publisher, _application, eventHandlerExecuted);
         }
 
-        public async Task InvokeEventHandler(StarApplication publisher)
+        public async Task<ReturnCode> RunBatchJob(ContainerEnvironmentBuilder containerEnvironmentBuilder, Func<TBatchJobFacade, IBatchJob> body)
         {
-            EventHandlerManager manager = _serviceProvider.GetRequiredService<EventHandlerManager>();
-            await manager.InvokeEventHandler(publisher, _application);
-        }
-
-        public async Task<ReturnCode> RunBatchJob(Func<TBatchJobFacade, IBatchJob> body)
-        {
-            IBatchJob batchJob = body.Invoke(_batchJobFacade);
-            ReturnCode returnCode = await batchJob.Execute();
+            IBatchJob batchJob = body(_batchJobFacade);
+            ReturnCode returnCode = await batchJob.Execute(containerEnvironmentBuilder);
             return returnCode;
         }
 

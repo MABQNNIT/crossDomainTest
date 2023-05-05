@@ -37,10 +37,10 @@ namespace Star.CrossDomainTest.Tests
 
                 // 2. Opdatér adresse i BI og afvikl EventPublisher
                 await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertAddresseOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
-                await executor.InEksterneData().RunBatchJob(environment, x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
+                await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // 3. Afvent at JobsearchEventReceiver modtager event
-                await executor.WaitForJobSearchEventReceiverConsumeEvent(10000);
+                await executor.WaitForConsumedEvent(environment!.JobSearch!.EventReceiver!, 10000);
 
                 // 4. Hent CV igen og verificér at adresse er opdateret
                 GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V2.GetCv());
@@ -52,9 +52,9 @@ namespace Star.CrossDomainTest.Tests
         public async Task DawaTest()
         {
             ContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.Create()
-                .WithDawaMockServer("Simple1")
-                .WithAnkiroManagementMockServer("Simple1")
-                .WithAnkiroSearchMockServer("Simple1")
+                .WithMockServerDawa("Simple1")
+                .WithMockServerAnkiroManagement("Simple1")
+                .WithMockServerAnkiroSearch("Simple1")
                 .WithJobSearchDb()
                 .WithProfileData()
                 .WithJobSearchWebApi();
@@ -111,7 +111,7 @@ namespace Star.CrossDomainTest.Tests
                     await executor.InJobSearch().AsCitizen().ExpectErrorCode(expectedErrorCode, x => x.Joboenske.V1.CreateJoboensker(occupation.Occupation.ConceptUriDa));
                 });
 
-                await executor.InEksterneData().RunBatchJob(environment, x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
+                await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
             }
         }
     }

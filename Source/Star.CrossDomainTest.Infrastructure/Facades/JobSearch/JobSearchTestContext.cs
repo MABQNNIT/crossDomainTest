@@ -2,6 +2,7 @@
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.Framework.Security;
 using System;
+using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 

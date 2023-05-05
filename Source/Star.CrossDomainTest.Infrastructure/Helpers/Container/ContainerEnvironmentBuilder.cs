@@ -287,7 +287,7 @@ public class ContainerEnvironmentBuilder
         return this;
     }
 
-    public ContainerEnvironmentBuilder WithDawaMockServer(string scriptSubFolder)
+    public ContainerEnvironmentBuilder WithMockServerDawa(string scriptSubFolder)
     {
         int port = _wireMockPortCounter;
         Interlocked.Increment(ref _wireMockPortCounter);
@@ -296,7 +296,7 @@ public class ContainerEnvironmentBuilder
         return WithCustomMockServer(Dawa);
     }
 
-    public ContainerEnvironmentBuilder WithAnkiroSearchMockServer(string scriptSubFolder)
+    public ContainerEnvironmentBuilder WithMockServerAnkiroSearch(string scriptSubFolder)
     {
         int port = _wireMockPortCounter;
         Interlocked.Increment(ref _wireMockPortCounter);
@@ -305,7 +305,7 @@ public class ContainerEnvironmentBuilder
         return WithCustomMockServer(AnkiroSearch);
     }
 
-    public ContainerEnvironmentBuilder WithAnkiroManagementMockServer(string scriptSubFolder)
+    public ContainerEnvironmentBuilder WithMockServerAnkiroManagement(string scriptSubFolder)
     {
         int port = _wireMockPortCounter;
         Interlocked.Increment(ref _wireMockPortCounter);

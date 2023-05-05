@@ -6,6 +6,8 @@ using Star.Foundation.Framework.Security;
 using Star.Foundation.Security.Helpers;
 using System;
 using System.Threading.Tasks;
+using DotNet.Testcontainers.Containers;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -68,10 +70,10 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         _serviceProvider.GetRequiredService<EventHandlerManager>().AddEventHandler(publisher, _application, eventHandlerExecuted);
     }
 
-    public async Task<ReturnCode> RunBatchJob(ContainerEnvironmentBuilder containerEnvironmentBuilder, Func<TBatchJobFacade, IBatchJob> body)
+    public async Task<ReturnCode> RunBatchJob(Func<TBatchJobFacade, IBatchJob> body)
     {
         IBatchJob batchJob = body(_batchJobFacade);
-        ReturnCode returnCode = await batchJob.Execute(containerEnvironmentBuilder);
+        ReturnCode returnCode = await batchJob.Execute(ContainerEnvironmentBuilder);
         return returnCode;
     }
 

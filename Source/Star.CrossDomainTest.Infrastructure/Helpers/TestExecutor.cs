@@ -104,38 +104,11 @@ public class TestExecutor : IAsyncDisposable
         ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
         return new EksterneDataTestContext(TestPerson, new EksterneDataBatchJobFacade(correlationIdCollector), ServiceProvider, _containerEnvironmentBuilder);
     }
-    //public async Task WaitForRabbitMqToGetEvent(double timeoutInMilliseconds)
-    //{
-    //    var RabbitMqContainer = _containerEnvironment?._containers
-    //        .SingleOrDefault(x => x.Container.Name == "/myrabbitMq.star.localhost")
-    //        ?.Container;
 
-    //    var (stdout, _) = await RabbitMqContainer.GetLogsAsync(timestampsEnabled: false)
-    //        .ConfigureAwait(false);
-    //    DateTime expiryTime = DateTime.Now.AddMilliseconds(timeoutInMilliseconds);
-    //    while (!stdout.Contains("closing AMQP connection"))
-    //    {
-    //        if (Exception != null)
-    //        {
-    //            throw Exception;
-    //        }
-
-    //        if (DateTime.Now > expiryTime)
-    //        {
-    //            string message = $"RabbitMq did not pickup an event within the specificed timeout of: {timeoutInMilliseconds} milliseconds";
-    //            throw new TimeoutException(message);
-    //        }
-
-    //        await Task.Delay(100);
-    //        (stdout, _) = await RabbitMqContainer.GetLogsAsync(timestampsEnabled: false)
-    //            .ConfigureAwait(false);
-    //    }
-    //}
-
-    public async Task WaitForJobSearchEventReceiverConsumeEvent(double timeoutInMilliseconds)
+    public async Task WaitForConsumedEvent(EventConsumerDockerComponent component, double timeoutInMilliseconds)
     {
-        IContainer jobSearchEventReceiverContainer = _containerEnvironment!.Containers
-            .Single(x => x.Container.Name == $"/{_containerEnvironmentBuilder.JobSearch!.EventReceiver!.Name}")
+        IContainer container = _containerEnvironment!.Containers
+            .Single(x => x.Container.Name == $"/{component.Name}")
             .Container;
 
         DateTime expiryTime = DateTime.Now.AddMilliseconds(timeoutInMilliseconds);
@@ -145,11 +118,11 @@ public class TestExecutor : IAsyncDisposable
         {
             if (DateTime.Now > expiryTime)
             {
-                string message = $"JobSearch Eventreceiver did not receive an event within the specificed timeout of: {timeoutInMilliseconds} milliseconds";
+                string message = $"{component.Name} did not receive an event within the specified timeout of '{timeoutInMilliseconds}' milliseconds";
                 throw new TimeoutException(message);
             }
             await Task.Delay(100);
-            (stdout, _) = await jobSearchEventReceiverContainer.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
+            (stdout, _) = await container.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
         }
         while (!stdout.Contains("Finish consuming"));
     }

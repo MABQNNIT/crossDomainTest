@@ -131,7 +131,7 @@ public class ContainerEnvironmentBuilder
         };
         Interlocked.Increment(ref _webApiPortCounter);
         var container = new ContainerBuilder()
-            .WithImage("starplatform.azurecr.io/jobsearch-webapi:latest-stable")
+            .WithImage("jobsearch-webapi")
             .WithName(JobSearch.WebApi.Name)
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)

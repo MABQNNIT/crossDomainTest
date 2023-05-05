@@ -8,8 +8,10 @@ using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using System;
+using System.IO;
 using System.Linq;
 using System.Net.Http;
+using System.Text;
 using System.Threading.Tasks;
 using DotNet.Testcontainers.Containers;
 
@@ -64,7 +66,34 @@ public class TestExecutor : IDisposable
 
     public void Dispose()
     {
-        _containerEnvironment?.Dispose();
+        if (_containerEnvironment is not null)
+        {
+            SaveContainerLogs(_containerEnvironmentBuilder.GetUniqueName("logs"), _containerEnvironment);
+            _containerEnvironment?.Dispose();
+        }
+    }
+
+    private static void SaveContainerLogs(string uniqueId, ContainerEnvironment containerEnvironment)
+    {
+        Console.WriteLine("Gathering logs from containers...");
+        StringBuilder sb = new();
+        
+        foreach (var c in containerEnvironment.Containers
+                     .OrderBy(x=> x.Container.Name)
+                     .Where(x=> !x.Container.Name.Contains("-db.star.localhost"))) //we do not save logs from sql server as they are usually not interesting in troubleshooting
+        {
+            var (stdout, stdError) = c.Container.GetLogsAsync(timestampsEnabled: false).GetAwaiter().GetResult();
+
+            sb.AppendLine($"============================{c.Container.Name}============================");
+            sb.AppendLine($"----------------------------stdout----------------------------");
+            sb.AppendLine(stdout);
+            sb.AppendLine($"----------------------------stderr----------------------------");
+            sb.AppendLine(stdError);
+        }
+
+        string path = Path.Combine(Environment.CurrentDirectory, uniqueId + ".txt");
+        Console.WriteLine("Saving logs to file: " + path);
+        File.WriteAllText(path, sb.ToString());
     }
 
     public JobSearchTestContext InJobSearch()

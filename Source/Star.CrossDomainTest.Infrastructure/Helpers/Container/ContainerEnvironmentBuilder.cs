@@ -141,7 +141,7 @@ public class ContainerEnvironmentBuilder
     {
         JobSearch = JobSearch! with
         {
-            EventReceiver = new DockerComponent(GetUniqueName("jobsearch-eksternedata-eventreceiver.star.localhost"))
+            EventReceiver = new EventConsumerDockerComponent(GetUniqueName("jobsearch-eksternedata-eventreceiver.star.localhost"))
         };
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/jobsearch-eksternedata-eventreceiver:latest-stable")
@@ -204,7 +204,7 @@ public class ContainerEnvironmentBuilder
     {
         EksternKommunikation = EksternKommunikation! with
         {
-            EventReceiver = new DockerComponent(GetUniqueName("eksternkommunikation-eventreceiver.star.localhost"))
+            EventReceiver = new EventConsumerDockerComponent(GetUniqueName("eksternkommunikation-eventreceiver.star.localhost"))
         };
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternkommunikation-eventreceiver")

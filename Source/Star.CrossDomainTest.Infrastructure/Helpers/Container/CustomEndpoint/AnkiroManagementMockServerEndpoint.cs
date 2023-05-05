@@ -1,16 +1,12 @@
-﻿using System.Runtime.CompilerServices;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
-
-public class AnkiroManagementMockServerEndpoint : CustomMockServerEndpoint
+public class AnkiroManagementMockServerEndpoint : CustomMockServerEndpointBase
 {
-    public AnkiroManagementMockServerEndpoint(string key, [CallerMemberName] string callerName = "") : base("ankiro-management-" + callerName, key)
+    public AnkiroManagementMockServerEndpoint(string scriptSubFolder) : base(scriptSubFolder)
     {
     }
 
     public override string ResponseExtension => ".xml";
-
-    public override string ServiceName => "Ankiro/Management";
-
-    public string GetEndpoint() => new($"{ToDockerHttpEndpoint()}Services/ManagementWebService.svc");
+    public override string ScriptFolder => "Ankiro/Management";
+    public string GetEndpoint(string dockerHttpEndpoint) => new($"{dockerHttpEndpoint}Services/ManagementWebService.svc");
 }

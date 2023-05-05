@@ -1,18 +1,18 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Facades.WireMock.ApiClient;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using System;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 
 public class WireMockTestContext
 {
     private readonly IHttpClientFactory _factory;
-    private readonly ICustomMockServerEndpoint _endpoint;
+    private readonly ILocalEndpoint _endpoint;
 
-    public WireMockTestContext(IHttpClientFactory factory, ICustomMockServerEndpoint endpoint)
+    public WireMockTestContext(IHttpClientFactory factory, ILocalEndpoint endpoint)
     {
         _factory = factory;
         _endpoint = endpoint;

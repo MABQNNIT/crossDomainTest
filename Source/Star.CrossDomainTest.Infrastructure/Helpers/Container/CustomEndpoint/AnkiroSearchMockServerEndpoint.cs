@@ -1,16 +1,12 @@
-﻿using System.Runtime.CompilerServices;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
-
-public class AnkiroSearchMockServerEndpoint : CustomMockServerEndpoint
+public class AnkiroSearchMockServerEndpoint : CustomMockServerEndpointBase
 {
-    public AnkiroSearchMockServerEndpoint(string key, [CallerMemberName] string callerName = "") : base("ankiro-search-" + callerName, key)
+    public AnkiroSearchMockServerEndpoint(string scriptSubFolder) : base(scriptSubFolder)
     {
     }
 
     public override string ResponseExtension => ".xml";
-
-    public override string ServiceName => "Ankiro/Search";
-
-    public string GetEndpoint() => new($"{ToDockerHttpEndpoint()}Services/SearchWebService.svc");
+    public override string ScriptFolder => "Ankiro/Search";
+    public string GetEndpoint(string dockerHttpEndpoint) => new($"{dockerHttpEndpoint}Services/SearchWebService.svc");
 }

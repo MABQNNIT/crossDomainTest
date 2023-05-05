@@ -139,7 +139,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             }
         }
 
-        public WireMockTestContext InCustomMockServer(CustomMockServerEndpoint endpoint)
+        public WireMockTestContext InCustomMockServer(ILocalEndpoint endpoint)
         {
             return new WireMockTestContext(ServiceProvider.GetRequiredService<IHttpClientFactory>(), endpoint);
         }

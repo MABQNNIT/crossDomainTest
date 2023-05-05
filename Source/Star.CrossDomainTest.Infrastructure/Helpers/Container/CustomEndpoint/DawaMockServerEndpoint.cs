@@ -1,13 +1,11 @@
-﻿using System;
-using System.Runtime.CompilerServices;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
-
-public class DawaMockServerEndpoint : CustomMockServerEndpoint
+public class DawaMockServerEndpoint : CustomMockServerEndpointBase
 {
-    public DawaMockServerEndpoint(string key, [CallerMemberName] string callerName = "") : base("dawa-" + callerName, key)
+    public DawaMockServerEndpoint(string scriptSubFolder) : base(scriptSubFolder)
     {
     }
-    public override string ServiceName => "Dawa";
-    public string GetEndpoint() => new($"{ToDockerHttpEndpoint()}postnumre?landpostnumre");
+
+    public override string ScriptFolder => "Dawa";
+    public string GetEndpoint(string dockerEndpoint) => new($"{dockerEndpoint}postnumre?landpostnumre");
 }

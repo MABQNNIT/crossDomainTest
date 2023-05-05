@@ -3,7 +3,6 @@ using NUnit.Framework;
 using Star.CrossDomainTest.Infrastructure;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.Foundation.Framework.Security;
 using Star.JobSearch.ClientApi.V2.Cv;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
@@ -53,26 +52,22 @@ namespace Star.CrossDomainTest.Tests
         [Test]
         public async Task DawaTest()
         {
-            var dawa = new DawaMockServerEndpoint("Simple1");
-            var ankiroManagement = new AnkiroManagementMockServerEndpoint("Simple1");
-            var ankiroSearch = new AnkiroSearchMockServerEndpoint("Simple1");
-
             ContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.Create()
+                .WithDawaMockServer("Simple1")
+                .WithAnkiroManagementMockServer("Simple1")
+                .WithAnkiroSearchMockServer("Simple1")
                 .WithJobSearchDb()
                 .WithProfileData()
-                .WithJobSearchWebApi(dawa, ankiroManagement, ankiroSearch)
-                .WithCustomMockServer(dawa)
-                .WithCustomMockServer(ankiroManagement)
-                .WithCustomMockServer(ankiroSearch);
+                .WithJobSearchWebApi();
 
             TestPersonBuilder builder = TestPersonBuilder.Empty();
 
             using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
                 await executor.InJobSearch().AsCitizen().Call(x => x.CvSoege.V1.Fritekstsoegning());
-                await executor.InCustomMockServer(dawa).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
-                await executor.InCustomMockServer(ankiroManagement).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
-                await executor.InCustomMockServer(ankiroSearch).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
+                await executor.InCustomMockServer(environment.Dawa!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
+                await executor.InCustomMockServer(environment.AnkiroManagement!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
+                await executor.InCustomMockServer(environment.AnkiroSearch!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
             }
         }
 

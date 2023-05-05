@@ -10,7 +10,7 @@ public class Constants
 
     public static string GetConnectionString(bool isLocalhost, DockerDatabaseComponent component)
     {
-        string server = isLocalhost ? $".,{component.Port}" : $"{component.Name},1433";
+        string server = isLocalhost ? $".,{component.ExternalPort}" : $"{component.Name},1433";
         return $@"Server={server};Database={component.DatabaseName}; User Id=sa; Password=Tes!!t1_23;Trusted_Connection=False;Pooling=true;TrustServerCertificate=true";
     }
 }

@@ -1,14 +1,9 @@
-﻿using System;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 
 public interface ICustomMockServerEndpoint
 {
-    string ContainerName { get; }
-    int Port { get; }
-    string Key { get; }
+    //DockerMockedServer Component { get; }
+    string ScriptSubFolder { get; }
     string ResponseExtension { get; }
-    string ServiceName { get; }
-    string ToDockerHttpEndpoint();
-    string ToLocalHttpEndpoint();
+    string ScriptFolder { get; }
 }

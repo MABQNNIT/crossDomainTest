@@ -14,8 +14,21 @@ using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public record RabbitMqComponent(string Name, int ServerPort, int ManagementPort);
-public record DockerComponentWithPort(string Name, int Port);
-public record DockerDatabaseComponent(string Name, int Port, string DatabaseName);
+public record DockerComponentWithPort(string Name, int ExternalPort);
+
+public interface ILocalEndpoint
+{
+    string ToLocalHttpEndpoint();
+}
+public record DockerMockedServer<T>(string Name, int ExternalPort, T Endpoint) : ILocalEndpoint
+    where T : ICustomMockServerEndpoint
+{
+    private const int WireMockDefaultPort = 8080;
+    public string ToDockerHttpEndpoint() => new($"http://{Name}:{WireMockDefaultPort}/");
+    public string ToLocalHttpEndpoint() => new($"http://localhost:{ExternalPort}/");
+}
+
+public record DockerDatabaseComponent(string Name, int ExternalPort, string DatabaseName);
 public record DockerComponent(string Name);
 public record BatchJobDockerComponent(string Name);
 public record JobSearch(DockerComponentWithPort? WebApi, DockerDatabaseComponent? Database, DockerComponent? EventReceiver);
@@ -24,6 +37,9 @@ public record EksternKommunikation(DockerComponentWithPort? WebApi, DockerDataba
 
 public class ContainerEnvironmentBuilder
 {
+    public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
+    public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; private set; }
+    public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
     public JobSearch? JobSearch { get; private set; }
     public EksterneData? EksterneData { get; private set; }
     public DockerDatabaseComponent? ProfileData { get; private set; }
@@ -37,6 +53,7 @@ public class ContainerEnvironmentBuilder
     private const bool IsLocalHost = false;
     private const bool DoCleanUp = true;
 
+    private static int _wireMockPortCounter = 8080;
     private static int _sqlPortCounter = 1434;
     private static int _webApiPortCounter = 5010;
     private static int _rabbitMqGuiPortCounter = 15672;
@@ -106,10 +123,7 @@ public class ContainerEnvironmentBuilder
         return WithDatabase("starplatform.azurecr.io/jobsearch-db:1", JobSearch.Database);
     }
 
-    public ContainerEnvironmentBuilder WithJobSearchWebApi(
-        DawaMockServerEndpoint? dawa = null,
-        AnkiroManagementMockServerEndpoint? ankiroManagement = null,
-        AnkiroSearchMockServerEndpoint? ankiroSearch = null)
+    public ContainerEnvironmentBuilder WithJobSearchWebApi()
     {
         JobSearch = JobSearch! with
         {
@@ -131,11 +145,11 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileData!))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
-            .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", dawa?.GetEndpoint())
-            .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress", ankiroManagement?.GetEndpoint())
-            .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress", ankiroSearch?.GetEndpoint())
-            .WithPortBinding(JobSearch.WebApi.Port, 443)
-            .WithExposedPort(JobSearch.WebApi.Port)
+            .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", Dawa?.Endpoint.GetEndpoint(Dawa.ToDockerHttpEndpoint()))
+            .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress", AnkiroManagement?.Endpoint.GetEndpoint(AnkiroManagement.ToDockerHttpEndpoint()))
+            .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress", AnkiroSearch?.Endpoint.GetEndpoint(AnkiroSearch.ToDockerHttpEndpoint()))
+            .WithPortBinding(JobSearch.WebApi.ExternalPort, 443)
+            .WithExposedPort(JobSearch.WebApi.ExternalPort)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -196,8 +210,8 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileData!))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
-            .WithPortBinding(EksternKommunikation.WebApi.Port, 443)
-            .WithExposedPort(EksternKommunikation.WebApi.Port)
+            .WithPortBinding(EksternKommunikation.WebApi.ExternalPort, 443)
+            .WithExposedPort(EksternKommunikation.WebApi.ExternalPort)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -264,8 +278,8 @@ public class ContainerEnvironmentBuilder
             .WithImage(imageName)
             .WithName(component.Name)
             .WithCleanUp(DoCleanUp)
-            .WithPortBinding(component.Port, 1433)
-            .WithExposedPort(component.Port)
+            .WithPortBinding(component.ExternalPort, 1433)
+            .WithExposedPort(component.ExternalPort)
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new SqlServerWaitStrategy()))
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -293,11 +307,39 @@ public class ContainerEnvironmentBuilder
         return this;
     }
 
-    public ContainerEnvironmentBuilder WithCustomMockServer(ICustomMockServerEndpoint endpoint)
+    public ContainerEnvironmentBuilder WithDawaMockServer(string scriptSubFolder)
     {
-        var configPath = Path.GetFullPath($"./Mappings/{endpoint.ServiceName}/{endpoint.Key}");
+        int port = _wireMockPortCounter;
+        Interlocked.Increment(ref _wireMockPortCounter);
+
+        Dawa = new DockerMockedServer<DawaMockServerEndpoint>(GetUniqueName("dawa"), port, new DawaMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(Dawa);
+    }
+
+    public ContainerEnvironmentBuilder WithAnkiroSearchMockServer(string scriptSubFolder)
+    {
+        int port = _wireMockPortCounter;
+        Interlocked.Increment(ref _wireMockPortCounter);
+
+        AnkiroSearch = new DockerMockedServer<AnkiroSearchMockServerEndpoint>(GetUniqueName("ankiro-search"), port, new AnkiroSearchMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(AnkiroSearch);
+    }
+
+    public ContainerEnvironmentBuilder WithAnkiroManagementMockServer(string scriptSubFolder)
+    {
+        int port = _wireMockPortCounter;
+        Interlocked.Increment(ref _wireMockPortCounter);
+
+        AnkiroManagement = new DockerMockedServer<AnkiroManagementMockServerEndpoint>(GetUniqueName("ankiro-management"), port, new AnkiroManagementMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(AnkiroManagement);
+    }
+
+    private ContainerEnvironmentBuilder WithCustomMockServer<T>(DockerMockedServer<T> component) 
+        where T : ICustomMockServerEndpoint
+    {
+        var configPath = Path.GetFullPath($"./Mappings/{component.Endpoint.ScriptFolder}/{component.Endpoint.ScriptSubFolder}");
         string mappingFile = Path.Combine(configPath, "mappings.json");
-        string responseFile = Path.Combine(configPath, $"response{endpoint.ResponseExtension}");
+        string responseFile = Path.Combine(configPath, $"response{component.Endpoint.ResponseExtension}");
         if (!File.Exists(mappingFile))
         {
             throw new FileNotFoundException(mappingFile);
@@ -306,24 +348,25 @@ public class ContainerEnvironmentBuilder
         {
             throw new FileNotFoundException(responseFile);
         }
+
         //https://hub.docker.com/r/wiremock/wiremock
         IContainer container = new ContainerBuilder()
             .WithNetwork(_network)
             .WithImage("wiremock/wiremock:2.32.0-alpine")
-            .WithName(GetUniqueName(endpoint.ContainerName))
-            //.WithPortBinding(endpoint.Port, 8080)
-            //.WithExposedPort(endpoint.Port)
+            .WithName(component.Name)
+            .WithPortBinding(component.ExternalPort, 8080)
+            .WithExposedPort(component.ExternalPort)
             //.WithExposedPort(8443)
             //.WithCommand("--https-port", "8443")
             .WithBindMount(mappingFile, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)
-            .WithBindMount(responseFile, $"/home/wiremock/__files/response{endpoint.ResponseExtension}", AccessMode.ReadWrite)
+            .WithBindMount(responseFile, $"/home/wiremock/__files/response{component.Endpoint.ResponseExtension}", AccessMode.ReadWrite)
             .Build();
 
         _containers.Add(new ContainerDefinition(container));
         return this;
     }
 
-    private string GetUniqueName(string containerName) => _randomString + containerName;
+    public string GetUniqueName(string containerName) => _randomString + containerName;
 
     public ContainerEnvironment Build()
     {

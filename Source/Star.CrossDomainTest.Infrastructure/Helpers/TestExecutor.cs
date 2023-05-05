@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using DotNet.Testcontainers.Containers;
+using Microsoft.Extensions.DependencyInjection;
 using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
@@ -7,18 +8,17 @@ using Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using System;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
-using DotNet.Testcontainers.Containers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
-public class TestExecutor : IDisposable
+public class TestExecutor : IAsyncDisposable
 {
     private readonly ContainerEnvironmentBuilder _containerEnvironmentBuilder;
     public ITestPerson TestPerson { get; private set; }
@@ -37,10 +37,11 @@ public class TestExecutor : IDisposable
         executor._containerEnvironment = environmentBuilder.Build();
         await executor._containerEnvironment.StartAll();
         executor.TestPerson = await builder.Build(environmentBuilder);
-            
+
         if (environmentBuilder.ProfileData is not null)
         {
-            new ProfileDataBuilder(Constants.GetConnectionString(true, environmentBuilder.ProfileData)).Build(Constants.ModerniseringFunktionscertifikatFid);
+            var b = new ProfileDataBuilder(Constants.GetConnectionString(true, environmentBuilder.ProfileData));
+            await b.Build(Constants.ModerniseringFunktionscertifikatFid);
         }
         return executor;
     }
@@ -65,25 +66,16 @@ public class TestExecutor : IDisposable
         return retryPolicy;
     }
 
-    public void Dispose()
+    private static async Task SaveContainerLogs(string uniqueId, ContainerEnvironment containerEnvironment)
     {
-        if (_containerEnvironment is not null)
-        {
-            SaveContainerLogs(_containerEnvironmentBuilder.GetUniqueName("logs"), _containerEnvironment);
-            _containerEnvironment?.Dispose();
-        }
-    }
-
-    private static void SaveContainerLogs(string uniqueId, ContainerEnvironment containerEnvironment)
-    {
-        Console.WriteLine("Gathering logs from containers...");
+        await Console.Out.WriteLineAsync("Gathering logs from containers...");
         StringBuilder sb = new();
-        
+
         foreach (var c in containerEnvironment.Containers
-                     .OrderBy(x=> x.Container.Name)
-                     .Where(x=> !x.Container.Name.Contains("-db.star.localhost"))) //we do not save logs from sql server as they are usually not interesting in troubleshooting
+                     .OrderBy(x => x.Container.Name)
+                     .Where(x => !x.Container.Name.Contains("-db.star.localhost"))) //we do not save logs from sql server as they are usually not interesting in troubleshooting
         {
-            var (stdout, stdError) = c.Container.GetLogsAsync(timestampsEnabled: false).GetAwaiter().GetResult();
+            var (stdout, stdError) = await c.Container.GetLogsAsync(timestampsEnabled: true).ConfigureAwait(false);
 
             sb.AppendLine($"============================{c.Container.Name}============================");
             sb.AppendLine($"----------------------------stdout----------------------------");
@@ -93,8 +85,8 @@ public class TestExecutor : IDisposable
         }
 
         string path = Path.Combine(Environment.CurrentDirectory, uniqueId + ".txt");
-        Console.WriteLine("Saving logs to file: " + path);
-        File.WriteAllText(path, sb.ToString());
+        await Console.Out.WriteLineAsync("Saving logs to file: " + path);
+        await File.WriteAllTextAsync(path, sb.ToString());
     }
 
     public JobSearchTestContext InJobSearch()
@@ -151,15 +143,13 @@ public class TestExecutor : IDisposable
 
         do
         {
-            (stdout, _) = await jobSearchEventReceiverContainer.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
-
             if (DateTime.Now > expiryTime)
             {
                 string message = $"JobSearch Eventreceiver did not receive an event within the specificed timeout of: {timeoutInMilliseconds} milliseconds";
                 throw new TimeoutException(message);
             }
-
             await Task.Delay(100);
+            (stdout, _) = await jobSearchEventReceiverContainer.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
         }
         while (!stdout.Contains("Finish consuming"));
     }
@@ -167,5 +157,14 @@ public class TestExecutor : IDisposable
     public WireMockTestContext InCustomMockServer(ILocalEndpoint endpoint)
     {
         return new WireMockTestContext(ServiceProvider.GetRequiredService<IHttpClientFactory>(), endpoint);
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_containerEnvironment is not null)
+        {
+            await SaveContainerLogs(_containerEnvironmentBuilder.GetUniqueName("logs"), _containerEnvironment);
+            _containerEnvironment?.Dispose();
+        }
     }
 }

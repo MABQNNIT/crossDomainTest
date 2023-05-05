@@ -1,4 +1,5 @@
-﻿using Microsoft.Data.SqlClient;
+﻿using System.Threading.Tasks;
+using Microsoft.Data.SqlClient;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -11,14 +12,14 @@ public class ProfileDataBuilder
         _connectionString = connectionString;
     }
 
-    public void Build(string userName)
+    public async Task Build(string userName)
     {
-        using (SqlConnection connection = new SqlConnection(_connectionString))
+        await using (SqlConnection connection = new SqlConnection(_connectionString))
         {
-            connection.Open();
-            using (SqlCommand command = new SqlCommand(GetScript(userName), connection))
+            await connection.OpenAsync();
+            await using (SqlCommand command = new SqlCommand(GetScript(userName), connection))
             {
-                command.ExecuteNonQuery();
+                await command.ExecuteNonQueryAsync();
             }
         }
     }

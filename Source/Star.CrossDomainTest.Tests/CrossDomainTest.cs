@@ -29,17 +29,16 @@ namespace Star.CrossDomainTest.Tests
                 .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .WithCv();
 
-            using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
                 // 1. Hent borgers CV og verificér korrekt adresse
-                GetCvResponseDto cv = await executor.InJobSearch().AsJobCenter().Call(x => x.Cv.V2.GetCv());
-
-                VerifyAddress(cv, "Vermundsgade", "38", "2100", "København Ø");
+                GetCvResponseDto cvBeforeUpdate = await executor.InJobSearch().AsJobCenter().Call(x => x.Cv.V2.GetCv());
+                VerifyAddress(cvBeforeUpdate, "Vermundsgade", "38", "2100", "København Ø");
 
                 // 2. Opdatér adresse i BI og afvikl EventPublisher
                 await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertAddresseOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
                 await executor.InEksterneData().RunBatchJob(environment, x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
-                
+
                 // 3. Afvent at JobsearchEventReceiver modtager event
                 await executor.WaitForJobSearchEventReceiverConsumeEvent(10000);
 
@@ -62,7 +61,7 @@ namespace Star.CrossDomainTest.Tests
 
             TestPersonBuilder builder = TestPersonBuilder.Empty();
 
-            using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
                 await executor.InJobSearch().AsCitizen().Call(x => x.CvSoege.V1.Fritekstsoegning());
                 await executor.InCustomMockServer(environment.Dawa!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
@@ -92,7 +91,7 @@ namespace Star.CrossDomainTest.Tests
                 .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .WithCv();
 
-            using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
                 // 1. Hent stillingsbetegnelsen 'Helikoptorpilot' fra Taxonomy
                 GetOccupationResponseDto occupation = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupation("http://data.star.dk/esco/occupation/713b3b6a-7f49-405c-adfd-52f761bd70d6"));

@@ -8,6 +8,7 @@ using Star.JobSearch.ClientApi.V2.Cv;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 using System;
+using System.Threading;
 using System.Threading.Tasks;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
@@ -30,18 +31,6 @@ namespace Star.CrossDomainTest.Tests
 
             using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
-                await executor.InJobSearch().ExecuteDbOperationAsync(async (helper, person) =>
-                {
-                    await helper.QueryAsync(command =>
-                    {
-                        //command.CommandText = $"SELECT Count(*) FROM cv.C WHERE CivilRegistrationIdentifier = '{person.CivilRegistrationIdentifier}'";
-                        command.CommandText = $"EXEC cv.ReadCvCore '{person.CivilRegistrationIdentifier}'";
-                        var rows = command.ExecuteScalar();
-                        
-                        Console.WriteLine("Kasper: OK: " + rows);
-                    });
-                });
-
                 // 1. Hent borgers CV og verificér korrekt adresse
                 GetCvResponseDto cv = await executor.InJobSearch().AsJobCenter().Call(x => x.Cv.V2.GetCv());
 

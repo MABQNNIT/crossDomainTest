@@ -14,6 +14,7 @@ using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using DotNet.Testcontainers.Containers;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -37,7 +38,7 @@ public class TestExecutor : IDisposable
         await executor._containerEnvironment.StartAll();
         executor.TestPerson = await builder.Build(environmentBuilder);
             
-        if (environmentBuilder.ProfileData is not null && environmentBuilder.HasItem(x => x.Container.Name.Contains(environmentBuilder.ProfileData.Name)))
+        if (environmentBuilder.ProfileData is not null)
         {
             new ProfileDataBuilder(Constants.GetConnectionString(true, environmentBuilder.ProfileData)).Build(Constants.ModerniseringFunktionscertifikatFid);
         }

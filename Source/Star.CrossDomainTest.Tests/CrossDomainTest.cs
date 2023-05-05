@@ -16,7 +16,7 @@ namespace Star.CrossDomainTest.Tests
 {
     public class CrossDomainTest
     {
-        //Execute in cmd "dotnet test --filter Test2" in admin mode
+        //Execute in cmd "dotnet test --filter Test2"
         [Test]
         public async Task Test2()
         {

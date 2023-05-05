@@ -4,46 +4,24 @@ using DotNet.Testcontainers.Containers;
 using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using System;
 using System.Collections.Generic;
 using System.IO;
-using System.Linq;
 using System.Threading;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
-
-public record RabbitMqComponent(string Name, int ServerPort, int ManagementPort);
-public record DockerComponentWithPort(string Name, int ExternalPort);
-
-public interface ILocalEndpoint
-{
-    string ToLocalHttpEndpoint();
-}
-public record DockerMockedServer<T>(string Name, int ExternalPort, T Endpoint) : ILocalEndpoint
-    where T : ICustomMockServerEndpoint
-{
-    private const int WireMockDefaultPort = 8080;
-    public string ToDockerHttpEndpoint() => new($"http://{Name}:{WireMockDefaultPort}/");
-    public string ToLocalHttpEndpoint() => new($"http://localhost:{ExternalPort}/");
-}
-
-public record DockerDatabaseComponent(string Name, int ExternalPort, string DatabaseName);
-public record DockerComponent(string Name);
-public record BatchJobDockerComponent(string Name);
-public record JobSearch(DockerComponentWithPort? WebApi, DockerDatabaseComponent? Database, DockerComponent? EventReceiver);
-public record EksterneData(DockerComponentWithPort? WebApi, DockerDatabaseComponent? Database, BatchJobDockerComponent? EventPublisherBatchJob);
-public record EksternKommunikation(DockerComponentWithPort? WebApi, DockerDatabaseComponent? Database, DockerComponent? EventReceiver);
 
 public class ContainerEnvironmentBuilder
 {
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; private set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
-    public JobSearch? JobSearch { get; private set; }
-    public EksterneData? EksterneData { get; private set; }
+    public JobSearchEnvironment? JobSearch { get; private set; }
+    public EksterneDataEnvironment? EksterneData { get; private set; }
     public DockerDatabaseComponent? ProfileData { get; private set; }
-    public EksternKommunikation? EksternKommunikation { get; private set; }
+    public EksternKommunikationEnvironment? EksternKommunikation { get; private set; }
     public RabbitMqComponent? RabbitMqComponent { get; private set; }
 
     private readonly string _randomString;
@@ -53,6 +31,7 @@ public class ContainerEnvironmentBuilder
     private const bool IsLocalHost = false;
     private const bool DoCleanUp = true;
 
+    //below fields are static to ensure that portnumbers are calculated across all parallel running tests (==> no port collision)
     private static int _wireMockPortCounter = 8080;
     private static int _sqlPortCounter = 1434;
     private static int _webApiPortCounter = 5010;
@@ -61,10 +40,11 @@ public class ContainerEnvironmentBuilder
 
     private ContainerEnvironmentBuilder()
     {
-        JobSearch = new JobSearch(null, null, null);
-        EksternKommunikation = new EksternKommunikation(null, null, null);
+        //Redirect logs using this: TestcontainersSettings.Logger = ...
+        JobSearch = new JobSearchEnvironment(null, null, null);
+        EksternKommunikation = new EksternKommunikationEnvironment(null, null, null);
         ProfileData = null;
-        EksterneData = new EksterneData(null, null, null);
+        EksterneData = new EksterneDataEnvironment(null, null, null);
         _randomString = Guid.NewGuid().ToString("D").Substring(0, 4) + "-";
         _network = new NetworkBuilder()
             .WithDriver(NetworkDriver.Bridge)
@@ -372,6 +352,4 @@ public class ContainerEnvironmentBuilder
     {
         return new ContainerEnvironment(_containers, _network, _sslTrustStore);
     }
-
-    public bool HasItem(Func<ContainerDefinition, bool> predicate) => _containers.Any(predicate);
 }

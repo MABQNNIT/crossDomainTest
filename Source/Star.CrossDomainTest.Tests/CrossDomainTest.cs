@@ -30,13 +30,25 @@ namespace Star.CrossDomainTest.Tests
 
             using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
+                await executor.InJobSearch().ExecuteDbOperationAsync(async (helper, person) =>
+                {
+                    await helper.QueryAsync(command =>
+                    {
+                        //command.CommandText = $"SELECT Count(*) FROM cv.C WHERE CivilRegistrationIdentifier = '{person.CivilRegistrationIdentifier}'";
+                        command.CommandText = $"EXEC cv.ReadCvCore '{person.CivilRegistrationIdentifier}'";
+                        var rows = command.ExecuteScalar();
+                        
+                        Console.WriteLine("Kasper: OK: " + rows);
+                    });
+                });
+
                 // 1. Hent borgers CV og verificér korrekt adresse
                 GetCvResponseDto cv = await executor.InJobSearch().AsJobCenter().Call(x => x.Cv.V2.GetCv());
 
                 VerifyAddress(cv, "Vermundsgade", "38", "2100", "København Ø");
 
                 // 2. Opdatér adresse i BI og afvikl EventPublisher
-                await executor.InEksterneData().ExecuteSql((db, testPerson) => InsertAddresseOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
+                await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertAddresseOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
                 await executor.InEksterneData().RunBatchJob(environment, x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
                 
                 // 3. Afvent at JobsearchEventReceiver modtager event

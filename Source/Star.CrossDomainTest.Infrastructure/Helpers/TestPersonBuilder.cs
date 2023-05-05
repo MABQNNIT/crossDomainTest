@@ -89,8 +89,6 @@ public class TestPersonBuilder
     {
         string cpr = _cpr ?? new RandomCprGenerator().Generate(_age, cpr => false);
 
-        Console.WriteLine($"Kasper: Building {cpr} and {_jobSearchTestPersonCreator.GetType().Name}");
-
         ISecurityContext securityContext = new SecurityContextBuilder()
             .WithCallingAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
             .WithImpersonatedAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)

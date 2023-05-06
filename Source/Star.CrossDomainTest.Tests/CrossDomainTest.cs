@@ -40,11 +40,12 @@ namespace Star.CrossDomainTest.Tests
                 await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // 3. Afvent at JobsearchEventReceiver modtager event
-                await executor.WaitForConsumedEvent(environment!.JobSearch!.EventReceiver!, 10000);
-
-                // 4. Hent CV igen og verificér at adresse er opdateret
-                GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V2.GetCv());
-                VerifyAddress(cvAfterUpdate, "Gærtorvet", "1", "1799", "København");
+                await executor.WaitForConsumedEvent(environment!.JobSearch!.EventReceiver!, 10000, async testExecutor =>
+                {
+                    // 4. Hent CV igen og verificér at adresse er opdateret
+                    GetCvResponseDto cvAfterUpdate = await testExecutor.InJobSearch().AsStar().Call(x => x.Cv.V2.GetCv());
+                    VerifyAddress(cvAfterUpdate, "Gærtorvet", "1", "1799", "København");
+                });
             }
         }
 

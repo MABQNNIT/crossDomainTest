@@ -105,7 +105,7 @@ public class TestExecutor : IAsyncDisposable
         return new EksterneDataTestContext(TestPerson, new EksterneDataBatchJobFacade(correlationIdCollector), ServiceProvider, _containerEnvironmentBuilder);
     }
 
-    public async Task WaitForConsumedEvent(EventConsumerDockerComponent component, double timeoutInMilliseconds)
+    public async Task WaitForConsumedEvent(EventConsumerDockerComponent component, double timeoutInMilliseconds, Func<TestExecutor, Task> func)
     {
         IContainer container = _containerEnvironment!.Containers
             .Single(x => x.Container.Name == $"/{component.Name}")
@@ -125,6 +125,8 @@ public class TestExecutor : IAsyncDisposable
             (stdout, _) = await container.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
         }
         while (!stdout.Contains("Finish consuming"));
+
+        await func(this);
     }
 
     public WireMockTestContext InCustomMockServer(ILocalEndpoint endpoint)

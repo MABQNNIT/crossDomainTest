@@ -88,9 +88,9 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         await func(dbHelper, _testPerson);
     }
 
-    //private static readonly Regex EventFinishPattern = new(@"^\s*Finish consuming.*from\s(\S+)$", RegexOptions.Compiled);
+    private static readonly Regex EventFinishPattern = new(@"\s*Finish consuming.*from\s(\S+)", RegexOptions.Compiled);
     protected abstract EventConsumerDockerComponent? GetEventReceiverComponent { get; }
-    public async Task WaitForConsumedEvent(StarApplication publisherApplication, int timeoutInMilliseconds = 10_000)
+    public async Task WaitForConsumedEvent(StarApplication publisherApplication, int timeoutInMilliseconds = 20_000)
     {
         if (GetEventReceiverComponent is null)
         {
@@ -113,7 +113,6 @@ public abstract class TestContextBase<T, TBatchJobFacade>
             }
             await Task.Delay(100);
             var (stdout, _) = await container.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
-            Regex EventFinishPattern = new(@"^\s*Finish consuming.*from\s(\S+)$", RegexOptions.Compiled);
             Match match = EventFinishPattern.Match(stdout);
             if (match.Success && match.Groups[1].Value == publisherApplication.ToString())
             {

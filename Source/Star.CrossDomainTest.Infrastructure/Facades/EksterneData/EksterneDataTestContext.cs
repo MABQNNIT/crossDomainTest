@@ -3,6 +3,7 @@ using Star.Foundation.Framework.Security;
 using System;
 using System.Threading.Tasks;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 
@@ -13,8 +14,10 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
         return Constants.GetConnectionString(true, ContainerEnvironmentBuilder.EksterneData!.Database!);
     }
 
-    public EksterneDataTestContext(ITestPerson testPerson, EksterneDataBatchJobFacade batchJobFacade,
-        IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder) : base(testPerson, StarApplication.EksterneData, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+    protected override EventConsumerDockerComponent? GetEventReceiverComponent => null;
+
+    public EksterneDataTestContext(ITestPerson testPerson, EksterneDataBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder, ContainerEnvironment containerEnvironment) 
+        : base(testPerson, StarApplication.EksterneData, batchJobFacade, serviceProvider, containerEnvironmentBuilder, containerEnvironment)
     {
     }
 

@@ -39,8 +39,7 @@ namespace Star.CrossDomainTest.Tests
                 await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // 3. Afvent at JobsearchEventReceiver modtager event
-                //TODO: should the syntax include where the event is received from?
-                await executor.WaitForConsumedEvent(environment!.JobSearch!.EventReceiver!, StarApplication.EksterneData, timeoutInMilliseconds: 10000);
+                await executor.InJobSearch().WaitForConsumedEvent(StarApplication.EksterneData, timeoutInMilliseconds: 10000);
 
                 // 4. Hent CV igen og verificér at adresse er opdateret
                 GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V2.GetCv());

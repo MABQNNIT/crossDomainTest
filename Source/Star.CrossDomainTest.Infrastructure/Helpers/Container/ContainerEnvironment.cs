@@ -6,6 +6,9 @@ using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
+/// <summary>
+/// Describes a running environment
+/// </summary>
 public class ContainerEnvironment : IDisposable
 {
     public ICollection<ContainerDefinition> Containers { get; }

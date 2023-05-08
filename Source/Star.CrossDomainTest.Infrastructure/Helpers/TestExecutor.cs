@@ -1,5 +1,4 @@
-﻿using DotNet.Testcontainers.Containers;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
@@ -9,13 +8,11 @@ using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
-using Star.Foundation.Framework.Security;
 using System;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Text;
-using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
@@ -25,7 +22,7 @@ public class TestExecutor : IAsyncDisposable
     private readonly ContainerEnvironmentBuilder _containerEnvironmentBuilder;
     public ITestPerson TestPerson { get; private set; }
     public IServiceProvider ServiceProvider { get; }
-    private ContainerEnvironment? _containerEnvironment;
+    private ContainerEnvironment _containerEnvironment;
 
     private TestExecutor(ContainerEnvironmentBuilder containerEnvironmentBuilder)
     {
@@ -54,7 +51,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
         services.AddSingleton<EventHandlerManager>();
         services.AddTransient<IJobSearchDefaultDataProvider, JobSearchDefaultDataProvider>();
-        services.AddTransient<IJobSearchEndpointProvider, JobSearchEndpointProvider>();
+        services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(_containerEnvironmentBuilder));
 
         services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
         return services.BuildServiceProvider();
@@ -93,46 +90,18 @@ public class TestExecutor : IAsyncDisposable
 
     public JobSearchTestContext InJobSearch()
     {
-        return new JobSearchTestContext(TestPerson, new JobSearchBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder);
+        return new JobSearchTestContext(TestPerson, new JobSearchBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder, _containerEnvironment);
     }
 
     public TaxonomyTestContext InTaxonomy()
     {
-        return new TaxonomyTestContext(TestPerson, new TaxonomyBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder);
+        return new TaxonomyTestContext(TestPerson, new TaxonomyBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder, _containerEnvironment);
     }
 
     public EksterneDataTestContext InEksterneData()
     {
         ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
-        return new EksterneDataTestContext(TestPerson, new EksterneDataBatchJobFacade(correlationIdCollector), ServiceProvider, _containerEnvironmentBuilder);
-    }
-
-    private static readonly Regex EventFinishPattern = new Regex(@"^.\s*Finish consuming.*\s(\S+)$", RegexOptions.Compiled);
-    public async Task WaitForConsumedEvent(EventConsumerDockerComponent receivingComponent, StarApplication senderApplication, double timeoutInMilliseconds)
-    {
-        IContainer container = _containerEnvironment!.Containers
-            .Single(x => x.Container.Name == $"/{receivingComponent.Name}")
-            .Container;
-
-        DateTime expiryTime = DateTime.Now.AddMilliseconds(timeoutInMilliseconds);
-
-        bool isComplete = false;
-        do
-        {
-            if (DateTime.Now > expiryTime)
-            {
-                string message = $"{receivingComponent.Name} did not receive an event within the specified timeout of '{timeoutInMilliseconds}' milliseconds";
-                throw new TimeoutException(message);
-            }
-            await Task.Delay(100);
-            var (stdout, _) = await container.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
-            Match match = EventFinishPattern.Match(stdout);
-            if (match.Success && match.Groups[1].Value == senderApplication.ToString())
-            {
-                isComplete = true;
-            }
-        }
-        while (!isComplete);
+        return new EksterneDataTestContext(TestPerson, new EksterneDataBatchJobFacade(correlationIdCollector), ServiceProvider, _containerEnvironmentBuilder, _containerEnvironment);
     }
 
     public WireMockTestContext InCustomMockServer(ILocalEndpoint endpoint)

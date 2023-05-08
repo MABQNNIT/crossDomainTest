@@ -1,3 +1,5 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+﻿using DotNet.Testcontainers.Containers;
 
-public record JobSearchEnvironment(DockerComponentWithPort? WebApi, DockerDatabaseComponent? Database, EventConsumerDockerComponent? EventReceiver);
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+
+public record JobSearchEnvironment(IContainer? WebApi, IContainer? Database, IContainer? EventReceiver);

@@ -1,3 +1,5 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+﻿using DotNet.Testcontainers.Containers;
 
-public record EksterneDataEnvironment(DockerComponentWithPort? WebApi, DockerDatabaseComponent? Database, BatchJobDockerComponent? EventPublisherBatchJob);
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+
+public record EksterneDataEnvironment(IContainer? WebApi, DockerDatabaseComponent? Database, IContainer? EventPublisherBatchJob);

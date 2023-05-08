@@ -1,3 +1,3 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+﻿//namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-public record DockerComponentWithPort(string Name, int ExternalPort);
+//public record DockerComponentWithPort(string Name, int ExternalPort);

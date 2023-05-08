@@ -1,3 +1,5 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+﻿using DotNet.Testcontainers.Containers;
 
-public record DockerDatabaseComponent(string Name, int ExternalPort, string DatabaseName);
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+
+public record DockerDatabaseComponent(IContainer Container, string ContainerName, string DatabaseName);

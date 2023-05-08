@@ -1,3 +1,3 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+﻿//namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-public record BatchJobDockerComponent(string Name);
+//public record BatchJobDockerComponent(string Name);

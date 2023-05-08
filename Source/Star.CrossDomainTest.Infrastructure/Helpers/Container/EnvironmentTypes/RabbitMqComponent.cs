@@ -1,3 +1,5 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+﻿using DotNet.Testcontainers.Containers;
 
-public record RabbitMqComponent(string Name, int ServerPort, int ManagementPort);
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+
+public record RabbitMqComponent(/*int ServerPort, int ManagementPort, */IContainer Container);

@@ -9,6 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading;
+using Testcontainers.MsSql;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
@@ -23,7 +24,9 @@ public class ContainerEnvironmentBuilder
     public DockerDatabaseComponent? ProfileData { get; private set; }
     public EksternKommunikationEnvironment? EksternKommunikation { get; private set; }
     public RabbitMqComponent? RabbitMqComponent { get; private set; }
-
+    public IContainer? RabbitMqContainer { get; private set; }
+    public IDBContainer? StagingDwhDBContainer { get; private set; }
+    
     private readonly string _randomString;
     private readonly INetwork _network;
     private readonly IVolume _sslTrustStore;
@@ -150,6 +153,9 @@ public class ContainerEnvironmentBuilder
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch!.Database!))
+            .DependsOn(initcontainer)
+            .DependsOn(JobSearchdbContainer)
+            .DependsOn(RabbitMqContainer)
             .Build();
         _containers.Add(new ContainerDefinition(container));
 
@@ -242,48 +248,41 @@ public class ContainerEnvironmentBuilder
     }
     public ContainerEnvironmentBuilder WithStagingDwh()
     {
-        EksterneData = EksterneData! with
-        {
-            Database = new DockerDatabaseComponent(GetUniqueName("staging_dwh-db.star.localhost"), _sqlPortCounter, "Staging_DWH")
-        };
-        Interlocked.Increment(ref _sqlPortCounter);
-        return WithDatabase("starplatform.azurecr.io/staging_dwh-db:latest-stable", EksterneData.Database);
+        StagingDwhDBContainer = WithDatabase("starplatform.azurecr.io/staging_dwh-db:latest-stable", "Staging_DWH", GetUniqueName("staging_dwh-db.star.localhost"));
+
+        return this;
     }
     #endregion
 
-    private ContainerEnvironmentBuilder WithDatabase(string imageName, DockerDatabaseComponent component)
+    private IDBContainer WithDatabase(string imageName, string database, string containerName)
     {
-        IContainer container = new ContainerBuilder()
+        IDBContainer dbcontainer = new DBContainerBuilder()
             .WithNetwork(_network)
             .WithImage(imageName)
-            .WithName(component.Name)
+            .WithDatabaseName(database)
+            .WithName(containerName)
             .WithCleanUp(DoCleanUp)
-            .WithPortBinding(component.ExternalPort, 1433)
-            .WithExposedPort(component.ExternalPort)
+            .WithPortBinding(1433, true)
+            .WithExposedPort(1433)
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new SqlServerWaitStrategy()))
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
-        _containers.Add(new ContainerDefinition(container));
-        return this;
+
+        return dbcontainer;
     }
 
     public ContainerEnvironmentBuilder WithRabbitMq()
     {
-        RabbitMqComponent = new RabbitMqComponent(GetUniqueName("myrabbitMq.star.localhost"), _rabbitMqServerPortCounter, _rabbitMqGuiPortCounter);
-        Interlocked.Increment(ref _rabbitMqServerPortCounter);
-        Interlocked.Increment(ref _rabbitMqGuiPortCounter);
-
-        var container = new ContainerBuilder()
-            .WithName(RabbitMqComponent.Name)
+        var RabbitMqContainer = new ContainerBuilder()
+            .WithName(GetUniqueName("myrabbitMq.star.localhost"))
             .WithNetwork(_network)
             .WithImage("starplatform.azurecr.io/rabbitmq:management")
-            .WithPortBinding(RabbitMqComponent.ManagementPort, 15672)
-            .WithPortBinding(RabbitMqComponent.ServerPort, 5672)
+            .WithPortBinding(15672, true)
+            .WithPortBinding(5672, true)
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new RabbitMqWaitStrategy()))
             .WithCleanUp(DoCleanUp)
             .Build();
-        _containers.Add(new ContainerDefinition(container));
-
+        _containers.Add(new ContainerDefinition(RabbitMqContainer));
         return this;
     }
 

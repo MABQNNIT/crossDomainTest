@@ -54,7 +54,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
         services.AddSingleton<EventHandlerManager>();
         services.AddTransient<IJobSearchDefaultDataProvider, JobSearchDefaultDataProvider>();
-        services.AddTransient<IJobSearchEndpointProvider, JobSearchEndpointProvider>();
+        services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(_containerEnvironmentBuilder));
 
         services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
         return services.BuildServiceProvider();
@@ -107,7 +107,7 @@ public class TestExecutor : IAsyncDisposable
         return new EksterneDataTestContext(TestPerson, new EksterneDataBatchJobFacade(correlationIdCollector), ServiceProvider, _containerEnvironmentBuilder);
     }
 
-    private static readonly Regex EventFinishPattern = new Regex(@"^.\s*Finish consuming.*\s(\S+)$", RegexOptions.Compiled);
+    private static readonly Regex EventFinishPattern = new Regex(@"^\s*Finish consuming .* from (\S+)$", RegexOptions.Compiled);
     public async Task WaitForConsumedEvent(EventConsumerDockerComponent receivingComponent, StarApplication senderApplication, double timeoutInMilliseconds)
     {
         IContainer container = _containerEnvironment!.Containers

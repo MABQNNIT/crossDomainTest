@@ -9,11 +9,13 @@ using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+using Star.Foundation.Framework.Security;
 using System;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
@@ -105,28 +107,32 @@ public class TestExecutor : IAsyncDisposable
         return new EksterneDataTestContext(TestPerson, new EksterneDataBatchJobFacade(correlationIdCollector), ServiceProvider, _containerEnvironmentBuilder);
     }
 
-    public async Task WaitForConsumedEvent(EventConsumerDockerComponent component, double timeoutInMilliseconds, Func<TestExecutor, Task> func)
+    private static readonly Regex EventFinishPattern = new Regex(@"^.\s*Finish consuming.*\s(\S+)$", RegexOptions.Compiled);
+    public async Task WaitForConsumedEvent(EventConsumerDockerComponent receivingComponent, StarApplication senderApplication, double timeoutInMilliseconds)
     {
         IContainer container = _containerEnvironment!.Containers
-            .Single(x => x.Container.Name == $"/{component.Name}")
+            .Single(x => x.Container.Name == $"/{receivingComponent.Name}")
             .Container;
 
         DateTime expiryTime = DateTime.Now.AddMilliseconds(timeoutInMilliseconds);
-        string stdout;
 
+        bool isComplete = false;
         do
         {
             if (DateTime.Now > expiryTime)
             {
-                string message = $"{component.Name} did not receive an event within the specified timeout of '{timeoutInMilliseconds}' milliseconds";
+                string message = $"{receivingComponent.Name} did not receive an event within the specified timeout of '{timeoutInMilliseconds}' milliseconds";
                 throw new TimeoutException(message);
             }
             await Task.Delay(100);
-            (stdout, _) = await container.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
+            var (stdout, _) = await container.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
+            Match match = EventFinishPattern.Match(stdout);
+            if (match.Success && match.Groups[1].Value == senderApplication.ToString())
+            {
+                isComplete = true;
+            }
         }
-        while (!stdout.Contains("Finish consuming"));
-
-        await func(this);
+        while (!isComplete);
     }
 
     public WireMockTestContext InCustomMockServer(ILocalEndpoint endpoint)

@@ -8,7 +8,6 @@ using Star.JobSearch.ClientApi.V2.Cv;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 using System;
-using System.Threading;
 using System.Threading.Tasks;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
@@ -40,12 +39,12 @@ namespace Star.CrossDomainTest.Tests
                 await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // 3. Afvent at JobsearchEventReceiver modtager event
-                await executor.WaitForConsumedEvent(environment!.JobSearch!.EventReceiver!, timeoutInMilliseconds: 10000, async testExecutor =>
-                {
-                    // 4. Hent CV igen og verificér at adresse er opdateret
-                    GetCvResponseDto cvAfterUpdate = await testExecutor.InJobSearch().AsStar().Call(x => x.Cv.V2.GetCv());
-                    VerifyAddress(cvAfterUpdate, "Gærtorvet", "1", "1799", "København");
-                });
+                //TODO: should the syntax include where the event is received from?
+                await executor.WaitForConsumedEvent(environment!.JobSearch!.EventReceiver!, StarApplication.EksterneData, timeoutInMilliseconds: 10000);
+
+                // 4. Hent CV igen og verificér at adresse er opdateret
+                GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V2.GetCv());
+                VerifyAddress(cvAfterUpdate, "Gærtorvet", "1", "1799", "København");
             }
         }
 

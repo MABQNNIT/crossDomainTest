@@ -1,4 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 
 namespace Star.CrossDomainTest.Infrastructure;
 

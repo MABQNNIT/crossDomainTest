@@ -8,6 +8,7 @@ using Star.Foundation.Security.Helpers;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Logging;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -94,7 +95,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         }
 
         IContainer container = ContainerEnvironmentBuilder!.Containers.Single(x => x.Name == EventReceiverContainer.Name);
-        var waiter = new EventWaiter(_serviceProvider.GetRequiredService<ICorrelationIdCollector>());
+        var waiter = new EventWaiter(_serviceProvider.GetRequiredService<ICorrelationIdCollector>(), _serviceProvider.GetRequiredService<ILogger<EventWaiter>>());
         await waiter.WaitForConsumedEvent(container, publisherApplication, timeoutInMilliseconds);
     }
 }

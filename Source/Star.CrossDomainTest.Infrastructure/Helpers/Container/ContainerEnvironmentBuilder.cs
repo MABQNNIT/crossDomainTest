@@ -5,13 +5,13 @@ using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
-using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
@@ -26,15 +26,7 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
     public EksternKommunikationEnvironment? EksternKommunikation { get; private set; } = new(null, null, null);
     public IContainer? InitContainer { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
-    //public IContainer? JobSearchContainer { get; private set; }
-    //public IContainer? JobSearchEventReceiverContainer { get; private set; }
-    //public IContainer? EksternKommunikationWebApiContainer { get; private set; }
-    //public IContainer? EksternKommunikationEventReceiverContainer { get; private set; }
-    //public IContainer? EksterneDataEventPublisherContainer { get; private set; }
-    //public MsSqlContainer? StagingDwhDBContainer { get; private set; }
     public MsSqlContainer? ProfileDataDbContainer { get; private set; }
-    //public MsSqlContainer? JobSearchDBContainer { get; private set; }
-    //public MsSqlContainer? EksternKommunikationDBContainer { get; private set; }
 
     private readonly string _randomSeed;
     private readonly INetwork _network;
@@ -288,8 +280,6 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .WithExternalPort(port)
             .WithCleanUp(DoCleanUp)
             .WithPortBinding(port, 1433)
-            //.WithExposedPort(1433)
-            //.WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new SqlServerWaitStrategy()))
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
 

@@ -23,9 +23,13 @@ public class ContainerEnvironmentBuilder
     public DockerDatabaseComponent? ProfileData { get; private set; }
     public EksternKommunikationEnvironment? EksternKommunikation { get; private set; }
     public RabbitMqComponent? RabbitMqComponent { get; private set; }
+    public IContainer? InitContainer { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
+    public IContainer? JobSearchContainer { get; private set; }
     public IDBContainer? StagingDwhDBContainer { get; private set; }
-    
+    public IDBContainer? ProfileDataDBContainer { get; private set; }
+    public IDBContainer? JobSearchDBContainer { get; private set; }
+
     private readonly string _randomString;
     private readonly INetwork _network;
     private readonly IVolume _sslTrustStore;
@@ -76,20 +80,19 @@ public class ContainerEnvironmentBuilder
 
     public ContainerEnvironmentBuilder WithProfileData()
     {
-        ProfileData = new DockerDatabaseComponent(GetUniqueName("profiledata-db.star.localhost"), _sqlPortCounter, "ProfileData");
-        Interlocked.Increment(ref _sqlPortCounter);
-        return WithDatabase("starplatform.azurecr.io/profiledata-db:1", ProfileData);
+        ProfileDataDBContainer = WithDatabase("starplatform.azurecr.io/profiledata-db:1", "ProfileData", GetUniqueName("profiledata-db.star.localhost"));
+        return this;
     }
     private ContainerEnvironmentBuilder WithInit()
     {
-        var container = new ContainerBuilder()
+        InitContainer = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/initcontainer:temp3")
             .WithName(GetUniqueName("init-container"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
             .Build();
-        _containers.Add(new ContainerDefinition(container));
+        _containers.Add(new ContainerDefinition(InitContainer));
 
         return this;
     }
@@ -97,12 +100,8 @@ public class ContainerEnvironmentBuilder
     #region JobSearch
     public ContainerEnvironmentBuilder WithJobSearchDb()
     {
-        JobSearch = JobSearch! with
-        {
-            Database = new DockerDatabaseComponent(GetUniqueName("jobsearch-db.star.localhost"), _sqlPortCounter, "JobSearch")
-        };
-        Interlocked.Increment(ref _sqlPortCounter);
-        return WithDatabase("starplatform.azurecr.io/jobsearch-db:1", JobSearch.Database);
+        JobSearchDBContainer = WithDatabase("starplatform.azurecr.io/jobsearch-db:1", "JobSearch", GetUniqueName("jobsearch-db.star.localhost"));
+        return this;
     }
 
     public ContainerEnvironmentBuilder WithJobSearchWebApi()
@@ -112,7 +111,7 @@ public class ContainerEnvironmentBuilder
             WebApi = new DockerComponentWithPort(GetUniqueName("jobsearch-webapi.star.localhost"), _webApiPortCounter)
         };
         Interlocked.Increment(ref _webApiPortCounter);
-        var container = new ContainerBuilder()
+        var JobSearchContainer = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/jobsearch-webapi:latest-stable")
             .WithName(JobSearch.WebApi.Name)
             .WithCleanUp(DoCleanUp)
@@ -130,12 +129,12 @@ public class ContainerEnvironmentBuilder
             .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", Dawa?.Endpoint.GetEndpoint(Dawa.ToDockerHttpEndpoint()))
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress", AnkiroManagement?.Endpoint.GetEndpoint(AnkiroManagement.ToDockerHttpEndpoint()))
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress", AnkiroSearch?.Endpoint.GetEndpoint(AnkiroSearch.ToDockerHttpEndpoint()))
-            .WithPortBinding(JobSearch.WebApi.ExternalPort, 443)
-            .WithExposedPort(JobSearch.WebApi.ExternalPort)
+            .WithPortBinding(443, true)
+            .WithExposedPort(443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
-        _containers.Add(new ContainerDefinition(container));
+        _containers.Add(new ContainerDefinition(JobSearchContainer));
 
         return this;
     }
@@ -248,7 +247,6 @@ public class ContainerEnvironmentBuilder
     public ContainerEnvironmentBuilder WithStagingDwh()
     {
         StagingDwhDBContainer = WithDatabase("starplatform.azurecr.io/staging_dwh-db:latest-stable", "Staging_DWH", GetUniqueName("staging_dwh-db.star.localhost"));
-
         return this;
     }
     #endregion

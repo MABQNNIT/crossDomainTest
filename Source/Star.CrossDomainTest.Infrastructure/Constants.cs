@@ -10,7 +10,7 @@ public class Constants
 
     public static string GetConnectionString(bool isLocalhost, MsSqlContainer dBContainer)
     {
-        string server = isLocalhost ? $".,{dBContainer.GetMappedPublicPort(1433)}" : $"{dBContainer.Name},1433";
+        string server = isLocalhost ? $".,{dBContainer.ExternalPort}" : $"{dBContainer.ContainerName},1433";
         return $@"Server={server};Database={dBContainer.DatabaseName}; User Id={MsSqlBuilder.DefaultUsername}; Password={MsSqlBuilder.DefaultPassword};Trusted_Connection=False;Pooling=true;TrustServerCertificate=true";
     }
 }

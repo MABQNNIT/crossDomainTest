@@ -1,20 +1,19 @@
-﻿using Microsoft.Extensions.Logging;
-using Docker.DotNet.Models;
+﻿using Docker.DotNet.Models;
+using DotNet.Testcontainers;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
+using Microsoft.Extensions.Logging;
+using System;
 using System.IO;
 using System.Text;
 using System.Threading;
-using System;
 using System.Threading.Tasks;
-using DotNet.Testcontainers;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer, MsSqlConfiguration>
 {
-    public const ushort MsSqlPort = 1433;
     public const string DefaultUsername = "sa";
     public const string DefaultPassword = "Tes!!t1_23";
 
@@ -45,7 +44,6 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
     protected override MsSqlBuilder Init()
     {
         return base.Init()
-            .WithPortBinding(MsSqlPort, true)
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new WaitUntil()));
     }
 
@@ -55,6 +53,10 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
         base.Validate();
 
         _ = Guard.Argument(DockerResourceConfiguration.Database, nameof(DockerResourceConfiguration.Database))
+            .NotNull()
+            .NotEmpty();
+
+        _ = Guard.Argument(DockerResourceConfiguration.ContainerName, nameof(DockerResourceConfiguration.ContainerName))
             .NotNull()
             .NotEmpty();
     }
@@ -82,6 +84,16 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
         return Merge(DockerResourceConfiguration, new MsSqlConfiguration(database: database));
     }
 
+    public MsSqlBuilder WithContainerName(string containerName)
+    {
+        return Merge(DockerResourceConfiguration, new MsSqlConfiguration(containerName: containerName));
+    }
+
+    public MsSqlBuilder WithExternalPort(int externalPort)
+    {
+        return Merge(DockerResourceConfiguration, new MsSqlConfiguration(externalPort: externalPort));
+    }
+
     private sealed class WaitUntil : IWaitUntil
     {
         private readonly string[] _command = { "/opt/mssql-tools/bin/sqlcmd", "-Q", "SELECT 1;" };
@@ -99,10 +111,11 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
 
 public sealed class MsSqlConfiguration : ContainerConfiguration
 {
-    /// <param name="database">The MsSql database.</param>
-    public MsSqlConfiguration(string database = null)
+    public MsSqlConfiguration(string database = null, string containerName = null, int? externalPort = null)
     {
         Database = database;
+        ContainerName = containerName;
+        ExternalPort = externalPort;
     }
 
     /// <summary>
@@ -112,7 +125,6 @@ public sealed class MsSqlConfiguration : ContainerConfiguration
     public MsSqlConfiguration(IResourceConfiguration<CreateContainerParameters> resourceConfiguration)
         : base(resourceConfiguration)
     {
-        // Passes the configuration upwards to the base implementations to create an updated immutable copy.
     }
 
     /// <summary>
@@ -144,8 +156,11 @@ public sealed class MsSqlConfiguration : ContainerConfiguration
         : base(oldValue, newValue)
     {
         Database = BuildConfiguration.Combine(oldValue.Database, newValue.Database);
+        ContainerName = BuildConfiguration.Combine(oldValue.ContainerName, newValue.ContainerName);
     }
     public string? Database { get; }
+    public string? ContainerName { get; }
+    public int? ExternalPort { get; }
 }
 
 public sealed class MsSqlContainer : DockerContainer
@@ -164,6 +179,8 @@ public sealed class MsSqlContainer : DockerContainer
     }
 
     public string? DatabaseName => _configuration.Database;
+    public string? ContainerName => _configuration.ContainerName;
+    public int? ExternalPort => _configuration.ExternalPort;
 
     //public string GetConnectionString()
     //{

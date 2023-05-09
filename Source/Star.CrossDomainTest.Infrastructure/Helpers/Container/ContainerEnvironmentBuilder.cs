@@ -102,16 +102,18 @@ public class ContainerEnvironmentBuilder
     #region JobSearch
     public ContainerEnvironmentBuilder WithJobSearchDb()
     {
-        JobSearch = JobSearch with
+        JobSearch = JobSearch! with
         {
             Database = WithDatabase("starplatform.azurecr.io/jobsearch-db:1", "JobSearch", GetUniqueName("jobsearch-db.star.localhost"))
         };
-
         return this;
     }
 
     public ContainerEnvironmentBuilder WithJobSearchWebApi()
     {
+        int port = _webApiPortCounter;
+        Interlocked.Increment(ref _webApiPortCounter);
+
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/jobsearch-webapi:latest-stable")
             .WithName(GetUniqueName("jobsearch-webapi.star.localhost"))
@@ -130,7 +132,7 @@ public class ContainerEnvironmentBuilder
             .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", Dawa?.Endpoint.GetEndpoint(Dawa.ToDockerHttpEndpoint()))
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress", AnkiroManagement?.Endpoint.GetEndpoint(AnkiroManagement.ToDockerHttpEndpoint()))
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress", AnkiroSearch?.Endpoint.GetEndpoint(AnkiroSearch.ToDockerHttpEndpoint()))
-            .WithPortBinding(443, true)
+            .WithPortBinding(port, 443)
             .WithExposedPort(443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -180,6 +182,7 @@ public class ContainerEnvironmentBuilder
 
     public ContainerEnvironmentBuilder WithEksternKommunikationWebApi()
     {
+        int port = _webApiPortCounter;
         Interlocked.Increment(ref _webApiPortCounter);
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternkommunikation-webapi")
@@ -196,7 +199,7 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileDataDBContainer!))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
-            .WithPortBinding(443, true)
+            .WithPortBinding(port, 443)
             .WithExposedPort(443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -266,13 +269,17 @@ public class ContainerEnvironmentBuilder
 
     private MsSqlContainer WithDatabase(string imageName, string databaseName, string containerName)
     {
+        int port = _sqlPortCounter;
+        Interlocked.Increment(ref _sqlPortCounter);
         var container = new MsSqlBuilder()
             .WithDatabase(databaseName)
             .WithNetwork(_network)
             .WithImage(imageName)
-            .WithName(containerName)
+            .WithName(containerName) //both WithName and WithContainerName are required as we need to know the container name while the container is not running too.
+            .WithContainerName(containerName)
+            .WithExternalPort(port)
             .WithCleanUp(DoCleanUp)
-            //.WithPortBinding(1433, true)
+            .WithPortBinding(port, 1433)
             //.WithExposedPort(1433)
             //.WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new SqlServerWaitStrategy()))
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -283,7 +290,7 @@ public class ContainerEnvironmentBuilder
 
     public ContainerEnvironmentBuilder WithRabbitMq()
     {
-        var RabbitMqContainer = new ContainerBuilder()
+        var container = new ContainerBuilder()
             .WithName(GetUniqueName("myrabbitMq.star.localhost"))
             .WithNetwork(_network)
             .WithImage("starplatform.azurecr.io/rabbitmq:management")
@@ -292,7 +299,7 @@ public class ContainerEnvironmentBuilder
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new RabbitMqWaitStrategy()))
             .WithCleanUp(DoCleanUp)
             .Build();
-        _containers.Add(new ContainerDefinition(RabbitMqContainer));
+        _containers.Add(new ContainerDefinition(container));
         return this;
     }
 

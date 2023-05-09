@@ -20,6 +20,5 @@
     <PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2023.3.0.1" />
     <PackageReference Include="Star.JobSearch.ClientApi" Version="2023.2.0.51" />
     <PackageReference Include="TestContainers" Version="3.1.0" />
-    <PackageReference Include="Testcontainers.MsSql" Version="3.1.0" />
   </ItemGroup>
 </Project>

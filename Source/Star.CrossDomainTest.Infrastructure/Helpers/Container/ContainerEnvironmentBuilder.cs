@@ -21,22 +21,22 @@ public class ContainerEnvironmentBuilder
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; private set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
-    public JobSearchEnvironment? JobSearch { get; private set; }
-    public EksterneDataEnvironment? EksterneData { get; private set; }
-    public EksternKommunikationEnvironment? EksternKommunikation { get; private set; }
+    public JobSearchEnvironment? JobSearch { get; private set; } = new(null, null, null);
+    public EksterneDataEnvironment? EksterneData { get; private set; } = new(null, null, null);
+    public EksternKommunikationEnvironment? EksternKommunikation { get; private set; } = new(null, null, null);
     public IContainer? InitContainer { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
-    public IContainer? JobSearchContainer { get; private set; }
-    public IContainer? JobSearchEventReceiverContainer { get; private set; }
-    public IContainer? EksternKommunikationWebApiContainer { get; private set; }
-    public IContainer? EksternKommunikationEventReceiverContainer { get; private set; }
-    public IContainer? EksterneDataEventPublisherContainer { get; private set; }
-    public IDBContainer? StagingDwhDBContainer { get; private set; }
-    public IDBContainer? ProfileDataDBContainer { get; private set; }
-    public IDBContainer? JobSearchDBContainer { get; private set; }
-    public IDBContainer? EksternKommunikationDBContainer { get; private set; }
+    //public IContainer? JobSearchContainer { get; private set; }
+    //public IContainer? JobSearchEventReceiverContainer { get; private set; }
+    //public IContainer? EksternKommunikationWebApiContainer { get; private set; }
+    //public IContainer? EksternKommunikationEventReceiverContainer { get; private set; }
+    //public IContainer? EksterneDataEventPublisherContainer { get; private set; }
+    //public MsSqlContainer? StagingDwhDBContainer { get; private set; }
+    public MsSqlContainer? ProfileDataDBContainer { get; private set; }
+    //public MsSqlContainer? JobSearchDBContainer { get; private set; }
+    //public MsSqlContainer? EksternKommunikationDBContainer { get; private set; }
 
-    private readonly string _randomString;
+    private readonly string _randomSeed;
     private readonly INetwork _network;
     private readonly IVolume _sslTrustStore;
     private readonly List<ContainerDefinition> _containers = new();
@@ -53,18 +53,14 @@ public class ContainerEnvironmentBuilder
     private ContainerEnvironmentBuilder()
     {
         //Redirect logs using this: TestcontainersSettings.Logger = ...
-        JobSearch = new JobSearchEnvironment(null, null, null);
-        EksternKommunikation = new EksternKommunikationEnvironment(null, null, null);
-        ProfileDataDBContainer = null;
-        EksterneData = new EksterneDataEnvironment(null, null, null);
-        _randomString = Guid.NewGuid().ToString("D").Substring(0, 4) + "-";
+        _randomSeed = Guid.NewGuid().ToString("D").Substring(0, 4) + "-";
         _network = new NetworkBuilder()
             .WithDriver(NetworkDriver.Bridge)
-            .WithName(_randomString + "cross-domain-test-network")
+            .WithName(_randomSeed + "cross-domain-test-network")
             .Build();
 
         _sslTrustStore = new VolumeBuilder()
-            .WithName(_randomString + "cross-domain-test-SSL-Trust-Store")
+            .WithName(_randomSeed + "cross-domain-test-SSL-Trust-Store")
             .Build();
     }
 
@@ -106,13 +102,17 @@ public class ContainerEnvironmentBuilder
     #region JobSearch
     public ContainerEnvironmentBuilder WithJobSearchDb()
     {
-        JobSearchDBContainer = WithDatabase("starplatform.azurecr.io/jobsearch-db:1", "JobSearch", GetUniqueName("jobsearch-db.star.localhost"));
+        JobSearch = JobSearch with
+        {
+            Database = WithDatabase("starplatform.azurecr.io/jobsearch-db:1", "JobSearch", GetUniqueName("jobsearch-db.star.localhost"))
+        };
+
         return this;
     }
 
     public ContainerEnvironmentBuilder WithJobSearchWebApi()
     {
-        JobSearchContainer = new ContainerBuilder()
+        var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/jobsearch-webapi:latest-stable")
             .WithName(GetUniqueName("jobsearch-webapi.star.localhost"))
             .WithCleanUp(DoCleanUp)
@@ -135,18 +135,18 @@ public class ContainerEnvironmentBuilder
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
-        _containers.Add(new ContainerDefinition(JobSearchContainer));
 
+        _containers.Add(new ContainerDefinition(container));
         JobSearch = JobSearch! with
         {
-            WebApi = JobSearchContainer
+            WebApi = container
         };
 
         return this;
     }
     public ContainerEnvironmentBuilder WithJobSearchEventReceiver()
     {
-        JobSearchEventReceiverContainer = new ContainerBuilder()
+        var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/jobsearch-eksternedata-eventreceiver:latest-stable")
             .WithName(GetUniqueName("jobsearch-eksternedata-eventreceiver.star.localhost"))
             .WithCleanUp(DoCleanUp)
@@ -154,14 +154,14 @@ public class ContainerEnvironmentBuilder
             .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch!.Database!))
             .DependsOn(InitContainer)
-            .DependsOn(JobSearchDBContainer)
+            .DependsOn(JobSearch.Database)
             .DependsOn(RabbitMqContainer)
             .Build();
-        _containers.Add(new ContainerDefinition(JobSearchEventReceiverContainer));
+        _containers.Add(new ContainerDefinition(container));
 
         JobSearch = JobSearch! with
         {
-            EventReceiver = JobSearchEventReceiverContainer
+            EventReceiver = container
         };
 
         return this;
@@ -171,14 +171,17 @@ public class ContainerEnvironmentBuilder
     #region EksternKommunikation
     public ContainerEnvironmentBuilder WithEksternKommunikationDb()
     {
-        EksternKommunikationDBContainer = WithDatabase("starplatform.azurecr.io/eksternkommunikation-db", "EksternKommunikation", GetUniqueName("eksternkommunikation-db.star.localhost"));
+        EksternKommunikation = EksternKommunikation! with
+        {
+            Database = WithDatabase("starplatform.azurecr.io/eksternkommunikation-db", "EksternKommunikation", GetUniqueName("eksternkommunikation-db.star.localhost"))
+        };
         return this;
     }
 
     public ContainerEnvironmentBuilder WithEksternKommunikationWebApi()
     {
         Interlocked.Increment(ref _webApiPortCounter);
-        EksternKommunikationWebApiContainer = new ContainerBuilder()
+        var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternkommunikation-webapi")
             .WithName(GetUniqueName("eksternkommunikation-webapi.star.localhost"))
             .WithCleanUp(DoCleanUp)
@@ -198,11 +201,11 @@ public class ContainerEnvironmentBuilder
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
-        _containers.Add(new ContainerDefinition(EksternKommunikationWebApiContainer));
+        _containers.Add(new ContainerDefinition(container));
 
         EksternKommunikation = EksternKommunikation! with
         {
-            WebApi = EksternKommunikationWebApiContainer
+            WebApi = container
         };
 
         return this;
@@ -210,7 +213,7 @@ public class ContainerEnvironmentBuilder
 
     public ContainerEnvironmentBuilder WithEksternKommunikationEventReceiver()
     {
-        EksternKommunikationEventReceiverContainer = new ContainerBuilder()
+        var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternkommunikation-eventreceiver")
             .WithName(GetUniqueName("eksternkommunikation-eventreceiver.star.localhost"))
             .WithCleanUp(DoCleanUp)
@@ -218,11 +221,11 @@ public class ContainerEnvironmentBuilder
             .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
             .Build();
-        _containers.Add(new ContainerDefinition(EksternKommunikationEventReceiverContainer));
+        _containers.Add(new ContainerDefinition(container));
 
         EksternKommunikation = EksternKommunikation! with
         {
-            EventReceiver = EksternKommunikationEventReceiverContainer
+            EventReceiver = container
         };
 
         return this;
@@ -232,7 +235,7 @@ public class ContainerEnvironmentBuilder
     #region EksterneData
     public ContainerDefinition WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId)
     {
-        EksterneDataEventPublisherContainer = new ContainerBuilder()
+        var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternedata-eventpublisher:latest-stable")
             .WithName(GetUniqueName($"{batchJob.Name}-eksternedata-eventpublisher.star.localhost"))
             .WithCleanUp(DoCleanUp)
@@ -246,34 +249,36 @@ public class ContainerEnvironmentBuilder
 
         EksterneData = EksterneData! with
         {
-            EventPublisherBatchJob = EksterneDataEventPublisherContainer
+            EventPublisherBatchJob = container
         };
 
-        return new ContainerDefinition(EksterneDataEventPublisherContainer);
+        return new ContainerDefinition(container);
     }
     public ContainerEnvironmentBuilder WithStagingDwh()
     {
-        StagingDwhDBContainer = WithDatabase("starplatform.azurecr.io/staging_dwh-db:latest-stable", "Staging_DWH", GetUniqueName("staging_dwh-db.star.localhost"));
+        EksterneData = EksterneData! with
+        {
+            Database = WithDatabase("starplatform.azurecr.io/staging_dwh-db:latest-stable", "Staging_DWH", GetUniqueName("staging_dwh-db.star.localhost"))
+        };
         return this;
     }
     #endregion
 
-    private IDBContainer WithDatabase(string imageName, string database, string containerName)
+    private MsSqlContainer WithDatabase(string imageName, string databaseName, string containerName)
     {
-        DBContainerBuilder dBContainerBuilder= new DBContainerBuilder();
-        IDBContainer dbcontainer = (IDBContainer)dBContainerBuilder
-            .WithDatabaseName(database)
+        var container = new MsSqlBuilder()
+            .WithDatabase(databaseName)
             .WithNetwork(_network)
             .WithImage(imageName)
             .WithName(containerName)
             .WithCleanUp(DoCleanUp)
-            .WithPortBinding(1433, true)
-            .WithExposedPort(1433)
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new SqlServerWaitStrategy()))
+            //.WithPortBinding(1433, true)
+            //.WithExposedPort(1433)
+            //.WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new SqlServerWaitStrategy()))
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
 
-        return dbcontainer;
+        return container;
     }
 
     public ContainerEnvironmentBuilder WithRabbitMq()
@@ -318,7 +323,7 @@ public class ContainerEnvironmentBuilder
         return WithCustomMockServer(AnkiroManagement);
     }
 
-    private ContainerEnvironmentBuilder WithCustomMockServer<T>(DockerMockedServer<T> component) 
+    private ContainerEnvironmentBuilder WithCustomMockServer<T>(DockerMockedServer<T> component)
         where T : ICustomMockServerEndpoint
     {
         var configPath = Path.GetFullPath($"./Mappings/{component.Endpoint.ScriptFolder}/{component.Endpoint.ScriptSubFolder}");
@@ -350,7 +355,7 @@ public class ContainerEnvironmentBuilder
         return this;
     }
 
-    public string GetUniqueName(string containerName) => _randomString + containerName;
+    public string GetUniqueName(string containerName) => _randomSeed + containerName;
 
     public ContainerEnvironment Build()
     {

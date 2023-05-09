@@ -21,7 +21,6 @@ public class ContainerEnvironmentBuilder
     public JobSearchEnvironment? JobSearch { get; private set; }
     public EksterneDataEnvironment? EksterneData { get; private set; }
     public EksternKommunikationEnvironment? EksternKommunikation { get; private set; }
-    public RabbitMqComponent? RabbitMqComponent { get; private set; }
     public IContainer? InitContainer { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public IContainer? JobSearchContainer { get; private set; }

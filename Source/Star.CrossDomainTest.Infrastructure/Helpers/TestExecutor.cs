@@ -71,12 +71,12 @@ public class TestExecutor : IAsyncDisposable
         StringBuilder sb = new();
 
         foreach (var c in containerEnvironment.Containers
-                     .OrderBy(x => x.Container.Name)
-                     .Where(x => !x.Container.Name.Contains("-db.star.localhost"))) //we do not save logs from sql server as they are usually not interesting in troubleshooting
+                     .OrderBy(x => x.Name)
+                     .Where(x => !x.Name.Contains("-db.star.localhost"))) //we do not save logs from sql server as they are usually not interesting in troubleshooting
         {
-            var (stdout, stdError) = await c.Container.GetLogsAsync(timestampsEnabled: true).ConfigureAwait(false);
+            var (stdout, stdError) = await c.GetLogsAsync(timestampsEnabled: true).ConfigureAwait(false);
 
-            sb.AppendLine($"============================{c.Container.Name}============================");
+            sb.AppendLine($"============================{c.Name}============================");
             sb.AppendLine($"----------------------------stdout----------------------------");
             sb.AppendLine(stdout);
             sb.AppendLine($"----------------------------stderr----------------------------");

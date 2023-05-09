@@ -3,6 +3,7 @@ using DotNet.Testcontainers.Volumes;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using DotNet.Testcontainers.Containers;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
@@ -11,11 +12,11 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 /// </summary>
 public class ContainerEnvironment : IDisposable
 {
-    public ICollection<ContainerDefinition> Containers { get; }
+    public ICollection<IContainer> Containers { get; }
     private readonly INetwork _network;
     private readonly IVolume _sslTrustStore;
 
-    public ContainerEnvironment(ICollection<ContainerDefinition> containers, INetwork network, IVolume sslTrustStore)
+    public ContainerEnvironment(ICollection<IContainer> containers, INetwork network, IVolume sslTrustStore)
     {
         Containers = containers;
         _network = network;
@@ -35,13 +36,9 @@ public class ContainerEnvironment : IDisposable
         await _network.CreateAsync().ConfigureAwait(false);
         await _sslTrustStore.CreateAsync().ConfigureAwait(false);
 
-        foreach (ContainerDefinition container in Containers)
+        foreach (IContainer container in Containers)
         {
-            await container.Container.StartAsync();
-            if (container.OnCreated != null)
-            {
-                await container.OnCreated.Invoke(container.Container);
-            }
+            await container.StartAsync();
         }
     }
 }

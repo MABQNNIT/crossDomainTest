@@ -39,7 +39,7 @@ public class ContainerEnvironmentBuilder
     private readonly string _randomSeed;
     private readonly INetwork _network;
     private readonly IVolume _sslTrustStore;
-    private readonly List<ContainerDefinition> _containers = new();
+    private readonly List<IContainer> _containers = new();
     private const bool IsLocalHost = false;
     private const bool DoCleanUp = true;
 
@@ -94,7 +94,7 @@ public class ContainerEnvironmentBuilder
             .WithNetwork(_network)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
             .Build();
-        _containers.Add(new ContainerDefinition(InitContainer));
+        _containers.Add(InitContainer);
 
         return this;
     }
@@ -138,7 +138,7 @@ public class ContainerEnvironmentBuilder
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
 
-        _containers.Add(new ContainerDefinition(container));
+        _containers.Add(container);
         JobSearch = JobSearch! with
         {
             WebApi = container
@@ -159,7 +159,7 @@ public class ContainerEnvironmentBuilder
             .DependsOn(JobSearch.Database)
             .DependsOn(RabbitMqContainer)
             .Build();
-        _containers.Add(new ContainerDefinition(container));
+        _containers.Add(container);
 
         JobSearch = JobSearch! with
         {
@@ -204,7 +204,7 @@ public class ContainerEnvironmentBuilder
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
-        _containers.Add(new ContainerDefinition(container));
+        _containers.Add(container);
 
         EksternKommunikation = EksternKommunikation! with
         {
@@ -224,7 +224,7 @@ public class ContainerEnvironmentBuilder
             .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
             .Build();
-        _containers.Add(new ContainerDefinition(container));
+        _containers.Add(container);
 
         EksternKommunikation = EksternKommunikation! with
         {
@@ -236,7 +236,7 @@ public class ContainerEnvironmentBuilder
     #endregion
 
     #region EksterneData
-    public ContainerDefinition WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId)
+    public IContainer WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId)
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternedata-eventpublisher:latest-stable")
@@ -255,7 +255,7 @@ public class ContainerEnvironmentBuilder
             EventPublisherBatchJob = container
         };
 
-        return new ContainerDefinition(container);
+        return container;
     }
     public ContainerEnvironmentBuilder WithStagingDwh()
     {
@@ -299,7 +299,7 @@ public class ContainerEnvironmentBuilder
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new RabbitMqWaitStrategy()))
             .WithCleanUp(DoCleanUp)
             .Build();
-        _containers.Add(new ContainerDefinition(container));
+        _containers.Add(container);
         return this;
     }
 
@@ -358,7 +358,7 @@ public class ContainerEnvironmentBuilder
             .WithBindMount(responseFile, $"/home/wiremock/__files/response{component.Endpoint.ResponseExtension}", AccessMode.ReadWrite)
             .Build();
 
-        _containers.Add(new ContainerDefinition(container));
+        _containers.Add(container);
         return this;
     }
 

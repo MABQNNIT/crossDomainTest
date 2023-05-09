@@ -1,7 +1,6 @@
 ﻿using DotNet.Testcontainers.Containers;
 using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Cqs.BatchJob;
 using Star.Foundation.Framework.Security;
@@ -97,8 +96,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         }
 
         IContainer container = ContainerEnvironment!.Containers
-            .Single(x => x.Container.Name == $"/{EventReceiverContainer.Name}")
-            .Container;
+            .Single(x => x.Name == $"/{EventReceiverContainer.Name}");
 
         var waiter = new EventWaiter(_serviceProvider.GetRequiredService<ICorrelationIdCollector>());
 

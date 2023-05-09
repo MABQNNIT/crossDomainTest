@@ -13,6 +13,9 @@ using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
+/// <summary>
+/// Describes a not-running environment
+/// </summary>
 public class ContainerEnvironmentBuilder
 {
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }

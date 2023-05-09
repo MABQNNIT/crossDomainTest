@@ -1,13 +1,14 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using DotNet.Testcontainers.Containers;
+using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Cqs.BatchJob;
 using Star.Foundation.Framework.Security;
 using Star.Foundation.Security.Helpers;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
-using DotNet.Testcontainers.Containers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -16,6 +17,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     where TBatchJobFacade : IBatchJobFacade
 {
     protected ContainerEnvironmentBuilder ContainerEnvironmentBuilder { get; }
+    protected ContainerEnvironment ContainerEnvironment { get; }
     private readonly ITestPerson _testPerson;
     private readonly StarApplication _application;
     private readonly TBatchJobFacade _batchJobFacade;
@@ -23,9 +25,10 @@ public abstract class TestContextBase<T, TBatchJobFacade>
 
     protected abstract T Create(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider);
 
-    protected TestContextBase(ITestPerson testPerson, StarApplication application, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder)
+    protected TestContextBase(ITestPerson testPerson, StarApplication application, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder, ContainerEnvironment containerEnvironment)
     {
         ContainerEnvironmentBuilder = containerEnvironmentBuilder;
+        ContainerEnvironment = containerEnvironment;
         _testPerson = testPerson;
         _application = application;
         _batchJobFacade = batchJobFacade;
@@ -82,5 +85,23 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     {
         var dbHelper = new DbHelper(GetConnectionString());
         await func(dbHelper, _testPerson);
+    }
+
+    protected abstract EventConsumerDockerComponent? EventReceiverComponent { get; }
+
+    public async Task WaitForConsumedEvent(StarApplication publisherApplication, int timeoutInMilliseconds = 10_000)
+    {
+        if (EventReceiverComponent is null)
+        {
+            throw new NotSupportedException("EventReceiver is not defined for this component");
+        }
+
+        IContainer container = ContainerEnvironment!.Containers
+            .Single(x => x.Container.Name == $"/{EventReceiverComponent.Name}")
+            .Container;
+
+        var waiter = new EventWaiter(_serviceProvider.GetRequiredService<ICorrelationIdCollector>());
+
+        await waiter.WaitForConsumedEvent(container, publisherApplication, timeoutInMilliseconds);
     }
 }

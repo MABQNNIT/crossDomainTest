@@ -1,3 +1,5 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+﻿using DotNet.Testcontainers.Containers;
 
-public record EksternKommunikationEnvironment(DockerComponentWithPort? WebApi, DockerDatabaseComponent? Database, EventConsumerDockerComponent? EventReceiver);
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+
+public record EksternKommunikationEnvironment(IContainer? WebApi, IDBContainer? Database, IContainer? EventReceiver);

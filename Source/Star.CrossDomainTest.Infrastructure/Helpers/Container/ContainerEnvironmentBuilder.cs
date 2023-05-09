@@ -20,15 +20,18 @@ public class ContainerEnvironmentBuilder
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
     public JobSearchEnvironment? JobSearch { get; private set; }
     public EksterneDataEnvironment? EksterneData { get; private set; }
-    public DockerDatabaseComponent? ProfileData { get; private set; }
     public EksternKommunikationEnvironment? EksternKommunikation { get; private set; }
     public RabbitMqComponent? RabbitMqComponent { get; private set; }
     public IContainer? InitContainer { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public IContainer? JobSearchContainer { get; private set; }
+    public IContainer? JobSearchEventReceiverContainer { get; private set; }
+    public IContainer? EksternKommunikationWebApiContainer { get; private set; }
+    public IContainer? EksternKommunikationEventReceiverContainer { get; private set; }
     public IDBContainer? StagingDwhDBContainer { get; private set; }
     public IDBContainer? ProfileDataDBContainer { get; private set; }
     public IDBContainer? JobSearchDBContainer { get; private set; }
+    public IDBContainer? EksternKommunikationDBContainer { get; private set; }
 
     private readonly string _randomString;
     private readonly INetwork _network;
@@ -49,7 +52,7 @@ public class ContainerEnvironmentBuilder
         //Redirect logs using this: TestcontainersSettings.Logger = ...
         JobSearch = new JobSearchEnvironment(null, null, null);
         EksternKommunikation = new EksternKommunikationEnvironment(null, null, null);
-        ProfileData = null;
+        ProfileDataDBContainer = null;
         EksterneData = new EksterneDataEnvironment(null, null, null);
         _randomString = Guid.NewGuid().ToString("D").Substring(0, 4) + "-";
         _network = new NetworkBuilder()
@@ -106,14 +109,9 @@ public class ContainerEnvironmentBuilder
 
     public ContainerEnvironmentBuilder WithJobSearchWebApi()
     {
-        JobSearch = JobSearch! with
-        {
-            WebApi = new DockerComponentWithPort(GetUniqueName("jobsearch-webapi.star.localhost"), _webApiPortCounter)
-        };
-        Interlocked.Increment(ref _webApiPortCounter);
-        var JobSearchContainer = new ContainerBuilder()
+        JobSearchContainer = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/jobsearch-webapi:latest-stable")
-            .WithName(JobSearch.WebApi.Name)
+            .WithName(GetUniqueName("jobsearch-webapi.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
@@ -123,7 +121,7 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
             .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch!.Database!))
-            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileData!))
+            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileDataDBContainer!))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
             .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", Dawa?.Endpoint.GetEndpoint(Dawa.ToDockerHttpEndpoint()))
@@ -136,26 +134,32 @@ public class ContainerEnvironmentBuilder
             .Build();
         _containers.Add(new ContainerDefinition(JobSearchContainer));
 
+        JobSearch = JobSearch! with
+        {
+            WebApi = JobSearchContainer
+        };
+
         return this;
     }
     public ContainerEnvironmentBuilder WithJobSearchEventReceiver()
     {
-        JobSearch = JobSearch! with
-        {
-            EventReceiver = new EventConsumerDockerComponent(GetUniqueName("jobsearch-eksternedata-eventreceiver.star.localhost"))
-        };
-        var container = new ContainerBuilder()
+        JobSearchEventReceiverContainer = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/jobsearch-eksternedata-eventreceiver:latest-stable")
-            .WithName(JobSearch.EventReceiver.Name)
+            .WithName(GetUniqueName("jobsearch-eksternedata-eventreceiver.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch!.Database!))
-            .DependsOn(initcontainer)
-            .DependsOn(JobSearchdbContainer)
+            .DependsOn(InitContainer)
+            .DependsOn(JobSearchDBContainer)
             .DependsOn(RabbitMqContainer)
             .Build();
-        _containers.Add(new ContainerDefinition(container));
+        _containers.Add(new ContainerDefinition(JobSearchEventReceiverContainer));
+
+        JobSearch = JobSearch! with
+        {
+            EventReceiver = JobSearchEventReceiverContainer
+        };
 
         return this;
     }
@@ -164,24 +168,16 @@ public class ContainerEnvironmentBuilder
     #region EksternKommunikation
     public ContainerEnvironmentBuilder WithEksternKommunikationDb()
     {
-        EksternKommunikation = EksternKommunikation! with
-        {
-            Database = new DockerDatabaseComponent(GetUniqueName("eksternkommunikation-db.star.localhost"), _sqlPortCounter, "EksternKommunikation")
-        };
-        Interlocked.Increment(ref _sqlPortCounter);
-        return WithDatabase("starplatform.azurecr.io/eksternkommunikation-db", EksternKommunikation.Database);
+        EksternKommunikationDBContainer = WithDatabase("starplatform.azurecr.io/eksternkommunikation-db", "EksternKommunikation", GetUniqueName("eksternkommunikation-db.star.localhost"));
+        return this;
     }
 
     public ContainerEnvironmentBuilder WithEksternKommunikationWebApi()
     {
-        EksternKommunikation = EksternKommunikation! with
-        {
-            WebApi = new DockerComponentWithPort(GetUniqueName("eksternkommunikation-webapi.star.localhost"), _webApiPortCounter)
-        };
         Interlocked.Increment(ref _webApiPortCounter);
-        var container = new ContainerBuilder()
+        EksternKommunikationWebApiContainer = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternkommunikation-webapi")
-            .WithName(EksternKommunikation.WebApi.Name)
+            .WithName(GetUniqueName("eksternkommunikation-webapi.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
@@ -191,34 +187,40 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
             .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("EksternKommunikationUserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
-            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileData!))
+            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileDataDBContainer!))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
-            .WithPortBinding(EksternKommunikation.WebApi.ExternalPort, 443)
-            .WithExposedPort(EksternKommunikation.WebApi.ExternalPort)
+            .WithPortBinding(443, true)
+            .WithExposedPort(443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
-        _containers.Add(new ContainerDefinition(container));
+        _containers.Add(new ContainerDefinition(EksternKommunikationWebApiContainer));
+
+        EksternKommunikation = EksternKommunikation! with
+        {
+            WebApi = EksternKommunikationWebApiContainer
+        };
 
         return this;
     }
 
     public ContainerEnvironmentBuilder WithEksternKommunikationEventReceiver()
     {
-        EksternKommunikation = EksternKommunikation! with
-        {
-            EventReceiver = new EventConsumerDockerComponent(GetUniqueName("eksternkommunikation-eventreceiver.star.localhost"))
-        };
-        var container = new ContainerBuilder()
+        EksternKommunikationEventReceiverContainer = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternkommunikation-eventreceiver")
-            .WithName(EksternKommunikation.EventReceiver.Name)
+            .WithName(GetUniqueName("eksternkommunikation-eventreceiver.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
             .Build();
-        _containers.Add(new ContainerDefinition(container));
+        _containers.Add(new ContainerDefinition(EksternKommunikationEventReceiverContainer));
+
+        EksternKommunikation = EksternKommunikation! with
+        {
+            EventReceiver = EksternKommunikationEventReceiverContainer
+        };
 
         return this;
     }

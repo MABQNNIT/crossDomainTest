@@ -2,4 +2,4 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-public record JobSearchEnvironment(IContainer? WebApi, IContainer? Database, IContainer? EventReceiver);
+public record JobSearchEnvironment(IContainer? WebApi, IDBContainer? Database, IContainer? EventReceiver);

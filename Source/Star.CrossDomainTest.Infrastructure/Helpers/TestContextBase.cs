@@ -8,7 +8,6 @@ using Star.Foundation.Framework.Security;
 using Star.Foundation.Security.Helpers;
 using System;
 using System.Linq;
-using System.Text.RegularExpressions;
 using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
@@ -88,38 +87,21 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         await func(dbHelper, _testPerson);
     }
 
-    //private static readonly Regex EventFinishPattern = new(@"^\s*Finish consuming.*from\s(\S+)$", RegexOptions.Compiled);
-    protected abstract EventConsumerDockerComponent? GetEventReceiverComponent { get; }
+    protected abstract EventConsumerDockerComponent? EventReceiverComponent { get; }
+
     public async Task WaitForConsumedEvent(StarApplication publisherApplication, int timeoutInMilliseconds = 10_000)
     {
-        if (GetEventReceiverComponent is null)
+        if (EventReceiverComponent is null)
         {
             throw new NotSupportedException("EventReceiver is not defined for this component");
         }
 
         IContainer container = ContainerEnvironment!.Containers
-            .Single(x => x.Container.Name == $"/{GetEventReceiverComponent.Name}")
+            .Single(x => x.Container.Name == $"/{EventReceiverComponent.Name}")
             .Container;
 
-        DateTime expiryTime = DateTime.Now.AddMilliseconds(timeoutInMilliseconds);
+        var waiter = new EventWaiter(_serviceProvider.GetRequiredService<ICorrelationIdCollector>());
 
-        bool isComplete = false;
-        do
-        {
-            if (DateTime.Now > expiryTime)
-            {
-                string message = $"{GetEventReceiverComponent.Name} did not receive an event within the specified timeout of '{timeoutInMilliseconds}' milliseconds";
-                throw new TimeoutException(message);
-            }
-            await Task.Delay(100);
-            var (stdout, _) = await container.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
-            Regex EventFinishPattern = new(@"^\s*Finish consuming.*from\s(\S+)$", RegexOptions.Compiled);
-            Match match = EventFinishPattern.Match(stdout);
-            if (match.Success && match.Groups[1].Value == publisherApplication.ToString())
-            {
-                isComplete = true;
-            }
-        }
-        while (!isComplete);
+        await waiter.WaitForConsumedEvent(container, publisherApplication, timeoutInMilliseconds);
     }
 }

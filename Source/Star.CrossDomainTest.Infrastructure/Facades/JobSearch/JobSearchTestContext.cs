@@ -23,5 +23,5 @@ public class JobSearchTestContext : TestContextBase<JobSearchImpersonatedTestCon
         return Constants.GetConnectionString(true, ContainerEnvironmentBuilder.JobSearch!.Database!);
     }
 
-    protected override EventConsumerDockerComponent? GetEventReceiverComponent => ContainerEnvironmentBuilder?.JobSearch?.EventReceiver;
+    protected override EventConsumerDockerComponent? EventReceiverComponent => ContainerEnvironmentBuilder?.JobSearch?.EventReceiver;
 }

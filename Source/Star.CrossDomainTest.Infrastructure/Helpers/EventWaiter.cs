@@ -1,0 +1,51 @@
+﻿using DotNet.Testcontainers.Containers;
+using Star.Foundation.Framework.Security;
+using System;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers;
+
+internal class EventWaiter
+{
+    public EventWaiter(ICorrelationIdCollector correlationIdCollector)
+    {
+        _correlationIdCollector = correlationIdCollector;
+    }
+
+    private Regex EventFinishPattern = new(@"Finish consuming (\S+)@(\S+) from (\S+)", RegexOptions.Compiled);
+    private readonly ICorrelationIdCollector _correlationIdCollector;
+
+    public async Task WaitForConsumedEvent(IContainer container, StarApplication publisherApplication, int timeoutInMilliseconds)
+    {
+        DateTime expiryTime = DateTime.Now.AddMilliseconds(timeoutInMilliseconds);
+
+        while (true)
+        {
+            if (DateTime.Now > expiryTime)
+            {
+                string message = $"{container.Name} did not receive an event within the specified timeout of '{timeoutInMilliseconds}' milliseconds";
+                throw new TimeoutException(message);
+            }
+
+            await Task.Delay(100);
+            var (stdout, _) = await container.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
+
+            MatchCollection matches = EventFinishPattern.Matches(stdout);
+
+            foreach (Match match in matches)
+            {
+                if (match.Groups[3].Value == publisherApplication.ToString())
+                {
+                    Guid correlationId = Guid.Parse(match.Groups[2].Value);
+
+                    if (_correlationIdCollector.GetCollectedCorrelationIds().Contains(correlationId))
+                    {
+                        return;
+                    }
+                }
+            }
+        }
+    }
+}

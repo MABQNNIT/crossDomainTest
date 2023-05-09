@@ -21,5 +21,5 @@ public class TaxonomyTestContext : TestContextBase<TaxonomyImpersonatedTestConte
 
     protected override string GetConnectionString() => throw new NotImplementedException();
 
-    protected override EventConsumerDockerComponent? GetEventReceiverComponent => null;
+    protected override EventConsumerDockerComponent? EventReceiverComponent => null;
 }

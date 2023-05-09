@@ -14,7 +14,7 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
         return Constants.GetConnectionString(true, ContainerEnvironmentBuilder.EksterneData!.Database!);
     }
 
-    protected override EventConsumerDockerComponent? GetEventReceiverComponent => null;
+    protected override EventConsumerDockerComponent? EventReceiverComponent => null;
 
     public EksterneDataTestContext(ITestPerson testPerson, EksterneDataBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder, ContainerEnvironment containerEnvironment) 
         : base(testPerson, StarApplication.EksterneData, batchJobFacade, serviceProvider, containerEnvironmentBuilder, containerEnvironment)

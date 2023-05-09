@@ -28,6 +28,7 @@ public class ContainerEnvironmentBuilder
     public IContainer? JobSearchEventReceiverContainer { get; private set; }
     public IContainer? EksternKommunikationWebApiContainer { get; private set; }
     public IContainer? EksternKommunikationEventReceiverContainer { get; private set; }
+    public IContainer? EksterneDataEventPublisherContainer { get; private set; }
     public IDBContainer? StagingDwhDBContainer { get; private set; }
     public IDBContainer? ProfileDataDBContainer { get; private set; }
     public IDBContainer? JobSearchDBContainer { get; private set; }
@@ -229,13 +230,9 @@ public class ContainerEnvironmentBuilder
     #region EksterneData
     public ContainerDefinition WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId)
     {
-        EksterneData = EksterneData! with
-        {
-            EventPublisherBatchJob = new BatchJobDockerComponent(GetUniqueName($"{batchJob.Name}-eksternedata-eventpublisher.star.localhost"))
-        };
-        var container = new ContainerBuilder()
+        EksterneDataEventPublisherContainer = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/eksternedata-eventpublisher:latest-stable")
-            .WithName(EksterneData.EventPublisherBatchJob.Name)
+            .WithName(GetUniqueName($"{batchJob.Name}-eksternedata-eventpublisher.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetUniqueName)
@@ -244,7 +241,13 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("CorrelationId", correlationId.ToString())
             .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJob.Name)
             .Build();
-        return new ContainerDefinition(container);
+
+        EksterneData = EksterneData! with
+        {
+            EventPublisherBatchJob = EksterneDataEventPublisherContainer
+        };
+
+        return new ContainerDefinition(EksterneDataEventPublisherContainer);
     }
     public ContainerEnvironmentBuilder WithStagingDwh()
     {

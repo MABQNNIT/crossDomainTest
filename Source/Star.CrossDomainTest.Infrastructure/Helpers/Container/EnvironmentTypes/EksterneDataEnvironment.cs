@@ -2,4 +2,4 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-public record EksterneDataEnvironment(IContainer? WebApi, DockerDatabaseComponent? Database, IContainer? EventPublisherBatchJob);
+public record EksterneDataEnvironment(IContainer? WebApi, IDBContainer? Database, IContainer? EventPublisherBatchJob);

@@ -3,6 +3,7 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.Framework.Security;
 using System;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+using DotNet.Testcontainers.Containers;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 
@@ -23,5 +24,5 @@ public class JobSearchTestContext : TestContextBase<JobSearchImpersonatedTestCon
         return Constants.GetConnectionString(true, ContainerEnvironmentBuilder.JobSearch!.Database!);
     }
 
-    protected override EventConsumerDockerComponent? EventReceiverComponent => ContainerEnvironmentBuilder?.JobSearch?.EventReceiver;
+    protected override IContainer? EventReceiverContainer => ContainerEnvironmentBuilder?.JobSearch?.EventReceiver;
 }

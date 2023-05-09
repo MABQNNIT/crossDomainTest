@@ -3,6 +3,7 @@ using Star.Foundation.Framework.Security;
 using System;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+using DotNet.Testcontainers.Containers;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 
@@ -21,5 +22,5 @@ public class TaxonomyTestContext : TestContextBase<TaxonomyImpersonatedTestConte
 
     protected override string GetConnectionString() => throw new NotImplementedException();
 
-    protected override EventConsumerDockerComponent? EventReceiverComponent => null;
+    protected override IContainer? EventReceiverContainer => null;
 }

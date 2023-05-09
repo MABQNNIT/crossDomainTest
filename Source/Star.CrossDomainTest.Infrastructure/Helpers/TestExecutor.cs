@@ -37,9 +37,9 @@ public class TestExecutor : IAsyncDisposable
         await executor._containerEnvironment.StartAll();
         executor.TestPerson = await builder.Build(environmentBuilder);
 
-        if (environmentBuilder.ProfileData is not null)
+        if (environmentBuilder.ProfileDataDBContainer is not null)
         {
-            var b = new ProfileDataBuilder(Constants.GetConnectionString(true, environmentBuilder.ProfileData));
+            var b = new ProfileDataBuilder(Constants.GetConnectionString(true, environmentBuilder.ProfileDataDBContainer));
             await b.Build(Constants.ModerniseringFunktionscertifikatFid);
         }
         return executor;

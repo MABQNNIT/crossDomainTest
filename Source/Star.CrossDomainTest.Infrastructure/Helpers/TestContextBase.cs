@@ -87,17 +87,17 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         await func(dbHelper, _testPerson);
     }
 
-    protected abstract EventConsumerDockerComponent? EventReceiverComponent { get; }
+    protected abstract IContainer? EventReceiverContainer { get; }
 
     public async Task WaitForConsumedEvent(StarApplication publisherApplication, int timeoutInMilliseconds = 10_000)
     {
-        if (EventReceiverComponent is null)
+        if (EventReceiverContainer is null)
         {
             throw new NotSupportedException("EventReceiver is not defined for this component");
         }
 
         IContainer container = ContainerEnvironment!.Containers
-            .Single(x => x.Container.Name == $"/{EventReceiverComponent.Name}")
+            .Single(x => x.Container.Name == $"/{EventReceiverContainer.Name}")
             .Container;
 
         var waiter = new EventWaiter(_serviceProvider.GetRequiredService<ICorrelationIdCollector>());

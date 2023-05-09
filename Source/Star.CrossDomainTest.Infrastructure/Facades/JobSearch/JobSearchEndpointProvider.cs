@@ -10,5 +10,5 @@ public class JobSearchEndpointProvider : IJobSearchEndpointProvider
     {
         _containerEnvironmentBuilder = containerEnvironmentBuilder;
     }
-    public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.JobSearch!.WebApi!.ExternalPort}/";
+    public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.JobSearch!.WebApi!.GetMappedPublicPort(443)}/";
 }

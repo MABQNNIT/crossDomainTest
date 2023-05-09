@@ -86,6 +86,7 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
 
             StringBuilder builder = new StringBuilder();
             builder.AppendLine("#nullable enable");
+            builder.AppendLine("#pragma warning disable CS8618 //Non-nullable property");
             builder.AppendLine("using Microsoft.Extensions.DependencyInjection;");
             builder.AppendLine("using Star.CrossDomainTest.Infrastructure.Helpers;");
             builder.AppendLine("using Star.Foundation.Framework.Security;");
@@ -210,6 +211,7 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
             builder.AppendLine("        }");
             builder.AppendLine("    }");
             builder.AppendLine("}");
+            builder.AppendLine("#pragma warning restore CS8618 //Non-nullable property");
 
             string relativePath = $@"{catalogName}\{service.Name}V{service.Version}Facade.g.cs";
 

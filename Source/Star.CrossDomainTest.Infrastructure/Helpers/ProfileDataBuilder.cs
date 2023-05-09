@@ -1,32 +1,32 @@
-﻿using Microsoft.Data.SqlClient;
-using System.Collections.Generic;
+﻿using System.Threading.Tasks;
+using Microsoft.Data.SqlClient;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers
+namespace Star.CrossDomainTest.Infrastructure.Helpers;
+
+public class ProfileDataBuilder
 {
-    public class ProfileDataBuilder
-    {
-        private readonly string _connectionString;
+    private readonly string _connectionString;
         
-        public ProfileDataBuilder(string connectionString)
-        {
-            _connectionString = connectionString;
-        }
+    public ProfileDataBuilder(string connectionString)
+    {
+        _connectionString = connectionString;
+    }
 
-        public void Build(string userName)
+    public async Task Build(string userName)
+    {
+        await using (SqlConnection connection = new SqlConnection(_connectionString))
         {
-            using (SqlConnection connection = new SqlConnection(_connectionString))
+            await connection.OpenAsync();
+            await using (SqlCommand command = new SqlCommand(GetScript(userName), connection))
             {
-                connection.Open();
-                using (SqlCommand command = new SqlCommand(GetScript(userName), connection))
-                {
-                    command.ExecuteNonQuery();
-                }
+                await command.ExecuteNonQueryAsync();
             }
         }
+    }
 
-        private string GetScript(string user)
-        {
-            return @$"
+    private string GetScript(string user)
+    {
+        return @$"
 SET IDENTITY_INSERT [dbo].[OrganisationType] ON 
 INSERT [dbo].[OrganisationType] ([Id], [Name], [TypeId]) VALUES (1, N'Arbejdsformidlingen', 1)
 INSERT [dbo].[OrganisationType] ([Id], [Name], [TypeId]) VALUES (2, N'AKasse', 2)
@@ -808,6 +808,5 @@ INSERT [dbo].[tblUserLogins] ([UserName], [LoginDate], [IPaddress], [ActiveOrgan
 INSERT [dbo].[tblUserLogins] ([UserName], [LoginDate], [IPaddress], [ActiveOrganisationType], [ActiveOrganisationCode], [Target]) VALUES (N'{user}', CAST(N'2023-02-14T17:06:54.267' AS DateTime), N'::1', N'5', N'1', N'Portal')
 INSERT [dbo].[tblUserLogins] ([UserName], [LoginDate], [IPaddress], [ActiveOrganisationType], [ActiveOrganisationCode], [Target]) VALUES (N'{user}', CAST(N'2023-02-14T17:07:32.570' AS DateTime), N'::1', N'5', N'1', N'Portal')
 INSERT [dbo].[tblUserLogins] ([UserName], [LoginDate], [IPaddress], [ActiveOrganisationType], [ActiveOrganisationCode], [Target]) VALUES (N'{user}', CAST(N'2023-02-14T17:07:52.780' AS DateTime), N'::1', N'5', N'1', N'Portal')";
-        }
     }
 }

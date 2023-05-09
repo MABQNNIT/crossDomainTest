@@ -1,4 +1,5 @@
 ﻿#nullable enable
+#pragma warning disable CS8618 //Non-nullable property
 using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.Foundation.Framework.Security;
@@ -49,3 +50,4 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
         }
     }
 }
+#pragma warning restore CS8618 //Non-nullable property

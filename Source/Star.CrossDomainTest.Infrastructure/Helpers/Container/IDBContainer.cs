@@ -16,19 +16,3 @@ public interface IDBContainer : IContainer
 {
     string DatabaseName { get; set; }
 }
-
-public class DBContainerBuilder : ContainerBuilder
-{
-    private string _databaseName;
-    public DBContainerBuilder WithDatabaseName(string databaseName)
-    {
-        _databaseName = databaseName;
-        return this;
-    }
-    public new IDBContainer Build()
-    {
-        var container = base.Build() as IDBContainer;
-        container.DatabaseName = _databaseName;
-        return container;
-    }
-}

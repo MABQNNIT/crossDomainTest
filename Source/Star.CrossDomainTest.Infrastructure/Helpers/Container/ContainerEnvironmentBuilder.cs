@@ -9,7 +9,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading;
-using Testcontainers.MsSql;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
@@ -256,10 +255,11 @@ public class ContainerEnvironmentBuilder
 
     private IDBContainer WithDatabase(string imageName, string database, string containerName)
     {
-        IDBContainer dbcontainer = new DBContainerBuilder()
+        DBContainerBuilder dBContainerBuilder= new DBContainerBuilder();
+        IDBContainer dbcontainer = (IDBContainer)dBContainerBuilder
+            .WithDatabaseName(database)
             .WithNetwork(_network)
             .WithImage(imageName)
-            .WithDatabaseName(database)
             .WithName(containerName)
             .WithCleanUp(DoCleanUp)
             .WithPortBinding(1433, true)

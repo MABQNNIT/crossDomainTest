@@ -14,7 +14,7 @@ internal class EventWaiter
         _correlationIdCollector = correlationIdCollector;
     }
 
-    private Regex EventFinishPattern = new(@"Finish consuming (\S+)@(\S+) from (\S+)", RegexOptions.Compiled);
+    private readonly Regex _eventFinishPattern = new(@"Finish consuming (\S+)@(\S+) from (\S+)", RegexOptions.Compiled);
     private readonly ICorrelationIdCollector _correlationIdCollector;
 
     public async Task WaitForConsumedEvent(IContainer container, StarApplication publisherApplication, int timeoutInMilliseconds)
@@ -32,7 +32,7 @@ internal class EventWaiter
             await Task.Delay(100);
             var (stdout, _) = await container.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
 
-            MatchCollection matches = EventFinishPattern.Matches(stdout);
+            MatchCollection matches = _eventFinishPattern.Matches(stdout);
 
             foreach (Match match in matches)
             {

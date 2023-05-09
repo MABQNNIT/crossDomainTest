@@ -96,14 +96,11 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
 
     private sealed class WaitUntil : IWaitUntil
     {
-        private readonly string[] _command = { "/opt/mssql-tools/bin/sqlcmd", "-Q", "SELECT 1;" };
+        private readonly string[] _command = { "/opt/mssql-tools/bin/sqlcmd", "-Q", "SELECT 1;", "-U", MsSqlBuilder.DefaultUsername, "-P", MsSqlBuilder.DefaultPassword };
 
-        /// <inheritdoc />
         public async Task<bool> UntilAsync(IContainer container)
         {
-            var execResult = await container.ExecAsync(_command)
-                .ConfigureAwait(false);
-
+            ExecResult execResult = await container.ExecAsync(_command).ConfigureAwait(false);
             return 0L.Equals(execResult.ExitCode);
         }
     }
@@ -157,6 +154,7 @@ public sealed class MsSqlConfiguration : ContainerConfiguration
     {
         Database = BuildConfiguration.Combine(oldValue.Database, newValue.Database);
         ContainerName = BuildConfiguration.Combine(oldValue.ContainerName, newValue.ContainerName);
+        ExternalPort = BuildConfiguration.Combine(oldValue.ExternalPort, newValue.ExternalPort);
     }
     public string? Database { get; }
     public string? ContainerName { get; }

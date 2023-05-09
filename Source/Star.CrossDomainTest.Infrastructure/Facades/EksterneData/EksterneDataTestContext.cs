@@ -17,8 +17,8 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
 
     protected override IContainer? EventReceiverContainer => null;
 
-    public EksterneDataTestContext(ITestPerson testPerson, EksterneDataBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder, ContainerEnvironment containerEnvironment) 
-        : base(testPerson, StarApplication.EksterneData, batchJobFacade, serviceProvider, containerEnvironmentBuilder, containerEnvironment)
+    public EksterneDataTestContext(ITestPerson testPerson, EksterneDataBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder) 
+        : base(testPerson, StarApplication.EksterneData, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
     {
     }
 

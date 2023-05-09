@@ -22,7 +22,6 @@ public class TestExecutor : IAsyncDisposable
     private readonly ContainerEnvironmentBuilder _containerEnvironmentBuilder;
     public ITestPerson TestPerson { get; private set; }
     public IServiceProvider ServiceProvider { get; }
-    private ContainerEnvironment _containerEnvironment;
 
     private TestExecutor(ContainerEnvironmentBuilder containerEnvironmentBuilder)
     {
@@ -33,13 +32,12 @@ public class TestExecutor : IAsyncDisposable
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, ContainerEnvironmentBuilder environmentBuilder)
     {
         TestExecutor executor = new TestExecutor(environmentBuilder);
-        executor._containerEnvironment = environmentBuilder.Build();
-        await executor._containerEnvironment.StartAll();
+        await environmentBuilder.StartAsync();
         executor.TestPerson = await builder.Build(environmentBuilder);
 
-        if (environmentBuilder.ProfileDataDBContainer is not null)
+        if (environmentBuilder.ProfileDataDbContainer is not null)
         {
-            var b = new ProfileDataBuilder(Constants.GetConnectionString(true, environmentBuilder.ProfileDataDBContainer));
+            var b = new ProfileDataBuilder(Constants.GetConnectionString(true, environmentBuilder.ProfileDataDbContainer));
             await b.Build(Constants.ModerniseringFunktionscertifikatFid);
         }
         return executor;
@@ -65,9 +63,8 @@ public class TestExecutor : IAsyncDisposable
         return retryPolicy;
     }
 
-    private static async Task SaveContainerLogs(string uniqueId, ContainerEnvironment containerEnvironment)
+    private static async Task SaveContainerLogs(ContainerEnvironmentBuilder containerEnvironment)
     {
-        await Console.Out.WriteLineAsync("Gathering logs from containers...");
         StringBuilder sb = new();
 
         foreach (var c in containerEnvironment.Containers
@@ -83,25 +80,25 @@ public class TestExecutor : IAsyncDisposable
             sb.AppendLine(stdError);
         }
 
-        string path = Path.Combine(Environment.CurrentDirectory, uniqueId + ".txt");
+        string path = Path.Combine(Environment.CurrentDirectory, containerEnvironment.GetUniqueName("log") + ".txt");
         await Console.Out.WriteLineAsync("Saving logs to file: " + path);
         await File.WriteAllTextAsync(path, sb.ToString());
     }
 
     public JobSearchTestContext InJobSearch()
     {
-        return new JobSearchTestContext(TestPerson, new JobSearchBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder, _containerEnvironment);
+        return new JobSearchTestContext(TestPerson, new JobSearchBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public TaxonomyTestContext InTaxonomy()
     {
-        return new TaxonomyTestContext(TestPerson, new TaxonomyBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder, _containerEnvironment);
+        return new TaxonomyTestContext(TestPerson, new TaxonomyBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public EksterneDataTestContext InEksterneData()
     {
         ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
-        return new EksterneDataTestContext(TestPerson, new EksterneDataBatchJobFacade(correlationIdCollector), ServiceProvider, _containerEnvironmentBuilder, _containerEnvironment);
+        return new EksterneDataTestContext(TestPerson, new EksterneDataBatchJobFacade(correlationIdCollector), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public WireMockTestContext InCustomMockServer(ILocalEndpoint endpoint)
@@ -111,10 +108,7 @@ public class TestExecutor : IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
-        if (_containerEnvironment is not null)
-        {
-            await SaveContainerLogs(_containerEnvironmentBuilder.GetUniqueName("logs"), _containerEnvironment);
-            _containerEnvironment?.Dispose();
-        }
+        await SaveContainerLogs(_containerEnvironmentBuilder);
+        //_containerEnvironmentBuilder?.Dispose();
     }
 }

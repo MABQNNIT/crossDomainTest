@@ -2,15 +2,14 @@
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.Framework.Security;
 using System;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using DotNet.Testcontainers.Containers;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 
 public class JobSearchTestContext : TestContextBase<JobSearchImpersonatedTestContext, JobSearchBatchJobFacade>
 {
-    public JobSearchTestContext(ITestPerson testPerson, JobSearchBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder, ContainerEnvironment containerEnvironment) 
-        : base(testPerson, StarApplication.JobSearch, batchJobFacade, serviceProvider, containerEnvironmentBuilder, containerEnvironment)
+    public JobSearchTestContext(ITestPerson testPerson, JobSearchBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder) 
+        : base(testPerson, StarApplication.JobSearch, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
     {
     }
 

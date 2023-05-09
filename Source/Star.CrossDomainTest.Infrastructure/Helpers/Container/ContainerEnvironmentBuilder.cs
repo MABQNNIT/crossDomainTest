@@ -8,15 +8,15 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading;
+using System.Threading.Tasks;
+using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-/// <summary>
-/// Describes a not-running environment
-/// </summary>
-public class ContainerEnvironmentBuilder
+public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposable
 {
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; private set; }
@@ -32,7 +32,7 @@ public class ContainerEnvironmentBuilder
     //public IContainer? EksternKommunikationEventReceiverContainer { get; private set; }
     //public IContainer? EksterneDataEventPublisherContainer { get; private set; }
     //public MsSqlContainer? StagingDwhDBContainer { get; private set; }
-    public MsSqlContainer? ProfileDataDBContainer { get; private set; }
+    public MsSqlContainer? ProfileDataDbContainer { get; private set; }
     //public MsSqlContainer? JobSearchDBContainer { get; private set; }
     //public MsSqlContainer? EksternKommunikationDBContainer { get; private set; }
 
@@ -40,6 +40,8 @@ public class ContainerEnvironmentBuilder
     private readonly INetwork _network;
     private readonly IVolume _sslTrustStore;
     private readonly List<IContainer> _containers = new();
+    public IReadOnlyCollection<IContainer> Containers => _containers;
+
     private const bool IsLocalHost = false;
     private const bool DoCleanUp = true;
 
@@ -82,7 +84,7 @@ public class ContainerEnvironmentBuilder
 
     public ContainerEnvironmentBuilder WithProfileData()
     {
-        ProfileDataDBContainer = WithDatabase("starplatform.azurecr.io/profiledata-db:1", "ProfileData", GetUniqueName("profiledata-db.star.localhost"));
+        ProfileDataDbContainer = WithDatabase("starplatform.azurecr.io/profiledata-db:1", "ProfileData", GetUniqueName("profiledata-db.star.localhost"));
         return this;
     }
     private ContainerEnvironmentBuilder WithInit()
@@ -94,7 +96,9 @@ public class ContainerEnvironmentBuilder
             .WithNetwork(_network)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
             .Build();
-        _containers.Add(InitContainer);
+
+        // this container is special and should not be added to the containers collection
+        // _containers.Add(InitContainer);
 
         return this;
     }
@@ -126,12 +130,13 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
             .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch!.Database!))
-            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileDataDBContainer!))
+            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileDataDbContainer!))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
             .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", Dawa?.Endpoint.GetEndpoint(Dawa.ToDockerHttpEndpoint()))
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress", AnkiroManagement?.Endpoint.GetEndpoint(AnkiroManagement.ToDockerHttpEndpoint()))
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress", AnkiroSearch?.Endpoint.GetEndpoint(AnkiroSearch.ToDockerHttpEndpoint()))
+            //.WithWaitStrategy(Wait.ForUnixContainer().UntilPortIsAvailable(port))
             .WithPortBinding(port, 443)
             .WithExposedPort(443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
@@ -146,7 +151,9 @@ public class ContainerEnvironmentBuilder
 
         return this;
     }
-    public ContainerEnvironmentBuilder WithJobSearchEventReceiver()
+
+    //this is internal to prevent it from being called from a test. It will be called from the framework
+    internal ContainerEnvironmentBuilder WithJobSearchEventReceiver()
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/jobsearch-eksternedata-eventreceiver:latest-stable")
@@ -196,9 +203,10 @@ public class ContainerEnvironmentBuilder
             .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
             .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("EksternKommunikationUserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
-            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileDataDBContainer!))
+            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileDataDbContainer!))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
+            .WithWaitStrategy(Wait.ForUnixContainer().UntilPortIsAvailable(port))
             .WithPortBinding(port, 443)
             .WithExposedPort(443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
@@ -285,21 +293,29 @@ public class ContainerEnvironmentBuilder
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
 
+        _containers.Add(container);
         return container;
     }
 
     public ContainerEnvironmentBuilder WithRabbitMq()
     {
-        var container = new ContainerBuilder()
+        int portServer = _rabbitMqServerPortCounter;
+        int portManagementUi = _rabbitMqGuiPortCounter;
+        Interlocked.Increment(ref portServer);
+        Interlocked.Increment(ref portManagementUi);
+
+        RabbitMqContainer = new ContainerBuilder()
             .WithName(GetUniqueName("myrabbitMq.star.localhost"))
             .WithNetwork(_network)
             .WithImage("starplatform.azurecr.io/rabbitmq:management")
-            .WithPortBinding(15672, true)
-            .WithPortBinding(5672, true)
+            .WithPortBinding(portManagementUi, 15672)
+            .WithPortBinding(portServer, 5672)
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new RabbitMqWaitStrategy()))
             .WithCleanUp(DoCleanUp)
             .Build();
-        _containers.Add(container);
+
+        // Do not add this container to the collection
+        // _containers.Add(RabbitMqContainer);
         return this;
     }
 
@@ -364,8 +380,23 @@ public class ContainerEnvironmentBuilder
 
     public string GetUniqueName(string containerName) => _randomSeed + containerName;
 
-    public ContainerEnvironment Build()
+    public async Task StartAsync()
     {
-        return new ContainerEnvironment(_containers, _network, _sslTrustStore);
+        await _network.CreateAsync().ConfigureAwait(false);
+        await _sslTrustStore.CreateAsync().ConfigureAwait(false);
+
+        if (InitContainer is not null)
+        {
+            await InitContainer.StartAsync();
+        }
+        if (RabbitMqContainer is not null)
+        {
+            await RabbitMqContainer.StartAsync();
+        }
+        List<Task> tasksSqlServer = _containers.OfType<MsSqlContainer>().Select(obj => obj.StartAsync()).ToList();
+        await Task.WhenAll(tasksSqlServer);
+
+        List<Task> tasksRemaining = _containers.Where(container => container is not MsSqlContainer).Select(obj => obj.StartAsync()).ToList();
+        await Task.WhenAll(tasksRemaining);
     }
 }

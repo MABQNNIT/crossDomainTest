@@ -16,7 +16,6 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     where TBatchJobFacade : IBatchJobFacade
 {
     protected ContainerEnvironmentBuilder ContainerEnvironmentBuilder { get; }
-    protected ContainerEnvironment ContainerEnvironment { get; }
     private readonly ITestPerson _testPerson;
     private readonly StarApplication _application;
     private readonly TBatchJobFacade _batchJobFacade;
@@ -24,10 +23,9 @@ public abstract class TestContextBase<T, TBatchJobFacade>
 
     protected abstract T Create(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider);
 
-    protected TestContextBase(ITestPerson testPerson, StarApplication application, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder, ContainerEnvironment containerEnvironment)
+    protected TestContextBase(ITestPerson testPerson, StarApplication application, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder)
     {
         ContainerEnvironmentBuilder = containerEnvironmentBuilder;
-        ContainerEnvironment = containerEnvironment;
         _testPerson = testPerson;
         _application = application;
         _batchJobFacade = batchJobFacade;
@@ -88,18 +86,15 @@ public abstract class TestContextBase<T, TBatchJobFacade>
 
     protected abstract IContainer? EventReceiverContainer { get; }
 
-    public async Task WaitForConsumedEvent(StarApplication publisherApplication, int timeoutInMilliseconds = 10_000)
+    public async Task WaitForConsumedEvent(StarApplication publisherApplication, int timeoutInMilliseconds = 20_000)
     {
         if (EventReceiverContainer is null)
         {
             throw new NotSupportedException("EventReceiver is not defined for this component");
         }
 
-        IContainer container = ContainerEnvironment!.Containers
-            .Single(x => x.Name == $"/{EventReceiverContainer.Name}");
-
+        IContainer container = ContainerEnvironmentBuilder!.Containers.Single(x => x.Name == EventReceiverContainer.Name);
         var waiter = new EventWaiter(_serviceProvider.GetRequiredService<ICorrelationIdCollector>());
-
         await waiter.WaitForConsumedEvent(container, publisherApplication, timeoutInMilliseconds);
     }
 }

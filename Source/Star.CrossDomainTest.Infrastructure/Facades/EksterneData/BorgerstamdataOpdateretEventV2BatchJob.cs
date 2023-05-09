@@ -23,26 +23,11 @@ public class BorgerstamdataOpdateretEventV2BatchJob : IBatchJob
         Guid correlationId = Guid.NewGuid();
         _correlationIdCollector.AddCorrelationId(correlationId);
 
-        throw new NotImplementedException();
-        //var result = await containerEnvironmentBuilder
-        //    .WithEksterneDataEventPublisher(this, correlationId)
-        //    .Execute();
+        var result = await containerEnvironmentBuilder
+            .WithEksterneDataEventPublisher(this, correlationId)
+            .Execute();
 
-        /*//        await Container.StartAsync();
-//        long exitCode = await Container.GetExitCodeAsync();
-//        var logs = await Container.GetLogsAsync();
-//        await Container.StopAsync();
-//        await Container.DisposeAsync();
+        return result;
 
-//        return new ContainerExecutionResult(exitCode, logs.Stdout);*/
-
-        //ReturnCode returnCode = (ReturnCode)result.ExitCode;
-
-        //if (returnCode != ReturnCode.Success)
-        //{
-        //    throw new BatchJobFailedException(result.Stdout);
-        //}
-
-        //return returnCode;
     }
 }

@@ -8,7 +8,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 
 public class JobSearchTestContext : TestContextBase<JobSearchImpersonatedTestContext, JobSearchBatchJobFacade>
 {
-    public JobSearchTestContext(ITestPerson testPerson, JobSearchBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder) 
+    public JobSearchTestContext(ITestPerson testPerson, JobSearchBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder) 
         : base(testPerson, StarApplication.JobSearch, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
     {
     }

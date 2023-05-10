@@ -19,7 +19,7 @@ namespace Star.CrossDomainTest.Tests
         [Test]
         public async Task Test2()
         {
-            ContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.CreateFullEnvironment();
+            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.CreateFullEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.Create(environment)
                 .InJobCenter("10100")
@@ -47,17 +47,41 @@ namespace Star.CrossDomainTest.Tests
             }
         }
 
+        //[Test]
+        //public async Task WebservicebeskederTest()
+        //{
+        //    ContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.Create()
+        //        .WithJobSearchDb()
+        //        .WithProfileData()
+        //        .WithJobSearchWebApi()
+        //        .RabbitMqContainer
+        //        .WithEksternKommunikationDb()
+        //        .WithEksternKommunikationDb()
+        //        .WithEksternKommunikationDb();
+
+        //    TestPersonBuilder builder = TestPersonBuilder.Empty();
+
+        //    await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        //    {
+        //        await executor.InJobSearch().AsCitizen().Call(x => x.CvSoege.V1.Fritekstsoegning());
+        //        await executor.InCustomMockServer(environment.Dawa!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
+        //        await executor.InCustomMockServer(environment.AnkiroManagement!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
+        //        await executor.InCustomMockServer(environment.AnkiroSearch!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
+        //    }
+        //}
+
         [Test]
         [Ignore("Certifikat problem på azure devops")]
         public async Task DawaTest()
         {
-            ContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.Create()
+            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.Create()
                 .WithMockServerDawa("Simple1")
                 .WithMockServerAnkiroManagement("Simple1")
                 .WithMockServerAnkiroSearch("Simple1")
                 .WithJobSearchDb()
                 .WithProfileData()
-                .WithJobSearchWebApi();
+                .WithJobSearchWebApi()
+                .Build();
 
             TestPersonBuilder builder = TestPersonBuilder.Empty();
 
@@ -84,7 +108,7 @@ namespace Star.CrossDomainTest.Tests
         [Ignore("Denne test er afventer at Taxonomy kommer ind i rammeværket")]
         public async Task Test1()
         {
-            ContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.CreateFullEnvironment();
+            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.CreateFullEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.Create(environment)
                 .InJobCenter("10100")

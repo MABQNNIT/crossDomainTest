@@ -10,7 +10,8 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
             string[] files = Directory.GetFiles(basePath, "*.cs", SearchOption.AllDirectories);
             foreach (var file in files)
             {
-                if (file.EndsWith(".g.cs"))
+                //WireMock contains content which should not be deleted during code generation
+                if (file.EndsWith(".g.cs") && !file.Contains("WireMock"))
                 {
                     File.Delete(file);
                 }

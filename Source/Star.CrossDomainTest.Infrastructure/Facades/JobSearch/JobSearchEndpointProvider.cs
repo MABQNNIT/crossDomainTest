@@ -4,9 +4,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 
 public class JobSearchEndpointProvider : IJobSearchEndpointProvider
 {
-    private readonly ContainerEnvironmentBuilder _containerEnvironmentBuilder;
+    private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
 
-    public JobSearchEndpointProvider(ContainerEnvironmentBuilder containerEnvironmentBuilder)
+    public JobSearchEndpointProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
     {
         _containerEnvironmentBuilder = containerEnvironmentBuilder;
     }

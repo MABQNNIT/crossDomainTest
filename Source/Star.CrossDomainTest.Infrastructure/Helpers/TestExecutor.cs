@@ -8,6 +8,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using System;
 using System.IO;
 using System.Linq;
@@ -19,17 +20,17 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 public class TestExecutor : IAsyncDisposable
 {
-    private readonly ContainerEnvironmentBuilder _containerEnvironmentBuilder;
+    private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
     public ITestPerson TestPerson { get; private set; }
     public IServiceProvider ServiceProvider { get; }
 
-    private TestExecutor(ContainerEnvironmentBuilder containerEnvironmentBuilder)
+    private TestExecutor(IContainerEnvironmentBuilder containerEnvironmentBuilder)
     {
         _containerEnvironmentBuilder = containerEnvironmentBuilder;
         ServiceProvider = BuildServiceProvider();
     }
 
-    public static async Task<TestExecutor> Create(TestPersonBuilder builder, ContainerEnvironmentBuilder environmentBuilder)
+    public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
         TestExecutor executor = new TestExecutor(environmentBuilder);
         await environmentBuilder.StartAsync();
@@ -63,13 +64,13 @@ public class TestExecutor : IAsyncDisposable
         return retryPolicy;
     }
 
-    private static async Task SaveContainerLogs(ContainerEnvironmentBuilder containerEnvironment)
+    private static async Task SaveContainerLogs(IContainerEnvironmentBuilder containerEnvironment)
     {
         StringBuilder sb = new();
 
         foreach (var c in containerEnvironment.Containers
                      .OrderBy(x => x.Name)
-                     .Where(x => !x.Name.Contains("-db.star.localhost"))) //we do not save logs from sql server as they are usually not interesting in troubleshooting
+                     .Where(x => x is not MsSqlContainer)) //we do not save logs from sql server as they are usually not interesting in troubleshooting
         {
             var (stdout, stdError) = await c.GetLogsAsync(timestampsEnabled: true).ConfigureAwait(false);
 

@@ -19,14 +19,14 @@ public class TestPersonBuilder
     private readonly IJobSearchTestPersonCreator _jobSearchTestPersonCreator;
     private readonly List<Action> _actions = new();
 
-    private TestPersonBuilder(ContainerEnvironmentBuilder? containerEnvironmentBuilder)
+    private TestPersonBuilder(IContainerEnvironmentBuilder? containerEnvironmentBuilder)
     {
         _jobSearchTestPersonCreator = containerEnvironmentBuilder?.JobSearch?.Database is null
             ? new NullJobSearchTestPersonCreator()
             : JobSearchTestPersonCreatorFactory.Create(Constants.GetConnectionString(true, containerEnvironmentBuilder.JobSearch!.Database!));
     }
 
-    public static TestPersonBuilder Create(ContainerEnvironmentBuilder builder)
+    public static TestPersonBuilder Create(IContainerEnvironmentBuilder builder)
     {
         return new TestPersonBuilder(builder);
     }
@@ -85,7 +85,7 @@ public class TestPersonBuilder
         return this;
     }
 
-    public async Task<ITestPerson> Build(ContainerEnvironmentBuilder builder)
+    public async Task<ITestPerson> Build(IContainerEnvironmentBuilder builder)
     {
         string cpr = _cpr ?? new RandomCprGenerator().Generate(_age, cpr => false);
 

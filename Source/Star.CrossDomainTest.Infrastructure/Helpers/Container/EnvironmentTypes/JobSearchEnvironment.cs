@@ -3,4 +3,4 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-public record JobSearchEnvironment(IContainer? WebApi, MsSqlContainer? Database, IContainer? EventReceiver);
+public record JobSearchEnvironment(string ImageVersion, IContainer? WebApi, MsSqlContainer? Database, IContainer? EventReceiver);

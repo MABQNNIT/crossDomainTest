@@ -16,7 +16,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     where T : IImpersonatedTestContext
     where TBatchJobFacade : IBatchJobFacade
 {
-    protected ContainerEnvironmentBuilder ContainerEnvironmentBuilder { get; }
+    protected IContainerEnvironmentBuilder ContainerEnvironmentBuilder { get; }
     private readonly ITestPerson _testPerson;
     private readonly StarApplication _application;
     private readonly TBatchJobFacade _batchJobFacade;
@@ -24,7 +24,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
 
     protected abstract T Create(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider);
 
-    protected TestContextBase(ITestPerson testPerson, StarApplication application, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder)
+    protected TestContextBase(ITestPerson testPerson, StarApplication application, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
     {
         ContainerEnvironmentBuilder = containerEnvironmentBuilder;
         _testPerson = testPerson;

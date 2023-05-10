@@ -48,7 +48,7 @@ namespace Star.CrossDomainTest.Tests
         }
 
         [Test]
-        //[Ignore("Certifikat problem på azure devops")]
+        [Ignore("Certifikat problem på azure devops")]
         public async Task DawaTest()
         {
             ContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.Create()

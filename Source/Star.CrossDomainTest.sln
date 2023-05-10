@@ -7,9 +7,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.Tests"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.Infrastructure", "Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj", "{6D44C570-38F1-42C7-AB3A-9BFE19B058EA}"
 EndProject
-Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "WebApp", "WebApp", "{72CD1517-A102-4C7D-A4A6-0819AE52F4FE}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.WebApp", "Star.CrossDomainTest.WebApp\Star.CrossDomainTest.WebApp.csproj", "{759F6445-2617-4D95-9539-7A59B7937DE4}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.CodeGenerator", "Star.CrossDomainTest.CodeGenerator\Star.CrossDomainTest.CodeGenerator.csproj", "{BCE863A3-D437-43A3-9BBE-5B211F7AF0A8}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -25,16 +23,13 @@ Global
 		{6D44C570-38F1-42C7-AB3A-9BFE19B058EA}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{6D44C570-38F1-42C7-AB3A-9BFE19B058EA}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{6D44C570-38F1-42C7-AB3A-9BFE19B058EA}.Release|Any CPU.Build.0 = Release|Any CPU
-		{759F6445-2617-4D95-9539-7A59B7937DE4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{759F6445-2617-4D95-9539-7A59B7937DE4}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{759F6445-2617-4D95-9539-7A59B7937DE4}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{759F6445-2617-4D95-9539-7A59B7937DE4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BCE863A3-D437-43A3-9BBE-5B211F7AF0A8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BCE863A3-D437-43A3-9BBE-5B211F7AF0A8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BCE863A3-D437-43A3-9BBE-5B211F7AF0A8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BCE863A3-D437-43A3-9BBE-5B211F7AF0A8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
-	EndGlobalSection
-	GlobalSection(NestedProjects) = preSolution
-		{759F6445-2617-4D95-9539-7A59B7937DE4} = {72CD1517-A102-4C7D-A4A6-0819AE52F4FE}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {35F8AD50-B2C7-43B3-B3FA-F4A67C68DB90}

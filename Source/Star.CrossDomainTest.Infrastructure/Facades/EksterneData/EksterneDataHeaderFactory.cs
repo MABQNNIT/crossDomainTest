@@ -2,24 +2,23 @@
 using Star.JobSearch.ClientApi.Shared;
 using System;
 
-namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
+namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
+
+internal class EksterneDataHeaderFactory
 {
-    internal class EksterneDataHeaderFactory
+    public static ActiveOrganisationDto CreateActiveOrganisation()
     {
-        public static ActiveOrganisationDto CreateActiveOrganisation()
-        {
-            return new ActiveOrganisationDto(((int)StarApplication.DFDG).ToString(), OrganisationTypeCodeList.STAR);
-        }
+        return new ActiveOrganisationDto(((int)StarApplication.DFDG).ToString(), OrganisationTypeCodeList.STAR);
+    }
 
-        public static RequestUserMetadataDto CreateRequestUserMetadata(ISecurityContext securityContext)
-        {
-            var requestOrganisationStructureDto = securityContext.CallingAuthority.OrganisationType == Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AndenAktoer
-                ? new RequestOrganisationStructureDto(securityContext.ImpersonatedAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.ImpersonatedAuthority.OrganisationType)
-                : new RequestOrganisationStructureDto(securityContext.CallingAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.CallingAuthority.OrganisationType);
+    public static RequestUserMetadataDto CreateRequestUserMetadata(ISecurityContext securityContext)
+    {
+        var requestOrganisationStructureDto = securityContext.CallingAuthority.OrganisationType == Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AndenAktoer
+            ? new RequestOrganisationStructureDto(securityContext.ImpersonatedAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.ImpersonatedAuthority.OrganisationType)
+            : new RequestOrganisationStructureDto(securityContext.CallingAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.CallingAuthority.OrganisationType);
 
-            var requestUserStructureDto = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Caller.CallerType, securityContext.Caller.Email, securityContext.Caller.FullName, securityContext.Caller.Identifier);
+        var requestUserStructureDto = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Caller.CallerType, securityContext.Caller.Email, securityContext.Caller.FullName, securityContext.Caller.Identifier);
 
-            return new RequestUserMetadataDto(DateTime.Now, requestOrganisationStructureDto, requestUserStructureDto);
-        }
+        return new RequestUserMetadataDto(DateTime.Now, requestOrganisationStructureDto, requestUserStructureDto);
     }
 }

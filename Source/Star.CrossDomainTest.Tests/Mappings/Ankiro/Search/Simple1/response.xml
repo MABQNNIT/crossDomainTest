@@ -1,0 +1,293 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+	<s:Header />
+	<s:Body>
+		<SearchResponse xmlns="http://www.ankiro.dk/SearchServer">
+			<SearchResult xmlns:a="http://www.ankiro.dk/SearchServer/Data/Search" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+				<a:Decorations>
+					<a:Banners i:nil="true" />
+					<a:FacetDefinitions />
+					<a:Facets />
+					<a:Filters />
+					<a:Href>?q=*</a:Href>
+					<a:Indexes xmlns:b="http://www.ankiro.dk/SearchServer/Data">
+						<b:ServerIndex>
+							<b:AutoDetectLanguage>false</b:AutoDetectLanguage>
+							<b:Created>2020-07-09T15:32:44</b:Created>
+							<b:DefaultLanguage>da</b:DefaultLanguage>
+							<b:Description i:nil="true" />
+							<b:DocumentCount>165</b:DocumentCount>
+							<b:Id>1</b:Id>
+							<b:Name>info.jobnet.dk</b:Name>
+							<b:Properties>
+								<b:ServerIndexProperty>
+									<b:AllowItemLists>false</b:AllowItemLists>
+									<b:Created>2019-08-08T11:33:15</b:Created>
+									<b:DefaultWeight>0</b:DefaultWeight>
+									<b:Id>2</b:Id>
+									<b:IndexData>true</b:IndexData>
+									<b:IsTextType>true</b:IsTextType>
+									<b:Name>Content</b:Name>
+									<b:ReturnWithResults>false</b:ReturnWithResults>
+									<b:ServerIndexId>1</b:ServerIndexId>
+									<b:Sortable>false</b:Sortable>
+									<b:TermListSink>0</b:TermListSink>
+									<b:Type>Text</b:Type>
+								</b:ServerIndexProperty>
+								<b:ServerIndexProperty>
+									<b:AllowItemLists>false</b:AllowItemLists>
+									<b:Created>2019-08-08T11:33:15</b:Created>
+									<b:DefaultWeight>0</b:DefaultWeight>
+									<b:Id>6</b:Id>
+									<b:IndexData>true</b:IndexData>
+									<b:IsTextType>true</b:IsTextType>
+									<b:Name>Domain</b:Name>
+									<b:ReturnWithResults>true</b:ReturnWithResults>
+									<b:ServerIndexId>1</b:ServerIndexId>
+									<b:Sortable>true</b:Sortable>
+									<b:TermListSink>0</b:TermListSink>
+									<b:Type>String</b:Type>
+								</b:ServerIndexProperty>
+								<b:ServerIndexProperty>
+									<b:AllowItemLists>false</b:AllowItemLists>
+									<b:Created>2019-08-08T11:33:15</b:Created>
+									<b:DefaultWeight>0</b:DefaultWeight>
+									<b:Id>5</b:Id>
+									<b:IndexData>true</b:IndexData>
+									<b:IsTextType>false</b:IsTextType>
+									<b:Name>LastUpdated</b:Name>
+									<b:ReturnWithResults>true</b:ReturnWithResults>
+									<b:ServerIndexId>1</b:ServerIndexId>
+									<b:Sortable>true</b:Sortable>
+									<b:TermListSink>0</b:TermListSink>
+									<b:Type>DateTime</b:Type>
+								</b:ServerIndexProperty>
+								<b:ServerIndexProperty>
+									<b:AllowItemLists>false</b:AllowItemLists>
+									<b:Created>2019-08-08T11:33:15</b:Created>
+									<b:DefaultWeight>0</b:DefaultWeight>
+									<b:Id>4</b:Id>
+									<b:IndexData>true</b:IndexData>
+									<b:IsTextType>true</b:IsTextType>
+									<b:Name>MimeType</b:Name>
+									<b:ReturnWithResults>true</b:ReturnWithResults>
+									<b:ServerIndexId>1</b:ServerIndexId>
+									<b:Sortable>true</b:Sortable>
+									<b:TermListSink>0</b:TermListSink>
+									<b:Type>ShortText</b:Type>
+								</b:ServerIndexProperty>
+								<b:ServerIndexProperty>
+									<b:AllowItemLists>false</b:AllowItemLists>
+									<b:Created>2019-08-08T11:33:15</b:Created>
+									<b:DefaultWeight>0</b:DefaultWeight>
+									<b:Id>1</b:Id>
+									<b:IndexData>true</b:IndexData>
+									<b:IsTextType>true</b:IsTextType>
+									<b:Name>Title</b:Name>
+									<b:ReturnWithResults>true</b:ReturnWithResults>
+									<b:ServerIndexId>1</b:ServerIndexId>
+									<b:Sortable>true</b:Sortable>
+									<b:TermListSink>0</b:TermListSink>
+									<b:Type>ShortText</b:Type>
+								</b:ServerIndexProperty>
+								<b:ServerIndexProperty>
+									<b:AllowItemLists>false</b:AllowItemLists>
+									<b:Created>2019-08-08T11:33:15</b:Created>
+									<b:DefaultWeight>0</b:DefaultWeight>
+									<b:Id>3</b:Id>
+									<b:IndexData>true</b:IndexData>
+									<b:IsTextType>true</b:IsTextType>
+									<b:Name>Uri</b:Name>
+									<b:ReturnWithResults>true</b:ReturnWithResults>
+									<b:ServerIndexId>1</b:ServerIndexId>
+									<b:Sortable>true</b:Sortable>
+									<b:TermListSink>0</b:TermListSink>
+									<b:Type>ShortText</b:Type>
+								</b:ServerIndexProperty>
+							</b:Properties>
+							<b:ServerNodeIds xmlns:c="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
+								<c:int>1</c:int>
+							</b:ServerNodeIds>
+							<b:Version>1</b:Version>
+						</b:ServerIndex>
+					</a:Indexes>
+					<a:Pagination>
+						<a:CurrentPage>0</a:CurrentPage>
+						<a:PageSize>3</a:PageSize>
+						<a:Pages />
+						<a:TotalPages>1</a:TotalPages>
+					</a:Pagination>
+					<a:Properties xmlns:b="http://www.ankiro.dk/SearchServer/Data">
+						<b:ServerIndexProperty>
+							<b:AllowItemLists>false</b:AllowItemLists>
+							<b:Created>2019-08-08T11:33:15</b:Created>
+							<b:DefaultWeight>0</b:DefaultWeight>
+							<b:Id>2</b:Id>
+							<b:IndexData>true</b:IndexData>
+							<b:IsTextType>true</b:IsTextType>
+							<b:Name>Content</b:Name>
+							<b:ReturnWithResults>false</b:ReturnWithResults>
+							<b:ServerIndexId>1</b:ServerIndexId>
+							<b:Sortable>false</b:Sortable>
+							<b:TermListSink>0</b:TermListSink>
+							<b:Type>Text</b:Type>
+						</b:ServerIndexProperty>
+						<b:ServerIndexProperty>
+							<b:AllowItemLists>false</b:AllowItemLists>
+							<b:Created>2019-08-08T11:33:15</b:Created>
+							<b:DefaultWeight>0</b:DefaultWeight>
+							<b:Id>6</b:Id>
+							<b:IndexData>true</b:IndexData>
+							<b:IsTextType>true</b:IsTextType>
+							<b:Name>Domain</b:Name>
+							<b:ReturnWithResults>true</b:ReturnWithResults>
+							<b:ServerIndexId>1</b:ServerIndexId>
+							<b:Sortable>true</b:Sortable>
+							<b:TermListSink>0</b:TermListSink>
+							<b:Type>String</b:Type>
+						</b:ServerIndexProperty>
+						<b:ServerIndexProperty>
+							<b:AllowItemLists>false</b:AllowItemLists>
+							<b:Created>2019-08-08T11:33:15</b:Created>
+							<b:DefaultWeight>0</b:DefaultWeight>
+							<b:Id>5</b:Id>
+							<b:IndexData>true</b:IndexData>
+							<b:IsTextType>false</b:IsTextType>
+							<b:Name>LastUpdated</b:Name>
+							<b:ReturnWithResults>true</b:ReturnWithResults>
+							<b:ServerIndexId>1</b:ServerIndexId>
+							<b:Sortable>true</b:Sortable>
+							<b:TermListSink>0</b:TermListSink>
+							<b:Type>DateTime</b:Type>
+						</b:ServerIndexProperty>
+						<b:ServerIndexProperty>
+							<b:AllowItemLists>false</b:AllowItemLists>
+							<b:Created>2019-08-08T11:33:15</b:Created>
+							<b:DefaultWeight>0</b:DefaultWeight>
+							<b:Id>4</b:Id>
+							<b:IndexData>true</b:IndexData>
+							<b:IsTextType>true</b:IsTextType>
+							<b:Name>MimeType</b:Name>
+							<b:ReturnWithResults>true</b:ReturnWithResults>
+							<b:ServerIndexId>1</b:ServerIndexId>
+							<b:Sortable>true</b:Sortable>
+							<b:TermListSink>0</b:TermListSink>
+							<b:Type>ShortText</b:Type>
+						</b:ServerIndexProperty>
+						<b:ServerIndexProperty>
+							<b:AllowItemLists>false</b:AllowItemLists>
+							<b:Created>2019-08-08T11:33:15</b:Created>
+							<b:DefaultWeight>0</b:DefaultWeight>
+							<b:Id>1</b:Id>
+							<b:IndexData>true</b:IndexData>
+							<b:IsTextType>true</b:IsTextType>
+							<b:Name>Title</b:Name>
+							<b:ReturnWithResults>true</b:ReturnWithResults>
+							<b:ServerIndexId>1</b:ServerIndexId>
+							<b:Sortable>true</b:Sortable>
+							<b:TermListSink>0</b:TermListSink>
+							<b:Type>ShortText</b:Type>
+						</b:ServerIndexProperty>
+						<b:ServerIndexProperty>
+							<b:AllowItemLists>false</b:AllowItemLists>
+							<b:Created>2019-08-08T11:33:15</b:Created>
+							<b:DefaultWeight>0</b:DefaultWeight>
+							<b:Id>3</b:Id>
+							<b:IndexData>true</b:IndexData>
+							<b:IsTextType>true</b:IsTextType>
+							<b:Name>Uri</b:Name>
+							<b:ReturnWithResults>true</b:ReturnWithResults>
+							<b:ServerIndexId>1</b:ServerIndexId>
+							<b:Sortable>true</b:Sortable>
+							<b:TermListSink>0</b:TermListSink>
+							<b:Type>ShortText</b:Type>
+						</b:ServerIndexProperty>
+					</a:Properties>
+					<a:Search>
+						<a:CacheForPreviewSearch i:nil="true" />
+						<a:CustomExcludedProperties xmlns:b="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+						<a:CustomProcessingParameters xmlns:b="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+						<a:CustomReturnedProperties xmlns:b="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+						<a:DisableAdaptiveRanking>false</a:DisableAdaptiveRanking>
+						<a:DisableCustomParameterProcessing>false</a:DisableCustomParameterProcessing>
+						<a:DisableCustomPostProcessing>false</a:DisableCustomPostProcessing>
+						<a:DisableReturnGroupSummations>false</a:DisableReturnGroupSummations>
+						<a:DisableReturnPreFacetInfo>false</a:DisableReturnPreFacetInfo>
+						<a:DisableReturnSpellcheckSuggestions>false</a:DisableReturnSpellcheckSuggestions>
+						<a:EmptySearchStringMatchesAll>true</a:EmptySearchStringMatchesAll>
+						<a:FacetParameters xmlns:b="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+						<a:FailOnError i:nil="true" />
+						<a:LogSearch>false</a:LogSearch>
+						<a:LogSearchParameters>false</a:LogSearchParameters>
+						<a:MaxResults>3</a:MaxResults>
+						<a:Offset i:nil="true" />
+						<a:Parameters xmlns:b="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+						<a:PinnedParameters xmlns:b="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
+						<a:PositionLimiter i:nil="true" xmlns:b="http://www.ankiro.dk/SearchServer/Data" />
+						<a:RefreshCache>false</a:RefreshCache>
+						<a:RequestedBy>""</a:RequestedBy>
+						<a:ReturnDiagnostics>false</a:ReturnDiagnostics>
+						<a:ReturnHotspotInformation>false</a:ReturnHotspotInformation>
+						<a:ReturnLegacySearchResult i:nil="true" />
+						<a:RoleNames xmlns:b="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+						<a:SearchId>ed95f745-85c3-4a4d-9e86-e53e9ece8ab6</a:SearchId>
+						<a:SearchPaths xmlns:b="http://www.ankiro.dk/SearchServer/Data" />
+						<a:SearchProfileId>1</a:SearchProfileId>
+						<a:SearchString>*</a:SearchString>
+						<a:SessionId>""</a:SessionId>
+						<a:SpellcheckSearchString i:nil="true" />
+						<a:StickyParameters xmlns:b="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
+					</a:Search>
+					<a:ZeroSearchResult i:nil="true" />
+				</a:Decorations>
+				<a:Diagnostics i:nil="true" />
+				<a:Documents />
+				<a:EffectiveParameters>
+					<a:CacheForPreviewSearch i:nil="true" />
+					<a:CustomExcludedProperties xmlns:b="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+					<a:CustomProcessingParameters xmlns:b="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+					<a:CustomReturnedProperties xmlns:b="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+					<a:DisableAdaptiveRanking>false</a:DisableAdaptiveRanking>
+					<a:DisableCustomParameterProcessing>false</a:DisableCustomParameterProcessing>
+					<a:DisableCustomPostProcessing>false</a:DisableCustomPostProcessing>
+					<a:DisableReturnGroupSummations>false</a:DisableReturnGroupSummations>
+					<a:DisableReturnPreFacetInfo>false</a:DisableReturnPreFacetInfo>
+					<a:DisableReturnSpellcheckSuggestions>false</a:DisableReturnSpellcheckSuggestions>
+					<a:EmptySearchStringMatchesAll>true</a:EmptySearchStringMatchesAll>
+					<a:FacetParameters xmlns:b="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+					<a:FailOnError i:nil="true" />
+					<a:LogSearch>false</a:LogSearch>
+					<a:LogSearchParameters>false</a:LogSearchParameters>
+					<a:MaxResults>3</a:MaxResults>
+					<a:Offset i:nil="true" />
+					<a:Parameters xmlns:b="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+					<a:PinnedParameters xmlns:b="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
+					<a:PositionLimiter i:nil="true" xmlns:b="http://www.ankiro.dk/SearchServer/Data" />
+					<a:RefreshCache>false</a:RefreshCache>
+					<a:RequestedBy>""</a:RequestedBy>
+					<a:ReturnDiagnostics>false</a:ReturnDiagnostics>
+					<a:ReturnHotspotInformation>false</a:ReturnHotspotInformation>
+					<a:ReturnLegacySearchResult i:nil="true" />
+					<a:RoleNames xmlns:b="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+					<a:SearchId>ed95f745-85c3-4a4d-9e86-e53e9ece8ab6</a:SearchId>
+					<a:SearchPaths xmlns:b="http://www.ankiro.dk/SearchServer/Data" />
+					<a:SearchProfileId>1</a:SearchProfileId>
+					<a:SearchString>*</a:SearchString>
+					<a:SessionId>""</a:SessionId>
+					<a:SpellcheckSearchString i:nil="true" />
+					<a:StickyParameters xmlns:b="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
+				</a:EffectiveParameters>
+				<a:GroupInfo i:nil="true" />
+				<a:GroupSummations />
+				<a:Offset>0</a:Offset>
+				<a:PreFacetInfo i:nil="true" />
+				<a:SearchId>ed95f745-85c3-4a4d-9e86-e53e9ece8ab6</a:SearchId>
+				<a:SearchTime>PT0.0104405S</a:SearchTime>
+				<a:SpellcheckSuggestions xmlns:b="http://www.ankiro.dk/SearchServer/Data/Language" />
+				<a:Timestamp>2023-05-03T17:32:15.6804436+02:00</a:Timestamp>
+				<a:TotalResults>0</a:TotalResults>
+				<a:WeightThresholds i:nil="true" />
+				<a:XmlResult i:nil="true" />
+			</SearchResult>
+		</SearchResponse>
+	</s:Body>
+</s:Envelope>

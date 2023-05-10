@@ -1,9 +1,8 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
+
+public class EksterneDataImpersonatedTestContext : ImpersonatedTestContextBase<EksterneDataFacades>
 {
-    public class EksterneDataImpersonatedTestContext : ImpersonatedTestContextBase<EksterneDataFacades>
+    public EksterneDataImpersonatedTestContext(EksterneDataFacades facades) : base(facades)
     {
-        public EksterneDataImpersonatedTestContext(EksterneDataFacades facades) : base(facades)
-        {
-        }
     }
 }

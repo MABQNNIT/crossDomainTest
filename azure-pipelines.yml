@@ -1,0 +1,42 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+pool:
+  vmImage: ubuntu-latest
+trigger:
+  branches:
+   include:
+     - '*'
+  tags:
+    include:
+    - '*'
+
+variables:
+  - group: SIG
+  - group: lib-service-connections
+  - name: ProjectVersion
+    value: "" 
+
+resources:
+  repositories:
+  - repository: Templates
+    type: git
+    name: crossDomainTest
+    ref: RC
+  # - repository: PipeLineTemplates
+  #   type: git
+  #   name: pipelineTemplate
+  #   ref: main    
+
+stages:
+- template: Pipeline/Stages/BuildTest.yml@Templates
+  parameters:
+    Project: crossDomainTest
+    BuildCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
+    IgnoreIntegrationTestFail: false
+    ContainerRegistry: 'starplatform ACR'
+    SnykOrganization: starplatform
+    SnykAllowIssues: false
+    ProjectSLNFilePath: Source/Star.CrossDomainTest.sln

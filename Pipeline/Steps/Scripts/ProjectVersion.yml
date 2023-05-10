@@ -1,0 +1,21 @@
+steps:
+- task: PowerShell@2
+  displayName: Compute project version
+  inputs:
+    targetType: 'inline'
+    script: |
+          $branch= '$(Build.SourceBranch)';
+          $tag = git describe --tags --abbrev=0;
+          $tagstr = 'refs/tags/'+$tag;
+          $hash=  git rev-parse --short=7 HEAD;
+          if ($branch -eq $tagstr ) {
+            Write-Host "##vso[task.setvariable variable=ProjectVersion]$tag"
+            }
+          else {
+            if ("$(Build.SourceBranchName)" -eq "master" || "$(Build.SourceBranchName)" -eq "main" ) {
+              Write-Host "##vso[task.setvariable variable=ProjectVersion]$tag-RC.C$hash"
+              }
+            else {
+              Write-Host "##vso[task.setvariable variable=ProjectVersion]$tag-$(Build.SourceBranchName).C$hash"
+              }
+            };

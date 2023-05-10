@@ -27,13 +27,7 @@ public class BorgerstamdataOpdateretEventV2BatchJob : IBatchJob
             .WithEksterneDataEventPublisher(this, correlationId)
             .Execute();
 
-        ReturnCode returnCode = (ReturnCode)result.ExitCode;
+        return result;
 
-        if (returnCode != ReturnCode.Success)
-        {
-            throw new BatchJobFailedException(result.Stdout);
-        }
-
-        return returnCode;
     }
 }

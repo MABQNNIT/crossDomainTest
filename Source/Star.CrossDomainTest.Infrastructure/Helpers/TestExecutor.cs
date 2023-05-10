@@ -22,7 +22,6 @@ public class TestExecutor : IAsyncDisposable
     private readonly ContainerEnvironmentBuilder _containerEnvironmentBuilder;
     public ITestPerson TestPerson { get; private set; }
     public IServiceProvider ServiceProvider { get; }
-    private ContainerEnvironment _containerEnvironment;
 
     private TestExecutor(ContainerEnvironmentBuilder containerEnvironmentBuilder)
     {
@@ -33,13 +32,12 @@ public class TestExecutor : IAsyncDisposable
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, ContainerEnvironmentBuilder environmentBuilder)
     {
         TestExecutor executor = new TestExecutor(environmentBuilder);
-        executor._containerEnvironment = environmentBuilder.Build();
-        await executor._containerEnvironment.StartAll();
+        await environmentBuilder.StartAsync();
         executor.TestPerson = await builder.Build(environmentBuilder);
 
-        if (environmentBuilder.ProfileData is not null)
+        if (environmentBuilder.ProfileDataDbContainer is not null)
         {
-            var b = new ProfileDataBuilder(Constants.GetConnectionString(true, environmentBuilder.ProfileData));
+            var b = new ProfileDataBuilder(Constants.GetConnectionString(true, environmentBuilder.ProfileDataDbContainer));
             await b.Build(Constants.ModerniseringFunktionscertifikatFid);
         }
         return executor;
@@ -65,43 +63,42 @@ public class TestExecutor : IAsyncDisposable
         return retryPolicy;
     }
 
-    private static async Task SaveContainerLogs(string uniqueId, ContainerEnvironment containerEnvironment)
+    private static async Task SaveContainerLogs(ContainerEnvironmentBuilder containerEnvironment)
     {
-        await Console.Out.WriteLineAsync("Gathering logs from containers...");
         StringBuilder sb = new();
 
         foreach (var c in containerEnvironment.Containers
-                     .OrderBy(x => x.Container.Name)
-                     .Where(x => !x.Container.Name.Contains("-db.star.localhost"))) //we do not save logs from sql server as they are usually not interesting in troubleshooting
+                     .OrderBy(x => x.Name)
+                     .Where(x => !x.Name.Contains("-db.star.localhost"))) //we do not save logs from sql server as they are usually not interesting in troubleshooting
         {
-            var (stdout, stdError) = await c.Container.GetLogsAsync(timestampsEnabled: true).ConfigureAwait(false);
+            var (stdout, stdError) = await c.GetLogsAsync(timestampsEnabled: true).ConfigureAwait(false);
 
-            sb.AppendLine($"============================{c.Container.Name}============================");
+            sb.AppendLine($"============================{c.Name}============================");
             sb.AppendLine($"----------------------------stdout----------------------------");
             sb.AppendLine(stdout);
             sb.AppendLine($"----------------------------stderr----------------------------");
             sb.AppendLine(stdError);
         }
 
-        string path = Path.Combine(Environment.CurrentDirectory, uniqueId + ".txt");
+        string path = Path.Combine(Environment.CurrentDirectory, containerEnvironment.GetUniqueName("log") + ".txt");
         await Console.Out.WriteLineAsync("Saving logs to file: " + path);
         await File.WriteAllTextAsync(path, sb.ToString());
     }
 
     public JobSearchTestContext InJobSearch()
     {
-        return new JobSearchTestContext(TestPerson, new JobSearchBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder, _containerEnvironment);
+        return new JobSearchTestContext(TestPerson, new JobSearchBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public TaxonomyTestContext InTaxonomy()
     {
-        return new TaxonomyTestContext(TestPerson, new TaxonomyBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder, _containerEnvironment);
+        return new TaxonomyTestContext(TestPerson, new TaxonomyBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public EksterneDataTestContext InEksterneData()
     {
         ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
-        return new EksterneDataTestContext(TestPerson, new EksterneDataBatchJobFacade(correlationIdCollector), ServiceProvider, _containerEnvironmentBuilder, _containerEnvironment);
+        return new EksterneDataTestContext(TestPerson, new EksterneDataBatchJobFacade(correlationIdCollector), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public WireMockTestContext InCustomMockServer(ILocalEndpoint endpoint)
@@ -111,10 +108,7 @@ public class TestExecutor : IAsyncDisposable
 
     public async ValueTask DisposeAsync()
     {
-        if (_containerEnvironment is not null)
-        {
-            await SaveContainerLogs(_containerEnvironmentBuilder.GetUniqueName("logs"), _containerEnvironment);
-            _containerEnvironment?.Dispose();
-        }
+        await SaveContainerLogs(_containerEnvironmentBuilder);
+        //_containerEnvironmentBuilder?.Dispose();
     }
 }

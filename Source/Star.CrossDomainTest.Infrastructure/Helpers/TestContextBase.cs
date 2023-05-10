@@ -1,7 +1,6 @@
 ﻿using DotNet.Testcontainers.Containers;
 using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Cqs.BatchJob;
 using Star.Foundation.Framework.Security;
@@ -9,6 +8,7 @@ using Star.Foundation.Security.Helpers;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Logging;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -17,7 +17,6 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     where TBatchJobFacade : IBatchJobFacade
 {
     protected ContainerEnvironmentBuilder ContainerEnvironmentBuilder { get; }
-    protected ContainerEnvironment ContainerEnvironment { get; }
     private readonly ITestPerson _testPerson;
     private readonly StarApplication _application;
     private readonly TBatchJobFacade _batchJobFacade;
@@ -25,10 +24,9 @@ public abstract class TestContextBase<T, TBatchJobFacade>
 
     protected abstract T Create(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider);
 
-    protected TestContextBase(ITestPerson testPerson, StarApplication application, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder, ContainerEnvironment containerEnvironment)
+    protected TestContextBase(ITestPerson testPerson, StarApplication application, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, ContainerEnvironmentBuilder containerEnvironmentBuilder)
     {
         ContainerEnvironmentBuilder = containerEnvironmentBuilder;
-        ContainerEnvironment = containerEnvironment;
         _testPerson = testPerson;
         _application = application;
         _batchJobFacade = batchJobFacade;
@@ -87,21 +85,17 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         await func(dbHelper, _testPerson);
     }
 
-    protected abstract EventConsumerDockerComponent? EventReceiverComponent { get; }
+    protected abstract IContainer? EventReceiverContainer { get; }
 
-    public async Task WaitForConsumedEvent(StarApplication publisherApplication, int timeoutInMilliseconds = 10_000)
+    public async Task WaitForConsumedEvent(StarApplication publisherApplication, int timeoutInMilliseconds = 20_000)
     {
-        if (EventReceiverComponent is null)
+        if (EventReceiverContainer is null)
         {
             throw new NotSupportedException("EventReceiver is not defined for this component");
         }
 
-        IContainer container = ContainerEnvironment!.Containers
-            .Single(x => x.Container.Name == $"/{EventReceiverComponent.Name}")
-            .Container;
-
-        var waiter = new EventWaiter(_serviceProvider.GetRequiredService<ICorrelationIdCollector>());
-
+        IContainer container = ContainerEnvironmentBuilder!.Containers.Single(x => x.Name == EventReceiverContainer.Name);
+        var waiter = new EventWaiter(_serviceProvider.GetRequiredService<ICorrelationIdCollector>(), _serviceProvider.GetRequiredService<ILogger<EventWaiter>>());
         await waiter.WaitForConsumedEvent(container, publisherApplication, timeoutInMilliseconds);
     }
 }

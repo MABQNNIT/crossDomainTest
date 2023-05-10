@@ -4,18 +4,21 @@ using System;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using Microsoft.Extensions.Logging;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 internal class EventWaiter
 {
-    public EventWaiter(ICorrelationIdCollector correlationIdCollector)
+    public EventWaiter(ICorrelationIdCollector correlationIdCollector, ILogger<EventWaiter> logger)
     {
         _correlationIdCollector = correlationIdCollector;
+        _logger = logger;
     }
 
     private readonly Regex _eventFinishPattern = new(@"Finish consuming (\S+)@(\S+) from (\S+)", RegexOptions.Compiled);
     private readonly ICorrelationIdCollector _correlationIdCollector;
+    private readonly ILogger<EventWaiter> _logger;
 
     public async Task WaitForConsumedEvent(IContainer container, StarApplication publisherApplication, int timeoutInMilliseconds)
     {
@@ -33,6 +36,7 @@ internal class EventWaiter
             var (stdout, _) = await container.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
 
             MatchCollection matches = _eventFinishPattern.Matches(stdout);
+            _logger.LogInformation("Searching for match in {container} from {publisher}. {contentlength}", container.Name, publisherApplication.ToString(), stdout.Length);
 
             foreach (Match match in matches)
             {

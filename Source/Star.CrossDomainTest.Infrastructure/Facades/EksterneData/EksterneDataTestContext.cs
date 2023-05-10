@@ -3,7 +3,6 @@ using Star.Foundation.Framework.Security;
 using System;
 using System.Threading.Tasks;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using DotNet.Testcontainers.Containers;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;

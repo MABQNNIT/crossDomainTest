@@ -48,6 +48,27 @@ public class TestPersonBuilder
         return this;
     }
 
+    public TestPersonBuilder WithMunicipality(string municipality)
+    {
+        //_jobSearchTestPersonCreator.WithMunicipality
+        throw new NotImplementedException();
+        return this;
+    }
+
+    public TestPersonBuilder WithJobCenter(string jobCenter)
+    {
+        //_jobSearchTestPersonCreator.(unemploymentFund, startDate, endDate);
+        throw new NotImplementedException();
+        return this;
+    }
+
+    public TestPersonBuilder WithUnemploymentFund(string unemploymentFund, DateTime startDate, DateTime? endDate)
+    {
+        _jobSearchTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
+        return this;
+    }
+
+
     public TestPersonBuilder WithCv()
     {
         _jobSearchTestPersonCreator.WithCv(x => x.WithEverydayLifeInfo());

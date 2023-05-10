@@ -34,6 +34,7 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
 
     protected override MsSqlBuilder Init()
     {
+        //This overload can take frequency and timeout. Maybe interesting for tuning. I cannot see how it should work for now: WaitStrategy.WaitUntilAsync()
         return base.Init()
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new WaitUntil()));
     }

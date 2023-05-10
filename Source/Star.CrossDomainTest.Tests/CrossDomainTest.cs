@@ -47,29 +47,6 @@ namespace Star.CrossDomainTest.Tests
             }
         }
 
-        //[Test]
-        //public async Task WebservicebeskederTest()
-        //{
-        //    ContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.Create()
-        //        .WithJobSearchDb()
-        //        .WithProfileData()
-        //        .WithJobSearchWebApi()
-        //        .RabbitMqContainer
-        //        .WithEksternKommunikationDb()
-        //        .WithEksternKommunikationDb()
-        //        .WithEksternKommunikationDb();
-
-        //    TestPersonBuilder builder = TestPersonBuilder.Empty();
-
-        //    await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
-        //    {
-        //        await executor.InJobSearch().AsCitizen().Call(x => x.CvSoege.V1.Fritekstsoegning());
-        //        await executor.InCustomMockServer(environment.Dawa!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
-        //        await executor.InCustomMockServer(environment.AnkiroManagement!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
-        //        await executor.InCustomMockServer(environment.AnkiroSearch!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
-        //    }
-        //}
-
         [Test]
         [Ignore("Certifikat problem på azure devops")]
         public async Task DawaTest()

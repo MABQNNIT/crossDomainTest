@@ -43,10 +43,9 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
     private static int _webApiPortCounter = 5010;
     private static int _rabbitMqGuiPortCounter = 15672;
     private static int _rabbitMqServerPortCounter = 5672;
-
+    
     private ContainerEnvironmentBuilder()
     {
-        //Redirect logs using this: TestcontainersSettings.Logger = ...
         _randomSeed = Guid.NewGuid().ToString("D").Substring(0, 4) + "-";
         _network = new NetworkBuilder()
             .WithDriver(NetworkDriver.Bridge)
@@ -54,7 +53,7 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .Build();
 
         _sslTrustStore = new VolumeBuilder()
-            .WithName(_randomSeed + "cross-domain-test-SSL-Trust-Store")
+            .WithName(_randomSeed + "cross-domain-test-ssl-trust-store")
             .Build();
     }
 
@@ -133,6 +132,9 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .WithExposedPort(443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(InitContainer)
+            .DependsOn(JobSearch.Database)
+            .DependsOn(RabbitMqContainer)
             .Build();
 
         _containers.Add(container);
@@ -203,6 +205,9 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .WithExposedPort(443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(InitContainer)
+            .DependsOn(EksternKommunikation.Database)
+            .DependsOn(RabbitMqContainer)
             .Build();
         _containers.Add(container);
 
@@ -223,6 +228,8 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
+            .DependsOn(EksternKommunikation.Database)
+            .DependsOn(RabbitMqContainer)
             .Build();
         _containers.Add(container);
 
@@ -248,6 +255,8 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .WithEnvironment("ConnectionStrings__BiStaging", Constants.GetConnectionString(IsLocalHost, EksterneData!.Database!))
             .WithEnvironment("CorrelationId", correlationId.ToString())
             .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJob.Name)
+            .DependsOn(EksterneData.Database)
+            .DependsOn(RabbitMqContainer)
             .Build();
 
         EksterneData = EksterneData! with
@@ -291,8 +300,8 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
     {
         int portServer = _rabbitMqServerPortCounter;
         int portManagementUi = _rabbitMqGuiPortCounter;
-        Interlocked.Increment(ref portServer);
-        Interlocked.Increment(ref portManagementUi);
+        Interlocked.Increment(ref _rabbitMqServerPortCounter);
+        Interlocked.Increment(ref _rabbitMqGuiPortCounter);
 
         RabbitMqContainer = new ContainerBuilder()
             .WithName(GetUniqueName("myrabbitMq.star.localhost"))

@@ -19,7 +19,7 @@ namespace Star.CrossDomainTest.Tests
         [Test]
         public async Task Test2()
         {
-            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.CreateFullEnvironment();
+            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.CreateFullEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.Create(environment)
                 .InJobCenter("10100")
@@ -51,7 +51,7 @@ namespace Star.CrossDomainTest.Tests
         [Ignore("Certifikat problem på azure devops")]
         public async Task DawaTest()
         {
-            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.Create()
+            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
                 .WithMockServerDawa("Simple1")
                 .WithMockServerAnkiroManagement("Simple1")
                 .WithMockServerAnkiroSearch("Simple1")
@@ -85,7 +85,7 @@ namespace Star.CrossDomainTest.Tests
         [Ignore("Denne test er afventer at Taxonomy kommer ind i rammeværket")]
         public async Task Test1()
         {
-            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.CreateFullEnvironment();
+            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.CreateFullEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.Create(environment)
                 .InJobCenter("10100")

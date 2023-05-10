@@ -10,15 +10,13 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Net;
-using System.Net.Http;
 using System.Threading;
 using System.Threading.Tasks;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposable
+internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposable
     : IContainerEnvironmentBuilderStep, IContainerEnvironmentBuilder
 {
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
@@ -27,7 +25,7 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
     public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null);
     public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null);
-    public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("12", null, null, null);
+    public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null);
     public IContainer? InitContainer { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public MsSqlContainer? ProfileDataDbContainer { get; private set; }
@@ -47,8 +45,8 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
     private static int _webApiPortCounter = 5010;
     private static int _rabbitMqGuiPortCounter = 15672;
     private static int _rabbitMqServerPortCounter = 5672;
-
-    private ContainerEnvironmentBuilder()
+    
+    internal ContainerEnvironmentBuilder()
     {
         //Redirect logs using this: TestcontainersSettings.Logger = ...
         _randomSeed = Guid.NewGuid().ToString("D").Substring(0, 4) + "-";
@@ -62,29 +60,13 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .Build();
     }
 
-    public static IContainerEnvironmentBuilderStep Create(bool includeInit = true)
-    {
-        return includeInit ? new ContainerEnvironmentBuilder().WithInit() : new ContainerEnvironmentBuilder();
-    }
-
-    public static IContainerEnvironmentBuilder CreateFullEnvironment()
-    {
-        return Create(includeInit: true)
-            .WithProfileData()
-            .WithStagingDwh()
-            .WithRabbitMq()
-            .WithJobSearchDb()
-            .WithJobSearchWebApi()
-            .WithJobSearchEventReceiver()
-            .Build();
-    }
-
     public IContainerEnvironmentBuilderStep WithProfileData()
     {
         ProfileDataDbContainer = WithDatabase("starplatform.azurecr.io/profiledata-db:1", "ProfileData", GetUniqueName("profiledata-db.star.localhost"));
         return this;
     }
-    private ContainerEnvironmentBuilder WithInit()
+
+    public ContainerEnvironmentBuilder WithInit()
     {
         InitContainer = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/initcontainer:temp3")
@@ -158,9 +140,9 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch.Database!))
-            .DependsOn(InitContainer)
-            .DependsOn(JobSearch.Database)
-            .DependsOn(RabbitMqContainer)
+            //.DependsOn(InitContainer)
+            //.DependsOn(JobSearch.Database)
+            //.DependsOn(RabbitMqContainer)
             .Build();
         _containers.Add(container);
 
@@ -417,9 +399,9 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             initialTasks.Add(RabbitMqContainer.StartAsync());
         }
         initialTasks.AddRange(_containers.OfType<MsSqlContainer>().Select(obj => obj.StartAsync()));
-        await Task.WhenAll(initialTasks);
+        await Task.WhenAll(initialTasks).ConfigureAwait(false);
 
         List<Task> tasksRemaining = _containers.Where(container => container is not MsSqlContainer).Select(obj => obj.StartAsync()).ToList();
-        await Task.WhenAll(tasksRemaining);
+        await Task.WhenAll(tasksRemaining).ConfigureAwait(false);
     }
 }

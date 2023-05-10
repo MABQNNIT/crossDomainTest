@@ -11,13 +11,13 @@ namespace Star.CrossDomainTest.Tests
         [Test]
         public async Task ReceivedEvent_JobcenterSubscription_ExpectMessages()
         {
-            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.Create()
+            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
                 .WithJobSearchDb()
                 .WithProfileData()
                 .WithJobSearchWebApi()
                 .WithRabbitMq()
-                //.WithEksternKommunikationDb()
-                //.WithEksternKommunikationEventReceiver()
+                .WithEksternKommunikationDb()
+                .WithEksternKommunikationEventReceiver()
                 //.WithEksternKommunikationWebApi()
                 .WithMockServerWebHook("Success")
                 .Build();

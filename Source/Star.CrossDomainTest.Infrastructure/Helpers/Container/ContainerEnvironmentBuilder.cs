@@ -89,8 +89,7 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
             .Build();
 
-        // this container is special and should not be added to the containers collection
-        // _containers.Add(InitContainer);
+        _containers.Add(InitContainer);
 
         return this;
     }
@@ -128,11 +127,14 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", Dawa?.Endpoint.GetEndpoint(Dawa.ToDockerHttpEndpoint()))
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress", AnkiroManagement?.Endpoint.GetEndpoint(AnkiroManagement.ToDockerHttpEndpoint()))
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress", AnkiroSearch?.Endpoint.GetEndpoint(AnkiroSearch.ToDockerHttpEndpoint()))
-            //.WithWaitStrategy(Wait.ForUnixContainer().UntilPortIsAvailable(port))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
             .WithPortBinding(port, 443)
             .WithExposedPort(443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(JobSearch.Database)
+            .DependsOn(ProfileDataDbContainer)
+            .DependsOn(InitContainer)
             .Build();
 
         _containers.Add(container);
@@ -154,6 +156,7 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetUniqueName)
             .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch!.Database!))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
             .DependsOn(InitContainer)
             .DependsOn(JobSearch.Database)
             .DependsOn(RabbitMqContainer)
@@ -281,6 +284,7 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .WithCleanUp(DoCleanUp)
             .WithPortBinding(port, 1433)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(InitContainer)
             .Build();
 
         _containers.Add(container);
@@ -304,8 +308,7 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .WithCleanUp(DoCleanUp)
             .Build();
 
-        // Do not add this container to the collection
-        // _containers.Add(RabbitMqContainer);
+        _containers.Add(RabbitMqContainer);
         return this;
     }
 
@@ -375,18 +378,7 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
         await _network.CreateAsync().ConfigureAwait(false);
         await _sslTrustStore.CreateAsync().ConfigureAwait(false);
 
-        if (InitContainer is not null)
-        {
-            await InitContainer.StartAsync();
-        }
-        if (RabbitMqContainer is not null)
-        {
-            await RabbitMqContainer.StartAsync();
-        }
-        List<Task> tasksSqlServer = _containers.OfType<MsSqlContainer>().Select(obj => obj.StartAsync()).ToList();
-        await Task.WhenAll(tasksSqlServer);
-
-        List<Task> tasksRemaining = _containers.Where(container => container is not MsSqlContainer).Select(obj => obj.StartAsync()).ToList();
-        await Task.WhenAll(tasksRemaining);
+        List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync()).ToList();
+        await Task.WhenAll(containerStartTask);
     }
 }

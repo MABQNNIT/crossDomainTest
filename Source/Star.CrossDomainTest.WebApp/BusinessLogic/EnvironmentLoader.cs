@@ -6,29 +6,29 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
 {
     public static class EnvironmentLoader
     {
-        private static bool isLoaded = false;
+        private static bool _isLoaded = false;
 
-        private static ContainerEnvironmentBuilder? _environment = null;
+        private static IContainerEnvironmentBuilder? _environment = null;
 
         public static async Task Load()
         {
-            if (isLoaded)
+            if (_isLoaded)
             {
                 return;
             }
 
-            ContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.CreateFullEnvironment();
+            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.CreateFullEnvironment();
 
             await environment.StartAsync();
 
             var profileDataBuilder = new ProfileDataBuilder(Constants.GetConnectionString(true, environment.ProfileDataDbContainer));
             await profileDataBuilder.Build(Constants.ModerniseringFunktionscertifikatFid);
 
-            isLoaded = true;
+            _isLoaded = true;
             _environment = environment;
         }
 
-        public static ContainerEnvironmentBuilder GetEnvironment()
+        public static IContainerEnvironmentBuilder GetEnvironment()
         {
             return _environment ?? throw new Exception("TODO");
         }

@@ -29,7 +29,7 @@ namespace Star.CrossDomainTest.Tests
 
             TestPersonBuilder builder = TestPersonBuilder
                 .Empty()
-                //.WithMunicipality("101")
+                .WithMunicipality("101")
                 //.WithJobCenter("10100")
                 //.WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
                 ;

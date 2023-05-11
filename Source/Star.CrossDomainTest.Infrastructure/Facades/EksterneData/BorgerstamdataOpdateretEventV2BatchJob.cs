@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 
-//TODO: Hvorfor er batchjob versioneret?
 public class BorgerstamdataOpdateretEventV2BatchJob : IBatchJob
 {
     private readonly ICorrelationIdCollector _correlationIdCollector;
@@ -28,6 +27,5 @@ public class BorgerstamdataOpdateretEventV2BatchJob : IBatchJob
             .Execute();
 
         return result;
-
     }
 }

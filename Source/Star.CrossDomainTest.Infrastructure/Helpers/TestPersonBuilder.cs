@@ -50,7 +50,6 @@ public class TestPersonBuilder
 
     public TestPersonBuilder WithMunicipality(string municipality)
     {
-        //_jobSearchTestPersonCreator.WithMunicipality
         throw new NotImplementedException();
         return this;
     }
@@ -67,7 +66,6 @@ public class TestPersonBuilder
         _jobSearchTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
         return this;
     }
-
 
     public TestPersonBuilder WithCv()
     {

@@ -8,6 +8,8 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
     {
         private static bool isLoaded = false;
 
+        private static ContainerEnvironmentBuilder? _environment = null;
+
         public static async Task Load()
         {
             if (isLoaded)
@@ -15,21 +17,20 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                 return;
             }
 
-            var environment = new ContainerEnvironmentBuilder()
-               .WithInit()
-               .WithProfileData()
-               .WithStagingDwh()
-               .WithRabbitMq()
-               .WithJobSearchDb()
-               .WithJobSearchWebApi()
-               .WithJobSearchEventReceiver()
-               .Build();
+            ContainerEnvironmentBuilder environment = ContainerEnvironmentBuilder.CreateFullEnvironment();
 
-            await environment.StartAll();
+            await environment.StartAsync();
 
-            new ProfileDataBuilder(Constants.GetProfileDataConnectionString(true)).Build(Constants.ModerniseringFunktionscertifikatFid);
+            var profileDataBuilder = new ProfileDataBuilder(Constants.GetConnectionString(true, environment.ProfileDataDbContainer));
+            await profileDataBuilder.Build(Constants.ModerniseringFunktionscertifikatFid);
 
             isLoaded = true;
+            _environment = environment;
+        }
+
+        public static ContainerEnvironmentBuilder GetEnvironment()
+        {
+            return _environment ?? throw new Exception("TODO");
         }
     }
 }

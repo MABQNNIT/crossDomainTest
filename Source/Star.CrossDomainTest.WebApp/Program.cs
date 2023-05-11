@@ -1,6 +1,3 @@
-using Star.CrossDomainTest.Infrastructure;
-using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.WebApp.Data;
 
 namespace Star.CrossDomainTest.WebApp
@@ -35,26 +32,7 @@ namespace Star.CrossDomainTest.WebApp
             app.MapBlazorHub();
             app.MapFallbackToPage("/_Host");
 
-            //StartContainers();
-
             app.Run();
-        }
-
-        private static void StartContainers()
-        {
-            var environment = new ContainerEnvironmentBuilder()
-                .WithInit()
-                .WithProfileData()
-                .WithStagingDwh()
-                .WithRabbitMq()
-                .WithJobSearchDb()
-                .WithJobSearchWebApi()
-                .WithJobSearchEventReceiver()
-                .Build();
-
-            environment.StartAll().GetAwaiter().GetResult();
-
-            new ProfileDataBuilder(Constants.GetProfileDataConnectionString(true)).Build(Constants.ModerniseringFunktionscertifikatFid);
         }
     }
 }

@@ -48,17 +48,16 @@ namespace Star.CrossDomainTest.Tests
         }
 
         [Test]
-        [Ignore("Certifikat problem på azure devops")]
         public async Task DawaTest()
         {
             IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
                 .WithMockServerDawa("Simple1")
                 .WithMockServerAnkiroManagement("Simple1")
                 .WithMockServerAnkiroSearch("Simple1")
-                .WithJobSearchDb()
                 .WithProfileData()
-                .WithJobSearchWebApi()
-                .Build();
+                .WithJobSearchDb()
+                .WithRabbitMq()
+                .WithJobSearchWebApi();
 
             TestPersonBuilder builder = TestPersonBuilder.Empty();
 

@@ -48,7 +48,6 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     
     internal ContainerEnvironmentBuilder()
     {
-        //Redirect logs using this: TestcontainersSettings.Logger = ...
         _randomSeed = Guid.NewGuid().ToString("D").Substring(0, 4) + "-";
         _network = new NetworkBuilder()
             .WithDriver(NetworkDriver.Bridge)
@@ -56,7 +55,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .Build();
 
         _sslTrustStore = new VolumeBuilder()
-            .WithName(_randomSeed + "cross-domain-test-SSL-Trust-Store")
+            .WithName(_randomSeed + "cross-domain-test-ssl-trust-store")
             .Build();
     }
 
@@ -76,8 +75,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
             .Build();
 
-        // this container is special and should not be added to the containers collection
-        // _containers.Add(InitContainer);
+        _containers.Add(InitContainer);
 
         return this;
     }
@@ -115,11 +113,15 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", Dawa?.Endpoint.GetEndpoint(Dawa.ToDockerHttpEndpoint()))
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress", AnkiroManagement?.Endpoint.GetEndpoint(AnkiroManagement.ToDockerHttpEndpoint()))
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress", AnkiroSearch?.Endpoint.GetEndpoint(AnkiroSearch.ToDockerHttpEndpoint()))
-            //.WithWaitStrategy(Wait.ForUnixContainer().UntilPortIsAvailable(port))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
             .WithPortBinding(port, 443)
             .WithExposedPort(443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(InitContainer)
+            .DependsOn(JobSearch.Database)
+            .DependsOn(RabbitMqContainer)
+            .DependsOn(ProfileDataDbContainer)
             .Build();
 
         _containers.Add(container);
@@ -138,11 +140,12 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithName(GetNameSeed("jobsearch-eksternedata-eventreceiver.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch.Database!))
-            //.DependsOn(InitContainer)
-            //.DependsOn(JobSearch.Database)
-            //.DependsOn(RabbitMqContainer)
+            .AddEventBrokerConfiguration(GetUniqueName)
+            .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch!.Database!))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(InitContainer)
+            .DependsOn(JobSearch.Database)
+            .DependsOn(RabbitMqContainer)
             .Build();
         _containers.Add(container);
 
@@ -188,6 +191,9 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithExposedPort(443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(InitContainer)
+            .DependsOn(EksternKommunikation.Database)
+            .DependsOn(RabbitMqContainer)
             .Build();
         _containers.Add(container);
 
@@ -206,8 +212,10 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithName(GetNameSeed("eksternkommunikation-eventreceiver.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation.Database!))
+            .AddEventBrokerConfiguration(GetUniqueName)
+            .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
+            .DependsOn(EksternKommunikation.Database)
+            .DependsOn(RabbitMqContainer)
             .Build();
         _containers.Add(container);
 
@@ -233,6 +241,8 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithEnvironment("ConnectionStrings__BiStaging", Constants.GetConnectionString(IsLocalHost, EksterneData.Database!))
             .WithEnvironment("CorrelationId", correlationId.ToString())
             .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJob.Name)
+            .DependsOn(EksterneData.Database)
+            .DependsOn(RabbitMqContainer)
             .Build();
 
         EksterneData = EksterneData with
@@ -266,6 +276,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithCleanUp(DoCleanUp)
             .WithPortBinding(port, 1433)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(InitContainer)
             .Build();
 
         _containers.Add(container);
@@ -276,8 +287,8 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     {
         int portServer = _rabbitMqServerPortCounter;
         int portManagementUi = _rabbitMqGuiPortCounter;
-        Interlocked.Increment(ref portServer);
-        Interlocked.Increment(ref portManagementUi);
+        Interlocked.Increment(ref _rabbitMqServerPortCounter);
+        Interlocked.Increment(ref _rabbitMqGuiPortCounter);
 
         RabbitMqContainer = new ContainerBuilder()
             .WithName(GetNameSeed("myrabbitMq.star.localhost"))
@@ -289,8 +300,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithCleanUp(DoCleanUp)
             .Build();
 
-        // Do not add this container to the collection
-        // _containers.Add(RabbitMqContainer);
+        _containers.Add(RabbitMqContainer);
         return this;
     }
 
@@ -367,7 +377,6 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithBindMount(mappingFile, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)
             .WithBindMount(responseFile, $"/home/wiremock/__files/response{component.Endpoint.ResponseExtension}", AccessMode.ReadWrite)
             .Build();
-
         _containers.Add(container);
         return this;
     }
@@ -388,19 +397,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         await _network.CreateAsync().ConfigureAwait(false);
         await _sslTrustStore.CreateAsync().ConfigureAwait(false);
 
-        List<Task> initialTasks = new();
-        if (InitContainer is not null)
-        {
-            initialTasks.Add(InitContainer.StartAsync());
-        }
-        if (RabbitMqContainer is not null)
-        {
-            initialTasks.Add(RabbitMqContainer.StartAsync());
-        }
-        initialTasks.AddRange(_containers.OfType<MsSqlContainer>().Select(obj => obj.StartAsync()));
-        await Task.WhenAll(initialTasks).ConfigureAwait(false);
-
-        List<Task> tasksRemaining = _containers.Where(container => container is not MsSqlContainer).Select(obj => obj.StartAsync()).ToList();
-        await Task.WhenAll(tasksRemaining).ConfigureAwait(false);
+        List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync()).ToList();
+        await Task.WhenAll(containerStartTask);
     }
 }

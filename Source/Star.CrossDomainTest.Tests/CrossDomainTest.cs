@@ -57,7 +57,8 @@ namespace Star.CrossDomainTest.Tests
                 .WithProfileData()
                 .WithJobSearchDb()
                 .WithRabbitMq()
-                .WithJobSearchWebApi();
+                .WithJobSearchWebApi()
+                .Build();
 
             TestPersonBuilder builder = TestPersonBuilder.Empty();
 

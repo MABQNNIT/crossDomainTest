@@ -22,7 +22,7 @@ namespace Star.CrossDomainTest.Tests
             IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.CreateFullEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.Create(environment)
-                .InJobCenter("10100")
+                .WithJobCenter("10100")
                 .WithPersonName()
                 .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
                 .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
@@ -88,7 +88,7 @@ namespace Star.CrossDomainTest.Tests
             IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.CreateFullEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.Create(environment)
-                .InJobCenter("10100")
+                .WithJobCenter("10100")
                 .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .WithCv();
 

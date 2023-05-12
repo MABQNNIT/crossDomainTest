@@ -163,7 +163,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     {
         EksternKommunikation = EksternKommunikation with
         {
-            Database = WithDatabase($"starplatform.azurecr.io/eksternkommunikation-db:{EksternKommunikation.ImageVersion}", "EksternKommunikation", GetNameSeed("eksternkommunikation-db.star.localhost"))
+            Database = WithDatabase("starplatform.azurecr.io/eksternkommunikation-db:12", "EksternKommunikation", GetNameSeed("eksternkommunikation-db.star.localhost"))
         };
         return this;
     }
@@ -186,7 +186,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileDataDbContainer!))
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
-            .WithWaitStrategy(Wait.ForUnixContainer().UntilPortIsAvailable(port))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
             .WithPortBinding(port, 443)
             .WithExposedPort(443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")

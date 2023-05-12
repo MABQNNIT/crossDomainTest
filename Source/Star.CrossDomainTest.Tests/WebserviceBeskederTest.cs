@@ -14,11 +14,11 @@ namespace Star.CrossDomainTest.Tests
             IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
                 .WithJobSearchDb()
                 .WithProfileData()
-                .WithJobSearchWebApi()
                 .WithRabbitMq()
+                .WithJobSearchWebApi()
                 .WithEksternKommunikationDb()
                 .WithEksternKommunikationEventReceiver()
-                //.WithEksternKommunikationWebApi()
+                .WithEksternKommunikationWebApi()
                 .WithMockServerWebHook("Success")
                 .Build();
             
@@ -30,9 +30,8 @@ namespace Star.CrossDomainTest.Tests
             TestPersonBuilder builder = TestPersonBuilder
                 .Empty()
                 .WithMunicipality("101")
-                //.WithJobCenter("10100")
-                //.WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
-                ;
+                .WithJobCenter("10100")
+                .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null);
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {

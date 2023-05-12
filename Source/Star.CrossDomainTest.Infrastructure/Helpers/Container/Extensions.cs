@@ -12,7 +12,8 @@ public static class Extensions
 
     public static ContainerBuilder AddEventBrokerConfiguration(this ContainerBuilder container, Func<string, string> containerNameFunc)
     {
-        return container.WithEnvironment("RabbitMq__HostName", containerNameFunc("myrabbitMq.star.localhost"))
+        return container
+            .WithEnvironment("RabbitMq__HostName", containerNameFunc("myrabbitMq.star.localhost"))
             .WithEnvironment("RabbitMq__UserName", "guest")
             .WithEnvironment("RabbitMq__Password", "guest")
             .WithEnvironment("RabbitMq__VirtualHost", "/");

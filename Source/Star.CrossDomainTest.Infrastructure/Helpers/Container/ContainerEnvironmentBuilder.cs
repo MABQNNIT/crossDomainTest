@@ -373,7 +373,6 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .WithBindMount(mappingFile, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)
             .WithBindMount(responseFile, $"/home/wiremock/__files/response{component.Endpoint.ResponseExtension}", AccessMode.ReadWrite)
             .Build();
-
         _containers.Add(container);
         return this;
     }

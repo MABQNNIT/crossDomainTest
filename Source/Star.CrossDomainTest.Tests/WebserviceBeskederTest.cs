@@ -9,7 +9,7 @@ namespace Star.CrossDomainTest.Tests
     internal class WebserviceBeskederTest
     {
         [Test]
-        public async Task ReceivedEvent_JobcenterSubscription_ExpectMessages()
+        public async Task ReceivedEvent_JobCenterSubscription_ExpectMessages()
         {
             IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
                 .WithJobSearchDb()
@@ -35,6 +35,7 @@ namespace Star.CrossDomainTest.Tests
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
+                //await executor.InEksternKommunikation().AsStar().Call(x=> x.Abonnement.V1.)
                 //await SetupKeydata(executor, ContactGroupTypeCodeList.Dagpengemodtager);
 
                 //await executor.SubscriptionBuilder().SetupPermittedSubscription(1, 8, executor.TestPerson.JobCenterCode, systemName, baseUrl, executor.GetDbContext(), _securityContext);

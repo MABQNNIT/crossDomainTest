@@ -15,6 +15,7 @@ using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
+using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -89,6 +90,11 @@ public class TestExecutor : IAsyncDisposable
     public JobSearchTestContext InJobSearch()
     {
         return new JobSearchTestContext(TestPerson, new JobSearchBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder);
+    }
+
+    public EksternKommunikationTestContext InEksternKommunikation()
+    {
+        return new EksternKommunikationTestContext(TestPerson, new EksternKommunikationBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public TaxonomyTestContext InTaxonomy()

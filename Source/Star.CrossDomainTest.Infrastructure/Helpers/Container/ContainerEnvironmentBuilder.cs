@@ -6,6 +6,7 @@ using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -16,14 +17,16 @@ using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposable
+internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposable
+    : IContainerEnvironmentBuilderStep, IContainerEnvironmentBuilder
 {
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
+    public DockerMockedServer<WebHookMockServerEndpoint>? Webhook { get; private set; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; private set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
-    public JobSearchEnvironment? JobSearch { get; private set; } = new(null, null, null);
-    public EksterneDataEnvironment? EksterneData { get; private set; } = new(null, null, null);
-    public EksternKommunikationEnvironment? EksternKommunikation { get; private set; } = new(null, null, null);
+    public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null);
+    public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null);
+    public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("14", null, null, null);
     public IContainer? InitContainer { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public MsSqlContainer? ProfileDataDbContainer { get; private set; }
@@ -44,7 +47,7 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
     private static int _rabbitMqGuiPortCounter = 15672;
     private static int _rabbitMqServerPortCounter = 5672;
     
-    private ContainerEnvironmentBuilder()
+    internal ContainerEnvironmentBuilder()
     {
         _randomSeed = Guid.NewGuid().ToString("D").Substring(0, 4) + "-";
         _network = new NetworkBuilder()
@@ -57,32 +60,17 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .Build();
     }
 
-    public static ContainerEnvironmentBuilder Create(bool includeInit = true)
+    public IContainerEnvironmentBuilderStep WithProfileData()
     {
-        return includeInit ? new ContainerEnvironmentBuilder().WithInit() : new ContainerEnvironmentBuilder();
-    }
-
-    public static ContainerEnvironmentBuilder CreateFullEnvironment()
-    {
-        return Create(includeInit: true)
-            .WithProfileData()
-            .WithStagingDwh()
-            .WithRabbitMq()
-            .WithJobSearchDb()
-            .WithJobSearchWebApi()
-            .WithJobSearchEventReceiver();
-    }
-
-    public ContainerEnvironmentBuilder WithProfileData()
-    {
-        ProfileDataDbContainer = WithDatabase("starplatform.azurecr.io/profiledata-db:1", "ProfileData", GetUniqueName("profiledata-db.star.localhost"));
+        ProfileDataDbContainer = WithDatabase("starplatform.azurecr.io/profiledata-db:1", "ProfileData", GetNameSeed("profiledata-db.star.localhost"));
         return this;
     }
-    private ContainerEnvironmentBuilder WithInit()
+
+    public ContainerEnvironmentBuilder WithInit()
     {
         InitContainer = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/initcontainer:temp3")
-            .WithName(GetUniqueName("init-container"))
+            .WithName(GetNameSeed("init-container"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
@@ -94,41 +82,32 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
     }
 
     #region JobSearch
-    public ContainerEnvironmentBuilder WithJobSearchDb()
+    public IContainerEnvironmentBuilderStep WithJobSearchDb()
     {
-        JobSearch = JobSearch! with
+        JobSearch = JobSearch with
         {
-            Database = WithDatabase("starplatform.azurecr.io/jobsearch-db:1", "JobSearch", GetUniqueName("jobsearch-db.star.localhost"))
+            Database = WithDatabase("starplatform.azurecr.io/jobsearch-db:1", "JobSearch", GetNameSeed("jobsearch-db.star.localhost"))
         };
         return this;
     }
 
-    public ContainerEnvironmentBuilder WithJobSearchWebApi()
+    public IContainerEnvironmentBuilderStep WithJobSearchWebApi()
     {
         int port = _webApiPortCounter;
         Interlocked.Increment(ref _webApiPortCounter);
 
-        var container = new ContainerBuilder()
-            .WithImage("starplatform.azurecr.io/jobsearch-webapi:latest-stable")
-            .WithName(GetUniqueName("jobsearch-webapi.star.localhost"))
+        var container = new WebApiBuilder()
+            .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{JobSearch.ImageVersion}")
+            .WithName(GetNameSeed("jobsearch-webapi.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
-            .WithEnvironment("DOTNET_ENVIRONMENT", "Development")
-            .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Path", "/https/local.pfx")
-            .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", "1234")
-            .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
-            .AddEventBrokerConfiguration(GetUniqueName)
-            .WithEnvironment("JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch!.Database!))
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch.Database!))
             .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileDataDbContainer!))
-            .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
-            .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
             .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", Dawa?.Endpoint.GetEndpoint(Dawa.ToDockerHttpEndpoint()))
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress", AnkiroManagement?.Endpoint.GetEndpoint(AnkiroManagement.ToDockerHttpEndpoint()))
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress", AnkiroSearch?.Endpoint.GetEndpoint(AnkiroSearch.ToDockerHttpEndpoint()))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
             .WithPortBinding(port, 443)
-            .WithExposedPort(443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(InitContainer)
@@ -138,7 +117,7 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .Build();
 
         _containers.Add(container);
-        JobSearch = JobSearch! with
+        JobSearch = JobSearch with
         {
             WebApi = container
         };
@@ -146,15 +125,14 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
         return this;
     }
 
-    //this is internal to prevent it from being called from a test. It will be called from the framework
-    internal ContainerEnvironmentBuilder WithJobSearchEventReceiver()
+    public IContainerEnvironmentBuilderStep WithJobSearchEventReceiver()
     {
         var container = new ContainerBuilder()
-            .WithImage("starplatform.azurecr.io/jobsearch-eksternedata-eventreceiver:latest-stable")
-            .WithName(GetUniqueName("jobsearch-eksternedata-eventreceiver.star.localhost"))
+            .WithImage($"starplatform.azurecr.io/jobsearch-eksternedata-eventreceiver:{JobSearch.ImageVersion}")
+            .WithName(GetNameSeed("jobsearch-eksternedata-eventreceiver.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetUniqueName)
+            .AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch!.Database!))
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
             .DependsOn(InitContainer)
@@ -163,7 +141,7 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .Build();
         _containers.Add(container);
 
-        JobSearch = JobSearch! with
+        JobSearch = JobSearch with
         {
             EventReceiver = container
         };
@@ -173,46 +151,36 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
     #endregion
 
     #region EksternKommunikation
-    public ContainerEnvironmentBuilder WithEksternKommunikationDb()
+    public IContainerEnvironmentBuilderStep WithEksternKommunikationDb()
     {
-        EksternKommunikation = EksternKommunikation! with
+        EksternKommunikation = EksternKommunikation with
         {
-            Database = WithDatabase("starplatform.azurecr.io/eksternkommunikation-db", "EksternKommunikation", GetUniqueName("eksternkommunikation-db.star.localhost"))
+            Database = WithDatabase("starplatform.azurecr.io/eksternkommunikation-db:12", "EksternKommunikation", GetNameSeed("eksternkommunikation-db.star.localhost"))
         };
         return this;
     }
 
-    public ContainerEnvironmentBuilder WithEksternKommunikationWebApi()
+    public IContainerEnvironmentBuilderStep WithEksternKommunikationWebApi()
     {
         int port = _webApiPortCounter;
         Interlocked.Increment(ref _webApiPortCounter);
-        var container = new ContainerBuilder()
-            .WithImage("starplatform.azurecr.io/eksternkommunikation-webapi")
-            .WithName(GetUniqueName("eksternkommunikation-webapi.star.localhost"))
+        var container = new WebApiBuilder()
+            .WithImage($"starplatform.azurecr.io/eksternkommunikation-webapi:{EksternKommunikation.ImageVersion}")
+            .WithName(GetNameSeed("eksternkommunikation-webapi.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
-            .WithEnvironment("DOTNET_ENVIRONMENT", "Development")
-            .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Path", "/https/local.pfx")
-            .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", "1234")
-            .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
-            .AddEventBrokerConfiguration(GetUniqueName)
-            .WithEnvironment("EksternKommunikationUserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
+            .WithEnvironment("UserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation.Database!))
             .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileDataDbContainer!))
-            .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
-            .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
-            .WithWaitStrategy(Wait.ForUnixContainer().UntilPortIsAvailable(port))
             .WithPortBinding(port, 443)
-            .WithExposedPort(443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(InitContainer)
-            .DependsOn(EksternKommunikation.Database)
             .DependsOn(RabbitMqContainer)
+            .DependsOn(EksternKommunikation.Database)
             .Build();
         _containers.Add(container);
 
-        EksternKommunikation = EksternKommunikation! with
+        EksternKommunikation = EksternKommunikation with
         {
             WebApi = container
         };
@@ -220,21 +188,21 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
         return this;
     }
 
-    public ContainerEnvironmentBuilder WithEksternKommunikationEventReceiver()
+    public IContainerEnvironmentBuilderStep WithEksternKommunikationEventReceiver()
     {
         var container = new ContainerBuilder()
-            .WithImage("starplatform.azurecr.io/eksternkommunikation-eventreceiver")
-            .WithName(GetUniqueName("eksternkommunikation-eventreceiver.star.localhost"))
+            .WithImage($"starplatform.azurecr.io/eksternkommunikation-eventreceiver:latest-stable")
+            .WithName(GetNameSeed("eksternkommunikation-eventreceiver.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetUniqueName)
+            .AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
             .DependsOn(EksternKommunikation.Database)
             .DependsOn(RabbitMqContainer)
             .Build();
         _containers.Add(container);
 
-        EksternKommunikation = EksternKommunikation! with
+        EksternKommunikation = EksternKommunikation with
         {
             EventReceiver = container
         };
@@ -247,31 +215,31 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
     public IContainer WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId)
     {
         var container = new ContainerBuilder()
-            .WithImage("starplatform.azurecr.io/eksternedata-eventpublisher:latest-stable")
-            .WithName(GetUniqueName($"{batchJob.Name}-eksternedata-eventpublisher.star.localhost"))
+            .WithImage($"starplatform.azurecr.io/eksternedata-eventpublisher:{EksterneData.ImageVersion}")
+            .WithName(GetNameSeed($"{batchJob.Name}-eksternedata-eventpublisher.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetUniqueName)
-            .WithEnvironment("BiStaging", Constants.GetConnectionString(IsLocalHost, EksterneData!.Database!))
-            .WithEnvironment("ConnectionStrings__BiStaging", Constants.GetConnectionString(IsLocalHost, EksterneData!.Database!))
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("BiStaging", Constants.GetConnectionString(IsLocalHost, EksterneData.Database!))
+            .WithEnvironment("ConnectionStrings__BiStaging", Constants.GetConnectionString(IsLocalHost, EksterneData.Database!))
             .WithEnvironment("CorrelationId", correlationId.ToString())
             .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJob.Name)
             .DependsOn(EksterneData.Database)
             .DependsOn(RabbitMqContainer)
             .Build();
 
-        EksterneData = EksterneData! with
+        EksterneData = EksterneData with
         {
             EventPublisherBatchJob = container
         };
 
         return container;
     }
-    public ContainerEnvironmentBuilder WithStagingDwh()
+    public IContainerEnvironmentBuilderStep WithStagingDwh()
     {
-        EksterneData = EksterneData! with
+        EksterneData = EksterneData with
         {
-            Database = WithDatabase("starplatform.azurecr.io/staging_dwh-db:latest-stable", "Staging_DWH", GetUniqueName("staging_dwh-db.star.localhost"))
+            Database = WithDatabase($"starplatform.azurecr.io/staging_dwh-db:{EksterneData.ImageVersion}", "Staging_DWH", GetNameSeed("staging_dwh-db.star.localhost"))
         };
         return this;
     }
@@ -298,7 +266,7 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
         return container;
     }
 
-    public ContainerEnvironmentBuilder WithRabbitMq()
+    public IContainerEnvironmentBuilderStep WithRabbitMq()
     {
         int portServer = _rabbitMqServerPortCounter;
         int portManagementUi = _rabbitMqGuiPortCounter;
@@ -306,12 +274,12 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
         Interlocked.Increment(ref _rabbitMqGuiPortCounter);
 
         RabbitMqContainer = new ContainerBuilder()
-            .WithName(GetUniqueName("myrabbitMq.star.localhost"))
+            .WithName(GetNameSeed("myrabbitMq.star.localhost"))
             .WithNetwork(_network)
             .WithImage("starplatform.azurecr.io/rabbitmq:management")
             .WithPortBinding(portManagementUi, 15672)
             .WithPortBinding(portServer, 5672)
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new RabbitMqWaitStrategy()))
+            .WithWaitStrategy(Wait.ForUnixContainer().UntilMessageIsLogged("Server startup complete"))
             .WithCleanUp(DoCleanUp)
             .Build();
 
@@ -319,34 +287,52 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
         return this;
     }
 
-    public ContainerEnvironmentBuilder WithMockServerDawa(string scriptSubFolder)
+    public IContainerEnvironmentBuilderStep WithMockServerWebHook(string scriptSubFolder)
     {
+        EnsureOnlyOneInstance(x => x.Webhook);
         int port = _wireMockPortCounter;
         Interlocked.Increment(ref _wireMockPortCounter);
 
-        Dawa = new DockerMockedServer<DawaMockServerEndpoint>(GetUniqueName("dawa"), port, new DawaMockServerEndpoint(scriptSubFolder));
+        Webhook = new DockerMockedServer<WebHookMockServerEndpoint>(GetNameSeed("webhook"), port, new WebHookMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(Webhook);
+    }
+
+    public IContainerEnvironmentBuilderStep WithMockServerDawa(string scriptSubFolder)
+    {
+        EnsureOnlyOneInstance(x => x.Dawa);
+        int port = _wireMockPortCounter;
+        Interlocked.Increment(ref _wireMockPortCounter);
+
+        Dawa = new DockerMockedServer<DawaMockServerEndpoint>(GetNameSeed("dawa"), port, new DawaMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Dawa);
     }
 
-    public ContainerEnvironmentBuilder WithMockServerAnkiroSearch(string scriptSubFolder)
+    public IContainerEnvironmentBuilderStep WithMockServerAnkiroSearch(string scriptSubFolder)
     {
+        EnsureOnlyOneInstance(x => x.AnkiroSearch);
         int port = _wireMockPortCounter;
         Interlocked.Increment(ref _wireMockPortCounter);
 
-        AnkiroSearch = new DockerMockedServer<AnkiroSearchMockServerEndpoint>(GetUniqueName("ankiro-search"), port, new AnkiroSearchMockServerEndpoint(scriptSubFolder));
+        AnkiroSearch = new DockerMockedServer<AnkiroSearchMockServerEndpoint>(GetNameSeed("ankiro-search"), port, new AnkiroSearchMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(AnkiroSearch);
     }
 
-    public ContainerEnvironmentBuilder WithMockServerAnkiroManagement(string scriptSubFolder)
+    public IContainerEnvironmentBuilderStep WithMockServerAnkiroManagement(string scriptSubFolder)
     {
+        EnsureOnlyOneInstance(x => x.AnkiroManagement);
         int port = _wireMockPortCounter;
         Interlocked.Increment(ref _wireMockPortCounter);
 
-        AnkiroManagement = new DockerMockedServer<AnkiroManagementMockServerEndpoint>(GetUniqueName("ankiro-management"), port, new AnkiroManagementMockServerEndpoint(scriptSubFolder));
+        AnkiroManagement = new DockerMockedServer<AnkiroManagementMockServerEndpoint>(GetNameSeed("ankiro-management"), port, new AnkiroManagementMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(AnkiroManagement);
     }
 
-    private ContainerEnvironmentBuilder WithCustomMockServer<T>(DockerMockedServer<T> component)
+    public IContainerEnvironmentBuilder Build()
+    {
+        return this;
+    }
+
+    private IContainerEnvironmentBuilderStep WithCustomMockServer<T>(DockerMockedServer<T> component)
         where T : ICustomMockServerEndpoint
     {
         var configPath = Path.GetFullPath($"./Mappings/{component.Endpoint.ScriptFolder}/{component.Endpoint.ScriptSubFolder}");
@@ -360,7 +346,7 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
         {
             throw new FileNotFoundException(responseFile);
         }
-
+        
         //https://hub.docker.com/r/wiremock/wiremock
         IContainer container = new ContainerBuilder()
             .WithNetwork(_network)
@@ -370,6 +356,7 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
             .WithExposedPort(component.ExternalPort)
             //.WithExposedPort(8443)
             //.WithCommand("--https-port", "8443")
+            .WithWaitStrategy(Wait.ForUnixContainer().UntilPortIsAvailable(8080))
             .WithBindMount(mappingFile, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)
             .WithBindMount(responseFile, $"/home/wiremock/__files/response{component.Endpoint.ResponseExtension}", AccessMode.ReadWrite)
             .Build();
@@ -377,7 +364,16 @@ public class ContainerEnvironmentBuilder //consider implementing IAsyncDisposabl
         return this;
     }
 
-    public string GetUniqueName(string containerName) => _randomSeed + containerName;
+    private void EnsureOnlyOneInstance<TEndpoint>(Func<IContainerEnvironmentBuilder, DockerMockedServer<TEndpoint>?> selector) 
+        where TEndpoint : ICustomMockServerEndpoint
+    {
+        if (selector(this) is not null)
+        {
+            throw new NotSupportedException("Only one instance of this mock can run");
+        }
+    }
+
+    public string GetNameSeed(string containerName) => _randomSeed + containerName;
 
     public async Task StartAsync()
     {

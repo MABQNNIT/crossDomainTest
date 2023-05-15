@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 
-//TODO: Hvorfor er batchjob versioneret?
 public class BorgerstamdataOpdateretEventV2BatchJob : IBatchJob
 {
     private readonly ICorrelationIdCollector _correlationIdCollector;
@@ -18,7 +17,7 @@ public class BorgerstamdataOpdateretEventV2BatchJob : IBatchJob
 
     public string Name => "BorgerstamdataOpdateretEventV2";
 
-    public async Task<ReturnCode> Execute(ContainerEnvironmentBuilder containerEnvironmentBuilder)
+    public async Task<ReturnCode> Execute(IContainerEnvironmentBuilder containerEnvironmentBuilder)
     {
         Guid correlationId = Guid.NewGuid();
         _correlationIdCollector.AddCorrelationId(correlationId);
@@ -28,6 +27,5 @@ public class BorgerstamdataOpdateretEventV2BatchJob : IBatchJob
             .Execute();
 
         return result;
-
     }
 }

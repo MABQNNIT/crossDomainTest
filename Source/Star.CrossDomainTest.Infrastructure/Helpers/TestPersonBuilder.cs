@@ -1,4 +1,5 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Security;
@@ -7,6 +8,7 @@ using Star.JobSearch.CrossDomainTest;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using Star.EksternKommunikation.DomainModel.CodeLists.Static;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -17,16 +19,21 @@ public class TestPersonBuilder
     private string? _cpr = null;
     private int _age = 25;
     private readonly IJobSearchTestPersonCreator _jobSearchTestPersonCreator;
+    private readonly IEksternKommunikationTestPersonCreator _eksternKommunikationTestPersonCreator;
     private readonly List<Action> _actions = new();
 
-    private TestPersonBuilder(ContainerEnvironmentBuilder? containerEnvironmentBuilder)
+    private TestPersonBuilder(IContainerEnvironmentBuilder? containerEnvironmentBuilder)
     {
         _jobSearchTestPersonCreator = containerEnvironmentBuilder?.JobSearch?.Database is null
             ? new NullJobSearchTestPersonCreator()
             : JobSearchTestPersonCreatorFactory.Create(Constants.GetConnectionString(true, containerEnvironmentBuilder.JobSearch!.Database!));
+
+        _eksternKommunikationTestPersonCreator = containerEnvironmentBuilder?.EksternKommunikation?.Database is null
+            ? new NullEksternKommunikationTestPersonCreator()
+            : EksternKommunikationTestPersonCreatorFactory.Create(Constants.GetConnectionString(true, containerEnvironmentBuilder.EksternKommunikation!.Database!));
     }
 
-    public static TestPersonBuilder Create(ContainerEnvironmentBuilder builder)
+    public static TestPersonBuilder Create(IContainerEnvironmentBuilder builder)
     {
         return new TestPersonBuilder(builder);
     }
@@ -45,6 +52,29 @@ public class TestPersonBuilder
     public TestPersonBuilder WithAge(int age)
     {
         _age = age;
+        return this;
+    }
+
+    public TestPersonBuilder WithMunicipality(string municipality)
+    {
+        _jobSearchTestPersonCreator.WithMunicipality(municipality);
+        _eksternKommunikationTestPersonCreator.WithMunicipality(municipality);
+        return this;
+    }
+
+    public TestPersonBuilder WithJobCenter(string jobCenter)
+    {
+        _jobCenterCode = jobCenter;
+        _jobSearchTestPersonCreator.WithJobCenter(jobCenter);
+        _eksternKommunikationTestPersonCreator.WithJobCenter(jobCenter);
+        return this;
+    }
+
+    public TestPersonBuilder WithUnemploymentFund(string unemploymentFund, DateTime startDate, DateTime? endDate)
+    {
+        _unemploymentFundCode = unemploymentFund;
+        _jobSearchTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
+        _eksternKommunikationTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
         return this;
     }
 
@@ -75,17 +105,11 @@ public class TestPersonBuilder
     public TestPersonBuilder WithContactGroup(ContactGroupCodeList contactGroup, DateTime startDate, DateTime? endDate)
     {
         _jobSearchTestPersonCreator.WithContactGroup((JobSearch.Cv.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
-
+        _eksternKommunikationTestPersonCreator.WithContactGroup((EksternKommunikation.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
         return this;
     }
 
-    public TestPersonBuilder InJobCenter(string organisationCode)
-    {
-        _jobCenterCode = organisationCode;
-        return this;
-    }
-
-    public async Task<ITestPerson> Build(ContainerEnvironmentBuilder builder)
+    public async Task<ITestPerson> Build(IContainerEnvironmentBuilder builder)
     {
         string cpr = _cpr ?? new RandomCprGenerator().Generate(_age, cpr => false);
 
@@ -105,4 +129,13 @@ public class TestPersonBuilder
 
         return new TestPerson(cpr, _jobCenterCode ?? "10100", _unemploymentFundCode ?? "42");
     }
+}
+
+internal class NullEksternKommunikationTestPersonCreator : IEksternKommunikationTestPersonCreator
+{
+    public Task Create(IBuilderInput testPerson, ISecurityContext? securityContext = null) => Task.CompletedTask;
+    public IEksternKommunikationTestPersonCreator WithMunicipality(string municipalityCode) => this;
+    public IEksternKommunikationTestPersonCreator WithJobCenter(string jobCenterCode) => this;
+    public IEksternKommunikationTestPersonCreator WithUnemploymentFund(string unemploymentFundCode) => this;    public IEksternKommunikationTestPersonCreator WithUnemploymentFund(string unemploymentFundCode, DateTime startDate, DateTime? endDate) => this;
+    public IEksternKommunikationTestPersonCreator WithContactGroup(ContactGroupTypeCodeList contactGroupId, DateTime? startDate = null, DateTime? endDate = null) => this;
 }

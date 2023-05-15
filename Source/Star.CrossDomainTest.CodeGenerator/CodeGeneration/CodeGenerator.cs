@@ -137,7 +137,6 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
                     builder.AppendLine("            string requestId = Guid.NewGuid().ToString();");
                 }
 
-
                 if (operation.Arguments.Any(x => x.Name == "cancellationToken"))
                 {
                     builder.AppendLine("            CancellationToken cancellationToken = CancellationToken.None;");
@@ -152,14 +151,24 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
                 if (bodyArgument != null)
                 {
                     string bodyArgumentTypeName = bodyArgument.Type.Format() + "Wrapper";
-                    builder.AppendLine($"        public async {operation.ReturnType.Format()} {operation.Name}(Action<{bodyArgumentTypeName}>? action = null)");
+
+                    if (exposedArguments.Count() > 1)
+                    {
+                        var nonBodyArgumentString = string.Join(", ", exposedArguments.Where(x => x.Name != bodyArgument.Name).Select(x => x.Type.Format() + " " + x.Name));
+                        builder.AppendLine($"        public async {operation.ReturnType.Format()} {operation.Name}({nonBodyArgumentString}, Action<{bodyArgumentTypeName}>? action = null)");
+                    }
+                    else
+                    {
+                        builder.AppendLine($"        public async {operation.ReturnType.Format()} {operation.Name}(Action<{bodyArgumentTypeName}>? action = null)");
+                    }
+
                     builder.AppendLine("        {");
 
                     builder.AppendLine($"            {bodyArgumentTypeName} input = _defaultDataProvider.GetDefaultDataFor{operation.Name}In{service.Name}V{service.Version}Facade();");
                     builder.AppendLine("            action?.Invoke(input);");
                     builder.AppendLine($"            {bodyArgument.Type.Format()} {bodyArgument.Name} = input.Build();");
                     builder.AppendLine();
-                    builder.AppendLine($"            {(isVoid ? "" : "return ")}await {operation.Name}({bodyArgument.Name});");
+                    builder.AppendLine($"            {(isVoid ? "" : "return ")}await {operation.Name}({string.Join(", ", exposedArguments.Select(x => x.Name))});");
                     builder.AppendLine("        }");
 
                     builder.AppendLine();

@@ -7,5 +7,5 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers;
 public interface IBatchJob
 {
     string Name { get; }
-    Task<ReturnCode> Execute(ContainerEnvironmentBuilder containerEnvironmentBuilder);
+    Task<ReturnCode> Execute(IContainerEnvironmentBuilder containerEnvironmentBuilder);
 }

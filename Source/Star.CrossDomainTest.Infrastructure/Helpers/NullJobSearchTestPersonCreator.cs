@@ -10,6 +10,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers;
 public class NullJobSearchTestPersonCreator : IJobSearchTestPersonCreator
 {
     public Task Create(IBuilderInput testPerson, ISecurityContext? securityContext = null) => Task.CompletedTask;
+    public IJobSearchTestPersonCreator WithMunicipality(string municipalityCode) => this;
+    public IJobSearchTestPersonCreator WithJobCenter(string jobCenterCode) => this;
     public IJobSearchTestPersonCreator WithUnemploymentFund(int unemploymentFundCode) => this;
     public IJobSearchTestPersonCreator WithUnemploymentFund(string unemploymentFundCode) => this;
     public IJobSearchTestPersonCreator WithUnemploymentFund(string unemploymentFundCode, DateTime startDate, DateTime? endDate) => this;

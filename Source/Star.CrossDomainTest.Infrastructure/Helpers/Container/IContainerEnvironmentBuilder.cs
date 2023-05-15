@@ -1,0 +1,27 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using DotNet.Testcontainers.Containers;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+
+public interface IContainerEnvironmentBuilder
+{
+    public DockerMockedServer<WebHookMockServerEndpoint>? Webhook { get; }
+    public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; }
+    public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; }
+    public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; }
+    public JobSearchEnvironment JobSearch { get; }
+    public EksterneDataEnvironment EksterneData { get; }
+    public EksternKommunikationEnvironment EksternKommunikation { get; }
+    public IContainer? InitContainer { get; }
+    public IContainer? RabbitMqContainer { get; }
+    public MsSqlContainer? ProfileDataDbContainer { get; }
+    IReadOnlyCollection<IContainer> Containers { get; }
+    Task StartAsync();
+    string GetNameSeed(string containerName);
+    IContainer WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId);
+}

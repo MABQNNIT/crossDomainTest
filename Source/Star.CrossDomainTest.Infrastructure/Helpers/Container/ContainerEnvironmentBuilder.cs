@@ -3,14 +3,12 @@ using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
 using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
-using FluentMigrator.Builder.Create.Index;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -51,7 +49,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     private static int _webApiPortCounter = 5010;
     private static int _rabbitMqGuiPortCounter = 15672;
     private static int _rabbitMqServerPortCounter = 5672;
-    
+
     internal ContainerEnvironmentBuilder()
     {
         _randomSeed = Guid.NewGuid().ToString("D").Substring(0, 4) + "-";
@@ -285,7 +283,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .DependsOn(RabbitMqContainer)
             .DependsOn(IdentityServer.IDS)
             .Build();
-        
+
         _containers.Add(container);
         Taxonomy = Taxonomy with
         {
@@ -301,7 +299,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     {
         IdentityServer = IdentityServer with
         {
-            Database = WithDatabase("starplatform.azurecr.io/mssql/server:2017-CU31-ubuntu-18.04", "IdentityServer", GetNameSeed("identity-server-db.star.localhost"), x=>x.WithEnvironment("MSSQL_SA_PASSWORD", MsSqlBuilder.DefaultPassword).WithEnvironment("ACCEPT_EULA", "Y"))
+            Database = WithDatabase("starplatform.azurecr.io/mssql/server:2017-CU31-ubuntu-18.04", "IdentityServer", GetNameSeed("identity-server-db.star.localhost"), x => x.WithEnvironment("MSSQL_SA_PASSWORD", MsSqlBuilder.DefaultPassword).WithEnvironment("ACCEPT_EULA", "Y"))
         };
         return this;
     }
@@ -344,7 +342,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         int port = _webApiPortCounter;
         Interlocked.Increment(ref _webApiPortCounter);
 
-        var ApiGateway = new WebApiBuilder()
+        var apiGateway = new WebApiBuilder()
             .WithImage("starplatform.azurecr.io/apigateway:latest-stable")
             .WithName(GetNameSeed("apigateway.star.localhost"))
             .WithCleanUp(DoCleanUp)
@@ -366,7 +364,9 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .DependsOn(Taxonomy.WebApi)
             .Build();
 
-        _containers.Add(ApiGateway);
+        ApiGateway = apiGateway;
+
+        _containers.Add(apiGateway);
         return this;
     }
     private MsSqlContainer WithDatabase(string imageName, string databaseName, string containerName, Func<MsSqlBuilder, MsSqlBuilder>? func = null)
@@ -385,11 +385,11 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(InitContainer);
 
-        if(func is not null)
+        if (func is not null)
         {
             builder = func(builder);
         }
-        
+
         var container = builder.Build();
         _containers.Add(container);
         return container;
@@ -475,7 +475,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         {
             throw new FileNotFoundException(responseFile);
         }
-        
+
         //https://hub.docker.com/r/wiremock/wiremock
         IContainer container = new ContainerBuilder()
             .WithNetwork(_network)
@@ -493,7 +493,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         return this;
     }
 
-    private void EnsureOnlyOneInstance<TEndpoint>(Func<IContainerEnvironmentBuilder, DockerMockedServer<TEndpoint>?> selector) 
+    private void EnsureOnlyOneInstance<TEndpoint>(Func<IContainerEnvironmentBuilder, DockerMockedServer<TEndpoint>?> selector)
         where TEndpoint : ICustomMockServerEndpoint
     {
         if (selector(this) is not null)

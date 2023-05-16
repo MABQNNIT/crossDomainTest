@@ -24,6 +24,8 @@ public static class Extensions
             .WithEnvironment("RabbitMq__HostName", containerNameFunc("myrabbitMq.star.localhost"))
             .WithEnvironment("RabbitMq__UserName", "guest")
             .WithEnvironment("RabbitMq__Password", "guest")
-            .WithEnvironment("RabbitMq__VirtualHost", "/");
+            .WithEnvironment("RabbitMq__VirtualHost", "/")
+            .WithEnvironment("RabbitMq__ConcurrentMessageLimit", "1")
+            .WithEnvironment("RabbitMq__PrefetchCount", "1");
     }
 }

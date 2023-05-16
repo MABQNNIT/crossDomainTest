@@ -16,6 +16,7 @@ using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
+using Star.EksternKommunikation.CrossDomainTest;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -112,6 +113,7 @@ public class TestExecutor : IAsyncDisposable
     {
         return new WireMockTestContext(ServiceProvider.GetRequiredService<IHttpClientFactory>(), endpoint);
     }
+
 
     public async ValueTask DisposeAsync()
     {

@@ -38,10 +38,11 @@ public class TestPersonBuilder
         return new TestPersonBuilder(builder);
     }
 
-    public static TestPersonBuilder Empty()
+    public static TestPersonBuilder NoTestPerson()
     {
         return new TestPersonBuilder(null);
     }
+
 
     public TestPersonBuilder WithCpr(string cpr)
     {
@@ -121,6 +122,7 @@ public class TestPersonBuilder
 
         IBuilderInput input = new BuilderInput(cpr);
         await _jobSearchTestPersonCreator.Create(input, securityContext);
+        await _eksternKommunikationTestPersonCreator.Create(input, securityContext);
 
         foreach (var action in _actions)
         {

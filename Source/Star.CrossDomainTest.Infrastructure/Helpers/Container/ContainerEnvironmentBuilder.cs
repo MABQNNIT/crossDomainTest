@@ -3,12 +3,14 @@ using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
 using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
+using FluentMigrator.Builder.Create.Index;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Threading;
@@ -41,7 +43,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public IReadOnlyCollection<IContainer> Containers => _containers;
 
     private const bool IsLocalHost = false;
-    private const bool DoCleanUp = true;
+    private const bool DoCleanUp = false;
 
     //below fields are static to ensure that portnumbers are calculated across all parallel running tests (==> no port collision)
     private static int _wireMockPortCounter = 8080;
@@ -249,7 +251,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     #endregion
 
     #region Taxonomy
-    public IContainerEnvironmentBuilderStep WithTaxonomyDB()
+    public IContainerEnvironmentBuilderStep WithTaxonomyDb()
     {
         Taxonomy = Taxonomy with
         {
@@ -264,15 +266,16 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/taxonomy:{Taxonomy.ImageVersion}")
-            .WithName(GetNameSeed("taxonomy-webapi.star.localhost"))
+            .WithName(GetNameSeed(Taxonomy.BaseName()))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("ConnectionStrings__TaxonomyUserConnectionString", Constants.GetConnectionString(IsLocalHost, Taxonomy.Database!))
             .WithEnvironment("AppSettings__ConceptUriNameSpace", "http://data.star.dk/esco-star/occupation/")
-            .WithEnvironmentIfValueNotNull("IdentityServer__Authority", IdentityServer.ToDockerHttpsEndpoint())
-            .WithEnvironmentIfValueNotNull("IdentityServer__ValidIssuer", IdentityServer.ToDockerHttpsAuthEndpoint())
+            .WithEnvironment("IdentityServer__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
+            //.WithEnvironment("IdentityServer__ValidIssuer", "https://identityserverfrontend.star.localhost/auth")
             .WithEnvironment("IdentityServer__Audience", "taxonomy")
+            .AddLogConfiguration("taxonomy")
             .WithEnvironment("LOG_FILE_PATH", "starlogs/taxonomy.log")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
@@ -298,7 +301,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     {
         IdentityServer = IdentityServer with
         {
-            Database = WithDatabase("starplatform.azurecr.io/mssql/server:2017-CU31-ubuntu-18.04", "IdentityServer", GetNameSeed("identity-server-db.star.localhost"))
+            Database = WithDatabase("starplatform.azurecr.io/mssql/server:2017-CU31-ubuntu-18.04", "IdentityServer", GetNameSeed("identity-server-db.star.localhost"), x=>x.WithEnvironment("MSSQL_SA_PASSWORD", MsSqlBuilder.DefaultPassword).WithEnvironment("ACCEPT_EULA", "Y"))
         };
         return this;
     }
@@ -309,16 +312,16 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         Interlocked.Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
-            .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{IdentityServer.ImageVersion}")
-            .WithName(GetNameSeed("identityserverbackend.star.localhost"))
+            .WithImage($"starplatform.azurecr.io/identityserverbackend:{IdentityServer.ImageVersion}")
+            .WithName(GetNameSeed(IdentityServer.BaseName()))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("ConnectionString", Constants.GetConnectionString(IsLocalHost, IdentityServer.Database!))
-            .WithEnvironment("LOG_FILE_PATH", "starlogs/identityserverbackend.log")
+            .AddLogConfiguration("identityserverbackend")
             //.WithEnvironment("IdentityServerClientSettings__RedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signin-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
             //.WithEnvironment("IdentityServerClientSettings__PostLogoutRedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signout-callback-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
             .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
-            .WithEnvironment("AZURE_CLIENT_SECRET", "lKl8Q~8BY2Sh2Xgq0dkHf0xSYw1HBEmrBZxiXdst")
+            .WithEnvironment("AZURE_CLIENT_SECRET", "or58Q~T6tEq7prrdlX8zrpWjjhFrzlyRhwCYzbPC")
             .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d7")
             .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
             .WithPortBinding(port, 443)
@@ -346,13 +349,13 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithName(GetNameSeed("apigateway.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .WithEnvironment("LOG_FILE_PATH", "starlogs/identityserverbackend.log")
-            .WithEnvironment("IdentityServerSettings__DiscoveryUrl", IdentityServer.ToDockerHttpsEndpoint())
-            .WithEnvironment("IdentityServerSettings__Authority", IdentityServer.ToDockerHttpsEndpoint())
-            //.WithEnvironment("IdentityServerSettings__ValidIssuer", "https://identityserverfrontend.star.localhost/auth") //TODO Implement frontend or ignore it
-            .WithEnvironment("YarpProxyAddressesSettings__TaxonomyBackend", Taxonomy.ToDockerHttpsEndpoint())
+            .AddLogConfiguration("ApiGateway")
+            .WithEnvironment("IdentityServerSettings__DiscoveryUrl", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
+            .WithEnvironment("IdentityServerSettings__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
+            .WithEnvironment("IdentityServerSettings__ValidIssuer", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName()))) //TODO Implement frontend or ignore it
+            .WithEnvironment("YarpProxyAddressesSettings__TaxonomyBackend", Taxonomy.ToDockerHttpsEndpoint(GetNameSeed(Taxonomy.BaseName())))
             .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
-            .WithEnvironment("AZURE_CLIENT_SECRET", "lKl8Q~8BY2Sh2Xgq0dkHf0xSYw1HBEmrBZxiXdst")
+            .WithEnvironment("AZURE_CLIENT_SECRET", "or58Q~T6tEq7prrdlX8zrpWjjhFrzlyRhwCYzbPC")
             .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d7")
             .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
             .WithPortBinding(port, 443)
@@ -366,11 +369,11 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         _containers.Add(ApiGateway);
         return this;
     }
-    private MsSqlContainer WithDatabase(string imageName, string databaseName, string containerName)
+    private MsSqlContainer WithDatabase(string imageName, string databaseName, string containerName, Func<MsSqlBuilder, MsSqlBuilder>? func = null)
     {
         int port = _sqlPortCounter;
         Interlocked.Increment(ref _sqlPortCounter);
-        var container = new MsSqlBuilder()
+        var builder = new MsSqlBuilder()
             .WithDatabase(databaseName)
             .WithNetwork(_network)
             .WithImage(imageName)
@@ -380,9 +383,14 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithCleanUp(DoCleanUp)
             .WithPortBinding(port, 1433)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(InitContainer)
-            .Build();
+            .DependsOn(InitContainer);
 
+        if(func is not null)
+        {
+            builder = func(builder);
+        }
+        
+        var container = builder.Build();
         _containers.Add(container);
         return container;
     }

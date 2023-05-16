@@ -3,6 +3,7 @@ using DotNet.Testcontainers;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
@@ -89,7 +90,17 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
         public async Task<bool> UntilAsync(IContainer container)
         {
             ExecResult execResult = await container.ExecAsync(_command).ConfigureAwait(false);
-            return 0L.Equals(execResult.ExitCode);
+
+            if (0L.Equals(execResult.ExitCode))
+            {
+                Thread.Sleep(10000);
+                return (true);
+            }
+            else
+            {
+                return (false);
+            }
+            //return 0L.Equals(execResult.ExitCode);
         }
     }
 }

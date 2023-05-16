@@ -115,5 +115,24 @@ namespace Star.CrossDomainTest.Tests
                 await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
             }
         }
+        [Test]
+        public async Task TestTax()
+        {
+            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create(true)
+                .WithTaxonomyDb()
+                .WithIDSDb()
+                .WithRabbitMq()
+                .WithIDS()
+                .WithTaxonomyWebApi()
+                .WithApiGateway()
+                .Build();
+
+            TestPersonBuilder builder = TestPersonBuilder.Empty();
+
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            {
+                var result = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupations());
+            }
+        }
     }
 }

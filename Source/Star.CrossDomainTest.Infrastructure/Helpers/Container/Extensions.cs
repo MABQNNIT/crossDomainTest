@@ -2,6 +2,7 @@
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
+using Renci.SshNet.Messages;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
@@ -25,5 +26,16 @@ public static class Extensions
             .WithEnvironment("RabbitMq__UserName", "guest")
             .WithEnvironment("RabbitMq__Password", "guest")
             .WithEnvironment("RabbitMq__VirtualHost", "/");
+    }
+    public static ContainerBuilder<T, T2, T3> AddLogConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, string servicename)
+       where T : ContainerBuilder<T, T2, T3>
+       where T2 : IContainer
+       where T3 : IContainerConfiguration
+    {
+        return container
+            .WithEnvironment("LOG_FILE_PATH", $"starlogs/{servicename}.log")
+            .WithEnvironment("LOG_ENVIRONMENT_NAME", "Development")
+            .WithEnvironment("LOG_MINIMUM_LEVEL", "Debug")
+            .WithEnvironment("LOG_SILENT_FAIL", "false");
     }
 }

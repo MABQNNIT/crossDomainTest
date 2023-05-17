@@ -15,16 +15,7 @@ internal class WebserviceBeskederTest
     //[TestCaseNumber(48057)]
     public async Task ReceivedEvent_UnemploymentFundSubscription_ExpectMessages()
     {
-        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
-            .WithProfileData()
-            .WithRabbitMq()
-            .WithJobSearchDb()
-            .WithJobSearchWebApi()
-            .WithEksternKommunikationDb()
-            .WithEksternKommunikationEventReceiver()
-            .WithEksternKommunikationWebApi()
-            .WithMockServerWebHook("Success")
-            .Build();
+        IContainerEnvironmentBuilder environment = GetEnvironment();
 
         const string unemploymentFundId = "15";
 
@@ -45,5 +36,19 @@ internal class WebserviceBeskederTest
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
             await executor.InCustomMockServer(environment.Webhook!).Verify(x => x.Requests.Count.Should().Be(1));
         }
+    }
+
+    private static IContainerEnvironmentBuilder GetEnvironment()
+    {
+        return ContainerEnvironmentBuilderFactory.Create()
+            .WithProfileData()
+            .WithRabbitMq()
+            .WithJobSearchDb()
+            .WithJobSearchWebApi()
+            .WithEksternKommunikationDb()
+            .WithEksternKommunikationEventReceiver()
+            .WithEksternKommunikationWebApi()
+            .WithMockServerWebHook("Success")
+            .Build();
     }
 }

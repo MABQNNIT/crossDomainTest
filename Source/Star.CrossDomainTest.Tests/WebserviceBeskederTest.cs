@@ -10,7 +10,7 @@ namespace Star.CrossDomainTest.Tests;
 
 internal class WebserviceBeskederTest
 {
-    [Test]
+    [Test, Ignore("Not implemented in JobSearch")]
     //[IntTest]
     //[TestCaseNumber(48057)]
     public async Task ReceivedEvent_UnemploymentFundSubscription_ExpectMessages()

@@ -1,4 +1,5 @@
-﻿using DotNet.Testcontainers.Builders;
+﻿using Azure;
+using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
 using DotNet.Testcontainers.Networks;
@@ -304,13 +305,34 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         return this;
     }
 
+    private sealed class IDSWaitUntil : IWaitUntil
+    {
+        private readonly string[] _command = { "/opt/mssql-tools/bin/sqlcmd", "-Q", "SELECT 1;", "-U", "sa", "-P", "yourStrong(!)Password" };
+
+        public async Task<bool> UntilAsync(IContainer container)
+        {
+            ExecResult execResult = await container.ExecAsync(_command).ConfigureAwait(false);
+
+            if (0L.Equals(execResult.ExitCode))
+            {
+                Thread.Sleep(10000);
+                return (true);
+            }
+            else
+            {
+                return (false);
+            }
+            //return 0L.Equals(execResult.ExitCode);
+        }
+    }
+
     public IContainerEnvironmentBuilderStep WithIDS()
     {
         int port = _webApiPortCounter;
         Interlocked.Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
-            .WithImage($"starplatform.azurecr.io/identityserverbackend:{IdentityServer.ImageVersion}")
+            .WithImage($"starplatform.azurecr.io/identityserverbackend:0.0.1-throw-no-catch-seed.C145e422")
             .WithName(GetNameSeed(IdentityServer.BaseName()))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)

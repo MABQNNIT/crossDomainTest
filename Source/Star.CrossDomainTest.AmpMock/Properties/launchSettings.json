@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Star.CrossDomainTest.AmpMock": {
+      "commandName": "Project"
+    },
+    "Docker": {
+      "commandName": "Docker"
+    }
+  }
+}

@@ -14,6 +14,7 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
+using AmPortalMockServerEndpoint = Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint.AmPortalMockServerEndpoint;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
@@ -22,6 +23,8 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
 {
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
     public DockerMockedServer<WebHookMockServerEndpoint>? Webhook { get; private set; }
+    public DockerMockedServer<AmPortalMockServerEndpoint>? AmPortal { get; private set; }
+    public DockerMockedServer<SamlSsoMockServerEndpoint>? SamlSso { get; private set; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; private set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
     public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null);
@@ -287,6 +290,34 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         return this;
     }
 
+    public IContainerEnvironmentBuilderStep WithLss()
+    {
+        int port = _webApiPortCounter;
+        Interlocked.Increment(ref _webApiPortCounter);
+        var container = new WebApiBuilder()
+            //.WithImage($"starplatform.azurecr.io/eksternkommunikation-webapi:{EksternKommunikation.ImageVersion}")
+            .WithImage($"lss-webapp:{EksternKommunikation.ImageVersion}")
+            .WithName(GetNameSeed("lss-webapp.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .WithEnvironment("AppSettings__SamlHost", AmPortal?.ToLocalHttpEndpoint())//TODO: swap with docker endpoint
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(InitContainer)
+            .DependsOn(RabbitMqContainer)
+            .DependsOn(EksternKommunikation.Database)
+            .Build();
+        _containers.Add(container);
+
+        EksternKommunikation = EksternKommunikation with
+        {
+            WebApi = container
+        };
+
+        return this;
+    }
+
     public IContainerEnvironmentBuilderStep WithMockServerWebHook(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Webhook);
@@ -305,6 +336,26 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
 
         Dawa = new DockerMockedServer<DawaMockServerEndpoint>(GetNameSeed("dawa"), port, new DawaMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Dawa);
+    }
+
+    public IContainerEnvironmentBuilderStep WithMockServerAmportal(string scriptSubFolder)
+    {
+        EnsureOnlyOneInstance(x => x.AmPortal);
+        int port = _wireMockPortCounter;
+        Interlocked.Increment(ref _wireMockPortCounter);
+
+        AmPortal = new DockerMockedServer<AmPortalMockServerEndpoint>(GetNameSeed("amportal"), port, new AmPortalMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(AmPortal);
+    }
+
+    public IContainerEnvironmentBuilderStep WithMockServerSsoService(string scriptSubFolder)
+    {
+        EnsureOnlyOneInstance(x => x.SamlSso);
+        int port = _wireMockPortCounter;
+        Interlocked.Increment(ref _wireMockPortCounter);
+
+        SamlSso = new DockerMockedServer<SamlSsoMockServerEndpoint>(GetNameSeed("saml-sso"), port, new SamlSsoMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(SamlSso);
     }
 
     public IContainerEnvironmentBuilderStep WithMockServerAnkiroSearch(string scriptSubFolder)

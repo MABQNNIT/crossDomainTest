@@ -77,6 +77,7 @@ public class TestExecutor : IAsyncDisposable
             var (stdout, stdError) = await c.GetLogsAsync(timestampsEnabled: true).ConfigureAwait(false);
 
             sb.AppendLine($"============================{c.Name}============================");
+            sb.AppendLine($"{c.Image.FullName}");
             sb.AppendLine($"----------------------------stdout----------------------------");
             sb.AppendLine(stdout);
             sb.AppendLine($"----------------------------stderr----------------------------");

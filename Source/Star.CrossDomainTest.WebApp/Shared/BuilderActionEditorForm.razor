@@ -1,0 +1,40 @@
+﻿@using Star.CrossDomainTest.WebApp.DomainModel;
+@if (Method is not null)
+{
+    <EditForm id="@FormElementId" Model="Method" OnSubmit="OnSubmit">
+    @foreach (var parameter in Method.Arguments)
+    {
+        <div class="row pb-2">
+            <div class="col-md-3 text-md-end pt-1 ellipsis">
+                <label class="form-label">@parameter.Name</label>
+            </div>
+            <div class="col-md-9">
+                @if (parameter.IsCodeList)
+                {
+                    <InputSelect class="form-control" @bind-Value="parameter.Value">
+                        @foreach (var codeListItem in parameter.CodeListItems!)
+                        {
+                            <option value="@codeListItem.Value">@codeListItem.Name (@codeListItem.Value)</option>
+                        }
+                    </InputSelect>
+                }
+                else
+                {
+                    <input class="form-control" type="@parameter.InputType" @bind-value="parameter.Value" />
+                }
+            </div>
+        </div>
+    }
+    </EditForm>
+}
+
+@code {
+    [Parameter, EditorRequired]
+    public MethodModel? Method { get; set; }
+
+    [Parameter, EditorRequired]
+    public string FormElementId { get; set; } = string.Empty;
+
+    [Parameter, EditorRequired]
+    public Func<Task> OnSubmit { get; set; } = () => Task.CompletedTask;
+}

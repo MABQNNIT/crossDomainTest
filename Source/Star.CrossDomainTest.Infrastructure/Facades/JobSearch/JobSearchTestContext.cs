@@ -1,20 +1,27 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.Framework.Security;
 using System;
+using DotNet.Testcontainers.Containers;
 
-namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
+namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
+
+public class JobSearchTestContext : TestContextBase<JobSearchImpersonatedTestContext, JobSearchBatchJobFacade>
 {
-    public class JobSearchTestContext : TestContextBase<JobSearchImpersonatedTestContext, JobSearchBatchJobFacade>
+    public JobSearchTestContext(ITestPerson testPerson, JobSearchBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder) 
+        : base(testPerson, StarApplication.JobSearch, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
     {
-        public JobSearchTestContext(ITestPerson testPerson, JobSearchBatchJobFacade batchJobFacade, IServiceProvider serviceProvider) : base(testPerson, StarApplication.JobSearch, batchJobFacade, serviceProvider)
-        {
-        }
-
-        protected override JobSearchImpersonatedTestContext Create(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
-        {
-            return new JobSearchImpersonatedTestContext(new JobSearchFacades(testPerson, securityContext, serviceProvider));
-        }
-
-        protected override string GetConnectionString() => Constants.GetJobSearchUserConnectionString(true);
     }
+
+    protected override JobSearchImpersonatedTestContext Create(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+    {
+        return new JobSearchImpersonatedTestContext(new JobSearchFacades(testPerson, securityContext, serviceProvider));
+    }
+
+    protected override string GetConnectionString()
+    {
+        return Constants.GetConnectionString(true, ContainerEnvironmentBuilder.JobSearch!.Database!);
+    }
+
+    protected override IContainer? EventReceiverContainer => ContainerEnvironmentBuilder?.JobSearch?.EventReceiver;
 }

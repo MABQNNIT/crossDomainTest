@@ -1,0 +1,143 @@
+﻿#nullable enable
+#pragma warning disable CS8618 //Non-nullable property
+using Microsoft.Extensions.DependencyInjection;
+using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.Foundation.Framework.Security;
+using Star.JobSearch.ClientApi.Shared;
+using Star.JobSearch.ClientApi.V1.CvPresentation;
+using System;
+using System.Collections.Generic;
+using System.Net.Http;
+using System.Threading.Tasks;
+using System.CodeDom.Compiler;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
+{
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
+    public partial class CvPresentationV1Facade : ServiceFacadeBase<CvPresentationClient>
+    {
+        private readonly IJobSearchDefaultDataProvider _defaultDataProvider;
+        private readonly IJobSearchEndpointProvider _endpointProvider;
+
+        public CvPresentationV1Facade(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        {
+            _defaultDataProvider = serviceProvider.GetRequiredService<IJobSearchDefaultDataProvider>();
+            _endpointProvider = serviceProvider.GetRequiredService<IJobSearchEndpointProvider>();
+        }
+
+        public async Task CreateCvRestrictedAccessTo(CreateCvRestrictedAccessToRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.CreateCvRestrictedAccessToAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task CreateCvRestrictedAccessTo(Action<CreateCvRestrictedAccessToRequestDtoWrapper>? action = null)
+        {
+            CreateCvRestrictedAccessToRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateCvRestrictedAccessToInCvPresentationV1Facade();
+            action?.Invoke(input);
+            CreateCvRestrictedAccessToRequestDto body = input.Build();
+
+            await CreateCvRestrictedAccessTo(body);
+        }
+
+        public class CreateCvRestrictedAccessToRequestDtoWrapper
+        {
+             public Guid? CvRestrictedAccessToIdentifier { get; set; }
+             public CvRestrictedAccessToTypeCodeList CvRestrictedAccessToType { get; set; }
+             public CvRestrictedAccessTypeCodeList CvRestrictedAccessType { get; set; }
+
+             public CreateCvRestrictedAccessToRequestDto Build()
+             {
+                 return new CreateCvRestrictedAccessToRequestDto(CvRestrictedAccessToIdentifier, CvRestrictedAccessToType, CvRestrictedAccessType);
+             }
+        }
+
+        public async Task DeleteCvRestrictedAccessTo(DeleteCvRestrictedAccessToRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.DeleteCvRestrictedAccessToAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task DeleteCvRestrictedAccessTo(Action<DeleteCvRestrictedAccessToRequestDtoWrapper>? action = null)
+        {
+            DeleteCvRestrictedAccessToRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForDeleteCvRestrictedAccessToInCvPresentationV1Facade();
+            action?.Invoke(input);
+            DeleteCvRestrictedAccessToRequestDto body = input.Build();
+
+            await DeleteCvRestrictedAccessTo(body);
+        }
+
+        public class DeleteCvRestrictedAccessToRequestDtoWrapper
+        {
+             public Guid? CvRestrictedAccessToIdentifier { get; set; }
+             public CvRestrictedAccessToTypeCodeList CvRestrictedAccessToType { get; set; }
+             public CvRestrictedAccessTypeCodeList CvRestrictedAccessType { get; set; }
+
+             public DeleteCvRestrictedAccessToRequestDto Build()
+             {
+                 return new DeleteCvRestrictedAccessToRequestDto(CvRestrictedAccessToIdentifier, CvRestrictedAccessToType, CvRestrictedAccessType);
+             }
+        }
+
+        public async Task<GetCvElementSortRulesResponseDto> GetCvElementSortRules()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetCvElementSortRulesAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetCvNudgingTextResponseDto> GetCvNudgingTextByCvNudgingElementType(CvNudgingElementTypeCodeList cvNudgingElementTypeId)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetCvNudgingTextByCvNudgingElementTypeAsync(civilRegistrationIdentifier, cvNudgingElementTypeId, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetCvNudgingTextsResponseDto> GetCvNudgingTexts()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetCvNudgingTextsAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetCvRestrictedAccessToResponseDto> GetCvRestrictedAccessTo()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetCvRestrictedAccessToAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        protected override CvPresentationClient GetServiceClient(HttpClient httpClient) => new CvPresentationClient(httpClient);
+
+        protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
+
+        private static ActiveOrganisationDto CreateActiveOrganisation(ISecurityContext securityContext)
+        {
+            return new ActiveOrganisationDto(securityContext.ImpersonatedAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.ImpersonatedAuthority.OrganisationType);
+        }
+
+        private static RequestUserMetadataDto CreateRequestUserMetadata(ISecurityContext securityContext)
+        {
+            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.CallingAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.CallingAuthority.OrganisationType);
+            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Caller.CallerType, securityContext.Caller.Email, securityContext.Caller.Identifier, securityContext.Caller.FullName);
+            return new RequestUserMetadataDto(DateTime.Now, requestOrganisationStructure, requestUserStructure);
+        }
+    }
+}
+#pragma warning restore CS8618 //Non-nullable property

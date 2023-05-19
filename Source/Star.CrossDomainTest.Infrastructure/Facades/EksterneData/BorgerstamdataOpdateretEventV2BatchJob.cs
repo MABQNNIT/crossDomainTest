@@ -4,38 +4,28 @@ using Star.Foundation.Framework.Cqs.BatchJob;
 using System;
 using System.Threading.Tasks;
 
-namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
+namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
+
+public class BorgerstamdataOpdateretEventV2BatchJob : IBatchJob
 {
-    //TODO: Hvorfor er batchjob versioneret?
-    public class BorgerstamdataOpdateretEventV2BatchJob : IBatchJob
+    private readonly ICorrelationIdCollector _correlationIdCollector;
+
+    public BorgerstamdataOpdateretEventV2BatchJob(ICorrelationIdCollector correlationIdCollector)
     {
-        private readonly ICorrelationIdCollector _correlationIdCollector;
+        _correlationIdCollector = correlationIdCollector;
+    }
 
-        public BorgerstamdataOpdateretEventV2BatchJob(ICorrelationIdCollector correlationIdCollector)
-        {
-            _correlationIdCollector = correlationIdCollector;
-        }
+    public string Name => "BorgerstamdataOpdateretEventV2";
 
-        public string Name => "BorgerstamdataOpdateretEventV2";
+    public async Task<ReturnCode> Execute(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+    {
+        Guid correlationId = Guid.NewGuid();
+        _correlationIdCollector.AddCorrelationId(correlationId);
 
-        public async Task<ReturnCode> Execute()
-        {
-            Guid correlationId = Guid.NewGuid();
-            _correlationIdCollector.AddCorrelationId(correlationId);
+        var result = await containerEnvironmentBuilder
+            .WithEksterneDataEventPublisher(this, correlationId)
+            .Execute();
 
-            var result = await new ContainerEnvironmentBuilder()
-                .WithEksterneDataEventPublisher(this, correlationId)
-                .Build()
-                .Execute();
-
-            ReturnCode returnCode = (ReturnCode)result.ExitCode;
-
-            if (returnCode != ReturnCode.Success)
-            {
-                throw new BatchJobFailedException(result.Stdout);
-            }
-
-            return returnCode;
-        }
+        return result;
     }
 }

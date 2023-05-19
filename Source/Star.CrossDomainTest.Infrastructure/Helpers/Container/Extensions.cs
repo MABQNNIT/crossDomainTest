@@ -1,0 +1,31 @@
+﻿using System;
+using DotNet.Testcontainers.Builders;
+using DotNet.Testcontainers.Configurations;
+using DotNet.Testcontainers.Containers;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+
+public static class Extensions
+{
+    public static ContainerBuilder<T, T2, T3> WithEnvironmentIfValueNotNull<T, T2, T3>(this ContainerBuilder<T, T2, T3> builder, string name, string? value)
+        where T : ContainerBuilder<T, T2, T3>
+        where T2 : IContainer
+        where T3 : IContainerConfiguration
+    {
+        return value is null ? builder : builder.WithEnvironment(name, value);
+    }
+
+    public static ContainerBuilder<T, T2, T3> AddEventBrokerConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, Func<string, string> containerNameFunc) 
+        where T : ContainerBuilder<T, T2, T3> 
+        where T2 : IContainer 
+        where T3 : IContainerConfiguration
+    {
+        return container
+            .WithEnvironment("RabbitMq__HostName", containerNameFunc("myrabbitMq.star.localhost"))
+            .WithEnvironment("RabbitMq__UserName", "guest")
+            .WithEnvironment("RabbitMq__Password", "guest")
+            .WithEnvironment("RabbitMq__VirtualHost", "/")
+            .WithEnvironment("RabbitMq__ConcurrentMessageLimit", "1")
+            .WithEnvironment("RabbitMq__PrefetchCount", "1");
+    }
+}

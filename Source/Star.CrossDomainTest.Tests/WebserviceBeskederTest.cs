@@ -1,56 +1,54 @@
-﻿using NUnit.Framework;
+﻿using FluentAssertions;
+using NUnit.Framework;
+using Star.CrossDomainTest.Infrastructure;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using System;
 using System.Threading.Tasks;
 
-namespace Star.CrossDomainTest.Tests
+namespace Star.CrossDomainTest.Tests;
+
+internal class WebserviceBeskederTest
 {
-    internal class WebserviceBeskederTest
+    [Test, Ignore("Not implemented in JobSearch")]
+    //[IntTest]
+    //[TestCaseNumber(48057)]
+    public async Task ReceivedEvent_UnemploymentFundSubscription_ExpectMessages()
     {
-        [Test]
-        public async Task ReceivedEvent_JobCenterSubscription_ExpectMessages()
+        IContainerEnvironmentBuilder environment = GetEnvironment();
+
+        const string unemploymentFundId = "15";
+
+        TestPersonBuilder builder = TestPersonBuilder
+            .Create(environment)
+            .WithMunicipality("101")
+            .WithJobCenter("10100")
+            .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
+            .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Now.AddDays(-10), null);
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
-                .WithJobSearchDb()
-                .WithProfileData()
-                .WithRabbitMq()
-                .WithJobSearchWebApi()
-                .WithEksternKommunikationDb()
-                .WithEksternKommunikationEventReceiver()
-                .WithEksternKommunikationWebApi()
-                .WithMockServerWebHook("Success")
-                .Build();
-            
-            int entityTypeId = 30000;
-            string baseUrl = "https://test.url";
-            string relativeUrl = "/test1";
             string systemName = "System 1";
+            string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
+            await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription(1, 2, unemploymentFundId, systemName, baseUrl);
+            await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription(1, 2, unemploymentFundId, systemName, "/WebHook");
 
-            TestPersonBuilder builder = TestPersonBuilder
-                .Empty()
-                .WithMunicipality("101")
-                .WithJobCenter("10100")
-                .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null);
-
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
-            {
-                //await executor.InEksternKommunikation().AsStar().Call(x=> x.Abonnement.V1.)
-                //await SetupKeydata(executor, ContactGroupTypeCodeList.Dagpengemodtager);
-
-                //await executor.SubscriptionBuilder().SetupPermittedSubscription(1, 8, executor.TestPerson.JobCenterCode, systemName, baseUrl, executor.GetDbContext(), _securityContext);
-                //await executor.SubscriptionBuilder().SetupSubscription(1, 8, executor.TestPerson.JobCenterCode, systemName, relativeUrl, executor.GetDbContext(), _securityContext);
-
-                //SendExternalMessage evt = CreateExternalMessage(entityTypeId, executor.TestPerson.Cpr);
-
-                //await executor.EventBrokerSimulator.SimulateEvent(evt);
-
-                //EksternKommunikationContext context = executor.GetDbContext();
-                //Assert.AreEqual(1, context.MessageForReceiver.Count());
-                //Assert.AreEqual(1, context.MessageDistribution.Count());
-                //var messageDistribution = await context.MessageDistribution.SingleAsync();
-                //Assert.AreEqual(baseUrl + relativeUrl, messageDistribution.WebhookUrl);
-            }
+            await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
+            await executor.InCustomMockServer(environment.Webhook!).Verify(x => x.Requests.Count.Should().Be(1));
         }
+    }
+
+    private static IContainerEnvironmentBuilder GetEnvironment()
+    {
+        return ContainerEnvironmentBuilderFactory.Create()
+            .WithProfileData()
+            .WithRabbitMq()
+            .WithJobSearchDb()
+            .WithJobSearchWebApi()
+            .WithEksternKommunikationDb()
+            .WithEksternKommunikationEventReceiver()
+            .WithEksternKommunikationWebApi()
+            .WithMockServerWebHook("Success")
+            .Build();
     }
 }

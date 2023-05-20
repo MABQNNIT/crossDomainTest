@@ -295,18 +295,25 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         int port = _webApiPortCounter;
         Interlocked.Increment(ref _webApiPortCounter);
         var container = new WebApiBuilder()
-            //.WithImage($"starplatform.azurecr.io/eksternkommunikation-webapi:{EksternKommunikation.ImageVersion}")
-            .WithImage($"lss-webapp:{EksternKommunikation.ImageVersion}")
+            //.WithImage($"starplatform.azurecr.io/lss-webapp:latest-stable")
+            .WithImage($"lss-webapp")
             .WithName(GetNameSeed("lss-webapp.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .WithEnvironment("AppSettings__SamlHost", AmPortal?.ToLocalHttpEndpoint())//TODO: swap with docker endpoint
+            .WithEnvironment("AppSettings__SamlHost", AmPortal?.ToLocalHttpEndpoint()) //TODO: swap with docker endpoint
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetClientCertificate(), "/https/Modernisering funktionscertifikat.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(InitContainer)
-            .DependsOn(RabbitMqContainer)
-            .DependsOn(EksternKommunikation.Database)
+            //.WithStartupCallback(async (c, token) =>
+            //{
+            //    ExecResult result = await c.ExecAsync(new[] { "curl", $"https://localhost/Security/SamlReceiver?ticket=whatever" }, token);
+            //    if (result.ExitCode != 0)
+            //    {
+            //        throw new InvalidOperationException(result.Stdout);
+            //    }
+            //})
             .Build();
         _containers.Add(container);
 

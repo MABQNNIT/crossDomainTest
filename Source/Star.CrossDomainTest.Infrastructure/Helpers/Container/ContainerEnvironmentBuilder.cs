@@ -300,6 +300,9 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithName(GetNameSeed("lss-webapp.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
+            .WithEnvironment("ClientCertFileName", "/https/Modernisering funktionscertifikat.pfx")
+            .WithEnvironment("ClientCertPassword", Constants.CertificatePassword)
+            .WithEnvironment("LssFunctionCertificateSubjectName", Constants.ModerniseringFunktionscertifikatFid)
             .WithEnvironment("AppSettings__SamlHost", AmPortal?.ToLocalHttpEndpoint()) //TODO: swap with docker endpoint
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")

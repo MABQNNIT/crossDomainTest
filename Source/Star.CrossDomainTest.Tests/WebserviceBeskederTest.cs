@@ -4,13 +4,15 @@ using Star.CrossDomainTest.Infrastructure;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using System;
+using System.Linq;
 using System.Threading.Tasks;
+using Star.JobSearch.ClientApi.Shared;
 
 namespace Star.CrossDomainTest.Tests;
 
 internal class WebserviceBeskederTest
 {
-    [Test, Ignore("Not implemented in JobSearch")]
+    [Test]
     //[IntTest]
     //[TestCaseNumber(48057)]
     public async Task ReceivedEvent_UnemploymentFundSubscription_ExpectMessages()
@@ -34,7 +36,13 @@ internal class WebserviceBeskederTest
             await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription(1, 2, unemploymentFundId, systemName, "/WebHook");
 
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
-            await executor.InCustomMockServer(environment.Webhook!).Verify(x => x.Requests.Count.Should().Be(1));
+            await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
+
+            await executor.InCustomMockServer(environment.Webhook!).Verify(x =>
+            {
+                x.Requests.Count.Should().Be(1);
+                x.Requests.Single().WasMatched.Should().BeTrue();
+            });
         }
     }
 

@@ -22,7 +22,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 public class TestExecutor : IAsyncDisposable
 {
-    private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
+    public readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
     public ITestPerson TestPerson { get; private set; }
     public IServiceProvider ServiceProvider { get; }
 
@@ -35,7 +35,12 @@ public class TestExecutor : IAsyncDisposable
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
         TestExecutor executor = new TestExecutor(environmentBuilder);
-        await environmentBuilder.StartAsync();
+        //if(!environmentBuilder.IsStarted)
+        {
+            await environmentBuilder.EnsureStartedAsync();
+            //environmentBuilder.IsStarted = true;
+        }
+        
         executor.TestPerson = await builder.Build(environmentBuilder);
 
         if (environmentBuilder.ProfileDataDbContainer is not null)

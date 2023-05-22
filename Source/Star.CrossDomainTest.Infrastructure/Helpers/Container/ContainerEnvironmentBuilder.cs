@@ -68,13 +68,18 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
 
     public ContainerEnvironmentBuilder WithInit()
     {
-        InitContainer = new ContainerBuilder()
-            .WithImage("starplatform.azurecr.io/initcontainer:temp3")
-            .WithName(GetNameSeed("init-container"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
-            .Build();
+        var InitContainerBuilder = new ContainerBuilder()
+           .WithImage("starplatform.azurecr.io/initcontainer:temp3")
+           .WithName(GetNameSeed("init-container"))
+           .WithCleanUp(DoCleanUp)
+           .WithEnvironment("fluff", "something")
+           .WithNetwork(_network)
+           .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite);
+
+        InitContainer = InitContainerBuilder.Build();
+
+        Console.WriteLine("Init builder hash: " + InitContainerBuilder.GetHashCode());
+        Console.WriteLine("Init container hash: " + InitContainer.GetHashCode());
 
         _containers.Add(InitContainer);
 
@@ -96,7 +101,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         int port = _webApiPortCounter;
         Interlocked.Increment(ref _webApiPortCounter);
 
-        var container = new WebApiBuilder()
+        var containerBuilder = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{JobSearch.ImageVersion}")
             .WithName(GetNameSeed("jobsearch-webapi.star.localhost"))
             .WithCleanUp(DoCleanUp)
@@ -113,8 +118,12 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .DependsOn(InitContainer)
             .DependsOn(JobSearch.Database)
             .DependsOn(RabbitMqContainer)
-            .DependsOn(ProfileDataDbContainer)
-            .Build();
+            .DependsOn(ProfileDataDbContainer);
+
+        var container = containerBuilder.Build();
+
+        Console.WriteLine("JobSearchWebApi builder hash: " + containerBuilder.GetHashCode());
+        Console.WriteLine("JobSearchWebApi container hash: " + container.GetHashCode());
 
         _containers.Add(container);
         JobSearch = JobSearch with
@@ -249,7 +258,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     {
         int port = _sqlPortCounter;
         Interlocked.Increment(ref _sqlPortCounter);
-        var container = new MsSqlBuilder()
+        var containerBuilder = new MsSqlBuilder()
             .WithDatabase(databaseName)
             .WithNetwork(_network)
             .WithImage(imageName)
@@ -259,8 +268,12 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithCleanUp(DoCleanUp)
             .WithPortBinding(port, 1433)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(InitContainer)
-            .Build();
+            .DependsOn(InitContainer);
+
+        var container = containerBuilder.Build();
+
+        Console.WriteLine($"{databaseName} builder hash: " + containerBuilder.GetHashCode());
+        Console.WriteLine($"{databaseName} container hash: " + container.GetHashCode());
 
         _containers.Add(container);
         return container;
@@ -382,5 +395,17 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
 
         List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync()).ToList();
         await Task.WhenAll(containerStartTask);
+    }
+    public IContainerEnvironmentBuilder ReUseContainers(Dictionary<int, IContainer> started_containers)
+    {
+        IContainerEnvironmentBuilder newIContainerEnvironmentBuilder = this;
+        foreach(var container in _containers)
+        {
+            if (started_containers.ContainsKey(container.GetHashCode()))
+            {
+                newIContainerEnvironmentBuilder.
+            }
+        }
+        return newIContainerEnvironmentBuilder;
     }
 }

@@ -22,6 +22,7 @@ public interface IContainerEnvironmentBuilder
     public MsSqlContainer? ProfileDataDbContainer { get; }
     IReadOnlyCollection<IContainer> Containers { get; }
     Task StartAsync();
+    public IContainerEnvironmentBuilder ReUseContainers(Dictionary<int, IContainer> started_containers);
     string GetNameSeed(string containerName);
     IContainer WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId);
 }

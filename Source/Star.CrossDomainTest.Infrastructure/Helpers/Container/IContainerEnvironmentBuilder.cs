@@ -15,6 +15,7 @@ public interface IContainerEnvironmentBuilder
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; }
     public JobSearchEnvironment JobSearch { get; }
+    public TaxonomyEnvironment Taxonomy { get; }
     public EksterneDataEnvironment EksterneData { get; }
     public EksternKommunikationEnvironment EksternKommunikation { get; }
     public IContainer? InitContainer { get; }

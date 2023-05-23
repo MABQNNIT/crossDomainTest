@@ -53,6 +53,8 @@ public class TestExecutor : IAsyncDisposable
         services.AddSingleton<EventHandlerManager>();
         services.AddTransient<IJobSearchDefaultDataProvider, JobSearchDefaultDataProvider>();
         services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(_containerEnvironmentBuilder));
+        services.AddTransient<ITaxonomyDefaultDataProvider, TaxonomyDefaultDataProvider>();
+        services.AddSingleton<ITaxonomyEndpointProvider>(x => new TaxonomyEndpointProvider(_containerEnvironmentBuilder));
 
         services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
         return services.BuildServiceProvider();

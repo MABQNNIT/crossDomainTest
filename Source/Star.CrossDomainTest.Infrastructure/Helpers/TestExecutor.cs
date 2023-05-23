@@ -16,6 +16,7 @@ using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
+using Star.EksternKommunikation.CrossDomainTest;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -78,6 +79,7 @@ public class TestExecutor : IAsyncDisposable
             var (stdout, stdError) = await c.GetLogsAsync(timestampsEnabled: true).ConfigureAwait(false);
 
             sb.AppendLine($"============================{c.Name}============================");
+            sb.AppendLine($"{c.Image.FullName}");
             sb.AppendLine($"----------------------------stdout----------------------------");
             sb.AppendLine(stdout);
             sb.AppendLine($"----------------------------stderr----------------------------");
@@ -114,6 +116,7 @@ public class TestExecutor : IAsyncDisposable
     {
         return new WireMockTestContext(ServiceProvider.GetRequiredService<IHttpClientFactory>(), endpoint);
     }
+
 
     public async ValueTask DisposeAsync()
     {

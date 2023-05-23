@@ -19,7 +19,7 @@ namespace Star.CrossDomainTest.Tests
         [Test]
         public async Task Test2()
         {
-            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.CreateFullEnvironment();
+            IContainerEnvironmentBuilder environment = CreateFullEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.Create(environment)
                 .WithJobCenter("10100")
@@ -60,7 +60,7 @@ namespace Star.CrossDomainTest.Tests
                 .WithJobSearchWebApi()
                 .Build();
 
-            TestPersonBuilder builder = TestPersonBuilder.Empty();
+            TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
@@ -85,7 +85,7 @@ namespace Star.CrossDomainTest.Tests
         [Ignore("Denne test er afventer at Taxonomy kommer ind i rammeværket")]
         public async Task Test1()
         {
-            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.CreateFullEnvironment();
+            IContainerEnvironmentBuilder environment = CreateFullEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.Create(environment)
                 .WithJobCenter("10100")
@@ -114,6 +114,18 @@ namespace Star.CrossDomainTest.Tests
 
                 await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
             }
+        }
+
+        public static IContainerEnvironmentBuilder CreateFullEnvironment()
+        {
+            return ContainerEnvironmentBuilderFactory.Create()
+                .WithProfileData()
+                .WithStagingDwh()
+                .WithRabbitMq()
+                .WithJobSearchDb()
+                .WithJobSearchWebApi()
+                .WithJobSearchEventReceiver()
+                .Build();
         }
         [Test]
         [Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]

@@ -17,7 +17,15 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                 return;
             }
 
-            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.CreateFullEnvironment();
+            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory
+                .Create()
+                .WithProfileData()
+                .WithStagingDwh()
+                .WithRabbitMq()
+                .WithJobSearchDb()
+                .WithJobSearchWebApi()
+                .WithJobSearchEventReceiver()
+                .Build();
 
             await environment.StartAsync();
 

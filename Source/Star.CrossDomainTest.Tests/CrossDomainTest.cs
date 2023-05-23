@@ -116,6 +116,7 @@ namespace Star.CrossDomainTest.Tests
             }
         }
         [Test]
+        [Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
         public async Task TestTax()
         {
             IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create(true)

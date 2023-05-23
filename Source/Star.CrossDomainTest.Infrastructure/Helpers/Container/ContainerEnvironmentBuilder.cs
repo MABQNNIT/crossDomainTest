@@ -30,7 +30,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public IContainer? InitContainer { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public MsSqlContainer? ProfileDataDbContainer { get; private set; }
-
+    public bool IsStarted { get; private set; }
     private readonly string _randomSeed;
     private readonly INetwork _network;
     private readonly IVolume _sslTrustStore;
@@ -382,5 +382,6 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
 
         List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync()).ToList();
         await Task.WhenAll(containerStartTask);
+        IsStarted = true;
     }
 }

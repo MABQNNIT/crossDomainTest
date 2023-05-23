@@ -15,20 +15,55 @@ namespace Star.CrossDomainTest.Tests
 {
     public class CrossDomainTest
     {
+        private IContainerEnvironmentBuilder ?fullenvironment;
+
+        [OneTimeSetUp]
+        public void Setup()
+        {
+            fullenvironment = CreateFullEnvironment(); 
+        }
+
         //Execute in cmd "dotnet test --filter Test2"
         [Test]
         public async Task Test2()
         {
-            IContainerEnvironmentBuilder environment = CreateFullEnvironment();
-
-            TestPersonBuilder builder = TestPersonBuilder.Create(environment)
+            TestPersonBuilder builder = TestPersonBuilder.Create(fullenvironment)
                 .WithJobCenter("10100")
                 .WithPersonName()
                 .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
                 .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .WithCv();
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            await using (TestExecutor executor = await TestExecutor.Create(builder, fullenvironment))
+            {
+                // 1. Hent borgers CV og verificér korrekt adresse
+                GetCvResponseDto cvBeforeUpdate = await executor.InJobSearch().AsJobCenter().Call(x => x.Cv.V2.GetCv());
+                VerifyAddress(cvBeforeUpdate, "Vermundsgade", "38", "2100", "København Ø");
+
+                // 2. Opdatér adresse i BI og afvikl EventPublisher
+                await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertAddresseOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
+                await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
+
+                // 3. Afvent at JobsearchEventReceiver modtager event
+                await executor.InJobSearch().WaitForConsumedEvent(StarApplication.EksterneData);
+
+                // 4. Hent CV igen og verificér at adresse er opdateret
+                GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V2.GetCv());
+                VerifyAddress(cvAfterUpdate, "Gærtorvet", "1", "1799", "København");
+            }
+        }
+
+        [Test]
+        public async Task Test2_2()
+        {
+            TestPersonBuilder builder = TestPersonBuilder.Create(fullenvironment)
+                .WithJobCenter("10100")
+                .WithPersonName()
+                .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
+                .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+                .WithCv();
+
+            await using (TestExecutor executor = await TestExecutor.Create(builder, fullenvironment))
             {
                 // 1. Hent borgers CV og verificér korrekt adresse
                 GetCvResponseDto cvBeforeUpdate = await executor.InJobSearch().AsJobCenter().Call(x => x.Cv.V2.GetCv());

@@ -6,6 +6,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<EmbeddedResource Include="Landsupport - Tx og PP.pfx" />
 		<EmbeddedResource Include="local.pfx" />
 		<EmbeddedResource Include="Modernisering funktionscertifikat.pfx" />
 	</ItemGroup>

@@ -300,13 +300,14 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithName(GetNameSeed("lss-webapp.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .WithEnvironment("ClientCertFileName", "/https/Modernisering funktionscertifikat.pfx")
-            .WithEnvironment("ClientCertPassword", Constants.CertificatePassword)
-            .WithEnvironment("LssFunctionCertificateSubjectName", Constants.ModerniseringFunktionscertifikatFid)
-            .WithEnvironment("AppSettings__SamlHost", AmPortal?.ToLocalHttpEndpoint()) //TODO: swap with docker endpoint
+            .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
+            .WithEnvironment("ClientCertPassword", Constants.LSSClientCertPassword)
+            .WithEnvironment("LssFunctionCertificateSubjectName", Constants.LSSCertSubjectName)
+            //.WithEnvironment("AppSettings__SamlHost", AmPortal?.ToLocalHttpEndpoint()) //TODO: swap with docker endpoint
+            .WithEnvironment("AppSettings__SamlHost", "amportalt11.startest.dk")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
-            .WithResourceMapping(GetClientCertificate(), "/https/Modernisering funktionscertifikat.pfx")
+            .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(InitContainer)
             //.WithStartupCallback(async (c, token) =>

@@ -16,7 +16,6 @@ public class LssTest
             .WithLss()
             .Build();
 
-
         TestPersonBuilder builder = TestPersonBuilder.Empty();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))

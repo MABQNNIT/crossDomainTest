@@ -6,7 +6,6 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using Star.JobSearch.ClientApi.Shared;
 
 namespace Star.CrossDomainTest.Tests;
 

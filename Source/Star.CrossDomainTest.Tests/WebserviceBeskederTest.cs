@@ -40,7 +40,7 @@ internal class WebserviceBeskederTest
 
             await executor.InEksternKommunikation().WaitForConsumedEvent(StarApplication.JobSearch);
 
-            await executor.InCustomMockServer(environment.Webhook!).Verify(x =>
+            await executor.InCustomMockServer(environment.Webhook).Verify(x =>
             {
                 x.Requests.Count.Should().Be(1);
                 x.Requests.Single().WasMatched.Should().BeTrue();

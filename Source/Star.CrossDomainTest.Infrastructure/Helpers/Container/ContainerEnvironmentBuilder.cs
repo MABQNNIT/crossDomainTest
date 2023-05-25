@@ -66,7 +66,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
 
     public IContainerEnvironmentBuilderStep WithProfileData()
     {
-        ProfileDataDbContainer = WithDatabase("starplatform.azurecr.io/profiledata-db:1", "ProfileData", GetNameSeed("profiledata-db.star.localhost"));
+        ProfileDataDbContainer = WithDatabase("starplatform.azurecr.io/profiledata-db:2", "ProfileData", GetNameSeed("profiledata-db.star.localhost"));
         return this;
     }
 
@@ -200,7 +200,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
+            .WithEnvironment("ConnectionStrings__UserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
             .DependsOn(EksternKommunikation.Database)
             .DependsOn(RabbitMqContainer)
             .Build();

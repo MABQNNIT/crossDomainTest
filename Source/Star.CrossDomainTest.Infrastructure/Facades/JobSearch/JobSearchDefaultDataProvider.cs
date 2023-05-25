@@ -1,4 +1,5 @@
 ﻿using System;
+using Star.JobSearch.ClientApi.Shared;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
@@ -24,7 +25,14 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
     public CvV3Facade.CreateCvReferenceRequestDtoWrapper GetDefaultDataForCreateCvReferenceInCvV3Facade() => throw new NotImplementedException();
     public CvPresentationV1Facade.CreateCvRestrictedAccessToRequestDtoWrapper GetDefaultDataForCreateCvRestrictedAccessToInCvPresentationV1Facade() => throw new NotImplementedException();
     public CvV2Facade.CreateDriversLicenseDtoWrapper GetDefaultDataForCreateDriversLicenseInCvV2Facade() => throw new NotImplementedException();
-    public CvV3Facade.CreateDriversLicenseDtoWrapper GetDefaultDataForCreateDriversLicenseInCvV3Facade() => throw new NotImplementedException();
+
+    public CvV3Facade.CreateDriversLicenseDtoWrapper GetDefaultDataForCreateDriversLicenseInCvV3Facade()
+    {
+        return new CvV3Facade.CreateDriversLicenseDtoWrapper()
+        {
+            DriverLicenseType = DriverLicenseTypeCodeList.AM
+        };
+    }
     public CvV2Facade.CreateEducationRequestDtoWrapper GetDefaultDataForCreateEducationInCvV2Facade() => throw new NotImplementedException();
     public CvV3Facade.CreateEducationRequestDtoWrapper GetDefaultDataForCreateEducationInCvV3Facade() => throw new NotImplementedException();
     public CvV2Facade.CreateEverydayLifeInfoRequestDtoWrapper GetDefaultDataForCreateEverydayLifeInfoInCvV2Facade() => throw new NotImplementedException();

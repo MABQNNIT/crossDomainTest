@@ -195,7 +195,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public IContainerEnvironmentBuilderStep WithEksternKommunikationEventReceiver()
     {
         var container = new ContainerBuilder()
-            .WithImage($"eksternkommunikation-eventreceiver:latest")
+            .WithImage($"starplatform.azurecr.io/eksternkommunikation-eventreceiver:{EksternKommunikation.ImageVersion}")
             .WithName(GetNameSeed("eksternkommunikation-eventreceiver.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)

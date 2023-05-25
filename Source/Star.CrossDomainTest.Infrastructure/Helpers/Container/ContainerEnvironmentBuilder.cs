@@ -27,7 +27,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
     public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null);
     public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null);
-    public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("14", null, null, null);
+    public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null);
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
     public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
     public IContainer? ApiGateway { get; private set; }

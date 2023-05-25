@@ -6,6 +6,7 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using Star.Foundation.Framework.Security;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -18,8 +19,6 @@ internal class WebserviceBeskederTest
     {
         IContainerEnvironmentBuilder environment = GetEnvironment();
 
-        const string unemploymentFundId = "15";
-
         TestPersonBuilder builder = TestPersonBuilder
             .Create(environment)
             .WithMunicipality("101")
@@ -27,15 +26,19 @@ internal class WebserviceBeskederTest
             .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
             .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Now.AddDays(-10), null);
 
+        const string systemName = "System 1";
+        const string unemploymentFundId = "15";
+        string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
+
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            string systemName = "System 1";
-            string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
             await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription(1, 2, unemploymentFundId, systemName, baseUrl);
-            await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription(1, 2, unemploymentFundId, systemName, "/WebHook");
+            await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription(1, 2, unemploymentFundId, systemName, "/webhook");
 
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
+
+            await executor.InEksternKommunikation().WaitForConsumedEvent(StarApplication.JobSearch);
 
             await executor.InCustomMockServer(environment.Webhook!).Verify(x =>
             {
@@ -54,7 +57,6 @@ internal class WebserviceBeskederTest
             .WithJobSearchWebApi()
             .WithEksternKommunikationDb()
             .WithEksternKommunikationEventReceiver()
-            .WithEksternKommunikationWebApi()
             .WithMockServerWebHook("Success")
             .Build();
     }

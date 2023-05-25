@@ -42,7 +42,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public IReadOnlyCollection<IContainer> Containers => _containers;
 
     private const bool IsLocalHost = false;
-    private const bool DoCleanUp = false;
+    private const bool DoCleanUp = true;
 
     //below fields are static to ensure that portnumbers are calculated across all parallel running tests (==> no port collision)
     private static int _wireMockPortCounter = 8080;
@@ -195,7 +195,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public IContainerEnvironmentBuilderStep WithEksternKommunikationEventReceiver()
     {
         var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/eksternkommunikation-eventreceiver:latest-stable")
+            .WithImage($"eksternkommunikation-eventreceiver:latest")
             .WithName(GetNameSeed("eksternkommunikation-eventreceiver.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)

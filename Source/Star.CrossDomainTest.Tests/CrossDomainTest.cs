@@ -140,7 +140,7 @@ namespace Star.CrossDomainTest.Tests
                 .WithApiGateway()
                 .Build();
 
-            TestPersonBuilder builder = TestPersonBuilder.Empty();
+            TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {

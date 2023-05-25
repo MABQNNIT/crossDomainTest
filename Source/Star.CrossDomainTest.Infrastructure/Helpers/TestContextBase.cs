@@ -4,7 +4,6 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Cqs.BatchJob;
 using Star.Foundation.Framework.Security;
-using Star.Foundation.Security.Helpers;
 using System;
 using System.Linq;
 using System.Threading.Tasks;

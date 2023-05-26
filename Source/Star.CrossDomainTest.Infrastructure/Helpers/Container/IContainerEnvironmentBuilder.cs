@@ -18,7 +18,6 @@ public interface IContainerEnvironmentBuilder
     public TaxonomyEnvironment Taxonomy { get; }
     public EksterneDataEnvironment EksterneData { get; }
     public EksternKommunikationEnvironment EksternKommunikation { get; }
-    public IContainer? InitContainer { get; }
     public IContainer? RabbitMqContainer { get; }
     public MsSqlContainer? ProfileDataDbContainer { get; }
     IReadOnlyCollection<IContainer> Containers { get; }

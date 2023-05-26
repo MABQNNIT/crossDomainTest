@@ -3,12 +3,10 @@ using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Security;
-using Star.Foundation.Security.Helpers;
 using Star.JobSearch.CrossDomainTest;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using Star.EksternKommunikation.DomainModel.CodeLists.Static;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -26,11 +24,11 @@ public class TestPersonBuilder
     {
         _jobSearchTestPersonCreator = containerEnvironmentBuilder?.JobSearch?.Database is null
             ? new NullJobSearchTestPersonCreator()
-            : JobSearchTestPersonCreatorFactory.Create(Constants.GetConnectionString(true, containerEnvironmentBuilder.JobSearch!.Database!));
+            : new JobSearchTestPersonCreatorFactory().Create(Constants.GetConnectionString(true, containerEnvironmentBuilder.JobSearch!.Database!));
 
         _eksternKommunikationTestPersonCreator = containerEnvironmentBuilder?.EksternKommunikation?.Database is null
             ? new NullEksternKommunikationTestPersonCreator()
-            : EksternKommunikationTestPersonCreatorFactory.Create(Constants.GetConnectionString(true, containerEnvironmentBuilder.EksternKommunikation!.Database!));
+            : new EksternKommunikationTestPersonCreatorFactory().Create(Constants.GetConnectionString(true, containerEnvironmentBuilder.EksternKommunikation!.Database!));
     }
 
     public static TestPersonBuilder Create(IContainerEnvironmentBuilder builder)
@@ -131,13 +129,4 @@ public class TestPersonBuilder
 
         return new TestPerson(cpr, _jobCenterCode ?? "10100", _unemploymentFundCode ?? "42");
     }
-}
-
-internal class NullEksternKommunikationTestPersonCreator : IEksternKommunikationTestPersonCreator
-{
-    public Task Create(IBuilderInput testPerson, ISecurityContext? securityContext = null) => Task.CompletedTask;
-    public IEksternKommunikationTestPersonCreator WithMunicipality(string municipalityCode) => this;
-    public IEksternKommunikationTestPersonCreator WithJobCenter(string jobCenterCode) => this;
-    public IEksternKommunikationTestPersonCreator WithUnemploymentFund(string unemploymentFundCode) => this;    public IEksternKommunikationTestPersonCreator WithUnemploymentFund(string unemploymentFundCode, DateTime startDate, DateTime? endDate) => this;
-    public IEksternKommunikationTestPersonCreator WithContactGroup(ContactGroupTypeCodeList contactGroupId, DateTime? startDate = null, DateTime? endDate = null) => this;
 }

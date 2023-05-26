@@ -27,14 +27,14 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
     public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null);
     public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null);
-    public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("14", null, null, null);
+    public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null);
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
     public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
     public IContainer? ApiGateway { get; private set; }
-    public IContainer? InitContainer { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public MsSqlContainer? ProfileDataDbContainer { get; private set; }
 
+    private IContainer? _initContainer;
     private readonly string _randomSeed;
     private readonly INetwork _network;
     private readonly IVolume _sslTrustStore;
@@ -42,7 +42,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public IReadOnlyCollection<IContainer> Containers => _containers;
 
     private const bool IsLocalHost = false;
-    private const bool DoCleanUp = false;
+    private const bool DoCleanUp = true;
 
     //below fields are static to ensure that portnumbers are calculated across all parallel running tests (==> no port collision)
     private static int _wireMockPortCounter = 8080;
@@ -72,7 +72,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
 
     public ContainerEnvironmentBuilder WithInit()
     {
-        InitContainer = new ContainerBuilder()
+        _initContainer = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/initcontainer:temp3")
             .WithName(GetNameSeed("init-container"))
             .WithCleanUp(DoCleanUp)
@@ -80,7 +80,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
             .Build();
 
-        _containers.Add(InitContainer);
+        _containers.Add(_initContainer);
 
         return this;
     }
@@ -114,7 +114,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(InitContainer)
+            .DependsOn(_initContainer)
             .DependsOn(JobSearch.Database)
             .DependsOn(RabbitMqContainer)
             .DependsOn(ProfileDataDbContainer)
@@ -139,7 +139,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch!.Database!))
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(InitContainer)
+            .DependsOn(_initContainer)
             .DependsOn(JobSearch.Database)
             .DependsOn(RabbitMqContainer)
             .Build();
@@ -178,7 +178,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(InitContainer)
+            .DependsOn(_initContainer)
             .DependsOn(RabbitMqContainer)
             .DependsOn(EksternKommunikation.Database)
             .Build();
@@ -195,7 +195,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public IContainerEnvironmentBuilderStep WithEksternKommunikationEventReceiver()
     {
         var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/eksternkommunikation-eventreceiver:latest-stable")
+            .WithImage($"starplatform.azurecr.io/eksternkommunikation-eventreceiver:{EksternKommunikation.ImageVersion}")
             .WithName(GetNameSeed("eksternkommunikation-eventreceiver.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -279,7 +279,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(InitContainer)
+            .DependsOn(_initContainer)
             .DependsOn(Taxonomy.Database)
             .DependsOn(RabbitMqContainer)
             .DependsOn(IdentityServer.IDS)
@@ -326,7 +326,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(InitContainer)
+            .DependsOn(_initContainer)
             .DependsOn(IdentityServer.Database)
             .Build();
 
@@ -360,7 +360,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(InitContainer)
+            .DependsOn(_initContainer)
             .DependsOn(IdentityServer.IDS)
             .DependsOn(Taxonomy.WebApi)
             .Build();
@@ -384,7 +384,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithCleanUp(DoCleanUp)
             .WithPortBinding(port, 1433)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(InitContainer);
+            .DependsOn(_initContainer);
 
         if (func is not null)
         {

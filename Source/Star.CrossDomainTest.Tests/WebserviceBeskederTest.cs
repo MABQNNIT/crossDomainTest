@@ -5,6 +5,7 @@ using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using System;
 using System.Linq;
+using System.Net.Http;
 using System.Threading.Tasks;
 using Star.Foundation.Framework.Security;
 
@@ -44,6 +45,8 @@ internal class WebserviceBeskederTest
             {
                 x.Requests.Count.Should().Be(1);
                 x.Requests.Single().WasMatched.Should().BeTrue();
+                x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
+                //x.Requests.Single().Request.Url..Method.Should().Be(HttpMethod.Post.ToString());
             });
         }
     }

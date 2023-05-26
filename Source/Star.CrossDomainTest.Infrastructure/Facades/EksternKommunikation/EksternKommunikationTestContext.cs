@@ -20,7 +20,7 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
     public EksternKommunikationTestContext(ITestPerson testPerson, EksternKommunikationBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder) 
         : base(testPerson, StarApplication.EksternKommunikation, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
     {
-        _subscriptionBuilder = SubscriptionBuilderFactory.Create(GetConnectionString());
+        _subscriptionBuilder = new SubscriptionBuilderFactory().Create(GetConnectionString());
     }
 
     protected override EksternKommunikationImpersonatedTestContext Create(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)

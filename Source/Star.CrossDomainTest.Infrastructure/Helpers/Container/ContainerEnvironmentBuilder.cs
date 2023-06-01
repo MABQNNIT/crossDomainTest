@@ -49,7 +49,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     private static int _webApiPortCounter = 5010;
     private static int _rabbitMqGuiPortCounter = 15672;
     private static int _rabbitMqServerPortCounter = 5672;
-    
+
     internal ContainerEnvironmentBuilder()
     {
         _randomSeed = Guid.NewGuid().ToString("D").Substring(0, 4) + "-";
@@ -303,8 +303,17 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
             .WithEnvironment("ClientCertPassword", Constants.LSSClientCertPassword)
             .WithEnvironment("LssFunctionCertificateSubjectName", Constants.LSSCertSubjectName)
-            //.WithEnvironment("AppSettings__SamlHost", AmPortal?.ToLocalHttpEndpoint()) //TODO: swap with docker endpoint
-            .WithEnvironment("AppSettings__SamlHost", "amportalt11.startest.dk")
+            .WithEnvironment("AppSettings__SamlHost", "amportalt13.startest.dk")
+            .WithEnvironment("AppSettings__SamlTarget", "LssDocker")
+            .WithEnvironment("AppSettings__WcfServiceAddress", "serviceT13.startest.dk")
+            .WithEnvironment("JobSearch.BaseUrl", "https://jobsearchT13.jobnettest.dk")
+            .WithEnvironment("Ydelsesudstilling.BaseUrl", "https://ydelsesudstillingt13.startest.dk")
+            .WithEnvironment("Taxonomy.BaseUrl", "https://taxonomyt13.startest.dk")
+            .WithEnvironment("Kontaktforloeb.BaseUrl", "https://kontaktforloebt13.startest.dk")
+            .WithEnvironment("Borgerkommunikation.BaseUrl", "https://borgerkommunikationt13.startest.dk")
+            .WithEnvironment("Virksomhedsindsats.BaseUrl", "https://virksomhedsindsatsT13.startest.dk")
+            .WithEnvironment("VisiteringOgStatus.BaseUrl", "https://visiteringogstatusT13.startest.dk")
+            .WithEnvironment("EksterneData.BaseUrl", "https://eksternedatat13.startest.dk/")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
@@ -408,7 +417,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         {
             throw new FileNotFoundException(responseFile);
         }
-        
+
         //https://hub.docker.com/r/wiremock/wiremock
         IContainer container = new ContainerBuilder()
             .WithNetwork(_network)
@@ -426,7 +435,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         return this;
     }
 
-    private void EnsureOnlyOneInstance<TEndpoint>(Func<IContainerEnvironmentBuilder, DockerMockedServer<TEndpoint>?> selector) 
+    private void EnsureOnlyOneInstance<TEndpoint>(Func<IContainerEnvironmentBuilder, DockerMockedServer<TEndpoint>?> selector)
         where TEndpoint : ICustomMockServerEndpoint
     {
         if (selector(this) is not null)

@@ -24,7 +24,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
     public DockerMockedServer<WebHookMockServerEndpoint>? Webhook { get; private set; }
     public DockerMockedServer<AmPortalMockServerEndpoint>? AmPortal { get; private set; }
-    public DockerMockedServer<SamlSsoMockServerEndpoint>? SamlSso { get; private set; }
+    public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; private set; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; private set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
     public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null);
@@ -300,6 +300,57 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithName(GetNameSeed("lss-webapp.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
+
+            .WithEnvironment("AppSettings__LoginPath", "/Security/SamlReceiver")
+            .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
+            .WithEnvironment("ClientCertPassword", Constants.LSSClientCertPassword)
+            .WithEnvironment("LssFunctionCertificateSubjectName", Constants.LSSCertSubjectName)
+            .WithEnvironment("AppSettings__SamlHost", "amportalt13.startest.dk")
+            .WithEnvironment("AppSettings__SamlTarget", "LssDocker")
+            //.WithEnvironment("AppSettings__WcfServiceAddress", "serviceT13.startest.dk")
+            .WithEnvironment("AppSettings__WcfServiceAddress", Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
+            .WithEnvironment("JobSearch.BaseUrl", "https://jobsearchT13.jobnettest.dk")
+            .WithEnvironment("Ydelsesudstilling.BaseUrl", "https://ydelsesudstillingt13.startest.dk")
+            .WithEnvironment("Taxonomy.BaseUrl", "https://taxonomyt13.startest.dk")
+            .WithEnvironment("Kontaktforloeb.BaseUrl", "https://kontaktforloebt13.startest.dk")
+            .WithEnvironment("Borgerkommunikation.BaseUrl", "https://borgerkommunikationt13.startest.dk")
+            .WithEnvironment("Virksomhedsindsats.BaseUrl", "https://virksomhedsindsatsT13.startest.dk")
+            .WithEnvironment("VisiteringOgStatus.BaseUrl", "https://visiteringogstatusT13.startest.dk")
+            .WithEnvironment("EksterneData.BaseUrl", "https://eksternedatat13.startest.dk/")
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(InitContainer)
+            //.WithStartupCallback(async (c, token) =>
+            //{
+            //    ExecResult result = await c.ExecAsync(new[] { "curl", $"https://localhost/Security/SamlReceiver?ticket=whatever" }, token);
+            //    if (result.ExitCode != 0)
+            //    {
+            //        throw new InvalidOperationException(result.Stdout);
+            //    }
+            //})
+            .Build();
+        _containers.Add(container);
+
+        EksternKommunikation = EksternKommunikation with
+        {
+            WebApi = container
+        };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithLssForSit()
+    {
+        int port = _webApiPortCounter;
+        Interlocked.Increment(ref _webApiPortCounter);
+        var container = new WebApiBuilder()
+            //.WithImage($"starplatform.azurecr.io/lss-webapp:latest-stable")
+            .WithImage($"lss-webapp")
+            .WithName(GetNameSeed("lss-webapp.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
             .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
             .WithEnvironment("ClientCertPassword", Constants.LSSClientCertPassword)
             .WithEnvironment("LssFunctionCertificateSubjectName", Constants.LSSCertSubjectName)
@@ -338,6 +389,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         return this;
     }
 
+
     public IContainerEnvironmentBuilderStep WithMockServerWebHook(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Webhook);
@@ -358,6 +410,16 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         return WithCustomMockServer(Dawa);
     }
 
+    public IContainerEnvironmentBuilderStep WithMockServerDfdg(string scriptSubFolder)
+    {
+        EnsureOnlyOneInstance(x => x.Dfdg);
+        int port = _wireMockPortCounter;
+        Interlocked.Increment(ref _wireMockPortCounter);
+
+        Dfdg = new DockerMockedServer<DfdgMockServerEndpoint>(GetNameSeed("dfdg"), port, new DfdgMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(Dfdg);
+    }
+
     public IContainerEnvironmentBuilderStep WithMockServerAmportal(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.AmPortal);
@@ -366,16 +428,6 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
 
         AmPortal = new DockerMockedServer<AmPortalMockServerEndpoint>(GetNameSeed("amportal"), port, new AmPortalMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(AmPortal);
-    }
-
-    public IContainerEnvironmentBuilderStep WithMockServerSsoService(string scriptSubFolder)
-    {
-        EnsureOnlyOneInstance(x => x.SamlSso);
-        int port = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
-
-        SamlSso = new DockerMockedServer<SamlSsoMockServerEndpoint>(GetNameSeed("saml-sso"), port, new SamlSsoMockServerEndpoint(scriptSubFolder));
-        return WithCustomMockServer(SamlSso);
     }
 
     public IContainerEnvironmentBuilderStep WithMockServerAnkiroSearch(string scriptSubFolder)
@@ -408,28 +460,40 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     {
         var configPath = Path.GetFullPath($"./Mappings/{component.Endpoint.ScriptFolder}/{component.Endpoint.ScriptSubFolder}");
         string mappingFile = Path.Combine(configPath, "mappings.json");
-        string responseFile = Path.Combine(configPath, $"response{component.Endpoint.ResponseExtension}");
+
+        var responseFiles = Directory.GetFiles(configPath).Where(x => !x.Equals(mappingFile)).ToArray();
+
+
+        //string responseFile = Path.Combine(configPath, $"response{component.Endpoint.ResponseExtension}");
         if (!File.Exists(mappingFile))
         {
             throw new FileNotFoundException(mappingFile);
         }
-        if (!File.Exists(responseFile))
-        {
-            throw new FileNotFoundException(responseFile);
-        }
+
+        //if (!File.Exists(responseFile))
+        //{
+        //    throw new FileNotFoundException(responseFile);
+        //}
 
         //https://hub.docker.com/r/wiremock/wiremock
-        IContainer container = new ContainerBuilder()
+        var builder = new ContainerBuilder()
             .WithNetwork(_network)
             .WithImage("wiremock/wiremock:2.32.0-alpine")
             .WithName(component.Name)
             .WithPortBinding(component.ExternalPort, 8080)
-            .WithExposedPort(component.ExternalPort)
-            //.WithExposedPort(8443)
-            //.WithCommand("--https-port", "8443")
+            .WithExposedPort(component.ExternalPort);
+
+        foreach (var responseFile in responseFiles)
+        {
+            builder = builder.WithBindMount(responseFile, $"/home/wiremock/__files/{Path.GetFileName(responseFile)}", AccessMode.ReadWrite);
+        }
+
+        //.WithExposedPort(8443)
+        //.WithCommand("--https-port", "8443")
+        IContainer container = builder
             .WithWaitStrategy(Wait.ForUnixContainer().UntilPortIsAvailable(8080))
             .WithBindMount(mappingFile, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)
-            .WithBindMount(responseFile, $"/home/wiremock/__files/response{component.Endpoint.ResponseExtension}", AccessMode.ReadWrite)
+            //.WithBindMount(responseFile, $"/home/wiremock/__files/response{component.Endpoint.ResponseExtension}", AccessMode.ReadWrite)
             .Build();
         _containers.Add(container);
         return this;

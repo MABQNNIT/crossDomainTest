@@ -13,7 +13,7 @@ public interface IContainerEnvironmentBuilder
     public DockerMockedServer<WebHookMockServerEndpoint>? Webhook { get; }
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; }
     public DockerMockedServer<AmPortalMockServerEndpoint>? AmPortal { get; }
-    public DockerMockedServer<SamlSsoMockServerEndpoint>? SamlSso { get; }
+    public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; }
     public JobSearchEnvironment JobSearch { get; }

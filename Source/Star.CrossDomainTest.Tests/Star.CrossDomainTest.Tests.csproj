@@ -30,10 +30,13 @@
     <None Update="Mappings\AmPortal\Simple1\response.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Mappings\SamlSso\Simple1\mappings.json">
+    <None Update="Mappings\Dfdg\Simple1\mappings.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Mappings\SamlSso\Simple1\response.xml">
+    <None Update="Mappings\Dfdg\Simple1\GetAllSimpleCodeLists.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Mappings\Dfdg\Simple1\response.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Mappings\Ankiro\Management\Simple1\mappings.json">

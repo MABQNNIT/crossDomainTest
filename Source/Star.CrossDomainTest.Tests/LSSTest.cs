@@ -12,8 +12,25 @@ public class LssTest
     {
         IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
             //.WithMockServerAmportal("Simple1")
+            //.WithMockServerDawa("Simple1")
+            .WithMockServerDfdg("Simple1")
+            //.WithLss()
+            .Build();
+
+        TestPersonBuilder builder = TestPersonBuilder.Empty();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        {
+        }
+    }
+
+    [Test]
+    public async Task TestLssForSit()
+    {
+        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
+            //.WithMockServerAmportal("Simple1")
             //.WithMockServerSsoService("Simple1")
-            .WithLss()
+            .WithLssForSit()
             .Build();
 
         TestPersonBuilder builder = TestPersonBuilder.Empty();

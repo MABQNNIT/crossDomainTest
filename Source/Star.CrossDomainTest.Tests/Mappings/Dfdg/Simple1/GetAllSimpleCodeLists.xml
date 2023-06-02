@@ -1,0 +1,1043 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header>
+  </s:Header>
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetAllSimpleCodeListsResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListDefinitionCollection>
+        <CodeListName xmlns="">GetAvailabilityAssessmentRegistrationTypeIdentifierCodeList</CodeListName>
+        <CodeListItems>
+          <CodeListItem>
+            <Identifier xmlns="">1</Identifier>
+            <Name xmlns="">RI-A01</Name>
+            <Description xmlns="">Rådighed irrelevant - Medlemmet har overtaget andet varigt arbejde.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">2</Identifier>
+            <Name xmlns="">RI-A02</Name>
+            <Description xmlns="">Rådighed irrelevant - Medlemmet har ikke pligt til rådighed på grund af sygdom.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">3</Identifier>
+            <Name xmlns="">RI-A03</Name>
+            <Description xmlns="">Rådighed irrelevant - Medlemmet har ikke pligt til rådighed på grund af andet (f.eks. uddannelse eller arbejdssøgning i udlandet).</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">4</Identifier>
+            <Name xmlns="">RI-A04</Name>
+            <Description xmlns="">Rådighed irrelevant - Medlemmet har ikke, eller for sent, modtaget besked om hændelsen, jf. RB § 8.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">5</Identifier>
+            <Name xmlns="">RI-A07</Name>
+            <Description xmlns="">Rådighed irrelevant - Medlemmet har overtaget midlertidigt arbejde.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">6</Identifier>
+            <Name xmlns="">RI-A08</Name>
+            <Description xmlns="">Rådighed irrelevant - Medlemmet har ikke pligt til rådighed på grund af korrekt anmeldt ferie.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">7</Identifier>
+            <Name xmlns="">RI-A09</Name>
+            <Description xmlns="">Rådighed irrelevant - Medlemmets handlemåde kan ikke sidestilles med afslag, jf. SLB § 9, stk. 5, og § 10, stk. 2.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">8</Identifier>
+            <Name xmlns="">RI-A10</Name>
+            <Description xmlns="">Rådighed irrelevant - Underretningen skyldes en fejl hos arbejdsgiver.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">9</Identifier>
+            <Name xmlns="">RI-A11</Name>
+            <Description xmlns="">Rådighed irrelevant - Underretningen skyldes en fejl hos jobcenteret.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">10</Identifier>
+            <Name xmlns="">RI-A12</Name>
+            <Description xmlns="">Rådighed irrelevant - Underretningen skyldes en fejl på grund af ekstraordinære omstændigheder, som ikke kan tilregnes en af de involverede parter.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">11</Identifier>
+            <Name xmlns="">RJ-J04-F</Name>
+            <Description xmlns="">Medlemmet er til rådighed jf. RB §§ 33 og 36 - Medlemmet har fået en frist, jf. RB § 37.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">12</Identifier>
+            <Name xmlns="">RJ-J01</Name>
+            <Description xmlns="">Medlemmet er til rådighed efter udeblivelse fra en jobsamtale eller aktivitet, som jobcenteret har indkaldt medlemmet til skriftligt og personligt, jf. RB § 15, stk. 1.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">13</Identifier>
+            <Name xmlns="">RJ-J03</Name>
+            <Description xmlns="">Medlemmet er til rådighed, da det ikke skyldes medlemmets forhold, at medlemmet ikke senest to uger efter tilmeldingen som arbejdssøgende har et godkendt CV, jf. RB § 18.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">14</Identifier>
+            <Name xmlns="">RJ-J04</Name>
+            <Description xmlns="">Medlemmet er til rådighed, jf. RB §§ 39, 41 og 42</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">15</Identifier>
+            <Name xmlns="">RJ-S02-J04</Name>
+            <Description xmlns="">Medlemmet er til rådighed jf. RB §§ 33 og 36 - 3 ugers karantæne, jf. SLB § 38 givet.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">16</Identifier>
+            <Name xmlns="">RJ-S02-J04-F</Name>
+            <Description xmlns="">Medlemmet er til rådighed jf. RB §§ 33 og 36 - 3 ugers karantæne, jf. SLB § 38 givet og medlemmet har fået frist, jf. RB § 37 (kun for hændelser før 2.1.2017).</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">17</Identifier>
+            <Name xmlns="">RJ-S02</Name>
+            <Description xmlns="">Medlemmet er til rådighed - 3 ugers karantæne, jf. SLB § 24 givet.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">18</Identifier>
+            <Name xmlns="">RJ-S02-F</Name>
+            <Description xmlns="">Medlemmet er til rådighed - 3 ugers karantæne, jf. SLB § 38 givet og medlemmet har fået en frist, jf. RB § 37 (kun for hændelser før 2.1.2017).</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">19</Identifier>
+            <Name xmlns="">RJ-G00</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Afskedigelse eller ophør i tilbud kan ikke tilregnes medlemmet, jf. SLB § 6.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">20</Identifier>
+            <Name xmlns="">RJ-G01</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Helbred, jf. SLB § 13.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">21</Identifier>
+            <Name xmlns="">RJ-G02</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Transport, jf. SLB § 15 (kun for hændelser før 2.1.2017).</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">22</Identifier>
+            <Name xmlns="">RJ-G03</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Pasning af familie, jf. SLB § 15.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">23</Identifier>
+            <Name xmlns="">RJ-G04</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Efterløn, jf. SLB § 17 (kun for hændelser før 2.1.2017).</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">24</Identifier>
+            <Name xmlns="">RJ-G05</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Deltidsforsikredes arbejdstid, jf. SLB § 16.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">25</Identifier>
+            <Name xmlns="">RJ-G06</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Tab af supplerende dagpenge, jf. SLB § 17.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">26</Identifier>
+            <Name xmlns="">RJ-G07</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Tab af supplerende dagpenge, jf. SLB§ 17 – frigørelsesattest, jf. SLB § 18.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">27</Identifier>
+            <Name xmlns="">RJ-G08</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Arbejde i udlandet, jf. SLB § 22 (kun for hændelser før 2.1.2017).</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">28</Identifier>
+            <Name xmlns="">RJ-G09</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Produktion af krigsmateriel, jf. SLB § 23 (kun for hændelser før 2.1.2017).</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">29</Identifier>
+            <Name xmlns="">RJ-G10</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Støtte efter lov om social service til pasning af handicappet barn, alvorligt sygt barn eller døende nærtstående, jf. SLB § 19. A-kassen vurderer, at medlemmet opfylder RB §§ 8, 9 og 17.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">30</Identifier>
+            <Name xmlns="">RJ-G11</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Arbejdspladsen, jf. SLB § 20.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">31</Identifier>
+            <Name xmlns="">RJ-G12</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Ægtefælleflytning, jf. SLB § 26 (kun for hændelser før 2.1.2017).</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">32</Identifier>
+            <Name xmlns="">RJ-G13</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Fratrædelsesordning, jf. SLB § 27.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">33</Identifier>
+            <Name xmlns="">RJ-G14</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Fysisk vold, jf. SLB § 28 (kun for hændelser før 2.1.2017).</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">34</Identifier>
+            <Name xmlns="">RJ-G15</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Det henviste arbejde, jf. SLB § 29 (kun for hændelser før 2.1.2017).</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">35</Identifier>
+            <Name xmlns="">RJ-G16</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Medlemmet skal umiddelbart efter ophør i tilbud påbegynde en længerevarende uddannelse eller selvstændig virksomhed, jf. SLB § 30, stk. 4 (kun for hændelser før 2.1.2017).</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-01-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">36</Identifier>
+            <Name xmlns="">RJ-G18</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Ophør i tilbud i forbindelse med overtagelse af varigt ustøttet arbejde eller formidlet arbejde, jf. SLB § 30, stk. 4, og § 31 (kun for hændelser før 2.1.2017).</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-01-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">37</Identifier>
+            <Name xmlns="">RJ-G20</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Passiv rygning, jf. SLB § 14 (kun for hændelser før 2.1.2017).</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">38</Identifier>
+            <Name xmlns="">RJ-G26</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Medlemmet har på formidlingstidspunktet dokumenteret, at medlemmet skal påbegynde arbejde eller uddannelse senest samme dag, som det formidlede arbejde/aktiviteten skulle påbegyndes. SLB § 22, stk. 1.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">39</Identifier>
+            <Name xmlns="">RJ-G27</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Medlemmet har afslået et arbejde eller tilbud eller er ophørt i tilbud for at aftjene militær eller civil værnepligt eller udføre FN-tjeneste eller ligestillede opgaver, jf. SLB § 23.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">40</Identifier>
+            <Name xmlns="">RJ-G28</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Medlemmet har klaget over tilbuddet til Ankestyrelsens Beskæftigelsesudvalg og har fået medhold, jf. SLB § 35 (kun for hændelser før 2.1.2017).</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">41</Identifier>
+            <Name xmlns="">RN-G01-N02</Name>
+            <Description xmlns="">Medlemmet er ikke til rådighed - Helbred, jf. SLB § 13. - ikke til rådighed på grund af helbred, jf. RB §§ 8 13 og 31, stk. 1.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2012-12-11T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">42</Identifier>
+            <Name xmlns="">RN-G02-N07</Name>
+            <Description xmlns="">Medlemmet er ikke til rådighed - Transport, jf. SLB § 15. - ikke til rådighed på grund af "andet", jf. RB §§ 31, 33 og 34 (kun for hændelser før 2.1.2017).</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-01-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">43</Identifier>
+            <Name xmlns="">RN-G03-N03</Name>
+            <Description xmlns="">Medlemmet er ikke til rådighed - Pasning af familie, jf. SLB § 15 - ikke til rådighed "så længe" på grund af pasning af familie, jf. RB. § 17.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">44</Identifier>
+            <Name xmlns="">RN-G04-N08</Name>
+            <Description xmlns="">Medlemmet er ikke til rådighed - Efterløn, jf. SLB § 17 - ikke til rådighed i en mellemperiode, jf. RB § 27 (kun for hændelser før 2.1.2017).</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">45</Identifier>
+            <Name xmlns="">RN-G10-N09</Name>
+            <Description xmlns="">Medlemmet er ikke til rådighed - Støtte efter lov om social service til pasning af handicappet barn eller døende nærtstående, jf. SLB § 19, - ikke til rådighed "så længe" på grund af pasning af handicappet barn, alvorligt sygt barn eller døende nærtstående, jf. RB § 17.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">46</Identifier>
+            <Name xmlns="">RN-G16-N08</Name>
+            <Description xmlns="">Medlemmet er ikke til rådighed i en mellemperiode, jf. RB § 33, efter at medlemmet har afslået et arbejde eller er ophørt i tilbud for at overtage varigt ustøttet arbejde eller påbegynde en længerevarende uddannelse eller starte selvstændig virksomhed, jf. SLB § 22.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">47</Identifier>
+            <Name xmlns="">RN-G27-N08</Name>
+            <Description xmlns="">Medlemmet ikke til rådighed i en mellemperiode, jf. RB § 33, efter at medlemmet har afslået et arbejde eller tilbud eller er ophørt i tilbud for at aftjene militær eller civil værnepligt, jf. SLB § 23.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">48</Identifier>
+            <Name xmlns="">RN-S02-N08</Name>
+            <Description xmlns="">Medlemmet ikke til rådighed i en mellemperiode, jf. RB § 33. Pålagt 3 ugers karantæne, jf. SLB § 24, for afslag på et arbejde eller tilbud eller for ophør i tilbud.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">49</Identifier>
+            <Name xmlns="">RN-S02-N09</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed "så længe", jf. RB § 17. Samtidig er medlemmet pålagt 3 ugers karantæne, jf. SLB § 24, for afslag på et arbejde eller tilbud eller for ophør i tilbud.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">50</Identifier>
+            <Name xmlns="">RN-S05-N02</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed på grund af helbred, jf. RB §§ 8 og 31, stk. 1. - krav om arbejde mere end 300/mindst 150 timer inden for 3 måneder, jf. SLB § 41 og RB § 38.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-01-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">51</Identifier>
+            <Name xmlns="">RN-S05-N04</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed på grund af manglende arbejdssøgning, jf. RB §§ 39-43. - krav om arbejde mere end 300/mindst 150 timer inden for 3 måneder, jf. RB § 44.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">52</Identifier>
+            <Name xmlns="">RN-S05-N05</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed på grund af forbehold for sæsonarbejde, en bestemt arbejdsgiver mv., jf. RB §§ 31 og 32 - krav om arbejde mere end 300/mindst 150 timer inden for 3 måneder, jf. RB § 44.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">53</Identifier>
+            <Name xmlns="">RN-S05-N07</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed på grund af "andet", jf. RB §§ 33, 35 og 36. - krav om arbejde mere end 300/mindst 150 timer inden for 3 måneder, jf. RB § 38.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-03-26T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">54</Identifier>
+            <Name xmlns="">RN-S05-N08</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed i en mellemperiode, jf. RB § 25 - krav om arbejde mere end 300/mindst 150 timer inden for 3 måneder, jf. SLB § 41 og RB. § 36.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2012-12-11T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">55</Identifier>
+            <Name xmlns="">RN-S05-N10</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed på grund af selvforskyldt ledighed 2 gange inden for 12 måneder - krav om arbejde mere end 300/mindst 150 timer inden for 3 måneder, jf. SLB § 27.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">56</Identifier>
+            <Name xmlns="">RN-N03</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed "så længe" på grund af pasning af familie, jf. RB § 17.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-01-07T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">57</Identifier>
+            <Name xmlns="">RN-N04</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed på grund af manglende arbejdssøgning, jf. RB. §§ 35-39. - krav om arbejde mere end 300/mindst 150 timer inden for 3 måneder, jf. RB. § 40.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">58</Identifier>
+            <Name xmlns="">RN-N06</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed "så længe" på grund af manglende eller for sen frigørelsesattest, jf. RB § 30.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-01-07T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">59</Identifier>
+            <Name xmlns="">RN-N07</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed på grund af manglende vilje (Andet tekst kan udfyldes), jf. RB §§ 39, 41 og 42 - krav om arbejde mere end 300/mindst 150 timer inden for 3 måneder, jf. RB. § 44.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-01-07T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">60</Identifier>
+            <Name xmlns="">RN-N08</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed i en mellemperiode, jf. RB § 33.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-01-07T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">61</Identifier>
+            <Name xmlns="">RN-N09</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed "så længe" på grund af manglende vilje. (Andet tekst kan udfyldes), jf. RB § 17.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-01-07T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">62</Identifier>
+            <Name xmlns="">RN-N11</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed på grund af manglende bopælsadresse, jf. RB § 17.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-01-07T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">63</Identifier>
+            <Name xmlns="">RN-N12</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed på grund af manglende tilmelding på Jobnet.dk, jf. RB § 13.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2017-12-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">64</Identifier>
+            <Name xmlns="">RN-N13</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed på grund af uoplyst vedvarende adresseændring, jf. RB § 17.</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-01-07T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">65</Identifier>
+            <Name xmlns="">RN-N14</Name>
+            <Description xmlns="">Medlemmet er udeblevet fra en samtale eller aktivitet, som JC eller anden aktør har indkaldt medlemmet til skriftligt og personligt, jf. RB § 14, eller hvis det skyldes medlemmets forhold, at medlemmet ikke senest tre uger efter tilmeldingen som arbejdssøgende har et godkendt CV, jf. RB § 29, stk. 4. (Medlemmet udelukkes fra retten til dagpenge, indtil medlemmet har genetableret kontakten/indtil der foreligger et godkendt CV).</Description>
+            <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2016-01-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">66</Identifier>
+            <Name xmlns="">RI-A13</Name>
+            <Description xmlns="">Rådighed irrelevant for den pågældende a-kasse - Medlemmet er overgået til anden a-kasse.</Description>
+            <StartDate xmlns="">2014-07-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-01-07T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">67</Identifier>
+            <Name xmlns="">RI-A14</Name>
+            <Description xmlns="">Rådighed irrelevant - N-UPH tilbagekaldt pga. historisk opdatering af tilbud.</Description>
+            <StartDate xmlns="">2014-07-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-01-07T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">68</Identifier>
+            <Name xmlns="">RJ-05</Name>
+            <Description xmlns="">Medlemmet er til rådighed selv om medlemmet i en eller flere dage er udeblevet fra et påbegyndt tilbud, jf. § 19 RB. (Medlemmet udelukkes fra retten til dagpenge for de dage medlemmet er udeblevet).</Description>
+            <StartDate xmlns="">2015-03-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-01-07T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">69</Identifier>
+            <Name xmlns="">Rådighed, men frist til at bevise tilknytning</Name>
+            <Description xmlns="">Medlemmet står til rådighed, men har fået en frist til at bevise sin tilknytning til arbejdsmarkedet, jf. § 43 i RB.</Description>
+            <StartDate xmlns="">2015-09-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">70</Identifier>
+            <Name xmlns="">Rådighed, men frist til at registrere job i joblog</Name>
+            <Description xmlns="">Medlemmet står til rådighed, men har fået en frist til at registrere sine jobsøgningsaktiviteter i joblog, jf. § 40 i RB.</Description>
+            <StartDate xmlns="">2015-09-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">71</Identifier>
+            <Name xmlns="">Rådighed efter udeblivelse fra samtale eller aktivitet</Name>
+            <Description xmlns="">Medlemmet står til rådighed, efter medlemmet er udeblevet fra en samtale eller aktivitet, som jobcentret, a-kassen eller anden aktør har indkaldt medlemmet til, fordi medlemmet har henvendt sig om udeblivelsen (medlemmet havde ikke dagpengeret fra udeblivelsen til henvendelsen, jf. § 19, stk. 3, i RB).</Description>
+            <StartDate xmlns="">2015-09-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">72</Identifier>
+            <Name xmlns="">Rådighed, medlemmet havde ikke pligt til at deltage i samtale eller aktivitet</Name>
+            <Description xmlns="">Medlemmet er til rådighed, da medlemmet ikke havde pligt til at møde til samtale eller aktivitet som jobcentret, a-kassen eller anden aktør har indkaldt medlemmet til, jf. § 19 i RB.</Description>
+            <StartDate xmlns="">2015-09-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">73</Identifier>
+            <Name xmlns="">Ej rådighed så længe efter udeblivelse fra samtale eller aktivitet</Name>
+            <Description xmlns="">Medlemmet er udeblevet fra en samtale eller aktivitet, som jobcentret, a-kassen eller anden aktør har indkaldt medlemmet til. Ved efterfølgende samtale hos a-kassen, er det vurderet, at medlemmet ikke står til rådighed "så længe" grundet manglende evne, fx på grund af helbreds- eller børnepasningsproblemer, jf. § 17 i RB.</Description>
+            <StartDate xmlns="">2015-09-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">74</Identifier>
+            <Name xmlns="">Ej rådighed, så længe pga. ikke-godkendt CV</Name>
+            <Description xmlns="">Medlemmet har ikke senest to uger efter tilmeldingen som arbejdssøgende et godkendt CV. (Medlemmet udelukkes fra retten til dagpenge, indtil medlemmet har genetableret kontakten/indtil der foreligger et godkendt CV, jf. RB § 18).</Description>
+            <StartDate xmlns="">2015-09-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">75</Identifier>
+            <Name xmlns="">Ej rådighed efter udeblivelse fra samtale eller aktivitet, arbejdskrav</Name>
+            <Description xmlns="">Medlemmet er udeblevet fra en samtale eller aktivitet, som jobcentret, a-kassen eller anden aktør har indkaldt medlemmet til. Ved efterfølgende samtale hos a-kassen, er det vurderet, at medlemmet ikke står til rådighed grundet manglende vilje, jf. § §§ 39, 41 og 42 i RB.</Description>
+            <StartDate xmlns="">2015-09-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">76</Identifier>
+            <Name xmlns="">Ej rådighed, så længe. Udeblevet fra samtale eller aktivitet</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed og udelukkes fra retten til dagpenge "så længe", medlemmet udebliver fra en samtale eller en aktivitet, som jobcentret, a-kassen eller anden aktør har indkaldt medlemmet til, og medlemmet har ikke henvendt sig om udeblivelsen, jf. § 19 i RB.</Description>
+            <StartDate xmlns="">2015-09-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">77</Identifier>
+            <Name xmlns="">Rådighed. Begrundet fravær</Name>
+            <Description xmlns="">Medlemmet er til rådighed, selv om medlemmet er udeblevet en eller flere dage fra et påbegyndt tilbud - medlemmet havde begrundet fravær, jf. RB § 20, stk. 2.</Description>
+            <StartDate xmlns="">2017-01-02T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">78</Identifier>
+            <Name xmlns="">Rådighed. Transport</Name>
+            <Description xmlns="">Medlemmet står til rådighed – transport, ægtefælleflytning eller arbejde i udlandet, jf.§ 14 i SLB.</Description>
+            <StartDate xmlns="">2017-01-02T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">79</Identifier>
+            <Name xmlns="">Rådighed, ikke selvforskyldt ledig</Name>
+            <Description xmlns="">Medlemmet står til rådighed, er ikke omfattet af reglerne om selvforskyldt ledighed, jf. § 3 i SLB.</Description>
+            <StartDate xmlns="">2017-01-02T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">80</Identifier>
+            <Name xmlns="">Ej rådighed - arbejdskrav</Name>
+            <Description xmlns="">Medlemmet står ikke til rådighed på grund af helbred SLB § 13 - krav om arbejde mere end 300/mindst 150 timer inden for 3 måneder, jf. RB § 44.</Description>
+            <StartDate xmlns="">2017-01-02T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">81</Identifier>
+            <Name xmlns="">Ej rådighed "så længe" - helbred</Name>
+            <Description xmlns="">Medlemmet er ikke til rådighed "så længe" på grund af helbred, jf. RB § 17.</Description>
+            <StartDate xmlns="">2017-01-02T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">82</Identifier>
+            <Name xmlns="">Rådighed. Ustøttet arbejde, uddannelse eller selvst.virks.</Name>
+            <Description xmlns="">Medlemmet er til rådighed - Medlemmet skal umiddelbart efter ophør i tilbud overtage ustøttet arbejde eller påbegynde en længerevarende uddannelse eller selvstændig virksomhed, jf. SLB § 22.</Description>
+            <StartDate xmlns="">2017-01-02T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">83</Identifier>
+            <Name xmlns="">Ej rådighed. Transport, "andet" - arbejdskrav</Name>
+            <Description xmlns="">Medlemmet er ikke til rådighed - Transport, jf. SLB § 14 - ikke til rådighed på grund af manglende evne, jf. RB §§ 39, 41 og 42 - krav om arbejde mere end 300/mindst 150 timer inden for 3 måneder, jf. RB § 44</Description>
+            <StartDate xmlns="">2017-01-02T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">84</Identifier>
+            <Name xmlns="">Ej rådighed. Transport, "så længe" på grund af "andet"</Name>
+            <Description xmlns="">Medlemmet er ikke til rådighed - Transport, jf. SLB § 14 - ikke til rådighed "så længe" på grund af manglende evne, jf. RB § 17.</Description>
+            <StartDate xmlns="">2017-01-02T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">85</Identifier>
+            <Name xmlns="">Rådighed – sanktion ophævet efter medhold i klage, politi-påtaleopgivelse eller -domsfrifindelse</Name>
+            <Description xmlns="">Rådighed – sanktion ophævet efter medhold i klage, eller ved politiets påtaleopgivelse eller domsfrifindelse</Description>
+            <StartDate xmlns="">2017-01-02T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">86</Identifier>
+            <Name xmlns="">Karantæne – pålagt 3 ugers karantæne for egen opsigelse af arbejde</Name>
+            <Description xmlns="">Medlemmet har sagt sit arbejde op uden gyldig grund, jf. SLB § 4 Pålagt 3 ugers karantæne, jf. SLB § 24.</Description>
+            <StartDate xmlns="">2017-06-15T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">87</Identifier>
+            <Name xmlns="">Karantæne – pålagt 3 ugers karantæne for afskedigelse</Name>
+            <Description xmlns="">Medlemmet er blevet afskediget fra sit arbejde af en grund der væsentligst skyldes medlemmet selv, jf. SLB § 6. Pålagt 3 ugers karantæne, jf. SLB § 24.</Description>
+            <StartDate xmlns="">2017-06-15T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">88</Identifier>
+            <Name xmlns="">Arbejdskrav - opsagt arbejde uden en gyldig grund</Name>
+            <Description xmlns="">Medlemmet er ikke til rådighed. Medlemmet har sagt sit arbejde op uden gyldig grund, jf. SLB § 4. Krav om arbejde mere end 300/mindst 150 timer inden for 3 måneder, jf. SLB § 27, da medlemmet tidligere inden for de seneste 12 måneder har handlet på en måde, der udløste karantæne for selvforskyldt ledighed</Description>
+            <StartDate xmlns="">2017-06-15T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">89</Identifier>
+            <Name xmlns="">Arbejdskrav - afskediget fra arbejde af en grund der væsentligst skyldes medlemmet selv</Name>
+            <Description xmlns="">Medlemmet er ikke til rådighed. Medlemmet er blevet afskediget fra arbejde af en grund, der væsentligst skyldes medlemmet selv, jf. SLB § 6. Krav om arbejde mere end 300/mindst 150 timer inden for 3 måneder, jf. SEL  § 27, da medlemmet tidligere inden for de seneste 12 måneder har handlet på en måde, der udløste karantæne for selvforskyldt ledighed</Description>
+            <StartDate xmlns="">2017-06-15T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">90</Identifier>
+            <Name xmlns="">Karantæne - Uagtsomhedssanktion for ved uagtsomhed med urette modtaget ydelse fra a-kassen</Name>
+            <Description xmlns="">Medlemmet har fået en sanktion for uagtsomhed med en karantæne på 20 eller 37 timer, fx, fordi medlemmet 1) burde vide, at han eller hun skulle oplyse a-kassen om et forhold, der havde betydning for retten til ydelser, 2) har klart sløset eller sjusket med at udfylde ledighedserklæring m.v., eller 3) burde vide, at en ydelse er udbetalt helt eller delvist med urette, men ikke oplyst det til a-kassen. jf. sanktionsbekendtgørelsens § 7</Description>
+            <StartDate xmlns="">2017-06-15T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">91</Identifier>
+            <Name xmlns="">Karantæne - Sanktion på 74 timers effektiv karantæne. Ydelse med urette og forsøg på svig</Name>
+            <Description xmlns="">Medlemmet har fået pålagt en karantæne på 74 timer, fordi a-kassen er blevet bekendt med, at et medlem har arbejdet flere timer på tidspunktet for afgivelse af månedsoplysninger, end medlemmet har oplyst om, og a-kassen har vurderet, at medlemmet har fortiet omstændigheder for at forsøge at få en ydelse med urette, jf. § sanktionsbekendtgørelsens § 4</Description>
+            <StartDate xmlns="">2017-06-15T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">92</Identifier>
+            <Name xmlns="">Karantæne – Svigsanktion</Name>
+            <Description xmlns="">Medlemmet eller et tidligere medlem har ved svig med urette beholdt eller fået udbetalt en ydelse fra a-kassen. Pålagt sanktion på op til 962 timer for svig, jf. sanktionsbekendtgørelsens § 5</Description>
+            <StartDate xmlns="">2017-06-15T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">93</Identifier>
+            <Name xmlns="">Karantæne – Sanktion på 7,4 timer effektiv karantæne pga. for sent betalt kontingent</Name>
+            <Description xmlns="">Medlemmet har fået pålagt en karantæne på 7,4 timer, fordi medlemmet først har betalt sit kontingent efter udløbet af betalingsfristen på 3 uger, jf. § 13 i Bekendtgørelse om betaling af medlems- og efterlønsbidrag til en a-kasse</Description>
+            <StartDate xmlns="">2017-06-15T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">94</Identifier>
+            <Name xmlns="">Ej rådighed pga. mgl. evne  - arbejdskrav</Name>
+            <Description xmlns="">Medlemmet er ikke til rådighed på grund af manglende evne, jf. RB §§ 39 og 42 - krav om arbejde mere end 300/mindst 150 timer inden for 3 måneder, jf. RB § 44</Description>
+            <StartDate xmlns="">2020-05-15T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">95</Identifier>
+            <Name xmlns="">Ej rådighed pga. mgl. evne  - "sålænge"</Name>
+            <Description xmlns="">Medlemmet er ikke til rådighed "så længe" på grund af manglende evne, jf. RB § 17.</Description>
+            <StartDate xmlns="">2020-05-15T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">96</Identifier>
+            <Name xmlns="">Karantæne – pålagt 3 ugers karantæne for manglende jobsøgning i en given måned</Name>
+            <Description xmlns="">Medlemmet er pålagt 3 ugers  (111 timer) effektiv karantæne, fordi medlemmet ikke har søgt og registreret job i en hel kalendermåned jf. SEL § 11 a, jf. RB § 42 a.</Description>
+            <StartDate xmlns="">2022-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-31T00:00:00</EndDate>
+          </CodeListItem>
+        </CodeListItems>
+      </CodeListDefinitionCollection>
+      <CodeListDefinitionCollection>
+        <CodeListName xmlns="">GetAlternativeAssessmentTypeIdentifierCodeList</CodeListName>
+        <CodeListItems>
+          <CodeListItem>
+            <Identifier xmlns="">1</Identifier>
+            <Name xmlns="">AA kan ikke varetage forløbet</Name>
+            <Description xmlns="">AA kan ikke varetage forløbet  grundet den lediges adfærd</Description>
+            <StartDate xmlns="">2006-07-03T00:00:00</StartDate>
+            <EndDate xmlns="">2007-09-09T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">2</Identifier>
+            <Name xmlns="">Manuel opretning af rådighedsanmodning</Name>
+            <Description xmlns="">Manuel opretning af rådighedsanmodning med angivelse af fritekst – Feltet OtherText skal udfyldes</Description>
+            <StartDate xmlns="">2006-07-03T00:00:00</StartDate>
+            <EndDate xmlns="">2017-09-22T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">3</Identifier>
+            <Name xmlns="">Antruffet i arbejde</Name>
+            <Description xmlns="">Antruffet i arbejde</Description>
+            <StartDate xmlns="">2006-07-03T00:00:00</StartDate>
+            <EndDate xmlns="">2017-09-22T00:00:00</EndDate>
+          </CodeListItem>
+        </CodeListItems>
+      </CodeListDefinitionCollection>
+      <CodeListDefinitionCollection>
+        <CodeListName xmlns="">GetCancellationCauseTypeIdentifierCodeList</CodeListName>
+        <CodeListItems>
+          <CodeListItem>
+            <Identifier xmlns="">1</Identifier>
+            <Name xmlns="">Afbud til samtale pga. sygdom af under 14. dages varighed</Name>
+            <Description xmlns="">Medlemmet har meldt afbud til samtale pga. sygdom af under 14. dages varighed</Description>
+            <StartDate xmlns="">2006-07-03T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">2</Identifier>
+            <Name xmlns="">Afbud pga. strafafsoning</Name>
+            <Description xmlns="">Medlemmet har meldt afbud pga. strafafsoning</Description>
+            <StartDate xmlns="">2006-07-03T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">3</Identifier>
+            <Name xmlns="">Afbud til samtale med gyldig eller acceptabel grund</Name>
+            <Description xmlns="">Medlemmet har meldt afbud til samtale (før 1.1.2017) pga. gyldig eller (efter 1.1.2017) acceptabel grund</Description>
+            <StartDate xmlns="">2006-07-03T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">4</Identifier>
+            <Name xmlns="">Omfattet af systematisk formidling</Name>
+            <Description xmlns="">Medlemmet er omfattet af systematisk formidling</Description>
+            <StartDate xmlns="">2007-07-24T00:00:00</StartDate>
+            <EndDate xmlns="">2020-03-13T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">5</Identifier>
+            <Name xmlns="">Myndighed aflyser samtalen</Name>
+            <Description xmlns="">A-kasse eller jobcenter aflyser samtalen</Description>
+            <StartDate xmlns="">2011-02-24T00:00:00</StartDate>
+            <EndDate xmlns="">2108-11-04T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">6</Identifier>
+            <Name xmlns="">Fejloprettet</Name>
+            <Description xmlns="">Fejloprettet</Description>
+            <StartDate xmlns="">2011-02-24T00:00:00</StartDate>
+            <EndDate xmlns="">2108-11-04T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">7</Identifier>
+            <Name xmlns="">Flyttet borger</Name>
+            <Description xmlns="">Borgers flytning til andet jobcenter</Description>
+            <StartDate xmlns="">2011-02-24T00:00:00</StartDate>
+            <EndDate xmlns="">2108-11-04T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">8</Identifier>
+            <Name xmlns="">Borger aflyser samtalen</Name>
+            <Description xmlns="">Borger aflyser samtalen</Description>
+            <StartDate xmlns="">2014-11-14T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">9</Identifier>
+            <Name xmlns="">Personen er afgået ved døden</Name>
+            <Description xmlns="">Personen er afgået ved døden</Description>
+            <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+        </CodeListItems>
+      </CodeListDefinitionCollection>
+      <CodeListDefinitionCollection>
+        <CodeListName xmlns="">GetCauseTypeIdentifierCodeList</CodeListName>
+        <CodeListItems>
+          <CodeListItem>
+            <Identifier xmlns="">1</Identifier>
+            <Name xmlns="">I arbejde</Name>
+            <Description xmlns="">I arbejde</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">2</Identifier>
+            <Name xmlns="">Sygdom</Name>
+            <Description xmlns="">Sygdom</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">3</Identifier>
+            <Name xmlns="">Manglende reaktion på ajourføringsbrev</Name>
+            <Description xmlns="">Manglende reaktion på ajourføringsbrev tidl. Kontaktdato overskredet</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">4</Identifier>
+            <Name xmlns="">Ordinær uddannelse</Name>
+            <Description xmlns="">Ordinær uddannelse</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">5</Identifier>
+            <Name xmlns="">Uddannelse i udlandet eller anden flytning til udlandet</Name>
+            <Description xmlns="">Uddannelse i udlandet eller anden årsag til flytning til udlandet</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">6</Identifier>
+            <Name xmlns="">Aftjener værnepligt</Name>
+            <Description xmlns="">UDGÅET: Aftjener værnepligt</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2016-01-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">7</Identifier>
+            <Name xmlns="">Barsel</Name>
+            <Description xmlns="">Barsel</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">8</Identifier>
+            <Name xmlns="">Børnepasningsorlov</Name>
+            <Description xmlns="">Børnepasningsorlov</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2014-06-30T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">9</Identifier>
+            <Name xmlns="">Pension</Name>
+            <Description xmlns="">Pension</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">10</Identifier>
+            <Name xmlns="">Andet</Name>
+            <Description xmlns="">Andet</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">11</Identifier>
+            <Name xmlns="">Efterløn</Name>
+            <Description xmlns="">Efterløn</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">12</Identifier>
+            <Name xmlns="">Manglende reaktion på ajourføringsbrev</Name>
+            <Description xmlns="">UDGÅET: Manglende reaktion på ajourføringsbrev</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2009-10-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">13</Identifier>
+            <Name xmlns="">Jobcenteret fraviger rådighedskrav</Name>
+            <Description xmlns="">UDGÅET: AF fraviger rådighedskrav</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2009-10-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">14</Identifier>
+            <Name xmlns="">CV-krav ej opfyldt</Name>
+            <Description xmlns="">UDGÅET: CV-krav ej opfyldt</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2009-10-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">15</Identifier>
+            <Name xmlns="">PD U2 (Jobsøgning i udlandet - EØS-land)</Name>
+            <Description xmlns="">PD U2 (Jobsøgning i udlandet - EØS-land)</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">16</Identifier>
+            <Name xmlns="">Fejltilmeldt</Name>
+            <Description xmlns="">Tilmeldt ved en fejltagelse</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">17</Identifier>
+            <Name xmlns="">Manglende gyldig postadresse</Name>
+            <Description xmlns="">Manglende gyldig postadresse</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">18</Identifier>
+            <Name xmlns="">Ændret CPR-status</Name>
+            <Description xmlns="">Ændret CPR-status (personen er død eller har ikke længere en postadresse)</Description>
+            <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">19</Identifier>
+            <Name xmlns="">Afmeldt - fritaget for tilmelding</Name>
+            <Description xmlns="">Afmeldt - fritaget for tilmelding</Description>
+            <StartDate xmlns="">2006-10-15T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">20</Identifier>
+            <Name xmlns="">Afmeldes grundet ikke jobparat/åbenlyst udd. parat</Name>
+            <Description xmlns="">Afmeldes grundet ikke jobparat eller åbenlyst uddannelsesparat</Description>
+            <StartDate xmlns="">2006-10-15T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">21</Identifier>
+            <Name xmlns="">Ungeindsats</Name>
+            <Description xmlns="">UDGÅET: Ungeindsats</Description>
+            <StartDate xmlns="">2006-10-30T00:00:00</StartDate>
+            <EndDate xmlns="">2016-01-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">22</Identifier>
+            <Name xmlns="">Ændret ydelseskategori</Name>
+            <Description xmlns="">Ændret ydelseskategori</Description>
+            <StartDate xmlns="">2006-10-30T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">23</Identifier>
+            <Name xmlns="">Afslag på bevilling</Name>
+            <Description xmlns="">Afslag på bevilling</Description>
+            <StartDate xmlns="">2006-10-30T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">24</Identifier>
+            <Name xmlns="">A-Kasse afmelding</Name>
+            <Description xmlns="">UDGÅET: A-Kasse afmelding</Description>
+            <StartDate xmlns="">2007-01-25T00:00:00</StartDate>
+            <EndDate xmlns="">2009-10-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">25</Identifier>
+            <Name xmlns="">A-Kasse skift</Name>
+            <Description xmlns="">UDGÅET: A-Kasse skift</Description>
+            <StartDate xmlns="">2007-02-26T00:00:00</StartDate>
+            <EndDate xmlns="">2009-10-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">26</Identifier>
+            <Name xmlns="">Manglende tjek af jobforslag</Name>
+            <Description xmlns="">Manglende tjek af jobforslag(med nok påmindelser til en direkte afmelding)</Description>
+            <StartDate xmlns="">2007-07-19T00:00:00</StartDate>
+            <EndDate xmlns="">2019-12-06T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">27</Identifier>
+            <Name xmlns="">Manglende reaktion på påmindelse</Name>
+            <Description xmlns="">Manglende reaktion på påmindelse</Description>
+            <StartDate xmlns="">2007-07-19T00:00:00</StartDate>
+            <EndDate xmlns="">2019-12-06T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">28</Identifier>
+            <Name xmlns="">A-Kasse: Dagpengeophør</Name>
+            <Description xmlns="">A-Kasse: Dagpengeophør</Description>
+            <StartDate xmlns="">2007-07-19T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">29</Identifier>
+            <Name xmlns="">A-Kasse: Medlemsafgang</Name>
+            <Description xmlns="">A-Kasse: Medlemsafgang</Description>
+            <StartDate xmlns="">2007-07-19T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">30</Identifier>
+            <Name xmlns="">Sygdom i mindst 21 dage</Name>
+            <Description xmlns="">UDGÅET: Sygdom i mindst 21 dage</Description>
+            <StartDate xmlns="">2007-07-19T00:00:00</StartDate>
+            <EndDate xmlns="">2016-01-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">31</Identifier>
+            <Name xmlns="">Rotationsvikarer</Name>
+            <Description xmlns="">Rotationsvikarer</Description>
+            <StartDate xmlns="">2008-02-20T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">32</Identifier>
+            <Name xmlns="">Manglende henvendelse ved jobnet tilmelding</Name>
+            <Description xmlns="">Manglende henvendelse ved jobnet tilmelding</Description>
+            <StartDate xmlns="">2009-12-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">33</Identifier>
+            <Name xmlns="">Under 18 og uden forældre med forsørgelsespligt</Name>
+            <Description xmlns="">UDGÅET: Under 18 og uden forældre med forsørgelsespligt</Description>
+            <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+            <EndDate xmlns="">2016-01-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">34</Identifier>
+            <Name xmlns="">Kan ikke få førtidspension eller folkepension</Name>
+            <Description xmlns="">UDGÅET: Kan ikke få førtidspension eller folkepension</Description>
+            <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+            <EndDate xmlns="">2016-01-10T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">35</Identifier>
+            <Name xmlns="">Jobcenter: Manglende selvbook</Name>
+            <Description xmlns="">Borger har ikke overholdt frist til at booke møde med jobcenter.</Description>
+            <StartDate xmlns="">2015-10-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">36</Identifier>
+            <Name xmlns="">A-kasse: Manglende selvbook</Name>
+            <Description xmlns="">Borger har ikke overholdt frist til at booke møde i a-kasse.</Description>
+            <StartDate xmlns="">2015-10-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+          <CodeListItem>
+            <Identifier xmlns="">37</Identifier>
+            <Name xmlns="">Stop af bevilling</Name>
+            <Description xmlns="">Ydelsessystemet meddeler, at ydelsen er stoppet</Description>
+            <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+            <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+          </CodeListItem>
+        </CodeListItems>
+      </CodeListDefinitionCollection>
+    </GetAllSimpleCodeListsResponse>
+  </s:Body>
+</s:Envelope>

@@ -1,0 +1,56 @@
+{
+  "mappings": [
+    {
+      "request": {
+        "url": "/PjakTassWCFtService/5/CodeListService.svc",
+        "method": "POST"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/xml"
+        },
+        "bodyFileName": "GetAllSimpleCodeLists.xml"
+      }
+    },
+    {
+      "request": {
+        "url": "/PjakTassWCFtService/5/CodeListService.svc",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/xml"
+        },
+        "bodyFileName": "GetAllSimpleCodeLists.xml"
+      }
+    },
+    {
+      "request": {
+        "urlPattern": ".*",
+        "method": "GET"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": ""
+      }
+    },
+    {
+      "request": {
+        "urlPattern": ".*",
+        "method": "POST"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/xml"
+        },
+        "bodyFileName": "response.xml"
+      }
+    }
+  ]
+}

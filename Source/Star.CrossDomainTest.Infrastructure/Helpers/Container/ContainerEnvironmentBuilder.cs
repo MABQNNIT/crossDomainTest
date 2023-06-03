@@ -461,39 +461,26 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         var configPath = Path.GetFullPath($"./Mappings/{component.Endpoint.ScriptFolder}/{component.Endpoint.ScriptSubFolder}");
         string mappingFile = Path.Combine(configPath, "mappings.json");
 
-        var responseFiles = Directory.GetFiles(configPath).Where(x => !x.Equals(mappingFile)).ToArray();
-
-
-        //string responseFile = Path.Combine(configPath, $"response{component.Endpoint.ResponseExtension}");
         if (!File.Exists(mappingFile))
         {
             throw new FileNotFoundException(mappingFile);
         }
-
-        //if (!File.Exists(responseFile))
-        //{
-        //    throw new FileNotFoundException(responseFile);
-        //}
+        var responseFiles = Directory.GetFiles(configPath).Where(x => !x.Equals(mappingFile)).ToArray();
+        if (responseFiles.Length == 0)
+        {
+            throw new FileNotFoundException("Cannot find any response files");
+        }
 
         //https://hub.docker.com/r/wiremock/wiremock
-        var builder = new ContainerBuilder()
+        var container = new ContainerBuilder()
             .WithNetwork(_network)
             .WithImage("wiremock/wiremock:2.32.0-alpine")
             .WithName(component.Name)
             .WithPortBinding(component.ExternalPort, 8080)
-            .WithExposedPort(component.ExternalPort);
-
-        foreach (var responseFile in responseFiles)
-        {
-            builder = builder.WithBindMount(responseFile, $"/home/wiremock/__files/{Path.GetFileName(responseFile)}", AccessMode.ReadWrite);
-        }
-
-        //.WithExposedPort(8443)
-        //.WithCommand("--https-port", "8443")
-        IContainer container = builder
+            .WithExposedPort(component.ExternalPort)
+            .WithBindMounts(responseFiles)
             .WithWaitStrategy(Wait.ForUnixContainer().UntilPortIsAvailable(8080))
             .WithBindMount(mappingFile, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)
-            //.WithBindMount(responseFile, $"/home/wiremock/__files/response{component.Endpoint.ResponseExtension}", AccessMode.ReadWrite)
             .Build();
         _containers.Add(container);
         return this;

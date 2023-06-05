@@ -11,10 +11,8 @@ public class LssTest
     public async Task TestLss()
     {
         IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
-            //.WithMockServerAmportal("Simple1")
-            //.WithMockServerDawa("Simple1")
             .WithMockServerDfdg("Simple1")
-            //.WithLss()
+            .WithLss()
             .Build();
 
         TestPersonBuilder builder = TestPersonBuilder.Empty();

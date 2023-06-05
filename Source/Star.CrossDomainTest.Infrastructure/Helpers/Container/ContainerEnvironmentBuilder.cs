@@ -300,7 +300,6 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithName(GetNameSeed("lss-webapp.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-
             .WithEnvironment("AppSettings__LoginPath", "/Security/SamlReceiver")
             .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
             .WithEnvironment("ClientCertPassword", Constants.LSSClientCertPassword)
@@ -308,7 +307,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithEnvironment("AppSettings__SamlHost", "amportalt13.startest.dk")
             .WithEnvironment("AppSettings__SamlTarget", "LssDocker")
             //.WithEnvironment("AppSettings__WcfServiceAddress", "serviceT13.startest.dk")
-            .WithEnvironment("AppSettings__WcfServiceAddress", Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
+            .WithEnvironment("AppSettings__WcfServiceAddress", Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpsEndpoint()))
             .WithEnvironment("JobSearch.BaseUrl", "https://jobsearchT13.jobnettest.dk")
             .WithEnvironment("Ydelsesudstilling.BaseUrl", "https://ydelsesudstillingt13.startest.dk")
             .WithEnvironment("Taxonomy.BaseUrl", "https://taxonomyt13.startest.dk")
@@ -477,10 +476,14 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithImage("wiremock/wiremock:2.32.0-alpine")
             .WithName(component.Name)
             .WithPortBinding(component.ExternalPort, 8080)
-            .WithExposedPort(component.ExternalPort)
+            //.WithExposedPort(component.ExternalPort)
             .WithBindMounts(responseFiles)
             .WithWaitStrategy(Wait.ForUnixContainer().UntilPortIsAvailable(8080))
             .WithBindMount(mappingFile, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)
+            .WithExposedPort(8443)
+            .WithPortBinding(8443, 8443)
+            .WithCommand("--https-port", "8443")
+            //.WithCommand("--verbose")
             .Build();
         _containers.Add(container);
         return this;

@@ -36,11 +36,7 @@ namespace Star.CrossDomainTest.Tests
                 GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V2.GetCv());
             }
         }
-
-
-
-
-        //Execute in cmd "dotnet test --filter Test2"
+        
         [Test]
         public async Task Test2()
         {

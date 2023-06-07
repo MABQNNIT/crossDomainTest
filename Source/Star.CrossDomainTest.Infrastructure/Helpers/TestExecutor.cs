@@ -97,23 +97,22 @@ public class TestExecutor : IAsyncDisposable
 
     public JobSearchTestContext InJobSearch()
     {
-        return new JobSearchTestContext(TestPerson, new JobSearchBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder);
+        return new JobSearchTestContext(TestPerson, ServiceProvider.GetRequiredService<JobSearchBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public EksternKommunikationTestContext InEksternKommunikation()
     {
-        return new EksternKommunikationTestContext(TestPerson, new EksternKommunikationBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder);
+        return new EksternKommunikationTestContext(TestPerson, ServiceProvider.GetRequiredService<EksternKommunikationBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public TaxonomyTestContext InTaxonomy()
     {
-        return new TaxonomyTestContext(TestPerson, new TaxonomyBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder);
+        return new TaxonomyTestContext(TestPerson, ServiceProvider.GetRequiredService<TaxonomyBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public EksterneDataTestContext InEksterneData()
     {
-        ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
-        return new EksterneDataTestContext(TestPerson, new EksterneDataBatchJobFacade(correlationIdCollector), ServiceProvider, _containerEnvironmentBuilder);
+        return new EksterneDataTestContext(TestPerson, ServiceProvider.GetRequiredService<EksterneDataBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public WireMockTestContext InCustomMockServer(ILocalEndpoint endpoint)
@@ -125,6 +124,5 @@ public class TestExecutor : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         await SaveContainerLogs(_containerEnvironmentBuilder);
-        //_containerEnvironmentBuilder?.Dispose();
     }
 }

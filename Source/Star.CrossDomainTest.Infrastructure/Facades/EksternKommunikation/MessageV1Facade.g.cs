@@ -19,7 +19,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
         private readonly IEksternKommunikationDefaultDataProvider _defaultDataProvider;
         private readonly IEksternKommunikationEndpointProvider _endpointProvider;
 
-        public MessageV1Facade(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        public MessageV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
         {
             _defaultDataProvider = serviceProvider.GetRequiredService<IEksternKommunikationDefaultDataProvider>();
             _endpointProvider = serviceProvider.GetRequiredService<IEksternKommunikationEndpointProvider>();

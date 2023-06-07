@@ -19,7 +19,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
         private readonly IJobSearchDefaultDataProvider _defaultDataProvider;
         private readonly IJobSearchEndpointProvider _endpointProvider;
 
-        public CvWorkflowV2Facade(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        public CvWorkflowV2Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
         {
             _defaultDataProvider = serviceProvider.GetRequiredService<IJobSearchDefaultDataProvider>();
             _endpointProvider = serviceProvider.GetRequiredService<IJobSearchEndpointProvider>();

@@ -8,7 +8,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
     public partial class EksternKommunikationFacades : IFacades
     {
-        public EksternKommunikationFacades(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        public EksternKommunikationFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             Abonnement = new AbonnementFacades(testPerson, securityContext, serviceProvider);
             Besked = new BeskedFacades(testPerson, securityContext, serviceProvider);

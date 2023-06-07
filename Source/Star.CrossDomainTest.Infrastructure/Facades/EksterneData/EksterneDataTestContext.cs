@@ -16,17 +16,17 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
 
     protected override IContainer? EventReceiverContainer => null;
 
-    public EksterneDataTestContext(ITestPerson testPerson, EksterneDataBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder) 
+    public EksterneDataTestContext(TestPerson testPerson, EksterneDataBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder) 
         : base(testPerson, StarApplication.EksterneData, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
     {
     }
 
-    protected override EksterneDataImpersonatedTestContext Create(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+    protected override EksterneDataImpersonatedTestContext Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
     {
         return new EksterneDataImpersonatedTestContext(new EksterneDataFacades(testPerson, securityContext, serviceProvider));
     }
 
-    public static async Task InsertCprChange(string newCpr, DbHelper dbHelper, ITestPerson person)
+    public static async Task InsertCprChange(string newCpr, DbHelper dbHelper, TestPerson person)
     {
         await dbHelper.Insert("Event.BorgerstamdataOpdateretEvent_v2", new
         {
@@ -66,7 +66,7 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
     }
 
 
-    public static async Task InsertAddresseOpdateretEventData(string streetName, string streetBuildingIdentifier, string postCodeIdentifier, string districtName, DbHelper dbHelper, ITestPerson person)
+    public static async Task InsertAddresseOpdateretEventData(string streetName, string streetBuildingIdentifier, string postCodeIdentifier, string districtName, DbHelper dbHelper, TestPerson person)
     {
         await dbHelper.Insert("Event.BorgerstamdataOpdateretEvent_v2", new
         {

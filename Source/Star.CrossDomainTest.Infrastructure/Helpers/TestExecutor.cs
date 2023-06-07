@@ -3,6 +3,7 @@ using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
+using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
@@ -15,21 +16,24 @@ using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
-using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
-using Star.EksternKommunikation.CrossDomainTest;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 public class TestExecutor : IAsyncDisposable
 {
     private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
-    public ITestPerson TestPerson { get; private set; }
+    public TestPerson TestPerson { get; private set; }
     public IServiceProvider ServiceProvider { get; }
 
     private TestExecutor(IContainerEnvironmentBuilder containerEnvironmentBuilder)
     {
         _containerEnvironmentBuilder = containerEnvironmentBuilder;
         ServiceProvider = BuildServiceProvider();
+    }
+
+    public void SwitchCpr(string civilRegistrationIdentifier)
+    {
+        TestPerson.CivilRegistrationIdentifier = civilRegistrationIdentifier;
     }
 
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)

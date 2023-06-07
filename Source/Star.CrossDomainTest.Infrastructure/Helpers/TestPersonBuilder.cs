@@ -108,7 +108,7 @@ public class TestPersonBuilder
         return this;
     }
 
-    public async Task<ITestPerson> Build(IContainerEnvironmentBuilder builder)
+    public async Task<TestPerson> Build(IContainerEnvironmentBuilder builder)
     {
         string cpr = _cpr ?? new RandomCprGenerator().Generate(_age, cpr => false);
 

@@ -8,14 +8,14 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 public abstract class ServiceFacadeBase<TService>
 {
-    protected ServiceFacadeBase(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+    protected ServiceFacadeBase(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
     {
         TestPerson = testPerson;
         SecurityContext = securityContext;
         ServiceProvider = serviceProvider;
     }
 
-    public ITestPerson TestPerson { get; }
+    public TestPerson TestPerson { get; }
     public ISecurityContext SecurityContext { get; }
     public IServiceProvider ServiceProvider { get; }
 

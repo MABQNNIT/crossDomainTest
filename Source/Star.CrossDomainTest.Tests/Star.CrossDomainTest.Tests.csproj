@@ -24,12 +24,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Mappings\AmPortal\Simple1\mappings.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Update="Mappings\AmPortal\Simple1\response.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Update="Mappings\Dfdg\Simple1\CodeListService_5_ActivityStatusTypeIdentifierCodeList.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

@@ -14,7 +14,6 @@ using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
-using AmPortalMockServerEndpoint = Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint.AmPortalMockServerEndpoint;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
@@ -23,7 +22,6 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
 {
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
     public DockerMockedServer<WebHookMockServerEndpoint>? Webhook { get; private set; }
-    public DockerMockedServer<AmPortalMockServerEndpoint>? AmPortal { get; private set; }
     public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; private set; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; private set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
@@ -417,16 +415,6 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
 
         Dfdg = new DockerMockedServer<DfdgMockServerEndpoint>(GetNameSeed("dfdg"), port, new DfdgMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Dfdg);
-    }
-
-    public IContainerEnvironmentBuilderStep WithMockServerAmportal(string scriptSubFolder)
-    {
-        EnsureOnlyOneInstance(x => x.AmPortal);
-        int port = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
-
-        AmPortal = new DockerMockedServer<AmPortalMockServerEndpoint>(GetNameSeed("amportal"), port, new AmPortalMockServerEndpoint(scriptSubFolder));
-        return WithCustomMockServer(AmPortal);
     }
 
     public IContainerEnvironmentBuilderStep WithMockServerAnkiroSearch(string scriptSubFolder)

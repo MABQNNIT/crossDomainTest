@@ -11,8 +11,6 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.CodeGe
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Star.CrossDomainTest.WebApp", "Star.CrossDomainTest.WebApp\Star.CrossDomainTest.WebApp.csproj", "{9B5E9F32-8551-42DF-AE87-8EC09AC44775}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Star.CrossDomainTest.AmpMock", "Star.CrossDomainTest.AmpMock\Star.CrossDomainTest.AmpMock.csproj", "{ED61AB59-5037-4E2E-A194-192E3508305E}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -35,10 +33,6 @@ Global
 		{9B5E9F32-8551-42DF-AE87-8EC09AC44775}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9B5E9F32-8551-42DF-AE87-8EC09AC44775}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{9B5E9F32-8551-42DF-AE87-8EC09AC44775}.Release|Any CPU.Build.0 = Release|Any CPU
-		{ED61AB59-5037-4E2E-A194-192E3508305E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{ED61AB59-5037-4E2E-A194-192E3508305E}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{ED61AB59-5037-4E2E-A194-192E3508305E}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{ED61AB59-5037-4E2E-A194-192E3508305E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

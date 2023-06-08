@@ -15,7 +15,6 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithLssForSit();
     IContainerEnvironmentBuilderStep WithMockServerWebHook(string scriptSubFolder);
     IContainerEnvironmentBuilderStep WithMockServerDawa(string scriptSubFolder);
-    IContainerEnvironmentBuilderStep WithMockServerAmportal(string scriptSubFolder);
     IContainerEnvironmentBuilderStep WithMockServerDfdg(string scriptSubFolder);
     IContainerEnvironmentBuilderStep WithMockServerAnkiroSearch(string scriptSubFolder);
     IContainerEnvironmentBuilderStep WithMockServerAnkiroManagement(string scriptSubFolder);

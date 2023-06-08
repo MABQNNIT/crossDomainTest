@@ -159,7 +159,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     {
         EksternKommunikation = EksternKommunikation with
         {
-            Database = WithDatabase("starplatform.azurecr.io/eksternkommunikation-db:12", "EksternKommunikation", GetNameSeed("eksternkommunikation-db.star.localhost"))
+            Database = WithDatabase("starplatform.azurecr.io/eksternkommunikation-db:22", "EksternKommunikation", GetNameSeed("eksternkommunikation-db.star.localhost"))
         };
         return this;
     }

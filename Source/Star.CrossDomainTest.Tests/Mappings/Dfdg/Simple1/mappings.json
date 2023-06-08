@@ -762,6 +762,24 @@
         "method": "POST",
         "bodyPatterns": [
           {
+            "contains": "GetRequestUserTypeIdentifierCodeList"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/xml;charset=utf-8"
+        },
+        "bodyFileName": "CodeListService_5_GetRequestUserTypeIdentifierCodeList.xml"
+      }
+    },
+    {
+      "request": {
+        "url": "/PjakTassWCFtService/5/CodeListService.svc",
+        "method": "POST",
+        "bodyPatterns": [
+          {
             "contains": "GetSustenanceHistoryClassificationTypeIdentiferCodeList"
           }
         ]

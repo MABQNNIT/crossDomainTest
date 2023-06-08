@@ -165,6 +165,9 @@
     <None Update="Mappings\Dfdg\Simple1\CodeListService_5_GetYouthEducationCodeTypeIdentifierCodeList.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Mappings\Dfdg\Simple1\CodeListService_5_GetRequestUserTypeIdentifierCodeList.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Mappings\Dfdg\Simple1\CodeListService_5_GetYouthEducationStatusTypeIdentifierCodeList.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

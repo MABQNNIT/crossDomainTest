@@ -1,0 +1,575 @@
+﻿<?xml version="1.0" encoding="utf-16"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetAbsenceTypeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Uddannelse</Name>
+        <Description xmlns="">Uddannelse</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">2</Identifier>
+        <Name xmlns="">Midlertidigt arbejde</Name>
+        <Description xmlns="">Midlertidigt arbejde</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">Borgerligt ombud</Name>
+        <Description xmlns="">Borgerligt ombud</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">4</Identifier>
+        <Name xmlns="">Barsel (max 14 dage)</Name>
+        <Description xmlns="">Barsel (max 14 dage) - fædreorlov/medmødreorlov</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5</Identifier>
+        <Name xmlns="">Hurtig i Gang</Name>
+        <Description xmlns="">Hurtig i Gang</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2010-09-16T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">6</Identifier>
+        <Name xmlns="">Under 18 og uden forældre med forsørgelsespligt</Name>
+        <Description xmlns="">Under 18 og uden forældre med forsørgelsespligt</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">7</Identifier>
+        <Name xmlns="">Kan ikke få førtidspension eller folkepension</Name>
+        <Description xmlns="">Kan ikke få førtidspension eller folkepension</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">8</Identifier>
+        <Name xmlns="">Barsel</Name>
+        <Description xmlns="">Barsel - graviditetsorlov, barselsorlov og forældreorlov</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">9</Identifier>
+        <Name xmlns="">Friperiode</Name>
+        <Description xmlns="">Friperiode</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2012-06-12T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">10</Identifier>
+        <Name xmlns="">Ferie med feriepenge, feriedagpenge m.v.</Name>
+        <Description xmlns="">Ferie med feriepenge, feriedagpenge, ferie for egen regning m.v.</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">11</Identifier>
+        <Name xmlns="">Sygdom - sygemelding</Name>
+        <Description xmlns="">Sygdom - sygemelding</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">12</Identifier>
+        <Name xmlns="">Sygdom og/eller helbred forværres ved arbejde</Name>
+        <Description xmlns="">Sygdom og/eller helbred forværres ved arbejde</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">13</Identifier>
+        <Name xmlns="">Sygdom og/eller helbred forværres ved aktivering</Name>
+        <Description xmlns="">Sygdom og/eller helbred forværres ved aktivering</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">14</Identifier>
+        <Name xmlns="">Sygdom livstruende</Name>
+        <Description xmlns="">Sygdom livstruende</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2012-03-12T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">15</Identifier>
+        <Name xmlns="">Deltidsbeskæftigelse (20 timer eller mere/uge)</Name>
+        <Description xmlns="">Deltidsbeskæftigelse (20 timer eller mere/uge)</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">16</Identifier>
+        <Name xmlns="">Ansættelse inden for 4 uger</Name>
+        <Description xmlns="">Ansættelse inden for 4 uger</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">17</Identifier>
+        <Name xmlns="">Barsel inden for 4 uger</Name>
+        <Description xmlns="">Barsel inden for 4 uger</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">18</Identifier>
+        <Name xmlns="">Fritagelse for rådighed under deltagelse i tilbud</Name>
+        <Description xmlns="">Fritagelse for rådighed under deltagelse i tilbud</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">19</Identifier>
+        <Name xmlns="">Pasning af egne børn</Name>
+        <Description xmlns="">Pasning af egne børn</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">20</Identifier>
+        <Name xmlns="">Pasning af syge m.v</Name>
+        <Description xmlns="">Pasning af syge m.v</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">21</Identifier>
+        <Name xmlns="">Værnepligt</Name>
+        <Description xmlns="">Værnepligt</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">22</Identifier>
+        <Name xmlns="">Særlig øvrige</Name>
+        <Description xmlns="">Særlig øvrige for § 2, nr. 3 &amp; aktivitetsparate kontanthjælpsmodtagere, selvforsørgelses-og hjemrejseydelsesmodtagere eller overgangsydelsesmodtagere omfattet af program efter INL, aktivitetsparate uddannelseshjælpsmodtagere og aktivitetsparate overgangsydelsesmodtagere med uddannelsespålæg</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">23</Identifier>
+        <Name xmlns="">Jobrettet uddannelse (deltid)</Name>
+        <Description xmlns="">Jobrettet uddannelse (deltid)</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">24</Identifier>
+        <Name xmlns="">Jobrettet uddannelse (fuldtid)</Name>
+        <Description xmlns="">Jobrettet uddannelse (fuldtid)</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">25</Identifier>
+        <Name xmlns="">Seniorjob</Name>
+        <Description xmlns="">Seniorjob – uden obligatorisk slutdato</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2014-12-31T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">26</Identifier>
+        <Name xmlns="">Aktivering - Andet</Name>
+        <Description xmlns="">Aktivering - Andet</Description>
+        <StartDate xmlns="">2006-12-06T00:00:00</StartDate>
+        <EndDate xmlns="">2009-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">27</Identifier>
+        <Name xmlns="">Aktivering - Virksomhedspraktik med aktiveringsydelse</Name>
+        <Description xmlns="">Aktivering - Virksomhedspraktik med aktiveringsydelse</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2014-06-27T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">28</Identifier>
+        <Name xmlns="">Aktivering - Uddannelse med aktiveringsydelse</Name>
+        <Description xmlns="">Aktivering - Uddannelse med aktiveringsydelse</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2014-06-27T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">29</Identifier>
+        <Name xmlns="">Aktivering - Uddannelse med dagpenge</Name>
+        <Description xmlns="">Aktivering - Uddannelse med dagpenge</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2014-06-27T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">30</Identifier>
+        <Name xmlns="">Aktivering - Løntilskud</Name>
+        <Description xmlns="">Aktivering - Løntilskud</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2014-06-27T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">31</Identifier>
+        <Name xmlns="">Aktivering - Virksomhedspraktik med dagpenge</Name>
+        <Description xmlns="">Aktivering - Virksomhedspraktik med dagpenge</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2014-06-27T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">32</Identifier>
+        <Name xmlns="">Aktivering - Uddannelse, uden jobplan med dagpenge</Name>
+        <Description xmlns="">Aktivering - Uddannelse, uden jobplan med dagpenge</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2014-06-27T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">33</Identifier>
+        <Name xmlns="">Aktivering - Jobrotation</Name>
+        <Description xmlns="">Aktivering - Jobrotation</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2014-06-27T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">34</Identifier>
+        <Name xmlns="">Aktivering - Virksomhedpraktik, uden jobplan med dagpenge</Name>
+        <Description xmlns="">Aktivering - Virksomhedpraktik, uden jobplan med dagpenge</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2014-06-27T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">35</Identifier>
+        <Name xmlns="">Forhindret i personlig kontakt</Name>
+        <Description xmlns="">Opfølgning uden personlig kontakt</Description>
+        <StartDate xmlns="">2010-09-16T00:00:00</StartDate>
+        <EndDate xmlns="">2012-01-16T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">36</Identifier>
+        <Name xmlns="">Forventes at genoptage arbejdet på fuld tid inden for de første 13 ugers sygefravær</Name>
+        <Description xmlns="">Forventes at genoptage arbejdet på fuld tid inden for de første 13 ugers sygefravær</Description>
+        <StartDate xmlns="">2011-05-09T00:00:00</StartDate>
+        <EndDate xmlns="">2016-02-26T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">37</Identifier>
+        <Name xmlns="">Arbejdet delvist genoptaget</Name>
+        <Description xmlns="">Arbejdet delvist genoptaget</Description>
+        <StartDate xmlns="">2011-05-09T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">38</Identifier>
+        <Name xmlns="">Skal opereres inden for 13 uger</Name>
+        <Description xmlns="">Skal opereres inden for 13 uger</Description>
+        <StartDate xmlns="">2011-05-09T00:00:00</StartDate>
+        <EndDate xmlns="">2016-02-26T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">39</Identifier>
+        <Name xmlns="">Sygdommen forhindrer individuel samtale (Personligt fremmøde)</Name>
+        <Description xmlns="">Sygdommen forhindrer individuel samtale (Personligt fremmøde)</Description>
+        <StartDate xmlns="">2011-05-09T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">40</Identifier>
+        <Name xmlns="">Forventes at vende tilbage på fuld tid inden for 14 dage fra næste kontakt</Name>
+        <Description xmlns="">Forventes at vende tilbage på fuld tid inden for 14 dage fra næste kontakt</Description>
+        <StartDate xmlns="">2011-05-09T00:00:00</StartDate>
+        <EndDate xmlns="">2012-02-06T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">41</Identifier>
+        <Name xmlns="">Opfølgning uden kontakt</Name>
+        <Description xmlns="">Opfølgning uden kontakt</Description>
+        <StartDate xmlns="">2011-05-09T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">42</Identifier>
+        <Name xmlns="">Arbejdsfordeling, vejrlig eller materialemangel</Name>
+        <Description xmlns="">Arbejdsfordeling, vejrlig eller materialemangel</Description>
+        <StartDate xmlns="">2011-09-23T00:00:00</StartDate>
+        <EndDate xmlns="">2018-09-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">43</Identifier>
+        <Name xmlns="">På vej på efterløn/fleksydelse (inden for 6 uger)</Name>
+        <Description xmlns="">På vej på efterløn/fleksydelse (inden for 6 uger)</Description>
+        <StartDate xmlns="">2011-09-23T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">44</Identifier>
+        <Name xmlns="">På vej på pension (inden for 6 uger)</Name>
+        <Description xmlns="">På vej på folkepension, tidlig pension eller seniorpension (inden for 6 uger)</Description>
+        <StartDate xmlns="">2011-09-23T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">45</Identifier>
+        <Name xmlns="">På vej i job (inden for 6 uger)</Name>
+        <Description xmlns="">På vej i ordinært job eller fleksjob (inden for 6 uger)</Description>
+        <StartDate xmlns="">2011-09-23T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">46</Identifier>
+        <Name xmlns="">Barsel inden for 6 uger</Name>
+        <Description xmlns="">Barsel inden for 6 uger</Description>
+        <StartDate xmlns="">2011-09-23T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">47</Identifier>
+        <Name xmlns="">Ferie med ydelse</Name>
+        <Description xmlns="">Ferie med ydelse</Description>
+        <StartDate xmlns="">2012-03-08T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">48</Identifier>
+        <Name xmlns="">Uddannelsespålæg</Name>
+        <Description xmlns="">UDGÅET: Uddannelsespålæg</Description>
+        <StartDate xmlns="">2012-03-08T00:00:00</StartDate>
+        <EndDate xmlns="">2014-12-31T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">49</Identifier>
+        <Name xmlns="">Omfattet af særlig uddannelsesydelse</Name>
+        <Description xmlns="">Omfattet af særlig uddannelsesydelse</Description>
+        <StartDate xmlns="">2012-11-29T00:00:00</StartDate>
+        <EndDate xmlns="">2016-01-11T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">50</Identifier>
+        <Name xmlns="">Deltager i Særlig Tilrettelagt Ungdomsuddannelse (STU)</Name>
+        <Description xmlns="">Deltager i Særlig Tilrettelagt Ungdomsuddannelse (STU)</Description>
+        <StartDate xmlns="">2014-10-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">51</Identifier>
+        <Name xmlns="">Fritagelse for joblog</Name>
+        <Description xmlns="">Fritagelse for pligt til at føre joblog</Description>
+        <StartDate xmlns="">2014-10-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">52</Identifier>
+        <Name xmlns="">Sygdom og/eller helbred forværres ved aktivering. Omfatter ikke mentor</Name>
+        <Description xmlns="">Sygdom og/eller helbred forværres ved aktivering LAB 10-12 (hvor pgl. ikke kan aktiveres pga. sygdom eller hvor der er risiko for, at helbredet forværres ved aktivering)</Description>
+        <StartDate xmlns="">2014-10-01T00:00:00</StartDate>
+        <EndDate xmlns="">2019-12-06T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">53</Identifier>
+        <Name xmlns="">Ophold i udlandet uden ydelse</Name>
+        <Description xmlns="">Ophold i udlandet uden ydelse (sygedagpengemodtagere)</Description>
+        <StartDate xmlns="">2014-10-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">54</Identifier>
+        <Name xmlns="">Omfattet af kontantydelse</Name>
+        <Description xmlns="">Omfattet af kontantydelse</Description>
+        <StartDate xmlns="">2015-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2017-12-09T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">55</Identifier>
+        <Name xmlns="">Forventes at være fuldt raskmeldt inden for 4 uger</Name>
+        <Description xmlns="">Forventes at være fuldt raskmeldt inden for 4 uger og for sygedagpengemodtagere fra beskæftigelse (eller selvstændige) gælder, at de forventes at være på vej tilbage i arbejde</Description>
+        <StartDate xmlns="">2015-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">56</Identifier>
+        <Name xmlns="">Fritaget for pligt til selvbook</Name>
+        <Description xmlns="">Borger har ikke pligt til selv at booke møder med jobcenter</Description>
+        <StartDate xmlns="">2015-06-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">57</Identifier>
+        <Name xmlns="">Frataget ret til selvbook</Name>
+        <Description xmlns="">Borger har ikke ret til selv at booke (eller ombooke) møder med jobcenter</Description>
+        <StartDate xmlns="">2015-06-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">58</Identifier>
+        <Name xmlns="">Omfattet af integrationsydelse</Name>
+        <Description xmlns="">Omfattet af integrationsydelse</Description>
+        <StartDate xmlns="">2015-09-01T00:00:00</StartDate>
+        <EndDate xmlns="">2016-04-03T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">59</Identifier>
+        <Name xmlns="">6 måneders bonus for danskkundskaber</Name>
+        <Description xmlns="">6 måneders bonus for danskkundskaber for personer på selvforsørgelses,-og hjemrejseydelse eller overgangsydelse. Før 11/6 2018 defineret som: Tillæg for danskkundskaber for personer på integrationsydelse</Description>
+        <StartDate xmlns="">2015-09-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">60</Identifier>
+        <Name xmlns="">Dispensation fra danskprøve</Name>
+        <Description xmlns="">Dispensation fra danskprøve for personer på selvforsørgelses,-og hjemrejseydelse eller overgangsydelse</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">61</Identifier>
+        <Name xmlns="">Sygdom og/eller helbred forværres ved aktivering. Omfatter også mentor</Name>
+        <Description xmlns="">Sygdom og/eller helbred forværres ved aktivering LAB 9b-12 (hvor pgl. ikke kan aktiveres pga. sygdom eller hvor der er risiko for, at helbredet forværres ved aktivering inkl. mentor)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2019-12-06T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">62</Identifier>
+        <Name xmlns="">Undtaget 225-timer pga begrænset arbejdsevne</Name>
+        <Description xmlns="">En ægtefælle eller en ugift person, har en så begrænset arbejdsevne, at vedkommende ikke kan opnå beskæftigelse på det ordinære arbejdsmarked.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">63</Identifier>
+        <Name xmlns="">Krav om CV</Name>
+        <Description xmlns="">Borger er fritaget fra krav om CV</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">64</Identifier>
+        <Name xmlns="">Tjek af jobforslag og joblog</Name>
+        <Description xmlns="">Borger er fritaget fra tjek jobforslag og joblog</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2019-12-06T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">65</Identifier>
+        <Name xmlns="">Uden for institutionens åbningstid - manglende pasningsmulighed</Name>
+        <Description xmlns="">Manglende pasningsmulighed uden for institutionens åbningstid – for børn eller andre familiemedlemmer af husstanden, der kræver pleje</Description>
+        <StartDate xmlns="">2016-11-15T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">66</Identifier>
+        <Name xmlns="">Inden for institutionens åbningstid – manglende pasningsmulighed</Name>
+        <Description xmlns="">Manglende pasningsmulighed inden for institutionen åbningstid - for børn eller andre familiemedlemmer af husstanden, der kræver pleje. Medlemmet er dermed ikke dagpengeberettiget.</Description>
+        <StartDate xmlns="">2016-12-20T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">67</Identifier>
+        <Name xmlns="">A-dagpengemodtager modtager hjælp fra kommunen (fx supplerende kontanthjælp)</Name>
+        <Description xmlns="">A-dagpengemodtager modtager kontanthjælp, uddannelseshjælp eller overgangsydelse, herunder evt. under afvikling af sanktion i dagpengesystemet</Description>
+        <StartDate xmlns="">2017-06-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">68</Identifier>
+        <Name xmlns="">Fritaget for danskuddannelse</Name>
+        <Description xmlns="">Kommunalbestyrelsen kan helt eller delvis undlade at tilbyde en udlænding deltagelse i danskuddannelse, hvis den pågældende har tilstrækkelige danskkundskaber, eller ganske særlige grunde taler derfor efter integrationslovens § 21, stk. 2.</Description>
+        <StartDate xmlns="">2017-06-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">69</Identifier>
+        <Name xmlns="">Fritaget for tilbud under program efter Integrationsloven (helt/delvist)</Name>
+        <Description xmlns="">Kommunalbestyrelsen kan helt eller delvis undlade at give en udlænding tilbud, når ganske særlige grunde taler derfor efter integrationslovens § 23, stk. 5.</Description>
+        <StartDate xmlns="">2017-06-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">70</Identifier>
+        <Name xmlns="">Tilladelse efter repatrieringslovens § 6</Name>
+        <Description xmlns="">Deltagelse i praktik, uddannelsesforløb eller rekognosceringsrejse til hjemlandet eller det tidligere opholdsland mhp. at træffe beslutning om repatriering</Description>
+        <StartDate xmlns="">2018-03-15T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">71</Identifier>
+        <Name xmlns="">Arbejdsfordeling op til 6 uger</Name>
+        <Description xmlns="">Arbejdsfordeling fsva. den del, der varer 6 uger eller derunder</Description>
+        <StartDate xmlns="">2018-09-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">72</Identifier>
+        <Name xmlns="">Arbejdsfordeling over 6 uger</Name>
+        <Description xmlns="">Arbejdsfordeling fsva. den del, der varer ud over 6 uger</Description>
+        <StartDate xmlns="">2018-09-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">73</Identifier>
+        <Name xmlns="">Vejrlig eller materialemangel</Name>
+        <Description xmlns="">Vejrlig eller materialemangel</Description>
+        <StartDate xmlns="">2018-09-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">74</Identifier>
+        <Name xmlns="">Uddannelse under pulje til uddannelsesløft</Name>
+        <Description xmlns="">Uddannelse under pulje til uddannelsesløft</Description>
+        <StartDate xmlns="">2018-09-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">75</Identifier>
+        <Name xmlns="">Kontaktforløb er hos a-kassen</Name>
+        <Description xmlns="">Borgers kontaktforløb varetages af a-kassen</Description>
+        <StartDate xmlns="">2018-09-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">76</Identifier>
+        <Name xmlns="">Dom til anbringelse, forvaring eller behandling</Name>
+        <Description xmlns="">Personer, som fritages for kontaktforløb, selv om de får en ydelse, mens de har dom til anbringelse, forvaring eller behandling, som normalt medfører krav om kontaktforløb, jf. BAB kap. 7</Description>
+        <StartDate xmlns="">2019-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">77</Identifier>
+        <Name xmlns="">På vej på erhvervsuddannelse eller anden erhvervsrettet uddannelse (inden for 6 uger)</Name>
+        <Description xmlns="">På vej på erhvervsuddannelse efter lov om erhvervsuddannelser eller en anden erhvervsrettet uddannelse (inden for 6 uger)</Description>
+        <StartDate xmlns="">2020-10-15T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">78</Identifier>
+        <Name xmlns="">Arbejdsfordeling - ny midlertidig ordning. COVID-19</Name>
+        <Description xmlns="">Arbejdsfordeling - ny midlertidig ordning. Relateret til COVID-19 regler om arbejdsfordeling</Description>
+        <StartDate xmlns="">2020-11-27T00:00:00</StartDate>
+        <EndDate xmlns="">2022-09-16T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">79</Identifier>
+        <Name xmlns="">Sorgorlov</Name>
+        <Description xmlns="">Sorgorlov i op til 26 uger til forældre, der mister et barn under 18 år</Description>
+        <StartDate xmlns="">2021-02-08T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">80</Identifier>
+        <Name xmlns="">Fritaget for rådighed under uddannelsestilbud - minkerhverv eller følgeerhverv</Name>
+        <Description xmlns="">Fritagelse for rådighed under uddannelsestilbud inden for puljen for personer, der har arbejdet i minkerhvervet eller følgeerhverv</Description>
+        <StartDate xmlns="">2021-02-08T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">81</Identifier>
+        <Name xmlns="">Jobsøgning (ansættelsessamtale) i udlandet</Name>
+        <Description xmlns="">Jobsøgning(ansættelsessamtale) i udlandet</Description>
+        <StartDate xmlns="">2022-01-12T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </GetAbsenceTypeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

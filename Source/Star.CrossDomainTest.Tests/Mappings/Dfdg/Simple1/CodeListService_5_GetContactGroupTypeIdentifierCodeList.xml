@@ -1,0 +1,204 @@
+﻿<?xml version="1.0" encoding="utf-16"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetContactGroupTypeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Dagpengemodtager</Name>
+        <Description xmlns="">LAB § 6, nr. 1: Personer, som modtager dagpenge efter lov om arbejdsløshedsforsikring m.v.</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">2</Identifier>
+        <Name xmlns="">Kontanthjælpsmodtager</Name>
+        <Description xmlns="">LAB § 6, nr. 2 og 3: Personer, som modtager kontanthjælp efter lov om aktiv socialpolitik, og som ikke er omfattet af introduktionsprogrammet efter integrationsloven.</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">Kontanthjælpsmodtager omfattet af integrationsprogrammet</Name>
+        <Description xmlns="">Kontanthjælpsmodtagere omfattet af integrationsprogrammet efter integrationsloven § 16, stk. 2. Udgået pr. 1. juli 2016 – der må ikke ske nyregistreringer af denne kontaktgruppe.</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2018-08-10T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">4</Identifier>
+        <Name xmlns="">Revalidering</Name>
+        <Description xmlns="">LAB § 6, nr. 10: Personer i revalideringsforløb efter LAB kapitel 21, bortset fra personer i forrevalidering.</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5</Identifier>
+        <Name xmlns="">For-revalidering</Name>
+        <Description xmlns="">LAB § 6, nr. 10: Personer med begrænsninger i arbejdsevnen, som er omfattet af kapitel 6 i lov om aktiv socialpolitik, og som deltager i et forrevalideringsforløb.</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">6</Identifier>
+        <Name xmlns="">Sygedagpengemodtager</Name>
+        <Description xmlns="">Gl. LAB § 2, nr. 5 Personer, der modtager dagpenge under sygdom efter lov om sygedagpenge, og som er blevet sygedagpengemodtagere før 5. januar 2015. Udgået pr. 5. januar 2015 – der må ikke ske nyregistreringer af denne kontaktgruppe.</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2015-01-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">7</Identifier>
+        <Name xmlns="">Fleksjobvisiteret (ledig)</Name>
+        <Description xmlns="">Personer omfattet af lov om en aktiv beskæftigelsesindsats § 6, nr. 9, og som modtager ledighedsydelse.</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">8</Identifier>
+        <Name xmlns="">Uden ydelse</Name>
+        <Description xmlns="">Personer der ikke modtager ydelse, herunder personer der er tilmeldt uden at modtage ydelse</Description>
+        <StartDate xmlns="">2009-09-28T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">10</Identifier>
+        <Name xmlns="">Fleksjobansat</Name>
+        <Description xmlns="">Personer omfattet af lov om en aktiv beskæftigelsesindsats § 6, nr. 9, og som efter gammel eller ny ordning er ansat i et fleksjob eller modtager støtte efter lov om en aktiv beskæftigelsesindsats § 126.</Description>
+        <StartDate xmlns="">2012-11-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">11</Identifier>
+        <Name xmlns="">Ressourceforløb</Name>
+        <Description xmlns="">LAB § 6, nr. 8: Personer i ressourceforløb efter LAB kapitel 19.</Description>
+        <StartDate xmlns="">2012-11-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">12</Identifier>
+        <Name xmlns="">Modtager af uddannelseshjælp</Name>
+        <Description xmlns="">LAB § 6, nr. 4 og 5: Personer, som modtager uddannelseshjælp eller overgangsydelse efter lov om aktiv socialpolitik, og som ikke er omfattet af introduktionsprogrammet efter integrationsloven.</Description>
+        <StartDate xmlns="">2013-06-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">13</Identifier>
+        <Name xmlns="">Jobafklaring</Name>
+        <Description xmlns="">LAB § 6, nr. 7: Personer i jobafklaringsforløb efter kapitel 18 og som modtager ressourceforløbsydelse efter kapitel 6 b i lov om aktiv socialpolitik, herunder personer, der ikke får udbetalt ressourceforløbsydelsen under jobafklaringsforløb på grund af fradrag for indtægter.</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">14</Identifier>
+        <Name xmlns="">Førtidspensionister</Name>
+        <Description xmlns="">LAB § 6, nr. 11: Personer, der modtager førtidspension efter lov om social pension eller efter lov om højeste, mellemste, forhøjet almindelig og almindelig førtidspension m.v.</Description>
+        <StartDate xmlns="">2014-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">15</Identifier>
+        <Name xmlns="">Kompensation til handicappede i beskæftigelse</Name>
+        <Description xmlns="">Personer med handicap, jf. lov om kompensation til handicappede i erhverv m.v., der har gennemført en uddannelse af mindst 18 måneders varighed, som kan berettige til optagelse i en arbejdsløshedskasse, og som ikke har opnået ansættelse efter op til 2 år efter uddannelsens afslutning, og som mangler erhvervserfaring inden for det arbejdsområde, som uddannelsen kvalificerer til. Personer, der ansættes på fuld tid og ikke samtidig modtager fx supplerende dagpenge eller kontanthjælp.</Description>
+        <StartDate xmlns="">2014-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">16</Identifier>
+        <Name xmlns="">Unge u. 18</Name>
+        <Description xmlns="">LAB § 6, nr. 13: Unge under 18 år med behov for en uddannelses- og beskæftigelses­fremmende indsats.</Description>
+        <StartDate xmlns="">2014-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">17</Identifier>
+        <Name xmlns="">Selvforsørgede, ikke i beskæftigelse</Name>
+        <Description xmlns="">LAB § 6, nr. 12: Personer, der ikke er i beskæftigelse og ikke opfylder betingelserne for at modtage offentlig hjælp til forsørgelse, herunder dagpenge efter A-loven, forsørgelsesydelser efter LAS eller SU efter SU-loven, samt personer, der ikke kan få tilbud efter INL. Kontaktgruppen omfatter også personer, der efter afsluttet selvforsørgelses- og hjemrejseprogram eller introduktionsprogram fortsat har ret til danskuddannelse, jf. INL § 16, stk. 10.</Description>
+        <StartDate xmlns="">2014-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">18</Identifier>
+        <Name xmlns="">Selvforsørgende udlændinge omfattet af program efter INL</Name>
+        <Description xmlns="">Selvforsørgende flygtninge og familiesammenførte udlændinge (integrationslovens § 2, stk. 2-4) omfattet af selvforsørgelses- og hjemrejseprogrammet eller introduktionsprogrammet, der ikke modtager selvforsørgelses- og hjemrejseydelse eller overgangsydelse og ikke er i beskæftigelse, jf. integrationslovens § 16, stk. 4, jf. § 23, stk. 6). Kontaktgruppen omfatter også SU-modtagere eller personer som forsørges af andre eller sig selv fx pga. formue.</Description>
+        <StartDate xmlns="">2014-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">19</Identifier>
+        <Name xmlns="">Indvandrere omfattet af introduktionsforløbet</Name>
+        <Description xmlns="">Indvandrere (integrationslovens § 2, stk. 6) omfattet af introduktionsforløbet (integrationslovens § 24 c)</Description>
+        <StartDate xmlns="">2014-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">20</Identifier>
+        <Name xmlns="">Beskæftigede</Name>
+        <Description xmlns="">Beskæftigede, der modtager indsats efter LAB § 161, kap. 25 eller 28 eller modtager personlig assistance efter lov om kompensation til handicappede i erhverv samt beskæftigede flygtninge og familiesammenførte udlændinge (pligt til danskuddannelse efter integrationslovens § 16, stk. 4, jf. § 21 eller § 16, stk. 7).</Description>
+        <StartDate xmlns="">2009-09-28T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">21</Identifier>
+        <Name xmlns="">Voksenelever</Name>
+        <Description xmlns="">Personer, der har uddannelsesaftale, efter LAB kap. 23.</Description>
+        <StartDate xmlns="">2014-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">22</Identifier>
+        <Name xmlns="">Jobrotation</Name>
+        <Description xmlns="">Personer, der er ansat som jobrotationsvikar, efter LAB kap. 22.</Description>
+        <StartDate xmlns="">2014-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">23</Identifier>
+        <Name xmlns="">Seniorjob</Name>
+        <Description xmlns="">Personer, der er ansat i seniorjob efter lov om seniorjob.</Description>
+        <StartDate xmlns="">2014-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">24</Identifier>
+        <Name xmlns="">Sygedagpengemodtager fra beskæftigelse</Name>
+        <Description xmlns="">LAB § 6, nr. 6: Personer (fra beskæftigelse), der modtager dagpenge under sygdom efter lov om sygedagpenge.</Description>
+        <StartDate xmlns="">2014-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">25</Identifier>
+        <Name xmlns="">Sygedagpengemodtager fra ledighed</Name>
+        <Description xmlns="">LAB § 6, nr. 6: Personer (fra ledighed), der modtager dagpenge under sygdom efter lov om sygedagpenge.</Description>
+        <StartDate xmlns="">2014-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">26</Identifier>
+        <Name xmlns="">Overgangsydelsesmodtager efter LAB</Name>
+        <Description xmlns="">LAB § 6, nr. 2 og 3: Personer, der modtager overgangsydelse efter lov om aktiv socialpolitik som jobparat eller som aktivitetsparat, og som ikke er omfattet af introduktionsprogrammet efter integrationsloven.</Description>
+        <StartDate xmlns="">2015-11-15T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">27</Identifier>
+        <Name xmlns="">Selvforsørgelses- og hjemrejseydelsesmodtager efter INL</Name>
+        <Description xmlns="">Integrationslovens § 2, stk. 2 (flygtninge) samt § 2, stk. 3 (familiesammenførte udlændinge til en flygtning) omfattet af selvforsørgelses- og hjemsendelsesprogrammet efter integrationsloven § 16, stk. 1.</Description>
+        <StartDate xmlns="">2015-11-15T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">28</Identifier>
+        <Name xmlns="">Uddannelsespålæg - Overgangsydelsesmodtager efter LAB </Name>
+        <Description xmlns="">LAB § 6, nr. 4: Personer, der modtager overgangsydelse efter lov om aktiv socialpolitik som er åbenlyst uddannelsesparat, som øvrig uddannelsesparat eller som aktivitetsparat.</Description>
+        <StartDate xmlns="">2015-11-15T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">29</Identifier>
+        <Name xmlns="">Overgangsydelsesmodtager efter INL</Name>
+        <Description xmlns="">Integrationslovens § 2, stk. 4 (andre familiesammenførte udlændinge omfattet af introduktionsprogrammet efter integrationsloven § 16, stk. 2.)</Description>
+        <StartDate xmlns="">2019-07-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </GetContactGroupTypeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

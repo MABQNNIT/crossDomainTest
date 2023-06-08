@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-16"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body>
+    <GetPersonNemSMSSubscriptionResponse xmlns="http://service.bm.dk/pjaktass/1/PersonCommunicationStatusService" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+      <PersonNemSMSSubscriptionInfo>
+        <PersonSubscribed>false</PersonSubscribed>
+      </PersonNemSMSSubscriptionInfo>
+    </GetPersonNemSMSSubscriptionResponse>
+  </s:Body>
+</s:Envelope>

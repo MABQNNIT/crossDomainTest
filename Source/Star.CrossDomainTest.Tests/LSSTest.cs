@@ -12,7 +12,7 @@ public class LssTest
     {
         IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
             .WithMockServerDfdg("Simple1")
-            .WithLss()
+            //.WithLss()
             .Build();
 
         TestPersonBuilder builder = TestPersonBuilder.Empty();

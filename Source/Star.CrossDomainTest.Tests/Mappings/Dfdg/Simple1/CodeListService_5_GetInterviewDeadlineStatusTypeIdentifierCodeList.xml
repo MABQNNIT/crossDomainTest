@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-16"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetInterviewDeadlineStatusTypeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Aktiv frist</Name>
+        <Description xmlns="">Frist for afholdelse af samtale er oprettet men endnu ikke nået. Møde ikke booket</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">2</Identifier>
+        <Name xmlns="">Indfriet frist</Name>
+        <Description xmlns="">Der er booket en samtale af den rigtige type inden for fristen</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">Overskredet frist</Name>
+        <Description xmlns="">Borger har ikke booket et møde til afholdelse inden for fristen</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">4</Identifier>
+        <Name xmlns="">Administrativt lukket frist</Name>
+        <Description xmlns="">Frist for selvbook af samtale er blevet lukket administrativt af jobcenter</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5</Identifier>
+        <Name xmlns="">Indfriet afholdt frist</Name>
+        <Description xmlns="">Fristen er indfriet, og mødedato er nået, men der er ikke registreret samtale</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">6</Identifier>
+        <Name xmlns="">Ikke aktiveret frist</Name>
+        <Description xmlns="">Frist som ikke er aktiveret endnu, idet aktiveringsdato ikke er nået.</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </GetInterviewDeadlineStatusTypeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

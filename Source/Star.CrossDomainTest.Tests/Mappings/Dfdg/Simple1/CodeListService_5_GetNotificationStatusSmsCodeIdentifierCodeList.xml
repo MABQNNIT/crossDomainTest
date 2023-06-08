@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="utf-16"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetNotificationStatusSmsCodeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Leveret modtager</Name>
+        <Description xmlns="">SMS er leveret til modtager</Description>
+        <StartDate xmlns="">2010-12-03T00:00:00</StartDate>
+        <EndDate xmlns="">2018-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">2</Identifier>
+        <Name xmlns="">Leveret netværksop.</Name>
+        <Description xmlns="">SMS er leveret til netværksoperatør, men status er ikke modtaget</Description>
+        <StartDate xmlns="">2010-12-03T00:00:00</StartDate>
+        <EndDate xmlns="">2018-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">Fejlet</Name>
+        <Description xmlns="">Der er sket en fejl</Description>
+        <StartDate xmlns="">2010-12-03T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">4</Identifier>
+        <Name xmlns="">Timeout</Name>
+        <Description xmlns="">SMS er ikke leveret grundet timeout</Description>
+        <StartDate xmlns="">2010-12-03T00:00:00</StartDate>
+        <EndDate xmlns="">2018-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5</Identifier>
+        <Name xmlns="">Ikke sendt</Name>
+        <Description xmlns="">SMS er ikke sendt</Description>
+        <StartDate xmlns="">2010-12-03T00:00:00</StartDate>
+        <EndDate xmlns="">2018-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">6</Identifier>
+        <Name xmlns="">Leverandør utilstr. midler</Name>
+        <Description xmlns="">Leverandør har utilstrækkelige midler</Description>
+        <StartDate xmlns="">2010-12-03T00:00:00</StartDate>
+        <EndDate xmlns="">2018-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">7</Identifier>
+        <Name xmlns="">Modtager sortlistet</Name>
+        <Description xmlns="">Modtager er sortlistet</Description>
+        <StartDate xmlns="">2010-12-03T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">8</Identifier>
+        <Name xmlns="">Modtager ukendt</Name>
+        <Description xmlns="">Modtager er ukendt</Description>
+        <StartDate xmlns="">2010-12-03T00:00:00</StartDate>
+        <EndDate xmlns="">2018-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">9</Identifier>
+        <Name xmlns="">Ukendt udbyderfejl</Name>
+        <Description xmlns="">Ukendt udbyderfejl</Description>
+        <StartDate xmlns="">2010-12-03T00:00:00</StartDate>
+        <EndDate xmlns="">2018-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">10</Identifier>
+        <Name xmlns="">SMS kan ikke leveres</Name>
+        <Description xmlns="">SMS kan ikke leveres. Dette skyldes typisk fejl i binær SMS</Description>
+        <StartDate xmlns="">2010-12-03T00:00:00</StartDate>
+        <EndDate xmlns="">2018-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">11</Identifier>
+        <Name xmlns="">Oprettet</Name>
+        <Description xmlns="">SMS er oprettet i AMP og afventer afsendelse</Description>
+        <StartDate xmlns="">2010-12-17T00:00:00</StartDate>
+        <EndDate xmlns="">2022-11-25T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">12</Identifier>
+        <Name xmlns="">Fjernet</Name>
+        <Description xmlns="">SMS er fjernet</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2022-11-25T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">13</Identifier>
+        <Name xmlns="">Sendt</Name>
+        <Description xmlns="">SMS er sendt til sms-udbyder</Description>
+        <StartDate xmlns="">2018-07-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">14</Identifier>
+        <Name xmlns="">Modtager ej tilmeldt NemSMS</Name>
+        <Description xmlns="">Modtager ej tilmeldt NemSMS</Description>
+        <StartDate xmlns="">2020-03-13T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </GetNotificationStatusSmsCodeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

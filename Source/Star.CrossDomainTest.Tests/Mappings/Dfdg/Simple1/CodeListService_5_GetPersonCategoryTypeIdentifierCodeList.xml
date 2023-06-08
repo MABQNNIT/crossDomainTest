@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="utf-16"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetPersonCategoryTypeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Jobklar</Name>
+        <Description xmlns="">Borgere, der vurderes arbejdsmarkedsparate</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2019-12-06T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">2</Identifier>
+        <Name xmlns="">Indsatsklar</Name>
+        <Description xmlns="">Borgere, der vurderes som ikke-arbejdsmarkedsparate, men er indsatsklare</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2019-12-06T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">Midlertidigt passiv</Name>
+        <Description xmlns="">Borgere, der vurderes som ikke-arbejdsmarkedsparate og vurderes som midlertidigt passiv for arbejdsmarkedet</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2019-12-06T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">4</Identifier>
+        <Name xmlns="">Jobparat</Name>
+        <Description xmlns="">Jobparat</Description>
+        <StartDate xmlns="">2013-06-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5</Identifier>
+        <Name xmlns="">Aktivitetsparat</Name>
+        <Description xmlns="">Aktivitetsparat</Description>
+        <StartDate xmlns="">2013-06-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">6</Identifier>
+        <Name xmlns="">Åbenlyst uddannelsesparat</Name>
+        <Description xmlns="">Åbenlyst uddannelsesparat</Description>
+        <StartDate xmlns="">2013-06-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">7</Identifier>
+        <Name xmlns="">Uddannelsesparat</Name>
+        <Description xmlns="">Uddannelsesparat</Description>
+        <StartDate xmlns="">2013-06-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">8</Identifier>
+        <Name xmlns="">Ikke visiteret</Name>
+        <Description xmlns="">Kan kun sættes systemmæssigt - aldrig af en sagsbehandler</Description>
+        <StartDate xmlns="">2013-06-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">9</Identifier>
+        <Name xmlns="">Visitationskategori 1</Name>
+        <Description xmlns="">Sager, hvor der er en dato for forventet fuld raskmelding, som ligger inden for 8 uger</Description>
+        <StartDate xmlns="">2014-08-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">10</Identifier>
+        <Name xmlns="">Visitationskategori 2</Name>
+        <Description xmlns="">Sager, hvor en fuld raskmelding forventes at ske senere end 8 uger regnet fra første fraværsdag</Description>
+        <StartDate xmlns="">2014-08-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">11</Identifier>
+        <Name xmlns="">Visitationskategori 3</Name>
+        <Description xmlns="">Sager, hvor der er risiko for et langvarigt forløb, og hvor der er behov for at iværksætte en tværfaglig indsats</Description>
+        <StartDate xmlns="">2014-08-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">12</Identifier>
+        <Name xmlns="">Sygedagpengekategorisering 1</Name>
+        <Description xmlns="">Sager hvor tilbagevenden til arbejdsmarkedet er umiddelbart forestående (kategori 1)</Description>
+        <StartDate xmlns="">2009-10-01T00:00:00</StartDate>
+        <EndDate xmlns="">2014-12-31T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">13</Identifier>
+        <Name xmlns="">Sygedagpengekategorisering 2</Name>
+        <Description xmlns="">Sager med risiko for langvarigt sygdomsforløb eller risiko, hvad angår arbejdsevnen (kategori 2)</Description>
+        <StartDate xmlns="">2009-10-01T00:00:00</StartDate>
+        <EndDate xmlns="">2014-12-31T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">14</Identifier>
+        <Name xmlns="">Sygedagpengekategorisering 3</Name>
+        <Description xmlns="">Sager hvor lidelsen eller sygdommen medfører et længerevarende sygdomsforløb (kategori 3)</Description>
+        <StartDate xmlns="">2009-10-01T00:00:00</StartDate>
+        <EndDate xmlns="">2014-12-31T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">15</Identifier>
+        <Name xmlns="">Jobafklaring</Name>
+        <Description xmlns="">Sager hvor samtalen er registreret under jobafklaring</Description>
+        <StartDate xmlns="">2014-08-01T00:00:00</StartDate>
+        <EndDate xmlns="">2014-12-31T00:00:00</EndDate>
+      </CodeListItem>
+    </GetPersonCategoryTypeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

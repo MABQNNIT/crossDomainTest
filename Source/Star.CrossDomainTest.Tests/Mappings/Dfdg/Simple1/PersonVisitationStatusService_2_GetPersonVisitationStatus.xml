@@ -1,0 +1,60 @@
+﻿<?xml version="1.0" encoding="utf-16"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body>
+    <GetPersonVisitationStatusResponse xmlns="http://service.bm.dk/pjaktass/2/PersonVisitationStatusService" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+      <PersonExemptInfo>
+        <PersonExempts xmlns:a="http://service.bm.dk/pjaktass/2018/11/20/PersonExemptTypeIdentifierCodeList/">
+          <a:PersonExemptTypeIdentifierType>
+            <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">1</CodeListItemIdentifier>
+          </a:PersonExemptTypeIdentifierType>
+          <a:PersonExemptTypeIdentifierType>
+            <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">2</CodeListItemIdentifier>
+          </a:PersonExemptTypeIdentifierType>
+        </PersonExempts>
+      </PersonExemptInfo>
+      <ContactGroupInfo>
+        <ContactGroup>
+          <ContactGroupIdentifier>7c88d271-80a6-4d14-a713-ebbee213df95</ContactGroupIdentifier>
+          <ContactGroupTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+            <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">8</CodeListItemIdentifier>
+          </ContactGroupTypeIdentifier>
+          <ContactGroupStartDateTime>2007-09-20T11:11:57</ContactGroupStartDateTime>
+          <ContactGroupEndDateTime i:nil="true" />
+          <ContactGroupEventDateTime>2007-09-20T11:11:57</ContactGroupEventDateTime>
+        </ContactGroup>
+      </ContactGroupInfo>
+      <PersonCategoryInfo>
+        <PersonCategory>
+          <PersonCategoryIdentifier>e82d820b-93ba-46cb-bcca-7b157a694eff</PersonCategoryIdentifier>
+          <PersonCategoryTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+          <IncidentDateTime>2019-12-07T11:52:51.763</IncidentDateTime>
+        </PersonCategory>
+      </PersonCategoryInfo>
+      <AbsenceInfo>
+        <AbsenceCollection />
+      </AbsenceInfo>
+      <EnrollmentInfo>
+        <Enrollment>
+          <EnrollmentIdentifier>d1830a02-e4e4-4981-903a-0b1937d16d07</EnrollmentIdentifier>
+          <EnrollmentDateTime>2007-09-20T11:11:57</EnrollmentDateTime>
+          <ClientCategoryTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+            <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">3</CodeListItemIdentifier>
+          </ClientCategoryTypeIdentifier>
+          <CurrentUnemploymentStatusTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+            <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">1</CodeListItemIdentifier>
+          </CurrentUnemploymentStatusTypeIdentifier>
+          <RemovalDateTime i:nil="true" />
+          <RemovalCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+          <SelfServiceEnrollment>false</SelfServiceEnrollment>
+        </Enrollment>
+      </EnrollmentInfo>
+      <ActivitySupplementInfo>
+        <ActivitySupplement i:nil="true" />
+      </ActivitySupplementInfo>
+      <SocialAidInfo>
+        <SocialAid i:nil="true" />
+      </SocialAidInfo>
+    </GetPersonVisitationStatusResponse>
+  </s:Body>
+</s:Envelope>

@@ -1,0 +1,238 @@
+﻿<?xml version="1.0" encoding="utf-16"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body>
+    <PersonAdvancedSearchResponse xmlns="http://service.bm.dk/pjaktass/3/PersonAdvancedSearchService" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+      <PersonAdvancedSearchDataType>
+        <JobCenterCode>73001</JobCenterCode>
+        <Enrollment>true</Enrollment>
+        <ContactGroup>0</ContactGroup>
+        <ClientCategory>3</ClientCategory>
+        <PersonCategory>0</PersonCategory>
+        <HasNotAbsence>true</HasNotAbsence>
+        <AbsenceTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+        <UnemploymentFund>0</UnemploymentFund>
+        <Insured>false</Insured>
+        <AgeFromDate i:nil="true" />
+        <AgeToDate i:nil="true" />
+        <HasNotAbsenceSince i:nil="true" />
+        <EnrollmentPriorTo i:nil="true" />
+        <ContactGroupPriorTo i:nil="true" />
+        <HasCv>false</HasCv>
+        <HasIntegrationContract i:nil="true" />
+        <HasBenefitsGrading i:nil="true" />
+        <SelfBookingStatus i:nil="true" />
+        <PersonCivilRegistrationIdentifier>0207732729</PersonCivilRegistrationIdentifier>
+        <CvCustomerIdentifier i:nil="true" />
+        <Absence>0</Absence>
+      </PersonAdvancedSearchDataType>
+      <PersonAdvancedSearchDataType>
+        <JobCenterCode>46101</JobCenterCode>
+        <Enrollment>true</Enrollment>
+        <ContactGroup>0</ContactGroup>
+        <ClientCategory>3</ClientCategory>
+        <PersonCategory>0</PersonCategory>
+        <HasNotAbsence>true</HasNotAbsence>
+        <AbsenceTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+        <UnemploymentFund>0</UnemploymentFund>
+        <Insured>false</Insured>
+        <AgeFromDate i:nil="true" />
+        <AgeToDate i:nil="true" />
+        <HasNotAbsenceSince i:nil="true" />
+        <EnrollmentPriorTo i:nil="true" />
+        <ContactGroupPriorTo i:nil="true" />
+        <HasCv>true</HasCv>
+        <HasIntegrationContract i:nil="true" />
+        <HasBenefitsGrading i:nil="true" />
+        <SelfBookingStatus i:nil="true" />
+        <PersonCivilRegistrationIdentifier>0104552501</PersonCivilRegistrationIdentifier>
+        <CvCustomerIdentifier>70212926</CvCustomerIdentifier>
+        <Absence>0</Absence>
+      </PersonAdvancedSearchDataType>
+      <PersonAdvancedSearchDataType>
+        <JobCenterCode>40001</JobCenterCode>
+        <Enrollment>true</Enrollment>
+        <ContactGroup>0</ContactGroup>
+        <ClientCategory>3</ClientCategory>
+        <PersonCategory>0</PersonCategory>
+        <HasNotAbsence>true</HasNotAbsence>
+        <AbsenceTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+        <UnemploymentFund>0</UnemploymentFund>
+        <Insured>false</Insured>
+        <AgeFromDate i:nil="true" />
+        <AgeToDate i:nil="true" />
+        <HasNotAbsenceSince i:nil="true" />
+        <EnrollmentPriorTo i:nil="true" />
+        <ContactGroupPriorTo i:nil="true" />
+        <HasCv>false</HasCv>
+        <HasIntegrationContract i:nil="true" />
+        <HasBenefitsGrading i:nil="true" />
+        <SelfBookingStatus i:nil="true" />
+        <PersonCivilRegistrationIdentifier>0512610978</PersonCivilRegistrationIdentifier>
+        <CvCustomerIdentifier i:nil="true" />
+        <Absence>0</Absence>
+      </PersonAdvancedSearchDataType>
+      <PersonAdvancedSearchDataType>
+        <JobCenterCode>17301</JobCenterCode>
+        <Enrollment>true</Enrollment>
+        <ContactGroup>0</ContactGroup>
+        <ClientCategory>3</ClientCategory>
+        <PersonCategory>0</PersonCategory>
+        <HasNotAbsence>true</HasNotAbsence>
+        <AbsenceTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+        <UnemploymentFund>0</UnemploymentFund>
+        <Insured>false</Insured>
+        <AgeFromDate i:nil="true" />
+        <AgeToDate i:nil="true" />
+        <HasNotAbsenceSince i:nil="true" />
+        <EnrollmentPriorTo i:nil="true" />
+        <ContactGroupPriorTo i:nil="true" />
+        <HasCv>true</HasCv>
+        <HasIntegrationContract i:nil="true" />
+        <HasBenefitsGrading i:nil="true" />
+        <SelfBookingStatus i:nil="true" />
+        <PersonCivilRegistrationIdentifier>1001600601</PersonCivilRegistrationIdentifier>
+        <CvCustomerIdentifier>70588997</CvCustomerIdentifier>
+        <Absence>0</Absence>
+      </PersonAdvancedSearchDataType>
+      <PersonAdvancedSearchDataType>
+        <JobCenterCode>86001</JobCenterCode>
+        <Enrollment>true</Enrollment>
+        <ContactGroup>0</ContactGroup>
+        <ClientCategory>3</ClientCategory>
+        <PersonCategory>0</PersonCategory>
+        <HasNotAbsence>true</HasNotAbsence>
+        <AbsenceTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+        <UnemploymentFund>0</UnemploymentFund>
+        <Insured>false</Insured>
+        <AgeFromDate i:nil="true" />
+        <AgeToDate i:nil="true" />
+        <HasNotAbsenceSince i:nil="true" />
+        <EnrollmentPriorTo i:nil="true" />
+        <ContactGroupPriorTo i:nil="true" />
+        <HasCv>true</HasCv>
+        <HasIntegrationContract i:nil="true" />
+        <HasBenefitsGrading i:nil="true" />
+        <SelfBookingStatus i:nil="true" />
+        <PersonCivilRegistrationIdentifier>0804661786</PersonCivilRegistrationIdentifier>
+        <CvCustomerIdentifier>70380041</CvCustomerIdentifier>
+        <Absence>0</Absence>
+      </PersonAdvancedSearchDataType>
+      <PersonAdvancedSearchDataType>
+        <JobCenterCode>10139</JobCenterCode>
+        <Enrollment>true</Enrollment>
+        <ContactGroup>0</ContactGroup>
+        <ClientCategory>3</ClientCategory>
+        <PersonCategory>0</PersonCategory>
+        <HasNotAbsence>true</HasNotAbsence>
+        <AbsenceTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+        <UnemploymentFund>0</UnemploymentFund>
+        <Insured>false</Insured>
+        <AgeFromDate i:nil="true" />
+        <AgeToDate i:nil="true" />
+        <HasNotAbsenceSince i:nil="true" />
+        <EnrollmentPriorTo i:nil="true" />
+        <ContactGroupPriorTo i:nil="true" />
+        <HasCv>false</HasCv>
+        <HasIntegrationContract i:nil="true" />
+        <HasBenefitsGrading i:nil="true" />
+        <SelfBookingStatus i:nil="true" />
+        <PersonCivilRegistrationIdentifier>0504832538</PersonCivilRegistrationIdentifier>
+        <CvCustomerIdentifier i:nil="true" />
+        <Absence>0</Absence>
+      </PersonAdvancedSearchDataType>
+      <PersonAdvancedSearchDataType>
+        <JobCenterCode>57501</JobCenterCode>
+        <Enrollment>true</Enrollment>
+        <ContactGroup>0</ContactGroup>
+        <ClientCategory>3</ClientCategory>
+        <PersonCategory>0</PersonCategory>
+        <HasNotAbsence>true</HasNotAbsence>
+        <AbsenceTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+        <UnemploymentFund>0</UnemploymentFund>
+        <Insured>false</Insured>
+        <AgeFromDate i:nil="true" />
+        <AgeToDate i:nil="true" />
+        <HasNotAbsenceSince i:nil="true" />
+        <EnrollmentPriorTo i:nil="true" />
+        <ContactGroupPriorTo i:nil="true" />
+        <HasCv>true</HasCv>
+        <HasIntegrationContract i:nil="true" />
+        <HasBenefitsGrading i:nil="true" />
+        <SelfBookingStatus i:nil="true" />
+        <PersonCivilRegistrationIdentifier>1009561184</PersonCivilRegistrationIdentifier>
+        <CvCustomerIdentifier>70091991</CvCustomerIdentifier>
+        <Absence>0</Absence>
+      </PersonAdvancedSearchDataType>
+      <PersonAdvancedSearchDataType>
+        <JobCenterCode>27001</JobCenterCode>
+        <Enrollment>true</Enrollment>
+        <ContactGroup>0</ContactGroup>
+        <ClientCategory>3</ClientCategory>
+        <PersonCategory>0</PersonCategory>
+        <HasNotAbsence>true</HasNotAbsence>
+        <AbsenceTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+        <UnemploymentFund>0</UnemploymentFund>
+        <Insured>false</Insured>
+        <AgeFromDate i:nil="true" />
+        <AgeToDate i:nil="true" />
+        <HasNotAbsenceSince i:nil="true" />
+        <EnrollmentPriorTo i:nil="true" />
+        <ContactGroupPriorTo i:nil="true" />
+        <HasCv>false</HasCv>
+        <HasIntegrationContract i:nil="true" />
+        <HasBenefitsGrading i:nil="true" />
+        <SelfBookingStatus i:nil="true" />
+        <PersonCivilRegistrationIdentifier>0103540283</PersonCivilRegistrationIdentifier>
+        <CvCustomerIdentifier i:nil="true" />
+        <Absence>0</Absence>
+      </PersonAdvancedSearchDataType>
+      <PersonAdvancedSearchDataType>
+        <JobCenterCode>10139</JobCenterCode>
+        <Enrollment>true</Enrollment>
+        <ContactGroup>0</ContactGroup>
+        <ClientCategory>3</ClientCategory>
+        <PersonCategory>0</PersonCategory>
+        <HasNotAbsence>true</HasNotAbsence>
+        <AbsenceTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+        <UnemploymentFund>0</UnemploymentFund>
+        <Insured>false</Insured>
+        <AgeFromDate i:nil="true" />
+        <AgeToDate i:nil="true" />
+        <HasNotAbsenceSince i:nil="true" />
+        <EnrollmentPriorTo i:nil="true" />
+        <ContactGroupPriorTo i:nil="true" />
+        <HasCv>true</HasCv>
+        <HasIntegrationContract i:nil="true" />
+        <HasBenefitsGrading i:nil="true" />
+        <SelfBookingStatus i:nil="true" />
+        <PersonCivilRegistrationIdentifier>0512682332</PersonCivilRegistrationIdentifier>
+        <CvCustomerIdentifier>70967667</CvCustomerIdentifier>
+        <Absence>0</Absence>
+      </PersonAdvancedSearchDataType>
+      <PersonAdvancedSearchDataType>
+        <JobCenterCode>37601</JobCenterCode>
+        <Enrollment>true</Enrollment>
+        <ContactGroup>0</ContactGroup>
+        <ClientCategory>3</ClientCategory>
+        <PersonCategory>0</PersonCategory>
+        <HasNotAbsence>true</HasNotAbsence>
+        <AbsenceTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+        <UnemploymentFund>0</UnemploymentFund>
+        <Insured>false</Insured>
+        <AgeFromDate i:nil="true" />
+        <AgeToDate i:nil="true" />
+        <HasNotAbsenceSince i:nil="true" />
+        <EnrollmentPriorTo i:nil="true" />
+        <ContactGroupPriorTo i:nil="true" />
+        <HasCv>false</HasCv>
+        <HasIntegrationContract i:nil="true" />
+        <HasBenefitsGrading i:nil="true" />
+        <SelfBookingStatus i:nil="true" />
+        <PersonCivilRegistrationIdentifier>0902701966</PersonCivilRegistrationIdentifier>
+        <CvCustomerIdentifier i:nil="true" />
+        <Absence>0</Absence>
+      </PersonAdvancedSearchDataType>
+    </PersonAdvancedSearchResponse>
+  </s:Body>
+</s:Envelope>

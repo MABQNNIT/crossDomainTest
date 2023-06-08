@@ -1,0 +1,614 @@
+﻿<?xml version="1.0" encoding="utf-16"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body>
+    <VariablePersonStatusResponse xmlns="http://service.bm.dk/pjaktass/20/PersonStatusService" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+      <CoreInfo>
+        <PersonCivilRegistrationIdentifier>0512610978</PersonCivilRegistrationIdentifier>
+        <PersonCivilRegistrationStatusCode xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+          <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">1</CodeListItemIdentifier>
+        </PersonCivilRegistrationStatusCode>
+        <PersonNameStructure>
+          <PersonGivenName xmlns="http://rep.oio.dk/ebxml/xml/schemas/dkcc/2003/02/13/">Entesar</PersonGivenName>
+          <PersonMiddleName xmlns="http://rep.oio.dk/ebxml/xml/schemas/dkcc/2003/02/13/">Vicento</PersonMiddleName>
+          <PersonSurnameName xmlns="http://rep.oio.dk/ebxml/xml/schemas/dkcc/2003/02/13/">Friis-Scheel</PersonSurnameName>
+        </PersonNameStructure>
+        <PersonGenderCode>female</PersonGenderCode>
+        <PersonOriginCode i:nil="true" />
+        <NordicCitizen>Yes</NordicCitizen>
+        <MaritalStatusCode>married</MaritalStatusCode>
+        <CitizenshipCode xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+          <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">5100</CodeListItemIdentifier>
+        </CitizenshipCode>
+        <ImmigrationDate i:nil="true" />
+        <PersonCivilRegistrationIdentifierHistoryCollection />
+      </CoreInfo>
+      <UnemploymentFundInfo>
+        <UnemploymentFund>
+          <UnemploymentFundCode>17</UnemploymentFundCode>
+          <UnemploymentFundName>FOAs A-kasse</UnemploymentFundName>
+          <UnemploymentFundBranchCollection>
+            <UnemploymentFundBranchType>
+              <UnemploymentFundBranchCode>170751</UnemploymentFundBranchCode>
+              <UnemploymentFundBranchName>FOA Bornholm</UnemploymentFundBranchName>
+            </UnemploymentFundBranchType>
+          </UnemploymentFundBranchCollection>
+        </UnemploymentFund>
+        <UnemploymentInsuranceCategoryTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+          <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">0</CodeListItemIdentifier>
+        </UnemploymentInsuranceCategoryTypeIdentifier>
+      </UnemploymentFundInfo>
+      <AddressContactInfo>
+        <IsProtectedAddress>No</IsProtectedAddress>
+        <AddressPostalCo>
+          <CoName i:nil="true" />
+          <AddressPostal>
+            <MailDeliverySublocationIdentifier i:nil="true" />
+            <StreetName>Skarpeskadevej</StreetName>
+            <StreetNameForAddressingName i:nil="true" />
+            <StreetBuildingIdentifier>1</StreetBuildingIdentifier>
+            <FloorIdentifier i:nil="true" />
+            <SuiteIdentifier i:nil="true" />
+            <DistrictSubdivisionIdentifier>Rønne</DistrictSubdivisionIdentifier>
+            <PostOfficeBoxIdentifier i:nil="true" />
+            <PostCodeIdentifier>3700</PostCodeIdentifier>
+            <DistrictName>Rønne</DistrictName>
+            <CountryIdentificationCode>
+              <Value>DK</Value>
+              <Scheme>iso3166alpha2</Scheme>
+            </CountryIdentificationCode>
+            <GeoCoordinate>
+              <Latitude>55.15166017</Latitude>
+              <Longitude>14.85134823</Longitude>
+            </GeoCoordinate>
+          </AddressPostal>
+        </AddressPostalCo>
+        <TemporaryResidence i:nil="true" />
+        <TemporaryResidenceForeign i:nil="true" />
+      </AddressContactInfo>
+      <AuthorityInfo>
+        <Municipality>
+          <MunicipalityCode>400</MunicipalityCode>
+          <MunicipalityName>Bornholm</MunicipalityName>
+        </Municipality>
+        <JobCenter>
+          <JobcenterIdentifier>40001</JobcenterIdentifier>
+          <JobcenterName>Jobcenter Bornholm</JobcenterName>
+          <MunicipalityCodeCollection i:nil="true" xmlns:a="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+        </JobCenter>
+      </AuthorityInfo>
+      <PersonInterviewInfo i:nil="true" />
+      <ActivitySupplement>
+        <ActivitySupplementCollection i:nil="true" />
+      </ActivitySupplement>
+      <CVInfo>
+        <Cv>
+          <CvCustomerIdentifier>00000000</CvCustomerIdentifier>
+          <CvStatusTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+            <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">1</CodeListItemIdentifier>
+          </CvStatusTypeIdentifier>
+          <CvAvailabilityTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+            <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">2</CodeListItemIdentifier>
+          </CvAvailabilityTypeIdentifier>
+          <AsylumTransitionInfo i:nil="true" />
+        </Cv>
+      </CVInfo>
+      <TassInfo>
+        <EnrollmentCollection>
+          <ConfirmActiveJobSeekingDate i:nil="true" />
+          <NextEnrollmentConfirmationDeadline i:nil="true" />
+          <Enrollment>
+            <EnrollmentType>
+              <MessageIdentifier>d1830a02-e4e4-4981-903a-0b1937d16d07</MessageIdentifier>
+              <EnrollmentDate>2007-09-20T11:11:57</EnrollmentDate>
+              <ClientCategoryTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">3</CodeListItemIdentifier>
+              </ClientCategoryTypeIdentifier>
+              <CurrentUnemploymentStatusTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">1</CodeListItemIdentifier>
+              </CurrentUnemploymentStatusTypeIdentifier>
+              <RemovalDate i:nil="true" />
+              <RemovalCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+              <JobnetFlag>false</JobnetFlag>
+            </EnrollmentType>
+            <EnrollmentType>
+              <MessageIdentifier>47051f2a-0139-416e-9b12-b944f02d9b28</MessageIdentifier>
+              <EnrollmentDate>2007-06-22T00:00:00</EnrollmentDate>
+              <ClientCategoryTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">3</CodeListItemIdentifier>
+              </ClientCategoryTypeIdentifier>
+              <CurrentUnemploymentStatusTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">2</CodeListItemIdentifier>
+              </CurrentUnemploymentStatusTypeIdentifier>
+              <RemovalDate>2007-09-20T11:11:57</RemovalDate>
+              <RemovalCauseTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">22</CodeListItemIdentifier>
+              </RemovalCauseTypeIdentifier>
+              <JobnetFlag>false</JobnetFlag>
+            </EnrollmentType>
+            <EnrollmentType>
+              <MessageIdentifier>3a01dab5-c6b2-4018-be73-227c819c30d6</MessageIdentifier>
+              <EnrollmentDate>2007-04-04T00:00:00</EnrollmentDate>
+              <ClientCategoryTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">3</CodeListItemIdentifier>
+              </ClientCategoryTypeIdentifier>
+              <CurrentUnemploymentStatusTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">0</CodeListItemIdentifier>
+              </CurrentUnemploymentStatusTypeIdentifier>
+              <RemovalDate>2007-06-22T00:00:00</RemovalDate>
+              <RemovalCauseTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">22</CodeListItemIdentifier>
+              </RemovalCauseTypeIdentifier>
+              <JobnetFlag>false</JobnetFlag>
+            </EnrollmentType>
+            <EnrollmentType>
+              <MessageIdentifier>b56cef54-3585-4fc8-9dea-9bee3226c842</MessageIdentifier>
+              <EnrollmentDate>2007-01-04T00:00:00</EnrollmentDate>
+              <ClientCategoryTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">3</CodeListItemIdentifier>
+              </ClientCategoryTypeIdentifier>
+              <CurrentUnemploymentStatusTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">2</CodeListItemIdentifier>
+              </CurrentUnemploymentStatusTypeIdentifier>
+              <RemovalDate>2007-04-04T00:00:00</RemovalDate>
+              <RemovalCauseTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">3</CodeListItemIdentifier>
+              </RemovalCauseTypeIdentifier>
+              <JobnetFlag>false</JobnetFlag>
+            </EnrollmentType>
+            <EnrollmentType>
+              <MessageIdentifier>1944d416-9396-488a-ac5b-7418c29ac4a4</MessageIdentifier>
+              <EnrollmentDate>2002-10-14T00:00:00</EnrollmentDate>
+              <ClientCategoryTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">1</CodeListItemIdentifier>
+              </ClientCategoryTypeIdentifier>
+              <CurrentUnemploymentStatusTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">0</CodeListItemIdentifier>
+              </CurrentUnemploymentStatusTypeIdentifier>
+              <RemovalDate>2007-01-04T00:00:00</RemovalDate>
+              <RemovalCauseTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">22</CodeListItemIdentifier>
+              </RemovalCauseTypeIdentifier>
+              <JobnetFlag>false</JobnetFlag>
+            </EnrollmentType>
+          </Enrollment>
+          <MissedConfirmationWarning>false</MissedConfirmationWarning>
+          <MissedConfirmationWarningRemovalDate i:nil="true" />
+        </EnrollmentCollection>
+        <SocialAidCollection />
+        <AbsenceCollection>
+          <AbsenceType>
+            <MessageIdentifier>abb0f59f-3550-4916-9715-d2ad6cb62e9c</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">10</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2019-09-30T00:00:00</StartDate>
+            <EndDate>2019-10-13T00:00:00</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2019-09-08T10:38:55.343</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+          <AbsenceType>
+            <MessageIdentifier>eeca56d9-2a66-4755-a26c-962c6be7f6e8</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">10</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2019-07-29T00:00:00</StartDate>
+            <EndDate>2019-08-19T00:00:00</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2019-06-16T11:54:32.433</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+          <AbsenceType>
+            <MessageIdentifier>dbfe25cb-1a4c-4472-a8d4-a537cf632576</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">10</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2019-02-25T00:00:00</StartDate>
+            <EndDate>2019-03-05T00:00:00</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2019-02-10T11:07:51.933</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+          <AbsenceType>
+            <MessageIdentifier>baf8ea63-a315-48ff-b053-39d30d74f9e5</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">10</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2018-07-06T00:00:00</StartDate>
+            <EndDate>2018-07-29T00:00:00</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2018-06-03T09:24:16.793</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+          <AbsenceType>
+            <MessageIdentifier>59979381-9304-4d97-90bb-04dc52d1d302</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">10</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2018-02-14T00:00:00</StartDate>
+            <EndDate>2018-03-04T00:00:00</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2018-01-14T09:07:09.383</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+          <AbsenceType>
+            <MessageIdentifier>17e31b67-9eab-477a-9503-aa1c6ff5e6f9</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">10</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2017-06-16T00:00:00</StartDate>
+            <EndDate>2017-07-09T00:00:00</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2017-05-28T09:38:15.25</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+          <AbsenceType>
+            <MessageIdentifier>754e80ae-6b54-4540-89a7-7248bc607b0a</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">10</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2016-05-23T00:00:00</StartDate>
+            <EndDate>2016-06-17T00:00:00</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2016-05-08T08:29:53.463</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+          <AbsenceType>
+            <MessageIdentifier>7e964453-3b3f-4d9c-99f9-ef722808d786</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">10</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2015-07-20T00:00:00</StartDate>
+            <EndDate>2015-08-09T00:00:00</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2015-07-05T09:15:30.973</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+          <AbsenceType>
+            <MessageIdentifier>1a801569-9609-4c47-8c8d-40d1669cbcc5</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">10</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2014-07-13T00:00:00</StartDate>
+            <EndDate>2014-07-27T00:00:00</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2014-06-29T08:43:18.13</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+          <AbsenceType>
+            <MessageIdentifier>13c7cee8-67c1-4600-bef8-1cf602e65a87</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">10</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2008-10-12T00:00:00</StartDate>
+            <EndDate>2008-10-19T23:59:59</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2008-09-28T14:24:00.143</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+          <AbsenceType>
+            <MessageIdentifier>77d10e84-14e3-4599-b27e-58689762759b</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">10</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2006-06-12T00:00:00</StartDate>
+            <EndDate>2006-07-02T00:00:00</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2006-12-29T18:29:58.277</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+          <AbsenceType>
+            <MessageIdentifier>78310a7c-0635-4d4d-a81d-efd5ab34ac7a</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">10</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2005-07-18T00:00:00</StartDate>
+            <EndDate>2005-08-07T00:00:00</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2006-12-29T18:29:58.277</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+          <AbsenceType>
+            <MessageIdentifier>828f6c07-8f88-437a-87a8-afb2ced0f18c</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">28</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2005-01-24T00:00:00</StartDate>
+            <EndDate>2006-03-23T00:00:00</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2007-04-24T21:56:43.147</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+          <AbsenceType>
+            <MessageIdentifier>8ce0953c-5243-4954-bb93-665c87129814</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">10</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2004-09-20T00:00:00</StartDate>
+            <EndDate>2004-10-03T00:00:00</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2006-12-29T18:29:58.277</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+          <AbsenceType>
+            <MessageIdentifier>a1f7f10e-9a37-4c29-8ce7-6513945a99d7</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">28</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2004-01-05T00:00:00</StartDate>
+            <EndDate>2004-02-13T00:00:00</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2007-04-24T21:44:38.18</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+          <AbsenceType>
+            <MessageIdentifier>6f765c46-61bb-4327-ba08-af385dab2e82</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">10</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2003-09-08T00:00:00</StartDate>
+            <EndDate>2003-09-28T00:00:00</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2006-12-29T18:29:58.277</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+          <AbsenceType>
+            <MessageIdentifier>a984450d-483c-4d87-b173-1ee7e5428f20</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">10</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2003-03-31T00:00:00</StartDate>
+            <EndDate>2003-04-11T00:00:00</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2006-12-29T18:29:58.277</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+          <AbsenceType>
+            <MessageIdentifier>654676fe-d90a-4e7d-a673-a7aa4d599ff2</MessageIdentifier>
+            <AbsenceTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">28</CodeListItemIdentifier>
+            </AbsenceTypeIdentifier>
+            <StartDate>2000-11-06T00:00:00</StartDate>
+            <EndDate>2000-12-15T00:00:00</EndDate>
+            <AbsenceComment i:nil="true" />
+            <NotificationDate>2007-04-24T21:55:09.927</NotificationDate>
+            <Active>true</Active>
+            <AbsenceCauseTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CorrectionComment i:nil="true" />
+            <NemRefusionIdentifier i:nil="true" />
+            <CurrentUnemploymentStatusTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <CompanyIdentifier i:nil="true" />
+            <AdditionalInformationOnAbsenceTypeCollection />
+          </AbsenceType>
+        </AbsenceCollection>
+        <PersonCaseStatus>Active</PersonCaseStatus>
+        <ContactGroupCollection>
+          <ContactGroupType>
+            <MessageIdentifier>7c88d271-80a6-4d14-a713-ebbee213df95</MessageIdentifier>
+            <ContactGroupTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">8</CodeListItemIdentifier>
+            </ContactGroupTypeIdentifier>
+            <ContactGroupStartTime>2007-09-20T11:11:57</ContactGroupStartTime>
+            <ContactGroupEndTime i:nil="true" />
+            <ContactGroupEventTime>2007-09-20T11:11:57</ContactGroupEventTime>
+            <CorrectionComment i:nil="true" />
+          </ContactGroupType>
+        </ContactGroupCollection>
+        <PersonCommentCollection i:nil="true" />
+      </TassInfo>
+      <WarningsInfo i:nil="true" />
+      <RunInfo i:nil="true" />
+      <PersonGroupMarkingInfo i:nil="true" />
+      <HealthLimitationInfo i:nil="true" />
+      <CivicConsentInfo i:nil="true" />
+      <SustenanceClassificationInfo>
+        <SustenanceHistoryClassificationTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+          <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">1</CodeListItemIdentifier>
+        </SustenanceHistoryClassificationTypeIdentifier>
+      </SustenanceClassificationInfo>
+      <BenefitDate>9999-12-31T23:59:59.997</BenefitDate>
+      <ProfessionInfo i:nil="true" />
+      <InterviewDeadlineInfo i:nil="true" />
+      <BookingInfo i:nil="true" />
+      <TimelinessInfo i:nil="true" />
+      <YouthEducationInfo>
+        <YouthEducationCollection />
+      </YouthEducationInfo>
+      <ActivityInfo i:nil="true" />
+      <SubsidyJobInfo i:nil="true" />
+      <EducationalInfo i:nil="true" />
+      <EducationEventSubscription>
+        <IsSubscriber>false</IsSubscriber>
+        <SubscriptionStartDate i:nil="true" />
+        <SubscribeRegistrationDate i:nil="true" />
+        <UdbSubscribeDate i:nil="true" />
+        <UnsubscribeRegistrationDate i:nil="true" />
+        <UdbUnsubscribeDate i:nil="true" />
+        <SubscriptionCancellationCauseIdentifier i:nil="true" />
+      </EducationEventSubscription>
+      <PersonContactInfo i:nil="true" />
+      <PersonCategoryInfo>
+        <PersonCategoryCollection>
+          <PersonCategoryType>
+            <MessageIdentifier>e82d820b-93ba-46cb-bcca-7b157a694eff</MessageIdentifier>
+            <PersonCategoryTypeIdentifier i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <IncidentDate>2019-12-07T11:52:51.763</IncidentDate>
+            <CorrectionComment i:nil="true" />
+            <RegistrationDate>2019-12-07T11:52:51.763</RegistrationDate>
+          </PersonCategoryType>
+          <PersonCategoryType>
+            <MessageIdentifier>6ea3ed15-e940-4adf-b509-ca915b3be3fc</MessageIdentifier>
+            <PersonCategoryTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">1</CodeListItemIdentifier>
+            </PersonCategoryTypeIdentifier>
+            <IncidentDate>2010-05-26T15:01:13.323</IncidentDate>
+            <CorrectionComment i:nil="true" />
+            <RegistrationDate>2006-12-05T07:50:13</RegistrationDate>
+          </PersonCategoryType>
+        </PersonCategoryCollection>
+      </PersonCategoryInfo>
+      <LatestJobSearchDefinitionInfo i:nil="true" />
+      <MeetingParticipationInfo i:nil="true" />
+      <ExternalOperatorReferralInfo i:nil="true" />
+      <MyPlanInfo i:nil="true" />
+      <PersonContactDataInfo>
+        <PersonContactDataInfoCollection>
+          <PersonContactDataType>
+            <PersonContactData>star@eksempel.dk</PersonContactData>
+            <PersonContactDataTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2016/10/24/PersonContactData/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">3</CodeListItemIdentifier>
+            </PersonContactDataTypeIdentifier>
+            <RegistrationDateTime>2014-09-20T19:00:13.84</RegistrationDateTime>
+            <PersonContactDataStatusTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2016/10/05/PersonContactDataStatusTypeIdentifierCodeList/">
+              <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">1</CodeListItemIdentifier>
+            </PersonContactDataStatusTypeIdentifier>
+            <CaseWorkerStructure>
+              <CaseWorkerGivenName>Sags</CaseWorkerGivenName>
+              <CaseWorkerMiddleName i:nil="true" />
+              <CaseWorkerSurname>Behandler</CaseWorkerSurname>
+              <CaseWorkerRID>Scrambled</CaseWorkerRID>
+            </CaseWorkerStructure>
+            <AuthorityStructure>
+              <AuthorityCode>99</AuthorityCode>
+              <AuthorityName>Jobnet</AuthorityName>
+              <OrganisationTypeIdentifier xmlns:a="http://service.bm.dk/pjaktass/2015/01/21/OrganisationTypeIdentifierCodeList/">
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">5</CodeListItemIdentifier>
+              </OrganisationTypeIdentifier>
+            </AuthorityStructure>
+          </PersonContactDataType>
+        </PersonContactDataInfoCollection>
+      </PersonContactDataInfo>
+      <PersonNotificationInfo>
+        <PersonNotificationCollection>
+          <PersonNotificationType>
+            <AllowTextNotificationCollection i:nil="true" xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/" />
+            <AllowEmailNotificationCollection xmlns:a="http://service.bm.dk/pjaktass/2012/07/06/codelist/">
+              <a:NotificationTypeIdentifierType>
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">31</CodeListItemIdentifier>
+              </a:NotificationTypeIdentifierType>
+              <a:NotificationTypeIdentifierType>
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">32</CodeListItemIdentifier>
+              </a:NotificationTypeIdentifierType>
+              <a:NotificationTypeIdentifierType>
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">33</CodeListItemIdentifier>
+              </a:NotificationTypeIdentifierType>
+              <a:NotificationTypeIdentifierType>
+                <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">34</CodeListItemIdentifier>
+              </a:NotificationTypeIdentifierType>
+            </AllowEmailNotificationCollection>
+            <RegistrationDateTime>2017-06-16T17:24:57.893</RegistrationDateTime>
+          </PersonNotificationType>
+        </PersonNotificationCollection>
+      </PersonNotificationInfo>
+      <FamilyInfo i:nil="true" />
+      <CompanyOwnershipInfo i:nil="true" />
+      <CompanyVATInfo i:nil="true" />
+      <UnemploymentBenefitsAccountInfo i:nil="true" />
+      <CompanyRecruitmentInfo i:nil="true" />
+      <SocialAidWorkHoursInfo i:nil="true" />
+    </VariablePersonStatusResponse>
+  </s:Body>
+</s:Envelope>

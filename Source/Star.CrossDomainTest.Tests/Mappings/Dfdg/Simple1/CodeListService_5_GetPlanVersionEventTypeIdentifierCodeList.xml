@@ -1,0 +1,631 @@
+﻿<?xml version="1.0" encoding="utf-16"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetPlanVersionEventTypeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Ny plantype jobplan</Name>
+        <Description xmlns="">Ny plan i form af en jobplan</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2016-01-10T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">2</Identifier>
+        <Name xmlns="">Ny plantype uddannelsespålæg</Name>
+        <Description xmlns="">Ny plan i form af et uddannelsespålæg</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">Ny plan</Name>
+        <Description xmlns="">Ny plan</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">4</Identifier>
+        <Name xmlns="">Ny ansvarlig sagsbehandler</Name>
+        <Description xmlns="">Den ansvarlige sagsbehandler på planen er ændret</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5</Identifier>
+        <Name xmlns="">Nyt mål</Name>
+        <Description xmlns="">Der er kommet et nyt eller opdateret mål på planen</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">6</Identifier>
+        <Name xmlns="">Ny planbeskrivelse</Name>
+        <Description xmlns="">Der er kommet en ny eller opdateret planbeskrivelse på planen</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">7</Identifier>
+        <Name xmlns="">Der er et nyt uddannelsessted</Name>
+        <Description xmlns="">Der er kommet et ny eller opdateret sted på planen</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">8</Identifier>
+        <Name xmlns="">Ny frist for uddannelsesønsker</Name>
+        <Description xmlns="">Der er kommet en plan med ny frist til at finde uddannelsesønsker (Trin 1)</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">9</Identifier>
+        <Name xmlns="">Ny frist for uddannelsessteder</Name>
+        <Description xmlns="">Der er kommet en plan med ny frist til at finde uddannelsessteder (Trin 2)</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">10</Identifier>
+        <Name xmlns="">Ny frist for ansøgning</Name>
+        <Description xmlns="">Der er kommet en plan med ny frist til at ansøge om optagelse (Trin 3)</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">11</Identifier>
+        <Name xmlns="">Ny frist for uddannelsesstart</Name>
+        <Description xmlns="">Der er kommet en plan med ny frist for start på uddannelse (Trin 4)</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">12</Identifier>
+        <Name xmlns="">Ny aktivitet</Name>
+        <Description xmlns="">En ny aktivitet på plan</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2016-01-10T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">13</Identifier>
+        <Name xmlns="">Ændring til løntilskud</Name>
+        <Description xmlns="">Ændring til aktivitet løntilskud</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">14</Identifier>
+        <Name xmlns="">Ændring til voksenelev</Name>
+        <Description xmlns="">Ændring til aktivitet voksenelev</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">15</Identifier>
+        <Name xmlns="">Ændring til virksomhedspraktik</Name>
+        <Description xmlns="">Ændring til aktivitet virksomhedspraktik</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">16</Identifier>
+        <Name xmlns="">Ændring til job for førtidspensionister</Name>
+        <Description xmlns="">Ændring til aktivitet job for førtidspensionister</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">17</Identifier>
+        <Name xmlns="">Ændring til fleksjob</Name>
+        <Description xmlns="">Ændring til aktivitet fleksjob</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">18</Identifier>
+        <Name xmlns="">Ændring til nytteindsats</Name>
+        <Description xmlns="">Ændring til aktivitet nytteindsats</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">20</Identifier>
+        <Name xmlns="">Ændring til rotationsvikar</Name>
+        <Description xmlns="">Ændring til aktivitet rotationsvikar</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">21</Identifier>
+        <Name xmlns="">Ændring til kursus</Name>
+        <Description xmlns="">Ændring til aktivitet kursus</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">22</Identifier>
+        <Name xmlns="">Ændring til mentor</Name>
+        <Description xmlns="">Ændring til aktivitet mentor</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">23</Identifier>
+        <Name xmlns="">NyRehabiliteringsplan</Name>
+        <Description xmlns="">Ny plan i form af en rehabiliteringsplan</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">24</Identifier>
+        <Name xmlns="">NyAftaleOmOpfølgningPlan</Name>
+        <Description xmlns="">Ny plan i form af en aftale om opfølgning</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">25</Identifier>
+        <Name xmlns="">RevisionsOpdatering på aktivitet</Name>
+        <Description xmlns="">Revisions opdatering</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">26</Identifier>
+        <Name xmlns="">Nye krav til jobsøgning </Name>
+        <Description xmlns="">Der er kommet nye krav til jobsøgning</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">27</Identifier>
+        <Name xmlns="">Ny aftale fra jobcenter</Name>
+        <Description xmlns="">Der er kommet en ny aftale fra en samtale i jobcentret</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">28</Identifier>
+        <Name xmlns="">Opdateret aftale fra jobcenter</Name>
+        <Description xmlns="">Der er kommet opdateringer til din aftale med jobcenteret</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">29</Identifier>
+        <Name xmlns="">Ny aftale fra a-kassen</Name>
+        <Description xmlns="">Der er kommet en ny aftale fra en samtale i a-kasse </Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">30</Identifier>
+        <Name xmlns="">Opdateret aftale fra a-kasse</Name>
+        <Description xmlns="">Der er kommet opdateringer til din aftale med a-kassen</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">31</Identifier>
+        <Name xmlns="">Krav om jobsøgning ændret</Name>
+        <Description xmlns="">Der er en myndighed der har revideret et Krav til jobsøgning</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">32</Identifier>
+        <Name xmlns="">Nyt løntilskudsjob oprettet</Name>
+        <Description xmlns="">Nyt løntilskudsjob oprettet</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">33</Identifier>
+        <Name xmlns="">Voksenelev oprettet</Name>
+        <Description xmlns="">Ny aktivitet af typen voksenelev er oprettet</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">34</Identifier>
+        <Name xmlns="">Virksomhedspraktik oprettet</Name>
+        <Description xmlns="">Ny aktivitet af typen virksomhedspraktik oprettet</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">35</Identifier>
+        <Name xmlns="">Job for førtidspensionist oprettet</Name>
+        <Description xmlns="">Ny aktivitet af typen ob for førtidspensionist oprettet</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">36</Identifier>
+        <Name xmlns="">Fleksjob oprettet</Name>
+        <Description xmlns="">Ny aktivitet af typen  fleksjob  oprettet</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">37</Identifier>
+        <Name xmlns="">Nytteindsats oprettet</Name>
+        <Description xmlns="">Ny aktivitet af typen  nytteindsats   oprettet</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">38</Identifier>
+        <Name xmlns="">Rotationsvikar oprettet</Name>
+        <Description xmlns="">Ny aktivitet af typen rotationsvikar   oprettet</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">39</Identifier>
+        <Name xmlns="">Kursus oprettet</Name>
+        <Description xmlns="">Ny aktivitet af typen kursus oprettet</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">40</Identifier>
+        <Name xmlns="">Mentor oprettet</Name>
+        <Description xmlns="">Der er oprettet en ny mentor</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">41</Identifier>
+        <Name xmlns="">Udskrivningskoordinator oprettet</Name>
+        <Description xmlns="">Der er oprettet en ny udskrivningskoordinator oprettet</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">42</Identifier>
+        <Name xmlns="">Udskrivningskoordinator ændret</Name>
+        <Description xmlns="">Der er sket en ændring i forhold til udskrivningskoordinator</Description>
+        <StartDate xmlns="">2015-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">43</Identifier>
+        <Name xmlns="">Løntilskudsjob annulleret</Name>
+        <Description xmlns="">Aktivitet løntilskudsjob er annuleret</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">44</Identifier>
+        <Name xmlns="">Løntilskudsjob afbrudt</Name>
+        <Description xmlns="">Aktivitet løntilskud er afbrudt</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">45</Identifier>
+        <Name xmlns="">Voksenelev annulleret</Name>
+        <Description xmlns="">Aktivitet voksenelev er annulleret</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">46</Identifier>
+        <Name xmlns="">Voksenelev afbrudt</Name>
+        <Description xmlns="">Aktivitet voksenelev er afbrudt</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">47</Identifier>
+        <Name xmlns="">Virksomhedspraktik annulleret</Name>
+        <Description xmlns="">Aktivitet virksomhedspraktik er annulleret</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">48</Identifier>
+        <Name xmlns="">Virksomhedspraktik afbrudt</Name>
+        <Description xmlns="">Aktivitet virksomhedspraktik er afbrudt</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">49</Identifier>
+        <Name xmlns="">Job for førtidspensionister annulleret</Name>
+        <Description xmlns="">Aktivitet job for førtidspensionister er annulleret</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">50</Identifier>
+        <Name xmlns="">Job for førtidspensionister afbrudt</Name>
+        <Description xmlns="">Aktivitet job for førtidspensionister er afbrudt</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">51</Identifier>
+        <Name xmlns="">Fleksjob annulleret</Name>
+        <Description xmlns="">Aktivitet fleksjob er annulleret</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">52</Identifier>
+        <Name xmlns="">Fleksjob afbrudt</Name>
+        <Description xmlns="">Aktivitet fleksjob er afbrudt</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">53</Identifier>
+        <Name xmlns="">Nytteindsats annulleret</Name>
+        <Description xmlns="">Aktivitet nytteindsats er annulleret</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">54</Identifier>
+        <Name xmlns="">Nytteindsats afbrudt</Name>
+        <Description xmlns="">Aktivitet nytteindsats er afbrudt</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">55</Identifier>
+        <Name xmlns="">Rotationsvikar annulleret</Name>
+        <Description xmlns="">Aktivitet rotationsvikar er annulleret</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">56</Identifier>
+        <Name xmlns="">Rotationsvikar afbrudt</Name>
+        <Description xmlns="">Aktivitet rotationsvikar er afbrudt</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">57</Identifier>
+        <Name xmlns="">Kursus annulleret</Name>
+        <Description xmlns="">Aktivitet kursus er annulleret</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">58</Identifier>
+        <Name xmlns="">Kursus afbrudt</Name>
+        <Description xmlns="">Aktivitet kursus er afbrudt</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">59</Identifier>
+        <Name xmlns="">Mentor annulleret</Name>
+        <Description xmlns="">Aktivitet mentor er annulleret</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">60</Identifier>
+        <Name xmlns="">Mentor afbrudt</Name>
+        <Description xmlns="">Aktivitet mentor er afbrudt</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">61</Identifier>
+        <Name xmlns="">Udskrivningskoordinator annulleret</Name>
+        <Description xmlns="">Aktivitet udskrivningskoordinator er annulleret</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">62</Identifier>
+        <Name xmlns="">Udskrivningskoordinator afbrudt</Name>
+        <Description xmlns="">Aktivitet udskrivningskoordinator er afbrudt</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">63</Identifier>
+        <Name xmlns="">Nyt danskmål</Name>
+        <Description xmlns="">Der kommet et nyt danskmål på intergrationskontakten</Description>
+        <StartDate xmlns="">2017-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">64</Identifier>
+        <Name xmlns="">Dansktilegnelse er opdateret</Name>
+        <Description xmlns="">Intergrationskontraktens afsnit vedr. dansktilegnelse er opdateret</Description>
+        <StartDate xmlns="">2017-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">65</Identifier>
+        <Name xmlns="">Kontrakt efter integrationsloven er oprettet</Name>
+        <Description xmlns="">Kontrakt efter integrationsloven er oprettet</Description>
+        <StartDate xmlns="">2017-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">66</Identifier>
+        <Name xmlns="">Kontrakt efter integrationsloven er opdateret</Name>
+        <Description xmlns="">Kontrakt efter integrationsloven er opdateret</Description>
+        <StartDate xmlns="">2017-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">67</Identifier>
+        <Name xmlns="">Kontrakt efter integrationsloven er afsluttet</Name>
+        <Description xmlns="">Kontrakt efter integrationsloven er afsluttet</Description>
+        <StartDate xmlns="">2017-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">68</Identifier>
+        <Name xmlns="">Ny afsluttende evaluering på aktivitet</Name>
+        <Description xmlns="">Ny afsluttende evaluering på aktivitet (Opfølgning på afsluttede indsats)</Description>
+        <StartDate xmlns="">2018-10-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">69</Identifier>
+        <Name xmlns="">Afsluttende evaluering på aktivitet opdateret</Name>
+        <Description xmlns="">Afsluttende evaluering på aktivitet opdateret (Opfølgning på afsluttede indsats)</Description>
+        <StartDate xmlns="">2018-10-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">70</Identifier>
+        <Name xmlns="">Afsluttende evaluering på aktivitet slettet</Name>
+        <Description xmlns="">Afsluttende evaluering på aktivitet slettet (Opfølgning på afsluttede indsats)</Description>
+        <StartDate xmlns="">2018-10-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">71</Identifier>
+        <Name xmlns="">Ny løbende evaluering på aktivitet</Name>
+        <Description xmlns="">Ny løbende evaluering på aktivitet (Status på igangsatte indsats)</Description>
+        <StartDate xmlns="">2018-10-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">72</Identifier>
+        <Name xmlns="">Løbende evaluering på aktivitet opdateret</Name>
+        <Description xmlns="">Løbende evaluering på aktivitet opdateret (Status på igangsatte indsats)</Description>
+        <StartDate xmlns="">2018-10-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">73</Identifier>
+        <Name xmlns="">Løbende evaluering på aktivitet slettet</Name>
+        <Description xmlns="">Løbende evaluering på aktivitet slettet (Status på igangsatte indsats)</Description>
+        <StartDate xmlns="">2018-10-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">74</Identifier>
+        <Name xmlns="">Personlig assistance oprettet</Name>
+        <Description xmlns="">Ny aktivitet af typen personlig assistance oprettet</Description>
+        <StartDate xmlns="">2019-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">75</Identifier>
+        <Name xmlns="">Ændring til personlig assistance</Name>
+        <Description xmlns="">Ændring til aktivitet personlig assistance</Description>
+        <StartDate xmlns="">2019-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">76</Identifier>
+        <Name xmlns="">Personlig assistance annulleret</Name>
+        <Description xmlns="">Aktivitet personlig assistance er annulleret</Description>
+        <StartDate xmlns="">2019-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">77</Identifier>
+        <Name xmlns="">Personlig assistance afbrudt</Name>
+        <Description xmlns="">Aktivitet personlig assistance er afbrudt</Description>
+        <StartDate xmlns="">2019-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">78</Identifier>
+        <Name xmlns="">Hjælpemiddel oprettet</Name>
+        <Description xmlns="">Ny aktivitet af typen hjælpemidler oprettet</Description>
+        <StartDate xmlns="">2019-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">79</Identifier>
+        <Name xmlns="">Ændring til hjælpemiddel</Name>
+        <Description xmlns="">Ændring til aktivitet hjælpemidler</Description>
+        <StartDate xmlns="">2019-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">80</Identifier>
+        <Name xmlns="">Hjælpemiddel annulleret</Name>
+        <Description xmlns="">Aktivitet hjælpemidler er annulleret</Description>
+        <StartDate xmlns="">2019-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">81</Identifier>
+        <Name xmlns="">Hjælpemiddel afbrudt</Name>
+        <Description xmlns="">Aktivitet hjælpemidler er afbrudt</Description>
+        <StartDate xmlns="">2019-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">82</Identifier>
+        <Name xmlns="">Krav til jobsøgning annulleret</Name>
+        <Description xmlns="">Krav til jobsøgning annulleret</Description>
+        <StartDate xmlns="">2020-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">83</Identifier>
+        <Name xmlns="">Socialindsats oprettet</Name>
+        <Description xmlns="">Ny aktivitet af typen socialindsats oprettet</Description>
+        <StartDate xmlns="">2019-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">84</Identifier>
+        <Name xmlns="">Ændring til socialindsats</Name>
+        <Description xmlns="">Ændring til aktivitet socialindsats</Description>
+        <StartDate xmlns="">2019-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">85</Identifier>
+        <Name xmlns="">Socialindsats annulleret</Name>
+        <Description xmlns="">Aktivitet socialindsats er annulleret</Description>
+        <StartDate xmlns="">2019-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">86</Identifier>
+        <Name xmlns="">Socialindsats afbrudt</Name>
+        <Description xmlns="">Aktivitet socialindsats er afbrudt</Description>
+        <StartDate xmlns="">2019-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">87</Identifier>
+        <Name xmlns="">Helbredsindsats oprettet</Name>
+        <Description xmlns="">Ny aktivitet af typen helbredsindsats oprettet</Description>
+        <StartDate xmlns="">2019-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">88</Identifier>
+        <Name xmlns="">Ændring til helbredsindsats</Name>
+        <Description xmlns="">Ændring til aktivitet helbredsindsats</Description>
+        <StartDate xmlns="">2019-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">89</Identifier>
+        <Name xmlns="">Helbredsindsats annulleret</Name>
+        <Description xmlns="">Aktivitet helbredsindsats er annulleret</Description>
+        <StartDate xmlns="">2019-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">90</Identifier>
+        <Name xmlns="">Helbredsindsats afbrudt</Name>
+        <Description xmlns="">Aktivitet helbredsindsats er afbrudt</Description>
+        <StartDate xmlns="">2019-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </GetPlanVersionEventTypeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

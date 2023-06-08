@@ -1,0 +1,43 @@
+﻿<?xml version="1.0" encoding="utf-16"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetNotificationStatusEmailCodeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Oprettet</Name>
+        <Description xmlns="">Email er oprettet i AMP og afventer afsendelse</Description>
+        <StartDate xmlns="">2010-12-17T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">2</Identifier>
+        <Name xmlns="">Sendt</Name>
+        <Description xmlns="">Email er sendt</Description>
+        <StartDate xmlns="">2010-12-17T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">Fejlet</Name>
+        <Description xmlns="">Der er sket en fejl i forbindelse med email afsendelse</Description>
+        <StartDate xmlns="">2010-12-17T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">4</Identifier>
+        <Name xmlns="">Fjernet</Name>
+        <Description xmlns="">E-mail er fjernet</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5</Identifier>
+        <Name xmlns="">Modtager sortlistet</Name>
+        <Description xmlns="">Modtager er sortlistet</Description>
+        <StartDate xmlns="">2018-07-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </GetNotificationStatusEmailCodeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

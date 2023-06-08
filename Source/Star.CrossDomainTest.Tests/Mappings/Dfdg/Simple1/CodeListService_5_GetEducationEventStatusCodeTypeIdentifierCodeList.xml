@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="utf-16"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetEducationEventStatusCodeTypeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Gennemført</Name>
+        <Description xmlns="">Borger har gennemført uddannelsen</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">2</Identifier>
+        <Name xmlns="">Afbrudt</Name>
+        <Description xmlns="">Uddannelsen er afbrudt. Se årsagskode for yderligere specificering - EducationEventCancellationCauseCodeTypeIdentifierType</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">I gang</Name>
+        <Description xmlns="">Borger er i gang med uddannelsen</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">8</Identifier>
+        <Name xmlns="">Risiko for frafald</Name>
+        <Description xmlns="">Uddannelsesinstitutionen har vurderet at borger er i risiko for frafald</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </GetEducationEventStatusCodeTypeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

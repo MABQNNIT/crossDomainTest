@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-16"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetEducationEventTypeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Hændelse fra gammel UDB</Name>
+        <Description xmlns="">Alle hændelser fra den tidligere version af ungedatabasen har denne værdi.</Description>
+        <StartDate xmlns="">2017-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2017-01-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">2</Identifier>
+        <Name xmlns="">Optaget</Name>
+        <Description xmlns="">Borger er optaget på en uddannelse.</Description>
+        <StartDate xmlns="">2017-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">Gennemført</Name>
+        <Description xmlns="">Borger har gennemført uddannelse.</Description>
+        <StartDate xmlns="">2017-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">4</Identifier>
+        <Name xmlns="">Afbrudt</Name>
+        <Description xmlns="">Borger har afbrudt sin uddannelse.</Description>
+        <StartDate xmlns="">2017-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5</Identifier>
+        <Name xmlns="">Risiko for frafald</Name>
+        <Description xmlns="">Markering for registrering af risiko for frafald i enten UUcenter eller uddannelsesinstitution.</Description>
+        <StartDate xmlns="">2017-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">6</Identifier>
+        <Name xmlns="">Annullering</Name>
+        <Description xmlns="">En tidligere hændelse er annulleret. Se detaljer i Notefeltet i hændelsen.</Description>
+        <StartDate xmlns="">2017-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </GetEducationEventTypeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

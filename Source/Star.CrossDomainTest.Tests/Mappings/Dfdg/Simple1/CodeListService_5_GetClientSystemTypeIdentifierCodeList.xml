@@ -1,0 +1,428 @@
+﻿<?xml version="1.0" encoding="utf-16"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetClientSystemTypeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Andet</Name>
+        <Description xmlns="">Systemer som endnu ikke er oprettede i DFDG</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">2</Identifier>
+        <Name xmlns="">KMD/Opera</Name>
+        <Description xmlns="">KMD Kommunalt sagsbehandlersystem Opera</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2020-03-13T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">KMD/Workbase</Name>
+        <Description xmlns="">KMD Kommunalt sagsbehandlersystem Workbase</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2020-03-13T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">4</Identifier>
+        <Name xmlns="">KMD/Momentum</Name>
+        <Description xmlns="">KMD Kommunalt sagsbehandlersystem Momentum</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5</Identifier>
+        <Name xmlns="">Schultz/Fasit</Name>
+        <Description xmlns="">Schultz Kommunalt sagsbehandlersystem Fasit</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">6</Identifier>
+        <Name xmlns="">Netcompany Modulus a-kasse system</Name>
+        <Description xmlns="">Netcompany Modulus a-kasse system</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">7</Identifier>
+        <Name xmlns="">KMD Winnie a-kasse system</Name>
+        <Description xmlns="">KMD Winnie a-kasse system</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">8</Identifier>
+        <Name xmlns="">Facilia a-kasse system</Name>
+        <Description xmlns="">Facilia a-kasse system</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">9</Identifier>
+        <Name xmlns="">FOA FIKS a-kasse system</Name>
+        <Description xmlns="">FOA FIKS a-kasse system</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">10</Identifier>
+        <Name xmlns="">Frie Funktionærer a-kasse system</Name>
+        <Description xmlns="">Frie Funktionærer a-kasse system</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">11</Identifier>
+        <Name xmlns="">ASE a-kasse system</Name>
+        <Description xmlns="">ASE a-kasse system</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">12</Identifier>
+        <Name xmlns="">Uddannelses- og Forskningsstyrelsen</Name>
+        <Description xmlns="">Uddannelses- og Forskningsstyrelsen</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">13</Identifier>
+        <Name xmlns="">Kombit Serviceplatformen</Name>
+        <Description xmlns="">Kombit Serviceplatformen</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">14</Identifier>
+        <Name xmlns="">Kombit Mit Sygefravær</Name>
+        <Description xmlns="">Kombit. KMD Mit Sygefravær (Nemrefusion)</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">15</Identifier>
+        <Name xmlns="">Kombit KY</Name>
+        <Description xmlns="">Kombit KY ydelsessystem</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">16</Identifier>
+        <Name xmlns="">Kombit KSD</Name>
+        <Description xmlns="">Kombit KSD sygedagpengesystem</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">17</Identifier>
+        <Name xmlns="">STAR EØS</Name>
+        <Description xmlns="">STAR KnowledgeCube EØS system</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">18</Identifier>
+        <Name xmlns="">STAR Vitas</Name>
+        <Description xmlns="">STAR Vitas</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">19</Identifier>
+        <Name xmlns="">STAR Jobbing</Name>
+        <Description xmlns="">STAR Jobbing</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2020-03-13T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">20</Identifier>
+        <Name xmlns="">STAR MitJobkompas</Name>
+        <Description xmlns="">STAR MitJobkompas</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2020-03-13T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">21</Identifier>
+        <Name xmlns="">Edora WFP</Name>
+        <Description xmlns="">Edora Edora Workforce Planner (WFP)</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">22</Identifier>
+        <Name xmlns="">Rydberg FrontDesk</Name>
+        <Description xmlns="">Rydberg FrontDesk</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">23</Identifier>
+        <Name xmlns="">KMD Ydelsessystem</Name>
+        <Description xmlns="">KMD Ydelsessystem</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">24</Identifier>
+        <Name xmlns="">KMD Sygedagpenge</Name>
+        <Description xmlns="">KMD Sygedagpenge</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2020-12-05T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">25</Identifier>
+        <Name xmlns="">Internetkompagniet</Name>
+        <Description xmlns="">Internetkompagniet Informationsstander</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">26</Identifier>
+        <Name xmlns="">SKS Applikationsservice</Name>
+        <Description xmlns="">SKS Applikationsservice. Charles Bechmann SKS</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">27</Identifier>
+        <Name xmlns="">Immenso QuickMatch</Name>
+        <Description xmlns="">Immenso QuickMatch</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">28</Identifier>
+        <Name xmlns="">KOMLIS ledelsesværktøj</Name>
+        <Description xmlns="">KOMLIS ledelsesværktøj. Fujitsu KOMLIS ledelsesværktøj</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">29</Identifier>
+        <Name xmlns="">KMD Opus Lis</Name>
+        <Description xmlns="">KMD Opus Lis</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">30</Identifier>
+        <Name xmlns="">DFDG</Name>
+        <Description xmlns="">DFDG</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">31</Identifier>
+        <Name xmlns="">Jobcenter Planner</Name>
+        <Description xmlns="">Jobcenter Planner</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2021-09-18T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">32</Identifier>
+        <Name xmlns="">Jobnet</Name>
+        <Description xmlns="">Jobnet</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">33</Identifier>
+        <Name xmlns="">JobKon</Name>
+        <Description xmlns="">JobKon</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">34</Identifier>
+        <Name xmlns="">JobAG</Name>
+        <Description xmlns="">JobAG</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">35</Identifier>
+        <Name xmlns="">Joblog AKA-IT</Name>
+        <Description xmlns="">Joblog AKA-IT</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">36</Identifier>
+        <Name xmlns="">Joblog Ankiro</Name>
+        <Description xmlns="">Joblog Ankiro</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">37</Identifier>
+        <Name xmlns="">Joblog Krifa</Name>
+        <Description xmlns="">Joblog Krifa</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">38</Identifier>
+        <Name xmlns="">Joblog Netcompany</Name>
+        <Description xmlns="">Joblog Netcompany</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">39</Identifier>
+        <Name xmlns="">KnowledgeCube IOMS</Name>
+        <Description xmlns="">KnowledgeCube IOMS printsystem</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">40</Identifier>
+        <Name xmlns="">KnowledgeCube LTAS</Name>
+        <Description xmlns="">KnowledgeCube LTAS løntilskudsadministration</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">41</Identifier>
+        <Name xmlns="">KnowledgeCube UM</Name>
+        <Description xmlns="">KnowledgeCube UM uddannelsesmål</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">42</Identifier>
+        <Name xmlns="">KnowledgeCube KAS</Name>
+        <Description xmlns="">KnowledgeCube KAS kursusadministration</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">43</Identifier>
+        <Name xmlns="">KnowledgeCube FMRS</Name>
+        <Description xmlns="">KnowledgeCube FMRS Fremmøderegistrering</Description>
+        <StartDate xmlns="">2016-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">44</Identifier>
+        <Name xmlns="">STAR Jobservice Danmark</Name>
+        <Description xmlns="">STAR Jobservice Danmark</Description>
+        <StartDate xmlns="">2017-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">45</Identifier>
+        <Name xmlns="">Sonne &amp; Nielsen - Seek</Name>
+        <Description xmlns="">Sonne &amp; Nielsen - Seek</Description>
+        <StartDate xmlns="">2017-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">46</Identifier>
+        <Name xmlns="">Schultz Connect</Name>
+        <Description xmlns="">Schultz Connect</Description>
+        <StartDate xmlns="">2017-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">47</Identifier>
+        <Name xmlns="">KiaPro</Name>
+        <Description xmlns="">Kiapro kommuneklienttilslutning</Description>
+        <StartDate xmlns="">2017-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">48</Identifier>
+        <Name xmlns="">KiaTec</Name>
+        <Description xmlns="">KiaTec MoxDFDG/Rehapp</Description>
+        <StartDate xmlns="">2017-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">49</Identifier>
+        <Name xmlns="">VisionFactory Fokus</Name>
+        <Description xmlns="">VisionFactory Fokus</Description>
+        <StartDate xmlns="">2017-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">50</Identifier>
+        <Name xmlns="">Mermaid LetAsyl</Name>
+        <Description xmlns="">Mermaid LetAsyl</Description>
+        <StartDate xmlns="">2017-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">51</Identifier>
+        <Name xmlns="">UIM servicebus</Name>
+        <Description xmlns="">UIM servicebus til LetAsyl</Description>
+        <StartDate xmlns="">2017-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">52</Identifier>
+        <Name xmlns="">cBrain</Name>
+        <Description xmlns="">cBrain</Description>
+        <StartDate xmlns="">2019-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">53</Identifier>
+        <Name xmlns="">EG Kommuneinformation</Name>
+        <Description xmlns="">EG Kommuneinformation</Description>
+        <StartDate xmlns="">2019-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">54</Identifier>
+        <Name xmlns="">Schultz Booking</Name>
+        <Description xmlns="">Schultz Booking</Description>
+        <StartDate xmlns="">2019-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">55</Identifier>
+        <Name xmlns="">UnoIT/UnoUng</Name>
+        <Description xmlns="">Uno Ung - sagsbehandling i den kommunale ungevejledning</Description>
+        <StartDate xmlns="">2020-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">56</Identifier>
+        <Name xmlns="">Marselisborg IT - Jobmatch</Name>
+        <Description xmlns=""> Marselisborg IT - Jobmatch</Description>
+        <StartDate xmlns="">2020-10-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">57</Identifier>
+        <Name xmlns="">Udbetaling Danmark</Name>
+        <Description xmlns="">Udbetaling Danmark</Description>
+        <StartDate xmlns="">2020-10-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">58</Identifier>
+        <Name xmlns="">Uddannelsesinstitutionssystem</Name>
+        <Description xmlns="">Fagsystem i uddannelsesinstitution</Description>
+        <StartDate xmlns="">2021-05-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">59</Identifier>
+        <Name xmlns="">Edora JobTech</Name>
+        <Description xmlns="">Edora JobTech</Description>
+        <StartDate xmlns="">2021-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">60</Identifier>
+        <Name xmlns="">Marselisborg IT - Virego</Name>
+        <Description xmlns="">Marselisborg IT - Virego</Description>
+        <StartDate xmlns="">2021-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </GetClientSystemTypeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

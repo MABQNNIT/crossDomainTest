@@ -1,0 +1,2067 @@
+﻿<?xml version="1.0" encoding="utf-16"?>
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetJobCenterListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10100</JobCenterIdentifier>
+        <JobCenterName xmlns="">København</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">101</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10101</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter København 101</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10102</JobCenterIdentifier>
+        <JobCenterName xmlns="">FASIT - AMC</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10103</JobCenterIdentifier>
+        <JobCenterName xmlns="">jobcenter navn123</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10104</JobCenterIdentifier>
+        <JobCenterName xmlns="">Hartmanns</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10105</JobCenterIdentifier>
+        <JobCenterName xmlns="">Konsulenthuset Ballisager</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10106</JobCenterIdentifier>
+        <JobCenterName xmlns="">AS3 Employment</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10107</JobCenterIdentifier>
+        <JobCenterName xmlns="">Akademikernes</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10108</JobCenterIdentifier>
+        <JobCenterName xmlns="">Alecto-Microworld ApS</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10109</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter København 109</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10110</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter København - Ungecent</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10111</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter for Arbejdsfastholde</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10112</JobCenterIdentifier>
+        <JobCenterName xmlns="">København-AMC</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10113</JobCenterIdentifier>
+        <JobCenterName xmlns="">FASIT - JKI</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10114</JobCenterIdentifier>
+        <JobCenterName xmlns="">Center for Kompetence og Beskæ</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10115</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter København 115</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10116</JobCenterIdentifier>
+        <JobCenterName xmlns="">FASIT - JKU</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10117</JobCenterIdentifier>
+        <JobCenterName xmlns="">FASIT - CAB</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10118</JobCenterIdentifier>
+        <JobCenterName xmlns="">Center for Beskæftigelse, Spro</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10119</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CBSI, Adm. tværgå</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10120</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CBSI-Danskudd.</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10121</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CBSI-Drift, Servic</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10122</JobCenterIdentifier>
+        <JobCenterName xmlns="">København,CBSI-JobformidlingII</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10123</JobCenterIdentifier>
+        <JobCenterName xmlns="">København,CBSI-JobformidlingI</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10124</JobCenterIdentifier>
+        <JobCenterName xmlns="">FASIT - CBSI</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10125</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CBSI-Sekretariat</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10126</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CBSI-Sprogcenterad</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10127</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CBSI-Unge og integ</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10128</JobCenterIdentifier>
+        <JobCenterName xmlns="">FASIT - CKB</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10129</JobCenterIdentifier>
+        <JobCenterName xmlns="">Københavns Erhvervshus</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10130</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKI - Lærkevej</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10131</JobCenterIdentifier>
+        <JobCenterName xmlns="">FASIT - BUF</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10132</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, Ydelsesservice</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10133</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter København - Arbejdsm</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10134</JobCenterIdentifier>
+        <JobCenterName xmlns="">AMC Karrierestedet</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10135</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter København - Karriere</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10136</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, Karrierestedet Tvær</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10137</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, AMC-Service og Udv</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10138</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, AMC-Særlig jobserv</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10139</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter København</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10140</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, Nyropsgade 43</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10141</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, AMC Dagpenge UDD</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10142</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, AMC Dagpenge 2</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10143</JobCenterIdentifier>
+        <JobCenterName xmlns="">AMC Sygedagpenge–Jobafklaring</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10144</JobCenterIdentifier>
+        <JobCenterName xmlns="">FASIT - KFF</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10145</JobCenterIdentifier>
+        <JobCenterName xmlns="">Socialforvaltningen</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10146</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, AMC-Kontanthjælp</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10147</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, AMC-Kontanthj. Jobs</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10148</JobCenterIdentifier>
+        <JobCenterName xmlns="">FASIT - SUF</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10149</JobCenterIdentifier>
+        <JobCenterName xmlns="">FASIT - TMF</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10150</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter København - Center f</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10151</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, IPS-Team</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10152</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKI Ressourceforløb</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10153</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKI-Job og service</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10154</JobCenterIdentifier>
+        <JobCenterName xmlns="">xx - CBSI Jobcenter Integratio</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10155</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKI-Jobindsats 1</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10156</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKI-Jobindsats 2</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10157</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKI-Jobindsats 3</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10158</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKI-Stab og Adm.</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10159</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKI-Udvalgte bolig</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10160</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKU</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10161</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKU-Borgermodtagel</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10162</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKU-Centeradminist</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10163</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKU-Erhvervsafdeli</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10164</JobCenterIdentifier>
+        <JobCenterName xmlns="">København. JKU-Forberedende u</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10165</JobCenterIdentifier>
+        <JobCenterName xmlns="">København. JKU-Fremskudt besk</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10166</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKU-Fremskudt Jobs</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10167</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKU-Fremskudt udda</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10168</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKU-Revalidering</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10169</JobCenterIdentifier>
+        <JobCenterName xmlns="">København,JKU Koordinering</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10170</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKA</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10171</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKA-Arbejdsfast. 1</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10172</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKA-Arbejdsfast. 2</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10173</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKA-Arbejdsfast. 3</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10174</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKA-Arbejdsfast. f</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10175</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, JKA-stab og servic</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10176</JobCenterIdentifier>
+        <JobCenterName xmlns="">FASIT - ØKF</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10177</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ubenyttet-Dit lokale jobcente</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10178</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ubenyttet-Dit lokale jobcente</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10179</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ubenyttet-Dit lokale jobcente</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10180</JobCenterIdentifier>
+        <JobCenterName xmlns="">Center for Afklaring og Beskæf</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10181</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CAB afdeling 1</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10182</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CAB afdeling 2</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10183</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CAB afdeling 3</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10184</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CAB afdeling 4</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10185</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CAB afdeling 5</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10186</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CAB afdeling 6</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10187</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CAB afdeling 7</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10188</JobCenterIdentifier>
+        <JobCenterName xmlns="">Københavns Kommune</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10189</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter København - Arbejdsm</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10190</JobCenterIdentifier>
+        <JobCenterName xmlns="">Center for Kompetence og Broby</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10191</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CKB-Administration</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10192</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CKB-Drift og servi</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10193</JobCenterIdentifier>
+        <JobCenterName xmlns="">Københavns Kommune</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10194</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CKB Afdeling 4</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10195</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CKB-Tværgående akt</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10196</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CKB Afdeling 1</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10197</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CKB Afdeling 2</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10198</JobCenterIdentifier>
+        <JobCenterName xmlns="">København, CKB Afdeling 3</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">10199</JobCenterIdentifier>
+        <JobCenterName xmlns="">Special Jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">14700</JobCenterIdentifier>
+        <JobCenterName xmlns="">Frederiksberg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">147</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">14701</JobCenterIdentifier>
+        <JobCenterName xmlns="">Frederiksberg jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">14702</JobCenterIdentifier>
+        <JobCenterName xmlns="">Akademikercenter Frederiksberg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15100</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ballerup</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">151</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15101</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ballerup jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15300</JobCenterIdentifier>
+        <JobCenterName xmlns="">Brøndby</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">153</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15301</JobCenterIdentifier>
+        <JobCenterName xmlns="">Brøndby</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15302</JobCenterIdentifier>
+        <JobCenterName xmlns="">Brøndby – Afd. Langbjerg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15303</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungehuset</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15700</JobCenterIdentifier>
+        <JobCenterName xmlns="">Gentofte</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">157</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15701</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Gentofte</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15702</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungecenter Gentofte</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15900</JobCenterIdentifier>
+        <JobCenterName xmlns="">Gladsaxe</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">159</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15901</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter og Indsats</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15903</JobCenterIdentifier>
+        <JobCenterName xmlns="">Job og Ressourcer</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15904</JobCenterIdentifier>
+        <JobCenterName xmlns="">Job og Kompetencer</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15905</JobCenterIdentifier>
+        <JobCenterName xmlns="">Job og Indsats</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15906</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungeenheden</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15907</JobCenterIdentifier>
+        <JobCenterName xmlns="">Job og Virksomhed</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15908</JobCenterIdentifier>
+        <JobCenterName xmlns="">Job og Helbred</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15909</JobCenterIdentifier>
+        <JobCenterName xmlns="">Job og Formidling-alm. inds.</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15910</JobCenterIdentifier>
+        <JobCenterName xmlns="">Job og Formidling–projekter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">15911</JobCenterIdentifier>
+        <JobCenterName xmlns="">Administration og Mødeledelse</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">16100</JobCenterIdentifier>
+        <JobCenterName xmlns="">Glostrup</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">161</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">16101</JobCenterIdentifier>
+        <JobCenterName xmlns="">Glostrup</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">16300</JobCenterIdentifier>
+        <JobCenterName xmlns="">Herlev</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">163</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">16301</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Herlev</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">16500</JobCenterIdentifier>
+        <JobCenterName xmlns="">Albertslund</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">165</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">16501</JobCenterIdentifier>
+        <JobCenterName xmlns="">Albertslund</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">16502</JobCenterIdentifier>
+        <JobCenterName xmlns="">Uddannelse &amp; Job</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">16700</JobCenterIdentifier>
+        <JobCenterName xmlns="">Hvidovre</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">167</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">16701</JobCenterIdentifier>
+        <JobCenterName xmlns="">Hvidovre</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">16702</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungeenheden</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">16703</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobc. Hvidovre Plan og Indsats</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">16704</JobCenterIdentifier>
+        <JobCenterName xmlns="">Afklaringstemaet</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">16900</JobCenterIdentifier>
+        <JobCenterName xmlns="">Høje-Taastrup</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">169</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">16901</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Høje-Taastrup</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">16902</JobCenterIdentifier>
+        <JobCenterName xmlns="">Job og Fremtid</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">17300</JobCenterIdentifier>
+        <JobCenterName xmlns="">Lyngby-Taarbæk</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">173</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">17301</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Lyngby-Taarbæk</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">17500</JobCenterIdentifier>
+        <JobCenterName xmlns="">Rødovre</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">175</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">17501</JobCenterIdentifier>
+        <JobCenterName xmlns="">Rødovre</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">18300</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ishøj Jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">183</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">18301</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ishøj Jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">18500</JobCenterIdentifier>
+        <JobCenterName xmlns="">Tårnby</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">185</MunicipalityCode>
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">155</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">18501</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Tårnby</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">18502</JobCenterIdentifier>
+        <JobCenterName xmlns="">Dragoer</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">18503</JobCenterIdentifier>
+        <JobCenterName xmlns="">Virksomhedsservice</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">18504</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungecenter Tårnby</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">18700</JobCenterIdentifier>
+        <JobCenterName xmlns="">Vallensbæk</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">187</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">18701</JobCenterIdentifier>
+        <JobCenterName xmlns="">Vallensbæk</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">18702</JobCenterIdentifier>
+        <JobCenterName xmlns="">Vallensbæk</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">19000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Furesø</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">190</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">19001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Furesø</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">20100</JobCenterIdentifier>
+        <JobCenterName xmlns="">Allerød</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">201</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">20101</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">21000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Fredensborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">210</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">21001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Fredensborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">21002</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungeindsats Fredensborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">21700</JobCenterIdentifier>
+        <JobCenterName xmlns="">Helsingør</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">217</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">21701</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Helsingør</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">21702</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungeenheden</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">21900</JobCenterIdentifier>
+        <JobCenterName xmlns="">Hillerød</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">219</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">21901</JobCenterIdentifier>
+        <JobCenterName xmlns="">Hillerød</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">21902</JobCenterIdentifier>
+        <JobCenterName xmlns="">HUV</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">22300</JobCenterIdentifier>
+        <JobCenterName xmlns="">Hørsholm</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">223</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">22301</JobCenterIdentifier>
+        <JobCenterName xmlns="">Hørsholm</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">23000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Rudersdal</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">230</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">23001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Rudersdal Jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">24000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Egedal</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">240</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">24001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Egedal</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">25000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Frederikssund</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">250</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">25001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Frederikssund</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">25002</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungekontakten</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">25300</JobCenterIdentifier>
+        <JobCenterName xmlns="">Greve</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">253</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">25301</JobCenterIdentifier>
+        <JobCenterName xmlns="">Greve Jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">25900</JobCenterIdentifier>
+        <JobCenterName xmlns="">Køge</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">259</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">25901</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Køge</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">25902</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungecentret</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">25903</JobCenterIdentifier>
+        <JobCenterName xmlns="">Projekthuset Jobcenter Køge</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">25904</JobCenterIdentifier>
+        <JobCenterName xmlns="">Rekruttering Køge Bugt</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">26000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Halsnæs</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">260</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">26001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Halsnæs</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">26002</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungeværket Halsnæs Kommune</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">26500</JobCenterIdentifier>
+        <JobCenterName xmlns="">Roskilde</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">265</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">26501</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Roskilde</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">26502</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungeguiden</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">26900</JobCenterIdentifier>
+        <JobCenterName xmlns="">Solrød</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">269</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">26901</JobCenterIdentifier>
+        <JobCenterName xmlns="">Solrød</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">26902</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobhuset</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">27000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Gribskov</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">270</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">27001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">30600</JobCenterIdentifier>
+        <JobCenterName xmlns="">Odsherred</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">306</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">30601</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Odsherred</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">31600</JobCenterIdentifier>
+        <JobCenterName xmlns="">Holbæk</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">316</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">31601</JobCenterIdentifier>
+        <JobCenterName xmlns="">Holbæk jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">32000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Faxe</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">320</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">32001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Center for Beskæftigelse</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">32600</JobCenterIdentifier>
+        <JobCenterName xmlns="">Kalundborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">326</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">32601</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter, Torvet 3</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">32900</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ringsted</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">329</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">32901</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Ringsted</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">33000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Slagelse</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">330</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">33001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Slagelse</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">33600</JobCenterIdentifier>
+        <JobCenterName xmlns="">Stevns</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">336</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">33601</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Stevns</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">33602</JobCenterIdentifier>
+        <JobCenterName xmlns="">Rekruttering Køge Bugt</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">34000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Sorø</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">340</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">34001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Sorø Jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">35000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Lejre</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">350</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">35001</JobCenterIdentifier>
+        <JobCenterName xmlns="">CJS Center for Job &amp; Social</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">36000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Lolland</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">360</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">36001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Lolland</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">37000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Næstved</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">370</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">37001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Naestved</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">37600</JobCenterIdentifier>
+        <JobCenterName xmlns="">Guldborgsund</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">376</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">37601</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Guldborgsund</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">39000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Vordingborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">390</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">39001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Vordingborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">39002</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungecenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">39003</JobCenterIdentifier>
+        <JobCenterName xmlns="">Skiftesporet</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">39004</JobCenterIdentifier>
+        <JobCenterName xmlns="">Dagpenge og Opkvalificering</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">39005</JobCenterIdentifier>
+        <JobCenterName xmlns="">Vordingborg Integrationsteamet</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">40000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Bornholm</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">400</MunicipalityCode>
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">411</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">40001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Bornholm</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">41000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Middelfart</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">410</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">41001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Middelfart</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">42000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Assens</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">420</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">42001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Assens</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">43000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Faaborg-Midtfyn</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">430</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">43001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Faaborg-Midtfyn</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">43002</JobCenterIdentifier>
+        <JobCenterName xmlns="">Borgerservice Faaborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">43003</JobCenterIdentifier>
+        <JobCenterName xmlns="">Borgerservice Ringe</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">43004</JobCenterIdentifier>
+        <JobCenterName xmlns="">Center for Aktiv Indsats</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">43005</JobCenterIdentifier>
+        <JobCenterName xmlns="">Center Nørrevænget</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">44000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Kerteminde</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">440</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">44001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Kerteminde</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">45000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Nyborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">450</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">45001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Nyborg Jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">46100</JobCenterIdentifier>
+        <JobCenterName xmlns="">Odense</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">461</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">46101</JobCenterIdentifier>
+        <JobCenterName xmlns="">Beskæftigelses og Socialforval</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">47900</JobCenterIdentifier>
+        <JobCenterName xmlns="">Svendborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">479</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">47901</JobCenterIdentifier>
+        <JobCenterName xmlns="">Svendborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">47902</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcentret i Ungekontakten</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">48000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Nordfyn</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">480</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">48001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Nordfyn</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">48002</JobCenterIdentifier>
+        <JobCenterName xmlns="">Kompetencecenteret - Lukket</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">48003</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungeposten</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">48200</JobCenterIdentifier>
+        <JobCenterName xmlns="">Langeland</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">482</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">48201</JobCenterIdentifier>
+        <JobCenterName xmlns="">Langeland</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">49200</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ærø</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">492</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">49201</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Ærø</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">51000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Haderslev</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">510</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">51001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Haderslev</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">51003</JobCenterIdentifier>
+        <JobCenterName xmlns="">Unge team</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">53000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Billund</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">530</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">53001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Billund</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">54000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Sønderborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">540</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">54001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Sønderborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">55000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Tønder</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">550</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">55001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Tønder</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">55002</JobCenterIdentifier>
+        <JobCenterName xmlns="">Tønder Rådhus</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">55004</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungeenheden</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">55005</JobCenterIdentifier>
+        <JobCenterName xmlns="">Job &amp; Karriere</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">56100</JobCenterIdentifier>
+        <JobCenterName xmlns="">Esbjerg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">561</MunicipalityCode>
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">563</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">56101</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Esbjerg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">56102</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Fanø</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">56103</JobCenterIdentifier>
+        <JobCenterName xmlns="">JobAktiv Energivej</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">56104</JobCenterIdentifier>
+        <JobCenterName xmlns="">JobAktiv Ribe</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">56105</JobCenterIdentifier>
+        <JobCenterName xmlns="">JobAktiv CSV</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">56106</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobafklaring Skolebakken</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">56107</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobafklaring Ravnevej</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">56108</JobCenterIdentifier>
+        <JobCenterName xmlns="">Uddannelseshuset</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">56109</JobCenterIdentifier>
+        <JobCenterName xmlns="">Integrationshuset</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">57300</JobCenterIdentifier>
+        <JobCenterName xmlns="">Varde</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">573</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">57301</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Varde</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">57500</JobCenterIdentifier>
+        <JobCenterName xmlns="">Vejen</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">575</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">57501</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Vejen</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">58000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Aabenraa</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">580</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">58001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Aabenraa</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">58002</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungeindsatsen</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">58003</JobCenterIdentifier>
+        <JobCenterName xmlns="">Job- og Afklaring</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">58004</JobCenterIdentifier>
+        <JobCenterName xmlns="">Job og Helbred</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">60700</JobCenterIdentifier>
+        <JobCenterName xmlns="">Fredericia</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">607</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">60701</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Danmarksstræde</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">60702</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Rådhuset</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">60703</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Mosegårdsvej</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">60704</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Medborgerhuset</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">61500</JobCenterIdentifier>
+        <JobCenterName xmlns="">Horsens</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">615</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">61501</JobCenterIdentifier>
+        <JobCenterName xmlns="">Horsens Jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">62100</JobCenterIdentifier>
+        <JobCenterName xmlns="">Kolding</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">621</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">62101</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Kolding</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">63000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Vejle</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">630</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">63001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Vejle Jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">65700</JobCenterIdentifier>
+        <JobCenterName xmlns="">Herning</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">657</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">65701</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Herning</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">65702</JobCenterIdentifier>
+        <JobCenterName xmlns="">Rådhuset</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">65703</JobCenterIdentifier>
+        <JobCenterName xmlns="">Social- og Jobindsats, Godsban</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">65704</JobCenterIdentifier>
+        <JobCenterName xmlns="">Sygefravær og Jobfastholdelse</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">65705</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungevejledningen</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">66100</JobCenterIdentifier>
+        <JobCenterName xmlns="">Holstebro</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">661</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">66101</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Holstebro</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">66500</JobCenterIdentifier>
+        <JobCenterName xmlns="">Lemvig</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">665</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">66501</JobCenterIdentifier>
+        <JobCenterName xmlns="">Lemvig</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">67100</JobCenterIdentifier>
+        <JobCenterName xmlns="">Struer</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">671</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">67101</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">70600</JobCenterIdentifier>
+        <JobCenterName xmlns="">Syddjurs</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">706</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">70601</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Syddjurs</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">70700</JobCenterIdentifier>
+        <JobCenterName xmlns="">Norddjurs</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">707</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">70701</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Norddjurs</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">71000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Favrskov</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">710</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">71001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">72700</JobCenterIdentifier>
+        <JobCenterName xmlns="">Odder</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">727</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">72701</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Odder</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">72702</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Odder</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">72703</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Odder</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">72704</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Odder</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">72705</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungeenheden Campus</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">73000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Randers</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">730</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">73001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Randers</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">74000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Silkeborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">740</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">74001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Silkeborg Jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">74002</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Silkeborg - Job og E</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">74100</JobCenterIdentifier>
+        <JobCenterName xmlns="">Samsø</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">741</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">74101</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Samsø</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">74600</JobCenterIdentifier>
+        <JobCenterName xmlns="">Skanderborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">746</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">74601</JobCenterIdentifier>
+        <JobCenterName xmlns="">Arbejdsmarked og Social</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">74602</JobCenterIdentifier>
+        <JobCenterName xmlns="">Kompetencecenter Skanderborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">75100</JobCenterIdentifier>
+        <JobCenterName xmlns="">Århus</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">751</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">75101</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Aarhus</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">75600</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ikast-Brande</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">756</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">75601</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Ikast-Brande</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">76000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ringkøbing-Skjern</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">760</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">76001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Ringkøbing-Skjern</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">76600</JobCenterIdentifier>
+        <JobCenterName xmlns="">Hedensted</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">766</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">76601</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Hedensted</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">77300</JobCenterIdentifier>
+        <JobCenterName xmlns="">Morsø</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">773</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">77301</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Mors</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">77900</JobCenterIdentifier>
+        <JobCenterName xmlns="">Skive</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">779</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">77901</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Skive</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">78700</JobCenterIdentifier>
+        <JobCenterName xmlns="">Thisted</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">787</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">78701</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Thisted</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">79100</JobCenterIdentifier>
+        <JobCenterName xmlns="">Viborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">791</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">79101</JobCenterIdentifier>
+        <JobCenterName xmlns="">Viborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">81000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Brønderslev</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">810</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">81001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Brønderslev</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">81002</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungecenter Brønderslev</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">81300</JobCenterIdentifier>
+        <JobCenterName xmlns="">Frederikshavn</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">813</MunicipalityCode>
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">825</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">81301</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Frederikshavn</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">81302</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Frederikshavn, Læsø </JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">81303</JobCenterIdentifier>
+        <JobCenterName xmlns="">Den Kommunale Ungeindsats</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">81304</JobCenterIdentifier>
+        <JobCenterName xmlns="">Arbejdsmarked Team Integration</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">82000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Vesthimmerland</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">820</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">82001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Vesthimmerland</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">84000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Rebild</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">840</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">84001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Rebild Jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">84600</JobCenterIdentifier>
+        <JobCenterName xmlns="">Mariagerfjord</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">846</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">84601</JobCenterIdentifier>
+        <JobCenterName xmlns="">Mariagerfjord</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">84603</JobCenterIdentifier>
+        <JobCenterName xmlns="">Unge Center</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">84900</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jammerbugt</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">849</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">84901</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jammerbugt Jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">84902</JobCenterIdentifier>
+        <JobCenterName xmlns="">Ungeenheden</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">85100</JobCenterIdentifier>
+        <JobCenterName xmlns="">Aalborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">851</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">85101</JobCenterIdentifier>
+        <JobCenterName xmlns="">Aalborg</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">85102</JobCenterIdentifier>
+        <JobCenterName xmlns="">Uddannelseshuset Jobcenter</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">85103</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobhuset</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">85104</JobCenterIdentifier>
+        <JobCenterName xmlns="">Job- og Aktivhuset</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">85106</JobCenterIdentifier>
+        <JobCenterName xmlns="">Job- og Integrationshuset</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">85108</JobCenterIdentifier>
+        <JobCenterName xmlns="">International House</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">85109</JobCenterIdentifier>
+        <JobCenterName xmlns="">Sygedagpengehuset</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">85111</JobCenterIdentifier>
+        <JobCenterName xmlns="">RessourceCenter Aalborg - RCA</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">86000</JobCenterIdentifier>
+        <JobCenterName xmlns="">Hjørring</JobCenterName>
+        <MunicipalityCodeCollection xmlns="">
+          <MunicipalityCode xmlns="http://rep.oio.dk/cpr.dk/xml/schemas/core/2005/03/18/">860</MunicipalityCode>
+        </MunicipalityCodeCollection>
+      </JobCenter>
+      <JobCenter>
+        <JobCenterIdentifier xmlns="">86001</JobCenterIdentifier>
+        <JobCenterName xmlns="">Jobcenter Hjørring</JobCenterName>
+        <MunicipalityCodeCollection xmlns="" />
+      </JobCenter>
+    </GetJobCenterListResponse>
+  </s:Body>
+</s:Envelope>

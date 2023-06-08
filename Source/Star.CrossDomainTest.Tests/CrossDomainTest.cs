@@ -31,7 +31,7 @@ namespace Star.CrossDomainTest.Tests
             {
                 GetCvResponseDto cvBeforeUpdate = await executor.InJobSearch().AsJobCenter().Call(x => x.Cv.V2.GetCv());
 
-                executor.SwitchCpr("1212121212");
+                string newCpr = executor.SwitchCpr();
 
                 GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V2.GetCv());
             }

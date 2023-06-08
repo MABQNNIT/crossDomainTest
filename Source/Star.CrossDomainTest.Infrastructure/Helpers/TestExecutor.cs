@@ -16,6 +16,7 @@ using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -31,9 +32,19 @@ public class TestExecutor : IAsyncDisposable
         ServiceProvider = BuildServiceProvider();
     }
 
-    public void SwitchCpr(string civilRegistrationIdentifier)
+    public string SwitchCpr()
     {
-        TestPerson.CivilRegistrationIdentifier = civilRegistrationIdentifier;
+        CivilRegistrationIdentifier cpr = TestPerson.CivilRegistrationIdentifier;
+        for (int i = 0; i < 3; i++)
+        {
+            string newCpr = new RandomCprGenerator().Generate(cpr.GetAge(), _ => false);
+            if (newCpr != cpr.Value)
+            {
+                TestPerson.CivilRegistrationIdentifier = newCpr;
+                return TestPerson.CivilRegistrationIdentifier;
+            }
+        }
+        throw new Exception("Unable to generate new cpr number");
     }
 
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
@@ -55,6 +66,10 @@ public class TestExecutor : IAsyncDisposable
         IServiceCollection services = new ServiceCollection();
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
         services.AddSingleton<EventHandlerManager>();
+        services.AddTransient<JobSearchBatchJobFacade>();
+        services.AddTransient<TaxonomyBatchJobFacade>();
+        services.AddTransient<EksternKommunikationBatchJobFacade>();
+        services.AddTransient<EksterneDataBatchJobFacade>();
         services.AddTransient<IJobSearchDefaultDataProvider, JobSearchDefaultDataProvider>();
         services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(_containerEnvironmentBuilder));
         services.AddTransient<ITaxonomyDefaultDataProvider, TaxonomyDefaultDataProvider>();

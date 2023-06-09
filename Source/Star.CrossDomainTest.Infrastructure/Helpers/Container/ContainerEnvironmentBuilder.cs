@@ -308,7 +308,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithEnvironment("AppSettings__SamlTarget", "LssDocker")
             //.WithEnvironment("AppSettings__WcfServiceAddress", "serviceT13.startest.dk")
             .WithEnvironment("AppSettings__WcfServiceAddress", Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpsEndpoint()))
-            .WithEnvironment("AppSettings__JobSearch.BaseUrl", "https://" + JobSearch!.WebApi!.Image.Name)
+            .WithEnvironmentIfValueNotNull("AppSettings__JobSearch.BaseUrl", JobSearch.WebApi!.ToDockerHttpsEndpoint())
             .WithEnvironment("AppSettings__Ydelsesudstilling.BaseUrl", Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
             .WithEnvironment("AppSettings__Taxonomy.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
             .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))

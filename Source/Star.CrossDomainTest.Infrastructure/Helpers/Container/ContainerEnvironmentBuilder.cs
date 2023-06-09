@@ -29,6 +29,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null);
     public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null);
     public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("14", null, null, null);
+    public WebApiContainer? Lss { get; private set; }
     public IContainer? InitContainer { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public MsSqlContainer? ProfileDataDbContainer { get; private set; }
@@ -193,7 +194,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public IContainerEnvironmentBuilderStep WithEksternKommunikationEventReceiver()
     {
         var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/eksternkommunikation-eventreceiver:latest-stable")
+            .WithImage("starplatform.azurecr.io/eksternkommunikation-eventreceiver:latest-stable")
             .WithName(GetNameSeed("eksternkommunikation-eventreceiver.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -294,8 +295,8 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         int port = _webApiPortCounter;
         Interlocked.Increment(ref _webApiPortCounter);
         var container = new WebApiBuilder()
-            //.WithImage($"starplatform.azurecr.io/lss-webapp:latest-stable")
-            .WithImage($"lss-webapp")
+            .WithImage("starplatform.azurecr.io/lss-webapp:latest-stable")
+            //.WithImage($"lss-webapp")
             .WithName(GetNameSeed("lss-webapp.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -320,22 +321,10 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(InitContainer)
-            //.WithStartupCallback(async (c, token) =>
-            //{
-            //    ExecResult result = await c.ExecAsync(new[] { "curl", $"https://localhost/Security/SamlReceiver?ticket=whatever" }, token);
-            //    if (result.ExitCode != 0)
-            //    {
-            //        throw new InvalidOperationException(result.Stdout);
-            //    }
-            //})
             .Build();
         _containers.Add(container);
 
-        EksternKommunikation = EksternKommunikation with
-        {
-            WebApi = container
-        };
-
+        Lss = container;
         return this;
     }
 
@@ -344,8 +333,8 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         int port = _webApiPortCounter;
         Interlocked.Increment(ref _webApiPortCounter);
         var container = new WebApiBuilder()
-            //.WithImage($"starplatform.azurecr.io/lss-webapp:latest-stable")
-            .WithImage($"lss-webapp")
+            .WithImage("starplatform.azurecr.io/lss-webapp:latest-stable")
+            //.WithImage($"lss-webapp")
             .WithName(GetNameSeed("lss-webapp.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -368,21 +357,10 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(InitContainer)
-            //.WithStartupCallback(async (c, token) =>
-            //{
-            //    ExecResult result = await c.ExecAsync(new[] { "curl", $"https://localhost/Security/SamlReceiver?ticket=whatever" }, token);
-            //    if (result.ExitCode != 0)
-            //    {
-            //        throw new InvalidOperationException(result.Stdout);
-            //    }
-            //})
             .Build();
         _containers.Add(container);
 
-        EksternKommunikation = EksternKommunikation with
-        {
-            WebApi = container
-        };
+        Lss = container;
 
         return this;
     }

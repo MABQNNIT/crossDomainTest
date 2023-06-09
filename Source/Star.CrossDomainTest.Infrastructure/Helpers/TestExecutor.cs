@@ -16,7 +16,6 @@ using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
-using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -34,7 +33,7 @@ public class TestExecutor : IAsyncDisposable
 
     public string SwitchCpr()
     {
-        CivilRegistrationIdentifier cpr = TestPerson.CivilRegistrationIdentifier;
+        CivilRegistrationIdentifier cpr = new(TestPerson.CivilRegistrationIdentifier);
         for (int i = 0; i < 3; i++)
         {
             string newCpr = new RandomCprGenerator().Generate(cpr.GetAge(), _ => false);

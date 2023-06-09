@@ -4,7 +4,6 @@ using Star.CrossDomainTest.Infrastructure;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.Framework.Security;
-using Star.JobSearch.ClientApi.V2.Cv;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 using System;
@@ -14,28 +13,6 @@ namespace Star.CrossDomainTest.Tests
 {
 	public class CrossDomainTest
     {
-        [Test]
-        public async Task Test3()
-        {
-            IContainerEnvironmentBuilder environment = CreateFullEnvironment();
-
-            TestPersonBuilder builder = TestPersonBuilder.Create(environment)
-                .WithJobCenter("10100")
-                .WithPersonName()
-                .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
-                .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
-                .WithCv();
-
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
-            {
-                GetCvResponseDto cvBeforeUpdate = await executor.InJobSearch().AsJobCenter().Call(x => x.Cv.V2.GetCv());
-
-                string newCpr = executor.SwitchCpr();
-
-                GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V2.GetCv());
-            }
-        }
-        
         [Test]
         public async Task DawaTest()
         {

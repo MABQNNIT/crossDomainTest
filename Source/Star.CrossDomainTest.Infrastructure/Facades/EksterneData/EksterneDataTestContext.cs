@@ -26,12 +26,12 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
         return new EksterneDataImpersonatedTestContext(new EksterneDataFacades(testPerson, securityContext, serviceProvider));
     }
 
-    public static async Task InsertCprChange(string newCpr, DbHelper dbHelper, TestPerson person)
+    public static async Task InsertCprChange(string oldCivilRegistrationIdentifier, string newCivilRegistrationIdentifier, DbHelper dbHelper)
     {
         await dbHelper.Insert("Event.BorgerstamdataOpdateretEvent_v2", new
         {
-            PersonNummer = person.CivilRegistrationIdentifier,
-            Personnummerhistorikstruktur = $"[{{\"Personnummer\":\"{person.CivilRegistrationIdentifier}\", \"Personstatus\":60, \"PersonnummerSlutdato\":\"1999-05-27T09:55:00+02:00\"}},{{\"Personnummer\":\"{newCpr}\", \"Personstatus\":1, \"PersonnummerSlutdato\":null}}]",
+            PersonNummer = newCivilRegistrationIdentifier,
+            Personnummerhistorikstruktur = $"[{{\"Personnummer\":\"{oldCivilRegistrationIdentifier}\", \"Personstatus\":60, \"PersonnummerSlutdato\":\"1999-05-27T09:55:00+02:00\"}},{{\"Personnummer\":\"{newCivilRegistrationIdentifier}\", \"Personstatus\":1, \"PersonnummerSlutdato\":null}}]",
             Personstatus = 1,
             Personstatushaendelsesdato = new DateTime(1753, 01, 01),
             Fornavne = "Ananthajothy",

@@ -2,7 +2,7 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
-public class CivilRegistrationIdentifier
+internal class CivilRegistrationIdentifier
 {
     public string Value { get; }
     public DateOnly BirthDate { get; }
@@ -11,7 +11,7 @@ public class CivilRegistrationIdentifier
     {
         if (value.Length != 10)
         {
-            throw new ArgumentException("CPR-nummeret skal være 10 cifre.");
+            throw new ArgumentException("CivilRegistrationIdentifier must be have the length of 10");
         }
         Value = value;
         BirthDate = GetBirthDay();
@@ -29,7 +29,7 @@ public class CivilRegistrationIdentifier
         if (!DateTime.TryParseExact(century + dob, "yyyyMMdd", null, System.Globalization.DateTimeStyles.None,
                 out DateTime birthDate))
         {
-            throw new ArgumentException("Ugyldigt CPR-nummer.");
+            throw new ArgumentException("Invalid CivilRegistrationIdentifier date");
         }
 
         return DateOnly.FromDateTime(birthDate);

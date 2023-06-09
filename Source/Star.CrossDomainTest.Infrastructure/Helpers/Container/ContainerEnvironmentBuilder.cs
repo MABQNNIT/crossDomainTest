@@ -23,6 +23,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
     public DockerMockedServer<WebHookMockServerEndpoint>? Webhook { get; private set; }
     public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; private set; }
+    public DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; private set; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; private set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
     public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null);
@@ -306,14 +307,14 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithEnvironment("AppSettings__SamlTarget", "LssDocker")
             //.WithEnvironment("AppSettings__WcfServiceAddress", "serviceT13.startest.dk")
             .WithEnvironment("AppSettings__WcfServiceAddress", Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpsEndpoint()))
-            .WithEnvironment("JobSearch.BaseUrl", "https://jobsearchT13.jobnettest.dk")
-            .WithEnvironment("Ydelsesudstilling.BaseUrl", "https://ydelsesudstillingt13.startest.dk")
-            .WithEnvironment("Taxonomy.BaseUrl", "https://taxonomyt13.startest.dk")
-            .WithEnvironment("Kontaktforloeb.BaseUrl", "https://kontaktforloebt13.startest.dk")
-            .WithEnvironment("Borgerkommunikation.BaseUrl", "https://borgerkommunikationt13.startest.dk")
-            .WithEnvironment("Virksomhedsindsats.BaseUrl", "https://virksomhedsindsatsT13.startest.dk")
-            .WithEnvironment("VisiteringOgStatus.BaseUrl", "https://visiteringogstatusT13.startest.dk")
-            .WithEnvironment("EksterneData.BaseUrl", "https://eksternedatat13.startest.dk/")
+            .WithEnvironment("AppSettings__JobSearch.BaseUrl", "https://" + JobSearch!.WebApi!.Image.Name)
+            .WithEnvironment("AppSettings__Ydelsesudstilling.BaseUrl", Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
+            .WithEnvironment("AppSettings__Taxonomy.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
+            .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
+            .WithEnvironment("AppSettings__Borgerkommunikation.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
+            .WithEnvironment("AppSettings__Virksomhedsindsats.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
+            .WithEnvironment("AppSettings__VisiteringOgStatus.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
+            .WithEnvironment("AppSettings__EksterneData.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
@@ -416,6 +417,17 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         Dfdg = new DockerMockedServer<DfdgMockServerEndpoint>(GetNameSeed("dfdg"), port, new DfdgMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Dfdg);
     }
+
+    public IContainerEnvironmentBuilderStep WithMockServerLegacy(string scriptSubFolder)
+    {
+        EnsureOnlyOneInstance(x => x.Legacy);
+        int port = _wireMockPortCounter;
+        Interlocked.Increment(ref _wireMockPortCounter);
+
+        Legacy = new DockerMockedServer<LegacyMockServerEndpoint>(GetNameSeed("legacy"), port, new LegacyMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(Legacy);
+    }
+
 
     public IContainerEnvironmentBuilderStep WithMockServerAnkiroSearch(string scriptSubFolder)
     {

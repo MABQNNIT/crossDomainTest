@@ -971,6 +971,32 @@
         },
         "bodyFileName": "SamlSSOService_2_AuthenticationQuery.xml"
       }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/v1/EscoStar/occupations"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyFileName": "occupations.json"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/v1/CodeLists"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyFileName": "GetAllVirksomhedsindsatsCodeLists.json"
+      }
     }
   ]
 }

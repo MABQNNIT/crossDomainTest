@@ -11,7 +11,13 @@ public class LssTest
     public async Task TestLss()
     {
         IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
+            .WithRabbitMq()
+            .WithProfileData()
+            .WithStagingDwh()
             .WithMockServerDfdg("Simple1")
+            //.WithMockServerLegacy("Simple1")
+            .WithJobSearchDb()
+            .WithJobSearchWebApi()
             .WithLss()
             .Build();
 

@@ -1,12 +1,12 @@
-﻿using System.Threading.Tasks;
-using Microsoft.Data.SqlClient;
+﻿using Microsoft.Data.SqlClient;
+using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 public class ProfileDataBuilder
 {
     private readonly string _connectionString;
-        
+
     public ProfileDataBuilder(string connectionString)
     {
         _connectionString = connectionString;
@@ -795,6 +795,7 @@ INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VAL
 INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'nykomnr', 707)
 INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'star', 5)
 INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'star', 1)
+INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'star', 2)
 INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'star', 17)
 INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'star', 16)
 INSERT [dbo].[tblUserLogins] ([UserName], [LoginDate], [IPaddress], [ActiveOrganisationType], [ActiveOrganisationCode], [Target]) VALUES (N'{user}', CAST(N'2023-02-14T16:48:54.217' AS DateTime), N'::1', N'5', N'1', N'Portal')

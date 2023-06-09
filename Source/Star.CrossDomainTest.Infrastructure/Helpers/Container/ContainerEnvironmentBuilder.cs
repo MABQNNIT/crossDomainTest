@@ -295,8 +295,8 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         int port = _webApiPortCounter;
         Interlocked.Increment(ref _webApiPortCounter);
         var container = new WebApiBuilder()
-            .WithImage("starplatform.azurecr.io/lss-webapp:latest-stable")
-            //.WithImage($"lss-webapp")
+            //.WithImage("starplatform.azurecr.io/lss-webapp:latest-stable")
+            .WithImage($"lss-webapp")
             .WithName(GetNameSeed("lss-webapp.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -306,10 +306,9 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithEnvironment("LssFunctionCertificateSubjectName", Constants.LSSCertSubjectName)
             .WithEnvironment("AppSettings__SamlHost", "amportalt13.startest.dk")
             .WithEnvironment("AppSettings__SamlTarget", "LssDocker")
-            //.WithEnvironment("AppSettings__WcfServiceAddress", "serviceT13.startest.dk")
             .WithEnvironment("AppSettings__WcfServiceAddress", Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpsEndpoint()))
-            .WithEnvironment("AppSettings__JobSearch.BaseUrl", "https://" + JobSearch!.WebApi!.Image.Name)
-            .WithEnvironment("AppSettings__Ydelsesudstilling.BaseUrl", Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
+            .WithEnvironment("AppSettings__JobSearch.BaseUrl", "https://" + GetNameSeed("jobsearch-webapi.star.localhost"))
+            .WithEnvironment("AppSettings__Ydelsesudstilling.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
             .WithEnvironment("AppSettings__Taxonomy.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
             .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
             .WithEnvironment("AppSettings__Borgerkommunikation.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))

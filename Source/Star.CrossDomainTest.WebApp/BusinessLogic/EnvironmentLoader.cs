@@ -17,15 +17,41 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                 return;
             }
 
-            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.CreateFullEnvironment();
+            IContainerEnvironmentBuilder environment = CreateFullEnvironment();
 
             await environment.StartAsync();
 
             var profileDataBuilder = new ProfileDataBuilder(Constants.GetConnectionString(true, environment.ProfileDataDbContainer));
-            await profileDataBuilder.Build(Constants.ModerniseringFunktionscertifikatFid);
+            //await profileDataBuilder.Build(Constants.ModerniseringFunktionscertifikatFid);
+            await profileDataBuilder.Build(Constants.LSSCertSubjectName);
 
             _isLoaded = true;
             _environment = environment;
+        }
+
+        private static IContainerEnvironmentBuilder CreateFullEnvironment()
+        {
+            return ContainerEnvironmentBuilderFactory.Create()
+                .WithRabbitMq()
+                .WithProfileData()
+                .WithStagingDwh()
+                .WithMockServerDfdg("Simple1")
+                //.WithMockServerLegacy("Simple1")
+                .WithJobSearchDb()
+                .WithJobSearchWebApi()
+                .WithLss()
+                .Build();
+
+            //return ContainerEnvironmentBuilderFactory.Create()
+            //    .WithProfileData()
+            //    .WithStagingDwh()
+            //    .WithRabbitMq()
+            //    .WithJobSearchDb()
+            //    .WithJobSearchWebApi()
+            //    .WithJobSearchEventReceiver()
+            //    .WithMockServerDfdg("Simple1")
+            //    .WithLss()
+            //    .Build();
         }
 
         public static IContainerEnvironmentBuilder GetEnvironment()

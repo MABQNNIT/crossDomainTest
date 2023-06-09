@@ -3,6 +3,7 @@ using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
+using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
@@ -15,7 +16,6 @@ using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
-using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 

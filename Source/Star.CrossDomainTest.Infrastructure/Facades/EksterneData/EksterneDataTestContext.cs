@@ -1,9 +1,9 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers;
+﻿using DotNet.Testcontainers.Containers;
+using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.Framework.Security;
 using System;
 using System.Threading.Tasks;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using DotNet.Testcontainers.Containers;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 
@@ -65,8 +65,7 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
         });
     }
 
-
-    public static async Task InsertAddresseOpdateretEventData(string streetName, string streetBuildingIdentifier, string postCodeIdentifier, string districtName, DbHelper dbHelper, TestPerson person)
+    public static async Task InsertBorgerstamdataOpdateretEventData(string streetName, string streetBuildingIdentifier, string postCodeIdentifier, string districtName, DbHelper dbHelper, TestPerson person)
     {
         await dbHelper.Insert("Event.BorgerstamdataOpdateretEvent_v2", new
         {

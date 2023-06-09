@@ -8,7 +8,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
     public partial class CodeListsFacades
     {
-        public CodeListsFacades(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        public CodeListsFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             V1 = new CodeListsV1Facade(testPerson, securityContext, serviceProvider);
         }

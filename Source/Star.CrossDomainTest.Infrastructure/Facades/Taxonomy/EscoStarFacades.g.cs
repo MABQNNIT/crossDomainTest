@@ -8,7 +8,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
     public partial class EscoStarFacades
     {
-        public EscoStarFacades(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        public EscoStarFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             V1 = new EscoStarV1Facade(testPerson, securityContext, serviceProvider);
             V2 = new EscoStarV2Facade(testPerson, securityContext, serviceProvider);

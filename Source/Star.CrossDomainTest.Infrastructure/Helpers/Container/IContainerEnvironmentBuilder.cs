@@ -5,6 +5,7 @@ using DotNet.Testcontainers.Containers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
@@ -18,6 +19,7 @@ public interface IContainerEnvironmentBuilder
     public JobSearchEnvironment JobSearch { get; }
     public EksterneDataEnvironment EksterneData { get; }
     public EksternKommunikationEnvironment EksternKommunikation { get; }
+    public WebApiContainer? Lss { get; }
     public IContainer? InitContainer { get; }
     public IContainer? RabbitMqContainer { get; }
     public MsSqlContainer? ProfileDataDbContainer { get; }

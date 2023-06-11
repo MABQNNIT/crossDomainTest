@@ -7,12 +7,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Remove="Mappings\Jobnet\Simple1\mappings.json" />
     <Content Remove="Mappings\Dfdg\Simple1\GetAllVirksomhedsindsatsCodeLists.json" />
     <Content Remove="Mappings\Dfdg\Simple1\mappings.json" />
     <Content Remove="Mappings\Dfdg\Simple1\occupations.json" />
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="Mappings\Jobnet\Simple1\mappings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Include="Mappings\Dfdg\Simple1\GetAllVirksomhedsindsatsCodeLists.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -45,6 +49,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Update="Mappings\Jobnet\Simple1\PersonAdminService_2_GetCvNumber.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Mappings\Dfdg\Simple1\CodeListService_5_ActivityStatusTypeIdentifierCodeList.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

@@ -14,6 +14,7 @@ public interface IContainerEnvironmentBuilder
     public DockerMockedServer<WebHookMockServerEndpoint>? Webhook { get; }
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; }
     public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; }
+    DockerMockedServer<JobnetMockServerEndpoint>? Jobnet { get; }
     public DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; }

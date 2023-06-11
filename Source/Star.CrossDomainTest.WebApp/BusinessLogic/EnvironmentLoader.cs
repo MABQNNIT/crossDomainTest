@@ -36,6 +36,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                 .WithProfileData()
                 .WithStagingDwh()
                 .WithMockServerDfdg("Simple1")
+                .WithMockServerJobnet("Simple1")
                 //.WithMockServerLegacy("Simple1")
                 .WithJobSearchDb()
                 .WithJobSearchWebApi()

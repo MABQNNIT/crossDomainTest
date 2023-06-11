@@ -23,6 +23,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
     public DockerMockedServer<WebHookMockServerEndpoint>? Webhook { get; private set; }
     public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; private set; }
+    public DockerMockedServer<JobnetMockServerEndpoint>? Jobnet { get; private set; }
     public DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; private set; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; private set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
@@ -314,7 +315,8 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithEnvironment("AppSettings__Borgerkommunikation.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
             .WithEnvironment("AppSettings__Virksomhedsindsats.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
             .WithEnvironment("AppSettings__VisiteringOgStatus.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
-            .WithEnvironment("AppSettings__EksterneData.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
+            .WithEnvironment("AppSettings__EksterneData.BaseUrl", "https://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
+            .WithEnvironment("AppSettings__ExternalSystemUrl.JobnetGodkendelsesModul", Jobnet?.Endpoint.GetEndpoint(Jobnet!.ToDockerHttpsEndpoint()))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
@@ -395,6 +397,16 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         return WithCustomMockServer(Dfdg);
     }
 
+    public IContainerEnvironmentBuilderStep WithMockServerJobnet(string scriptSubFolder)
+    {
+        EnsureOnlyOneInstance(x => x.Jobnet);
+        int port = _wireMockPortCounter;
+        Interlocked.Increment(ref _wireMockPortCounter);
+
+        Jobnet = new DockerMockedServer<JobnetMockServerEndpoint>(GetNameSeed("jobnet"), port, new JobnetMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(Jobnet);
+    }
+
     public IContainerEnvironmentBuilderStep WithMockServerLegacy(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Legacy);
@@ -457,8 +469,8 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithBindMounts(responseFiles)
             .WithWaitStrategy(Wait.ForUnixContainer().UntilPortIsAvailable(8080))
             .WithBindMount(mappingFile, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)
-            .WithExposedPort(8443)
-            .WithPortBinding(8443, 8443)
+            //.WithExposedPort(8443)
+            //.WithPortBinding(8443, 8443)
             .WithCommand("--https-port", "8443")
             //.WithCommand("--verbose")
             .Build();

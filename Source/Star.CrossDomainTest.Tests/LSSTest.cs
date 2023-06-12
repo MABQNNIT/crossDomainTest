@@ -16,7 +16,7 @@ public class LssTest
             .WithStagingDwh()
             .WithMockServerDfdg("Simple1")
             .WithMockServerJobnet("Simple1")
-            //.WithMockServerLegacy("Simple1")
+            .WithMockServerLegacy("Simple1")
             .WithJobSearchDb()
             .WithJobSearchWebApi()
             .WithLss()

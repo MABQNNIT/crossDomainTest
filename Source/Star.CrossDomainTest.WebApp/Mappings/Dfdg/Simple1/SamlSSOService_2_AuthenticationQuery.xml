@@ -14,7 +14,7 @@
           </ClaimType>
           <ClaimType>
             <Type>http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name</Type>
-            <Value>Visma - Thomas Ingwersen</Value>
+            <Value>TværgåendeTest - Demo</Value>
             <ValueType>string</ValueType>
             <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
             <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>

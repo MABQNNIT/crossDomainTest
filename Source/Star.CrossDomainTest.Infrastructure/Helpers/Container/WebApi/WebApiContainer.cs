@@ -15,6 +15,6 @@ public sealed class WebApiContainer : DockerContainer
 
     public string ToDockerHttpsEndpoint()
     {
-        return $"https://{_configuration.Name}:{_configuration.PortBindings.Single().Value}";
+        return $"https://{_configuration.Name}:{_configuration.PortBindings.Single().Value}"; //use single here as we don't expect WebApis to be exposed on other that https.
     }
 }

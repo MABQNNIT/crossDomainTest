@@ -1,26 +1,30 @@
 {
-  "request": {
-    "method": "GET",
-    "url": "/v2/EscoStar/occupations"
-  },
-  "response": {
-    "status": 200,
-    "headers": {
-      "Content-Type": "application/json"
-    },
-    "bodyFileName": "occupations.json"
-  },
-  {
-    "request": {
-      "method": "GET",
-      "url": "/v1/CodeLists"
-    },
-    "response": {
-      "status": 200,
-      "headers": {
-        "Content-Type": "application/json"
+  "mappings": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "/v1/EscoStar/occupations"
       },
-      "bodyFileName": "GetAllVirksomhedsindsatsCodeLists.json"
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyFileName": "occupations.json"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/v1/CodeLists"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyFileName": "GetAllVirksomhedsindsatsCodeLists.json"
+      }
     }
-  }
+  ]
 }

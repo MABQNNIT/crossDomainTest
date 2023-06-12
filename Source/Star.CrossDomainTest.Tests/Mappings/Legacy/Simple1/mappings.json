@@ -25,6 +25,19 @@
         },
         "bodyFileName": "GetAllVirksomhedsindsatsCodeLists.json"
       }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/v1/Indkaldelse/historik"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyFileName": "GetIndkaldelsesHistorik.json"
+      }
     }
   ]
 }

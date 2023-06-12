@@ -213,6 +213,9 @@
     <None Update="Mappings\Legacy\Simple1\GetAllVirksomhedsindsatsCodeLists.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Mappings\Legacy\Simple1\GetIndkaldelsesHistorik.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Mappings\Legacy\Simple1\occupations.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

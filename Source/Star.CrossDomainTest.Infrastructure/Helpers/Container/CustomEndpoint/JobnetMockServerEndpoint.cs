@@ -7,5 +7,4 @@ public class JobnetMockServerEndpoint : CustomMockServerEndpointBase
     }
 
     public override string ScriptFolder => "Jobnet";
-    public string GetEndpoint(string dockerEndpoint) => dockerEndpoint;
 }

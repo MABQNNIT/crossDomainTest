@@ -6,6 +6,5 @@ public class LegacyMockServerEndpoint : CustomMockServerEndpointBase
     {
     }
 
-    public override string ScriptFolder => "Legacy";
-    public string GetEndpoint(string dockerEndpoint) => dockerEndpoint;
+    public override string ScriptFolder => "Legacy";    
 }

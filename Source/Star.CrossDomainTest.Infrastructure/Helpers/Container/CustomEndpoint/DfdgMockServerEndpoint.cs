@@ -7,5 +7,4 @@ public class DfdgMockServerEndpoint : CustomMockServerEndpointBase
     }
 
     public override string ScriptFolder => "Dfdg";
-    public string GetEndpoint(string dockerEndpoint) => dockerEndpoint;
 }

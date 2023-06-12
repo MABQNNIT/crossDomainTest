@@ -204,6 +204,12 @@
     <None Update="Mappings\Dfdg\Simple1\SamlSSOService_2_AuthenticationQuery.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Mappings\Jobnet\Simple1\mappings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Mappings\Jobnet\Simple1\PersonAdminService_2_GetCvNumber.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Mappings\Legacy\Simple1\mappings.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

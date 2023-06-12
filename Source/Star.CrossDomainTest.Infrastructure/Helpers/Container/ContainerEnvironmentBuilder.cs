@@ -296,7 +296,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
         int port = _webApiPortCounter;
         Interlocked.Increment(ref _webApiPortCounter);
         var container = new WebApiBuilder()
-            .WithImage("starplatform.azurecr.io/lss-webapp:latest-stable")
+            .WithImage("starplatform.azurecr.io/lss-webapp:11")
             //.WithImage($"lss-webapp")
             .WithName(GetNameSeed("lss-webapp.star.localhost"))
             .WithCleanUp(DoCleanUp)

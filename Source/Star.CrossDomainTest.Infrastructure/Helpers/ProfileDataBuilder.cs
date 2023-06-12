@@ -18,7 +18,7 @@ public class ProfileDataBuilder
         await using (SqlConnection connection = new SqlConnection(_connectionString))
         {
             await connection.OpenAsync();
-            await using (SqlCommand command = new())
+            await using (SqlCommand command = connection.CreateCommand())
             {
                 foreach (var script in GetScript(userName))
                 {

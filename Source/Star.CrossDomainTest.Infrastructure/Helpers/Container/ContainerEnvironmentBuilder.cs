@@ -296,7 +296,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
         int port = _webApiPortCounter;
         Interlocked.Increment(ref _webApiPortCounter);
         var container = new WebApiBuilder()
-            .WithImage("starplatform.azurecr.io/lss-webapp:11")
+            .WithImage("starplatform.azurecr.io/lss-webapp:12")
             //.WithImage($"lss-webapp")
             .WithName(GetNameSeed("lss-webapp.star.localhost"))
             .WithCleanUp(DoCleanUp)
@@ -310,10 +310,10 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
             .WithEnvironment("AppSettings__WcfServiceAddress", Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpsEndpoint()))
             .WithEnvironment("AppSettings__JobSearch.BaseUrl", JobSearch.WebApi!.ToDockerHttpsEndpoint())
             .WithEnvironment("AppSettings__Ydelsesudstilling.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
-            .WithEnvironment("AppSettings__Taxonomy.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
+            .WithEnvironment("AppSettings__Taxonomy.BaseUrl", "http://" + Legacy?.Endpoint.GetEndpoint(Legacy!.ToDockerHttpEndpoint()))
             .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
             .WithEnvironment("AppSettings__Borgerkommunikation.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
-            .WithEnvironment("AppSettings__Virksomhedsindsats.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
+            .WithEnvironment("AppSettings__Virksomhedsindsats.BaseUrl", "http://" + Legacy?.Endpoint.GetEndpoint(Legacy!.ToDockerHttpEndpoint()))
             .WithEnvironment("AppSettings__VisiteringOgStatus.BaseUrl", "http://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
             .WithEnvironment("AppSettings__EksterneData.BaseUrl", "https://" + Dfdg?.Endpoint.GetEndpoint(Dfdg!.ToDockerHttpEndpoint()))
             .WithEnvironment("AppSettings__ExternalSystemUrl.JobnetGodkendelsesModul", Jobnet?.Endpoint.GetEndpoint(Jobnet!.ToDockerHttpsEndpoint()))

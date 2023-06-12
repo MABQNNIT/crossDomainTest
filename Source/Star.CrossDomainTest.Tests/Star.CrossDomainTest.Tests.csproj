@@ -174,9 +174,6 @@
     <None Update="Mappings\Dfdg\Simple1\mappings.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Mappings\Dfdg\Simple1\occupations.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
     <None Update="Mappings\Dfdg\Simple1\PersonAdvancedSearchService_3_PersonAdvancedSearch.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
@@ -207,7 +204,7 @@
     <None Update="Mappings\Legacy\Simple1\mappings.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="Mappings\Dfdg\Simple1\GetAllVirksomhedsindsatsCodeLists.json">
+    <None Update="Mappings\Legacy\Simple1\GetAllVirksomhedsindsatsCodeLists.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Update="Mappings\Legacy\Simple1\occupations.json">

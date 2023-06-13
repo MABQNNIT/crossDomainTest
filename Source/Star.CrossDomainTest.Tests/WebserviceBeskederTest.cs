@@ -55,36 +55,34 @@ internal class WebserviceBeskederTest
     }
 
     [Test]
-    //[IntTest]
-    //[TestCaseNumber(48057)]
-    public async Task ReceivedEvent_UnemploymentFundSubscriptionSetupWithServices_ExpectMessages()
+    public async Task ReceivedEvent_JobcenterSubscriptionSetupWithServices_ExpectMessages()
     {
         IContainerEnvironmentBuilder environment = GetEnvironment();
 
+        const string jobcenterId = "53000";
+
         TestPersonBuilder builder = TestPersonBuilder
             .Create(environment)
-            .WithMunicipality("101")
-            .WithJobCenter("10100")
-            .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
-            .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Now.AddDays(-10), null);
+            .WithMunicipality("530")
+            .WithJobCenter(jobcenterId)
+            .WithContactGroup(ContactGroupCodeList.Kontanthjaelpsmodtager, DateTime.Now.AddDays(-10), null);
 
         const string systemName = "System 1";
-        const string unemploymentFundId = "15";
         string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            //await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription(1, 2, unemploymentFundId, systemName, baseUrl);
-            //await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription(1, 2, unemploymentFundId, systemName, "/webhook");
-
             var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, systemName);
             Guid systemIdentifier = await executor.InEksternKommunikation().AsCitizen().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
 
-            var createRequest2 = new CreateTilladtSystemAbonnementRequestDto(1, unemploymentFundId.ToString(), OrganisationTypeCodeList.AKasse, systemIdentifier);
-            await executor.InEksternKommunikation().AsCitizen().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequest2));
+            var createRequest2 = new CreateTilladtAbonnementRequestDto(1, OrganisationTypeCodeList.JobCenter);
+            await executor.InEksternKommunikation().AsCitizen().Call(x => x.Beskedtype.V1.CreateTilladtAbonnement(createRequest2));
 
-            var createRequest3 = new CreateAbonnementRequestDto(1, null, DateTime.Now, "/webhook");
-            await executor.InEksternKommunikation().AsCitizen().Call(x => x.Abonnement.V1.CreateAbonnement(createRequest3));
+            var createRequest3 = new CreateTilladtSystemAbonnementRequestDto(1, jobcenterId.ToString(), OrganisationTypeCodeList.JobCenter, systemIdentifier);
+            await executor.InEksternKommunikation().AsCitizen().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequest3));
+
+            var createRequest4 = new CreateAbonnementRequestDto(1, null, DateTime.Now, "/webhook");
+            await executor.InEksternKommunikation().AsJobCenter(jobcenterId).Call(x => x.Abonnement.V1.CreateAbonnement(createRequest4));
 
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());

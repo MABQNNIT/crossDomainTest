@@ -3,7 +3,6 @@ using DotNet.Testcontainers;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
-using System.Threading;
 using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
@@ -33,18 +32,19 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
         return new MsSqlContainer(DockerResourceConfiguration, TestcontainersSettings.Logger);
     }
 
-    protected override MsSqlBuilder Init()
-    {
-        //This overload can take frequency and timeout. Maybe interesting for tuning. I cannot see how it should work for now: WaitStrategy.WaitUntilAsync()
-        return base.Init()
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new WaitUntil()));
-    }
-
     protected override void Validate()
     {
         base.Validate();
 
         _ = Guard.Argument(DockerResourceConfiguration.Database, nameof(DockerResourceConfiguration.Database))
+            .NotNull()
+            .NotEmpty();
+
+        _ = Guard.Argument(DockerResourceConfiguration.UserName, nameof(DockerResourceConfiguration.UserName))
+            .NotNull()
+            .NotEmpty();
+
+        _ = Guard.Argument(DockerResourceConfiguration.Password, nameof(DockerResourceConfiguration.Password))
             .NotNull()
             .NotEmpty();
 
@@ -72,6 +72,14 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
     {
         return Merge(DockerResourceConfiguration, new MsSqlConfiguration(database: database));
     }
+    public MsSqlBuilder WithUserName(string userName)
+    {
+        return Merge(DockerResourceConfiguration, new MsSqlConfiguration(userName: userName));
+    }
+    public MsSqlBuilder WithPassword(string password)
+    {
+        return Merge(DockerResourceConfiguration, new MsSqlConfiguration(password: password));
+    }
 
     public MsSqlBuilder WithContainerName(string containerName)
     {
@@ -83,24 +91,19 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
         return Merge(DockerResourceConfiguration, new MsSqlConfiguration(externalPort: externalPort));
     }
 
-    private sealed class WaitUntil : IWaitUntil
+    public sealed class WaitUntil : IWaitUntil
     {
-        private readonly string[] _command = { "/opt/mssql-tools/bin/sqlcmd", "-Q", "SELECT 1;", "-U", DefaultUsername, "-P", DefaultPassword };
+        private readonly string[] _command;
+
+        public WaitUntil(string userName, string password)
+        {
+            _command = new[] { "/opt/mssql-tools/bin/sqlcmd", "-Q", "SELECT 1;", "-U", userName, "-P", password };
+        }
 
         public async Task<bool> UntilAsync(IContainer container)
         {
             ExecResult execResult = await container.ExecAsync(_command).ConfigureAwait(false);
-
-            if (0L.Equals(execResult.ExitCode))
-            {
-                Thread.Sleep(10000);
-                return (true);
-            }
-            else
-            {
-                return (false);
-            }
-            //return 0L.Equals(execResult.ExitCode);
+            return 0L.Equals(execResult.ExitCode);
         }
     }
 }

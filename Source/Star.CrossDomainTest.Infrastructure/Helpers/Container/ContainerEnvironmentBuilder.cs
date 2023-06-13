@@ -1,5 +1,4 @@
-﻿using Azure;
-using DotNet.Testcontainers.Builders;
+﻿using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
 using DotNet.Testcontainers.Networks;
@@ -90,7 +89,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     {
         JobSearch = JobSearch with
         {
-            Database = WithDatabase("starplatform.azurecr.io/jobsearch-db:1", "JobSearch", GetNameSeed("jobsearch-db.star.localhost"))
+            Database = WithDatabase("starplatform.azurecr.io/jobsearch-db:4", "JobSearch", GetNameSeed("jobsearch-db.star.localhost"), "JobSearch_user", "q$a7%rUw6fqy")
         };
         return this;
     }
@@ -298,9 +297,11 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     #region IdentityServer
     public IContainerEnvironmentBuilderStep WithIDSDb()
     {
+        string pwd = "yourStrong(!)Password";
         IdentityServer = IdentityServer with
         {
-            Database = WithDatabase("starplatform.azurecr.io/mssql/server:2017-CU31-ubuntu-18.04", "IdentityServer", GetNameSeed("identity-server-db.star.localhost"), x => x.WithEnvironment("MSSQL_SA_PASSWORD", MsSqlBuilder.DefaultPassword).WithEnvironment("ACCEPT_EULA", "Y"))
+            Database = WithDatabase("starplatform.azurecr.io/mssql/server:2017-CU31-ubuntu-18.04", "IdentityServer", GetNameSeed("identity-server-db.star.localhost"), "sa", pwd, 
+                x => x.WithEnvironment("MSSQL_SA_PASSWORD", pwd).WithEnvironment("ACCEPT_EULA", "Y"))
         };
         return this;
     }
@@ -370,7 +371,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         _containers.Add(apiGateway);
         return this;
     }
-    private MsSqlContainer WithDatabase(string imageName, string databaseName, string containerName, Func<MsSqlBuilder, MsSqlBuilder>? func = null)
+    private MsSqlContainer WithDatabase(string imageName, string databaseName, string containerName, string userName = MsSqlBuilder.DefaultUsername, string password = MsSqlBuilder.DefaultPassword, Func<MsSqlBuilder, MsSqlBuilder>? func = null)
     {
         int port = _sqlPortCounter;
         Interlocked.Increment(ref _sqlPortCounter);
@@ -381,9 +382,12 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithName(containerName) //both WithName and WithContainerName are required as we need to know the container name while the container is not running too.
             .WithContainerName(containerName)
             .WithExternalPort(port)
+            .WithUserName(userName)
+            .WithPassword(password)
             .WithCleanUp(DoCleanUp)
             .WithPortBinding(port, 1433)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MsSqlBuilder.WaitUntil(userName, password)))
             .DependsOn(_initContainer);
 
         if (func is not null)

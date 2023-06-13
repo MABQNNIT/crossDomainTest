@@ -73,13 +73,13 @@ internal class WebserviceBeskederTest
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
             var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, systemName);
-            Guid systemIdentifier = await executor.InEksternKommunikation().AsCitizen().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
+            Guid systemIdentifier = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
 
             var createRequest2 = new CreateTilladtAbonnementRequestDto(1, OrganisationTypeCodeList.JobCenter);
-            await executor.InEksternKommunikation().AsCitizen().Call(x => x.Beskedtype.V1.CreateTilladtAbonnement(createRequest2));
+            await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtAbonnement(createRequest2));
 
             var createRequest3 = new CreateTilladtSystemAbonnementRequestDto(1, jobcenterId.ToString(), OrganisationTypeCodeList.JobCenter, systemIdentifier);
-            await executor.InEksternKommunikation().AsCitizen().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequest3));
+            await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequest3));
 
             var createRequest4 = new CreateAbonnementRequestDto(1, null, DateTime.Now, "/webhook");
             await executor.InEksternKommunikation().AsJobCenter(jobcenterId).Call(x => x.Abonnement.V1.CreateAbonnement(createRequest4));

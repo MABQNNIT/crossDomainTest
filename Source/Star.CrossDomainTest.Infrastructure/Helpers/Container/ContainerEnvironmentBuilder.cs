@@ -91,7 +91,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     {
         JobSearch = JobSearch with
         {
-            Database = WithDatabase("starplatform.azurecr.io/jobsearch-db:1", "JobSearch", GetNameSeed("jobsearch-db.star.localhost"))
+            Database = WithDatabase("starplatform.azurecr.io/jobsearch-db:3", "JobSearch", GetNameSeed("jobsearch-db.star.localhost"))
         };
         return this;
     }

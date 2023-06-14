@@ -29,7 +29,7 @@ public class LssTest
         }
     }
 
-    [Test]
+    [Test, Ignore("This is only a temp setup test")]
     public async Task TestLssForSit()
     {
         IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()

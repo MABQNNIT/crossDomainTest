@@ -7,5 +7,5 @@ public class AnkiroSearchMockServerEndpoint : CustomMockServerEndpointBase
     }
 
     public override string ScriptFolder => "Ankiro/Search";
-    public string GetEndpoint(string dockerHttpEndpoint) => new($"{dockerHttpEndpoint}Services/SearchWebService.svc");
+    public string GetEndpoint(string dockerHttpEndpoint) => new($"{dockerHttpEndpoint}/Services/SearchWebService.svc");
 }

@@ -3,7 +3,6 @@ using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Security;
-using Star.Foundation.Security.Helpers;
 using Star.JobSearch.CrossDomainTest;
 using System;
 using System.Collections.Generic;
@@ -25,11 +24,11 @@ public class TestPersonBuilder
     {
         _jobSearchTestPersonCreator = containerEnvironmentBuilder?.JobSearch?.Database is null
             ? new NullJobSearchTestPersonCreator()
-            : JobSearchTestPersonCreatorFactory.Create(Constants.GetConnectionString(true, containerEnvironmentBuilder.JobSearch!.Database!));
+            : new JobSearchTestPersonCreatorFactory().Create(Constants.GetConnectionString(true, containerEnvironmentBuilder.JobSearch!.Database!));
 
         _eksternKommunikationTestPersonCreator = containerEnvironmentBuilder?.EksternKommunikation?.Database is null
             ? new NullEksternKommunikationTestPersonCreator()
-            : EksternKommunikationTestPersonCreatorFactory.Create(Constants.GetConnectionString(true, containerEnvironmentBuilder.EksternKommunikation!.Database!));
+            : new EksternKommunikationTestPersonCreatorFactory().Create(Constants.GetConnectionString(true, containerEnvironmentBuilder.EksternKommunikation!.Database!));
     }
 
     public static TestPersonBuilder Create(IContainerEnvironmentBuilder builder)

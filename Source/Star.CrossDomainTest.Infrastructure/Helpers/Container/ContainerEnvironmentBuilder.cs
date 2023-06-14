@@ -31,8 +31,6 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null);
     public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("14", null, null, null);
     public WebApiContainer? Lss { get; private set; }
-    public IContainer? InitContainer { get; private set; }
-    //public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null);
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
     public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
     public IContainer? ApiGateway { get; private set; }
@@ -452,7 +450,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(InitContainer)
+            .DependsOn(_initContainer)
             .Build();
         _containers.Add(container);
 
@@ -488,7 +486,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(InitContainer)
+            .DependsOn(_initContainer)
             .Build();
         _containers.Add(container);
 

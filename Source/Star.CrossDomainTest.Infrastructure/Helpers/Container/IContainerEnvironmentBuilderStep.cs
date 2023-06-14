@@ -11,6 +11,11 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithEksternKommunikationEventReceiver();
     IContainerEnvironmentBuilderStep WithStagingDwh();
     IContainerEnvironmentBuilderStep WithRabbitMq();
+    IContainerEnvironmentBuilderStep WithTaxonomyDb();
+    IContainerEnvironmentBuilderStep WithTaxonomyWebApi();
+    IContainerEnvironmentBuilderStep WithIDS();
+    IContainerEnvironmentBuilderStep WithIDSDb();
+    IContainerEnvironmentBuilderStep WithApiGateway();
     IContainerEnvironmentBuilderStep WithLss();
     IContainerEnvironmentBuilderStep WithLssForSit();
     IContainerEnvironmentBuilderStep WithMockServerWebHook(string scriptSubFolder);

@@ -22,7 +22,7 @@
     <PackageReference Include="Star.Foundation.DataAccess" Version="2023.3.0.43" />
     <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2023.3.0.43" />
     <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2023.3.0.30" />
-    <PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2023.3.0.9" />
+    <PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2023.3.0.12" />
     <PackageReference Include="System.ServiceModel.Duplex" Version="4.10.2" />
     <PackageReference Include="System.ServiceModel.Federation" Version="4.10.2" />
     <PackageReference Include="System.ServiceModel.Http" Version="4.10.2" />

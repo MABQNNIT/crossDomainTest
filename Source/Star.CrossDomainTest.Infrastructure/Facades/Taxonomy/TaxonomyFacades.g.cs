@@ -8,7 +8,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
     public partial class TaxonomyFacades : IFacades
     {
-        public TaxonomyFacades(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        public TaxonomyFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
             EscoStar = new EscoStarFacades(testPerson, securityContext, serviceProvider);

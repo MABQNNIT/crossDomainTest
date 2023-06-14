@@ -6,16 +6,4 @@ public static class ContainerEnvironmentBuilderFactory
     {
         return includeInit ? new ContainerEnvironmentBuilder().WithInit() : new ContainerEnvironmentBuilder();
     }
-
-    public static IContainerEnvironmentBuilder CreateFullEnvironment()
-    {
-        return Create(includeInit: true)
-            .WithProfileData()
-            .WithStagingDwh()
-            .WithRabbitMq()
-            .WithJobSearchDb()
-            .WithJobSearchWebApi()
-            .WithJobSearchEventReceiver()
-            .Build();
-    }
 }

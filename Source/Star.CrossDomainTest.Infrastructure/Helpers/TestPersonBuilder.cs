@@ -36,6 +36,11 @@ public class TestPersonBuilder
         return new TestPersonBuilder(builder);
     }
 
+    public static TestPersonBuilder NoTestPerson()
+    {
+        return new TestPersonBuilder(null);
+    }
+
     public static TestPersonBuilder Empty()
     {
         return new TestPersonBuilder(null);
@@ -107,7 +112,7 @@ public class TestPersonBuilder
         return this;
     }
 
-    public async Task<ITestPerson> Build(IContainerEnvironmentBuilder builder)
+    public async Task<TestPerson> Build(IContainerEnvironmentBuilder builder)
     {
         string cpr = _cpr ?? new RandomCprGenerator().Generate(_age, cpr => false);
 
@@ -119,6 +124,7 @@ public class TestPersonBuilder
 
         IBuilderInput input = new BuilderInput(cpr);
         await _jobSearchTestPersonCreator.Create(input, securityContext);
+        await _eksternKommunikationTestPersonCreator.Create(input, securityContext);
 
         foreach (var action in _actions)
         {

@@ -8,7 +8,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
     public partial class BeskedFacades
     {
-        public BeskedFacades(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        public BeskedFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             V1 = new BeskedV1Facade(testPerson, securityContext, serviceProvider);
         }

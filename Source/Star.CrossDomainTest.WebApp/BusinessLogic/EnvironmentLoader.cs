@@ -31,7 +31,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
 
         private static IContainerEnvironmentBuilder CreateFullEnvironment()
         {
-            return ContainerEnvironmentBuilderFactory.Create()
+            return ContainerEnvironmentBuilderFactory.Create(true)
                 .WithRabbitMq()
                 .WithProfileData()
                 .WithStagingDwh()

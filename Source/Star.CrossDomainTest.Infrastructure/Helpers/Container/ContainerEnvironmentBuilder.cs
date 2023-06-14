@@ -15,7 +15,6 @@ using System.Threading;
 using System.Threading.Tasks;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
-
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncDisposable
@@ -33,9 +32,14 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("14", null, null, null);
     public WebApiContainer? Lss { get; private set; }
     public IContainer? InitContainer { get; private set; }
+    //public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null);
+    public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
+    public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
+    public IContainer? ApiGateway { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public MsSqlContainer? ProfileDataDbContainer { get; private set; }
 
+    private IContainer? _initContainer;
     private readonly string _randomSeed;
     private readonly INetwork _network;
     private readonly IVolume _sslTrustStore;
@@ -67,13 +71,13 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
 
     public IContainerEnvironmentBuilderStep WithProfileData()
     {
-        ProfileDataDbContainer = WithDatabase("starplatform.azurecr.io/profiledata-db:1", "ProfileData", GetNameSeed("profiledata-db.star.localhost"));
+        ProfileDataDbContainer = WithDatabase("starplatform.azurecr.io/profiledata-db:2", "ProfileData", GetNameSeed("profiledata-db.star.localhost"));
         return this;
     }
 
     public ContainerEnvironmentBuilder WithInit()
     {
-        InitContainer = new ContainerBuilder()
+        _initContainer = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/initcontainer:temp3")
             .WithName(GetNameSeed("init-container"))
             .WithCleanUp(DoCleanUp)
@@ -81,7 +85,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
             .Build();
 
-        _containers.Add(InitContainer);
+        _containers.Add(_initContainer);
 
         return this;
     }
@@ -115,7 +119,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(InitContainer)
+            .DependsOn(_initContainer)
             .DependsOn(JobSearch.Database)
             .DependsOn(RabbitMqContainer)
             .DependsOn(ProfileDataDbContainer)
@@ -140,7 +144,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
             .AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch!.Database!))
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(InitContainer)
+            .DependsOn(_initContainer)
             .DependsOn(JobSearch.Database)
             .DependsOn(RabbitMqContainer)
             .Build();
@@ -179,7 +183,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(InitContainer)
+            .DependsOn(_initContainer)
             .DependsOn(RabbitMqContainer)
             .DependsOn(EksternKommunikation.Database)
             .Build();
@@ -196,12 +200,12 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     public IContainerEnvironmentBuilderStep WithEksternKommunikationEventReceiver()
     {
         var container = new ContainerBuilder()
-            .WithImage("starplatform.azurecr.io/eksternkommunikation-eventreceiver:latest-stable")
+            .WithImage($"starplatform.azurecr.io/eksternkommunikation-eventreceiver:{EksternKommunikation.ImageVersion}")
             .WithName(GetNameSeed("eksternkommunikation-eventreceiver.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__EksternKommunikationUserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
+            .WithEnvironment("ConnectionStrings__UserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
             .DependsOn(EksternKommunikation.Database)
             .DependsOn(RabbitMqContainer)
             .Build();
@@ -250,11 +254,132 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     }
     #endregion
 
-    private MsSqlContainer WithDatabase(string imageName, string databaseName, string containerName)
+    #region Taxonomy
+    public IContainerEnvironmentBuilderStep WithTaxonomyDb()
+    {
+        Taxonomy = Taxonomy with
+        {
+            Database = WithDatabase("starplatform.azurecr.io/taxonomy-db:1.0.0", "Taxonomy", GetNameSeed("taxonomy-db.star.localhost"))
+        };
+        return this;
+    }
+    public IContainerEnvironmentBuilderStep WithTaxonomyWebApi()
+    {
+        int port = _webApiPortCounter;
+        Interlocked.Increment(ref _webApiPortCounter);
+
+        var container = new WebApiBuilder()
+            .WithImage($"starplatform.azurecr.io/taxonomy:{Taxonomy.ImageVersion}")
+            .WithName(GetNameSeed(Taxonomy.BaseName()))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__TaxonomyUserConnectionString", Constants.GetConnectionString(IsLocalHost, Taxonomy.Database!))
+            .WithEnvironment("AppSettings__ConceptUriNameSpace", "http://data.star.dk/esco-star/occupation/")
+            .WithEnvironment("IdentityServer__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
+            //.WithEnvironment("IdentityServer__ValidIssuer", "https://identityserverfrontend.star.localhost/auth")
+            .WithEnvironment("IdentityServer__Audience", "taxonomy")
+            .AddLogConfiguration("taxonomy")
+            .WithEnvironment("LOG_FILE_PATH", "starlogs/taxonomy.log")
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .DependsOn(Taxonomy.Database)
+            .DependsOn(RabbitMqContainer)
+            .DependsOn(IdentityServer.IDS)
+            .Build();
+
+        _containers.Add(container);
+        Taxonomy = Taxonomy with
+        {
+            WebApi = container
+        };
+
+        return this;
+    }
+    #endregion
+
+    #region IdentityServer
+    public IContainerEnvironmentBuilderStep WithIDSDb()
+    {
+        IdentityServer = IdentityServer with
+        {
+            Database = WithDatabase("starplatform.azurecr.io/mssql/server:2017-CU31-ubuntu-18.04", "IdentityServer", GetNameSeed("identity-server-db.star.localhost"), x => x.WithEnvironment("MSSQL_SA_PASSWORD", MsSqlBuilder.DefaultPassword).WithEnvironment("ACCEPT_EULA", "Y"))
+        };
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithIDS()
+    {
+        int port = _webApiPortCounter;
+        Interlocked.Increment(ref _webApiPortCounter);
+
+        var container = new WebApiBuilder()
+            .WithImage($"starplatform.azurecr.io/identityserverbackend:0.0.1-throw-no-catch-seed.C145e422")
+            .WithName(GetNameSeed(IdentityServer.BaseName()))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .WithEnvironment("ConnectionString", Constants.GetConnectionString(IsLocalHost, IdentityServer.Database!))
+            .AddLogConfiguration("identityserverbackend")
+            //.WithEnvironment("IdentityServerClientSettings__RedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signin-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
+            //.WithEnvironment("IdentityServerClientSettings__PostLogoutRedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signout-callback-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
+            .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
+            .WithEnvironment("AZURE_CLIENT_SECRET", "or58Q~T6tEq7prrdlX8zrpWjjhFrzlyRhwCYzbPC") //Will expire at some point
+            .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d7")
+            .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .DependsOn(IdentityServer.Database)
+            .Build();
+
+        _containers.Add(container);
+        IdentityServer = IdentityServer with
+        {
+            IDS = container
+        };
+        return this;
+    }
+    #endregion
+    public IContainerEnvironmentBuilderStep WithApiGateway()
+    {
+        int port = _webApiPortCounter;
+        Interlocked.Increment(ref _webApiPortCounter);
+
+        var apiGateway = new WebApiBuilder()
+            .WithImage("starplatform.azurecr.io/apigateway:latest-stable")
+            .WithName(GetNameSeed("apigateway.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddLogConfiguration("ApiGateway")
+            .WithEnvironment("IdentityServerSettings__DiscoveryUrl", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
+            .WithEnvironment("IdentityServerSettings__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
+            .WithEnvironment("IdentityServerSettings__ValidIssuer", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName()))) //TODO Implement frontend or ignore it
+            .WithEnvironment("YarpProxyAddressesSettings__TaxonomyBackend", Taxonomy.ToDockerHttpsEndpoint(GetNameSeed(Taxonomy.BaseName())))
+            .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
+            .WithEnvironment("AZURE_CLIENT_SECRET", "or58Q~T6tEq7prrdlX8zrpWjjhFrzlyRhwCYzbPC") //Will expire at some point
+            .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d7")
+            .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .DependsOn(IdentityServer.IDS)
+            .DependsOn(Taxonomy.WebApi)
+            .Build();
+
+        ApiGateway = apiGateway;
+
+        _containers.Add(apiGateway);
+        return this;
+    }
+    private MsSqlContainer WithDatabase(string imageName, string databaseName, string containerName, Func<MsSqlBuilder, MsSqlBuilder>? func = null)
     {
         int port = _sqlPortCounter;
         Interlocked.Increment(ref _sqlPortCounter);
-        var container = new MsSqlBuilder()
+        var builder = new MsSqlBuilder()
             .WithDatabase(databaseName)
             .WithNetwork(_network)
             .WithImage(imageName)
@@ -264,9 +389,14 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
             .WithCleanUp(DoCleanUp)
             .WithPortBinding(port, 1433)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(InitContainer)
-            .Build();
+            .DependsOn(_initContainer);
 
+        if (func is not null)
+        {
+            builder = func(builder);
+        }
+
+        var container = builder.Build();
         _containers.Add(container);
         return container;
     }

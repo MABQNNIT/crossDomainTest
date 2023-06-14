@@ -22,13 +22,28 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers;
 public class TestExecutor : IAsyncDisposable
 {
     private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
-    public ITestPerson TestPerson { get; private set; }
+    public TestPerson TestPerson { get; private set; }
     public IServiceProvider ServiceProvider { get; }
 
     private TestExecutor(IContainerEnvironmentBuilder containerEnvironmentBuilder)
     {
         _containerEnvironmentBuilder = containerEnvironmentBuilder;
         ServiceProvider = BuildServiceProvider();
+    }
+
+    public string SwitchCpr()
+    {
+        CivilRegistrationIdentifier cpr = new(TestPerson.CivilRegistrationIdentifier);
+        for (int i = 0; i < 3; i++)
+        {
+            string newCpr = new RandomCprGenerator().Generate(cpr.GetAge(), _ => false);
+            if (newCpr != cpr.Value)
+            {
+                TestPerson.CivilRegistrationIdentifier = newCpr;
+                return TestPerson.CivilRegistrationIdentifier;
+            }
+        }
+        throw new Exception("Unable to generate new cpr number");
     }
 
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
@@ -50,8 +65,14 @@ public class TestExecutor : IAsyncDisposable
         IServiceCollection services = new ServiceCollection();
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
         services.AddSingleton<EventHandlerManager>();
+        services.AddTransient<JobSearchBatchJobFacade>();
+        services.AddTransient<TaxonomyBatchJobFacade>();
+        services.AddTransient<EksternKommunikationBatchJobFacade>();
+        services.AddTransient<EksterneDataBatchJobFacade>();
         services.AddTransient<IJobSearchDefaultDataProvider, JobSearchDefaultDataProvider>();
         services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(_containerEnvironmentBuilder));
+        services.AddTransient<ITaxonomyDefaultDataProvider, TaxonomyDefaultDataProvider>();
+        services.AddSingleton<ITaxonomyEndpointProvider>(x => new TaxonomyEndpointProvider(_containerEnvironmentBuilder));
 
         services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
         return services.BuildServiceProvider();
@@ -76,6 +97,7 @@ public class TestExecutor : IAsyncDisposable
             var (stdout, stdError) = await c.GetLogsAsync(timestampsEnabled: true).ConfigureAwait(false);
 
             sb.AppendLine($"============================{c.Name}============================");
+            sb.AppendLine($"{c.Image.FullName}");
             sb.AppendLine($"----------------------------stdout----------------------------");
             sb.AppendLine(stdout);
             sb.AppendLine($"----------------------------stderr----------------------------");
@@ -89,23 +111,22 @@ public class TestExecutor : IAsyncDisposable
 
     public JobSearchTestContext InJobSearch()
     {
-        return new JobSearchTestContext(TestPerson, new JobSearchBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder);
+        return new JobSearchTestContext(TestPerson, ServiceProvider.GetRequiredService<JobSearchBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public EksternKommunikationTestContext InEksternKommunikation()
     {
-        return new EksternKommunikationTestContext(TestPerson, new EksternKommunikationBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder);
+        return new EksternKommunikationTestContext(TestPerson, ServiceProvider.GetRequiredService<EksternKommunikationBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public TaxonomyTestContext InTaxonomy()
     {
-        return new TaxonomyTestContext(TestPerson, new TaxonomyBatchJobFacade(), ServiceProvider, _containerEnvironmentBuilder);
+        return new TaxonomyTestContext(TestPerson, ServiceProvider.GetRequiredService<TaxonomyBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public EksterneDataTestContext InEksterneData()
     {
-        ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
-        return new EksterneDataTestContext(TestPerson, new EksterneDataBatchJobFacade(correlationIdCollector), ServiceProvider, _containerEnvironmentBuilder);
+        return new EksterneDataTestContext(TestPerson, ServiceProvider.GetRequiredService<EksterneDataBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public WireMockTestContext InCustomMockServer(ILocalEndpoint endpoint)
@@ -113,9 +134,9 @@ public class TestExecutor : IAsyncDisposable
         return new WireMockTestContext(ServiceProvider.GetRequiredService<IHttpClientFactory>(), endpoint);
     }
 
+
     public async ValueTask DisposeAsync()
     {
         await SaveContainerLogs(_containerEnvironmentBuilder);
-        //_containerEnvironmentBuilder?.Dispose();
     }
 }

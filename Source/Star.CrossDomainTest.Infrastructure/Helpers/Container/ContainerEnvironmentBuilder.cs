@@ -49,7 +49,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     private const bool DoCleanUp = true;
 
     //below fields are static to ensure that portnumbers are calculated across all parallel running tests (==> no port collision)
-    private static int _wireMockPortCounter = 8080;
+    private static int _wireMockPortCounter = 6000;
     private static int _sqlPortCounter = 1434;
     private static int _webApiPortCounter = 5010;
     private static int _rabbitMqGuiPortCounter = 15672;

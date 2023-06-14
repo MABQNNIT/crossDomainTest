@@ -12,12 +12,12 @@ using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDa
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {
 	[TestFixture]
-	public class PublishingEventForAddressUpdatedTest : EventPublishingTestBase
+	public class PublishingEventForAddressUpdatedTest
 	{
 		[Test]
 		public async Task PublishBorgerstamdataOpdateretEvent_WithAddressChange_ExpectAdressUpdatedAtPersonsCV()
 		{
-			IContainerEnvironmentBuilder environment = CreateEnvironment(true);
+			IContainerEnvironmentBuilder environment = CreateEnvironment();
 
 			TestPersonBuilder builder = TestPersonBuilder.Create(environment)
 				.WithJobCenter("10100")
@@ -51,6 +51,18 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 			actual.StreetBuildingIdentifier.Should().Be(streetBuildingIdentifier);
 			actual.PostCodeIdentifier.Should().Be(postCodeIdentifier);
 			actual.DistrictName.Should().Be(districtName);
+		}
+
+		private static IContainerEnvironmentBuilder CreateEnvironment()
+		{
+			return ContainerEnvironmentBuilderFactory.Create()
+				.WithProfileData()
+				.WithStagingDwh()
+				.WithRabbitMq()
+				.WithJobSearchDb()
+				.WithJobSearchWebApi()
+				.WithJobSearchEventReceiver()
+				.Build();
 		}
 	}
 }

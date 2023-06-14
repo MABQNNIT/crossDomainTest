@@ -1,22 +1,22 @@
 ﻿using NUnit.Framework;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure;
+using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.Framework.Security;
-using System.Threading.Tasks;
-using System;
 using Star.JobSearch.ClientApi.V3.Cv;
+using System;
+using System.Threading.Tasks;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {
 	[TestFixture]
-	public class PublishingEventForCprChangedTest : EventPublishingTestBase
+	public class PublishingEventForCprChangedTest
 	{
 		[Test]
 		public async Task PublishBorgerstamdataOpdateretEvent_WithCprChange_ExpectAccessToPersonsCvWithNewCpr()
 		{
-			IContainerEnvironmentBuilder environment = CreateEnvironment(true);
+			IContainerEnvironmentBuilder environment = CreateEnvironment();
 
 			TestPersonBuilder builder = TestPersonBuilder.Create(environment)
 				.WithPersonName()
@@ -42,6 +42,18 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 			// 4. Hent CV igen på borgerens nye CPR nummer.
 			GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
 			Assert.NotNull(cvAfterUpdate);
+		}
+
+		private static IContainerEnvironmentBuilder CreateEnvironment()
+		{
+			return ContainerEnvironmentBuilderFactory.Create()
+				.WithProfileData()
+				.WithStagingDwh()
+				.WithRabbitMq()
+				.WithJobSearchDb()
+				.WithJobSearchWebApi()
+				.WithJobSearchEventReceiver()
+				.Build();
 		}
 	}
 }

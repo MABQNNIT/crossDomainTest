@@ -11,6 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
@@ -101,7 +102,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     public IContainerEnvironmentBuilderStep WithJobSearchWebApi()
     {
         int port = _webApiPortCounter;
-        Interlocked.Increment(ref _webApiPortCounter);
+        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{JobSearch.ImageVersion}")
@@ -170,7 +171,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     public IContainerEnvironmentBuilderStep WithEksternKommunikationWebApi()
     {
         int port = _webApiPortCounter;
-        Interlocked.Increment(ref _webApiPortCounter);
+        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/eksternkommunikation-webapi:{EksternKommunikation.ImageVersion}")
             .WithName(GetNameSeed("eksternkommunikation-webapi.star.localhost"))
@@ -264,7 +265,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     public IContainerEnvironmentBuilderStep WithTaxonomyWebApi()
     {
         int port = _webApiPortCounter;
-        Interlocked.Increment(ref _webApiPortCounter);
+        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/taxonomy:{Taxonomy.ImageVersion}")
@@ -311,7 +312,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     public IContainerEnvironmentBuilderStep WithIDS()
     {
         int port = _webApiPortCounter;
-        Interlocked.Increment(ref _webApiPortCounter);
+        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/identityserverbackend:0.0.1-throw-no-catch-seed.C145e422")
@@ -344,7 +345,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     public IContainerEnvironmentBuilderStep WithApiGateway()
     {
         int port = _webApiPortCounter;
-        Interlocked.Increment(ref _webApiPortCounter);
+        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
         var apiGateway = new WebApiBuilder()
             .WithImage("starplatform.azurecr.io/apigateway:latest-stable")
@@ -376,7 +377,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     private MsSqlContainer WithDatabase(string imageName, string databaseName, string containerName, Func<MsSqlBuilder, MsSqlBuilder>? func = null)
     {
         int port = _sqlPortCounter;
-        Interlocked.Increment(ref _sqlPortCounter);
+        Increment(ref _sqlPortCounter, MethodBase.GetCurrentMethod()!.Name);
         var builder = new MsSqlBuilder()
             .WithDatabase(databaseName)
             .WithNetwork(_network)
@@ -403,8 +404,8 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     {
         int portServer = _rabbitMqServerPortCounter;
         int portManagementUi = _rabbitMqGuiPortCounter;
-        Interlocked.Increment(ref _rabbitMqServerPortCounter);
-        Interlocked.Increment(ref _rabbitMqGuiPortCounter);
+        Increment(ref _rabbitMqServerPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _rabbitMqGuiPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
         RabbitMqContainer = new ContainerBuilder()
             .WithName(GetNameSeed("myrabbitMq.star.localhost"))
@@ -423,7 +424,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     public IContainerEnvironmentBuilderStep WithLss()
     {
         int port = _webApiPortCounter;
-        Interlocked.Increment(ref _webApiPortCounter);
+        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
         var container = new WebApiBuilder()
             .WithImage("starplatform.azurecr.io/lss-webapp:14")
             .WithName(GetNameSeed("lss-webapp.star.localhost"))
@@ -461,7 +462,7 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     public IContainerEnvironmentBuilderStep WithLssForSit()
     {
         int port = _webApiPortCounter;
-        Interlocked.Increment(ref _webApiPortCounter);
+        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
         var container = new WebApiBuilder()
             .WithImage("starplatform.azurecr.io/lss-webapp:latest-stable")
             //.WithImage($"lss-webapp")
@@ -500,9 +501,9 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     {
         EnsureOnlyOneInstance(x => x.Webhook);
         int httpPort = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
         int httpsPort = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
         Webhook = new DockerMockedServer<WebHookMockServerEndpoint>(GetNameSeed("webhook"), httpPort, httpsPort, new WebHookMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Webhook);
@@ -512,9 +513,9 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     {
         EnsureOnlyOneInstance(x => x.Dawa);
         int httpPort = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
         int httpsPort = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
         Dawa = new DockerMockedServer<DawaMockServerEndpoint>(GetNameSeed("dawa"), httpPort, httpsPort, new DawaMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Dawa);
@@ -524,9 +525,9 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     {
         EnsureOnlyOneInstance(x => x.Dfdg);
         int httpPort = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
         int httpsPort = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
         Dfdg = new DockerMockedServer<DfdgMockServerEndpoint>(GetNameSeed("dfdg"), httpPort, httpsPort, new DfdgMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Dfdg);
@@ -536,9 +537,9 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     {
         EnsureOnlyOneInstance(x => x.Jobnet);
         int httpPort = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
         int httpsPort = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
         Jobnet = new DockerMockedServer<JobnetMockServerEndpoint>(GetNameSeed("jobnet"), httpPort, httpsPort, new JobnetMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Jobnet);
@@ -548,9 +549,9 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     {
         EnsureOnlyOneInstance(x => x.Legacy);
         int httpPort = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
         int httpsPort = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
         Legacy = new DockerMockedServer<LegacyMockServerEndpoint>(GetNameSeed("legacy"), httpPort, httpsPort, new LegacyMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Legacy);
@@ -561,9 +562,9 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     {
         EnsureOnlyOneInstance(x => x.AnkiroSearch);
         int httpPort = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
         int httpsPort = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
         AnkiroSearch = new DockerMockedServer<AnkiroSearchMockServerEndpoint>(GetNameSeed("ankiro-search"), httpPort, httpsPort, new AnkiroSearchMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(AnkiroSearch);
@@ -573,9 +574,9 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     {
         EnsureOnlyOneInstance(x => x.AnkiroManagement);
         int httpPort = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
         int httpsPort = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
         AnkiroManagement = new DockerMockedServer<AnkiroManagementMockServerEndpoint>(GetNameSeed("ankiro-management"), httpPort, httpsPort, new AnkiroManagementMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(AnkiroManagement);
@@ -628,6 +629,12 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
         {
             throw new NotSupportedException("Only one instance of this mock can run");
         }
+    }
+
+    private void Increment(ref int portCounter, string component)
+    {
+        Console.WriteLine($"'{component}' is using port: " + portCounter);
+        Interlocked.Increment(ref portCounter);
     }
 
     public string GetNameSeed(string containerName) => _randomSeed + containerName;

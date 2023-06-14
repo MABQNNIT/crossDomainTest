@@ -90,7 +90,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     {
         JobSearch = JobSearch with
         {
-            Database = WithDatabase("starplatform.azurecr.io/jobsearch-db:2", "JobSearch", GetNameSeed("jobsearch-db.star.localhost"))
+            Database = WithDatabase("starplatform.azurecr.io/jobsearch-db:3", "JobSearch", GetNameSeed("jobsearch-db.star.localhost"))
         };
         return this;
     }

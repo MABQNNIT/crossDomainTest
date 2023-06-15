@@ -45,3 +45,4 @@ stages:
       ProjectFilePath: Source/Star.CrossDomainTest.sln
       SonarProjectKey: 'STARPLATFORM_crossDomainTest'
       SonarProjectName: 'crossDomainTest'
+      DotnetSDKContainerVersion: "6.0"

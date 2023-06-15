@@ -15,6 +15,8 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithTaxonomyWebApi();
     IContainerEnvironmentBuilderStep WithIDS();
     IContainerEnvironmentBuilderStep WithIDSDb();
+    IContainerEnvironmentBuilderStep WithAuthAccessDb();
+    IContainerEnvironmentBuilderStep WithAuthAccess();
     IContainerEnvironmentBuilderStep WithApiGateway();
     IContainerEnvironmentBuilderStep WithMockServerWebHook(string scriptSubFolder);
     IContainerEnvironmentBuilderStep WithMockServerDawa(string scriptSubFolder);

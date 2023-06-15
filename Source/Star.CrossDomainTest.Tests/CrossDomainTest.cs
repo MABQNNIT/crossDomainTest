@@ -149,13 +149,15 @@ namespace Star.CrossDomainTest.Tests
                 .Build();
         }
         [Test]
-        [Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
+        //[Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
         public async Task TestTax()
         {
             IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create(true)
                 .WithTaxonomyDb()
                 .WithIDSDb()
+                .WithAuthAccessDb()
                 .WithRabbitMq()
+                .WithAuthAccess()
                 .WithIDS()
                 .WithTaxonomyWebApi()
                 .WithApiGateway()
@@ -165,7 +167,7 @@ namespace Star.CrossDomainTest.Tests
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
-                var result = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupations());
+                var result = await executor.InTaxonomy().AsJobCenter().Call(x => x.EscoStar.V2.GetOccupations());
             }
         }
     }

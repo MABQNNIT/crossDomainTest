@@ -28,8 +28,9 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null);
     public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null);
     public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null);
-    public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
-    public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
+    public TaxonomyEnvironment Taxonomy { get; private set; } = new("latest-stable", null, null);
+    public IdentityServerEnvironment IdentityServer { get; private set; } = new("RC", null, null);
+    public AuthAccessEnvironment AuthAccess { get; private set; } = new("RC", null, null);
     public IContainer? ApiGateway { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public MsSqlContainer? ProfileDataDbContainer { get; private set; }
@@ -42,7 +43,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public IReadOnlyCollection<IContainer> Containers => _containers;
 
     private const bool IsLocalHost = false;
-    private const bool DoCleanUp = true;
+    private const bool DoCleanUp = false;
 
     //below fields are static to ensure that portnumbers are calculated across all parallel running tests (==> no port collision)
     private static int _wireMockPortCounter = 8080;
@@ -311,7 +312,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         Interlocked.Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
-            .WithImage($"starplatform.azurecr.io/identityserverbackend:0.0.1-throw-no-catch-seed.C145e422")
+            .WithImage($"starplatform.azurecr.io/identityserverbackend:{IdentityServer.ImageVersion}")
             .WithName(GetNameSeed(IdentityServer.BaseName()))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -323,6 +324,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithEnvironment("AZURE_CLIENT_SECRET", "or58Q~T6tEq7prrdlX8zrpWjjhFrzlyRhwCYzbPC") //Will expire at some point
             .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d7")
             .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
+            .WithEnvironment("UserAccessRestService__BaseUrl", AuthAccess.ToDockerHttpsWebServiceUserEndpoint(GetNameSeed(AuthAccess.BaseName())))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -338,20 +340,61 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         return this;
     }
     #endregion
+
+    #region AuthAccess
+    public IContainerEnvironmentBuilderStep WithAuthAccessDb()
+    {
+        AuthAccess = AuthAccess with
+        {
+            Database = WithDatabase("starplatform.azurecr.io/authdb:4", "AuthAccessDb", GetNameSeed("authaccessenginedatabase"), x => x.WithEnvironment("MSSQL_SA_PASSWORD", "Your_password123").WithEnvironment("ACCEPT_EULA", "Y")
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new AltWaitUntil("Your_password123", "sa"))))
+        };
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithAuthAccess()
+    {
+        int port = _webApiPortCounter;
+        Interlocked.Increment(ref _webApiPortCounter);
+
+        var container = new WebApiBuilder()
+            .WithImage($"starplatform.azurecr.io/authaccessengine:{AuthAccess.ImageVersion}")
+            .WithName(GetNameSeed(AuthAccess.BaseName()))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .WithEnvironment("ConnectionStrings__DefaultConnection", Constants.GetAuthAccessConnectionString(IsLocalHost, AuthAccess.Database!))
+            //.AddLogConfiguration("authaccess")
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .DependsOn(AuthAccess.Database)
+            .Build();
+
+        _containers.Add(container);
+        AuthAccess = AuthAccess with
+        {
+            AuthAccess = container
+        };
+        return this;
+    }
+
+    #endregion
     public IContainerEnvironmentBuilderStep WithApiGateway()
     {
         int port = _webApiPortCounter;
         Interlocked.Increment(ref _webApiPortCounter);
 
         var apiGateway = new WebApiBuilder()
-            .WithImage("starplatform.azurecr.io/apigateway:latest-stable")
+            .WithImage("starplatform.azurecr.io/apigateway:RC")
             .WithName(GetNameSeed("apigateway.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("ApiGateway")
+            .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("IdentityServerSettings__DiscoveryUrl", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
             .WithEnvironment("IdentityServerSettings__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
-            .WithEnvironment("IdentityServerSettings__ValidIssuer", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName()))) //TODO Implement frontend or ignore it
+            .WithEnvironment("IdentityServerSettings__ValidIssuer", IdentityServer.ToDockerHttpsAuthEndpoint(GetNameSeed(IdentityServer.BaseName())))
             .WithEnvironment("YarpProxyAddressesSettings__TaxonomyBackend", Taxonomy.ToDockerHttpsEndpoint(GetNameSeed(Taxonomy.BaseName())))
             .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
             .WithEnvironment("AZURE_CLIENT_SECRET", "or58Q~T6tEq7prrdlX8zrpWjjhFrzlyRhwCYzbPC") //Will expire at some point

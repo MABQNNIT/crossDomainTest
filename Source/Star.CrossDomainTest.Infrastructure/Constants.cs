@@ -18,4 +18,9 @@ public class Constants
         string server = isLocalhost ? $".,{dBContainer.ExternalPort}" : $"{dBContainer.ContainerName},1433";
         return $@"Server={server};Database={dBContainer.DatabaseName}; User Id={MsSqlBuilder.DefaultUsername}; Password=yourStrong(!)Password;Trusted_Connection=False;Pooling=true;TrustServerCertificate=true";
     }
+    public static string GetAuthAccessConnectionString(bool isLocalhost, MsSqlContainer dbContainer)
+    {
+        string server = isLocalhost ? $".,{dbContainer.ExternalPort}" : $"{dbContainer.ContainerName},1433";
+        return $@"Server={server};Database={dbContainer.DatabaseName}; User Id={MsSqlBuilder.DefaultUsername}; Password=Your_password123;Trusted_Connection=False;Pooling=true;TrustServerCertificate=true";
+    }
 }

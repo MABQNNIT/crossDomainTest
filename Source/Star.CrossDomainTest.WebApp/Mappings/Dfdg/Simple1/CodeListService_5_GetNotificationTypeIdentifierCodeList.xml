@@ -1,0 +1,140 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetNotificationTypeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Påmindelse om tjek af jobforslag</Name>
+        <Description xmlns="">Notifikation grundet påmindelse om tjek af jobforslag</Description>
+        <StartDate xmlns="">2010-12-03T00:00:00</StartDate>
+        <EndDate xmlns="">2017-06-16T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">2</Identifier>
+        <Name xmlns="">Mødepåmindelse</Name>
+        <Description xmlns="">Notifikation grundet påmindelse af møde</Description>
+        <StartDate xmlns="">2010-12-03T00:00:00</StartDate>
+        <EndDate xmlns="">2017-06-16T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">Anden notifikation</Name>
+        <Description xmlns="">Anden notifikation</Description>
+        <StartDate xmlns="">2010-12-03T00:00:00</StartDate>
+        <EndDate xmlns="">2016-06-12T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">4</Identifier>
+        <Name xmlns="">Jobnet brugeroplysninger</Name>
+        <Description xmlns="">Notifikation indholdende Jobnet username og password</Description>
+        <StartDate xmlns="">2010-12-03T00:00:00</StartDate>
+        <EndDate xmlns="">2016-06-12T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5</Identifier>
+        <Name xmlns="">Bookingbekræftelse</Name>
+        <Description xmlns="">Notifikation omkring at borgeren har set bookingen på Jobnet</Description>
+        <StartDate xmlns="">2011-05-09T00:00:00</StartDate>
+        <EndDate xmlns="">2017-06-16T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">6</Identifier>
+        <Name xmlns="">Uddannelsespålæg frist</Name>
+        <Description xmlns="">Notifikation om frist for uddannelsespålæg</Description>
+        <StartDate xmlns="">2011-12-22T00:00:00</StartDate>
+        <EndDate xmlns="">2017-06-16T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">7</Identifier>
+        <Name xmlns="">Plan notifikation</Name>
+        <Description xmlns="">Notifikation omkring at borgeren skal læse sin plan på Jobnet</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2017-06-16T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">8</Identifier>
+        <Name xmlns="">Fristnotifikation</Name>
+        <Description xmlns="">Notifikation om at borger har frist for selvbook</Description>
+        <StartDate xmlns="">2015-08-01T00:00:00</StartDate>
+        <EndDate xmlns="">2017-06-16T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">9</Identifier>
+        <Name xmlns="">Almen orientering</Name>
+        <Description xmlns="">Notifikation grundet almen orientering</Description>
+        <StartDate xmlns="">2015-09-22T00:00:00</StartDate>
+        <EndDate xmlns="">2017-06-16T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">10</Identifier>
+        <Name xmlns="">Jobformidling</Name>
+        <Description xmlns="">Notifikation grundet jobformidling</Description>
+        <StartDate xmlns="">2015-09-22T00:00:00</StartDate>
+        <EndDate xmlns="">2017-06-16T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">11</Identifier>
+        <Name xmlns="">Invitation til arrangement</Name>
+        <Description xmlns="">Notifikation grundet invitation til arrangement</Description>
+        <StartDate xmlns="">2015-09-22T00:00:00</StartDate>
+        <EndDate xmlns="">2017-06-16T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">12</Identifier>
+        <Name xmlns="">Henvendelse fra arbejdsgiver</Name>
+        <Description xmlns="">Notifikation grundet henvendelse fra arbejdsgiver</Description>
+        <StartDate xmlns="">2015-09-20T00:00:00</StartDate>
+        <EndDate xmlns="">2017-06-16T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">13</Identifier>
+        <Name xmlns="">Svar på henvendelse fra arbejdsgiver</Name>
+        <Description xmlns="">Notifikation grundet borgers svar på henvendelse fra arbejdsgiver</Description>
+        <StartDate xmlns="">2015-09-20T00:00:00</StartDate>
+        <EndDate xmlns="">2017-06-16T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">14</Identifier>
+        <Name xmlns="">CV-påmindelse</Name>
+        <Description xmlns="">Notifikation til borger om CV</Description>
+        <StartDate xmlns="">2015-10-26T00:00:00</StartDate>
+        <EndDate xmlns="">2017-06-16T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">15</Identifier>
+        <Name xmlns="">Påmindelse om kvitteringsfrist</Name>
+        <Description xmlns="">Påmindelse omkring deadline på MinPlan nærmer sig</Description>
+        <StartDate xmlns="">2016-03-01T00:00:00</StartDate>
+        <EndDate xmlns="">2017-06-16T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">31</Identifier>
+        <Name xmlns="">Møder og pligter</Name>
+        <Description xmlns="">Påmindelse om frister og lignende, fx for mødebooking</Description>
+        <StartDate xmlns="">2017-01-16T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">32</Identifier>
+        <Name xmlns="">Beskeder fra arbejdsgivere og sagsbehandler</Name>
+        <Description xmlns="">Beskeder fra en arbejdsgiver eller invitationer til arrangementer og lign.</Description>
+        <StartDate xmlns="">2017-01-16T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">33</Identifier>
+        <Name xmlns="">Gode råd til jobsøgning og uddannelse</Name>
+        <Description xmlns="">Gode råd om fx jobsøgning og uddannelsesmuligheder</Description>
+        <StartDate xmlns="">2017-01-16T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">34</Identifier>
+        <Name xmlns="">Undersøgelser og feedback</Name>
+        <Description xmlns="">Nye værktøjer på Jobnet.dk eller tilbud om deltagelse i spørgeundersøgelser</Description>
+        <StartDate xmlns="">2017-01-16T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </GetNotificationTypeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

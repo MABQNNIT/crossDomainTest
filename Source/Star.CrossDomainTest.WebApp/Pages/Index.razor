@@ -1,11 +1,11 @@
 ﻿@page "/"
 
-<PageTitle>Index</PageTitle>
+<PageTitle>STARs Personbygger</PageTitle>
 
 @if (_loading)
 {
     <div class="mb-5 mt-5">
-        <p>Starting containers</p>
+        <p>Starter containere</p>
         <div class="m-auto mt-3">
             <div class="loader">
                 <div class="loader-inner ball-pulse">
@@ -22,7 +22,7 @@ else
     <div class="mb-5 mt-5">
         <div class="row">
             <div class="col-md-9">
-                <h1 class="pb-3">Build a person</h1>
+                <h1 class="pb-3">Byg en person</h1>
                 <div class="list-group" id="actions">
                     @foreach (var action in _actions)
                     {
@@ -43,9 +43,9 @@ else
                     }
                 </div>
                 <div class="mt-3">
-                    <button class="btn btn-primary" @onclick="ShowModal" data-bs-toggle="modal" style="min-width:200px;" data-bs-target="#addActionDialog"><i class="fas fa-plus"></i> Add action</button>
-                    <button class="btn btn-primary" @onclick="Build" style="min-width:200px;"><i class="fas fa-rocket"></i> Build</button>
-                    <button class="btn btn-primary" @onclick="SavePersona" style="min-width:200px;"><i class="fas fa-download"></i> Save persona</button>
+                    <button class="btn btn-primary" @onclick="ShowModal" data-bs-toggle="modal" style="min-width:200px;" data-bs-target="#addActionDialog"><i class="fas fa-plus"></i> Tilføj element</button>
+                    <button class="btn btn-primary" @onclick="Build" style="min-width:200px;"><i class="fas fa-rocket"></i> Byg</button>
+                    <button class="btn btn-primary" @onclick="SavePersona" style="min-width:200px;"><i class="fas fa-download"></i>Gem persona</button>
                 </div>
             </div>
             <div class="col-md-3">
@@ -66,14 +66,16 @@ else
                                         <div class="col-sm-6 text-end">@persona.Age</div>
                                     </div>
                                 </div>
-                                <button class="btn btn-primary form-control" @onclick="@(x => ApplyPersona(@persona.Id))">Apply</button>
+                                <button class="btn btn-primary form-control" @onclick="@(x => ApplyPersona(@persona.Id))">Tilføj</button>
                             </div>
                         </div>
                     }
                 </div>
                 <div>
                     <InputFile id="selectedFile" OnChange="UploadPersona" style="display:none;"></InputFile>
-                    <button type="button" class="btn btn-primary" value="Load persona" onclick="document.getElementById('selectedFile').click();"><i class="fas fa-upload"></i> Upload persona</button>
+                    <button type="button" class="btn btn-primary" value="Load persona" onclick="document.getElementById('selectedFile').click();">
+                        <i class="fas fa-upload"></i> Upload persona
+                    </button>
                 </div>
             </div>
         </div>
@@ -100,7 +102,7 @@ else
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="submit" class="btn btn-primary" form="addActionForm" data-bs-dismiss="modal">Add</button>
+                <button type="submit" class="btn btn-primary" form="addActionForm" data-bs-dismiss="modal">Tilføj</button>
             </div>
         </div>
     </div>
@@ -111,7 +113,7 @@ else
     <div class="modal-dialog modal-lg">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title">Edit action</h5>
+                <h5 class="modal-title">Rediger element</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
@@ -119,7 +121,7 @@ else
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="submit" class="btn btn-primary" form="editActionForm" data-bs-dismiss="modal">Update</button>
+                <button type="submit" class="btn btn-primary" form="editActionForm" data-bs-dismiss="modal">Opdater</button>
             </div>
         </div>
     </div>

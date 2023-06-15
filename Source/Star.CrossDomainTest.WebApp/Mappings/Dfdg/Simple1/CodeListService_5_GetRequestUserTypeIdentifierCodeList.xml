@@ -1,0 +1,36 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header>
+  </s:Header>
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetRequestUserTypeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Citizen</Name>
+        <Description xmlns="">Citizen</Description>
+        <StartDate xmlns="">2015-01-21T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">2</Identifier>
+        <Name xmlns="">Caseworker</Name>
+        <Description xmlns="">Caseworker</Description>
+        <StartDate xmlns="">2015-01-21T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">System</Name>
+        <Description xmlns="">System</Description>
+        <StartDate xmlns="">2015-01-21T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">4</Identifier>
+        <Name xmlns="">CompanyEmployee</Name>
+        <Description xmlns="">Employee from company </Description>
+        <StartDate xmlns="">2016-07-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </GetRequestUserTypeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

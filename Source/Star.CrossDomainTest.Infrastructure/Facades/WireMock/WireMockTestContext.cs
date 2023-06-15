@@ -1,9 +1,9 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Facades.WireMock.ApiClient;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using System;
 using System.Net.Http;
 using System.Net.Http.Json;
 using System.Threading.Tasks;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 
@@ -26,14 +26,5 @@ public class WireMockTestContext
 
         ApiResponse response = (await httpClient.GetFromJsonAsync<ApiResponse>("__admin/requests"))!;
         action(response);
-    }
-
-    public async Task DeleteRequestLog()
-    {
-        var httpClient = _factory.CreateClient();
-        httpClient.BaseAddress = new Uri(_endpoint.ToLocalHttpEndpoint());
-
-        var response = await httpClient.DeleteAsync("__admin/requests");
-        response.EnsureSuccessStatusCode();
     }
 }

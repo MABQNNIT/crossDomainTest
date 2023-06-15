@@ -1,0 +1,56 @@
+{
+  "mappings": [
+    {
+      "request": {
+        "method": "GET",
+        "url": "/v1/EscoStar/occupations"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyFileName": "occupations.json"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/v1/CodeLists"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyFileName": "GetAllVirksomhedsindsatsCodeLists.json"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/v1/Indkaldelse/historik"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyFileName": "GetIndkaldelsesHistorik.json"
+      }
+    },
+    {
+      "request": {
+        "method": "GET",
+        "url": "/v1/Aktivitetstillaeg"
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "bodyFileName": "GetAktivitetstillaeg.json"
+      }
+    }
+  ]
+}

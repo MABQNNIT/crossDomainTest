@@ -6,7 +6,6 @@ public class AnkiroManagementMockServerEndpoint : CustomMockServerEndpointBase
     {
     }
 
-    public override string ResponseExtension => ".xml";
     public override string ScriptFolder => "Ankiro/Management";
-    public string GetEndpoint(string dockerHttpEndpoint) => new($"{dockerHttpEndpoint}Services/ManagementWebService.svc");
+    public string GetEndpoint(string dockerHttpEndpoint) => new($"{dockerHttpEndpoint}/Services/ManagementWebService.svc");
 }

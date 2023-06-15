@@ -24,6 +24,7 @@ resources:
   - repository: Templates
     type: git
     name: pipelineTemplates
+    ref: adhb-add-docker
   # - repository: PipeLineTemplates
   #   type: git
   #   name: pipelineTemplate
@@ -46,3 +47,4 @@ stages:
       SonarProjectKey: 'STARPLATFORM_crossDomainTest'
       SonarProjectName: 'crossDomainTest'
       DotnetSDKContainerVersion: "7.0"
+      ContainerRegistry: 'starplatform ACR'

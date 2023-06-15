@@ -1,0 +1,1547 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetCountryTypeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">0</Identifier>
+        <Name xmlns="">Ukendt Myndighed</Name>
+        <Description xmlns="">Ukendt Myndighed.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5001</Identifier>
+        <Name xmlns="">Cpr-Kontoret (5001)</Name>
+        <Description xmlns="">Cpr-Kontoret (5001).</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5100</Identifier>
+        <Name xmlns="">Danmark</Name>
+        <Description xmlns="">Danmark. EU land og EØS land (DK/DNK)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5102</Identifier>
+        <Name xmlns="">Udlandet</Name>
+        <Description xmlns="">Udlandet.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5103</Identifier>
+        <Name xmlns="">Statsløs</Name>
+        <Description xmlns="">Statsløs.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5104</Identifier>
+        <Name xmlns="">Finland</Name>
+        <Description xmlns="">Finland. EU land og EØS land (FI/FIN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5105</Identifier>
+        <Name xmlns="">Island,Ligeret Dansk</Name>
+        <Description xmlns="">Island,Ligeret Dansk.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5106</Identifier>
+        <Name xmlns="">Island</Name>
+        <Description xmlns="">Island. EØS land (IS/ISL)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5107</Identifier>
+        <Name xmlns="">Liechtenstein</Name>
+        <Description xmlns="">Liechtenstein. EØS land (LI/LIE)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5108</Identifier>
+        <Name xmlns="">Luxembourg</Name>
+        <Description xmlns="">Luxembourg. EU land og EØS land (LU/LUX)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5109</Identifier>
+        <Name xmlns="">Monaco</Name>
+        <Description xmlns="">Monaco. (MC/MCO)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5110</Identifier>
+        <Name xmlns="">Norge</Name>
+        <Description xmlns="">Norge. EØS land (NO/NOR)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5120</Identifier>
+        <Name xmlns="">Sverige</Name>
+        <Description xmlns="">Sverige. EU land og EØS land (SE/SWE)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5122</Identifier>
+        <Name xmlns="">Albanien</Name>
+        <Description xmlns="">Albanien. (AL/ALB)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5124</Identifier>
+        <Name xmlns="">Andorra</Name>
+        <Description xmlns="">Andorra. (AD/AND)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5126</Identifier>
+        <Name xmlns="">Belgien</Name>
+        <Description xmlns="">Belgien. EU land og EØS land (BE/BEL)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5128</Identifier>
+        <Name xmlns="">Bulgarien</Name>
+        <Description xmlns="">Bulgarien. EU land og EØS land (BG/BGR)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5129</Identifier>
+        <Name xmlns="">Tjekkoslovakiet</Name>
+        <Description xmlns="">Tjekkoslovakiet.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5130</Identifier>
+        <Name xmlns="">Frankrig</Name>
+        <Description xmlns="">Frankrig. EU land og EØS land (FR/FRA)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5134</Identifier>
+        <Name xmlns="">Grækenland</Name>
+        <Description xmlns="">Grækenland. EU land og EØS land (GR/GRC)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5140</Identifier>
+        <Name xmlns="">Nederlandene</Name>
+        <Description xmlns="">Nederlandene/Holland. EU land og EØS land (NL/NLD)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5142</Identifier>
+        <Name xmlns="">Irland</Name>
+        <Description xmlns="">Irland. EU land og EØS land (IE/IRL)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5150</Identifier>
+        <Name xmlns="">Italien</Name>
+        <Description xmlns="">Italien. EU land og EØS land (IT/ITA)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5151</Identifier>
+        <Name xmlns="">Serbien &amp; Montenegro</Name>
+        <Description xmlns="">Serbien &amp; Montenegro. (CS/SCG)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5152</Identifier>
+        <Name xmlns="">Jugoslavien</Name>
+        <Description xmlns="">Jugoslavien</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5153</Identifier>
+        <Name xmlns="">Malta</Name>
+        <Description xmlns="">Malta. EU land og EØS land (MT/MLT)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5154</Identifier>
+        <Name xmlns="">Polen</Name>
+        <Description xmlns="">Polen. EU land og EØS land (PL/POL)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5156</Identifier>
+        <Name xmlns="">Portugal</Name>
+        <Description xmlns="">Portugal. EU land og EØS land (PT/PRT)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5158</Identifier>
+        <Name xmlns="">Rumænien</Name>
+        <Description xmlns="">Rumænien. EU land og EØS land (RO/ROM)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5159</Identifier>
+        <Name xmlns="">San Marino</Name>
+        <Description xmlns="">San Marino. (SM/SMR)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5160</Identifier>
+        <Name xmlns="">Schweiz</Name>
+        <Description xmlns="">Schweiz. (CH/CHE)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5162</Identifier>
+        <Name xmlns="">Sovjetunionen</Name>
+        <Description xmlns="">Sovjetunionen.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5164</Identifier>
+        <Name xmlns="">Spanien</Name>
+        <Description xmlns="">Spanien. EU land og EØS land (ES/ESP)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5170</Identifier>
+        <Name xmlns="">Storbritannien</Name>
+        <Description xmlns="">Storbritannien. EU land og EØS land (GB/GBR)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5172</Identifier>
+        <Name xmlns="">Tyrkiet</Name>
+        <Description xmlns="">Tyrkiet. (TR/TUR)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5174</Identifier>
+        <Name xmlns="">Ungarn</Name>
+        <Description xmlns="">Ungarn. EU land og EØS land (HU/HUN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5176</Identifier>
+        <Name xmlns="">Vatikanstaten</Name>
+        <Description xmlns="">Vatikanstaten. (VA/VAT)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5180</Identifier>
+        <Name xmlns="">Tyskland</Name>
+        <Description xmlns="">Tyskland. EU land og EØS land (DE/DEU)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5182</Identifier>
+        <Name xmlns="">Østrig</Name>
+        <Description xmlns="">Østrig. EU land og EØS land (AT/AUT)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5199</Identifier>
+        <Name xmlns="">Europa</Name>
+        <Description xmlns="">Europa.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5202</Identifier>
+        <Name xmlns="">Algeriet</Name>
+        <Description xmlns="">Algeriet. (DZ/DZA)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5204</Identifier>
+        <Name xmlns="">Angola</Name>
+        <Description xmlns="">Angola. (AO/AGO)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5207</Identifier>
+        <Name xmlns="">Botswana</Name>
+        <Description xmlns="">Botswana. (BW/BWA)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5213</Identifier>
+        <Name xmlns="">Burundi</Name>
+        <Description xmlns="">Burundi. (BI/BDI)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5214</Identifier>
+        <Name xmlns="">Etiopien</Name>
+        <Description xmlns="">Etiopien. (ET/ETH)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5215</Identifier>
+        <Name xmlns="">Comorerne</Name>
+        <Description xmlns="">Comorerne. (KM/COM)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5216</Identifier>
+        <Name xmlns="">Eritrea</Name>
+        <Description xmlns="">Eritrea. (ER/ERI)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5222</Identifier>
+        <Name xmlns="">Gambia</Name>
+        <Description xmlns="">Gambia. (GM/GMB)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5228</Identifier>
+        <Name xmlns="">Ghana</Name>
+        <Description xmlns="">Ghana. (GH/GHA)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5230</Identifier>
+        <Name xmlns="">Ækvatorial Guinea</Name>
+        <Description xmlns="">Ækvatorial Guinea. (GQ/GNQ)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5231</Identifier>
+        <Name xmlns="">Guinea Bissau</Name>
+        <Description xmlns="">Guinea Bissau. (GW/GNB)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5232</Identifier>
+        <Name xmlns="">Guinea</Name>
+        <Description xmlns="">Guinea. (GN/GIN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5233</Identifier>
+        <Name xmlns="">Cap Verde</Name>
+        <Description xmlns="">Cap Verde. (CV/CPV)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5234</Identifier>
+        <Name xmlns="">Kenya</Name>
+        <Description xmlns="">Kenya. (KE/KEN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5235</Identifier>
+        <Name xmlns="">Lesotho</Name>
+        <Description xmlns="">Lesotho. (LS/LSO)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5236</Identifier>
+        <Name xmlns="">Liberia</Name>
+        <Description xmlns="">Liberia. (LR/LBR)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5238</Identifier>
+        <Name xmlns="">Libyen</Name>
+        <Description xmlns="">Libyen. (LY/LBY)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5240</Identifier>
+        <Name xmlns="">Mozambique</Name>
+        <Description xmlns="">Mozambique. (MZ/MOZ)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5242</Identifier>
+        <Name xmlns="">Madagascar</Name>
+        <Description xmlns="">Madagascar. (MG/MDG)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5243</Identifier>
+        <Name xmlns="">Mali</Name>
+        <Description xmlns="">Mali. (ML/MLI)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5244</Identifier>
+        <Name xmlns="">Marokko</Name>
+        <Description xmlns="">Marokko. (MA/MAR)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5245</Identifier>
+        <Name xmlns="">Mauritius</Name>
+        <Description xmlns="">Mauritius. (MU/MUS)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5246</Identifier>
+        <Name xmlns="">Nigeria</Name>
+        <Description xmlns="">Nigeria. (NG/NGA)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5247</Identifier>
+        <Name xmlns="">Namibia</Name>
+        <Description xmlns="">Namibia. (NA/NAM)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5248</Identifier>
+        <Name xmlns="">Marshall-Øerne</Name>
+        <Description xmlns="">Marshall-Øerne. (MH/MHL)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5255</Identifier>
+        <Name xmlns="">Sierra Leone</Name>
+        <Description xmlns="">Sierra Leone. (SL/SLE)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5258</Identifier>
+        <Name xmlns="">Sudan</Name>
+        <Description xmlns="">Sudan. (SD/SDN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5259</Identifier>
+        <Name xmlns="">Swaziland</Name>
+        <Description xmlns="">Swaziland. (SZ/SWZ)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5260</Identifier>
+        <Name xmlns="">Sydsudan</Name>
+        <Description xmlns="">Sydsudan.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5262</Identifier>
+        <Name xmlns="">Sydafrikanske Republik</Name>
+        <Description xmlns="">Sydafrikanske Republik. (ZA/ZAF)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5266</Identifier>
+        <Name xmlns="">Tanzania</Name>
+        <Description xmlns="">Tanzania. (TZ/TZA)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5268</Identifier>
+        <Name xmlns="">Tunesien</Name>
+        <Description xmlns="">Tunesien. (TN/TUN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5269</Identifier>
+        <Name xmlns="">Uganda</Name>
+        <Description xmlns="">Uganda. (UG/UGA)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5272</Identifier>
+        <Name xmlns="">Egypten</Name>
+        <Description xmlns="">Egypten. (EG/EGY)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5273</Identifier>
+        <Name xmlns="">Tuvalu</Name>
+        <Description xmlns="">Tuvalu. (TV/TUV)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5274</Identifier>
+        <Name xmlns="">Kiribati</Name>
+        <Description xmlns="">Kiribati. (KI/KIR)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5275</Identifier>
+        <Name xmlns="">Vanuatu</Name>
+        <Description xmlns="">Vanuatu. (VU/VUT)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5276</Identifier>
+        <Name xmlns="">Centr Afrikanske Rep</Name>
+        <Description xmlns="">Centr Afrikanske Rep. (CF/CAF)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5277</Identifier>
+        <Name xmlns="">Cameroun</Name>
+        <Description xmlns="">Cameroun. (CM/CMR)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5278</Identifier>
+        <Name xmlns="">Den Demokratiske Republik Congo</Name>
+        <Description xmlns="">Den Demokratiske Republik Congo. (CD/COD)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5279</Identifier>
+        <Name xmlns="">Republikken Congo</Name>
+        <Description xmlns="">Republikken Congo.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5281</Identifier>
+        <Name xmlns="">Benin</Name>
+        <Description xmlns="">Benin. (BJ/BEN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5282</Identifier>
+        <Name xmlns="">Elfenbenskysten</Name>
+        <Description xmlns="">Elfenbenskysten. (CI/CIV)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5283</Identifier>
+        <Name xmlns="">Gabon</Name>
+        <Description xmlns="">Gabon. (GA/GAB)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5284</Identifier>
+        <Name xmlns="">Mauretanien</Name>
+        <Description xmlns="">Mauretanien. (MR/MRT)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5285</Identifier>
+        <Name xmlns="">Niger</Name>
+        <Description xmlns="">Niger. (NE/NER)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5287</Identifier>
+        <Name xmlns="">Rwanda</Name>
+        <Description xmlns="">Rwanda. (RW/RWA)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5288</Identifier>
+        <Name xmlns="">Senegal</Name>
+        <Description xmlns="">Senegal. (SN/SEN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5289</Identifier>
+        <Name xmlns="">Somalia</Name>
+        <Description xmlns="">Somalia. (SO/SOM)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5292</Identifier>
+        <Name xmlns="">Tchad</Name>
+        <Description xmlns="">Tchad. (TD/TCD)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5293</Identifier>
+        <Name xmlns="">Togo</Name>
+        <Description xmlns="">Togo. (TG/TGO)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5294</Identifier>
+        <Name xmlns="">Burkina Faso</Name>
+        <Description xmlns="">Burkina Faso. (BF/BFA)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5295</Identifier>
+        <Name xmlns="">Zimbabwe</Name>
+        <Description xmlns="">Zimbabwe. (ZW/ZWE)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5296</Identifier>
+        <Name xmlns="">Zambia</Name>
+        <Description xmlns="">Zambia. (ZM/ZMB)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5297</Identifier>
+        <Name xmlns="">Malawi</Name>
+        <Description xmlns="">Malawi. (MW/MWI)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5298</Identifier>
+        <Name xmlns="">Seychellerne</Name>
+        <Description xmlns="">Seychellerne. (SC/SYC)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5299</Identifier>
+        <Name xmlns="">Afrika</Name>
+        <Description xmlns="">Afrika.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5302</Identifier>
+        <Name xmlns="">Argentina</Name>
+        <Description xmlns="">Argentina. (AR/ARG)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5303</Identifier>
+        <Name xmlns="">Bahama-Øerne</Name>
+        <Description xmlns="">Bahama-Øerne. (BS/BHS)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5304</Identifier>
+        <Name xmlns="">Bolivia</Name>
+        <Description xmlns="">Bolivia. (BO/BOL)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5305</Identifier>
+        <Name xmlns="">Barbados</Name>
+        <Description xmlns="">Barbados. (BB/BRB)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5306</Identifier>
+        <Name xmlns="">Brasilien</Name>
+        <Description xmlns="">Brasilien. (BR/BRA)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5307</Identifier>
+        <Name xmlns="">Bermuda</Name>
+        <Description xmlns=""> Bermuda (BM/BMU) udgik i 1990 fortsættter under 5170 Storbritiannien</Description>
+        <StartDate xmlns="">1978-08-28T00:00:00</StartDate>
+        <EndDate xmlns="">1990-01-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5308</Identifier>
+        <Name xmlns="">Guyana</Name>
+        <Description xmlns="">Guyana. EØS land (GY/GUY)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5309</Identifier>
+        <Name xmlns="">Antigua og Barbuda</Name>
+        <Description xmlns="">Antigua og Barbuda. (AG/ATG)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5310</Identifier>
+        <Name xmlns="">Nauru</Name>
+        <Description xmlns="">Nauru. (NR/NRU)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5311</Identifier>
+        <Name xmlns="">St Vincent Og Grenad</Name>
+        <Description xmlns="">St Vincent Og Grenad.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5314</Identifier>
+        <Name xmlns="">Canada</Name>
+        <Description xmlns="">Canada. (CA/CAN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5316</Identifier>
+        <Name xmlns="">Chile</Name>
+        <Description xmlns="">Chile. (CL/CHL)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5318</Identifier>
+        <Name xmlns="">Colombia</Name>
+        <Description xmlns="">Colombia. (CO/COL)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5322</Identifier>
+        <Name xmlns="">Costa Rica</Name>
+        <Description xmlns="">Costa Rica. (CR/CRI)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5324</Identifier>
+        <Name xmlns="">Cuba</Name>
+        <Description xmlns="">Cuba. (CU/CUB)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5326</Identifier>
+        <Name xmlns="">Dominikanske Republik</Name>
+        <Description xmlns="">Dominikanske Republik. (DO/DOM)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5328</Identifier>
+        <Name xmlns="">Ecuador</Name>
+        <Description xmlns="">Ecuador. (EC/ECU)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5338</Identifier>
+        <Name xmlns="">Guatemala</Name>
+        <Description xmlns="">Guatemala. (GT/GTM)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5339</Identifier>
+        <Name xmlns="">Grenada</Name>
+        <Description xmlns="">Grenada. (GD/GRD)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5342</Identifier>
+        <Name xmlns="">Haiti</Name>
+        <Description xmlns="">Haiti. (HT/HTI)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5344</Identifier>
+        <Name xmlns="">Suriname</Name>
+        <Description xmlns="">Suriname. (SR/SUR)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5345</Identifier>
+        <Name xmlns="">Dominica</Name>
+        <Description xmlns="">Dominica. (DM/DMA)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5347</Identifier>
+        <Name xmlns="">St.Lucia</Name>
+        <Description xmlns="">St.Lucia.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5348</Identifier>
+        <Name xmlns="">Honduras</Name>
+        <Description xmlns="">Honduras. (HN/HND)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5352</Identifier>
+        <Name xmlns="">Jamaica</Name>
+        <Description xmlns="">Jamaica. (JM/JAM)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5354</Identifier>
+        <Name xmlns="">Mexico</Name>
+        <Description xmlns="">Mexico. (MX/MEX)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5356</Identifier>
+        <Name xmlns="">Nicaragua</Name>
+        <Description xmlns="">Nicaragua. (NI/NIC)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5358</Identifier>
+        <Name xmlns="">Panama</Name>
+        <Description xmlns="">Panama. (PA/PAN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5364</Identifier>
+        <Name xmlns="">Paraguay</Name>
+        <Description xmlns="">Paraguay. (PY/PRY)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5366</Identifier>
+        <Name xmlns="">Peru</Name>
+        <Description xmlns="">Peru. (PE/PER)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5372</Identifier>
+        <Name xmlns="">El Salvador</Name>
+        <Description xmlns="">El Salvador. (SV/SLV)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5374</Identifier>
+        <Name xmlns="">Trinidad og Tobago</Name>
+        <Description xmlns="">Trinidad og Tobago. (TT/TTO)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5376</Identifier>
+        <Name xmlns="">Uruguay</Name>
+        <Description xmlns="">Uruguay. (UY/URY)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5390</Identifier>
+        <Name xmlns="">Amerikas Forenede Stater (USA)</Name>
+        <Description xmlns="">Amerikas Forenede Stater (USA). (US/USA)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5392</Identifier>
+        <Name xmlns="">Venezuela</Name>
+        <Description xmlns="">Venezuela. (VE/VEN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5395</Identifier>
+        <Name xmlns="">Vestindiske Øer</Name>
+        <Description xmlns="">Vestindiske Øer.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5397</Identifier>
+        <Name xmlns="">Nordamerika</Name>
+        <Description xmlns="">Nordamerika.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5398</Identifier>
+        <Name xmlns="">Syd Og Mell.Amerika</Name>
+        <Description xmlns="">Syd Og Mell.Amerika.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5402</Identifier>
+        <Name xmlns="">Yemen,Demo.Folkerep</Name>
+        <Description xmlns="">Yemen,Demo.Folkerep.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5403</Identifier>
+        <Name xmlns="">Forenede Arabiske Emirater</Name>
+        <Description xmlns="">Forenede Arabiske Emirater. (AE/ARE)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5404</Identifier>
+        <Name xmlns="">Afghanistan</Name>
+        <Description xmlns="">Afghanistan. (AF/AFG)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5406</Identifier>
+        <Name xmlns="">Bahrain</Name>
+        <Description xmlns="">Bahrain. (BH/BHR)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5408</Identifier>
+        <Name xmlns="">Bhutan</Name>
+        <Description xmlns="">Bhutan. (BT/BTN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5410</Identifier>
+        <Name xmlns="">Bangladesh</Name>
+        <Description xmlns="">Bangladesh. (BD/BGD)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5412</Identifier>
+        <Name xmlns="">Brunei Darussalem</Name>
+        <Description xmlns="">Brunei Darussalem. (BN/BRN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5414</Identifier>
+        <Name xmlns="">Myanmar (Burma)</Name>
+        <Description xmlns="">Myanmar (Burma). (MM/MMR)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5416</Identifier>
+        <Name xmlns="">Cambodia</Name>
+        <Description xmlns="">Cambodia. (KH/KHM)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5418</Identifier>
+        <Name xmlns="">Sri Lanka</Name>
+        <Description xmlns="">Sri Lanka. (LK/LKA)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5422</Identifier>
+        <Name xmlns="">Cypern</Name>
+        <Description xmlns="">Cypern. EU land og EØS land (CY/CYP)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5424</Identifier>
+        <Name xmlns="">Taiwan</Name>
+        <Description xmlns="">Taiwan. (TW/TWN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5428</Identifier>
+        <Name xmlns="">Hong Kong</Name>
+        <Description xmlns="">5428 Hongkong udgår i 1990 får herefter kode 5190 Storbritiannien, og fra 1. jan 2007 ind under Kina</Description>
+        <StartDate xmlns="">1978-08-28T00:00:00</StartDate>
+        <EndDate xmlns="">1990-01-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5432</Identifier>
+        <Name xmlns="">Indien</Name>
+        <Description xmlns="">Indien. (IN/IND)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5434</Identifier>
+        <Name xmlns="">Indonesien</Name>
+        <Description xmlns="">Indonesien. (ID/IDN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5435</Identifier>
+        <Name xmlns="">Østtimor</Name>
+        <Description xmlns="">Østtimor. (TP/TMP)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5436</Identifier>
+        <Name xmlns="">Irak</Name>
+        <Description xmlns="">Irak. (IQ/IRQ)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5438</Identifier>
+        <Name xmlns="">Iran</Name>
+        <Description xmlns="">Iran. (IR/IRN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5442</Identifier>
+        <Name xmlns="">Israel</Name>
+        <Description xmlns="">Israel. (IL/ISR)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5444</Identifier>
+        <Name xmlns="">Japan</Name>
+        <Description xmlns="">Japan. (JP/JPN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5446</Identifier>
+        <Name xmlns="">Jordan</Name>
+        <Description xmlns="">Jordan. (JO/JOR)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5448</Identifier>
+        <Name xmlns="">Kina</Name>
+        <Description xmlns="">Kina. (CN/CHN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5452</Identifier>
+        <Name xmlns="">Kuwait</Name>
+        <Description xmlns="">Kuwait. (KW/KWT)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5454</Identifier>
+        <Name xmlns="">Laos</Name>
+        <Description xmlns="">Laos. (LA/LAO)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5456</Identifier>
+        <Name xmlns="">Libanon</Name>
+        <Description xmlns="">Libanon. (LB/LBN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5457</Identifier>
+        <Name xmlns="">Maldiverne</Name>
+        <Description xmlns="">Maldiverne. (MV/MDV)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5458</Identifier>
+        <Name xmlns="">Malaysia</Name>
+        <Description xmlns="">Malaysia. (MY/MYS)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5459</Identifier>
+        <Name xmlns="">Mongoliet</Name>
+        <Description xmlns="">Mongoliet. (MN/MNG)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5462</Identifier>
+        <Name xmlns="">Oman</Name>
+        <Description xmlns="">Oman. (OM/OMN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5464</Identifier>
+        <Name xmlns="">Nepal</Name>
+        <Description xmlns="">Nepal. (NP/NPL)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5466</Identifier>
+        <Name xmlns="">Korea,Demo.Folkerep</Name>
+        <Description xmlns="">Korea,Demo.Folkerep.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5472</Identifier>
+        <Name xmlns="">Pakistan</Name>
+        <Description xmlns="">Pakistan. (PK/PAK)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5474</Identifier>
+        <Name xmlns="">Filippinerne</Name>
+        <Description xmlns="">Filippinerne. (PH/PHL)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5478</Identifier>
+        <Name xmlns="">Saudi Arabien</Name>
+        <Description xmlns="">Saudi Arabien. (SA/SAU)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5482</Identifier>
+        <Name xmlns="">Singapore</Name>
+        <Description xmlns="">Singapore. (SG/SGP)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5484</Identifier>
+        <Name xmlns="">Korea,Republik</Name>
+        <Description xmlns="">Korea,Republik.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5486</Identifier>
+        <Name xmlns="">Syrien</Name>
+        <Description xmlns="">Syrien. (SY/SYR)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5487</Identifier>
+        <Name xmlns="">Mellemøsten</Name>
+        <Description xmlns="">Mellemøsten.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5488</Identifier>
+        <Name xmlns="">Vietnam</Name>
+        <Description xmlns="">Vietnam. (VN/VNM)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5492</Identifier>
+        <Name xmlns="">Thailand</Name>
+        <Description xmlns="">Thailand. (TH/THA)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5496</Identifier>
+        <Name xmlns="">Qatar</Name>
+        <Description xmlns="">Qatar. (QA/QAT)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5499</Identifier>
+        <Name xmlns="">Asien</Name>
+        <Description xmlns="">Asien.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5502</Identifier>
+        <Name xmlns="">Australien</Name>
+        <Description xmlns="">Australien. (AU/AUS)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5505</Identifier>
+        <Name xmlns="">Tonga</Name>
+        <Description xmlns="">Tonga. (TO/TON)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5508</Identifier>
+        <Name xmlns="">Fiji</Name>
+        <Description xmlns="">Fiji. (FJ/FJI)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5514</Identifier>
+        <Name xmlns="">New Zealand</Name>
+        <Description xmlns="">New Zealand. (NZ/NZL)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5522</Identifier>
+        <Name xmlns="">Samoa</Name>
+        <Description xmlns="">Samoa. (WS/WSM)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5525</Identifier>
+        <Name xmlns="">Djibouti</Name>
+        <Description xmlns="">Djibouti. (DJ/DJI)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5526</Identifier>
+        <Name xmlns="">Belize</Name>
+        <Description xmlns="">Belize. (BZ/BLZ)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5527</Identifier>
+        <Name xmlns="">Puerto Rico</Name>
+        <Description xmlns="">Puerto Rico udgår i 1990 for herefter 5390 USA</Description>
+        <StartDate xmlns="">1978-08-28T00:00:00</StartDate>
+        <EndDate xmlns="">1990-01-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5534</Identifier>
+        <Name xmlns="">Papua New Guinea</Name>
+        <Description xmlns="">Papua New Guinea. (PG/PNG)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5599</Identifier>
+        <Name xmlns="">Øer I Stillehavet</Name>
+        <Description xmlns="">Øer I Stillehavet.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5607</Identifier>
+        <Name xmlns="">Estland</Name>
+        <Description xmlns="">Estland. EU land og EØS land (EE/EST)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5609</Identifier>
+        <Name xmlns="">Letland</Name>
+        <Description xmlns="">Letland. EU land og EØS land (LV/LVA)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5611</Identifier>
+        <Name xmlns="">Litauen</Name>
+        <Description xmlns="">Litauen. EU land og EØS land (LT/LTU)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5621</Identifier>
+        <Name xmlns="">Sao Tome Og Principe</Name>
+        <Description xmlns="">Sao Tome Og Principe. (ST/STP)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5623</Identifier>
+        <Name xmlns="">Salomon-Øerne</Name>
+        <Description xmlns="">Salomon-Øerne. (SB/SLB)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5625</Identifier>
+        <Name xmlns="">St.Christop.Og Nevis</Name>
+        <Description xmlns="">St.Christop.Og Nevis.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5700</Identifier>
+        <Name xmlns="">Rusland</Name>
+        <Description xmlns="">Rusland. (RU/RUS)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5704</Identifier>
+        <Name xmlns="">Ukraine</Name>
+        <Description xmlns="">Ukraine. (UA/UKR)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5706</Identifier>
+        <Name xmlns="">Belarus</Name>
+        <Description xmlns="">Belarus. (BY/BLR)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5708</Identifier>
+        <Name xmlns="">Armenien</Name>
+        <Description xmlns="">Armenien. (AM/ARM)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5710</Identifier>
+        <Name xmlns="">Azerbajdjan</Name>
+        <Description xmlns="">Azerbajdjan. (AZ/AZE)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5712</Identifier>
+        <Name xmlns="">Moldova</Name>
+        <Description xmlns="">Moldova. (MD/MDA)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5714</Identifier>
+        <Name xmlns="">Uzbekistan</Name>
+        <Description xmlns="">Uzbekistan. (UZ/UZB)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5716</Identifier>
+        <Name xmlns="">Kazakhstan</Name>
+        <Description xmlns="">Kazakhstan. (KZ/KAZ)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5718</Identifier>
+        <Name xmlns="">Turkmenistan</Name>
+        <Description xmlns="">Turkmenistan. (TM/TKM)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5720</Identifier>
+        <Name xmlns="">Kirgizstan</Name>
+        <Description xmlns="">Kirgizstan. (KG/KGZ)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5722</Identifier>
+        <Name xmlns="">Tadzhikistan</Name>
+        <Description xmlns="">Tadzhikistan. (TJ/TJK)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5724</Identifier>
+        <Name xmlns="">Georgien</Name>
+        <Description xmlns="">Georgien. (GE/GEO)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5750</Identifier>
+        <Name xmlns="">Kroatien</Name>
+        <Description xmlns="">Kroatien. EU land(HR/HRV)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5752</Identifier>
+        <Name xmlns="">Slovenien</Name>
+        <Description xmlns="">Slovenien. EU land og EØS land (SI/SVN)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5754</Identifier>
+        <Name xmlns="">Bosnien-Hercegovina</Name>
+        <Description xmlns="">Bosnien-Hercegovina. (BA/BIH)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5756</Identifier>
+        <Name xmlns="">Makedonien</Name>
+        <Description xmlns="">Makedonien. (MK/MKD)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5757</Identifier>
+        <Name xmlns="">Serbien</Name>
+        <Description xmlns="">Serbien.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5758</Identifier>
+        <Name xmlns="">Jugoslavien,Forb.Rep</Name>
+        <Description xmlns="">Jugoslavien,Forb.Rep.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5759</Identifier>
+        <Name xmlns="">Montenegro</Name>
+        <Description xmlns="">Montenegro.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5761</Identifier>
+        <Name xmlns="">Kosovo</Name>
+        <Description xmlns="">Kosovo.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5776</Identifier>
+        <Name xmlns="">Tjekkiske Republik</Name>
+        <Description xmlns="">Tjekkiske Republik. EU land og EØS land (CZ/CZE)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5778</Identifier>
+        <Name xmlns="">Slovakiet</Name>
+        <Description xmlns="">Slovakiet. EU land og EØS land (SK/SVK)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5779</Identifier>
+        <Name xmlns="">Cook Islands</Name>
+        <Description xmlns="">Cook Islands. (CK/COK)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5800</Identifier>
+        <Name xmlns="">Udlændingestyrelsen</Name>
+        <Description xmlns="">Udlændingestyrelsen.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5902</Identifier>
+        <Name xmlns="">Færøerne</Name>
+        <Description xmlns="">Færøerne. (FO/FRO)</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5999</Identifier>
+        <Name xmlns="">Land Ukendt</Name>
+        <Description xmlns="">Land Ukendt.</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">9999</Identifier>
+        <Name xmlns="">Ingen CPR-data</Name>
+        <Description xmlns="">DFDG har ikke modtaget information fra CPR registeret</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </GetCountryTypeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

@@ -1,4 +1,6 @@
 ﻿using System;
+using System.Collections.Generic;
+using System.IO;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
@@ -16,10 +18,22 @@ public static class Extensions
         return value is null ? builder : builder.WithEnvironment(name, value);
     }
 
-    public static ContainerBuilder<T, T2, T3> AddEventBrokerConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, Func<string, string> containerNameFunc) 
-        where T : ContainerBuilder<T, T2, T3> 
-        where T2 : IContainer 
+    public static ContainerBuilder<T, T2, T3> WithBindMounts<T, T2, T3>(this ContainerBuilder<T, T2, T3> builder, IEnumerable<string> responseFiles)
+        where T : ContainerBuilder<T, T2, T3>
+        where T2 : IContainer
         where T3 : IContainerConfiguration
+    {
+        foreach (var responseFile in responseFiles)
+        {
+            builder = builder.WithBindMount(responseFile, $"/home/wiremock/__files/{Path.GetFileName(responseFile)}", AccessMode.ReadWrite);
+        }
+        return builder;
+    }
+
+    public static ContainerBuilder<T, T2, T3> AddEventBrokerConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, Func<string, string> containerNameFunc)
+            where T : ContainerBuilder<T, T2, T3>
+            where T2 : IContainer
+            where T3 : IContainerConfiguration
     {
         return container
             .WithEnvironment("RabbitMq__HostName", containerNameFunc("myrabbitMq.star.localhost"))

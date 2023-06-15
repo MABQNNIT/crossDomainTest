@@ -1,0 +1,22 @@
+{
+  "mappings": [
+    {
+      "request": {
+        "url": "/ExternalService/2/PersonAdminService.svc",
+        "method": "POST",
+        "bodyPatterns": [
+          {
+            "contains": "GetCvNumber"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/xml;charset=utf-8"
+        },
+        "bodyFileName": "PersonAdminService_2_GetCvNumber.xml"
+      }
+    }
+  ]
+}

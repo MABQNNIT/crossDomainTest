@@ -9,100 +9,100 @@ using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 using System;
 using System.Threading.Tasks;
 
-namespace Star.CrossDomainTest.Tests
+namespace Star.CrossDomainTest.Tests;
+
+public class CrossDomainTest
 {
-	public class CrossDomainTest
+
+    [Test]
+    [Ignore("Denne test er afventer at Taxonomy kommer ind i rammeværket")]
+    public async Task TaxonomyAdvanced()
     {
-        [Test]
-        public async Task DawaTest()
+        IContainerEnvironmentBuilder environment = CreateFullEnvironment();
+
+        TestPersonBuilder builder = TestPersonBuilder.Create(environment)
+            .WithJobCenter("10100")
+            .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+            .WithCv();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
-                .WithMockServerDawa("Simple1")
-                .WithMockServerAnkiroManagement("Simple1")
-                .WithMockServerAnkiroSearch("Simple1")
-                .WithProfileData()
-                .WithJobSearchDb()
-                .WithRabbitMq()
-                .WithJobSearchWebApi()
-                .Build();
+            // 1. Hent stillingsbetegnelsen 'Helikoptorpilot' fra Taxonomy
+            GetOccupationResponseDto occupation = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupation("http://data.star.dk/esco/occupation/713b3b6a-7f49-405c-adfd-52f761bd70d6"));
 
-            TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+            // 2. Opret 'Jeg søger job som' som 'Helikoptorpilot' i JobSearch
+            await executor.InJobSearch().AsCitizen().Call(x => x.Joboenske.V1.CreateJoboensker(occupation.Occupation.ConceptUriDa));
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            // 3. Deaktiver stillingsbetegnelsen 'Helikoptorpilot' i Taxonomy
+            UpdateOccupationDto updateOccupationDto = new UpdateOccupationDto(occupation.Occupation.AdditionalInformation, occupation.Occupation.ConceptUriDa, occupation.Occupation.DescriptionDa, EscoStarStatusCodeList.Inaktiv, occupation.Occupation.EscoStarType, EuEscoStatusTypeCodeList.Opdateret, occupation.Occupation.PreferredLabelDa);
+            await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.UpdateOccupation(new UpdateOccupationRequestDto(updateOccupationDto)));
+
+            // 4. Afvent callback fra eventhandler
+            executor.InJobSearch().OnEventHandledFrom(StarApplication.Taxonomy, async () =>
             {
-                await executor.InJobSearch().AsCitizen().Call(x => x.CvSoege.V1.Fritekstsoegning());
-                await executor.InCustomMockServer(environment.Dawa!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
-                await executor.InCustomMockServer(environment.AnkiroManagement!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
-                await executor.InCustomMockServer(environment.AnkiroSearch!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
-            }
+                // 5. Opret 'Jeg søger job som' som 'Helikoptorpilot' i JobSearch og forvent fejl
+                int expectedErrorCode = 8282;
+                await executor.InJobSearch().AsCitizen().ExpectErrorCode(expectedErrorCode, x => x.Joboenske.V1.CreateJoboensker(occupation.Occupation.ConceptUriDa));
+            });
+
+            await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
         }
+    }
 
-        [Test]
-        [Ignore("Denne test er afventer at Taxonomy kommer ind i rammeværket")]
-        public async Task Test1()
-        {
-            IContainerEnvironmentBuilder environment = CreateFullEnvironment();
+    [Test]
+    [Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
+    public async Task TaxonomySimple()
+    {
+	    IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create(true)
+		    .WithTaxonomyDb()
+		    .WithIDSDb()
+		    .WithRabbitMq()
+		    .WithIDS()
+		    .WithTaxonomyWebApi()
+		    .WithApiGateway()
+		    .Build();
 
-            TestPersonBuilder builder = TestPersonBuilder.Create(environment)
-                .WithJobCenter("10100")
-                .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
-                .WithCv();
+	    TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
-            {
-                // 1. Hent stillingsbetegnelsen 'Helikoptorpilot' fra Taxonomy
-                GetOccupationResponseDto occupation = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupation("http://data.star.dk/esco/occupation/713b3b6a-7f49-405c-adfd-52f761bd70d6"));
+	    await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+	    {
+		    var result = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupations());
+	    }
+    }
 
-                // 2. Opret 'Jeg søger job som' som 'Helikoptorpilot' i JobSearch
-                await executor.InJobSearch().AsCitizen().Call(x => x.Joboenske.V1.CreateJoboensker(occupation.Occupation.ConceptUriDa));
+    [Test]
+    public async Task CallFritekstsoegningInJobSearch_TriggersCallsToAnkiroAndDawa()
+    {
+	    IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
+		    .WithMockServerDawa("Simple1")
+		    .WithMockServerAnkiroManagement("Simple1")
+		    .WithMockServerAnkiroSearch("Simple1")
+		    .WithProfileData()
+		    .WithJobSearchDb()
+		    .WithRabbitMq()
+		    .WithJobSearchWebApi()
+		    .Build();
 
-                // 3. Deaktiver stillingsbetegnelsen 'Helikoptorpilot' i Taxonomy
-                UpdateOccupationDto updateOccupationDto = new UpdateOccupationDto(occupation.Occupation.AdditionalInformation, occupation.Occupation.ConceptUriDa, occupation.Occupation.DescriptionDa, EscoStarStatusCodeList.Inaktiv, occupation.Occupation.EscoStarType, EuEscoStatusTypeCodeList.Opdateret, occupation.Occupation.PreferredLabelDa);
-                await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.UpdateOccupation(new UpdateOccupationRequestDto(updateOccupationDto)));
+	    TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
-                // 4. Afvent callback fra eventhandler
-                executor.InJobSearch().OnEventHandledFrom(StarApplication.Taxonomy, async () =>
-                {
-                    // 5. Opret 'Jeg søger job som' som 'Helikoptorpilot' i JobSearch og forvent fejl
-                    int expectedErrorCode = 8282;
-                    await executor.InJobSearch().AsCitizen().ExpectErrorCode(expectedErrorCode, x => x.Joboenske.V1.CreateJoboensker(occupation.Occupation.ConceptUriDa));
-                });
+	    await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+	    {
+		    await executor.InJobSearch().AsCitizen().Call(x => x.CvSoege.V1.Fritekstsoegning());
+		    await executor.InCustomMockServer(environment.Dawa!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
+		    await executor.InCustomMockServer(environment.AnkiroManagement!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
+		    await executor.InCustomMockServer(environment.AnkiroSearch!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
+	    }
+    }
 
-                await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
-            }
-        }
-
-        public static IContainerEnvironmentBuilder CreateFullEnvironment()
-        {
-            return ContainerEnvironmentBuilderFactory.Create()
-                .WithProfileData()
-                .WithStagingDwh()
-                .WithRabbitMq()
-                .WithJobSearchDb()
-                .WithJobSearchWebApi()
-                .WithJobSearchEventReceiver()
-                .Build();
-        }
-
-        [Test]
-        [Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
-        public async Task TestTax()
-        {
-            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create(true)
-                .WithTaxonomyDb()
-                .WithIDSDb()
-                .WithRabbitMq()
-                .WithIDS()
-                .WithTaxonomyWebApi()
-                .WithApiGateway()
-                .Build();
-
-            TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
-
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
-            {
-                var result = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupations());
-            }
-        }
+    public static IContainerEnvironmentBuilder CreateFullEnvironment()
+    {
+        return ContainerEnvironmentBuilderFactory.Create()
+            .WithProfileData()
+            .WithStagingDwh()
+            .WithRabbitMq()
+            .WithJobSearchDb()
+            .WithJobSearchWebApi()
+            .WithJobSearchEventReceiver()
+            .Build();
     }
 }

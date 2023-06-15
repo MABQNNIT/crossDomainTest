@@ -23,20 +23,23 @@ resources:
   repositories:
   - repository: Templates
     type: git
-    name: crossDomainTest
-    ref: RC
+    name: pipelineTemplates
   # - repository: PipeLineTemplates
   #   type: git
   #   name: pipelineTemplate
   #   ref: main    
 
 stages:
-- template: Pipeline/Stages/BuildTest.yml@Templates
+- template: Stages/Dotnet/BuildTestAndDocker.yml@Templates
   parameters:
     Project: crossDomainTest
-    BuildCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
-    IgnoreIntegrationTestFail: false
+    BuildCSProjPath: Source/Star.CrossDomainTest.WebApp/Star.CrossDomainTest.WebApp.csproj
+    UnitTestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
+    IntTestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
     ContainerRegistry: 'starplatform ACR'
     SnykOrganization: starplatform
     SnykAllowIssues: false
-    ProjectSLNFilePath: Source/Star.CrossDomainTest.sln
+    ProjectFilePath: Source/Star.CrossDomainTest.sln
+    SonarProjectKey: 'STARPLATFORM_crossDomainTest'
+    SonarProjectName: 'crossDomainTest'
+    Service: crossDomainTest

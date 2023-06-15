@@ -30,16 +30,18 @@ resources:
   #   ref: main    
 
 stages:
-- template: Stages/Dotnet/BuildTestAndDocker.yml@Templates
-  parameters:
-    Project: crossDomainTest
-    BuildCSProjPath: Source/Star.CrossDomainTest.WebApp/Star.CrossDomainTest.WebApp.csproj
-    UnitTestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
-    IntTestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
-    ContainerRegistry: 'starplatform ACR'
-    SnykOrganization: starplatform
-    SnykAllowIssues: false
-    ProjectFilePath: Source/Star.CrossDomainTest.sln
-    SonarProjectKey: 'STARPLATFORM_crossDomainTest'
-    SonarProjectName: 'crossDomainTest'
-    Service: crossDomainTest
+- stage: BuildAndTest
+  displayName: Build, Test and Create Artifact
+  jobs:
+  - template: Jobs/Dotnet/BuildAndTest.yml@Templates
+    parameters:
+      Project: crossDomainTest
+      BuildCSProjPath: Source/Star.CrossDomainTest.WebApp/Star.CrossDomainTest.WebApp.csproj
+      UnitTestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
+      IntTestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
+      IgnoreIntegrationTestFail: false
+      SnykOrganization: starplatform
+      SnykAllowIssues: false
+      ProjectFilePath: Source/Star.CrossDomainTest.sln
+      SonarProjectKey: 'STARPLATFORM_crossDomainTest'
+      SonarProjectName: 'crossDomainTest'

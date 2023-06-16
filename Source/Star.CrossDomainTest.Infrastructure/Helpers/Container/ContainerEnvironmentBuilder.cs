@@ -19,7 +19,7 @@ using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 internal class ContainerEnvironmentBuilder
-    : IContainerEnvironmentBuilderStep, IContainerEnvironmentBuilder
+    : IContainerEnvironmentBuilderStep, IContainerEnvironmentBuilder, IAsyncDisposable
 {
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
     public DockerMockedServer<WebHookMockServerEndpoint>? Webhook { get; private set; }

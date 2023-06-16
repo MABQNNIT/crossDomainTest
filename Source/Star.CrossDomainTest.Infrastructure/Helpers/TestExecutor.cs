@@ -134,9 +134,13 @@ public class TestExecutor : IAsyncDisposable
         return new WireMockTestContext(ServiceProvider.GetRequiredService<IHttpClientFactory>(), endpoint);
     }
 
-
     public async ValueTask DisposeAsync()
     {
         await SaveContainerLogs(_containerEnvironmentBuilder);
+
+        if (_containerEnvironmentBuilder is IAsyncDisposable disposable)
+        {
+	        await disposable.DisposeAsync();
+        }
     }
 }

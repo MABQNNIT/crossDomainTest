@@ -16,7 +16,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 		[Test]
 		public async Task PublishBorgerstamdataOpdateretEvent_WithCprChange_ExpectAccessToPersonsCvWithNewCpr()
 		{
-			IContainerEnvironmentBuilder environment = CreateEnvironment();
+			await using IContainerEnvironmentBuilder environment = CreateEnvironment();
 
 			TestPersonBuilder builder = TestPersonBuilder.Create(environment)
 				.WithPersonName()

@@ -18,7 +18,7 @@ using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncDisposable
+internal class ContainerEnvironmentBuilder
     : IContainerEnvironmentBuilderStep, IContainerEnvironmentBuilder
 {
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
@@ -38,10 +38,13 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     public IContainer? RabbitMqContainer { get; private set; }
     public MsSqlContainer? ProfileDataDbContainer { get; private set; }
 
+    private bool _disposed;
     private IContainer? _initContainer;
     private readonly string _randomSeed;
     private readonly INetwork _network;
+    private bool _networkCreated;
     private readonly IVolume _sslTrustStore;
+    private bool _sslTrustStoreCreated;
     private readonly List<IContainer> _containers = new();
     public IReadOnlyCollection<IContainer> Containers => _containers;
 
@@ -66,6 +69,33 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
         _sslTrustStore = new VolumeBuilder()
             .WithName(_randomSeed + "cross-domain-test-ssl-trust-store")
             .Build();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+	    if (_disposed)
+	    {
+		    return;
+	    }
+
+	    foreach (IContainer container in _containers)
+	    {
+		    await container.DisposeAsync();
+	    }
+
+	    if (_networkCreated)
+	    {
+		    await _network.DeleteAsync().ConfigureAwait(false);
+	    }
+	    await _network.DisposeAsync().ConfigureAwait(false);
+
+	    if (_sslTrustStoreCreated)
+	    {
+		    await _sslTrustStore.DeleteAsync();
+	    }
+	    await _sslTrustStore.DisposeAsync();
+
+	    _disposed = true;
     }
 
     public IContainerEnvironmentBuilderStep WithProfileData()
@@ -496,7 +526,6 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
         return this;
     }
 
-
     public IContainerEnvironmentBuilderStep WithMockServerWebHook(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Webhook);
@@ -556,7 +585,6 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
         Legacy = new DockerMockedServer<LegacyMockServerEndpoint>(GetNameSeed("legacy"), httpPort, httpsPort, new LegacyMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Legacy);
     }
-
 
     public IContainerEnvironmentBuilderStep WithMockServerAnkiroSearch(string scriptSubFolder)
     {
@@ -642,7 +670,10 @@ internal class ContainerEnvironmentBuilder //TODO: consider implementing IAsyncD
     public async Task StartAsync()
     {
         await _network.CreateAsync().ConfigureAwait(false);
+        _networkCreated = true;
+
         await _sslTrustStore.CreateAsync().ConfigureAwait(false);
+        _sslTrustStoreCreated = true;
 
         List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync()).ToList();
         await Task.WhenAll(containerStartTask);

@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-public interface IContainerEnvironmentBuilder : IAsyncDisposable
+public interface IContainerEnvironmentBuilder
 {
     public DockerMockedServer<WebHookMockServerEndpoint>? Webhook { get; }
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; }

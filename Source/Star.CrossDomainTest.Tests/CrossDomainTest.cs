@@ -18,7 +18,7 @@ public class CrossDomainTest
     [Ignore("Denne test er afventer at Taxonomy kommer ind i rammeværket")]
     public async Task TaxonomyAdvanced()
     {
-        await using IContainerEnvironmentBuilder environment = CreateFullEnvironment();
+        IContainerEnvironmentBuilder environment = CreateFullEnvironment();
 
         TestPersonBuilder builder = TestPersonBuilder.Create(environment)
             .WithJobCenter("10100")
@@ -53,7 +53,7 @@ public class CrossDomainTest
     [Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
     public async Task TaxonomySimple()
     {
-	    await using IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create(true)
+	    IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create(true)
 		    .WithTaxonomyDb()
 		    .WithIDSDb()
 		    .WithRabbitMq()
@@ -73,7 +73,7 @@ public class CrossDomainTest
     [Test]
     public async Task CallFritekstsoegningInJobSearch_TriggersCallsToAnkiroAndDawa()
     {
-	    await using IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
+	    IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
 		    .WithMockServerDawa("Simple1")
 		    .WithMockServerAnkiroManagement("Simple1")
 		    .WithMockServerAnkiroSearch("Simple1")

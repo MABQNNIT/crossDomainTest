@@ -18,7 +18,7 @@ internal class WebserviceBeskederTest
     //[TestCaseNumber(48057)]
     public async Task ReceivedEvent_UnemploymentFundSubscription_ExpectMessages()
     {
-	    await using IContainerEnvironmentBuilder environment = GetEnvironment();
+	    IContainerEnvironmentBuilder environment = GetEnvironment();
 
         TestPersonBuilder builder = TestPersonBuilder
             .Create(environment)

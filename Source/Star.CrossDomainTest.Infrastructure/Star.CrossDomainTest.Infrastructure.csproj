@@ -18,7 +18,7 @@
     <PackageReference Include="Star.Foundation.Security" Version="2023.3.0.43" />
     <PackageReference Include="Star.Foundation.DataAccess" Version="2023.3.0.43" />
     <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2023.3.0.30" />
-    <PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2023.3.0.9" />
+    <PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2023.3.0.12" />
     <PackageReference Include="Star.JobSearch.ClientApi" Version="2023.3.0.30" />
     <PackageReference Include="TestContainers" Version="3.1.0" />
 

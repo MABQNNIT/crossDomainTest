@@ -1,9 +1,9 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers;
+﻿using DotNet.Testcontainers.Containers;
+using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.Framework.Security;
 using System;
 using System.Threading.Tasks;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using DotNet.Testcontainers.Containers;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 
@@ -26,12 +26,12 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
         return new EksterneDataImpersonatedTestContext(new EksterneDataFacades(testPerson, securityContext, serviceProvider));
     }
 
-    public static async Task InsertCprChange(string newCpr, DbHelper dbHelper, TestPerson person)
+    public static async Task InsertCprChange(string oldCivilRegistrationIdentifier, string newCivilRegistrationIdentifier, DbHelper dbHelper)
     {
         await dbHelper.Insert("Event.BorgerstamdataOpdateretEvent_v2", new
         {
-            PersonNummer = person.CivilRegistrationIdentifier,
-            Personnummerhistorikstruktur = $"[{{\"Personnummer\":\"{person.CivilRegistrationIdentifier}\", \"Personstatus\":60, \"PersonnummerSlutdato\":\"1999-05-27T09:55:00+02:00\"}},{{\"Personnummer\":\"{newCpr}\", \"Personstatus\":1, \"PersonnummerSlutdato\":null}}]",
+            PersonNummer = newCivilRegistrationIdentifier,
+            Personnummerhistorikstruktur = $"[{{\"Personnummer\":\"{oldCivilRegistrationIdentifier}\", \"Personstatus\":60, \"PersonnummerSlutdato\":\"1999-05-27T09:55:00+02:00\"}},{{\"Personnummer\":\"{newCivilRegistrationIdentifier}\", \"Personstatus\":1, \"PersonnummerSlutdato\":null}}]",
             Personstatus = 1,
             Personstatushaendelsesdato = new DateTime(1753, 01, 01),
             Fornavne = "Ananthajothy",
@@ -65,8 +65,7 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
         });
     }
 
-
-    public static async Task InsertAddresseOpdateretEventData(string streetName, string streetBuildingIdentifier, string postCodeIdentifier, string districtName, DbHelper dbHelper, TestPerson person)
+    public static async Task InsertBorgerstamdataOpdateretEventData(string streetName, string streetBuildingIdentifier, string postCodeIdentifier, string districtName, DbHelper dbHelper, TestPerson person)
     {
         await dbHelper.Insert("Event.BorgerstamdataOpdateretEvent_v2", new
         {

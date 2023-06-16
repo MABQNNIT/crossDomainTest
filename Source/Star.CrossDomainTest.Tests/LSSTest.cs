@@ -10,7 +10,7 @@ public class LssTest
     [Test]
     public async Task TestLss()
     {
-        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
+	    IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
             .WithRabbitMq()
             .WithProfileData()
             .WithStagingDwh()
@@ -32,7 +32,7 @@ public class LssTest
     [Test, Ignore("This is only a temp setup test")]
     public async Task TestLssForSit()
     {
-        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
+	    IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
             //.WithMockServerAmportal("Simple1")
             //.WithMockServerSsoService("Simple1")
             .WithLssForSit()

@@ -11,7 +11,10 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Net.Http;
 using System.Reflection;
+using System.Text;
+using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
@@ -73,29 +76,29 @@ internal class ContainerEnvironmentBuilder
 
     public async ValueTask DisposeAsync()
     {
-	    if (_disposed)
-	    {
-		    return;
-	    }
+        if (_disposed)
+        {
+            return;
+        }
 
-	    foreach (IContainer container in _containers)
-	    {
-		    await container.DisposeAsync();
-	    }
+        foreach (IContainer container in _containers)
+        {
+            await container.DisposeAsync();
+        }
 
-	    if (_networkCreated)
-	    {
-		    await _network.DeleteAsync().ConfigureAwait(false);
-	    }
-	    await _network.DisposeAsync().ConfigureAwait(false);
+        if (_networkCreated)
+        {
+            await _network.DeleteAsync().ConfigureAwait(false);
+        }
+        await _network.DisposeAsync().ConfigureAwait(false);
 
-	    if (_sslTrustStoreCreated)
-	    {
-		    await _sslTrustStore.DeleteAsync();
-	    }
-	    await _sslTrustStore.DisposeAsync();
+        if (_sslTrustStoreCreated)
+        {
+            await _sslTrustStore.DeleteAsync();
+        }
+        await _sslTrustStore.DisposeAsync();
 
-	    _disposed = true;
+        _disposed = true;
     }
 
     public IContainerEnvironmentBuilderStep WithProfileData()
@@ -445,6 +448,7 @@ internal class ContainerEnvironmentBuilder
             .WithPortBinding(portServer, 5672)
             .WithWaitStrategy(Wait.ForUnixContainer().UntilMessageIsLogged("Server startup complete"))
             .WithCleanUp(DoCleanUp)
+            .WithStartupCallback(RabbitMqStartupCallback)
             .Build();
 
         _containers.Add(RabbitMqContainer);
@@ -663,6 +667,31 @@ internal class ContainerEnvironmentBuilder
     {
         Console.WriteLine($"'{component}' is using port: " + portCounter);
         Interlocked.Increment(ref portCounter);
+    }
+
+    private async Task RabbitMqStartupCallback(IContainer container, CancellationToken token)
+    {
+        var httpClient = new HttpClient();
+        var rabbitMqManagementApiUrl = $"http://{container.Hostname}:{container.GetMappedPublicPort(15672)}";
+
+        httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue(
+            "Basic",
+            Convert.ToBase64String(Encoding.ASCII.GetBytes("guest:guest"))
+        );
+
+        var userCreationPayload = new
+        {
+            password = Constants.RabbitMqPassword,
+            tags = "administrator" //Consider: "administrator", "management", "policymaker", "monitoring", "impersonator"
+        };
+
+        var content = new StringContent(JsonSerializer.Serialize(userCreationPayload), Encoding.UTF8, System.Net.Mime.MediaTypeNames.Application.Json);
+        var response = await httpClient.PutAsync($"{rabbitMqManagementApiUrl}/api/users/{Constants.RabbitMqUser}", content, token);
+
+        if (!response.IsSuccessStatusCode)
+        {
+            throw new Exception($"Failed to create user: {response.StatusCode}");
+        }
     }
 
     public string GetNameSeed(string containerName) => _randomSeed + containerName;

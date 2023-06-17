@@ -4,7 +4,6 @@ using System.IO;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
-using Renci.SshNet.Messages;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
@@ -37,8 +36,8 @@ public static class Extensions
     {
         return container
             .WithEnvironment("RabbitMq__HostName", containerNameFunc("myrabbitMq.star.localhost"))
-            .WithEnvironment("RabbitMq__UserName", "guest")
-            .WithEnvironment("RabbitMq__Password", "guest")
+            .WithEnvironment("RabbitMq__UserName", Constants.RabbitMqUser)
+            .WithEnvironment("RabbitMq__Password", Constants.RabbitMqPassword)
             .WithEnvironment("RabbitMq__VirtualHost", "/")
             .WithEnvironment("RabbitMq__ConcurrentMessageLimit", "1")
             .WithEnvironment("RabbitMq__PrefetchCount", "1");

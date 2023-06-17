@@ -69,7 +69,7 @@ public class TestPersonBuilder
     }
 
     /// <summary>
-    /// Kkommunetilknytning
+    /// Kommunetilknytning
     /// </summary>
     /// <param name="municipality"></param>
     /// <returns></returns>

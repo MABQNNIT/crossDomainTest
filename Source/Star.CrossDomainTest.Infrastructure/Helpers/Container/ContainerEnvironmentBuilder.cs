@@ -11,7 +11,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
@@ -132,7 +131,7 @@ internal class ContainerEnvironmentBuilder
     public IContainerEnvironmentBuilderStep WithJobSearchWebApi()
     {
         int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{JobSearch.ImageVersion}")
@@ -201,7 +200,7 @@ internal class ContainerEnvironmentBuilder
     public IContainerEnvironmentBuilderStep WithEksternKommunikationWebApi()
     {
         int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _webApiPortCounter);
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/eksternkommunikation-webapi:{EksternKommunikation.ImageVersion}")
             .WithName(GetNameSeed("eksternkommunikation-webapi.star.localhost"))
@@ -295,7 +294,7 @@ internal class ContainerEnvironmentBuilder
     public IContainerEnvironmentBuilderStep WithTaxonomyWebApi()
     {
         int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/taxonomy:{Taxonomy.ImageVersion}")
@@ -342,7 +341,7 @@ internal class ContainerEnvironmentBuilder
     public IContainerEnvironmentBuilderStep WithIDS()
     {
         int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/identityserverbackend:0.0.1-throw-no-catch-seed.C145e422")
@@ -375,7 +374,7 @@ internal class ContainerEnvironmentBuilder
     public IContainerEnvironmentBuilderStep WithApiGateway()
     {
         int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _webApiPortCounter);
 
         var apiGateway = new WebApiBuilder()
             .WithImage("starplatform.azurecr.io/apigateway:latest-stable")
@@ -407,7 +406,7 @@ internal class ContainerEnvironmentBuilder
     private MsSqlContainer WithDatabase(string imageName, string databaseName, string containerName, Func<MsSqlBuilder, MsSqlBuilder>? func = null)
     {
         int port = _sqlPortCounter;
-        Increment(ref _sqlPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _sqlPortCounter);
         var builder = new MsSqlBuilder()
             .WithDatabase(databaseName)
             .WithNetwork(_network)
@@ -434,8 +433,8 @@ internal class ContainerEnvironmentBuilder
     {
         int portServer = _rabbitMqServerPortCounter;
         int portManagementUi = _rabbitMqGuiPortCounter;
-        Increment(ref _rabbitMqServerPortCounter, MethodBase.GetCurrentMethod()!.Name);
-        Increment(ref _rabbitMqGuiPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _rabbitMqServerPortCounter);
+        Increment(ref _rabbitMqGuiPortCounter);
 
         RabbitMqContainer = new ContainerBuilder()
             .WithName(GetNameSeed("myrabbitMq.star.localhost"))
@@ -454,7 +453,7 @@ internal class ContainerEnvironmentBuilder
     public IContainerEnvironmentBuilderStep WithLss()
     {
         int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _webApiPortCounter);
         var container = new WebApiBuilder()
             .WithImage("starplatform.azurecr.io/lss-webapp:14")
             .WithName(GetNameSeed("lss-webapp.star.localhost"))
@@ -492,7 +491,7 @@ internal class ContainerEnvironmentBuilder
     public IContainerEnvironmentBuilderStep WithLssForSit()
     {
         int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _webApiPortCounter);
         var container = new WebApiBuilder()
             .WithImage("starplatform.azurecr.io/lss-webapp:latest-stable")
             //.WithImage($"lss-webapp")
@@ -530,9 +529,9 @@ internal class ContainerEnvironmentBuilder
     {
         EnsureOnlyOneInstance(x => x.Webhook);
         int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _wireMockPortCounter);
         int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _wireMockPortCounter);
 
         Webhook = new DockerMockedServer<WebHookMockServerEndpoint>(GetNameSeed("webhook"), httpPort, httpsPort, new WebHookMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Webhook);
@@ -542,9 +541,9 @@ internal class ContainerEnvironmentBuilder
     {
         EnsureOnlyOneInstance(x => x.Dawa);
         int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _wireMockPortCounter);
         int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _wireMockPortCounter);
 
         Dawa = new DockerMockedServer<DawaMockServerEndpoint>(GetNameSeed("dawa"), httpPort, httpsPort, new DawaMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Dawa);
@@ -554,9 +553,9 @@ internal class ContainerEnvironmentBuilder
     {
         EnsureOnlyOneInstance(x => x.Dfdg);
         int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _wireMockPortCounter);
         int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _wireMockPortCounter);
 
         Dfdg = new DockerMockedServer<DfdgMockServerEndpoint>(GetNameSeed("dfdg"), httpPort, httpsPort, new DfdgMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Dfdg);
@@ -566,9 +565,9 @@ internal class ContainerEnvironmentBuilder
     {
         EnsureOnlyOneInstance(x => x.Jobnet);
         int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _wireMockPortCounter);
         int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _wireMockPortCounter);
 
         Jobnet = new DockerMockedServer<JobnetMockServerEndpoint>(GetNameSeed("jobnet"), httpPort, httpsPort, new JobnetMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Jobnet);
@@ -578,9 +577,9 @@ internal class ContainerEnvironmentBuilder
     {
         EnsureOnlyOneInstance(x => x.Legacy);
         int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _wireMockPortCounter);
         int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _wireMockPortCounter);
 
         Legacy = new DockerMockedServer<LegacyMockServerEndpoint>(GetNameSeed("legacy"), httpPort, httpsPort, new LegacyMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Legacy);
@@ -590,9 +589,9 @@ internal class ContainerEnvironmentBuilder
     {
         EnsureOnlyOneInstance(x => x.AnkiroSearch);
         int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _wireMockPortCounter);
         int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _wireMockPortCounter);
 
         AnkiroSearch = new DockerMockedServer<AnkiroSearchMockServerEndpoint>(GetNameSeed("ankiro-search"), httpPort, httpsPort, new AnkiroSearchMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(AnkiroSearch);
@@ -602,9 +601,9 @@ internal class ContainerEnvironmentBuilder
     {
         EnsureOnlyOneInstance(x => x.AnkiroManagement);
         int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _wireMockPortCounter);
         int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _wireMockPortCounter);
 
         AnkiroManagement = new DockerMockedServer<AnkiroManagementMockServerEndpoint>(GetNameSeed("ankiro-management"), httpPort, httpsPort, new AnkiroManagementMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(AnkiroManagement);
@@ -659,9 +658,8 @@ internal class ContainerEnvironmentBuilder
         }
     }
 
-    private void Increment(ref int portCounter, string component)
+    private void Increment(ref int portCounter)
     {
-        Console.WriteLine($"'{component}' is using port: " + portCounter);
         Interlocked.Increment(ref portCounter);
     }
 

@@ -363,7 +363,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("ConnectionStrings__DefaultConnection", Constants.GetAuthAccessConnectionString(IsLocalHost, AuthAccess.Database!))
-            //.AddLogConfiguration("authaccess")
+            .AddLogConfiguration("authaccess")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)

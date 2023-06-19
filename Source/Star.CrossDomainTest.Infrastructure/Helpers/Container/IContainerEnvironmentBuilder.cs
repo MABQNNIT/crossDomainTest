@@ -22,7 +22,9 @@ public interface IContainerEnvironmentBuilder
     public TaxonomyEnvironment Taxonomy { get; }
     public EksterneDataEnvironment EksterneData { get; }
     public EksternKommunikationEnvironment EksternKommunikation { get; }
-    public WebApiContainer? Lss { get; }
+    public IContainer? Lss { get; }
+    public IContainer? ApiGateway { get; }
+
     public IContainer? RabbitMqContainer { get; }
     public MsSqlContainer? ProfileDataDbContainer { get; }
     IReadOnlyCollection<IContainer> Containers { get; }

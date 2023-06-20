@@ -12,6 +12,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Net.Http;
+using System.Net.Mime;
 using System.Reflection;
 using System.Text;
 using System.Text.Json;
@@ -142,7 +143,7 @@ internal class ContainerEnvironmentBuilder
             .WithName(GetNameSeed("jobsearch-webapi.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
+            .AddEventBrokerPublisherConfiguration(GetNameSeed)
             .WithEnvironment("JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch.Database!))
             .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileDataDbContainer!))
             .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", Dawa?.Endpoint.GetEndpoint(Dawa.ToDockerHttpEndpoint()))
@@ -173,7 +174,7 @@ internal class ContainerEnvironmentBuilder
             .WithName(GetNameSeed("jobsearch-eksternedata-eventreceiver.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
+            .AddEventBrokerSubscriberConfiguration(GetNameSeed)
             .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch!.Database!))
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
             .DependsOn(_initContainer)
@@ -236,7 +237,7 @@ internal class ContainerEnvironmentBuilder
             .WithName(GetNameSeed("eksternkommunikation-eventreceiver.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
+            .AddEventBrokerSubscriberConfiguration(GetNameSeed)
             .WithEnvironment("ConnectionStrings__UserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
             .DependsOn(EksternKommunikation.Database)
             .DependsOn(RabbitMqContainer)
@@ -260,7 +261,7 @@ internal class ContainerEnvironmentBuilder
             .WithName(GetNameSeed($"{batchJob.Name}-eksternedata-eventpublisher.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
+            .AddEventBrokerSubscriberConfiguration(GetNameSeed)
             .WithEnvironment("BiStaging", Constants.GetConnectionString(IsLocalHost, EksterneData.Database!))
             .WithEnvironment("ConnectionStrings__BiStaging", Constants.GetConnectionString(IsLocalHost, EksterneData.Database!))
             .WithEnvironment("CorrelationId", correlationId.ToString())
@@ -305,7 +306,7 @@ internal class ContainerEnvironmentBuilder
             .WithName(GetNameSeed(Taxonomy.BaseName()))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
+            .AddEventBrokerPublisherConfiguration(GetNameSeed)
             .WithEnvironment("ConnectionStrings__TaxonomyUserConnectionString", Constants.GetConnectionString(IsLocalHost, Taxonomy.Database!))
             .WithEnvironment("AppSettings__ConceptUriNameSpace", "http://data.star.dk/esco-star/occupation/")
             .WithEnvironment("IdentityServer__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
@@ -407,6 +408,7 @@ internal class ContainerEnvironmentBuilder
         _containers.Add(apiGateway);
         return this;
     }
+
     private MsSqlContainer WithDatabase(string imageName, string databaseName, string containerName, Func<MsSqlBuilder, MsSqlBuilder>? func = null)
     {
         int port = _sqlPortCounter;
@@ -439,16 +441,20 @@ internal class ContainerEnvironmentBuilder
         int portManagementUi = _rabbitMqGuiPortCounter;
         Increment(ref _rabbitMqServerPortCounter, MethodBase.GetCurrentMethod()!.Name);
         Increment(ref _rabbitMqGuiPortCounter, MethodBase.GetCurrentMethod()!.Name);
-
+        string name = GetNameSeed("myrabbitMq.star.localhost");
         RabbitMqContainer = new ContainerBuilder()
-            .WithName(GetNameSeed("myrabbitMq.star.localhost"))
+            .WithName(name)
             .WithNetwork(_network)
             .WithImage("starplatform.azurecr.io/rabbitmq:management")
             .WithPortBinding(portManagementUi, 15672)
             .WithPortBinding(portServer, 5672)
-            .WithWaitStrategy(Wait.ForUnixContainer().UntilMessageIsLogged("Server startup complete"))
-            .WithCleanUp(DoCleanUp)
-            .WithStartupCallback(RabbitMqStartupCallback)
+            .WithWaitStrategy(Wait.ForUnixContainer().UntilMessageIsLogged("Server startup complete").UntilOperationIsSucceeded(
+                () =>
+                {
+                    RabbitMqStartupCallback(portManagementUi).GetAwaiter().GetResult();
+                    return true;
+                }, 3))
+                .WithCleanUp(DoCleanUp)
             .Build();
 
         _containers.Add(RabbitMqContainer);
@@ -648,7 +654,6 @@ internal class ContainerEnvironmentBuilder
             .WithExposedPort(8443)
             .WithPortBinding(component.ExternalHttpsPort, Constants.WireMockDefaultHttpsPort)
             .WithCommand("--https-port", Constants.WireMockDefaultHttpsPort.ToString())
-            //.WithCommand("--verbose")
             .Build();
         _containers.Add(container);
         return this;
@@ -669,28 +674,34 @@ internal class ContainerEnvironmentBuilder
         Interlocked.Increment(ref portCounter);
     }
 
-    private async Task RabbitMqStartupCallback(IContainer container, CancellationToken token)
+    private static async Task RabbitMqStartupCallback(int port)
     {
-        var httpClient = new HttpClient();
-        var rabbitMqManagementApiUrl = $"http://{container.Hostname}:{container.GetMappedPublicPort(15672)}";
+        (string user, string password, string tags)[] data =
+        { 
+            //Tags: "administrator", "management", "policymaker", "monitoring", "impersonator"
+            new(Constants.RabbitMqPublisherUser, Constants.RabbitMqPublisherPassword, "administrator"),
+            new(Constants.RabbitMqSubscriberUser, Constants.RabbitMqSubscriberPassword, "administrator")
+        };
+
+        using var httpClient = new HttpClient();
+        var rabbitMqManagementApiUrl = $"http://localhost:{port}";
 
         httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue(
             "Basic",
             Convert.ToBase64String(Encoding.ASCII.GetBytes("guest:guest"))
         );
 
-        var userCreationPayload = new
+        foreach (var tuple in data)
         {
-            password = Constants.RabbitMqPassword,
-            tags = "administrator" //Consider: "administrator", "management", "policymaker", "monitoring", "impersonator"
-        };
+            //Create user
+            var userCreationPayload = new{password = tuple.password,tags = tuple.tags};
+            var content = new StringContent(JsonSerializer.Serialize(userCreationPayload), Encoding.UTF8, MediaTypeNames.Application.Json);
+            (await httpClient.PutAsync($"{rabbitMqManagementApiUrl}/api/users/{tuple.user}", content)).EnsureSuccessStatusCode();
 
-        var content = new StringContent(JsonSerializer.Serialize(userCreationPayload), Encoding.UTF8, System.Net.Mime.MediaTypeNames.Application.Json);
-        var response = await httpClient.PutAsync($"{rabbitMqManagementApiUrl}/api/users/{Constants.RabbitMqUser}", content, token);
-
-        if (!response.IsSuccessStatusCode)
-        {
-            throw new Exception($"Failed to create user: {response.StatusCode}");
+            //Grant access to vhost
+            var permissionPayload = new{configure = ".*",write = ".*",read = ".*"};
+            var content2 = new StringContent(JsonSerializer.Serialize(permissionPayload), Encoding.UTF8, MediaTypeNames.Application.Json);
+            (await httpClient.PutAsync($"{rabbitMqManagementApiUrl}/api/permissions/%2F/{tuple.user}", content2)).EnsureSuccessStatusCode();
         }
     }
 

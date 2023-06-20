@@ -11,32 +11,40 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Reflection;
 using System.Threading;
 using System.Threading.Tasks;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposable
-    : IContainerEnvironmentBuilderStep, IContainerEnvironmentBuilder
+internal class ContainerEnvironmentBuilder
+    : IContainerEnvironmentBuilderStep, IContainerEnvironmentBuilder, IAsyncDisposable
 {
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
     public DockerMockedServer<WebHookMockServerEndpoint>? Webhook { get; private set; }
+    public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; private set; }
+    public DockerMockedServer<JobnetMockServerEndpoint>? Jobnet { get; private set; }
+    public DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; private set; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; private set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
     public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null);
     public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null);
     public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null);
+    public WebApiContainer? Lss { get; private set; }
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
     public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
     public IContainer? ApiGateway { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public MsSqlContainer? ProfileDataDbContainer { get; private set; }
 
+    private bool _disposed;
     private IContainer? _initContainer;
     private readonly string _randomSeed;
     private readonly INetwork _network;
+    private bool _networkCreated;
     private readonly IVolume _sslTrustStore;
+    private bool _sslTrustStoreCreated;
     private readonly List<IContainer> _containers = new();
     public IReadOnlyCollection<IContainer> Containers => _containers;
 
@@ -44,7 +52,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     private const bool DoCleanUp = true;
 
     //below fields are static to ensure that portnumbers are calculated across all parallel running tests (==> no port collision)
-    private static int _wireMockPortCounter = 8080;
+    private static int _wireMockPortCounter = 6000;
     private static int _sqlPortCounter = 1434;
     private static int _webApiPortCounter = 5010;
     private static int _rabbitMqGuiPortCounter = 15672;
@@ -61,6 +69,33 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         _sslTrustStore = new VolumeBuilder()
             .WithName(_randomSeed + "cross-domain-test-ssl-trust-store")
             .Build();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+	    if (_disposed)
+	    {
+		    return;
+	    }
+
+	    foreach (IContainer container in _containers)
+	    {
+		    await container.DisposeAsync();
+	    }
+
+	    if (_networkCreated)
+	    {
+		    await _network.DeleteAsync().ConfigureAwait(false);
+	    }
+	    await _network.DisposeAsync().ConfigureAwait(false);
+
+	    if (_sslTrustStoreCreated)
+	    {
+		    await _sslTrustStore.DeleteAsync();
+	    }
+	    await _sslTrustStore.DisposeAsync();
+
+	    _disposed = true;
     }
 
     public IContainerEnvironmentBuilderStep WithProfileData()
@@ -97,7 +132,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public IContainerEnvironmentBuilderStep WithJobSearchWebApi()
     {
         int port = _webApiPortCounter;
-        Interlocked.Increment(ref _webApiPortCounter);
+        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{JobSearch.ImageVersion}")
@@ -158,7 +193,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     {
         EksternKommunikation = EksternKommunikation with
         {
-            Database = WithDatabase("starplatform.azurecr.io/eksternkommunikation-db:12", "EksternKommunikation", GetNameSeed("eksternkommunikation-db.star.localhost"))
+            Database = WithDatabase("starplatform.azurecr.io/eksternkommunikation-db:22", "EksternKommunikation", GetNameSeed("eksternkommunikation-db.star.localhost"))
         };
         return this;
     }
@@ -166,7 +201,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public IContainerEnvironmentBuilderStep WithEksternKommunikationWebApi()
     {
         int port = _webApiPortCounter;
-        Interlocked.Increment(ref _webApiPortCounter);
+        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/eksternkommunikation-webapi:{EksternKommunikation.ImageVersion}")
             .WithName(GetNameSeed("eksternkommunikation-webapi.star.localhost"))
@@ -260,7 +295,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public IContainerEnvironmentBuilderStep WithTaxonomyWebApi()
     {
         int port = _webApiPortCounter;
-        Interlocked.Increment(ref _webApiPortCounter);
+        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/taxonomy:{Taxonomy.ImageVersion}")
@@ -309,7 +344,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public IContainerEnvironmentBuilderStep WithIDS()
     {
         int port = _webApiPortCounter;
-        Interlocked.Increment(ref _webApiPortCounter);
+        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/identityserverbackend:0.0.1-throw-no-catch-seed.C145e422")
@@ -342,7 +377,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     public IContainerEnvironmentBuilderStep WithApiGateway()
     {
         int port = _webApiPortCounter;
-        Interlocked.Increment(ref _webApiPortCounter);
+        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
         var apiGateway = new WebApiBuilder()
             .WithImage("starplatform.azurecr.io/apigateway:latest-stable")
@@ -374,7 +409,7 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     private MsSqlContainer WithDatabase(string imageName, string databaseName, string containerName, string userName = MsSqlBuilder.DefaultUsername, string password = MsSqlBuilder.DefaultPassword, Func<MsSqlBuilder, MsSqlBuilder>? func = null)
     {
         int port = _sqlPortCounter;
-        Interlocked.Increment(ref _sqlPortCounter);
+        Increment(ref _sqlPortCounter, MethodBase.GetCurrentMethod()!.Name);
         var builder = new MsSqlBuilder()
             .WithDatabase(databaseName)
             .WithNetwork(_network)
@@ -404,8 +439,8 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     {
         int portServer = _rabbitMqServerPortCounter;
         int portManagementUi = _rabbitMqGuiPortCounter;
-        Interlocked.Increment(ref _rabbitMqServerPortCounter);
-        Interlocked.Increment(ref _rabbitMqGuiPortCounter);
+        Increment(ref _rabbitMqServerPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        Increment(ref _rabbitMqGuiPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
         RabbitMqContainer = new ContainerBuilder()
             .WithName(GetNameSeed("myrabbitMq.star.localhost"))
@@ -421,43 +456,162 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         return this;
     }
 
+    public IContainerEnvironmentBuilderStep WithLss()
+    {
+        int port = _webApiPortCounter;
+        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        var container = new WebApiBuilder()
+            .WithImage("starplatform.azurecr.io/lss-webapp:14")
+            .WithName(GetNameSeed("lss-webapp.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .WithEnvironment("AppSettings__LoginPath", "/Security/SamlReceiver")
+            .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
+            .WithEnvironment("ClientCertPassword", Constants.LSSClientCertPassword)
+            .WithEnvironment("LssFunctionCertificateSubjectName", Constants.LSSCertSubjectName)
+            .WithEnvironment("AppSettings__SamlHost", "amportalt13.startest.dk")
+            .WithEnvironment("AppSettings__SamlTarget", "LssDocker")
+            .WithEnvironment("AppSettings__WcfServiceAddress", Dfdg!.ToDockerHttpsEndpoint(includeProtocol: false))
+            //.WithEnvironment("AppSettings__JobSearch.BaseUrl", JobSearch.WebApi!.ToDockerHttpsEndpoint())
+            .WithEnvironment("AppSettings__JobSearch.BaseUrl", "https://" + GetNameSeed("jobsearch-webapi.star.localhost"))
+            .WithEnvironment("AppSettings__Ydelsesudstilling.BaseUrl", "http://" + Dfdg!.ToDockerHttpEndpoint(includeProtocol: false))
+            .WithEnvironment("AppSettings__Taxonomy.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
+            .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
+            .WithEnvironment("AppSettings__Borgerkommunikation.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
+            .WithEnvironment("AppSettings__Virksomhedsindsats.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
+            .WithEnvironment("AppSettings__VisiteringOgStatus.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
+            .WithEnvironment("AppSettings__EksterneData.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
+            .WithEnvironment("AppSettings__ExternalSystemUrl.JobnetGodkendelsesModul", Jobnet!.ToDockerHttpsEndpoint(includeProtocol: false))
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .Build();
+        _containers.Add(container);
+
+        Lss = container;
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithLssForSit()
+    {
+        int port = _webApiPortCounter;
+        Increment(ref _webApiPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        var container = new WebApiBuilder()
+            .WithImage("starplatform.azurecr.io/lss-webapp:latest-stable")
+            //.WithImage($"lss-webapp")
+            .WithName(GetNameSeed("lss-webapp.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
+            .WithEnvironment("ClientCertPassword", Constants.LSSClientCertPassword)
+            .WithEnvironment("LssFunctionCertificateSubjectName", Constants.LSSCertSubjectName)
+            .WithEnvironment("AppSettings__SamlHost", "amportalt13.startest.dk")
+            .WithEnvironment("AppSettings__SamlTarget", "LssDocker")
+            .WithEnvironment("AppSettings__WcfServiceAddress", "serviceT13.startest.dk")
+            .WithEnvironment("JobSearch.BaseUrl", "https://jobsearchT13.jobnettest.dk")
+            .WithEnvironment("Ydelsesudstilling.BaseUrl", "https://ydelsesudstillingt13.startest.dk")
+            .WithEnvironment("Taxonomy.BaseUrl", "https://taxonomyt13.startest.dk")
+            .WithEnvironment("Kontaktforloeb.BaseUrl", "https://kontaktforloebt13.startest.dk")
+            .WithEnvironment("Borgerkommunikation.BaseUrl", "https://borgerkommunikationt13.startest.dk")
+            .WithEnvironment("Virksomhedsindsats.BaseUrl", "https://virksomhedsindsatsT13.startest.dk")
+            .WithEnvironment("VisiteringOgStatus.BaseUrl", "https://visiteringogstatusT13.startest.dk")
+            .WithEnvironment("EksterneData.BaseUrl", "https://eksternedatat13.startest.dk/")
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .Build();
+        _containers.Add(container);
+
+        Lss = container;
+
+        return this;
+    }
+
     public IContainerEnvironmentBuilderStep WithMockServerWebHook(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Webhook);
-        int port = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        int httpPort = _wireMockPortCounter;
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        int httpsPort = _wireMockPortCounter;
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
-        Webhook = new DockerMockedServer<WebHookMockServerEndpoint>(GetNameSeed("webhook"), port, new WebHookMockServerEndpoint(scriptSubFolder));
+        Webhook = new DockerMockedServer<WebHookMockServerEndpoint>(GetNameSeed("webhook"), httpPort, httpsPort, new WebHookMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Webhook);
     }
 
     public IContainerEnvironmentBuilderStep WithMockServerDawa(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Dawa);
-        int port = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        int httpPort = _wireMockPortCounter;
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        int httpsPort = _wireMockPortCounter;
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
-        Dawa = new DockerMockedServer<DawaMockServerEndpoint>(GetNameSeed("dawa"), port, new DawaMockServerEndpoint(scriptSubFolder));
+        Dawa = new DockerMockedServer<DawaMockServerEndpoint>(GetNameSeed("dawa"), httpPort, httpsPort, new DawaMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Dawa);
+    }
+
+    public IContainerEnvironmentBuilderStep WithMockServerDfdg(string scriptSubFolder)
+    {
+        EnsureOnlyOneInstance(x => x.Dfdg);
+        int httpPort = _wireMockPortCounter;
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        int httpsPort = _wireMockPortCounter;
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+
+        Dfdg = new DockerMockedServer<DfdgMockServerEndpoint>(GetNameSeed("dfdg"), httpPort, httpsPort, new DfdgMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(Dfdg);
+    }
+
+    public IContainerEnvironmentBuilderStep WithMockServerJobnet(string scriptSubFolder)
+    {
+        EnsureOnlyOneInstance(x => x.Jobnet);
+        int httpPort = _wireMockPortCounter;
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        int httpsPort = _wireMockPortCounter;
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+
+        Jobnet = new DockerMockedServer<JobnetMockServerEndpoint>(GetNameSeed("jobnet"), httpPort, httpsPort, new JobnetMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(Jobnet);
+    }
+
+    public IContainerEnvironmentBuilderStep WithMockServerLegacy(string scriptSubFolder)
+    {
+        EnsureOnlyOneInstance(x => x.Legacy);
+        int httpPort = _wireMockPortCounter;
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        int httpsPort = _wireMockPortCounter;
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+
+        Legacy = new DockerMockedServer<LegacyMockServerEndpoint>(GetNameSeed("legacy"), httpPort, httpsPort, new LegacyMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(Legacy);
     }
 
     public IContainerEnvironmentBuilderStep WithMockServerAnkiroSearch(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.AnkiroSearch);
-        int port = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        int httpPort = _wireMockPortCounter;
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        int httpsPort = _wireMockPortCounter;
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
-        AnkiroSearch = new DockerMockedServer<AnkiroSearchMockServerEndpoint>(GetNameSeed("ankiro-search"), port, new AnkiroSearchMockServerEndpoint(scriptSubFolder));
+        AnkiroSearch = new DockerMockedServer<AnkiroSearchMockServerEndpoint>(GetNameSeed("ankiro-search"), httpPort, httpsPort, new AnkiroSearchMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(AnkiroSearch);
     }
 
     public IContainerEnvironmentBuilderStep WithMockServerAnkiroManagement(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.AnkiroManagement);
-        int port = _wireMockPortCounter;
-        Interlocked.Increment(ref _wireMockPortCounter);
+        int httpPort = _wireMockPortCounter;
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
+        int httpsPort = _wireMockPortCounter;
+        Increment(ref _wireMockPortCounter, MethodBase.GetCurrentMethod()!.Name);
 
-        AnkiroManagement = new DockerMockedServer<AnkiroManagementMockServerEndpoint>(GetNameSeed("ankiro-management"), port, new AnkiroManagementMockServerEndpoint(scriptSubFolder));
+        AnkiroManagement = new DockerMockedServer<AnkiroManagementMockServerEndpoint>(GetNameSeed("ankiro-management"), httpPort, httpsPort, new AnkiroManagementMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(AnkiroManagement);
     }
 
@@ -471,28 +625,31 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
     {
         var configPath = Path.GetFullPath($"./Mappings/{component.Endpoint.ScriptFolder}/{component.Endpoint.ScriptSubFolder}");
         string mappingFile = Path.Combine(configPath, "mappings.json");
-        string responseFile = Path.Combine(configPath, $"response{component.Endpoint.ResponseExtension}");
+
         if (!File.Exists(mappingFile))
         {
             throw new FileNotFoundException(mappingFile);
         }
-        if (!File.Exists(responseFile))
+        var responseFiles = Directory.GetFiles(configPath).Where(x => !x.Equals(mappingFile)).ToArray();
+        if (responseFiles.Length == 0)
         {
-            throw new FileNotFoundException(responseFile);
+            throw new FileNotFoundException("Cannot find any response files");
         }
 
         //https://hub.docker.com/r/wiremock/wiremock
-        IContainer container = new ContainerBuilder()
+        var container = new ContainerBuilder()
             .WithNetwork(_network)
             .WithImage("wiremock/wiremock:2.32.0-alpine")
             .WithName(component.Name)
-            .WithPortBinding(component.ExternalPort, 8080)
-            .WithExposedPort(component.ExternalPort)
-            //.WithExposedPort(8443)
-            //.WithCommand("--https-port", "8443")
+            .WithPortBinding(component.ExternalHttpPort, Constants.WireMockDefaultHttpPort)
+            .WithExposedPort(component.ExternalHttpPort)
+            .WithBindMounts(responseFiles)
             .WithWaitStrategy(Wait.ForUnixContainer().UntilPortIsAvailable(8080))
             .WithBindMount(mappingFile, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)
-            .WithBindMount(responseFile, $"/home/wiremock/__files/response{component.Endpoint.ResponseExtension}", AccessMode.ReadWrite)
+            .WithExposedPort(8443)
+            .WithPortBinding(component.ExternalHttpsPort, Constants.WireMockDefaultHttpsPort)
+            .WithCommand("--https-port", Constants.WireMockDefaultHttpsPort.ToString())
+            //.WithCommand("--verbose")
             .Build();
         _containers.Add(container);
         return this;
@@ -507,12 +664,21 @@ internal class ContainerEnvironmentBuilder //consider implementing IAsyncDisposa
         }
     }
 
+    private void Increment(ref int portCounter, string component)
+    {
+        Console.WriteLine($"'{component}' is using port: " + portCounter);
+        Interlocked.Increment(ref portCounter);
+    }
+
     public string GetNameSeed(string containerName) => _randomSeed + containerName;
 
     public async Task StartAsync()
     {
         await _network.CreateAsync().ConfigureAwait(false);
+        _networkCreated = true;
+
         await _sslTrustStore.CreateAsync().ConfigureAwait(false);
+        _sslTrustStoreCreated = true;
 
         List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync()).ToList();
         await Task.WhenAll(containerStartTask);

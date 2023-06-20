@@ -1,5 +1,3 @@
-using Star.CrossDomainTest.WebApp.Data;
-
 namespace Star.CrossDomainTest.WebApp
 {
     public class Program
@@ -11,7 +9,6 @@ namespace Star.CrossDomainTest.WebApp
             // Add services to the container.
             builder.Services.AddRazorPages();
             builder.Services.AddServerSideBlazor();
-            builder.Services.AddSingleton<WeatherForecastService>();
 
             var app = builder.Build();
 

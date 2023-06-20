@@ -19,7 +19,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy
         private readonly ITaxonomyDefaultDataProvider _defaultDataProvider;
         private readonly ITaxonomyEndpointProvider _endpointProvider;
 
-        public EscoStarV2Facade(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        public EscoStarV2Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
         {
             _defaultDataProvider = serviceProvider.GetRequiredService<ITaxonomyDefaultDataProvider>();
             _endpointProvider = serviceProvider.GetRequiredService<ITaxonomyEndpointProvider>();

@@ -8,6 +8,9 @@ using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
 using Star.Foundation.Framework.Security;
+using Star.EksternKommunikation.ClientApi.V1.Abonnement;
+using Star.EksternKommunikation.ClientApi.V1.Beskedtype;
+using Star.EksternKommunikation.ClientApi.Shared;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -18,7 +21,7 @@ internal class WebserviceBeskederTest
     //[TestCaseNumber(48057)]
     public async Task ReceivedEvent_UnemploymentFundSubscription_ExpectMessages()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironment();
+	    IContainerEnvironmentBuilder environment = GetEnvironment();
 
         TestPersonBuilder builder = TestPersonBuilder
             .Create(environment)
@@ -51,6 +54,51 @@ internal class WebserviceBeskederTest
         }
     }
 
+    [Test]
+    public async Task ReceivedEvent_JobcenterSubscriptionSetupWithServices_ExpectMessages()
+    {
+        IContainerEnvironmentBuilder environment = GetEnvironment();
+
+        const string jobcenterId = "53000";
+
+        TestPersonBuilder builder = TestPersonBuilder
+            .Create(environment)
+            .WithMunicipality("530")
+            .WithJobCenter(jobcenterId)
+            .WithContactGroup(ContactGroupCodeList.Kontanthjaelpsmodtager, DateTime.Now.AddDays(-10), null);
+
+        const string systemName = "System 1";
+        string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        {
+            var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, systemName);
+            Guid systemIdentifier = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
+
+            var createRequest2 = new CreateTilladtAbonnementRequestDto(1, OrganisationTypeCodeList.JobCenter);
+            await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtAbonnement(createRequest2));
+
+            var createRequest3 = new CreateTilladtSystemAbonnementRequestDto(1, jobcenterId.ToString(), OrganisationTypeCodeList.JobCenter, systemIdentifier);
+            await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequest3));
+
+            var createRequest4 = new CreateAbonnementRequestDto(1, null, DateTime.Now, "/webhook");
+            await executor.InEksternKommunikation().AsJobCenter(jobcenterId).Call(x => x.Abonnement.V1.CreateAbonnement(createRequest4));
+
+            await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
+            await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
+
+            await executor.InEksternKommunikation().WaitForConsumedEvent(StarApplication.JobSearch);
+
+            await executor.InCustomMockServer(environment.Webhook).Verify(x =>
+            {
+                x.Requests.Count.Should().Be(1);
+                x.Requests.Single().WasMatched.Should().BeTrue();
+                x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
+                //x.Requests.Single().Request.Url..Method.Should().Be(HttpMethod.Post.ToString());
+            });
+        }
+    }
+
     private static IContainerEnvironmentBuilder GetEnvironment()
     {
         return ContainerEnvironmentBuilderFactory.Create()
@@ -60,6 +108,7 @@ internal class WebserviceBeskederTest
             .WithJobSearchWebApi()
             .WithEksternKommunikationDb()
             .WithEksternKommunikationEventReceiver()
+            .WithEksternKommunikationWebApi()
             .WithMockServerWebHook("Success")
             .Build();
     }

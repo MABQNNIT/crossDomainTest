@@ -8,7 +8,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
     public partial class WebhookFacades
     {
-        public WebhookFacades(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        public WebhookFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             V1 = new WebhookV1Facade(testPerson, securityContext, serviceProvider);
         }

@@ -1,0 +1,84 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetPersonCivilRegistrationStatusCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Registreret med bopæl i dansk folkeregister</Name>
+        <Description xmlns="">Registreret med bopæl i dansk folkeregister</Description>
+        <StartDate xmlns="">2007-05-03T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">Registreret med høj vejkode (9900 - 9999) i dansk folkeregister</Name>
+        <Description xmlns="">Registreret med høj vejkode (9900 - 9999) i dansk folkeregister</Description>
+        <StartDate xmlns="">2007-05-03T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5</Identifier>
+        <Name xmlns="">Registreret med bopæl i grønlandsk folkeregister</Name>
+        <Description xmlns="">Registreret med bopæl i grønlandsk folkeregister</Description>
+        <StartDate xmlns="">2007-05-03T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">7</Identifier>
+        <Name xmlns="">Registreret med høj vejkode (9900 - 9999) i grønlandsk folkeregister</Name>
+        <Description xmlns="">Registreret med høj vejkode (9900 - 9999) i grønlandsk folkeregister</Description>
+        <StartDate xmlns="">2007-05-03T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">20</Identifier>
+        <Name xmlns="">Registreret uden bopæl i dansk/grønlandsk folkeregister - samt administrative personnumre</Name>
+        <Description xmlns="">Registreret uden bopæl i dansk/grønlandsk folkeregister - samt administrative personnumre</Description>
+        <StartDate xmlns="">2007-05-03T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">30</Identifier>
+        <Name xmlns="">Annulleret personnummer</Name>
+        <Description xmlns="">Annulleret personnummer</Description>
+        <StartDate xmlns="">2007-05-03T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">50</Identifier>
+        <Name xmlns="">Slettet personnummer</Name>
+        <Description xmlns="">Slettet personnummer</Description>
+        <StartDate xmlns="">2007-05-03T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">60</Identifier>
+        <Name xmlns="">Ændret personnummer</Name>
+        <Description xmlns="">Ændret personnummer</Description>
+        <StartDate xmlns="">2007-05-03T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">70</Identifier>
+        <Name xmlns="">Forsvundet</Name>
+        <Description xmlns="">Forsvundet</Description>
+        <StartDate xmlns="">2007-05-03T00:00:00</StartDate>
+        <EndDate xmlns="">2100-01-07T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">80</Identifier>
+        <Name xmlns="">Udrejst</Name>
+        <Description xmlns="">Udrejst</Description>
+        <StartDate xmlns="">2012-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-01-07T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">90</Identifier>
+        <Name xmlns="">Død</Name>
+        <Description xmlns="">Død (død eller død som udrejst eller forsvundet)</Description>
+        <StartDate xmlns="">2007-05-03T00:00:00</StartDate>
+        <EndDate xmlns="">2100-01-07T00:00:00</EndDate>
+      </CodeListItem>
+    </GetPersonCivilRegistrationStatusCodeListResponse>
+  </s:Body>
+</s:Envelope>

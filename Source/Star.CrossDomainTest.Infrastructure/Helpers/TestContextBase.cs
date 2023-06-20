@@ -1,5 +1,6 @@
 ﻿using DotNet.Testcontainers.Containers;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Cqs.BatchJob;
@@ -7,7 +8,6 @@ using Star.Foundation.Framework.Security;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.Extensions.Logging;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -16,14 +16,14 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     where TBatchJobFacade : IBatchJobFacade
 {
     protected IContainerEnvironmentBuilder ContainerEnvironmentBuilder { get; }
-    private readonly ITestPerson _testPerson;
+    private readonly TestPerson _testPerson;
     private readonly StarApplication _application;
     private readonly TBatchJobFacade _batchJobFacade;
     private readonly IServiceProvider _serviceProvider;
 
-    protected abstract T Create(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider);
+    protected abstract T Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider);
 
-    protected TestContextBase(ITestPerson testPerson, StarApplication application, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
+    protected TestContextBase(TestPerson testPerson, StarApplication application, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
     {
         ContainerEnvironmentBuilder = containerEnvironmentBuilder;
         _testPerson = testPerson;
@@ -78,7 +78,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     }
 
     protected abstract string GetConnectionString();
-    public async Task ExecuteDbOperationAsync(Func<DbHelper, ITestPerson, Task> func)
+    public async Task ExecuteDbOperationAsync(Func<DbHelper, TestPerson, Task> func)
     {
         var dbHelper = new DbHelper(GetConnectionString());
         await func(dbHelper, _testPerson);

@@ -8,7 +8,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
     public partial class CvSoegeFacades
     {
-        public CvSoegeFacades(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        public CvSoegeFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             V1 = new CvSoegeV1Facade(testPerson, securityContext, serviceProvider);
         }

@@ -1,0 +1,3253 @@
+[
+    {
+        "name": "AnsaettelsesTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Permanent job",
+                "isActive": true,
+                "description": "Permanent ansættelse",
+                "startDate": "2022-05-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Tidsbegraenset periode",
+                "isActive": true,
+                "description": "Tidsbegrænset ansættelse",
+                "startDate": "2022-05-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "ArbejdstidsforholdTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Normal arbejdstid",
+                "isActive": true,
+                "description": "Jobbet er indenfor normal arbejdstid",
+                "startDate": "2022-05-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Morgenarbejde",
+                "isActive": true,
+                "description": "Jobbet er primært (eller indeholder) morgenarbejde",
+                "startDate": "2022-05-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Aftenarbejde",
+                "isActive": true,
+                "description": "Jobbet er primært (eller indeholder) aftenarbejde",
+                "startDate": "2022-05-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 4,
+                "name": "Natarbejde",
+                "isActive": true,
+                "description": "Jobbet er primært (eller indeholder) natarbejde",
+                "startDate": "2022-05-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5,
+                "name": "Weekendarbejde",
+                "isActive": true,
+                "description": "Jobbet er primært (eller indeholder) weekendarbejde",
+                "startDate": "2022-05-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 6,
+                "name": "Skiftende arbejdstid",
+                "isActive": true,
+                "description": "Jobbet indeholder skiftende arbejdstider",
+                "startDate": "2022-05-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "BrugerkontoStatusTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Kontoen er aktiv",
+                "isActive": true,
+                "description": "Kontoen er aktiv",
+                "startDate": "2022-08-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Kontoen er inaktiv",
+                "isActive": true,
+                "description": "Kontoen er inaktiv",
+                "startDate": "2022-08-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Kontoen er ophørt",
+                "isActive": true,
+                "description": "Kontoen er ophørt",
+                "startDate": "2022-08-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "CivilstandsTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Gift",
+                "isActive": true,
+                "description": "Gift eller registreret partnerskab",
+                "startDate": "2021-09-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Skilt",
+                "isActive": true,
+                "description": "Skilt eller skilt fra registreret partnerskab",
+                "startDate": "2021-09-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Ugift",
+                "isActive": true,
+                "description": "Ugift",
+                "startDate": "2021-09-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "ContactGroupTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Dagpengemodtager",
+                "isActive": true,
+                "description": "LAB § 6, nr. 1: Personer, som modtager dagpenge efter lov om arbejdsløshedsforsikring m.v.",
+                "startDate": "2010-04-26T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Kontanthjælpsmodtager",
+                "isActive": true,
+                "description": "LAB § 6, nr. 2 og 3: Personer, som modtager kontanthjælp efter lov om aktiv socialpolitik, og som ikke er omfattet af introduktionsprogrammet efter integrationsloven.",
+                "startDate": "2010-04-26T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Kontanthjælpsmodtager omfattet af integrationsprogrammet",
+                "isActive": false,
+                "description": "Kontanthjælpsmodtagere omfattet af integrationsprogrammet efter integrationsloven § 16, stk. 2. Udgået pr. 1. juli 2016 – der må ikke ske nyregistreringer af denne kontaktgruppe.",
+                "startDate": "2010-04-26T00:00:00",
+                "endDate": "2018-08-10T00:00:00"
+            },
+            {
+                "id": 4,
+                "name": "Revalidering",
+                "isActive": true,
+                "description": "LAB § 6, nr. 10: Personer i revalideringsforløb efter LAB kapitel 21, bortset fra personer i forrevalidering.",
+                "startDate": "2010-04-26T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5,
+                "name": "For-revalidering",
+                "isActive": true,
+                "description": "LAB § 6, nr. 10: Personer med begrænsninger i arbejdsevnen, som er omfattet af kapitel 6 i lov om aktiv socialpolitik, og som deltager i et forrevalideringsforløb.",
+                "startDate": "2010-04-26T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 6,
+                "name": "Sygedagpengemodtager",
+                "isActive": false,
+                "description": "Gl. LAB § 2, nr. 5 Personer, der modtager dagpenge under sygdom efter lov om sygedagpenge, og som er blevet sygedagpengemodtagere før 5. januar 2015. Udgået pr. 5. januar 2015 – der må ikke ske nyregistreringer af denne kontaktgruppe.",
+                "startDate": "2010-04-26T00:00:00",
+                "endDate": "2015-01-01T00:00:00"
+            },
+            {
+                "id": 7,
+                "name": "Fleksjobvisiteret (ledig)",
+                "isActive": true,
+                "description": "Personer omfattet af lov om en aktiv beskæftigelsesindsats § 6, nr. 9, og som modtager ledighedsydelse.",
+                "startDate": "2010-04-26T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 8,
+                "name": "Uden ydelse",
+                "isActive": true,
+                "description": "Personer der ikke modtager ydelse, herunder personer der er tilmeldt uden at modtage ydelse",
+                "startDate": "2009-09-28T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 10,
+                "name": "Fleksjobansat",
+                "isActive": true,
+                "description": "Personer omfattet af lov om en aktiv beskæftigelsesindsats § 6, nr. 9, og som efter gammel eller ny ordning er ansat i et fleksjob eller modtager støtte efter lov om en aktiv beskæftigelsesindsats § 126.",
+                "startDate": "2012-11-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 11,
+                "name": "Ressourceforløb",
+                "isActive": true,
+                "description": "LAB § 6, nr. 8: Personer i ressourceforløb efter LAB kapitel 19.",
+                "startDate": "2012-11-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 12,
+                "name": "Modtager af uddannelseshjælp",
+                "isActive": true,
+                "description": "LAB § 6, nr. 4 og 5: Personer, som modtager uddannelseshjælp eller overgangsydelse efter lov om aktiv socialpolitik, og som ikke er omfattet af introduktionsprogrammet efter integrationsloven.",
+                "startDate": "2013-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 13,
+                "name": "Jobafklaring",
+                "isActive": true,
+                "description": "LAB § 6, nr. 7: Personer i jobafklaringsforløb efter kapitel 18 og som modtager ressourceforløbsydelse efter kapitel 6 b i lov om aktiv socialpolitik, herunder personer, der ikke får udbetalt ressourceforløbsydelsen under jobafklaringsforløb på grund af fradrag for indtægter.",
+                "startDate": "2014-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 14,
+                "name": "Førtidspensionister",
+                "isActive": true,
+                "description": "LAB § 6, nr. 11: Personer, der modtager førtidspension efter lov om social pension eller efter lov om højeste, mellemste, forhøjet almindelig og almindelig førtidspension m.v.",
+                "startDate": "2014-04-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 15,
+                "name": "Kompensation til handicappede i beskæftigelse",
+                "isActive": true,
+                "description": "Personer med handicap, jf. lov om kompensation til handicappede i erhverv m.v., der har gennemført en uddannelse af mindst 18 måneders varighed, som kan berettige til optagelse i en arbejdsløshedskasse, og som ikke har opnået ansættelse efter op til 2 år efter uddannelsens afslutning, og som mangler erhvervserfaring inden for det arbejdsområde, som uddannelsen kvalificerer til. Personer, der ansættes på fuld tid og ikke samtidig modtager fx supplerende dagpenge eller kontanthjælp.",
+                "startDate": "2014-04-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 16,
+                "name": "Unge u. 18",
+                "isActive": true,
+                "description": "LAB § 6, nr. 13: Unge under 18 år med behov for en uddannelses- og beskæftigelses­fremmende indsats.",
+                "startDate": "2014-04-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 17,
+                "name": "Selvforsørgede, ikke i beskæftigelse",
+                "isActive": true,
+                "description": "LAB § 6, nr. 12: Personer, der ikke er i beskæftigelse og ikke opfylder betingelserne for at modtage offentlig hjælp til forsørgelse, herunder dagpenge efter A-loven, forsørgelsesydelser efter LAS eller SU efter SU-loven, samt personer, der ikke kan få tilbud efter INL. Kontaktgruppen omfatter også personer, der efter afsluttet selvforsørgelses- og hjemrejseprogram eller introduktionsprogram fortsat har ret til danskuddannelse, jf. INL § 16, stk. 10.",
+                "startDate": "2014-04-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 18,
+                "name": "Selvforsørgende udlændinge omfattet af program efter INL",
+                "isActive": true,
+                "description": "Selvforsørgende flygtninge og familiesammenførte udlændinge (integrationslovens § 2, stk. 2-4) omfattet af selvforsørgelses- og hjemrejseprogrammet eller introduktionsprogrammet, der ikke modtager selvforsørgelses- og hjemrejseydelse eller overgangsydelse og ikke er i beskæftigelse, jf. integrationslovens § 16, stk. 4, jf. § 23, stk. 6). Kontaktgruppen omfatter også SU-modtagere eller personer som forsørges af andre eller sig selv fx pga. formue.",
+                "startDate": "2014-04-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 19,
+                "name": "Indvandrere omfattet af introduktionsforløbet",
+                "isActive": true,
+                "description": "Indvandrere (integrationslovens § 2, stk. 6) omfattet af introduktionsforløbet (integrationslovens § 24 c)",
+                "startDate": "2014-04-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 20,
+                "name": "Beskæftigede",
+                "isActive": true,
+                "description": "Beskæftigede, der modtager indsats efter LAB § 161, kap. 25 eller 28 eller modtager personlig assistance efter lov om kompensation til handicappede i erhverv samt beskæftigede flygtninge og familiesammenførte udlændinge (pligt til danskuddannelse efter integrationslovens § 16, stk. 4, jf. § 21 eller § 16, stk. 7).",
+                "startDate": "2009-09-28T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 21,
+                "name": "Voksenelever",
+                "isActive": true,
+                "description": "Personer, der har uddannelsesaftale, efter LAB kap. 23.",
+                "startDate": "2014-04-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 22,
+                "name": "Jobrotation",
+                "isActive": true,
+                "description": "Personer, der er ansat som jobrotationsvikar, efter LAB kap. 22.",
+                "startDate": "2014-04-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 23,
+                "name": "Seniorjob",
+                "isActive": true,
+                "description": "Personer, der er ansat i seniorjob efter lov om seniorjob.",
+                "startDate": "2014-04-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 24,
+                "name": "Sygedagpengemodtager fra beskæftigelse",
+                "isActive": true,
+                "description": "LAB § 6, nr. 6: Personer (fra beskæftigelse), der modtager dagpenge under sygdom efter lov om sygedagpenge.",
+                "startDate": "2014-04-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 25,
+                "name": "Sygedagpengemodtager fra ledighed",
+                "isActive": true,
+                "description": "LAB § 6, nr. 6: Personer (fra ledighed), der modtager dagpenge under sygdom efter lov om sygedagpenge.",
+                "startDate": "2014-04-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 26,
+                "name": "Overgangsydelsesmodtager efter LAB",
+                "isActive": true,
+                "description": "LAB § 6, nr. 2 og 3: Personer, der modtager overgangsydelse efter lov om aktiv socialpolitik som jobparat eller som aktivitetsparat, og som ikke er omfattet af introduktionsprogrammet efter integrationsloven.",
+                "startDate": "2015-11-15T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 27,
+                "name": "Selvforsørgelses- og hjemrejseydelsesmodtager efter INL",
+                "isActive": true,
+                "description": "Integrationslovens § 2, stk. 2 (flygtninge) samt § 2, stk. 3 (familiesammenførte udlændinge til en flygtning) omfattet af selvforsørgelses- og hjemsendelsesprogrammet efter integrationsloven § 16, stk. 1.",
+                "startDate": "2015-11-15T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 28,
+                "name": "Uddannelsespålæg - Overgangsydelsesmodtager efter LAB ",
+                "isActive": true,
+                "description": "LAB § 6, nr. 4: Personer, der modtager overgangsydelse efter lov om aktiv socialpolitik som er åbenlyst uddannelsesparat, som øvrig uddannelsesparat eller som aktivitetsparat.",
+                "startDate": "2015-11-15T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 29,
+                "name": "Overgangsydelsesmodtager efter INL",
+                "isActive": true,
+                "description": "Integrationslovens § 2, stk. 4 (andre familiesammenførte udlændinge omfattet af introduktionsprogrammet efter integrationsloven § 16, stk. 2.)",
+                "startDate": "2019-07-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "DriverLicenseTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Lille knallert (LK)",
+                "isActive": true,
+                "description": "LK Lille knallert",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Stor knallert (AM)",
+                "isActive": true,
+                "description": "AM Stor knallert",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Lille motorcykel (A1)",
+                "isActive": true,
+                "description": "Lille motorcykel (A1)",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 4,
+                "name": "Mellemstor motorcykel (A2)",
+                "isActive": true,
+                "description": "A2 Mellemstor motorcykel",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5,
+                "name": "Stor motorcykel (A)",
+                "isActive": true,
+                "description": "A Stor motorcykel",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 6,
+                "name": "Almindelig bil (B)",
+                "isActive": true,
+                "description": "B Almindelig bil",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 7,
+                "name": "Almindelig bil med stort påhængskøretøj (BE)",
+                "isActive": true,
+                "description": "BE Almindelig bil med stort påhængskøretøj",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 8,
+                "name": "Lille lastbil (C1)",
+                "isActive": true,
+                "description": "C1 Lille lastbil",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 9,
+                "name": "Lille lastbil med stort påhængskøretøj (C1E)",
+                "isActive": true,
+                "description": "C1E Lille lastbil med stort påhængskøretøj",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 10,
+                "name": "Stor lastbil (C)",
+                "isActive": true,
+                "description": "C Stor lastbil",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 11,
+                "name": "Stor lastbil med stort påhængskøretøj (CE)",
+                "isActive": true,
+                "description": "CE Stor lastbil med stort påhængskøretøj",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 12,
+                "name": "Lille bus (D1)",
+                "isActive": true,
+                "description": "D1 Lille bus",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 13,
+                "name": "Lille bus med stort påhængskøretøj (D1E)",
+                "isActive": true,
+                "description": "D1E Lille bus med stort påhængskøretøj",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 14,
+                "name": "Stor bus (D)",
+                "isActive": true,
+                "description": "D Stor bus",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 15,
+                "name": "Stor bus med stort påhængskøretøj (DE)",
+                "isActive": true,
+                "description": "DE Stor bus med stort påhængskøretøj",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 16,
+                "name": "Traktor og motorredskab (TM)",
+                "isActive": true,
+                "description": "TM Traktor og motorredskab",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "FormidlingsstatusTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Formidling afventer godkendelse",
+                "isActive": true,
+                "description": "Borgers formidling til virksomhed afventer tovholders godkendelse",
+                "startDate": "2016-11-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Formidling tilgængelig for virksomhed",
+                "isActive": true,
+                "description": "Borgers formidling er tilgængelig for virksomhed",
+                "startDate": "2016-11-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Kandidat fjernet - ikke mere relevant",
+                "isActive": true,
+                "description": "Borger er ikke længere til rådighed, fx. ikke mere er ledig/er i beskæftigelse",
+                "startDate": "2016-11-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 4,
+                "name": "Ansat af virksomheden",
+                "isActive": true,
+                "description": "Kandidat er ansat i virksomhed",
+                "startDate": "2017-03-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5,
+                "name": "Ikke ansat af virksomheden - ikke egnet match",
+                "isActive": true,
+                "description": "Virksomheden ønsker ikke at ansætte kandidaten fx. vurderer at kandidat ikke er kvalificeret",
+                "startDate": "2017-03-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 6,
+                "name": "Ikke ansat af virksomheden - har ansat en anden",
+                "isActive": true,
+                "description": "Virksomhed har ansat en anden",
+                "startDate": "2022-11-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 7,
+                "name": "Kandidat fjernet - på vej til andet job, pension m.v.",
+                "isActive": true,
+                "description": "På vej til andet job, pension m.v.",
+                "startDate": "2022-11-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 8,
+                "name": "Kandidat fjernet - ikke egnet match",
+                "isActive": true,
+                "description": "Tovholder vurderer kandidat ikke er kvalificeret",
+                "startDate": "2022-11-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 9,
+                "name": "Kandidat fjernet - fejloprettet",
+                "isActive": true,
+                "description": "Kandidat fjernet - fejloprettet",
+                "startDate": "2022-11-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "JobannonceStatusTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Ikke klar (kladde)",
+                "isActive": true,
+                "description": "En eller flere påkrævede oplysninger mangler at blive udfyldt",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Klar men ikke sendt til godkendelse",
+                "isActive": true,
+                "description": "Alle krævede annoncedata udfyldt. Annoncen er endnu ikke sendt til godkendelse.",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Under behandling",
+                "isActive": true,
+                "description": "Under behandling. Anvendes ikke ved nye jobannoncer.",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 4,
+                "name": "Behandling i gang (afventer godkendelse)",
+                "isActive": true,
+                "description": "Under behandling",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 5,
+                "name": "Evaluering",
+                "isActive": true,
+                "description": "Under behandling. Anvendes ikke ved nye jobannoncer.",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 6,
+                "name": "Godkendt og processeret",
+                "isActive": true,
+                "description": "Godkendt og processeret. Annoncen er på jobnet.dk på publiceringsdato",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 7,
+                "name": "Godkendt og publiceret",
+                "isActive": true,
+                "description": "Godkendt. Annoncen er på jobnet.dk på publiceringsdato",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 8,
+                "name": "Ikke godkendt",
+                "isActive": true,
+                "description": "Jobannoncen er ikke blevet godkendt i JGM (afvist)",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 9,
+                "name": "Afpubliceret automatisk",
+                "isActive": true,
+                "description": "Publiceringsperiode er afsluttet automatisk",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 10,
+                "name": "Arkiveret",
+                "isActive": true,
+                "description": "Arkiveret. Anvendes ikke ved nye jobannoncer.",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 11,
+                "name": "Afpubliceret manuelt",
+                "isActive": true,
+                "description": "Publiceringsperiode er afsluttet manuelt. Anvendes ikke ved nye jobannoncer.",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 12,
+                "name": "Afvist",
+                "isActive": true,
+                "description": "Afvist. Anvendes ikke ved nye jobannoncer.",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "JobannonceEgenskabSoegeTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "EURES",
+                "isActive": true,
+                "description": "Jobannonce til publicering på EURES portalen. Jobbet vil blive opslået for internationale kandidater på EURES portalen",
+                "startDate": "2023-03-17T00:00:00",
+                "endDate": "2100-03-17T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Udlandet",
+                "isActive": true,
+                "description": "Job til besættelse i udlandet",
+                "startDate": "2023-03-17T00:00:00",
+                "endDate": "2100-03-17T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Staten",
+                "isActive": true,
+                "description": "Job til besættelse i staten",
+                "startDate": "2023-03-17T00:00:00",
+                "endDate": "2100-03-17T00:00:00"
+            },
+            {
+                "id": 4,
+                "name": "Hotjob",
+                "isActive": true,
+                "description": "Jobannonce markering der angiver at krav, der stilles til kompetencer for at kunne varetage jobbet, er krav, som vi alle kan honorerer",
+                "startDate": "2023-03-17T00:00:00",
+                "endDate": "2100-03-17T00:00:00"
+            },
+            {
+                "id": 5,
+                "name": "WorkInDenmark",
+                "isActive": true,
+                "description": "Tilbud til virksomheder for at kunne søge arbejdskraft udenfor Danmark. Jobbet vil blive opslået for internationale kandidater på WIDK",
+                "startDate": "2023-03-17T00:00:00",
+                "endDate": "2100-03-17T00:00:00"
+            },
+            {
+                "id": 6,
+                "name": "Kommune",
+                "isActive": true,
+                "description": "Job til besættelse i kommunen",
+                "startDate": "2023-03-17T00:00:00",
+                "endDate": "2100-03-17T00:00:00"
+            },
+            {
+                "id": 7,
+                "name": "Region",
+                "isActive": true,
+                "description": "Job til besættelse i regionen",
+                "startDate": "2023-03-17T00:00:00",
+                "endDate": "2100-03-17T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "JobordrehaendelseTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Formidling",
+                "isActive": true,
+                "description": "Formidling af kandidater til ordinær jobordre",
+                "startDate": "2016-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Orientering til arbejdsgiver",
+                "isActive": true,
+                "description": "Besked vedrørende ordinær jobordre uden formidling",
+                "startDate": "2016-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Jobordre oprettet",
+                "isActive": true,
+                "description": "Jobordre oprettet. Jobcenter/a-kasse vil behandle ordren",
+                "startDate": "2016-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 4,
+                "name": "Jobordren er opdateret",
+                "isActive": true,
+                "description": "Jobordren er opdateret",
+                "startDate": "2016-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5,
+                "name": "Jobordren er lukket",
+                "isActive": true,
+                "description": "Jobordren er lukket. Virksomheden ønsker ikke flere formidlinger",
+                "startDate": "2016-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 6,
+                "name": "Kandidat fjernet fra formidling",
+                "isActive": true,
+                "description": "Kandidat fjernet fra formidling",
+                "startDate": "2016-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 7,
+                "name": "Jobordrens status er opdateret",
+                "isActive": true,
+                "description": "Jobordrens status er blevet opdateret",
+                "startDate": "2016-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 8,
+                "name": "Kandidat gjort tilgængelig for virksomhed",
+                "isActive": true,
+                "description": "Tovholder har godkendt kandidat",
+                "startDate": "2016-11-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 9,
+                "name": "Resultat af formidling foreligger",
+                "isActive": true,
+                "description": "Resultat af formidling foreligger",
+                "startDate": "2017-03-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 10,
+                "name": "Jobordren er frigivet til offentlig synlighed og håndtering",
+                "isActive": true,
+                "description": "Jobordren er frigivet til offentlig synlighed og håndtering",
+                "startDate": "2021-03-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 11,
+                "name": "Jobordren er gjort intern",
+                "isActive": true,
+                "description": "Jobordren er kun synlig for de primære formidlingsmyndigheder",
+                "startDate": "2021-03-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "JobordreTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Ordinær job",
+                "isActive": true,
+                "description": "Henvendelse om formidling af arbejdskraft til ordinært job, herunder alle ordinære løntimer, fx også deltidsjob, småjobs og fleksjob.",
+                "startDate": "2016-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Lærlinge og elevjob",
+                "isActive": true,
+                "description": "Lærlinge og elevjob herunder også voksenlærling/voksenelev",
+                "startDate": "2022-05-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Fleksjob",
+                "isActive": true,
+                "description": "Udelukkende fleksjob",
+                "startDate": "2022-05-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 4,
+                "name": "IGU-ansættelse",
+                "isActive": true,
+                "description": "Uddannelse - borgere som har en IGU-aftale (IntegrationsGrundUddannelse)",
+                "startDate": "2022-05-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "JobordresvarTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "CV'er fremsendes",
+                "isActive": true,
+                "description": "Ønsker at borgers CV’er fremsendes",
+                "startDate": "2016-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Personligt fremmøde",
+                "isActive": true,
+                "description": "Ønsker at borger møder personligt frem hos virksomhed",
+                "startDate": "2016-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Telefonisk kontakt fra borger",
+                "isActive": true,
+                "description": "Ønsker at borger tager telefonisk kontakt til virksomhed",
+                "startDate": "2016-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 4,
+                "name": "Telefonisk kontakt fra jobcenter/a-kasse",
+                "isActive": true,
+                "description": "Ønsker at jobcenter/a-kasse tager telefonisk kontakt til virksomhed",
+                "startDate": "2016-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "KoenTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Kvinde",
+                "isActive": true,
+                "description": "Kvinde",
+                "startDate": "2021-09-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Mand",
+                "isActive": true,
+                "description": "Mand",
+                "startDate": "2021-09-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Uspecificeret",
+                "isActive": true,
+                "description": "Uspecificeret",
+                "startDate": "2021-09-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "LandeIdentifikationsTypeCodeList",
+        "items": [
+            {
+                "id": 0,
+                "name": "Ukendt Myndighed",
+                "isActive": true,
+                "description": "Ukendt Myndighed.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5001,
+                "name": "Cpr-Kontoret (5001)",
+                "isActive": true,
+                "description": "Cpr-Kontoret (5001).",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5100,
+                "name": "Danmark",
+                "isActive": true,
+                "description": "Danmark. EU land og EØS land (DK/DNK)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5102,
+                "name": "Udlandet",
+                "isActive": true,
+                "description": "Udlandet.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5103,
+                "name": "Statsløs",
+                "isActive": true,
+                "description": "Statsløs.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5104,
+                "name": "Finland",
+                "isActive": true,
+                "description": "Finland. EU land og EØS land (FI/FIN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5105,
+                "name": "Island,Ligeret Dansk",
+                "isActive": true,
+                "description": "Island,Ligeret Dansk.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5106,
+                "name": "Island",
+                "isActive": true,
+                "description": "Island. EØS land (IS/ISL)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5107,
+                "name": "Liechtenstein",
+                "isActive": true,
+                "description": "Liechtenstein. EØS land (LI/LIE)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5108,
+                "name": "Luxembourg",
+                "isActive": true,
+                "description": "Luxembourg. EU land og EØS land (LU/LUX)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5109,
+                "name": "Monaco",
+                "isActive": true,
+                "description": "Monaco. (MC/MCO)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5110,
+                "name": "Norge",
+                "isActive": true,
+                "description": "Norge. EØS land (NO/NOR)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5120,
+                "name": "Sverige",
+                "isActive": true,
+                "description": "Sverige. EU land og EØS land (SE/SWE)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5122,
+                "name": "Albanien",
+                "isActive": true,
+                "description": "Albanien. (AL/ALB)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5124,
+                "name": "Andorra",
+                "isActive": true,
+                "description": "Andorra. (AD/AND)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5126,
+                "name": "Belgien",
+                "isActive": true,
+                "description": "Belgien. EU land og EØS land (BE/BEL)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5128,
+                "name": "Bulgarien",
+                "isActive": true,
+                "description": "Bulgarien. EU land og EØS land (BG/BGR)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5129,
+                "name": "Tjekkoslovakiet",
+                "isActive": true,
+                "description": "Tjekkoslovakiet.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5130,
+                "name": "Frankrig",
+                "isActive": true,
+                "description": "Frankrig. EU land og EØS land (FR/FRA)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5134,
+                "name": "Grækenland",
+                "isActive": true,
+                "description": "Grækenland. EU land og EØS land (GR/GRC)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5140,
+                "name": "Nederlandene",
+                "isActive": true,
+                "description": "Nederlandene/Holland. EU land og EØS land (NL/NLD)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5142,
+                "name": "Irland",
+                "isActive": true,
+                "description": "Irland. EU land og EØS land (IE/IRL)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5150,
+                "name": "Italien",
+                "isActive": true,
+                "description": "Italien. EU land og EØS land (IT/ITA)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5151,
+                "name": "Serbien & Montenegro",
+                "isActive": true,
+                "description": "Serbien & Montenegro. (CS/SCG)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5152,
+                "name": "Jugoslavien",
+                "isActive": true,
+                "description": "Jugoslavien",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5153,
+                "name": "Malta",
+                "isActive": true,
+                "description": "Malta. EU land og EØS land (MT/MLT)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5154,
+                "name": "Polen",
+                "isActive": true,
+                "description": "Polen. EU land og EØS land (PL/POL)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5156,
+                "name": "Portugal",
+                "isActive": true,
+                "description": "Portugal. EU land og EØS land (PT/PRT)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5158,
+                "name": "Rumænien",
+                "isActive": true,
+                "description": "Rumænien. EU land og EØS land (RO/ROM)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5159,
+                "name": "San Marino",
+                "isActive": true,
+                "description": "San Marino. (SM/SMR)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5160,
+                "name": "Schweiz",
+                "isActive": true,
+                "description": "Schweiz. (CH/CHE)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5162,
+                "name": "Sovjetunionen",
+                "isActive": true,
+                "description": "Sovjetunionen.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5164,
+                "name": "Spanien",
+                "isActive": true,
+                "description": "Spanien. EU land og EØS land (ES/ESP)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5170,
+                "name": "Storbritannien",
+                "isActive": true,
+                "description": "Storbritannien. EU land og EØS land (GB/GBR)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5172,
+                "name": "Tyrkiet",
+                "isActive": true,
+                "description": "Tyrkiet. (TR/TUR)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5174,
+                "name": "Ungarn",
+                "isActive": true,
+                "description": "Ungarn. EU land og EØS land (HU/HUN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5176,
+                "name": "Vatikanstaten",
+                "isActive": true,
+                "description": "Vatikanstaten. (VA/VAT)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5180,
+                "name": "Tyskland",
+                "isActive": true,
+                "description": "Tyskland. EU land og EØS land (DE/DEU)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5182,
+                "name": "Østrig",
+                "isActive": true,
+                "description": "Østrig. EU land og EØS land (AT/AUT)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5199,
+                "name": "Europa",
+                "isActive": true,
+                "description": "Europa.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5202,
+                "name": "Algeriet",
+                "isActive": true,
+                "description": "Algeriet. (DZ/DZA)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5204,
+                "name": "Angola",
+                "isActive": true,
+                "description": "Angola. (AO/AGO)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5207,
+                "name": "Botswana",
+                "isActive": true,
+                "description": "Botswana. (BW/BWA)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5213,
+                "name": "Burundi",
+                "isActive": true,
+                "description": "Burundi. (BI/BDI)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5214,
+                "name": "Etiopien",
+                "isActive": true,
+                "description": "Etiopien. (ET/ETH)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5215,
+                "name": "Comorerne",
+                "isActive": true,
+                "description": "Comorerne. (KM/COM)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5216,
+                "name": "Eritrea",
+                "isActive": true,
+                "description": "Eritrea. (ER/ERI)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5222,
+                "name": "Gambia",
+                "isActive": true,
+                "description": "Gambia. (GM/GMB)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5228,
+                "name": "Ghana",
+                "isActive": true,
+                "description": "Ghana. (GH/GHA)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5230,
+                "name": "Ækvatorial Guinea",
+                "isActive": true,
+                "description": "Ækvatorial Guinea. (GQ/GNQ)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5231,
+                "name": "Guinea Bissau",
+                "isActive": true,
+                "description": "Guinea Bissau. (GW/GNB)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5232,
+                "name": "Guinea",
+                "isActive": true,
+                "description": "Guinea. (GN/GIN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5233,
+                "name": "Cap Verde",
+                "isActive": true,
+                "description": "Cap Verde. (CV/CPV)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5234,
+                "name": "Kenya",
+                "isActive": true,
+                "description": "Kenya. (KE/KEN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5235,
+                "name": "Lesotho",
+                "isActive": true,
+                "description": "Lesotho. (LS/LSO)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5236,
+                "name": "Liberia",
+                "isActive": true,
+                "description": "Liberia. (LR/LBR)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5238,
+                "name": "Libyen",
+                "isActive": true,
+                "description": "Libyen. (LY/LBY)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5240,
+                "name": "Mozambique",
+                "isActive": true,
+                "description": "Mozambique. (MZ/MOZ)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5242,
+                "name": "Madagascar",
+                "isActive": true,
+                "description": "Madagascar. (MG/MDG)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5243,
+                "name": "Mali",
+                "isActive": true,
+                "description": "Mali. (ML/MLI)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5244,
+                "name": "Marokko",
+                "isActive": true,
+                "description": "Marokko. (MA/MAR)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5245,
+                "name": "Mauritius",
+                "isActive": true,
+                "description": "Mauritius. (MU/MUS)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5246,
+                "name": "Nigeria",
+                "isActive": true,
+                "description": "Nigeria. (NG/NGA)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5247,
+                "name": "Namibia",
+                "isActive": true,
+                "description": "Namibia. (NA/NAM)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5248,
+                "name": "Marshall-Øerne",
+                "isActive": true,
+                "description": "Marshall-Øerne. (MH/MHL)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5255,
+                "name": "Sierra Leone",
+                "isActive": true,
+                "description": "Sierra Leone. (SL/SLE)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5258,
+                "name": "Sudan",
+                "isActive": true,
+                "description": "Sudan. (SD/SDN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5259,
+                "name": "Swaziland",
+                "isActive": true,
+                "description": "Swaziland. (SZ/SWZ)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5260,
+                "name": "Sydsudan",
+                "isActive": true,
+                "description": "Sydsudan.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5262,
+                "name": "Sydafrikanske Republik",
+                "isActive": true,
+                "description": "Sydafrikanske Republik. (ZA/ZAF)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5266,
+                "name": "Tanzania",
+                "isActive": true,
+                "description": "Tanzania. (TZ/TZA)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5268,
+                "name": "Tunesien",
+                "isActive": true,
+                "description": "Tunesien. (TN/TUN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5269,
+                "name": "Uganda",
+                "isActive": true,
+                "description": "Uganda. (UG/UGA)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5272,
+                "name": "Egypten",
+                "isActive": true,
+                "description": "Egypten. (EG/EGY)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5273,
+                "name": "Tuvalu",
+                "isActive": true,
+                "description": "Tuvalu. (TV/TUV)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5274,
+                "name": "Kiribati",
+                "isActive": true,
+                "description": "Kiribati. (KI/KIR)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5275,
+                "name": "Vanuatu",
+                "isActive": true,
+                "description": "Vanuatu. (VU/VUT)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5276,
+                "name": "Centr Afrikanske Rep",
+                "isActive": true,
+                "description": "Centr Afrikanske Rep. (CF/CAF)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5277,
+                "name": "Cameroun",
+                "isActive": true,
+                "description": "Cameroun. (CM/CMR)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5278,
+                "name": "Den Demokratiske Republik Congo",
+                "isActive": true,
+                "description": "Den Demokratiske Republik Congo. (CD/COD)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5279,
+                "name": "Republikken Congo",
+                "isActive": true,
+                "description": "Republikken Congo.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5281,
+                "name": "Benin",
+                "isActive": true,
+                "description": "Benin. (BJ/BEN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5282,
+                "name": "Elfenbenskysten",
+                "isActive": true,
+                "description": "Elfenbenskysten. (CI/CIV)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5283,
+                "name": "Gabon",
+                "isActive": true,
+                "description": "Gabon. (GA/GAB)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5284,
+                "name": "Mauretanien",
+                "isActive": true,
+                "description": "Mauretanien. (MR/MRT)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5285,
+                "name": "Niger",
+                "isActive": true,
+                "description": "Niger. (NE/NER)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5287,
+                "name": "Rwanda",
+                "isActive": true,
+                "description": "Rwanda. (RW/RWA)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5288,
+                "name": "Senegal",
+                "isActive": true,
+                "description": "Senegal. (SN/SEN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5289,
+                "name": "Somalia",
+                "isActive": true,
+                "description": "Somalia. (SO/SOM)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5292,
+                "name": "Tchad",
+                "isActive": true,
+                "description": "Tchad. (TD/TCD)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5293,
+                "name": "Togo",
+                "isActive": true,
+                "description": "Togo. (TG/TGO)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5294,
+                "name": "Burkina Faso",
+                "isActive": true,
+                "description": "Burkina Faso. (BF/BFA)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5295,
+                "name": "Zimbabwe",
+                "isActive": true,
+                "description": "Zimbabwe. (ZW/ZWE)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5296,
+                "name": "Zambia",
+                "isActive": true,
+                "description": "Zambia. (ZM/ZMB)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5297,
+                "name": "Malawi",
+                "isActive": true,
+                "description": "Malawi. (MW/MWI)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5298,
+                "name": "Seychellerne",
+                "isActive": true,
+                "description": "Seychellerne. (SC/SYC)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5299,
+                "name": "Afrika",
+                "isActive": true,
+                "description": "Afrika.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5302,
+                "name": "Argentina",
+                "isActive": true,
+                "description": "Argentina. (AR/ARG)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5303,
+                "name": "Bahama-Øerne",
+                "isActive": true,
+                "description": "Bahama-Øerne. (BS/BHS)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5304,
+                "name": "Bolivia",
+                "isActive": true,
+                "description": "Bolivia. (BO/BOL)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5305,
+                "name": "Barbados",
+                "isActive": true,
+                "description": "Barbados. (BB/BRB)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5306,
+                "name": "Brasilien",
+                "isActive": true,
+                "description": "Brasilien. (BR/BRA)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5307,
+                "name": "Bermuda",
+                "isActive": true,
+                "description": "Bermuda (BM/BMU) udgik i 1990 fortsættter under 5170 Storbritiannien",
+                "startDate": "1978-08-28T00:00:00",
+                "endDate": "1990-01-01T00:00:00"
+            },
+            {
+                "id": 5308,
+                "name": "Guyana",
+                "isActive": true,
+                "description": "Guyana. EØS land (GY/GUY)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5309,
+                "name": "Antigua og Barbuda",
+                "isActive": true,
+                "description": "Antigua og Barbuda. (AG/ATG)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5310,
+                "name": "Nauru",
+                "isActive": true,
+                "description": "Nauru. (NR/NRU)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5311,
+                "name": "St Vincent Og Grenad",
+                "isActive": true,
+                "description": "St Vincent Og Grenad.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5314,
+                "name": "Canada",
+                "isActive": true,
+                "description": "Canada. (CA/CAN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5316,
+                "name": "Chile",
+                "isActive": true,
+                "description": "Chile. (CL/CHL)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5318,
+                "name": "Colombia",
+                "isActive": true,
+                "description": "Colombia. (CO/COL)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5322,
+                "name": "Costa Rica",
+                "isActive": true,
+                "description": "Costa Rica. (CR/CRI)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5324,
+                "name": "Cuba",
+                "isActive": true,
+                "description": "Cuba. (CU/CUB)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5326,
+                "name": "Dominikanske Republik",
+                "isActive": true,
+                "description": "Dominikanske Republik. (DO/DOM)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5328,
+                "name": "Ecuador",
+                "isActive": true,
+                "description": "Ecuador. (EC/ECU)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5338,
+                "name": "Guatemala",
+                "isActive": true,
+                "description": "Guatemala. (GT/GTM)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5339,
+                "name": "Grenada",
+                "isActive": true,
+                "description": "Grenada. (GD/GRD)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5342,
+                "name": "Haiti",
+                "isActive": true,
+                "description": "Haiti. (HT/HTI)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5344,
+                "name": "Suriname",
+                "isActive": true,
+                "description": "Suriname. (SR/SUR)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5345,
+                "name": "Dominica",
+                "isActive": true,
+                "description": "Dominica. (DM/DMA)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5347,
+                "name": "St.Lucia",
+                "isActive": true,
+                "description": "St.Lucia.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5348,
+                "name": "Honduras",
+                "isActive": true,
+                "description": "Honduras. (HN/HND)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5352,
+                "name": "Jamaica",
+                "isActive": true,
+                "description": "Jamaica. (JM/JAM)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5354,
+                "name": "Mexico",
+                "isActive": true,
+                "description": "Mexico. (MX/MEX)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5356,
+                "name": "Nicaragua",
+                "isActive": true,
+                "description": "Nicaragua. (NI/NIC)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5358,
+                "name": "Panama",
+                "isActive": true,
+                "description": "Panama. (PA/PAN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5364,
+                "name": "Paraguay",
+                "isActive": true,
+                "description": "Paraguay. (PY/PRY)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5366,
+                "name": "Peru",
+                "isActive": true,
+                "description": "Peru. (PE/PER)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5372,
+                "name": "El Salvador",
+                "isActive": true,
+                "description": "El Salvador. (SV/SLV)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5374,
+                "name": "Trinidad og Tobago",
+                "isActive": true,
+                "description": "Trinidad og Tobago. (TT/TTO)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5376,
+                "name": "Uruguay",
+                "isActive": true,
+                "description": "Uruguay. (UY/URY)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5390,
+                "name": "Amerikas Forenede Stater (USA)",
+                "isActive": true,
+                "description": "Amerikas Forenede Stater (USA). (US/USA)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5392,
+                "name": "Venezuela",
+                "isActive": true,
+                "description": "Venezuela. (VE/VEN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5395,
+                "name": "Vestindiske Øer",
+                "isActive": true,
+                "description": "Vestindiske Øer.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5397,
+                "name": "Nordamerika",
+                "isActive": true,
+                "description": "Nordamerika.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5398,
+                "name": "Syd Og Mell.Amerika",
+                "isActive": true,
+                "description": "Syd Og Mell.Amerika.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5402,
+                "name": "Yemen,Demo.Folkerep",
+                "isActive": true,
+                "description": "Yemen,Demo.Folkerep.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5403,
+                "name": "Forenede Arabiske Emirater",
+                "isActive": true,
+                "description": "Forenede Arabiske Emirater. (AE/ARE)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5404,
+                "name": "Afghanistan",
+                "isActive": true,
+                "description": "Afghanistan. (AF/AFG)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5406,
+                "name": "Bahrain",
+                "isActive": true,
+                "description": "Bahrain. (BH/BHR)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5408,
+                "name": "Bhutan",
+                "isActive": true,
+                "description": "Bhutan. (BT/BTN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5410,
+                "name": "Bangladesh",
+                "isActive": true,
+                "description": "Bangladesh. (BD/BGD)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5412,
+                "name": "Brunei Darussalem",
+                "isActive": true,
+                "description": "Brunei Darussalem. (BN/BRN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5414,
+                "name": "Myanmar (Burma)",
+                "isActive": true,
+                "description": "Myanmar (Burma). (MM/MMR)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5416,
+                "name": "Cambodia",
+                "isActive": true,
+                "description": "Cambodia. (KH/KHM)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5418,
+                "name": "Sri Lanka",
+                "isActive": true,
+                "description": "Sri Lanka. (LK/LKA)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5422,
+                "name": "Cypern",
+                "isActive": true,
+                "description": "Cypern. EU land og EØS land (CY/CYP)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5424,
+                "name": "Taiwan",
+                "isActive": true,
+                "description": "Taiwan. (TW/TWN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5428,
+                "name": "Hong Kong",
+                "isActive": true,
+                "description": "5428 Hongkong udgår i 1990 får herefter kode 5190 Storbritiannien, og fra 1. jan 2007 ind under Kina",
+                "startDate": "1978-08-28T00:00:00",
+                "endDate": "1990-01-01T00:00:00"
+            },
+            {
+                "id": 5432,
+                "name": "Indien",
+                "isActive": true,
+                "description": "Indien. (IN/IND)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5434,
+                "name": "Indonesien",
+                "isActive": true,
+                "description": "Indonesien. (ID/IDN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5435,
+                "name": "Østtimor",
+                "isActive": true,
+                "description": "Østtimor. (TP/TMP)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5436,
+                "name": "Irak",
+                "isActive": true,
+                "description": "Irak. (IQ/IRQ)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5438,
+                "name": "Iran",
+                "isActive": true,
+                "description": "Iran. (IR/IRN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5442,
+                "name": "Israel",
+                "isActive": true,
+                "description": "Israel. (IL/ISR)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5444,
+                "name": "Japan",
+                "isActive": true,
+                "description": "Japan. (JP/JPN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5446,
+                "name": "Jordan",
+                "isActive": true,
+                "description": "Jordan. (JO/JOR)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5448,
+                "name": "Kina",
+                "isActive": true,
+                "description": "Kina. (CN/CHN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5452,
+                "name": "Kuwait",
+                "isActive": true,
+                "description": "Kuwait. (KW/KWT)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5454,
+                "name": "Laos",
+                "isActive": true,
+                "description": "Laos. (LA/LAO)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5456,
+                "name": "Libanon",
+                "isActive": true,
+                "description": "Libanon. (LB/LBN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5457,
+                "name": "Maldiverne",
+                "isActive": true,
+                "description": "Maldiverne. (MV/MDV)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5458,
+                "name": "Malaysia",
+                "isActive": true,
+                "description": "Malaysia. (MY/MYS)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5459,
+                "name": "Mongoliet",
+                "isActive": true,
+                "description": "Mongoliet. (MN/MNG)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5462,
+                "name": "Oman",
+                "isActive": true,
+                "description": "Oman. (OM/OMN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5464,
+                "name": "Nepal",
+                "isActive": true,
+                "description": "Nepal. (NP/NPL)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5466,
+                "name": "Korea,Demo.Folkerep",
+                "isActive": true,
+                "description": "Korea,Demo.Folkerep.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5472,
+                "name": "Pakistan",
+                "isActive": true,
+                "description": "Pakistan. (PK/PAK)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5474,
+                "name": "Filippinerne",
+                "isActive": true,
+                "description": "Filippinerne. (PH/PHL)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5478,
+                "name": "Saudi Arabien",
+                "isActive": true,
+                "description": "Saudi Arabien. (SA/SAU)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5482,
+                "name": "Singapore",
+                "isActive": true,
+                "description": "Singapore. (SG/SGP)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5484,
+                "name": "Korea,Republik",
+                "isActive": true,
+                "description": "Korea,Republik.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5486,
+                "name": "Syrien",
+                "isActive": true,
+                "description": "Syrien. (SY/SYR)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5487,
+                "name": "Mellemøsten",
+                "isActive": true,
+                "description": "Mellemøsten.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5488,
+                "name": "Vietnam",
+                "isActive": true,
+                "description": "Vietnam. (VN/VNM)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5492,
+                "name": "Thailand",
+                "isActive": true,
+                "description": "Thailand. (TH/THA)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5496,
+                "name": "Qatar",
+                "isActive": true,
+                "description": "Qatar. (QA/QAT)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5499,
+                "name": "Asien",
+                "isActive": true,
+                "description": "Asien.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5502,
+                "name": "Australien",
+                "isActive": true,
+                "description": "Australien. (AU/AUS)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5505,
+                "name": "Tonga",
+                "isActive": true,
+                "description": "Tonga. (TO/TON)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5508,
+                "name": "Fiji",
+                "isActive": true,
+                "description": "Fiji. (FJ/FJI)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5514,
+                "name": "New Zealand",
+                "isActive": true,
+                "description": "New Zealand. (NZ/NZL)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5522,
+                "name": "Samoa",
+                "isActive": true,
+                "description": "Samoa. (WS/WSM)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5525,
+                "name": "Djibouti",
+                "isActive": true,
+                "description": "Djibouti. (DJ/DJI)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5526,
+                "name": "Belize",
+                "isActive": true,
+                "description": "Belize. (BZ/BLZ)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5527,
+                "name": "Puerto Rico",
+                "isActive": true,
+                "description": "Puerto Rico udgår i 1990 for herefter 5390 USA",
+                "startDate": "1978-08-28T00:00:00",
+                "endDate": "1990-01-01T00:00:00"
+            },
+            {
+                "id": 5534,
+                "name": "Papua New Guinea",
+                "isActive": true,
+                "description": "Papua New Guinea. (PG/PNG)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5599,
+                "name": "Øer I Stillehavet",
+                "isActive": true,
+                "description": "Øer I Stillehavet.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5607,
+                "name": "Estland",
+                "isActive": true,
+                "description": "Estland. EU land og EØS land (EE/EST)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5609,
+                "name": "Letland",
+                "isActive": true,
+                "description": "Letland. EU land og EØS land (LV/LVA)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5611,
+                "name": "Litauen",
+                "isActive": true,
+                "description": "Litauen. EU land og EØS land (LT/LTU)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5621,
+                "name": "Sao Tome Og Principe",
+                "isActive": true,
+                "description": "Sao Tome Og Principe. (ST/STP)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5623,
+                "name": "Salomon-Øerne",
+                "isActive": true,
+                "description": "Salomon-Øerne. (SB/SLB)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5625,
+                "name": "St.Christop.Og Nevis",
+                "isActive": true,
+                "description": "St.Christop.Og Nevis.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5700,
+                "name": "Rusland",
+                "isActive": true,
+                "description": "Rusland. (RU/RUS)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5704,
+                "name": "Ukraine",
+                "isActive": true,
+                "description": "Ukraine. (UA/UKR)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5706,
+                "name": "Belarus",
+                "isActive": true,
+                "description": "Belarus. (BY/BLR)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5708,
+                "name": "Armenien",
+                "isActive": true,
+                "description": "Armenien. (AM/ARM)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5710,
+                "name": "Azerbajdjan",
+                "isActive": true,
+                "description": "Azerbajdjan. (AZ/AZE)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5712,
+                "name": "Moldova",
+                "isActive": true,
+                "description": "Moldova. (MD/MDA)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5714,
+                "name": "Uzbekistan",
+                "isActive": true,
+                "description": "Uzbekistan. (UZ/UZB)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5716,
+                "name": "Kazakhstan",
+                "isActive": true,
+                "description": "Kazakhstan. (KZ/KAZ)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5718,
+                "name": "Turkmenistan",
+                "isActive": true,
+                "description": "Turkmenistan. (TM/TKM)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5720,
+                "name": "Kirgizstan",
+                "isActive": true,
+                "description": "Kirgizstan. (KG/KGZ)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5722,
+                "name": "Tadzhikistan",
+                "isActive": true,
+                "description": "Tadzhikistan. (TJ/TJK)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5724,
+                "name": "Georgien",
+                "isActive": true,
+                "description": "Georgien. (GE/GEO)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5750,
+                "name": "Kroatien",
+                "isActive": true,
+                "description": "Kroatien. EU land(HR/HRV)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5752,
+                "name": "Slovenien",
+                "isActive": true,
+                "description": "Slovenien. EU land og EØS land (SI/SVN)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5754,
+                "name": "Bosnien-Hercegovina",
+                "isActive": true,
+                "description": "Bosnien-Hercegovina. (BA/BIH)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5756,
+                "name": "Makedonien",
+                "isActive": true,
+                "description": "Makedonien. (MK/MKD)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5757,
+                "name": "Serbien",
+                "isActive": true,
+                "description": "Serbien.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5758,
+                "name": "Jugoslavien,Forb.Rep",
+                "isActive": true,
+                "description": "Jugoslavien,Forb.Rep.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5759,
+                "name": "Montenegro",
+                "isActive": true,
+                "description": "Montenegro.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5761,
+                "name": "Kosovo",
+                "isActive": true,
+                "description": "Kosovo.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5776,
+                "name": "Tjekkiske Republik",
+                "isActive": true,
+                "description": "Tjekkiske Republik. EU land og EØS land (CZ/CZE)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5778,
+                "name": "Slovakiet",
+                "isActive": true,
+                "description": "Slovakiet. EU land og EØS land (SK/SVK)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5779,
+                "name": "Cook Islands",
+                "isActive": true,
+                "description": "Cook Islands. (CK/COK)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5800,
+                "name": "Udlændingestyrelsen",
+                "isActive": true,
+                "description": "Udlændingestyrelsen.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5902,
+                "name": "Færøerne",
+                "isActive": true,
+                "description": "Færøerne. (FO/FRO)",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5999,
+                "name": "Land Ukendt",
+                "isActive": true,
+                "description": "Land Ukendt.",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 9999,
+                "name": "Ingen CPR-data",
+                "isActive": true,
+                "description": "DFDG har ikke modtaget information fra CPR registeret",
+                "startDate": "2016-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "PersonCivilRegistrationStatusTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Registreret med bopæl i dansk folkeregister",
+                "isActive": true,
+                "description": "Registreret med bopæl i dansk folkeregister",
+                "startDate": "2007-05-03T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Registreret med høj vejkode (9900 - 9999) i dansk folkeregister",
+                "isActive": true,
+                "description": "Registreret med høj vejkode (9900 - 9999) i dansk folkeregister",
+                "startDate": "2007-05-03T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5,
+                "name": "Registreret med bopæl i grønlandsk folkeregister",
+                "isActive": true,
+                "description": "Registreret med bopæl i grønlandsk folkeregister",
+                "startDate": "2007-05-03T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 7,
+                "name": "Registreret med høj vejkode (9900 - 9999) i grønlandsk folkeregister",
+                "isActive": true,
+                "description": "Registreret med høj vejkode (9900 - 9999) i grønlandsk folkeregister",
+                "startDate": "2007-05-03T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 20,
+                "name": "Registreret uden bopæl i dansk/grønlandsk folkeregister - samt administrative personnumre",
+                "isActive": true,
+                "description": "Registreret uden bopæl i dansk/grønlandsk folkeregister - samt administrative personnumre",
+                "startDate": "2007-05-03T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 30,
+                "name": "Annulleret personnummer",
+                "isActive": true,
+                "description": "Annulleret personnummer",
+                "startDate": "2007-05-03T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 50,
+                "name": "Slettet personnummer",
+                "isActive": true,
+                "description": "Slettet personnummer",
+                "startDate": "2007-05-03T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 60,
+                "name": "Ændret personnummer",
+                "isActive": true,
+                "description": "Ændret personnummer",
+                "startDate": "2007-05-03T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 70,
+                "name": "Forsvundet",
+                "isActive": true,
+                "description": "Forsvundet",
+                "startDate": "2007-05-03T00:00:00",
+                "endDate": "2100-01-07T00:00:00"
+            },
+            {
+                "id": 80,
+                "name": "Udrejst",
+                "isActive": true,
+                "description": "Udrejst",
+                "startDate": "2012-01-01T00:00:00",
+                "endDate": "2100-01-07T00:00:00"
+            },
+            {
+                "id": 90,
+                "name": "Død",
+                "isActive": true,
+                "description": "Død (død eller død som udrejst eller forsvundet)",
+                "startDate": "2007-05-03T00:00:00",
+                "endDate": "2100-01-07T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "UgentligArbejdstidTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Fuldtid",
+                "isActive": true,
+                "description": "Fuldtid, 37 timer pr. uge",
+                "startDate": "2014-10-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Deltid",
+                "isActive": true,
+                "description": "Deltid, mellem 1 og 36 timer pr. uge",
+                "startDate": "2014-10-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Ikke angivet",
+                "isActive": false,
+                "description": "Ikke angivet",
+                "startDate": "2014-10-01T00:00:00",
+                "endDate": "2015-03-23T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "JobannonceTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Ordinært job",
+                "isActive": true,
+                "description": "Ordinært job",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Hot Job",
+                "isActive": true,
+                "description": "Hot Job",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Løntilskudsjob",
+                "isActive": true,
+                "description": "Løntilskudsjob",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 4,
+                "name": "Fleksjob",
+                "isActive": true,
+                "description": "Fleksjob",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 5,
+                "name": "Førtidspensionjob",
+                "isActive": true,
+                "description": "Førtidspensionjob",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 6,
+                "name": "Job Rotation",
+                "isActive": true,
+                "description": "Job Rotation",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 7,
+                "name": "Efterlønner",
+                "isActive": true,
+                "description": "Job egnet til efterlønnere og seniorer",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 8,
+                "name": "Virksomhedspraktik",
+                "isActive": true,
+                "description": "Virksomhedspraktik",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 9,
+                "name": "Ordinært Job og Efterlønner",
+                "isActive": true,
+                "description": "Job egnet til jobtagere til ordinært job, efterlønnere og seniorer",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            },
+            {
+                "id": 10,
+                "name": "Ordinært og Efterlønner med Hot Job",
+                "isActive": true,
+                "description": "Hot job egnet til jobtagere til ordinært job, efterlønnere og seniorer",
+                "startDate": "2023-03-03T00:00:00",
+                "endDate": "2100-03-03T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "JobannonceEgenskabTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "EURES",
+                "isActive": true,
+                "description": "Jobannonce til publicering på EURES portalen. Jobbet vil blive opslået for internationale kandidater på EURES portalen",
+                "startDate": "2023-03-17T00:00:00",
+                "endDate": "2100-03-17T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "WorkInDenmark",
+                "isActive": true,
+                "description": "Tilbud til virksomheder for at kunne søge arbejdskraft udenfor Danmark. Jobbet vil blive opslået for internationale kandidater på WIDK",
+                "startDate": "2023-03-17T00:00:00",
+                "endDate": "2100-03-17T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Kommune",
+                "isActive": true,
+                "description": "Job til besættelse i kommunen",
+                "startDate": "2023-03-17T00:00:00",
+                "endDate": "2100-03-17T00:00:00"
+            },
+            {
+                "id": 4,
+                "name": "Region",
+                "isActive": true,
+                "description": "Job til besættelse i regionen",
+                "startDate": "2023-03-17T00:00:00",
+                "endDate": "2100-03-17T00:00:00"
+            },
+            {
+                "id": 5,
+                "name": "Staten",
+                "isActive": true,
+                "description": "Job til besættelse i staten",
+                "startDate": "2023-03-17T00:00:00",
+                "endDate": "2100-03-17T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "ChangeTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Oprettelse",
+                "isActive": true,
+                "description": "Oprettelse",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Opdatering",
+                "isActive": true,
+                "description": "Opdatering",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Sletning",
+                "isActive": true,
+                "description": "Sletning",
+                "startDate": "2000-01-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "IdentificationTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "CPR-nr",
+                "isActive": false,
+                "description": "CPR-nr",
+                "startDate": "2023-03-21T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "OrganisationTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Arbejdsformidlingen",
+                "isActive": false,
+                "description": "Arbejdsformidlingen",
+                "startDate": "2008-02-08T00:00:00",
+                "endDate": "2011-06-30T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "A-kasse",
+                "isActive": true,
+                "description": "A-kasse",
+                "startDate": "2008-02-08T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Kommuner - Udgået",
+                "isActive": false,
+                "description": "Kommunalarbejder - Er udgået",
+                "startDate": "2008-02-08T00:00:00",
+                "endDate": "2011-06-30T00:00:00"
+            },
+            {
+                "id": 4,
+                "name": "AndenAktør",
+                "isActive": true,
+                "description": "Anden aktør",
+                "startDate": "2008-02-08T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 5,
+                "name": "STAR",
+                "isActive": true,
+                "description": "Styrelsen for arbejdsmarked og rekruttering",
+                "startDate": "2008-02-08T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 6,
+                "name": "Driftsselskab",
+                "isActive": true,
+                "description": "Driftsselskab",
+                "startDate": "2008-02-08T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 7,
+                "name": "Kommune",
+                "isActive": true,
+                "description": "Kommunale systemer, herunder kommunalt ydelsescenter",
+                "startDate": "2008-02-08T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 8,
+                "name": "JobCenter",
+                "isActive": true,
+                "description": "JobCenter",
+                "startDate": "2008-02-08T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 9,
+                "name": "Beskæftigelsesregion",
+                "isActive": false,
+                "description": "Beskæftigelsesregion",
+                "startDate": "2015-01-09T00:00:00",
+                "endDate": "2021-09-18T00:00:00"
+            },
+            {
+                "id": 10,
+                "name": "Driftsregion",
+                "isActive": false,
+                "description": "Driftsregion",
+                "startDate": "2015-01-09T00:00:00",
+                "endDate": "2021-09-18T00:00:00"
+            },
+            {
+                "id": 11,
+                "name": "Uddannelsesinstitution",
+                "isActive": true,
+                "description": "Uddannelsesinstitution",
+                "startDate": "2015-01-09T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 12,
+                "name": "Samarbejdspartner",
+                "isActive": true,
+                "description": "Samarbejdspartner i statsligt regi",
+                "startDate": "2015-01-09T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 13,
+                "name": "Sygehusregion",
+                "isActive": true,
+                "description": "Sygehusregion",
+                "startDate": "2015-01-09T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 14,
+                "name": "Kriminalforsorgen",
+                "isActive": true,
+                "description": "Kriminalforsorgen inkl. fængsler og arresthuse",
+                "startDate": "2016-01-20T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 15,
+                "name": "Styrelsen for IT- og Læring",
+                "isActive": true,
+                "description": "Styrelsen for IT- og Læring",
+                "startDate": "2016-01-20T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 16,
+                "name": "Uddannelses- og Forskningsstyrelsen",
+                "isActive": true,
+                "description": "Uddannelses- og Forskningsstyrelsen",
+                "startDate": "2016-01-20T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 17,
+                "name": "Fagforbund",
+                "isActive": true,
+                "description": "Fagforbund",
+                "startDate": "2016-04-20T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 18,
+                "name": "Udbetaling Danmark (UDK)",
+                "isActive": true,
+                "description": "Udbetaling Danmark (UDK)",
+                "startDate": "2016-04-20T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 19,
+                "name": "Udlændinge- og Integrationsministeriet (UIM)",
+                "isActive": true,
+                "description": "Udlændinge- og Integrationsministeriet (UIM)",
+                "startDate": "2016-04-20T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 20,
+                "name": "Privat jobbank eller vikarbureau",
+                "isActive": true,
+                "description": "Privat jobbank eller vikarbureau",
+                "startDate": "2016-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 21,
+                "name": "AUB",
+                "isActive": true,
+                "description": "AUB - Arbejdsgivernes Uddannelsesbidrag",
+                "startDate": "2018-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 22,
+                "name": "Revisor",
+                "isActive": true,
+                "description": "Revisor",
+                "startDate": "2020-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 23,
+                "name": "Ministerie",
+                "isActive": true,
+                "description": "Ministerie",
+                "startDate": "2020-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 24,
+                "name": "Virksomhed",
+                "isActive": true,
+                "description": "Virksomhed",
+                "startDate": "2022-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "RequestUserTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Citizen",
+                "isActive": true,
+                "description": "Citizen",
+                "startDate": "2015-01-21T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Caseworker",
+                "isActive": true,
+                "description": "Caseworker",
+                "startDate": "2015-01-21T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "System",
+                "isActive": true,
+                "description": "System",
+                "startDate": "2015-01-21T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 4,
+                "name": "CompanyEmployee",
+                "isActive": true,
+                "description": "Employee from company ",
+                "startDate": "2016-07-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            }
+        ]
+    },
+    {
+        "name": "JobordrestatusTypeCodeList",
+        "items": [
+            {
+                "id": 1,
+                "name": "Åben",
+                "isActive": true,
+                "description": "Henvendelsen er aktiv og der kan formidles på den",
+                "startDate": "2016-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 2,
+                "name": "Midlertidig inaktiv",
+                "isActive": true,
+                "description": "Arbejdsgiver har midlertidigt stoppet for formidling, f.eks fordi arbejdsgiver for indeværende har fået formidlet tilstrækkelig arbejdskraft",
+                "startDate": "2016-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            },
+            {
+                "id": 3,
+                "name": "Lukket",
+                "isActive": true,
+                "description": "Henvendelsen/job er ikke længer aktiv og der kan ikke formidles på den",
+                "startDate": "2016-06-01T00:00:00",
+                "endDate": "2100-07-01T00:00:00"
+            }
+        ]
+    }
+]

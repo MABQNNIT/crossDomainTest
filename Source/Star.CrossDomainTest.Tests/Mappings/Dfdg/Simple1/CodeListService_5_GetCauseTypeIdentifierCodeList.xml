@@ -1,0 +1,266 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetCauseTypeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">I arbejde</Name>
+        <Description xmlns="">I arbejde</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">2</Identifier>
+        <Name xmlns="">Sygdom</Name>
+        <Description xmlns="">Sygdom</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">Manglende reaktion på ajourføringsbrev</Name>
+        <Description xmlns="">Manglende reaktion på ajourføringsbrev tidl. Kontaktdato overskredet</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">4</Identifier>
+        <Name xmlns="">Ordinær uddannelse</Name>
+        <Description xmlns="">Ordinær uddannelse</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5</Identifier>
+        <Name xmlns="">Uddannelse i udlandet eller anden flytning til udlandet</Name>
+        <Description xmlns="">Uddannelse i udlandet eller anden årsag til flytning til udlandet</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">6</Identifier>
+        <Name xmlns="">Aftjener værnepligt</Name>
+        <Description xmlns="">UDGÅET: Aftjener værnepligt</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2016-01-10T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">7</Identifier>
+        <Name xmlns="">Barsel</Name>
+        <Description xmlns="">Barsel</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">8</Identifier>
+        <Name xmlns="">Børnepasningsorlov</Name>
+        <Description xmlns="">Børnepasningsorlov</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2014-06-30T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">9</Identifier>
+        <Name xmlns="">Pension</Name>
+        <Description xmlns="">Pension</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">10</Identifier>
+        <Name xmlns="">Andet</Name>
+        <Description xmlns="">Andet</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">11</Identifier>
+        <Name xmlns="">Efterløn</Name>
+        <Description xmlns="">Efterløn</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">12</Identifier>
+        <Name xmlns="">Manglende reaktion på ajourføringsbrev</Name>
+        <Description xmlns="">UDGÅET: Manglende reaktion på ajourføringsbrev</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2009-10-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">13</Identifier>
+        <Name xmlns="">Jobcenteret fraviger rådighedskrav</Name>
+        <Description xmlns="">UDGÅET: AF fraviger rådighedskrav</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2009-10-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">14</Identifier>
+        <Name xmlns="">CV-krav ej opfyldt</Name>
+        <Description xmlns="">UDGÅET: CV-krav ej opfyldt</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2009-10-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">15</Identifier>
+        <Name xmlns="">PD U2 (Jobsøgning i udlandet - EØS-land)</Name>
+        <Description xmlns="">PD U2 (Jobsøgning i udlandet - EØS-land)</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">16</Identifier>
+        <Name xmlns="">Fejltilmeldt</Name>
+        <Description xmlns="">Tilmeldt ved en fejltagelse</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">17</Identifier>
+        <Name xmlns="">Manglende gyldig postadresse</Name>
+        <Description xmlns="">Manglende gyldig postadresse</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">18</Identifier>
+        <Name xmlns="">Ændret CPR-status</Name>
+        <Description xmlns="">Ændret CPR-status (personen er død eller har ikke længere en postadresse)</Description>
+        <StartDate xmlns="">2006-08-19T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">19</Identifier>
+        <Name xmlns="">Afmeldt - fritaget for tilmelding</Name>
+        <Description xmlns="">Afmeldt - fritaget for tilmelding</Description>
+        <StartDate xmlns="">2006-10-15T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">20</Identifier>
+        <Name xmlns="">Afmeldes grundet ikke jobparat/åbenlyst udd. parat</Name>
+        <Description xmlns="">Afmeldes grundet ikke jobparat eller åbenlyst uddannelsesparat</Description>
+        <StartDate xmlns="">2006-10-15T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">21</Identifier>
+        <Name xmlns="">Ungeindsats</Name>
+        <Description xmlns="">UDGÅET: Ungeindsats</Description>
+        <StartDate xmlns="">2006-10-30T00:00:00</StartDate>
+        <EndDate xmlns="">2016-01-10T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">22</Identifier>
+        <Name xmlns="">Ændret ydelseskategori</Name>
+        <Description xmlns="">Ændret ydelseskategori</Description>
+        <StartDate xmlns="">2006-10-30T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">23</Identifier>
+        <Name xmlns="">Afslag på bevilling</Name>
+        <Description xmlns="">Afslag på bevilling</Description>
+        <StartDate xmlns="">2006-10-30T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">24</Identifier>
+        <Name xmlns="">A-Kasse afmelding</Name>
+        <Description xmlns="">UDGÅET: A-Kasse afmelding</Description>
+        <StartDate xmlns="">2007-01-25T00:00:00</StartDate>
+        <EndDate xmlns="">2009-10-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">25</Identifier>
+        <Name xmlns="">A-Kasse skift</Name>
+        <Description xmlns="">UDGÅET: A-Kasse skift</Description>
+        <StartDate xmlns="">2007-02-26T00:00:00</StartDate>
+        <EndDate xmlns="">2009-10-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">26</Identifier>
+        <Name xmlns="">Manglende tjek af jobforslag</Name>
+        <Description xmlns="">Manglende tjek af jobforslag(med nok påmindelser til en direkte afmelding)</Description>
+        <StartDate xmlns="">2007-07-19T00:00:00</StartDate>
+        <EndDate xmlns="">2019-12-06T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">27</Identifier>
+        <Name xmlns="">Manglende reaktion på påmindelse</Name>
+        <Description xmlns="">Manglende reaktion på påmindelse</Description>
+        <StartDate xmlns="">2007-07-19T00:00:00</StartDate>
+        <EndDate xmlns="">2019-12-06T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">28</Identifier>
+        <Name xmlns="">A-Kasse: Dagpengeophør</Name>
+        <Description xmlns="">A-Kasse: Dagpengeophør</Description>
+        <StartDate xmlns="">2007-07-19T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">29</Identifier>
+        <Name xmlns="">A-Kasse: Medlemsafgang</Name>
+        <Description xmlns="">A-Kasse: Medlemsafgang</Description>
+        <StartDate xmlns="">2007-07-19T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">30</Identifier>
+        <Name xmlns="">Sygdom i mindst 21 dage</Name>
+        <Description xmlns="">UDGÅET: Sygdom i mindst 21 dage</Description>
+        <StartDate xmlns="">2007-07-19T00:00:00</StartDate>
+        <EndDate xmlns="">2016-01-10T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">31</Identifier>
+        <Name xmlns="">Rotationsvikarer</Name>
+        <Description xmlns="">Rotationsvikarer</Description>
+        <StartDate xmlns="">2008-02-20T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">32</Identifier>
+        <Name xmlns="">Manglende henvendelse ved jobnet tilmelding</Name>
+        <Description xmlns="">Manglende henvendelse ved jobnet tilmelding</Description>
+        <StartDate xmlns="">2009-12-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">33</Identifier>
+        <Name xmlns="">Under 18 og uden forældre med forsørgelsespligt</Name>
+        <Description xmlns="">UDGÅET: Under 18 og uden forældre med forsørgelsespligt</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2016-01-10T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">34</Identifier>
+        <Name xmlns="">Kan ikke få førtidspension eller folkepension</Name>
+        <Description xmlns="">UDGÅET: Kan ikke få førtidspension eller folkepension</Description>
+        <StartDate xmlns="">2010-04-26T00:00:00</StartDate>
+        <EndDate xmlns="">2016-01-10T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">35</Identifier>
+        <Name xmlns="">Jobcenter: Manglende selvbook</Name>
+        <Description xmlns="">Borger har ikke overholdt frist til at booke møde med jobcenter.</Description>
+        <StartDate xmlns="">2015-10-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">36</Identifier>
+        <Name xmlns="">A-kasse: Manglende selvbook</Name>
+        <Description xmlns="">Borger har ikke overholdt frist til at booke møde i a-kasse.</Description>
+        <StartDate xmlns="">2015-10-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">37</Identifier>
+        <Name xmlns="">Stop af bevilling</Name>
+        <Description xmlns="">Ydelsessystemet meddeler, at ydelsen er stoppet</Description>
+        <StartDate xmlns="">2016-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </GetCauseTypeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

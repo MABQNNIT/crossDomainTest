@@ -1,0 +1,28 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetEarlyRetirementRateTypeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Individuel sats, dog højst højeste dagpengesats</Name>
+        <Description xmlns="">Efterløn på individuel sats, dog højst højeste dagpengesats</Description>
+        <StartDate xmlns="">2017-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">2</Identifier>
+        <Name xmlns="">Fast sats på 82 pct. af højeste dagpengesats</Name>
+        <Description xmlns="">Efterløn på fast sats på 82 pct. af højeste dagpengesats</Description>
+        <StartDate xmlns="">2017-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">Individuel sats, dog højst 91 pct. af højeste dagpengesats</Name>
+        <Description xmlns="">Efterløn på individuel sats, dog højst 91 pct. af højeste dagpengesats</Description>
+        <StartDate xmlns="">2017-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </GetEarlyRetirementRateTypeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

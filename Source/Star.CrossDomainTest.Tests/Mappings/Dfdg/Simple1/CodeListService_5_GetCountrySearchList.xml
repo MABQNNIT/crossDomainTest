@@ -1,0 +1,1477 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetCountrySearchListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CountrySearch>
+        <CountryIdentifier xmlns="">1</CountryIdentifier>
+        <CountryName xmlns="">Andorra</CountryName>
+        <CountryCode xmlns="">AD</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">2</CountryIdentifier>
+        <CountryName xmlns="">Forenede Arabiske Emirater</CountryName>
+        <CountryCode xmlns="">AE</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">3</CountryIdentifier>
+        <CountryName xmlns="">Afghanistan</CountryName>
+        <CountryCode xmlns="">AF</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">4</CountryIdentifier>
+        <CountryName xmlns="">Antigua og Barbuda</CountryName>
+        <CountryCode xmlns="">AG</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">6</CountryIdentifier>
+        <CountryName xmlns="">Albanien</CountryName>
+        <CountryCode xmlns="">AL</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">7</CountryIdentifier>
+        <CountryName xmlns="">Armenien</CountryName>
+        <CountryCode xmlns="">AM</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">8</CountryIdentifier>
+        <CountryName xmlns="">Hollandske Antiller</CountryName>
+        <CountryCode xmlns="">AN</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">9</CountryIdentifier>
+        <CountryName xmlns="">Angola</CountryName>
+        <CountryCode xmlns="">AO</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">10</CountryIdentifier>
+        <CountryName xmlns="">Argentina</CountryName>
+        <CountryCode xmlns="">AR</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">12</CountryIdentifier>
+        <CountryName xmlns="">Østrig</CountryName>
+        <CountryCode xmlns="">AT</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">13</CountryIdentifier>
+        <CountryName xmlns="">Australien</CountryName>
+        <CountryCode xmlns="">AU</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Australien og Oceanien</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">15</CountryIdentifier>
+        <CountryName xmlns="">Azerbajdjan</CountryName>
+        <CountryCode xmlns="">AZ</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">16</CountryIdentifier>
+        <CountryName xmlns="">Bosnien-Hercegovina</CountryName>
+        <CountryCode xmlns="">BA</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">17</CountryIdentifier>
+        <CountryName xmlns="">Barbados</CountryName>
+        <CountryCode xmlns="">BB</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">18</CountryIdentifier>
+        <CountryName xmlns="">Bangladesh</CountryName>
+        <CountryCode xmlns="">BD</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">19</CountryIdentifier>
+        <CountryName xmlns="">Belgien</CountryName>
+        <CountryCode xmlns="">BE</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">20</CountryIdentifier>
+        <CountryName xmlns="">Burkina Faso</CountryName>
+        <CountryCode xmlns="">BF</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">21</CountryIdentifier>
+        <CountryName xmlns="">Bulgarien</CountryName>
+        <CountryCode xmlns="">BG</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">22</CountryIdentifier>
+        <CountryName xmlns="">Bahrain</CountryName>
+        <CountryCode xmlns="">BH</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">23</CountryIdentifier>
+        <CountryName xmlns="">Burundi</CountryName>
+        <CountryCode xmlns="">BI</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">24</CountryIdentifier>
+        <CountryName xmlns="">Benin</CountryName>
+        <CountryCode xmlns="">BJ</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">25</CountryIdentifier>
+        <CountryName xmlns="">Bermuda</CountryName>
+        <CountryCode xmlns="">BM</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">26</CountryIdentifier>
+        <CountryName xmlns="">Brunei Darussalam</CountryName>
+        <CountryCode xmlns="">BN</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">27</CountryIdentifier>
+        <CountryName xmlns="">Bolivia</CountryName>
+        <CountryCode xmlns="">BO</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">28</CountryIdentifier>
+        <CountryName xmlns="">Brasilien</CountryName>
+        <CountryCode xmlns="">BR</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">29</CountryIdentifier>
+        <CountryName xmlns="">Bahama-Øerne</CountryName>
+        <CountryCode xmlns="">BS</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">30</CountryIdentifier>
+        <CountryName xmlns="">Bhutan</CountryName>
+        <CountryCode xmlns="">BT</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">32</CountryIdentifier>
+        <CountryName xmlns="">Botswana</CountryName>
+        <CountryCode xmlns="">BW</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">33</CountryIdentifier>
+        <CountryName xmlns="">Belarus</CountryName>
+        <CountryCode xmlns="">BY</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">34</CountryIdentifier>
+        <CountryName xmlns="">Belize</CountryName>
+        <CountryCode xmlns="">BZ</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">35</CountryIdentifier>
+        <CountryName xmlns="">Canada</CountryName>
+        <CountryCode xmlns="">CA</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Nordamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">37</CountryIdentifier>
+        <CountryName xmlns="">Congo, Den Demokratiske Republik</CountryName>
+        <CountryCode xmlns="">CD</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">38</CountryIdentifier>
+        <CountryName xmlns="">Centralafrikanske Republik</CountryName>
+        <CountryCode xmlns="">CF</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">39</CountryIdentifier>
+        <CountryName xmlns="">Congo, Republikken</CountryName>
+        <CountryCode xmlns="">CG</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">40</CountryIdentifier>
+        <CountryName xmlns="">Schweiz</CountryName>
+        <CountryCode xmlns="">CH</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">41</CountryIdentifier>
+        <CountryName xmlns="">Elfenbenskysten</CountryName>
+        <CountryCode xmlns="">CI</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">43</CountryIdentifier>
+        <CountryName xmlns="">Chile</CountryName>
+        <CountryCode xmlns="">CL</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">44</CountryIdentifier>
+        <CountryName xmlns="">Cameroun</CountryName>
+        <CountryCode xmlns="">CM</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">45</CountryIdentifier>
+        <CountryName xmlns="">Kina</CountryName>
+        <CountryCode xmlns="">CN</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">46</CountryIdentifier>
+        <CountryName xmlns="">Colombia</CountryName>
+        <CountryCode xmlns="">CO</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">47</CountryIdentifier>
+        <CountryName xmlns="">Costa Rica</CountryName>
+        <CountryCode xmlns="">CR</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">48</CountryIdentifier>
+        <CountryName xmlns="">Cuba</CountryName>
+        <CountryCode xmlns="">CU</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">49</CountryIdentifier>
+        <CountryName xmlns="">Kap Verde</CountryName>
+        <CountryCode xmlns="">CV</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">51</CountryIdentifier>
+        <CountryName xmlns="">Cypern</CountryName>
+        <CountryCode xmlns="">CY</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">52</CountryIdentifier>
+        <CountryName xmlns="">Tjekkiet</CountryName>
+        <CountryCode xmlns="">CZ</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">53</CountryIdentifier>
+        <CountryName xmlns="">Tyskland</CountryName>
+        <CountryCode xmlns="">DE</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">54</CountryIdentifier>
+        <CountryName xmlns="">Djibouti</CountryName>
+        <CountryCode xmlns="">DJ</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">55</CountryIdentifier>
+        <CountryName xmlns="">Dominica</CountryName>
+        <CountryCode xmlns="">DM</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">56</CountryIdentifier>
+        <CountryName xmlns="">Dominikanske Republik</CountryName>
+        <CountryCode xmlns="">DO</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">57</CountryIdentifier>
+        <CountryName xmlns="">Algeriet</CountryName>
+        <CountryCode xmlns="">DZ</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">58</CountryIdentifier>
+        <CountryName xmlns="">Danmark</CountryName>
+        <CountryCode xmlns="">DK</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">59</CountryIdentifier>
+        <CountryName xmlns="">Ecuador</CountryName>
+        <CountryCode xmlns="">EC</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">60</CountryIdentifier>
+        <CountryName xmlns="">Estland</CountryName>
+        <CountryCode xmlns="">EE</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">61</CountryIdentifier>
+        <CountryName xmlns="">Egypten</CountryName>
+        <CountryCode xmlns="">EG</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">62</CountryIdentifier>
+        <CountryName xmlns="">Vest-Sahara</CountryName>
+        <CountryCode xmlns="">EH</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">63</CountryIdentifier>
+        <CountryName xmlns="">Eritrea</CountryName>
+        <CountryCode xmlns="">ER</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">64</CountryIdentifier>
+        <CountryName xmlns="">Spanien</CountryName>
+        <CountryCode xmlns="">ES</CountryCode>
+        <SortingPosition xmlns="">0</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">65</CountryIdentifier>
+        <CountryName xmlns="">Etiopien</CountryName>
+        <CountryCode xmlns="">ET</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">66</CountryIdentifier>
+        <CountryName xmlns="">Finland</CountryName>
+        <CountryCode xmlns="">FI</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">67</CountryIdentifier>
+        <CountryName xmlns="">Fiji</CountryName>
+        <CountryCode xmlns="">FJ</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Australien og Oceanien</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">70</CountryIdentifier>
+        <CountryName xmlns="">Færøerne</CountryName>
+        <CountryCode xmlns="">FO</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">71</CountryIdentifier>
+        <CountryName xmlns="">Frankrig</CountryName>
+        <CountryCode xmlns="">FR</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">72</CountryIdentifier>
+        <CountryName xmlns="">Gabon</CountryName>
+        <CountryCode xmlns="">GA</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">73</CountryIdentifier>
+        <CountryName xmlns="">Storbritannien</CountryName>
+        <CountryCode xmlns="">GB</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">74</CountryIdentifier>
+        <CountryName xmlns="">Grenada</CountryName>
+        <CountryCode xmlns="">GD</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">75</CountryIdentifier>
+        <CountryName xmlns="">Georgien</CountryName>
+        <CountryCode xmlns="">GE</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">76</CountryIdentifier>
+        <CountryName xmlns="">Fransk Guiana</CountryName>
+        <CountryCode xmlns="">GF</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">77</CountryIdentifier>
+        <CountryName xmlns="">Ghana</CountryName>
+        <CountryCode xmlns="">GH</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">78</CountryIdentifier>
+        <CountryName xmlns="">Gibraltar</CountryName>
+        <CountryCode xmlns="">GI</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">79</CountryIdentifier>
+        <CountryName xmlns="">Grønland</CountryName>
+        <CountryCode xmlns="">GL</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Nordamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">80</CountryIdentifier>
+        <CountryName xmlns="">Gambia</CountryName>
+        <CountryCode xmlns="">GM</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">81</CountryIdentifier>
+        <CountryName xmlns="">Guinea</CountryName>
+        <CountryCode xmlns="">GN</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">82</CountryIdentifier>
+        <CountryName xmlns="">Martinique og Guadeloupe</CountryName>
+        <CountryCode xmlns="">GP</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">83</CountryIdentifier>
+        <CountryName xmlns="">Ækvatorial Guinea</CountryName>
+        <CountryCode xmlns="">GQ</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">84</CountryIdentifier>
+        <CountryName xmlns="">Grækenland</CountryName>
+        <CountryCode xmlns="">GR</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">86</CountryIdentifier>
+        <CountryName xmlns="">Guatemala</CountryName>
+        <CountryCode xmlns="">GT</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">87</CountryIdentifier>
+        <CountryName xmlns="">Guam</CountryName>
+        <CountryCode xmlns="">GU</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">88</CountryIdentifier>
+        <CountryName xmlns="">Guinea-Bissau</CountryName>
+        <CountryCode xmlns="">GW</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">89</CountryIdentifier>
+        <CountryName xmlns="">Guyana</CountryName>
+        <CountryCode xmlns="">GY</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">90</CountryIdentifier>
+        <CountryName xmlns="">Hong Kong</CountryName>
+        <CountryCode xmlns="">HK</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">92</CountryIdentifier>
+        <CountryName xmlns="">Honduras</CountryName>
+        <CountryCode xmlns="">HN</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">93</CountryIdentifier>
+        <CountryName xmlns="">Kroatien</CountryName>
+        <CountryCode xmlns="">HR</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">94</CountryIdentifier>
+        <CountryName xmlns="">Haiti</CountryName>
+        <CountryCode xmlns="">HT</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">95</CountryIdentifier>
+        <CountryName xmlns="">Ungarn</CountryName>
+        <CountryCode xmlns="">HU</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">96</CountryIdentifier>
+        <CountryName xmlns="">Indonesien</CountryName>
+        <CountryCode xmlns="">ID</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">97</CountryIdentifier>
+        <CountryName xmlns="">Irland</CountryName>
+        <CountryCode xmlns="">IE</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">98</CountryIdentifier>
+        <CountryName xmlns="">Israel</CountryName>
+        <CountryCode xmlns="">IL</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">99</CountryIdentifier>
+        <CountryName xmlns="">Indien</CountryName>
+        <CountryCode xmlns="">IN</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">101</CountryIdentifier>
+        <CountryName xmlns="">Irak</CountryName>
+        <CountryCode xmlns="">IQ</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">102</CountryIdentifier>
+        <CountryName xmlns="">Iran</CountryName>
+        <CountryCode xmlns="">IR</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">103</CountryIdentifier>
+        <CountryName xmlns="">Island</CountryName>
+        <CountryCode xmlns="">IS</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">104</CountryIdentifier>
+        <CountryName xmlns="">Italien</CountryName>
+        <CountryCode xmlns="">IT</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">105</CountryIdentifier>
+        <CountryName xmlns="">Jamaica</CountryName>
+        <CountryCode xmlns="">JM</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">106</CountryIdentifier>
+        <CountryName xmlns="">Jordan</CountryName>
+        <CountryCode xmlns="">JO</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">107</CountryIdentifier>
+        <CountryName xmlns="">Japan</CountryName>
+        <CountryCode xmlns="">JP</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">108</CountryIdentifier>
+        <CountryName xmlns="">Kenya</CountryName>
+        <CountryCode xmlns="">KE</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">109</CountryIdentifier>
+        <CountryName xmlns="">Kirgizistan</CountryName>
+        <CountryCode xmlns="">KG</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">110</CountryIdentifier>
+        <CountryName xmlns="">Cambodia</CountryName>
+        <CountryCode xmlns="">KH</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">111</CountryIdentifier>
+        <CountryName xmlns="">Kiribati</CountryName>
+        <CountryCode xmlns="">KI</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Australien og Oceanien</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">112</CountryIdentifier>
+        <CountryName xmlns="">Comorerne</CountryName>
+        <CountryCode xmlns="">KM</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Australien og Oceanien</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">113</CountryIdentifier>
+        <CountryName xmlns="">Sankt Kitts og Nevis</CountryName>
+        <CountryCode xmlns="">KN</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">114</CountryIdentifier>
+        <CountryName xmlns="">Korea, Den Demokratiske Folkerepublik</CountryName>
+        <CountryCode xmlns="">KP</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">115</CountryIdentifier>
+        <CountryName xmlns="">Korea, Republikken</CountryName>
+        <CountryCode xmlns="">KR</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">116</CountryIdentifier>
+        <CountryName xmlns="">Kuwait</CountryName>
+        <CountryCode xmlns="">KW</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">117</CountryIdentifier>
+        <CountryName xmlns="">Cayman-Øerne</CountryName>
+        <CountryCode xmlns="">KY</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">118</CountryIdentifier>
+        <CountryName xmlns="">Kazakstan</CountryName>
+        <CountryCode xmlns="">KZ</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">119</CountryIdentifier>
+        <CountryName xmlns="">Laos</CountryName>
+        <CountryCode xmlns="">LA</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">120</CountryIdentifier>
+        <CountryName xmlns="">Libanon</CountryName>
+        <CountryCode xmlns="">LB</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">121</CountryIdentifier>
+        <CountryName xmlns="">Sankt Lucia</CountryName>
+        <CountryCode xmlns="">LC</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">122</CountryIdentifier>
+        <CountryName xmlns="">Liechtenstein</CountryName>
+        <CountryCode xmlns="">LI</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">123</CountryIdentifier>
+        <CountryName xmlns="">Sri Lanka</CountryName>
+        <CountryCode xmlns="">LK</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">124</CountryIdentifier>
+        <CountryName xmlns="">Liberia</CountryName>
+        <CountryCode xmlns="">LR</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">125</CountryIdentifier>
+        <CountryName xmlns="">Lesotho</CountryName>
+        <CountryCode xmlns="">LS</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">126</CountryIdentifier>
+        <CountryName xmlns="">Litauen</CountryName>
+        <CountryCode xmlns="">LT</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">127</CountryIdentifier>
+        <CountryName xmlns="">Luxembourg</CountryName>
+        <CountryCode xmlns="">LU</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">128</CountryIdentifier>
+        <CountryName xmlns="">Letland</CountryName>
+        <CountryCode xmlns="">LV</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">129</CountryIdentifier>
+        <CountryName xmlns="">Libyen</CountryName>
+        <CountryCode xmlns="">LY</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">130</CountryIdentifier>
+        <CountryName xmlns="">Marokko</CountryName>
+        <CountryCode xmlns="">MA</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">131</CountryIdentifier>
+        <CountryName xmlns="">Monaco</CountryName>
+        <CountryCode xmlns="">MC</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">132</CountryIdentifier>
+        <CountryName xmlns="">Moldova</CountryName>
+        <CountryCode xmlns="">MD</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">133</CountryIdentifier>
+        <CountryName xmlns="">Madagaskar</CountryName>
+        <CountryCode xmlns="">MG</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">135</CountryIdentifier>
+        <CountryName xmlns="">Makedonien</CountryName>
+        <CountryCode xmlns="">MK</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">136</CountryIdentifier>
+        <CountryName xmlns="">Mali</CountryName>
+        <CountryCode xmlns="">ML</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">137</CountryIdentifier>
+        <CountryName xmlns="">Myanmar</CountryName>
+        <CountryCode xmlns="">MM</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">138</CountryIdentifier>
+        <CountryName xmlns="">Mongoliet</CountryName>
+        <CountryCode xmlns="">MN</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">139</CountryIdentifier>
+        <CountryName xmlns="">Macau</CountryName>
+        <CountryCode xmlns="">MO</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">142</CountryIdentifier>
+        <CountryName xmlns="">Mauretanien</CountryName>
+        <CountryCode xmlns="">MR</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">143</CountryIdentifier>
+        <CountryName xmlns="">Montserrat</CountryName>
+        <CountryCode xmlns="">MS</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">144</CountryIdentifier>
+        <CountryName xmlns="">Malta</CountryName>
+        <CountryCode xmlns="">MT</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">145</CountryIdentifier>
+        <CountryName xmlns="">Mauritius</CountryName>
+        <CountryCode xmlns="">MU</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">146</CountryIdentifier>
+        <CountryName xmlns="">Maldiverne</CountryName>
+        <CountryCode xmlns="">MV</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">147</CountryIdentifier>
+        <CountryName xmlns="">Malawi</CountryName>
+        <CountryCode xmlns="">MW</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">148</CountryIdentifier>
+        <CountryName xmlns="">Mexico</CountryName>
+        <CountryCode xmlns="">MX</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">149</CountryIdentifier>
+        <CountryName xmlns="">Malaysia</CountryName>
+        <CountryCode xmlns="">MY</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">150</CountryIdentifier>
+        <CountryName xmlns="">Mozambique</CountryName>
+        <CountryCode xmlns="">MZ</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">151</CountryIdentifier>
+        <CountryName xmlns="">Namibia</CountryName>
+        <CountryCode xmlns="">NA</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">152</CountryIdentifier>
+        <CountryName xmlns="">Ny Caledonien</CountryName>
+        <CountryCode xmlns="">NC</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Australien og Oceanien</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">153</CountryIdentifier>
+        <CountryName xmlns="">Niger</CountryName>
+        <CountryCode xmlns="">NE</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">155</CountryIdentifier>
+        <CountryName xmlns="">Nigeria</CountryName>
+        <CountryCode xmlns="">NG</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">156</CountryIdentifier>
+        <CountryName xmlns="">Nicaragua</CountryName>
+        <CountryCode xmlns="">NI</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">157</CountryIdentifier>
+        <CountryName xmlns="">Nederlandene</CountryName>
+        <CountryCode xmlns="">NL</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">158</CountryIdentifier>
+        <CountryName xmlns="">Norge</CountryName>
+        <CountryCode xmlns="">NO</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">159</CountryIdentifier>
+        <CountryName xmlns="">Nepal</CountryName>
+        <CountryCode xmlns="">NP</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">160</CountryIdentifier>
+        <CountryName xmlns="">Nauru</CountryName>
+        <CountryCode xmlns="">NR</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Australien og Oceanien</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">162</CountryIdentifier>
+        <CountryName xmlns="">New Zealand</CountryName>
+        <CountryCode xmlns="">NZ</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Australien og Oceanien</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">163</CountryIdentifier>
+        <CountryName xmlns="">Oman</CountryName>
+        <CountryCode xmlns="">OM</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">164</CountryIdentifier>
+        <CountryName xmlns="">Panama</CountryName>
+        <CountryCode xmlns="">PA</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">165</CountryIdentifier>
+        <CountryName xmlns="">Peru</CountryName>
+        <CountryCode xmlns="">PE</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">166</CountryIdentifier>
+        <CountryName xmlns="">Fransk Polynesien</CountryName>
+        <CountryCode xmlns="">PF</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Australien og Oceanien</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">167</CountryIdentifier>
+        <CountryName xmlns="">Papua New Guinea</CountryName>
+        <CountryCode xmlns="">PG</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Australien og Oceanien</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">168</CountryIdentifier>
+        <CountryName xmlns="">Filippinerne</CountryName>
+        <CountryCode xmlns="">PH</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">169</CountryIdentifier>
+        <CountryName xmlns="">Pakistan</CountryName>
+        <CountryCode xmlns="">PK</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">170</CountryIdentifier>
+        <CountryName xmlns="">Polen</CountryName>
+        <CountryCode xmlns="">PL</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">172</CountryIdentifier>
+        <CountryName xmlns="">Pitcairn</CountryName>
+        <CountryCode xmlns="">PN</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Australien og Oceanien</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">173</CountryIdentifier>
+        <CountryName xmlns="">Puerto Rico</CountryName>
+        <CountryCode xmlns="">PR</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">174</CountryIdentifier>
+        <CountryName xmlns="">Palæstinensiske Selvstyreområder</CountryName>
+        <CountryCode xmlns="">PS</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">175</CountryIdentifier>
+        <CountryName xmlns="">Portugal</CountryName>
+        <CountryCode xmlns="">PT</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">177</CountryIdentifier>
+        <CountryName xmlns="">Paraguay</CountryName>
+        <CountryCode xmlns="">PY</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">178</CountryIdentifier>
+        <CountryName xmlns="">Qatar</CountryName>
+        <CountryCode xmlns="">QA</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">179</CountryIdentifier>
+        <CountryName xmlns="">Réunion</CountryName>
+        <CountryCode xmlns="">RE</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">180</CountryIdentifier>
+        <CountryName xmlns="">Rumænien</CountryName>
+        <CountryCode xmlns="">RO</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">181</CountryIdentifier>
+        <CountryName xmlns="">Rusland</CountryName>
+        <CountryCode xmlns="">RU</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">182</CountryIdentifier>
+        <CountryName xmlns="">Rwanda</CountryName>
+        <CountryCode xmlns="">RW</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">183</CountryIdentifier>
+        <CountryName xmlns="">Saudi-Arabien</CountryName>
+        <CountryCode xmlns="">SA</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">184</CountryIdentifier>
+        <CountryName xmlns="">Salomon-Øerne</CountryName>
+        <CountryCode xmlns="">SB</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Australien og Oceanien</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">185</CountryIdentifier>
+        <CountryName xmlns="">Seychellerne</CountryName>
+        <CountryCode xmlns="">SC</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">186</CountryIdentifier>
+        <CountryName xmlns="">Sudan</CountryName>
+        <CountryCode xmlns="">SD</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">187</CountryIdentifier>
+        <CountryName xmlns="">Sverige</CountryName>
+        <CountryCode xmlns="">SE</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">188</CountryIdentifier>
+        <CountryName xmlns="">Singapore</CountryName>
+        <CountryCode xmlns="">SG</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">190</CountryIdentifier>
+        <CountryName xmlns="">Slovenien</CountryName>
+        <CountryCode xmlns="">SI</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">192</CountryIdentifier>
+        <CountryName xmlns="">Slovakiet</CountryName>
+        <CountryCode xmlns="">SK</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">193</CountryIdentifier>
+        <CountryName xmlns="">Sierra Leone</CountryName>
+        <CountryCode xmlns="">SL</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">194</CountryIdentifier>
+        <CountryName xmlns="">San Marino</CountryName>
+        <CountryCode xmlns="">SM</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">195</CountryIdentifier>
+        <CountryName xmlns="">Senegal</CountryName>
+        <CountryCode xmlns="">SN</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">196</CountryIdentifier>
+        <CountryName xmlns="">Somalia</CountryName>
+        <CountryCode xmlns="">SO</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">197</CountryIdentifier>
+        <CountryName xmlns="">Suriname</CountryName>
+        <CountryCode xmlns="">SR</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">198</CountryIdentifier>
+        <CountryName xmlns="">Sao Tomé og Principe</CountryName>
+        <CountryCode xmlns="">ST</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">199</CountryIdentifier>
+        <CountryName xmlns="">El Salvador</CountryName>
+        <CountryCode xmlns="">SV</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">200</CountryIdentifier>
+        <CountryName xmlns="">Syrien</CountryName>
+        <CountryCode xmlns="">SY</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">201</CountryIdentifier>
+        <CountryName xmlns="">Swaziland</CountryName>
+        <CountryCode xmlns="">SZ</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">203</CountryIdentifier>
+        <CountryName xmlns="">Tchad</CountryName>
+        <CountryCode xmlns="">TD</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">205</CountryIdentifier>
+        <CountryName xmlns="">Togo</CountryName>
+        <CountryCode xmlns="">TG</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">206</CountryIdentifier>
+        <CountryName xmlns="">Thailand</CountryName>
+        <CountryCode xmlns="">TH</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">207</CountryIdentifier>
+        <CountryName xmlns="">Tadjikistan</CountryName>
+        <CountryCode xmlns="">TJ</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">209</CountryIdentifier>
+        <CountryName xmlns="">Turkmenistan</CountryName>
+        <CountryCode xmlns="">TM</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">210</CountryIdentifier>
+        <CountryName xmlns="">Tunesien</CountryName>
+        <CountryCode xmlns="">TN</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">211</CountryIdentifier>
+        <CountryName xmlns="">Tonga</CountryName>
+        <CountryCode xmlns="">TO</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Australien og Oceanien</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">212</CountryIdentifier>
+        <CountryName xmlns="">Øst-Timor</CountryName>
+        <CountryCode xmlns="">TP</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">213</CountryIdentifier>
+        <CountryName xmlns="">Tyrkiet</CountryName>
+        <CountryCode xmlns="">TR</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">214</CountryIdentifier>
+        <CountryName xmlns="">Trinidad og Tobago</CountryName>
+        <CountryCode xmlns="">TT</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">215</CountryIdentifier>
+        <CountryName xmlns="">Tuvalu</CountryName>
+        <CountryCode xmlns="">TV</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Australien og Oceanien</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">216</CountryIdentifier>
+        <CountryName xmlns="">Taiwan</CountryName>
+        <CountryCode xmlns="">TW</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">217</CountryIdentifier>
+        <CountryName xmlns="">Tanzania</CountryName>
+        <CountryCode xmlns="">TZ</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">218</CountryIdentifier>
+        <CountryName xmlns="">Ukraine</CountryName>
+        <CountryCode xmlns="">UA</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">219</CountryIdentifier>
+        <CountryName xmlns="">Uganda</CountryName>
+        <CountryCode xmlns="">UG</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">222</CountryIdentifier>
+        <CountryName xmlns="">USA</CountryName>
+        <CountryCode xmlns="">US</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Nordamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">223</CountryIdentifier>
+        <CountryName xmlns="">Uruguay</CountryName>
+        <CountryCode xmlns="">UY</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">224</CountryIdentifier>
+        <CountryName xmlns="">Usbekistan</CountryName>
+        <CountryCode xmlns="">UZ</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">226</CountryIdentifier>
+        <CountryName xmlns="">Sankt Vincent og Grenadinerne</CountryName>
+        <CountryCode xmlns="">VC</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">227</CountryIdentifier>
+        <CountryName xmlns="">Venezuela</CountryName>
+        <CountryCode xmlns="">VE</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">228</CountryIdentifier>
+        <CountryName xmlns="">Jomfruøerne</CountryName>
+        <CountryCode xmlns="">VG</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Mellem- og Sydamerika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">230</CountryIdentifier>
+        <CountryName xmlns="">Vietnam</CountryName>
+        <CountryCode xmlns="">VN</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">231</CountryIdentifier>
+        <CountryName xmlns="">Vanuatu</CountryName>
+        <CountryCode xmlns="">VU</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Australien og Oceanien</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">233</CountryIdentifier>
+        <CountryName xmlns="">Samoa</CountryName>
+        <CountryCode xmlns="">WS</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Australien og Oceanien</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">234</CountryIdentifier>
+        <CountryName xmlns="">Yemen</CountryName>
+        <CountryCode xmlns="">YE</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Asien og Mellemøsten</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">236</CountryIdentifier>
+        <CountryName xmlns="">Serbien og Montenegro</CountryName>
+        <CountryCode xmlns="">YU</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">237</CountryIdentifier>
+        <CountryName xmlns="">Sydafrikanske Republik</CountryName>
+        <CountryCode xmlns="">ZA</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">238</CountryIdentifier>
+        <CountryName xmlns="">Zambia</CountryName>
+        <CountryCode xmlns="">ZM</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">239</CountryIdentifier>
+        <CountryName xmlns="">Zimbabwe</CountryName>
+        <CountryCode xmlns="">ZW</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Afrika</ContinentName>
+      </CountrySearch>
+      <CountrySearch>
+        <CountryIdentifier xmlns="">240</CountryIdentifier>
+        <CountryName xmlns="">Kosovo</CountryName>
+        <CountryCode xmlns="">XK</CountryCode>
+        <SortingPosition xmlns="">1</SortingPosition>
+        <ContinentName xmlns="">Europa (ikke EU)</ContinentName>
+      </CountrySearch>
+    </GetCountrySearchListResponse>
+  </s:Body>
+</s:Envelope>

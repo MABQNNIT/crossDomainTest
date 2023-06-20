@@ -448,12 +448,13 @@ internal class ContainerEnvironmentBuilder
             .WithImage("starplatform.azurecr.io/rabbitmq:management")
             .WithPortBinding(portManagementUi, 15672)
             .WithPortBinding(portServer, 5672)
-            .WithWaitStrategy(Wait.ForUnixContainer().UntilMessageIsLogged("Server startup complete").UntilOperationIsSucceeded(
-                () =>
+            .WithWaitStrategy(Wait.ForUnixContainer()
+                .UntilMessageIsLogged("Server startup complete")
+                .UntilOperationIsSucceeded(() =>
                 {
-                    RabbitMqStartupCallback(portManagementUi).GetAwaiter().GetResult();
+                    CreateRabbitMqUsers(portManagementUi).GetAwaiter().GetResult();
                     return true;
-                }, 3))
+                }, 6))
                 .WithCleanUp(DoCleanUp)
             .Build();
 
@@ -674,13 +675,13 @@ internal class ContainerEnvironmentBuilder
         Interlocked.Increment(ref portCounter);
     }
 
-    private static async Task RabbitMqStartupCallback(int port)
+    private static async Task CreateRabbitMqUsers(int port)
     {
-        (string user, string password, string tags)[] data =
+        RabbutUser[] data =
         { 
             //Tags: "administrator", "management", "policymaker", "monitoring", "impersonator"
-            new(Constants.RabbitMqPublisherUser, Constants.RabbitMqPublisherPassword, "administrator"),
-            new(Constants.RabbitMqSubscriberUser, Constants.RabbitMqSubscriberPassword, "administrator")
+            new(Constants.RabbitMqPublisherUser, Constants.RabbitMqPublisherPassword, "administrator", ".*", ".*", ".*"),
+            new(Constants.RabbitMqSubscriberUser, Constants.RabbitMqSubscriberPassword, "administrator", ".*", ".*", ".*")
         };
 
         using var httpClient = new HttpClient();
@@ -694,14 +695,14 @@ internal class ContainerEnvironmentBuilder
         foreach (var tuple in data)
         {
             //Create user
-            var userCreationPayload = new{password = tuple.password,tags = tuple.tags};
+            var userCreationPayload = new { password = tuple.Password, tags = tuple.Tags };
             var content = new StringContent(JsonSerializer.Serialize(userCreationPayload), Encoding.UTF8, MediaTypeNames.Application.Json);
-            (await httpClient.PutAsync($"{rabbitMqManagementApiUrl}/api/users/{tuple.user}", content)).EnsureSuccessStatusCode();
+            (await httpClient.PutAsync($"{rabbitMqManagementApiUrl}/api/users/{tuple.User}", content)).EnsureSuccessStatusCode();
 
             //Grant access to vhost
-            var permissionPayload = new{configure = ".*",write = ".*",read = ".*"};
+            var permissionPayload = new { configure = tuple.Configure, write = tuple.Write, read = tuple.Read };
             var content2 = new StringContent(JsonSerializer.Serialize(permissionPayload), Encoding.UTF8, MediaTypeNames.Application.Json);
-            (await httpClient.PutAsync($"{rabbitMqManagementApiUrl}/api/permissions/%2F/{tuple.user}", content2)).EnsureSuccessStatusCode();
+            (await httpClient.PutAsync($"{rabbitMqManagementApiUrl}/api/permissions/%2F/{tuple.User}", content2)).EnsureSuccessStatusCode();
         }
     }
 
@@ -718,4 +719,6 @@ internal class ContainerEnvironmentBuilder
         List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync()).ToList();
         await Task.WhenAll(containerStartTask);
     }
+
+    private record RabbutUser(string User, string Password, string Tags, string Configure, string Read, string Write);
 }

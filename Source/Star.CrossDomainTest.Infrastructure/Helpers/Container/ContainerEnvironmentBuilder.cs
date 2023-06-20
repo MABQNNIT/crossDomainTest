@@ -351,8 +351,8 @@ internal class ContainerEnvironmentBuilder
             .WithNetwork(_network)
             .WithEnvironment("ConnectionString", Constants.GetConnectionString(IsLocalHost, IdentityServer.Database!))
             .AddLogConfiguration("identityserverbackend")
-            //.WithEnvironment("IdentityServerClientSettings__RedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signin-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
-            //.WithEnvironment("IdentityServerClientSettings__PostLogoutRedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signout-callback-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
+            .WithEnvironment("IdentityServerClientSettings__RedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signin-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
+            .WithEnvironment("IdentityServerClientSettings__PostLogoutRedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signout-callback-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
             .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
             .WithEnvironment("AZURE_CLIENT_SECRET", "or58Q~T6tEq7prrdlX8zrpWjjhFrzlyRhwCYzbPC") //Will expire at some point
             .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d7")
@@ -362,7 +362,7 @@ internal class ContainerEnvironmentBuilder
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(_initContainer)
-            //.DependsOn(IdentityServer.Database)
+            .DependsOn(IdentityServer.Database)
             .Build();
 
         _containers.Add(container);
@@ -379,7 +379,7 @@ internal class ContainerEnvironmentBuilder
     {
         AuthAccess = AuthAccess with
         {
-            Database = WithDatabase("starplatform.azurecr.io/authdb:5", "AuthAccessDb", GetNameSeed("authaccessenginedatabase"), x => x.WithEnvironment("MSSQL_SA_PASSWORD", "Your_password123").WithEnvironment("ACCEPT_EULA", "Y")
+            Database = WithDatabase("starplatform.azurecr.io/authdb:6", "AuthAccessDb", GetNameSeed("authaccessenginedatabase"), x => x.WithEnvironment("MSSQL_SA_PASSWORD", "Your_password123").WithEnvironment("ACCEPT_EULA", "Y")
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new AltWaitUntil("Your_password123", "sa"))))
         };
         return this;

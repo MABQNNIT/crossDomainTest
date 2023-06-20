@@ -1,0 +1,49 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetPersonExemptTypeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Brug af Joblog</Name>
+        <Description xmlns="">Borger er fritaget for eller er ikke forpligtet til at bruge Joblog</Description>
+        <StartDate xmlns="">2018-11-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">2</Identifier>
+        <Name xmlns="">Selvbook med risiko for automatisk afmelding</Name>
+        <Description xmlns="">Borger kan ikke automatisk afmeldes pba. manglende selvbook</Description>
+        <StartDate xmlns="">2018-11-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">CV søgbarhed</Name>
+        <Description xmlns="">Borger er fritaget for eller er ikke forpligtet til at have et søgbart CV</Description>
+        <StartDate xmlns="">2018-11-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">4</Identifier>
+        <Name xmlns="">Tjek af jobforslag</Name>
+        <Description xmlns="">Borger er fritaget for eller er ikke forpligtet til tjek af jobforslag (TJOB)</Description>
+        <StartDate xmlns="">2018-11-07T00:00:00</StartDate>
+        <EndDate xmlns="">2019-12-06T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5</Identifier>
+        <Name xmlns="">Fritaget for CV</Name>
+        <Description xmlns="">Borger er fritaget for eller er ikke forpligtet til at have et CV</Description>
+        <StartDate xmlns="">2021-02-19T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">6</Identifier>
+        <Name xmlns="">Mindre intensiv indsats</Name>
+        <Description xmlns="">Borger er fritaget for intensiv indsats (omfattet af mindre intensiv indsats)</Description>
+        <StartDate xmlns="">2021-07-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </GetPersonExemptTypeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

@@ -1,12 +1,13 @@
-﻿using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using Microsoft.Data.SqlClient;
+using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 public class ProfileDataBuilder
 {
     private readonly string _connectionString;
-        
+
     public ProfileDataBuilder(string connectionString)
     {
         _connectionString = connectionString;
@@ -17,16 +18,20 @@ public class ProfileDataBuilder
         await using (SqlConnection connection = new SqlConnection(_connectionString))
         {
             await connection.OpenAsync();
-            await using (SqlCommand command = new SqlCommand(GetScript(userName), connection))
+            await using (SqlCommand command = connection.CreateCommand())
             {
-                await command.ExecuteNonQueryAsync();
+                foreach (var script in GetScript(userName))
+                {
+                    command.CommandText = script;
+                    await command.ExecuteNonQueryAsync();
+                }
             }
         }
     }
 
-    private string GetScript(string user)
+    private IEnumerable<string> GetScript(string user)
     {
-        return @$"
+        yield return @"
 SET IDENTITY_INSERT [dbo].[OrganisationType] ON 
 INSERT [dbo].[OrganisationType] ([Id], [Name], [TypeId]) VALUES (1, N'Arbejdsformidlingen', 1)
 INSERT [dbo].[OrganisationType] ([Id], [Name], [TypeId]) VALUES (2, N'AKasse', 2)
@@ -51,9 +56,9 @@ INSERT [dbo].[OrganisationType] ([Id], [Name], [TypeId]) VALUES (19, N'PrivatJob
 INSERT [dbo].[OrganisationType] ([Id], [Name], [TypeId]) VALUES (20, N'ArbejdsgivernesUddannelsesbidrag', 21)
 INSERT [dbo].[OrganisationType] ([Id], [Name], [TypeId]) VALUES (22, N'Revisor', 22)
 INSERT [dbo].[OrganisationType] ([Id], [Name], [TypeId]) VALUES (23, N'Ministerie', 23)
-SET IDENTITY_INSERT [dbo].[OrganisationType] OFF
+SET IDENTITY_INSERT [dbo].[OrganisationType] OFF";
 
-SET IDENTITY_INSERT [dbo].[Role] ON 
+        yield return @"SET IDENTITY_INSERT [dbo].[Role] ON 
 INSERT [dbo].[Role] ([Id], [Name]) VALUES (3, N'Beskæftigelsesregion')
 INSERT [dbo].[Role] ([Id], [Name]) VALUES (56, N'BorgerBookingTestAdmin')
 INSERT [dbo].[Role] ([Id], [Name]) VALUES (5, N'CBA')
@@ -82,7 +87,8 @@ INSERT [dbo].[Role] ([Id], [Name]) VALUES (46, N'Skatteoplysninger fra GUL')
 INSERT [dbo].[Role] ([Id], [Name]) VALUES (39, N'Tass opfølgning')
 INSERT [dbo].[Role] ([Id], [Name]) VALUES (41, N'Webservices')
 INSERT [dbo].[Role] ([Id], [Name]) VALUES (48, N'WSRM og WSRM køopsætning')
-SET IDENTITY_INSERT [dbo].[Role] OFF
+SET IDENTITY_INSERT [dbo].[Role] OFF";
+        yield return @"
 SET IDENTITY_INSERT [dbo].[OrganisationTypeRole] ON 
 INSERT [dbo].[OrganisationTypeRole] ([Id], [RoleId], [OrganisationTypeId]) VALUES (33, 12, 2)
 INSERT [dbo].[OrganisationTypeRole] ([Id], [RoleId], [OrganisationTypeId]) VALUES (34, 25, 2)
@@ -152,21 +158,29 @@ INSERT [dbo].[OrganisationTypeRole] ([Id], [RoleId], [OrganisationTypeId]) VALUE
 INSERT [dbo].[OrganisationTypeRole] ([Id], [RoleId], [OrganisationTypeId]) VALUES (109, 52, 22)
 INSERT [dbo].[OrganisationTypeRole] ([Id], [RoleId], [OrganisationTypeId]) VALUES (110, 51, 23)
 INSERT [dbo].[OrganisationTypeRole] ([Id], [RoleId], [OrganisationTypeId]) VALUES (114, 53, 23)
-SET IDENTITY_INSERT [dbo].[OrganisationTypeRole] OFF
+SET IDENTITY_INSERT [dbo].[OrganisationTypeRole] OFF";
+
+        yield return @"
 SET IDENTITY_INSERT [dbo].[Organisation] ON 
 INSERT [dbo].[Organisation] ([Id], [Name]) VALUES (1, N'AMS')
 INSERT [dbo].[Organisation] ([Id], [Name]) VALUES (12, N'Arkham Asylym')
-SET IDENTITY_INSERT [dbo].[Organisation] OFF
+SET IDENTITY_INSERT [dbo].[Organisation] OFF";
+
+        yield return @"
 SET IDENTITY_INSERT [dbo].[Company] ON 
 INSERT [dbo].[Company] ([Id], [Name], [Cvr]) VALUES (1, N'AMS', N'55568510')
 INSERT [dbo].[Company] ([Id], [Name], [Cvr]) VALUES (2, N'AMS', N'29973334')
 INSERT [dbo].[Company] ([Id], [Name], [Cvr]) VALUES (3, N'AMS', N'12345678')
 INSERT [dbo].[Company] ([Id], [Name], [Cvr]) VALUES (14, N'Cyberdyne Systems', N'11223344')
-SET IDENTITY_INSERT [dbo].[Company] OFF
+SET IDENTITY_INSERT [dbo].[Company] OFF";
+
+        yield return @$"
 SET IDENTITY_INSERT [dbo].[User] ON 
 INSERT [dbo].[User] ([Id], [OrganisationId], [CompanyId], [UserName], [SamAccountName], [DisplayName], [Email], [IsDisabled], [CreatedDateTime], [LastModifiedDateTime], [DisabledDateTime], [IsInternal], [NewUserName]) VALUES (9, 1, 2, N'{user}', N'', N'Modernisering funktionscertifikat', N'noreply@star.com', 0, CAST(N'2023-01-12T10:20:47.8933333' AS DateTime2), CAST(N'2023-01-12T10:20:47.8933333' AS DateTime2), NULL, 0, N'{user}')
-SET IDENTITY_INSERT [dbo].[User] OFF
-SET IDENTITY_INSERT [dbo].[UserOrganisationTypeRole] ON 
+SET IDENTITY_INSERT [dbo].[User] OFF";
+
+        yield return @"
+        SET IDENTITY_INSERT [dbo].[UserOrganisationTypeRole] ON 
 INSERT [dbo].[UserOrganisationTypeRole] ([Id], [UserId], [OrganisationTypeRoleId]) VALUES (554, 9, 2)
 INSERT [dbo].[UserOrganisationTypeRole] ([Id], [UserId], [OrganisationTypeRoleId]) VALUES (555, 9, 7)
 INSERT [dbo].[UserOrganisationTypeRole] ([Id], [UserId], [OrganisationTypeRoleId]) VALUES (556, 9, 8)
@@ -235,24 +249,28 @@ INSERT [dbo].[UserOrganisationTypeRole] ([Id], [UserId], [OrganisationTypeRoleId
 INSERT [dbo].[UserOrganisationTypeRole] ([Id], [UserId], [OrganisationTypeRoleId]) VALUES (573, 9, 118)
 INSERT [dbo].[UserOrganisationTypeRole] ([Id], [UserId], [OrganisationTypeRoleId]) VALUES (574, 9, 119)
 INSERT [dbo].[UserOrganisationTypeRole] ([Id], [UserId], [OrganisationTypeRoleId]) VALUES (575, 9, 120)
-SET IDENTITY_INSERT [dbo].[UserOrganisationTypeRole] OFF
-SET IDENTITY_INSERT [dbo].[WebserviceCatalog] ON 
+SET IDENTITY_INSERT [dbo].[UserOrganisationTypeRole] OFF";
+        yield return @"SET IDENTITY_INSERT [dbo].[WebserviceCatalog] ON 
 INSERT [dbo].[WebserviceCatalog] ([WebserviceCatalogId], [WebserviceCatalogName]) VALUES (1, N'DFDG')
-SET IDENTITY_INSERT [dbo].[WebserviceCatalog] OFF
-SET IDENTITY_INSERT [dbo].[Webservice] ON 
+SET IDENTITY_INSERT [dbo].[WebserviceCatalog] OFF";
+        yield return @"SET IDENTITY_INSERT [dbo].[Webservice] ON 
 INSERT [dbo].[Webservice] ([WebserviceId], [WebserviceCatalogId], [WebserviceName]) VALUES (1, 1, N'TaxService')
-SET IDENTITY_INSERT [dbo].[Webservice] OFF
-SET IDENTITY_INSERT [dbo].[WebserviceMethod] ON 
+SET IDENTITY_INSERT [dbo].[Webservice] OFF";
+        yield return @"SET IDENTITY_INSERT [dbo].[WebserviceMethod] ON 
 INSERT [dbo].[WebserviceMethod] ([WebserviceMethodId], [WebserviceId], [WebserviceMethodName]) VALUES (1, 1, N'GetPersonAnnualTaxStatements')
-SET IDENTITY_INSERT [dbo].[WebserviceMethod] OFF
-SET IDENTITY_INSERT [dbo].[UserWebservice] ON 
-INSERT [dbo].[UserWebservice] ([UserWebserviceId], [UserId], [WebserviceId], [WebserviceMethodId], [DenyAccess], [CreatedDateTime], [UpdatedDateTime], [ActiveOrganisationTypeIdentifier], [ActiveOrganisationCode], [UserFullName], [RequestUserTypeIdentifier], [UserIdentifier], [UserEmail], [UserOrganisationTypeIdentifier], [UserOrganisationCode], [RegistrationDateTime], [WebserviceCatalogId]) VALUES (9, 9, NULL, NULL, 0, CAST(N'2023-01-12T10:20:47.9066667' AS DateTime2), CAST(N'2023-01-12T10:20:47.9066667' AS DateTime2), 5, N'100', N'Visma - Thomas Ingwersen', 1, N'{user}', N'noreply@star.com', 5, N'100', CAST(N'2023-01-12T10:20:47.9066667' AS DateTime2), NULL)
-SET IDENTITY_INSERT [dbo].[UserWebservice] OFF
-INSERT [dbo].[tblActiveOrganisation] ([UserName], [OrganisationType], [OrganisationCode]) VALUES (N'{user}', N'STAR', N'-1')
-INSERT [dbo].[tblLogons] ([rid], [cvr], [lastlogon], [ticket]) VALUES (N'{user}', N'29973334', CAST(N'2017-06-29T16:31:56.923' AS DateTime), N'12AC906CEB9FD7BCDFA4F5F6B65EB3DF8DD9EF722FF3A430BE50FA57BCA73D825CEBF2F373B24F72539B158E9F14B741')
-INSERT [dbo].[tblPrimaryOrganisation] ([UserName], [PrimaryOrganisationType], [PrimaryOrganisationCode]) VALUES (N'{user}', N'STAR', N'-1')
-INSERT [dbo].[tblProfileDataDatetime] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'lastlogon', CAST(N'2023-02-14T17:07:52.760' AS DateTime))
-INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'nykomnr', 230)
+SET IDENTITY_INSERT [dbo].[WebserviceMethod] OFF";
+        yield return @$"SET IDENTITY_INSERT [dbo].[UserWebservice] ON 
+INSERT [dbo].[UserWebservice] ([UserWebserviceId], [UserId], [WebserviceId], [WebserviceMethodId], [DenyAccess], [CreatedDateTime], [UpdatedDateTime], [ActiveOrganisationTypeIdentifier], [ActiveOrganisationCode], [UserFullName], [RequestUserTypeIdentifier], [UserIdentifier], [UserEmail], [UserOrganisationTypeIdentifier], [UserOrganisationCode], [RegistrationDateTime], [WebserviceCatalogId]) VALUES (9, 9, NULL, NULL, 0, CAST(N'2023-01-12T10:20:47.9066667' AS DateTime2), CAST(N'2023-01-12T10:20:47.9066667' AS DateTime2), 5, N'100', N'TværgåendeTest - Demo', 1, N'{user}', N'noreply@star.com', 5, N'100', CAST(N'2023-01-12T10:20:47.9066667' AS DateTime2), NULL)
+SET IDENTITY_INSERT [dbo].[UserWebservice] OFF";
+        yield return
+            @$"INSERT [dbo].[tblActiveOrganisation] ([UserName], [OrganisationType], [OrganisationCode]) VALUES (N'{user}', N'STAR', N'-1')";
+        yield return
+            @$"INSERT [dbo].[tblLogons] ([rid], [cvr], [lastlogon], [ticket]) VALUES (N'{user}', N'29973334', CAST(N'2017-06-29T16:31:56.923' AS DateTime), N'12AC906CEB9FD7BCDFA4F5F6B65EB3DF8DD9EF722FF3A430BE50FA57BCA73D825CEBF2F373B24F72539B158E9F14B741')";
+        yield return
+            @$"INSERT [dbo].[tblPrimaryOrganisation] ([UserName], [PrimaryOrganisationType], [PrimaryOrganisationCode]) VALUES (N'{user}', N'STAR', N'-1')";
+        yield return
+            @$"INSERT [dbo].[tblProfileDataDatetime] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'lastlogon', CAST(N'2023-02-14T17:07:52.760' AS DateTime))";
+        yield return @$"INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'nykomnr', 230)
 INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'nykomnr', 175)
 INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'nykomnr', 741)
 INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'nykomnr', 740)
@@ -795,9 +813,10 @@ INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VAL
 INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'nykomnr', 707)
 INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'star', 5)
 INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'star', 1)
+INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'star', 2)
 INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'star', 17)
-INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'star', 16)
-INSERT [dbo].[tblUserLogins] ([UserName], [LoginDate], [IPaddress], [ActiveOrganisationType], [ActiveOrganisationCode], [Target]) VALUES (N'{user}', CAST(N'2023-02-14T16:48:54.217' AS DateTime), N'::1', N'5', N'1', N'Portal')
+INSERT [dbo].[tblProfileDataInt] ([UserName], [ProfileName], [ProfileValue]) VALUES (N'{user}', N'star', 16)";
+        yield return @$"INSERT [dbo].[tblUserLogins] ([UserName], [LoginDate], [IPaddress], [ActiveOrganisationType], [ActiveOrganisationCode], [Target]) VALUES (N'{user}', CAST(N'2023-02-14T16:48:54.217' AS DateTime), N'::1', N'5', N'1', N'Portal')
 INSERT [dbo].[tblUserLogins] ([UserName], [LoginDate], [IPaddress], [ActiveOrganisationType], [ActiveOrganisationCode], [Target]) VALUES (N'{user}', CAST(N'2023-02-14T16:50:00.110' AS DateTime), N'::1', N'5', N'1', N'Portal')
 INSERT [dbo].[tblUserLogins] ([UserName], [LoginDate], [IPaddress], [ActiveOrganisationType], [ActiveOrganisationCode], [Target]) VALUES (N'{user}', CAST(N'2023-02-14T16:50:58.353' AS DateTime), N'::1', N'5', N'1', N'Portal')
 INSERT [dbo].[tblUserLogins] ([UserName], [LoginDate], [IPaddress], [ActiveOrganisationType], [ActiveOrganisationCode], [Target]) VALUES (N'{user}', CAST(N'2023-02-14T16:51:58.300' AS DateTime), N'::1', N'5', N'1', N'Portal')

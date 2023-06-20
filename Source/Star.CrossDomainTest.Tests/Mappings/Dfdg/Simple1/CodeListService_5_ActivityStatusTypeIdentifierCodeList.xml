@@ -1,0 +1,70 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <ActivityStatusTypeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Planlagt</Name>
+        <Description xmlns="">Planlagt</Description>
+        <StartDate xmlns="">2008-07-10T00:00:00</StartDate>
+        <EndDate xmlns="">2019-12-06T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">2</Identifier>
+        <Name xmlns="">Optaget</Name>
+        <Description xmlns="">Optaget (Kun for kurser)</Description>
+        <StartDate xmlns="">2008-07-10T00:00:00</StartDate>
+        <EndDate xmlns="">2019-12-06T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">Annulleret</Name>
+        <Description xmlns="">Annulleret</Description>
+        <StartDate xmlns="">2008-07-10T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">4</Identifier>
+        <Name xmlns="">Afbrudt</Name>
+        <Description xmlns="">Afbrudt</Description>
+        <StartDate xmlns="">2008-07-10T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5</Identifier>
+        <Name xmlns="">Gennemført</Name>
+        <Description xmlns="">Gennemført(Kun for kurser)</Description>
+        <StartDate xmlns="">2008-07-10T00:00:00</StartDate>
+        <EndDate xmlns="">2019-12-06T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">6</Identifier>
+        <Name xmlns="">Henvist</Name>
+        <Description xmlns="">Henvist (Kun for virksomhedsrettede tilbud)</Description>
+        <StartDate xmlns="">2008-07-10T00:00:00</StartDate>
+        <EndDate xmlns="">2019-12-06T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">7</Identifier>
+        <Name xmlns="">Ansat</Name>
+        <Description xmlns="">Ansat (Kun for virksomhedsrettede tilbud)</Description>
+        <StartDate xmlns="">2008-07-10T00:00:00</StartDate>
+        <EndDate xmlns="">2019-12-06T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">8</Identifier>
+        <Name xmlns="">Afsluttet</Name>
+        <Description xmlns="">Afsluttet</Description>
+        <StartDate xmlns="">2008-07-10T00:00:00</StartDate>
+        <EndDate xmlns="">2019-12-06T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">9</Identifier>
+        <Name xmlns="">Aftalt</Name>
+        <Description xmlns="">Oprettet og aftalt med borger</Description>
+        <StartDate xmlns="">2008-07-10T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </ActivityStatusTypeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

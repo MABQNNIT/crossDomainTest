@@ -7,5 +7,5 @@ public class DawaMockServerEndpoint : CustomMockServerEndpointBase
     }
 
     public override string ScriptFolder => "Dawa";
-    public string GetEndpoint(string dockerEndpoint) => new($"{dockerEndpoint}postnumre?landpostnumre");
+    public string GetEndpoint(string dockerEndpoint) => new($"{dockerEndpoint}/postnumre?landpostnumre");
 }

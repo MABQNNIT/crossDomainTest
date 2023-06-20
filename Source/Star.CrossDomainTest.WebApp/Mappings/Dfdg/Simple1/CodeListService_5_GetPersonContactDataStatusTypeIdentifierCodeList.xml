@@ -1,0 +1,42 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetPersonContactDataStatusTypeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Oprindeligt ikke verificeret</Name>
+        <Description xmlns="">Oprindelig mobil tlf.nr. eller e-mail der endnu ikke er verificeret. Lovligt at anvende, DFDG/huskeservice sender.</Description>
+        <StartDate xmlns="">2000-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">2</Identifier>
+        <Name xmlns="">Ikke verificeret til huskeservice</Name>
+        <Description xmlns="">Mobil tlf. nr. eller e-mail der endnu ikke er verificeret til anvendelse af huskeservice. Lovligt at anvende, men DFDG/huskeservice sender ikke.</Description>
+        <StartDate xmlns="">2000-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">3</Identifier>
+        <Name xmlns="">Verificeret af borger</Name>
+        <Description xmlns="">Mobil tlf.nr. eller e-mail der er verificeret af borger selv. Lovligt at anvende, DFDG/huskeservice sender.</Description>
+        <StartDate xmlns="">2000-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">4</Identifier>
+        <Name xmlns="">Oprettet af sagsbehandler</Name>
+        <Description xmlns="">Mobil tlf.nr. eller e-mail der er oprettet af sagsbehandler på vegne af borger. Lovligt at anvende, DFDG/huskeservice sender.</Description>
+        <StartDate xmlns="">2000-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">5</Identifier>
+        <Name xmlns="">Ugyldigt</Name>
+        <Description xmlns="">Mobil tlf.nr. eller e-mail der er ugyldigt og lukket da det er konstateret fejlbehæftet. Ulovligt at anvende, DFDG/huskeservice sender ikke.</Description>
+        <StartDate xmlns="">2000-04-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </GetPersonContactDataStatusTypeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

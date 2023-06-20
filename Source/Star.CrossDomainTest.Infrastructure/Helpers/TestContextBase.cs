@@ -1,5 +1,6 @@
 ﻿using DotNet.Testcontainers.Containers;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Cqs.BatchJob;
@@ -7,7 +8,6 @@ using Star.Foundation.Framework.Security;
 using System;
 using System.Linq;
 using System.Threading.Tasks;
-using Microsoft.Extensions.Logging;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 

@@ -12,4 +12,6 @@ public sealed class WebApiContainer : DockerContainer
     {
         _configuration = configuration;
     }
+
+    public string ToDockerHttpsEndpoint() => $"https://{_configuration.Name}:443/";
 }

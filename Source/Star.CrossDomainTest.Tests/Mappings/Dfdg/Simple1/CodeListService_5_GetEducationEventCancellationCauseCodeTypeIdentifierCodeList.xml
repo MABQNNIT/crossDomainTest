@@ -1,0 +1,224 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header />
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <GetEducationEventCancellationCauseCodeTypeIdentifierCodeListResponse xmlns="http://service.bm.dk/services/5/CodeList/2015/11/27/">
+      <CodeListItem>
+        <Identifier xmlns="">1</Identifier>
+        <Name xmlns="">Ukendt / ikke oplyst</Name>
+        <Description xmlns="">Årsagen er ikke kendt</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">6</Identifier>
+        <Name xmlns="">Fravær</Name>
+        <Description xmlns="">Fravær</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">9</Identifier>
+        <Name xmlns="">P.g.a sygdom</Name>
+        <Description xmlns="">sygdom</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">20</Identifier>
+        <Name xmlns="">Uddannelsen ikke påbegyndt</Name>
+        <Description xmlns="">Uddannelsen ikke påbegyndt</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">21</Identifier>
+        <Name xmlns="">Ændret uddannelse</Name>
+        <Description xmlns="">Ændret uddannelse</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">22</Identifier>
+        <Name xmlns="">Skiftet skole</Name>
+        <Description xmlns="">Skiftet skole</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">23</Identifier>
+        <Name xmlns="">Skiftet skole og ændret uddannelse</Name>
+        <Description xmlns="">Skiftet skole og ændret uddannelse</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">24</Identifier>
+        <Name xmlns="">Faglige krav</Name>
+        <Description xmlns="">Faglige krav</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">25</Identifier>
+        <Name xmlns="">Andet</Name>
+        <Description xmlns="">Andet</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">26</Identifier>
+        <Name xmlns="">Ukendt</Name>
+        <Description xmlns="">Ukendt</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">27</Identifier>
+        <Name xmlns="">Uddannelsesaftale ophævet</Name>
+        <Description xmlns="">Uddannelsesaftale ophævet</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">28</Identifier>
+        <Name xmlns="">Død</Name>
+        <Description xmlns="">Død</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">29</Identifier>
+        <Name xmlns="">Ikke praktikpladssøgende</Name>
+        <Description xmlns="">Ikke praktikpladssøgende</Description>
+        <StartDate xmlns="">2014-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2017-06-19T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">30</Identifier>
+        <Name xmlns="">Gennemført GF2 - fortsætter ej</Name>
+        <Description xmlns="">Gennemført GF2 - fortsætter ej</Description>
+        <StartDate xmlns="">2016-01-11T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">31</Identifier>
+        <Name xmlns="">Ikke bestået afsluttende eksamen</Name>
+        <Description xmlns="">Den unge har ikke bestået den afsluttende eksamen</Description>
+        <StartDate xmlns="">2017-01-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">32</Identifier>
+        <Name xmlns="">Fuldført afsøgningsforløb, fortsætter ej FGU</Name>
+        <Description xmlns="">Den unge fortsætter ikke på FGU basisniveau, men har fuldført afsøgningsforløbet</Description>
+        <StartDate xmlns="">2019-06-01T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">101</Identifier>
+        <Name xmlns="">Ej mødt/adgangskrav ej opfyldt/ansøgning trukket</Name>
+        <Description xmlns="">Ej mødt/adgangskrav ej opfyldt/ansøgning trukket</Description>
+        <StartDate xmlns="">2021-12-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">102</Identifier>
+        <Name xmlns="">Faglige krav</Name>
+        <Description xmlns="">Faglige krav</Description>
+        <StartDate xmlns="">2021-12-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">103</Identifier>
+        <Name xmlns="">Private årsager</Name>
+        <Description xmlns="">Private årsager</Description>
+        <StartDate xmlns="">2021-12-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">104</Identifier>
+        <Name xmlns="">Ikke bestået prøve/eksamen</Name>
+        <Description xmlns="">Ikke bestået prøve/eksamen</Description>
+        <StartDate xmlns="">2021-12-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">105</Identifier>
+        <Name xmlns="">Bortvist</Name>
+        <Description xmlns="">Bortvist</Description>
+        <StartDate xmlns="">2021-12-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">106</Identifier>
+        <Name xmlns="">Eleven kan ikke kontaktes</Name>
+        <Description xmlns="">Eleven kan ikke kontaktes</Description>
+        <StartDate xmlns="">2021-12-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">107</Identifier>
+        <Name xmlns="">Uddannelsesskift</Name>
+        <Description xmlns="">Uddannelsesskift</Description>
+        <StartDate xmlns="">2021-12-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">108</Identifier>
+        <Name xmlns="">Uddannelse fortsættes på anden institution</Name>
+        <Description xmlns="">Uddannelse fortsættes på anden institution</Description>
+        <StartDate xmlns="">2021-12-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">109</Identifier>
+        <Name xmlns="">Fuldført GF1 eller GF+</Name>
+        <Description xmlns="">Fuldført GF1 eller GF+</Description>
+        <StartDate xmlns="">2021-12-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">110</Identifier>
+        <Name xmlns="">Fuldført GF2 eller studiekompetencegivende forløb - fortsætter ej</Name>
+        <Description xmlns="">Fuldført GF2 eller studiekompetencegivende forløb - fortsætter ej</Description>
+        <StartDate xmlns="">2021-12-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">111</Identifier>
+        <Name xmlns="">Afbrudt udvekslingsstudent</Name>
+        <Description xmlns="">Afbrudt udvekslingsstudent</Description>
+        <StartDate xmlns="">2021-12-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">112</Identifier>
+        <Name xmlns="">Orlov</Name>
+        <Description xmlns="">Orlov</Description>
+        <StartDate xmlns="">2021-12-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">113</Identifier>
+        <Name xmlns="">Fuldført</Name>
+        <Description xmlns="">Fuldført</Description>
+        <StartDate xmlns="">2021-12-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">114</Identifier>
+        <Name xmlns="">Elev afgået ved døden</Name>
+        <Description xmlns="">Elev afgået ved døden</Description>
+        <StartDate xmlns="">2021-12-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+      <CodeListItem>
+        <Identifier xmlns="">115</Identifier>
+        <Name xmlns="">Læreforhold ophørt</Name>
+        <Description xmlns="">Læreforhold ophørt</Description>
+        <StartDate xmlns="">2021-12-07T00:00:00</StartDate>
+        <EndDate xmlns="">2100-07-01T00:00:00</EndDate>
+      </CodeListItem>
+    </GetEducationEventCancellationCauseCodeTypeIdentifierCodeListResponse>
+  </s:Body>
+</s:Envelope>

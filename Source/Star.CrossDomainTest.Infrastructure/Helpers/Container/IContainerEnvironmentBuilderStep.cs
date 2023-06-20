@@ -18,8 +18,13 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithAuthAccessDb();
     IContainerEnvironmentBuilderStep WithAuthAccess();
     IContainerEnvironmentBuilderStep WithApiGateway();
+    IContainerEnvironmentBuilderStep WithLss();
+    IContainerEnvironmentBuilderStep WithLssForSit();
     IContainerEnvironmentBuilderStep WithMockServerWebHook(string scriptSubFolder);
     IContainerEnvironmentBuilderStep WithMockServerDawa(string scriptSubFolder);
+    IContainerEnvironmentBuilderStep WithMockServerDfdg(string scriptSubFolder);
+    IContainerEnvironmentBuilderStep WithMockServerJobnet(string scriptSubFolder);
+    IContainerEnvironmentBuilderStep WithMockServerLegacy(string scriptSubFolder);
     IContainerEnvironmentBuilderStep WithMockServerAnkiroSearch(string scriptSubFolder);
     IContainerEnvironmentBuilderStep WithMockServerAnkiroManagement(string scriptSubFolder);
     IContainerEnvironmentBuilder Build();

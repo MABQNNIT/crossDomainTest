@@ -14,8 +14,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
         BeskedtypeV1Facade.CreateBeskedtypeRequestDtoWrapper GetDefaultDataForCreateBeskedtypeInBeskedtypeV1Facade();
         BeskedtypeV1Facade.CreateDistributionsstrategiRequestDtoWrapper GetDefaultDataForCreateDistributionsstrategiInBeskedtypeV1Facade();
         BeskedtypeV1Facade.CreateTilladtAbonnementRequestDtoWrapper GetDefaultDataForCreateTilladtAbonnementInBeskedtypeV1Facade();
+        BeskedtypeV1Facade.CreateTilladtSystemAbonnementRequestDtoWrapper GetDefaultDataForCreateTilladtSystemAbonnementInBeskedtypeV1Facade();
         BeskedtypeV1Facade.DeleteDistributionsstrategiRequestDtoWrapper GetDefaultDataForDeleteDistributionsstrategiInBeskedtypeV1Facade();
         BeskedtypeV1Facade.DeleteTilladtAbonnementRequestDtoWrapper GetDefaultDataForDeleteTilladtAbonnementInBeskedtypeV1Facade();
+        BeskedtypeV1Facade.DeleteTilladtSystemAbonnementRequestDtoWrapper GetDefaultDataForDeleteTilladtSystemAbonnementInBeskedtypeV1Facade();
         BeskedtypeV1Facade.UpdateBeskedtypeRequestDtoWrapper GetDefaultDataForUpdateBeskedtypeInBeskedtypeV1Facade();
         MessageV1Facade.GetAfsendteBeskederRequestDtoWrapper GetDefaultDataForGetMessageDistributionInMessageV1Facade();
     }

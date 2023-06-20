@@ -25,7 +25,7 @@ namespace Star.CrossDomainTest.CodeGenerator
                 string catalogName = ResolveCatalogName(assembly);
                 string clientApiNamespace = ResolveClientApiNamespace(assembly);
 
-                IEnumerable<Service> services = ServiceExtractor.ExtractServices(assembly).ToList();
+                var services = ServiceExtractor.ExtractServices(assembly).ToList();
                 IEnumerable<GeneratedCode> code = CodeGeneration.CodeGenerator.Generate(catalogName, clientApiNamespace, services).ToList();
 
                 CodeWriter.WriteCode(outputPath, code);

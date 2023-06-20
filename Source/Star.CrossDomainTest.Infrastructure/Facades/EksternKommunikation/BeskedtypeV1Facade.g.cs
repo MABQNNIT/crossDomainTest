@@ -115,6 +115,37 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
              }
         }
 
+        public async Task CreateTilladtSystemAbonnement(CreateTilladtSystemAbonnementRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.CreateTilladtSystemAbonnementAsync(activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task CreateTilladtSystemAbonnement(Action<CreateTilladtSystemAbonnementRequestDtoWrapper>? action = null)
+        {
+            CreateTilladtSystemAbonnementRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateTilladtSystemAbonnementInBeskedtypeV1Facade();
+            action?.Invoke(input);
+            CreateTilladtSystemAbonnementRequestDto body = input.Build();
+
+            await CreateTilladtSystemAbonnement(body);
+        }
+
+        public class CreateTilladtSystemAbonnementRequestDtoWrapper
+        {
+             public int BeskedtypeId { get; set; }
+             public OrganisationTypeCodeList OrganisationType { get; set; }
+             public string OrganisationKode { get; set; }
+             public Guid SystemIdentifier { get; set; }
+
+             public CreateTilladtSystemAbonnementRequestDto Build()
+             {
+                 return new CreateTilladtSystemAbonnementRequestDto(BeskedtypeId, OrganisationKode, OrganisationType, SystemIdentifier);
+             }
+        }
+
         public async Task DeleteDistributionsstrategi(DeleteDistributionsstrategiRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -173,6 +204,37 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
              }
         }
 
+        public async Task DeleteTilladtSystemAbonnement(DeleteTilladtSystemAbonnementRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.DeleteTilladtSystemAbonnementAsync(activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task DeleteTilladtSystemAbonnement(Action<DeleteTilladtSystemAbonnementRequestDtoWrapper>? action = null)
+        {
+            DeleteTilladtSystemAbonnementRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForDeleteTilladtSystemAbonnementInBeskedtypeV1Facade();
+            action?.Invoke(input);
+            DeleteTilladtSystemAbonnementRequestDto body = input.Build();
+
+            await DeleteTilladtSystemAbonnement(body);
+        }
+
+        public class DeleteTilladtSystemAbonnementRequestDtoWrapper
+        {
+             public int BeskedtypeId { get; set; }
+             public OrganisationTypeCodeList OrganisationType { get; set; }
+             public string OrganisationKode { get; set; }
+             public Guid SystemIdentifier { get; set; }
+
+             public DeleteTilladtSystemAbonnementRequestDto Build()
+             {
+                 return new DeleteTilladtSystemAbonnementRequestDto(BeskedtypeId, OrganisationKode, OrganisationType, SystemIdentifier);
+             }
+        }
+
         public async Task<GetBeskedtypeResponseDto> GetBeskedtyper()
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -195,6 +257,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetTilladteAbonnementerAsync(activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetTilladtSystemAbonnementResponseDto> GetTilladteSystemAbonnementer()
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetTilladteSystemAbonnementerAsync(activeOrganisation, requestUserMetadata));
         }
 
         public async Task UpdateBeskedtype(int beskedtypeId, UpdateBeskedtypeRequestDto body)

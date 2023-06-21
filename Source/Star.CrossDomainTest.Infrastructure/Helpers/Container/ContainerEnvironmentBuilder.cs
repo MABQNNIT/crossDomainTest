@@ -129,7 +129,7 @@ internal class ContainerEnvironmentBuilder
 
         JobSearch = JobSearch with
         {
-            Database = WithDatabase("starplatform.azurecr.io/jobsearch-db:6", "JobSearch", GetNameSeed("jobsearch-db.star.localhost"), credentialSet)
+            Database = WithDatabase("starplatform.azurecr.io/jobsearch-db:9", "JobSearch", GetNameSeed("jobsearch-db.star.localhost"), credentialSet)
         };
         return this;
     }

@@ -51,7 +51,7 @@ internal class ContainerEnvironmentBuilder
     private const bool IsLocalHost = false;
     private const bool DoCleanUp = true;
 
-    //below fields are static to ensure that portnumbers are calculated across all parallel running tests (==> no port collision)
+    //below fields are static to ensure that port numbers are calculated across all parallel running tests (==> no port collision)
     private static int _wireMockPortCounter = 6000;
     private static int _sqlPortCounter = 1434;
     private static int _webApiPortCounter = 5010;
@@ -73,34 +73,34 @@ internal class ContainerEnvironmentBuilder
 
     public async ValueTask DisposeAsync()
     {
-	    if (_disposed)
-	    {
-		    return;
-	    }
+        if (_disposed)
+        {
+            return;
+        }
 
-	    foreach (IContainer container in _containers)
-	    {
-		    await container.DisposeAsync();
-	    }
+        foreach (IContainer container in _containers)
+        {
+            await container.DisposeAsync();
+        }
 
-	    if (_networkCreated)
-	    {
-		    await _network.DeleteAsync().ConfigureAwait(false);
-	    }
-	    await _network.DisposeAsync().ConfigureAwait(false);
+        if (_networkCreated)
+        {
+            await _network.DeleteAsync().ConfigureAwait(false);
+        }
+        await _network.DisposeAsync().ConfigureAwait(false);
 
-	    if (_sslTrustStoreCreated)
-	    {
-		    await _sslTrustStore.DeleteAsync();
-	    }
-	    await _sslTrustStore.DisposeAsync();
+        if (_sslTrustStoreCreated)
+        {
+            await _sslTrustStore.DeleteAsync();
+        }
+        await _sslTrustStore.DisposeAsync();
 
-	    _disposed = true;
+        _disposed = true;
     }
 
     public IContainerEnvironmentBuilderStep WithProfileData()
     {
-        ProfileDataDbContainer = WithDatabase("starplatform.azurecr.io/profiledata-db:2", "ProfileData", GetNameSeed("profiledata-db.star.localhost"));
+        ProfileDataDbContainer = WithDatabase("starplatform.azurecr.io/profiledata-db:2", "ProfileData", GetNameSeed("profiledata-db.star.localhost"), MsSqlBuilder.DefaultCredentials);
         return this;
     }
 
@@ -122,9 +122,14 @@ internal class ContainerEnvironmentBuilder
     #region JobSearch
     public IContainerEnvironmentBuilderStep WithJobSearchDb()
     {
+        UsernamePasswordSet credentialSet = new(
+            AppCredential: new("JobSearch_user", "JobSearch_user123@"),
+            DeployCredentials: new("JobSearch_Deploy", "JobSearch_Deploy123@"),
+            BatchjobCredentials: new("Jobsearch_Batch", "Jobsearch_Batch123@")); //This user is likely not used in prod
+
         JobSearch = JobSearch with
         {
-            Database = WithDatabase("starplatform.azurecr.io/jobsearch-db:4", "JobSearch", GetNameSeed("jobsearch-db.star.localhost"), "JobSearch_user", "q$a7%rUw6fqy")
+            Database = WithDatabase("starplatform.azurecr.io/jobsearch-db:6", "JobSearch", GetNameSeed("jobsearch-db.star.localhost"), credentialSet)
         };
         return this;
     }
@@ -140,8 +145,8 @@ internal class ContainerEnvironmentBuilder
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch.Database!))
-            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileDataDbContainer!))
+            .WithEnvironment("JobSearchUserConnectionString", JobSearch.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
             .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", Dawa?.Endpoint.GetEndpoint(Dawa.ToDockerHttpEndpoint()))
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress", AnkiroManagement?.Endpoint.GetEndpoint(AnkiroManagement.ToDockerHttpEndpoint()))
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress", AnkiroSearch?.Endpoint.GetEndpoint(AnkiroSearch.ToDockerHttpEndpoint()))
@@ -171,7 +176,7 @@ internal class ContainerEnvironmentBuilder
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", Constants.GetConnectionString(IsLocalHost, JobSearch!.Database!))
+            .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", JobSearch!.Database!.GetConnectionString(IsLocalHost))
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
             .DependsOn(_initContainer)
             .DependsOn(JobSearch.Database)
@@ -191,9 +196,10 @@ internal class ContainerEnvironmentBuilder
     #region EksternKommunikation
     public IContainerEnvironmentBuilderStep WithEksternKommunikationDb()
     {
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.DefaultCredentials.AppCredential, DeployCredentials: MsSqlBuilder.DefaultCredentials.AppCredential); //deploy credentials are the same ad app cred. for now.
         EksternKommunikation = EksternKommunikation with
         {
-            Database = WithDatabase("starplatform.azurecr.io/eksternkommunikation-db:22", "EksternKommunikation", GetNameSeed("eksternkommunikation-db.star.localhost"))
+            Database = WithDatabase("starplatform.azurecr.io/eksternkommunikation-db:22", "EksternKommunikation", GetNameSeed("eksternkommunikation-db.star.localhost"), credentialSet)
         };
         return this;
     }
@@ -207,8 +213,8 @@ internal class ContainerEnvironmentBuilder
             .WithName(GetNameSeed("eksternkommunikation-webapi.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .WithEnvironment("UserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation.Database!))
-            .WithEnvironment("ConnectionStrings__ProfileData", Constants.GetConnectionString(IsLocalHost, ProfileDataDbContainer!))
+            .WithEnvironment("UserConnectionString", EksternKommunikation.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -234,7 +240,7 @@ internal class ContainerEnvironmentBuilder
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__UserConnectionString", Constants.GetConnectionString(IsLocalHost, EksternKommunikation!.Database!))
+            .WithEnvironment("ConnectionStrings__UserConnectionString", EksternKommunikation!.Database!.GetConnectionString(IsLocalHost))
             .DependsOn(EksternKommunikation.Database)
             .DependsOn(RabbitMqContainer)
             .Build();
@@ -258,8 +264,8 @@ internal class ContainerEnvironmentBuilder
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("BiStaging", Constants.GetConnectionString(IsLocalHost, EksterneData.Database!))
-            .WithEnvironment("ConnectionStrings__BiStaging", Constants.GetConnectionString(IsLocalHost, EksterneData.Database!))
+            .WithEnvironment("BiStaging", EksterneData.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__BiStaging", EksterneData.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("CorrelationId", correlationId.ToString())
             .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJob.Name)
             .DependsOn(EksterneData.Database)
@@ -277,7 +283,7 @@ internal class ContainerEnvironmentBuilder
     {
         EksterneData = EksterneData with
         {
-            Database = WithDatabase($"starplatform.azurecr.io/staging_dwh-db:{EksterneData.ImageVersion}", "Staging_DWH", GetNameSeed("staging_dwh-db.star.localhost"))
+            Database = WithDatabase($"starplatform.azurecr.io/staging_dwh-db:{EksterneData.ImageVersion}", "Staging_DWH", GetNameSeed("staging_dwh-db.star.localhost"), MsSqlBuilder.DefaultCredentials)
         };
         return this;
     }
@@ -288,7 +294,7 @@ internal class ContainerEnvironmentBuilder
     {
         Taxonomy = Taxonomy with
         {
-            Database = WithDatabase("starplatform.azurecr.io/taxonomy-db:1.0.0", "Taxonomy", GetNameSeed("taxonomy-db.star.localhost"))
+            Database = WithDatabase("starplatform.azurecr.io/taxonomy-db:1.0.0", "Taxonomy", GetNameSeed("taxonomy-db.star.localhost"), MsSqlBuilder.DefaultCredentials)
         };
         return this;
     }
@@ -303,7 +309,7 @@ internal class ContainerEnvironmentBuilder
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__TaxonomyUserConnectionString", Constants.GetConnectionString(IsLocalHost, Taxonomy.Database!))
+            .WithEnvironment("ConnectionStrings__TaxonomyUserConnectionString", Taxonomy.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("AppSettings__ConceptUriNameSpace", "http://data.star.dk/esco-star/occupation/")
             .WithEnvironment("IdentityServer__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
             //.WithEnvironment("IdentityServer__ValidIssuer", "https://identityserverfrontend.star.localhost/auth")
@@ -335,7 +341,7 @@ internal class ContainerEnvironmentBuilder
         string pwd = "yourStrong(!)Password";
         IdentityServer = IdentityServer with
         {
-            Database = WithDatabase("starplatform.azurecr.io/mssql/server:2017-CU31-ubuntu-18.04", "IdentityServer", GetNameSeed("identity-server-db.star.localhost"), "sa", pwd, 
+            Database = WithDatabase("starplatform.azurecr.io/mssql/server:2017-CU31-ubuntu-18.04", "IdentityServer", GetNameSeed("identity-server-db.star.localhost"), new UsernamePasswordSet(new UsernamePassword("sa", pwd)),
                 x => x.WithEnvironment("MSSQL_SA_PASSWORD", pwd).WithEnvironment("ACCEPT_EULA", "Y"))
         };
         return this;
@@ -351,7 +357,7 @@ internal class ContainerEnvironmentBuilder
             .WithName(GetNameSeed(IdentityServer.BaseName()))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .WithEnvironment("ConnectionString", Constants.GetConnectionString(IsLocalHost, IdentityServer.Database!))
+            .WithEnvironment("ConnectionString", IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .AddLogConfiguration("identityserverbackend")
             //.WithEnvironment("IdentityServerClientSettings__RedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signin-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
             //.WithEnvironment("IdentityServerClientSettings__PostLogoutRedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signout-callback-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
@@ -406,7 +412,8 @@ internal class ContainerEnvironmentBuilder
         _containers.Add(apiGateway);
         return this;
     }
-    private MsSqlContainer WithDatabase(string imageName, string databaseName, string containerName, string userName = MsSqlBuilder.DefaultUsername, string password = MsSqlBuilder.DefaultPassword, Func<MsSqlBuilder, MsSqlBuilder>? func = null)
+
+    private MsSqlContainer WithDatabase(string imageName, string databaseName, string containerName, UsernamePasswordSet credentialSet, Func<MsSqlBuilder, MsSqlBuilder>? func = null)
     {
         int port = _sqlPortCounter;
         Increment(ref _sqlPortCounter, MethodBase.GetCurrentMethod()!.Name);
@@ -417,12 +424,11 @@ internal class ContainerEnvironmentBuilder
             .WithName(containerName) //both WithName and WithContainerName are required as we need to know the container name while the container is not running too.
             .WithContainerName(containerName)
             .WithExternalPort(port)
-            .WithUserName(userName)
-            .WithPassword(password)
+            .WithCredentials(credentialSet)
             .WithCleanUp(DoCleanUp)
             .WithPortBinding(port, 1433)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MsSqlBuilder.WaitUntil(userName, password)))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MsSqlBuilder.WaitUntil(credentialSet.AppCredential)))
             .DependsOn(_initContainer);
 
         if (func is not null)

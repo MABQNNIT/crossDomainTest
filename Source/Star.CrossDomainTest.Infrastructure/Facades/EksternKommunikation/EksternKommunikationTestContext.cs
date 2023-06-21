@@ -12,7 +12,7 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
     private readonly ISubscriptionBuilder _subscriptionBuilder;
     protected sealed override string GetConnectionString()
     {
-        return Constants.GetConnectionString(true, ContainerEnvironmentBuilder.EksternKommunikation!.Database!);
+        return ContainerEnvironmentBuilder.EksternKommunikation!.Database!.GetConnectionString(true);
     }
 
     protected override IContainer? EventReceiverContainer => ContainerEnvironmentBuilder.EksternKommunikation.EventReceiver;

@@ -21,7 +21,7 @@ internal class WebserviceBeskederTest
     //[TestCaseNumber(48057)]
     public async Task ReceivedEvent_UnemploymentFundSubscription_ExpectMessages()
     {
-	    IContainerEnvironmentBuilder environment = GetEnvironment();
+        IContainerEnvironmentBuilder environment = GetEnvironment();
 
         TestPersonBuilder builder = TestPersonBuilder
             .Create(environment)
@@ -78,7 +78,7 @@ internal class WebserviceBeskederTest
             var createRequest2 = new CreateTilladtAbonnementRequestDto(1, OrganisationTypeCodeList.JobCenter);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtAbonnement(createRequest2));
 
-            var createRequest3 = new CreateTilladtSystemAbonnementRequestDto(1, jobcenterId.ToString(), OrganisationTypeCodeList.JobCenter, systemIdentifier);
+            var createRequest3 = new CreateTilladtSystemAbonnementRequestDto(1, jobcenterId, OrganisationTypeCodeList.JobCenter, systemIdentifier);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequest3));
 
             var createRequest4 = new CreateAbonnementRequestDto(1, null, DateTime.Now, "/webhook");

@@ -24,11 +24,11 @@ public class TestPersonBuilder
     {
         _jobSearchTestPersonCreator = containerEnvironmentBuilder?.JobSearch?.Database is null
             ? new NullJobSearchTestPersonCreator()
-            : new JobSearchTestPersonCreatorFactory().Create(Constants.GetConnectionString(true, containerEnvironmentBuilder.JobSearch!.Database!));
+            : new JobSearchTestPersonCreatorFactory().Create(containerEnvironmentBuilder.JobSearch!.Database!.GetConnectionString(true, x=> x.DeployCredentials));
 
         _eksternKommunikationTestPersonCreator = containerEnvironmentBuilder?.EksternKommunikation?.Database is null
             ? new NullEksternKommunikationTestPersonCreator()
-            : new EksternKommunikationTestPersonCreatorFactory().Create(Constants.GetConnectionString(true, containerEnvironmentBuilder.EksternKommunikation!.Database!));
+            : new EksternKommunikationTestPersonCreatorFactory().Create(containerEnvironmentBuilder.EksternKommunikation!.Database!.GetConnectionString(true, x => x.DeployCredentials));
     }
 
     public static TestPersonBuilder Create(IContainerEnvironmentBuilder builder)

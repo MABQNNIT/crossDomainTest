@@ -21,7 +21,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
 
             await environment.StartAsync();
 
-            var profileDataBuilder = new ProfileDataBuilder(Constants.GetConnectionString(true, environment.ProfileDataDbContainer));
+            var profileDataBuilder = new ProfileDataBuilder(environment.ProfileDataDbContainer!.GetConnectionString(true));
             //await profileDataBuilder.Build(Constants.ModerniseringFunktionscertifikatFid);
             await profileDataBuilder.Build(Constants.LSSCertSubjectName);
 
@@ -42,17 +42,6 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                 .WithJobSearchWebApi()
                 .WithLss()
                 .Build();
-
-            //return ContainerEnvironmentBuilderFactory.Create()
-            //    .WithProfileData()
-            //    .WithStagingDwh()
-            //    .WithRabbitMq()
-            //    .WithJobSearchDb()
-            //    .WithJobSearchWebApi()
-            //    .WithJobSearchEventReceiver()
-            //    .WithMockServerDfdg("Simple1")
-            //    .WithLss()
-            //    .Build();
         }
 
         public static IContainerEnvironmentBuilder GetEnvironment()

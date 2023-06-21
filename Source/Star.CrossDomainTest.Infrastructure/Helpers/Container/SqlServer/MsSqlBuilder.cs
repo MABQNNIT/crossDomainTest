@@ -9,8 +9,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 
 public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer, MsSqlConfiguration>
 {
-    public const string DefaultUsername = "sa";
-    public const string DefaultPassword = "Tes!!t1_23";
+    public static readonly UsernamePasswordSet DefaultCredentials = new(new ("sa", "Tes!!t1_23"));
 
     public MsSqlBuilder()
         : this(new MsSqlConfiguration())
@@ -40,17 +39,8 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
             .NotNull()
             .NotEmpty();
 
-        _ = Guard.Argument(DockerResourceConfiguration.UserName, nameof(DockerResourceConfiguration.UserName))
-            .NotNull()
-            .NotEmpty();
-
-        _ = Guard.Argument(DockerResourceConfiguration.Password, nameof(DockerResourceConfiguration.Password))
-            .NotNull()
-            .NotEmpty();
-
-        _ = Guard.Argument(DockerResourceConfiguration.ContainerName, nameof(DockerResourceConfiguration.ContainerName))
-            .NotNull()
-            .NotEmpty(); ;
+        _ = Guard.Argument(DockerResourceConfiguration.Credentials, nameof(DockerResourceConfiguration.Credentials))
+            .NotNull();
     }
 
     protected override MsSqlBuilder Clone(IResourceConfiguration<CreateContainerParameters> resourceConfiguration)
@@ -72,15 +62,10 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
     {
         return Merge(DockerResourceConfiguration, new MsSqlConfiguration(database: database));
     }
-    public MsSqlBuilder WithUserName(string userName)
+    public MsSqlBuilder WithCredentials(UsernamePasswordSet credentials)
     {
-        return Merge(DockerResourceConfiguration, new MsSqlConfiguration(userName: userName));
+        return Merge(DockerResourceConfiguration, new MsSqlConfiguration(credentials: credentials));
     }
-    public MsSqlBuilder WithPassword(string password)
-    {
-        return Merge(DockerResourceConfiguration, new MsSqlConfiguration(password: password));
-    }
-
     public MsSqlBuilder WithContainerName(string containerName)
     {
         return Merge(DockerResourceConfiguration, new MsSqlConfiguration(containerName: containerName));
@@ -95,9 +80,9 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
     {
         private readonly string[] _command;
 
-        public WaitUntil(string userName, string password)
+        public WaitUntil(UsernamePassword credentials)
         {
-            _command = new[] { "/opt/mssql-tools/bin/sqlcmd", "-Q", "SELECT 1;", "-U", userName, "-P", password };
+            _command = new[] { "/opt/mssql-tools/bin/sqlcmd", "-Q", "SELECT 1;", "-U", credentials.UserName, "-P", credentials.Password };
         }
 
         public async Task<bool> UntilAsync(IContainer container)

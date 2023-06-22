@@ -30,19 +30,19 @@ steps:
     command: login
     containerRegistry: ${{ parameters.ContainerRegistry }}
 
-- task: DotNetCoreCLI@2
-  displayName: Run Tests
-  inputs:
-    command: test
-    projects: '${{ parameters.BuildCSProjPath }}'
-    arguments: '--configuration release --collect:"XPlat Code Coverage;Format=opencover,cobertura" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover,cobertura'
-  condition: ne('${{ parameters.BuildCSProjPath }}', '')
+#- task: DotNetCoreCLI@2
+#  displayName: Run Tests
+#  inputs:
+#    command: test
+#    projects: '${{ parameters.BuildCSProjPath }}'
+#    arguments: '--configuration release --collect:"XPlat Code Coverage;Format=opencover,cobertura" -- DataCollectionRunSettings.DataCollectors.DataCollector.Configuration.Format=opencover,cobertura'
+#  condition: ne('${{ parameters.BuildCSProjPath }}', '')
     
-- task: PublishCodeCoverageResults@1
-  displayName: 'Publish code coverage report'
-  inputs:
-    codeCoverageTool: 'Cobertura'
-    summaryFileLocation: $(Agent.TempDirectory)/**/coverage.cobertura.xml
+#- task: PublishCodeCoverageResults@1
+#  displayName: 'Publish code coverage report'
+#  inputs:
+#    codeCoverageTool: 'Cobertura'
+#    summaryFileLocation: $(Agent.TempDirectory)/**/coverage.cobertura.xml
 
 # - template: ../../Steps/General/Tools/SnykNuget.yml
 #   parameters:

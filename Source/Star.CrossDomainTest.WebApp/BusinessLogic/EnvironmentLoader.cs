@@ -42,17 +42,6 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                 .WithJobSearchWebApi()
                 .WithLss()
                 .Build();
-
-            //return ContainerEnvironmentBuilderFactory.Create()
-            //    .WithProfileData()
-            //    .WithStagingDwh()
-            //    .WithRabbitMq()
-            //    .WithJobSearchDb()
-            //    .WithJobSearchWebApi()
-            //    .WithJobSearchEventReceiver()
-            //    .WithMockServerDfdg("Simple1")
-            //    .WithLss()
-            //    .Build();
         }
 
         public static IContainerEnvironmentBuilder GetEnvironment()

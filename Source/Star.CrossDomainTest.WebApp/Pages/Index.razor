@@ -1,6 +1,6 @@
 ﻿@page "/"
 
-<PageTitle>STARs Personbygger</PageTitle>
+<PageTitle>Tværgående test</PageTitle>
 
 @if (_loading)
 {
@@ -29,7 +29,7 @@ else
                         <div class="list-group-item list-group-item-action">
                             <div class="d-flex">
                                 <div>
-                                    <strong>@action.Method.MethodName</strong>
+                                    <strong>@action.Method.MethodName</strong> @action.Method.Description
                                 </div>
                                 <div class="ellipsis">
                                     <span style="padding-left:10px;" class="small text-muted ellipsis">@action.ArgumentString</span>
@@ -49,7 +49,35 @@ else
                 </div>
             </div>
             <div class="col-md-3">
-                <h3 class="pb-4">Personas</h3>
+                @if(_history.Any())
+                {
+                    
+                <h3>Historik</h3>
+                <div id="history">
+                    @foreach (var persona in _history)
+                    {
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h5 class="card-title">@persona.Name</h5>
+                                <div class="pb-3">
+                                    <div class="row pb-1">
+                                        <div class="col-sm-6">Cpr</div>
+                                        <div class="col-sm-6 text-end">@persona.Cpr</div>
+                                    </div>
+                                    <div class="row pb-1">
+                                        <div class="col-sm-6">Age</div>
+                                        <div class="col-sm-6 text-end">@persona.Age</div>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary form-control" @onclick="@(x => ApplyPreviouslyBuiltPerson(@persona.Id))">Anvend</button>
+                            </div>
+                        </div>
+                    }
+                </div>
+                }
+                <div class="mb-4"></div>
+                
+                <h3>Personas</h3>
                 <div id="personas">
                     @foreach (var persona in _personas)
                     {
@@ -66,7 +94,7 @@ else
                                         <div class="col-sm-6 text-end">@persona.Age</div>
                                     </div>
                                 </div>
-                                <button class="btn btn-primary form-control" @onclick="@(x => ApplyPersona(@persona.Id))">Tilføj</button>
+                                <button class="btn btn-primary form-control" @onclick="@(x => ApplyPersona(@persona.Id))">Anvend</button>
                             </div>
                         </div>
                     }
@@ -78,6 +106,29 @@ else
                     </button>
                 </div>
             </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6">
+            <h2>Endpoints</h2>
+            <table class="table table-bordered">
+                <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Endpoint</th>
+                </tr>
+                </thead>
+                <tbody>
+                @foreach (var item in _webApiEndpoints)
+                {
+                    <tr>
+                        <td>@item.Name</td>
+                        <td><a target="_blank" href="@item.Endpoint">@item.Endpoint</a></td>
+                    </tr>
+                }
+                </tbody>
+            </table>
         </div>
     </div>
 }
@@ -93,7 +144,7 @@ else
                 <select class="form-control" name="action" id="drpAction" @onchange="OnActionChanged">
                     @foreach (var method in _methods)
                     {
-                        <option value="@method.Id">@method.Name</option>
+                        <option value="@method.Id">@method.Name @method.Description</option>
                     }
                 </select>
             </div>
@@ -126,3 +177,22 @@ else
         </div>
     </div>
 </div>
+
+<div class="modal fade" tabindex="-1" id="messageDialog">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Title</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                Brugeren er oprettet succesfuldt
+            </div>
+            <div class="modal-footer">
+                <button type="submit" class="btn btn-primary" data-bs-dismiss="modal">Ok</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+

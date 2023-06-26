@@ -1,4 +1,5 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.WebApp.DomainModel;
 
 namespace Star.CrossDomainTest.WebApp.BusinessLogic
@@ -14,13 +15,14 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                 Id = x.Id,
                 FullName = x.FullName,
                 Name = x.Name,
+                Description = x.Description != null ? $"({x.Description})" : string.Empty,
                 Parameters = x.Parameters.Select(p => new ParameterDefinitionModel
                 {
                     Name = p.Name,
                     DefaultValue = p.DefaultValue,
                     ParameterType = p.ParameterType.FullName,
                     IsCodeList = p.ParameterType.IsEnum,
-                    CodeListItems = p.ParameterType.GetCodeListItems().ToArray()
+                    CodeListItems = p.ParameterType.GetCodeListItems().ToArray(),
                 }).ToList()
             }).ToList();
         }
@@ -46,14 +48,14 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
             };
         }
 
-        public async Task Build(IEnumerable<BuilderActionModel> actions)
+        public async Task<TestPerson> Build(IEnumerable<BuilderActionModel> actions)
         {
-            var environment = EnvironmentLoader.GetEnvironment();
+            IContainerEnvironmentBuilder environment = EnvironmentLoader.GetEnvironment();
 
             IEnumerable<MethodCall> methodCalls = actions
                 .Select(x => new MethodCall(x.Method.MethodName, x.Method.MethodId, x.Method.Arguments.Select(y => new ParameterValue(y.Name, y.Value))));
 
-            await new BuilderInvoker().Invoke(methodCalls, environment);
+            return await new BuilderInvoker().Invoke(methodCalls, environment);
         }
     }
 }

@@ -54,7 +54,7 @@ public class TestExecutor : IAsyncDisposable
 
         if (environmentBuilder.ProfileDataDbContainer is not null)
         {
-            var b = new ProfileDataBuilder(Constants.GetConnectionString(true, environmentBuilder.ProfileDataDbContainer));
+            var b = new ProfileDataBuilder(environmentBuilder.ProfileDataDbContainer.GetConnectionString(true));
             await b.Build(Constants.ModerniseringFunktionscertifikatFid);
         }
         return executor;

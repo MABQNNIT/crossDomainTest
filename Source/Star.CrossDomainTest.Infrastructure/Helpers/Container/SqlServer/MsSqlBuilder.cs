@@ -3,15 +3,13 @@ using DotNet.Testcontainers;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
-using System.Threading;
 using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 
 public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer, MsSqlConfiguration>
 {
-    public const string DefaultUsername = "sa";
-    public const string DefaultPassword = "Tes!!t1_23";
+    public static readonly UsernamePasswordSet DefaultCredentials = new(new ("sa", "Tes!!t1_23"));
 
     public MsSqlBuilder()
         : this(new MsSqlConfiguration())
@@ -33,13 +31,6 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
         return new MsSqlContainer(DockerResourceConfiguration, TestcontainersSettings.Logger);
     }
 
-    protected override MsSqlBuilder Init()
-    {
-        //This overload can take frequency and timeout. Maybe interesting for tuning. I cannot see how it should work for now: WaitStrategy.WaitUntilAsync()
-        return base.Init()
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new WaitUntil()));
-    }
-
     protected override void Validate()
     {
         base.Validate();
@@ -48,9 +39,8 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
             .NotNull()
             .NotEmpty();
 
-        _ = Guard.Argument(DockerResourceConfiguration.ContainerName, nameof(DockerResourceConfiguration.ContainerName))
-            .NotNull()
-            .NotEmpty(); ;
+        _ = Guard.Argument(DockerResourceConfiguration.Credentials, nameof(DockerResourceConfiguration.Credentials))
+            .NotNull();
     }
 
     protected override MsSqlBuilder Clone(IResourceConfiguration<CreateContainerParameters> resourceConfiguration)
@@ -72,7 +62,10 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
     {
         return Merge(DockerResourceConfiguration, new MsSqlConfiguration(database: database));
     }
-
+    public MsSqlBuilder WithCredentials(UsernamePasswordSet credentials)
+    {
+        return Merge(DockerResourceConfiguration, new MsSqlConfiguration(credentials: credentials));
+    }
     public MsSqlBuilder WithContainerName(string containerName)
     {
         return Merge(DockerResourceConfiguration, new MsSqlConfiguration(containerName: containerName));
@@ -83,24 +76,19 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
         return Merge(DockerResourceConfiguration, new MsSqlConfiguration(externalPort: externalPort));
     }
 
-    private sealed class WaitUntil : IWaitUntil
+    public sealed class WaitUntil : IWaitUntil
     {
-        private readonly string[] _command = { "/opt/mssql-tools/bin/sqlcmd", "-Q", "SELECT 1;", "-U", DefaultUsername, "-P", DefaultPassword };
+        private readonly string[] _command;
+
+        public WaitUntil(UsernamePassword credentials)
+        {
+            _command = new[] { "/opt/mssql-tools/bin/sqlcmd", "-Q", "SELECT 1;", "-U", credentials.UserName, "-P", credentials.Password };
+        }
 
         public async Task<bool> UntilAsync(IContainer container)
         {
             ExecResult execResult = await container.ExecAsync(_command).ConfigureAwait(false);
-
-            if (0L.Equals(execResult.ExitCode))
-            {
-                Thread.Sleep(10000);
-                return (true);
-            }
-            else
-            {
-                return (false);
-            }
-            //return 0L.Equals(execResult.ExitCode);
+            return 0L.Equals(execResult.ExitCode);
         }
     }
 }

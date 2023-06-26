@@ -20,7 +20,7 @@ public class JobSearchTestContext : TestContextBase<JobSearchImpersonatedTestCon
 
     protected override string GetConnectionString()
     {
-        return Constants.GetConnectionString(true, ContainerEnvironmentBuilder.JobSearch!.Database!);
+        return ContainerEnvironmentBuilder.JobSearch!.Database!.GetConnectionString(true);
     }
 
     protected override IContainer? EventReceiverContainer => ContainerEnvironmentBuilder?.JobSearch?.EventReceiver;

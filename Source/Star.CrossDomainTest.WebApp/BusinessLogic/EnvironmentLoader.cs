@@ -21,7 +21,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
 
             await environment.StartAsync();
 
-            var profileDataBuilder = new ProfileDataBuilder(Constants.GetConnectionString(true, environment.ProfileDataDbContainer));
+            var profileDataBuilder = new ProfileDataBuilder(environment.ProfileDataDbContainer!.GetConnectionString(true));
             //await profileDataBuilder.Build(Constants.ModerniseringFunktionscertifikatFid);
             await profileDataBuilder.Build(Constants.LSSCertSubjectName);
 

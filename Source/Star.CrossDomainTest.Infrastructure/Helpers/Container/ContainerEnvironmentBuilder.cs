@@ -128,7 +128,7 @@ internal class ContainerEnvironmentBuilder
 
         JobSearch = JobSearch with
         {
-            Database = WithDatabase("starplatform.azurecr.io/jobsearch-db:9", "JobSearch", GetNameSeed("jobsearch-db.star.localhost"), credentialSet)
+            Database = WithDatabase("starplatform.azurecr.io/jobsearch-db:12", "JobSearch", GetNameSeed("jobsearch-db.star.localhost"), credentialSet)
         };
         return this;
     }
@@ -198,7 +198,7 @@ internal class ContainerEnvironmentBuilder
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.DefaultCredentials.AppCredential, DeployCredentials: MsSqlBuilder.DefaultCredentials.AppCredential); //deploy credentials are the same ad app cred. for now.
         EksternKommunikation = EksternKommunikation with
         {
-            Database = WithDatabase("starplatform.azurecr.io/eksternkommunikation-db:22", "EksternKommunikation", GetNameSeed("eksternkommunikation-db.star.localhost"), credentialSet)
+            Database = WithDatabase("starplatform.azurecr.io/eksternkommunikation-db:27", "EksternKommunikation", GetNameSeed("eksternkommunikation-db.star.localhost"), credentialSet)
         };
         return this;
     }

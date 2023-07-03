@@ -123,15 +123,13 @@ internal class ContainerEnvironmentBuilder
     public IContainerEnvironmentBuilderStep WithBorgerkommunikationDb()
     {
         UsernamePasswordSet credentialSet = new(
-            //AppCredential: new("Borgerkommunikation_User", "Borgerkommunikation_User123@"),
-            //DeployCredentials: new("Borgerkommunikation_Deploy", "Borgerkommunikation_Deploy123@"),
-            AppCredential: MsSqlBuilder.DefaultCredentials.AppCredential,
-            DeployCredentials: MsSqlBuilder.DefaultCredentials.AppCredential,
+            AppCredential: new("Borgerkommunikation_User", "Borgerkommunikation_User123@"),
+            DeployCredentials: new("Borgerkommunikation_Deploy", "Borgerkommunikation_Deploy123@"),
             BatchjobCredentials: null);
 
         Borgerkommunikation = Borgerkommunikation with
         {
-            Database = WithDatabase("starplatform.azurecr.io/borgerkommunikation-db:5", "Borgerkommunikation", GetNameSeed("borgerkommunikation-db.star.localhost"), credentialSet)
+            Database = WithDatabase("starplatform.azurecr.io/borgerkommunikation-db:6", "Borgerkommunikation", GetNameSeed("borgerkommunikation-db.star.localhost"), credentialSet)
         };
         return this;
     }

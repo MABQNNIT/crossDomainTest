@@ -2,6 +2,7 @@
 using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
+using Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
@@ -69,12 +70,15 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<TaxonomyBatchJobFacade>();
         services.AddTransient<EksternKommunikationBatchJobFacade>();
         services.AddTransient<EksterneDataBatchJobFacade>();
+        services.AddTransient<BorgerkommunikationBatchJobFacade>();
         services.AddTransient<IJobSearchDefaultDataProvider, JobSearchDefaultDataProvider>();
         services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(_containerEnvironmentBuilder));
         services.AddTransient<ITaxonomyDefaultDataProvider, TaxonomyDefaultDataProvider>();
         services.AddSingleton<ITaxonomyEndpointProvider>(x => new TaxonomyEndpointProvider(_containerEnvironmentBuilder));
         services.AddTransient<IEksternKommunikationDefaultDataProvider, EksternKommunikationDefaultDataProvider>();
         services.AddSingleton<IEksternKommunikationEndpointProvider>(x => new EksternKommunikationEndpointProvider(_containerEnvironmentBuilder));
+        services.AddTransient<IBorgerkommunikationDefaultDataProvider, BorgerkommunikationDefaultDataProvider>();
+        services.AddSingleton<IBorgerkommunikationEndpointProvider>(x => new BorgerkommunikationEndpointProvider(_containerEnvironmentBuilder));
 
         services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
         return services.BuildServiceProvider();
@@ -119,6 +123,11 @@ public class TestExecutor : IAsyncDisposable
     public EksternKommunikationTestContext InEksternKommunikation()
     {
         return new EksternKommunikationTestContext(TestPerson, ServiceProvider.GetRequiredService<EksternKommunikationBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
+    }
+
+    public BorgerkommunikationTestContext InBorgerkommunikation()
+    {
+        return new BorgerkommunikationTestContext(TestPerson, ServiceProvider.GetRequiredService<BorgerkommunikationBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public TaxonomyTestContext InTaxonomy()

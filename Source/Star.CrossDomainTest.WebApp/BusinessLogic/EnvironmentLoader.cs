@@ -40,6 +40,8 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                 .WithMockServerLegacy("Simple1")
                 .WithJobSearchDb()
                 .WithJobSearchWebApi()
+                .WithBorgerkommunikationDb()
+                .WithBorgerkommunikationWebApi()
                 .WithLss()
                 .Build();
         }

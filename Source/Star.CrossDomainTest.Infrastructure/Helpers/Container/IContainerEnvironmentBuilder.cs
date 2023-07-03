@@ -22,6 +22,7 @@ public interface IContainerEnvironmentBuilder
     public TaxonomyEnvironment Taxonomy { get; }
     public EksterneDataEnvironment EksterneData { get; }
     public EksternKommunikationEnvironment EksternKommunikation { get; }
+    public BorgerkommunikationEnvironment Borgerkommunikation { get; }
     public WebApiContainer? Lss { get; }
     public IContainer? RabbitMqContainer { get; }
     public MsSqlContainer? ProfileDataDbContainer { get; }

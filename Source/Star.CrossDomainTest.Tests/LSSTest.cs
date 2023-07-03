@@ -19,6 +19,8 @@ public class LssTest
             .WithMockServerLegacy("Simple1")
             .WithJobSearchDb()
             .WithJobSearchWebApi()
+            .WithBorgerkommunikationDb()
+            .WithBorgerkommunikationWebApi()
             .WithLss()
             .Build();
 

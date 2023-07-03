@@ -9,6 +9,11 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithEksternKommunikationDb();
     IContainerEnvironmentBuilderStep WithEksternKommunikationWebApi();
     IContainerEnvironmentBuilderStep WithEksternKommunikationEventReceiver();
+    IContainerEnvironmentBuilderStep WithBorgerkommunikationDb();
+    IContainerEnvironmentBuilderStep WithBorgerkommunikationWebApi();
+    IContainerEnvironmentBuilderStep WithBorgerkommunikationBorgerindsatsEventreceiver();
+    IContainerEnvironmentBuilderStep WithBorgerkommunikationVisiteringOgStatusEventreceiver();
+    IContainerEnvironmentBuilderStep WithBorgerkommunikationEksterneDataEventreceiver();
     IContainerEnvironmentBuilderStep WithStagingDwh();
     IContainerEnvironmentBuilderStep WithRabbitMq();
     IContainerEnvironmentBuilderStep WithTaxonomyDb();

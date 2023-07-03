@@ -30,6 +30,7 @@ internal class ContainerEnvironmentBuilder
     public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null);
     public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null);
     public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null);
+    public BorgerkommunikationEnvironment Borgerkommunikation { get; private set; } = new("latest-stable", null, null, null, null, null);
     public WebApiContainer? Lss { get; private set; }
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
     public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
@@ -54,8 +55,8 @@ internal class ContainerEnvironmentBuilder
     private static int _wireMockPortCounter = 6000;
     private static int _sqlPortCounter = 1434;
     private static int _webApiPortCounter = 5010;
-    private static int _rabbitMqGuiPortCounter = 15672;
-    private static int _rabbitMqServerPortCounter = 5672;
+    private static int _rabbitMqGuiPortCounter = 15673;
+    private static int _rabbitMqServerPortCounter = 5673;
 
     internal ContainerEnvironmentBuilder()
     {
@@ -117,6 +118,130 @@ internal class ContainerEnvironmentBuilder
 
         return this;
     }
+
+    #region Borgerkommunikation
+    public IContainerEnvironmentBuilderStep WithBorgerkommunikationDb()
+    {
+        UsernamePasswordSet credentialSet = new(
+            //AppCredential: new("Borgerkommunikation_User", "Borgerkommunikation_User123@"),
+            //DeployCredentials: new("Borgerkommunikation_Deploy", "Borgerkommunikation_Deploy123@"),
+            AppCredential: MsSqlBuilder.DefaultCredentials.AppCredential,
+            DeployCredentials: MsSqlBuilder.DefaultCredentials.AppCredential,
+            BatchjobCredentials: null);
+
+        Borgerkommunikation = Borgerkommunikation with
+        {
+            Database = WithDatabase("starplatform.azurecr.io/borgerkommunikation-db:5", "Borgerkommunikation", GetNameSeed("borgerkommunikation-db.star.localhost"), credentialSet)
+        };
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithBorgerkommunikationWebApi()
+    {
+        int port = _webApiPortCounter;
+        Increment(ref _webApiPortCounter);
+
+        var container = new WebApiBuilder()
+            .WithImage($"starplatform.azurecr.io/borgerkommunikation-webapi:{Borgerkommunikation.ImageVersion}")
+            //.WithImage($"borgerkommunikation-webapi:latest") //til test lokalt
+            .WithName(GetNameSeed("borgerkommunikation-webapi.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("BorgerkommunikationUserConnectionString", Borgerkommunikation.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .DependsOn(Borgerkommunikation.Database)
+            .DependsOn(RabbitMqContainer)
+            .DependsOn(ProfileDataDbContainer)
+            .Build();
+
+        _containers.Add(container);
+        Borgerkommunikation = Borgerkommunikation with
+        {
+            WebApi = container
+        };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithBorgerkommunikationBorgerindsatsEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/borgerkomm-borgerindsats-eventreceiver:{Borgerkommunikation.ImageVersion}")
+            //.WithImage($"borgerkomm-borgerindsats-eventreceiver:latest") //til test lokalt
+            .WithName(GetNameSeed("borgerkomm-borgerindsats-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__BorgerkommunikationUserConnectionString", Borgerkommunikation!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(Borgerkommunikation.Database)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        Borgerkommunikation = Borgerkommunikation with
+        {
+            EventReceiverBorgerindsats = container
+        };
+
+        return this;
+    }
+    public IContainerEnvironmentBuilderStep WithBorgerkommunikationVisiteringOgStatusEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/borgerkomm-visiteringogstatus-eventreceiver:{Borgerkommunikation.ImageVersion}")
+            //.WithImage($"borgerkomm-visiteringogstatus-eventreceiver:latest") //til test lokalt
+            .WithName(GetNameSeed("borgerkomm-visiteringogstatus-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__BorgerkommunikationUserConnectionString", Borgerkommunikation!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(Borgerkommunikation.Database)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        Borgerkommunikation = Borgerkommunikation with
+        {
+            EventReceiverVisiteringOgStatus = container
+        };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithBorgerkommunikationEksterneDataEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/borgerkomm-eksternedata-eventreceiver:{Borgerkommunikation.ImageVersion}")
+            //.WithImage($"borgerkomm-eksternedata-eventreceiver:latest")
+            .WithName(GetNameSeed("borgerkomm-eksternedata-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__BorgerkommunikationUserConnectionString", Borgerkommunikation!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(Borgerkommunikation.Database)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        Borgerkommunikation = Borgerkommunikation with
+        {
+            EventReceiverEksterneData = container
+        };
+
+        return this;
+    }
+    #endregion
 
     #region JobSearch
     public IContainerEnvironmentBuilderStep WithJobSearchDb()
@@ -482,7 +607,7 @@ internal class ContainerEnvironmentBuilder
             .WithEnvironment("AppSettings__Ydelsesudstilling.BaseUrl", "http://" + Dfdg!.ToDockerHttpEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__Taxonomy.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
-            .WithEnvironment("AppSettings__Borgerkommunikation.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
+            .WithEnvironment("AppSettings__Borgerkommunikation.BaseUrl", "https://" + GetNameSeed("borgerkommunikation-webapi.star.localhost"))
             .WithEnvironment("AppSettings__Virksomhedsindsats.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__VisiteringOgStatus.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__EksterneData.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
@@ -683,6 +808,9 @@ internal class ContainerEnvironmentBuilder
 
         await _sslTrustStore.CreateAsync().ConfigureAwait(false);
         _sslTrustStoreCreated = true;
+
+        //Set a breakpoint here to get a complete manual docker pull statement list.
+        string fullDockerPullDebugString = string.Join(Environment.NewLine, _containers.Select(x => "docker pull --no-cache " + x.Image.FullName));
 
         List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync()).ToList();
         await Task.WhenAll(containerStartTask);

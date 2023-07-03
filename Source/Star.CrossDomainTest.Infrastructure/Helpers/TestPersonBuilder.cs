@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿using Star.Borgerkommunikation.CrossDomainTest;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.CodeListEnums;
@@ -18,6 +19,7 @@ public class TestPersonBuilder
     private int _age = 25;
     private readonly IJobSearchTestPersonCreator _jobSearchTestPersonCreator;
     private readonly IEksternKommunikationTestPersonCreator _eksternKommunikationTestPersonCreator;
+    private readonly IBorgerkommunikationTestPersonCreator _borgerKommunikationTestPersonCreator;
     private readonly List<Action> _actions = new();
 
     private TestPersonBuilder(IContainerEnvironmentBuilder? containerEnvironmentBuilder)
@@ -29,6 +31,10 @@ public class TestPersonBuilder
         _eksternKommunikationTestPersonCreator = containerEnvironmentBuilder?.EksternKommunikation?.Database is null
             ? new NullEksternKommunikationTestPersonCreator()
             : new EksternKommunikationTestPersonCreatorFactory().Create(containerEnvironmentBuilder.EksternKommunikation!.Database!.GetConnectionString(true, x => x.DeployCredentials));
+       
+        _borgerKommunikationTestPersonCreator = containerEnvironmentBuilder?.Borgerkommunikation?.Database is null
+           ? new NullBorgerkommunikationTestPersonCreator()
+           : new BorgerkommunikationTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Borgerkommunikation!.Database!.GetConnectionString(true, x => x.DeployCredentials));
     }
 
     public static TestPersonBuilder Create(IContainerEnvironmentBuilder builder)
@@ -90,6 +96,7 @@ public class TestPersonBuilder
         _jobCenterCode = jobCenter;
         _jobSearchTestPersonCreator.WithJobCenter(jobCenter);
         _eksternKommunikationTestPersonCreator.WithJobCenter(jobCenter);
+        _borgerKommunikationTestPersonCreator.WithJobCenter(jobCenter);
         return this;
     }
 
@@ -130,16 +137,6 @@ public class TestPersonBuilder
         _jobSearchTestPersonCreator.WithPersonName(givenName, middleName, surname);
         return this;
     }
-
-    /// <summary>
-    /// Jobplan
-    /// </summary>
-    /// <returns></returns>
-    //public TestPersonBuilder WithJobPlan()
-    //{
-    //    // Implement logic here...
-    //    return this;
-    //}
 
     /// <summary>
     /// Adresse
@@ -190,6 +187,7 @@ public class TestPersonBuilder
     {
         _jobSearchTestPersonCreator.WithContactGroup((JobSearch.Cv.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
         _eksternKommunikationTestPersonCreator.WithContactGroup((EksternKommunikation.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
+        _borgerKommunikationTestPersonCreator.WithContactGroup((Borgerkommunikation.DomainModel.CodeLists.Static.KontaktgruppeTypeCodeList)contactGroup, startDate, endDate);
         return this;
     }
 
@@ -206,6 +204,7 @@ public class TestPersonBuilder
         IBuilderInput input = new BuilderInput(cpr);
         await _jobSearchTestPersonCreator.Create(input, securityContext);
         await _eksternKommunikationTestPersonCreator.Create(input, securityContext);
+        await _borgerKommunikationTestPersonCreator.Create(input, securityContext);
 
         foreach (var action in _actions)
         {

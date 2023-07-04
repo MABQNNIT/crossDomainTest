@@ -808,7 +808,7 @@ internal class ContainerEnvironmentBuilder
         _sslTrustStoreCreated = true;
 
         //Set a breakpoint here to get a complete manual docker pull statement list.
-        string fullDockerPullDebugString = string.Join(Environment.NewLine, _containers.Select(x => "docker pull --no-cache " + x.Image.FullName));
+        string fullDockerPullDebugString = string.Join(Environment.NewLine, _containers.Select(x => "docker pull " + x.Image.FullName));
 
         List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync()).ToList();
         await Task.WhenAll(containerStartTask);

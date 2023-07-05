@@ -27,6 +27,24 @@ namespace Star.CrossDomainTest.Tests
             }
         }
 
+        [Test]
+        public async Task AttachTest()
+        {
+            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
+                .WithBorgerkommunikationDb()
+                .WithStagingDwh()
+                .WithProfileData()
+                .WithEksternkommunikationDb()
+                .WithJobSearchDb()
+                .Build();
+
+            TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            {   
+            }
+        }
+
         private static IContainerEnvironmentBuilder GetEnvironment()
         {
             return ContainerEnvironmentBuilderFactory.Create()

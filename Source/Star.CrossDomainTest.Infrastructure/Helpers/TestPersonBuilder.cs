@@ -47,11 +47,6 @@ public class TestPersonBuilder
         return new TestPersonBuilder(null);
     }
 
-    public static TestPersonBuilder Empty()
-    {
-        return new TestPersonBuilder(null);
-    }
-
     /// <summary>
     /// CPR
     /// </summary>

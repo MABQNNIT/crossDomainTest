@@ -6,9 +6,9 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithJobSearchDb();
     IContainerEnvironmentBuilderStep WithJobSearchWebApi();
     IContainerEnvironmentBuilderStep WithJobSearchEventReceiver();
-    IContainerEnvironmentBuilderStep WithEksternKommunikationDb();
-    IContainerEnvironmentBuilderStep WithEksternKommunikationWebApi();
-    IContainerEnvironmentBuilderStep WithEksternKommunikationEventReceiver();
+    IContainerEnvironmentBuilderStep WithEksternkommunikationDb();
+    IContainerEnvironmentBuilderStep WithEksternkommunikationWebApi();
+    IContainerEnvironmentBuilderStep WithEksternkommunikationEventReceiver();
     IContainerEnvironmentBuilderStep WithBorgerkommunikationDb();
     IContainerEnvironmentBuilderStep WithBorgerkommunikationWebApi();
     IContainerEnvironmentBuilderStep WithBorgerkommunikationBorgerindsatsEventreceiver();

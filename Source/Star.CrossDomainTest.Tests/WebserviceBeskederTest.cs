@@ -187,9 +187,9 @@ internal class WebserviceBeskederTest
             .WithRabbitMq()
             .WithJobSearchDb()
             .WithJobSearchWebApi()
-            .WithEksternKommunikationDb()
-            .WithEksternKommunikationEventReceiver()
-            .WithEksternKommunikationWebApi()
+            .WithEksternkommunikationDb()
+            .WithEksternkommunikationEventReceiver()
+            .WithEksternkommunikationWebApi()
             .WithMockServerWebHook("Success")
             .Build();
     }

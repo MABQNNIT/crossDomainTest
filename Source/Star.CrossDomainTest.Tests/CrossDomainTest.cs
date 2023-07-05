@@ -53,7 +53,7 @@ public class CrossDomainTest
     [Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
     public async Task TaxonomySimple()
     {
-	    IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create(true)
+	    IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
 		    .WithTaxonomyDb()
 		    .WithIDSDb()
 		    .WithRabbitMq()

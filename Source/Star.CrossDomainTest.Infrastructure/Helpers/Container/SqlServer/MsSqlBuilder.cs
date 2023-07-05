@@ -1,5 +1,4 @@
 ﻿using Docker.DotNet.Models;
-using DotNet.Testcontainers;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
@@ -9,7 +8,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 
 public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer, MsSqlConfiguration>
 {
-    public static readonly UsernamePasswordSet DefaultCredentials = new(new ("sa", "Tes!!t1_23"));
+    public static readonly UsernamePassword SaCredentials = new("sa", "Start123");
 
     public MsSqlBuilder()
         : this(new MsSqlConfiguration())
@@ -31,18 +30,6 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
         return new MsSqlContainer(DockerResourceConfiguration, TestcontainersSettings.Logger);
     }
 
-    protected override void Validate()
-    {
-        base.Validate();
-
-        _ = Guard.Argument(DockerResourceConfiguration.Database, nameof(DockerResourceConfiguration.Database))
-            .NotNull()
-            .NotEmpty();
-
-        _ = Guard.Argument(DockerResourceConfiguration.Credentials, nameof(DockerResourceConfiguration.Credentials))
-            .NotNull();
-    }
-
     protected override MsSqlBuilder Clone(IResourceConfiguration<CreateContainerParameters> resourceConfiguration)
     {
         return Merge(DockerResourceConfiguration, new MsSqlConfiguration(resourceConfiguration));
@@ -58,14 +45,6 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
         return new MsSqlBuilder(new MsSqlConfiguration(oldValue, newValue));
     }
 
-    public MsSqlBuilder WithDatabase(string database)
-    {
-        return Merge(DockerResourceConfiguration, new MsSqlConfiguration(database: database));
-    }
-    public MsSqlBuilder WithCredentials(UsernamePasswordSet credentials)
-    {
-        return Merge(DockerResourceConfiguration, new MsSqlConfiguration(credentials: credentials));
-    }
     public MsSqlBuilder WithContainerName(string containerName)
     {
         return Merge(DockerResourceConfiguration, new MsSqlConfiguration(containerName: containerName));

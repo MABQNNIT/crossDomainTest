@@ -1,9 +1,8 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-public record TaxonomyEnvironment(string ImageVersion, WebApiContainer? WebApi, MsSqlContainer? Database)
+public record TaxonomyEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database)
 {
     public string ToDockerHttpsEndpoint(string name) => new($"https://{name}:443/");
     public string BaseName() => new("taxonomybackend.star.localhost");

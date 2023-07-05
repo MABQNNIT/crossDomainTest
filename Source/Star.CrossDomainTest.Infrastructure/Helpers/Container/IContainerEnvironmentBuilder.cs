@@ -1,7 +1,6 @@
 ﻿using DotNet.Testcontainers.Containers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 using System;
 using System.Collections.Generic;
@@ -25,7 +24,7 @@ public interface IContainerEnvironmentBuilder
     public BorgerkommunikationEnvironment Borgerkommunikation { get; }
     public WebApiContainer? Lss { get; }
     public IContainer? RabbitMqContainer { get; }
-    public MsSqlContainer? ProfileDataDbContainer { get; }
+    public DatabaseContext? ProfileDataDbContainer { get; }
     IReadOnlyCollection<IContainer> Containers { get; }
 
     Task StartAsync();

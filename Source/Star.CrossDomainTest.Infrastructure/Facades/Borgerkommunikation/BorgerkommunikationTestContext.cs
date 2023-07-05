@@ -1,11 +1,10 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers;
+﻿using DotNet.Testcontainers.Containers;
+using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.Framework.Security;
 using System;
-using DotNet.Testcontainers.Containers;
-using Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation;
 
-namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
+namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation;
 
 public class BorgerkommunikationTestContext : TestContextBase<BorgerkommunikationImpersonatedTestContext, BorgerkommunikationBatchJobFacade>
 {
@@ -25,17 +24,4 @@ public class BorgerkommunikationTestContext : TestContextBase<Borgerkommunikatio
     }
 
     protected override IContainer? EventReceiverContainer => throw new NotImplementedException();
-}
-
-
-
-public class BorgerkommunikationImpersonatedTestContext : ImpersonatedTestContextBase<BorgerkommunikationFacades>
-{
-    public BorgerkommunikationImpersonatedTestContext(BorgerkommunikationFacades facades) : base(facades)
-    {
-    }
-}
-
-public class BorgerkommunikationBatchJobFacade : IBatchJobFacade
-{
 }

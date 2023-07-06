@@ -3,7 +3,6 @@ using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
 using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
-using NetTopologySuite.Index.HPRtree;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
@@ -32,6 +31,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null);
     public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null);
     public BorgerkommunikationEnvironment Borgerkommunikation { get; private set; } = new("latest-stable", null, null, null, null, null);
+    public VisiteringOgStatusEnvironment VisiteringOgStatus { get; private set; } = new("latest-stable", null, null, null, null, null);
     public WebApiContainer? Lss { get; private set; }
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
     public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
@@ -495,6 +495,130 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     }
     #endregion
 
+    #region VisiteringOgStatus
+    public IContainerEnvironmentBuilderStep WithVisiteringOgStatusDb()
+    {
+        //UsernamePasswordSet credentialSet = new(
+        //    AppCredential: new("VisiteringOgStatus_user", "VisiteringOgStatus_user123@"),
+        //    DeployCredentials: new("VisiteringOgStatusn_Deploy", "VisiteringOgStatus_Deploy123@"),
+        //    BatchjobCredentials: null);
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+
+        const string databaseName = "VisiteringOgStatus";
+        VisiteringOgStatus = VisiteringOgStatus with
+        {
+            Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
+        };
+
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/visiteringogstatus-db:2", databaseName, "VisiteringOgStatus.mdf", "VisiteringOgStatus_log.ldf", credentialSet);
+        _dataFilesList.Add(databaseFiles);
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithVisiteringOgStatusWebApi()
+    {
+        int port = _webApiPortCounter;
+        Increment(ref _webApiPortCounter);
+
+        var container = new WebApiBuilder()
+            .WithImage($"starplatform.azurecr.io/visiteringogstatus-webapi:{VisiteringOgStatus.ImageVersion}")
+            .WithName(GetNameSeed("visiteringogstatus-webapi.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("UserConnectionString", VisiteringOgStatus.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .DependsOn(VisiteringOgStatus.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .DependsOn(ProfileDataDbContainer?.Access.Container)
+            .Build();
+
+        _containers.Add(container);
+        VisiteringOgStatus = VisiteringOgStatus with
+        {
+            WebApi = container
+        };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithVisiteringOgStatusEksterneDataEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/visiteringogstatus-eksternedata-eventreceiver:{VisiteringOgStatus.ImageVersion}")
+            .WithName(GetNameSeed("visiteringogstatus-eksternedata-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__UserConnectionString", VisiteringOgStatus!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(VisiteringOgStatus.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        VisiteringOgStatus = VisiteringOgStatus with
+        {
+            EventReceiverDFDG = container
+        };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithVisiteringOgStatusDFDGEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/visiteringogstatus-dfdg-eventreceiver:{VisiteringOgStatus.ImageVersion}")
+            .WithName(GetNameSeed("visiteringogstatus-dfdg-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__UserConnectionString", VisiteringOgStatus!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(VisiteringOgStatus.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        VisiteringOgStatus = VisiteringOgStatus with
+        {
+            EventReceiverDFDG = container
+        };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithVisiteringOgStatusBorgerkommEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/visiteringogstatus-borgerkomm-eventreceiver:{VisiteringOgStatus.ImageVersion}")
+            .WithName(GetNameSeed("visiteringogstatus-borgerkomm-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__UserConnectionString", VisiteringOgStatus!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(VisiteringOgStatus.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        VisiteringOgStatus = VisiteringOgStatus with
+        {
+            EventReceiverBorgerkomm = container
+        };
+
+        return this;
+    }
+    #endregion
+
     #region IdentityServer
     public IContainerEnvironmentBuilderStep WithIDSDb()
     {
@@ -619,7 +743,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__Borgerkommunikation.BaseUrl", "https://" + GetNameSeed("borgerkommunikation-webapi.star.localhost"))
             .WithEnvironment("AppSettings__Virksomhedsindsats.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
-            .WithEnvironment("AppSettings__VisiteringOgStatus.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
+            .WithEnvironment("AppSettings__VisiteringOgStatus.BaseUrl", "https://" + GetNameSeed("visiteringogstatus-webapi.star.localhost"))
             .WithEnvironment("AppSettings__EksterneData.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__ExternalSystemUrl.JobnetGodkendelsesModul", Jobnet!.ToDockerHttpsEndpoint(includeProtocol: false))
             .WithPortBinding(port, 443)

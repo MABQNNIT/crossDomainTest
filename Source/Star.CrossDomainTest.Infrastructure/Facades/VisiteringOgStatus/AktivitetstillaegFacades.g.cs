@@ -1,0 +1,18 @@
+﻿using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.Foundation.Framework.Security;
+using System;
+using System.CodeDom.Compiler;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
+{
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
+    public partial class AktivitetstillaegFacades
+    {
+        public AktivitetstillaegFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        {
+            V1 = new AktivitetstillaegV1Facade(testPerson, securityContext, serviceProvider);
+        }
+
+        public AktivitetstillaegV1Facade V1 { get; }
+    }
+}

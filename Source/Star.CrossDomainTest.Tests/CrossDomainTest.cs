@@ -22,8 +22,7 @@ public class CrossDomainTest
 
         TestPersonBuilder builder = TestPersonBuilder.Create(environment)
             .WithJobCenter("10100")
-            .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
-            .WithCv();
+            .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null);
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {

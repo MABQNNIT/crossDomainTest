@@ -35,8 +35,6 @@ public class LssTest
     public async Task TestLssForSit()
     {
 	    IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
-            //.WithMockServerAmportal("Simple1")
-            //.WithMockServerSsoService("Simple1")
             .WithLssForSit()
             .Build();
 

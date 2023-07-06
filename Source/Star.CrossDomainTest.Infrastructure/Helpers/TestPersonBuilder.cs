@@ -13,6 +13,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 public class TestPersonBuilder
 {
+    public static readonly DataCatalog DataCatalog = new();
     private string? _jobCenterCode = null;
     private string? _unemploymentFundCode = null;
     private string? _cpr = null;

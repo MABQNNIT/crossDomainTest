@@ -564,7 +564,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
         VisiteringOgStatus = VisiteringOgStatus with
         {
-            EventReceiverDFDG = container
+            EventReceiverEksterneData = container
         };
 
         return this;

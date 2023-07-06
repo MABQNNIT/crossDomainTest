@@ -9,6 +9,7 @@ using Star.Kontaktforloeb.CrossDomainTest;
 using Star.VisiteringOgStatus.CrossDomainTest;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
@@ -31,12 +32,12 @@ public class TestPersonBuilder
     {
         _jobSearchTestPersonCreator = containerEnvironmentBuilder?.JobSearch?.Database is null
             ? new NullJobSearchTestPersonCreator()
-            : new JobSearchTestPersonCreatorFactory().Create(containerEnvironmentBuilder.JobSearch!.Database!.GetConnectionString(true, x=> x.DeployCredentials));
+            : new JobSearchTestPersonCreatorFactory().Create(containerEnvironmentBuilder.JobSearch!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _eksternKommunikationTestPersonCreator = containerEnvironmentBuilder?.EksternKommunikation?.Database is null
             ? new NullEksternKommunikationTestPersonCreator()
             : new EksternKommunikationTestPersonCreatorFactory().Create(containerEnvironmentBuilder.EksternKommunikation!.Database!.GetConnectionString(true, x => x.DeployCredentials));
-       
+
         _borgerKommunikationTestPersonCreator = containerEnvironmentBuilder?.Borgerkommunikation?.Database is null
            ? new NullBorgerkommunikationTestPersonCreator()
            : new BorgerkommunikationTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Borgerkommunikation!.Database!.GetConnectionString(true, x => x.DeployCredentials));
@@ -60,33 +61,21 @@ public class TestPersonBuilder
         return new TestPersonBuilder(null);
     }
 
-    /// <summary>
-    /// CPR
-    /// </summary>
-    /// <param name="cpr"></param>
-    /// <returns></returns>
+    [Description("Cpr")]
     public TestPersonBuilder WithCpr(string cpr)
     {
         _cpr = cpr;
         return this;
     }
 
-    /// <summary>
-    /// Alder
-    /// </summary>
-    /// <param name="age"></param>
-    /// <returns></returns>
+    [Description("Alder")]
     public TestPersonBuilder WithAge(int age)
     {
         _age = age;
         return this;
     }
 
-    /// <summary>
-    /// Kommunetilknytning
-    /// </summary>
-    /// <param name="municipality"></param>
-    /// <returns></returns>
+    [Description("Kommunetilknytning")]
     public TestPersonBuilder WithMunicipality(string municipality)
     {
         _jobSearchTestPersonCreator.WithMunicipality(municipality);
@@ -94,11 +83,7 @@ public class TestPersonBuilder
         return this;
     }
 
-    /// <summary>
-    /// Jobcenter
-    /// </summary>
-    /// <param name="jobCenter"></param>
-    /// <returns></returns>
+    [Description("Jobcenter")]
     public TestPersonBuilder WithJobCenter(string jobCenter)
     {
         _jobCenterCode = jobCenter;
@@ -110,13 +95,7 @@ public class TestPersonBuilder
         return this;
     }
 
-    /// <summary>
-    /// A-kasse
-    /// </summary>
-    /// <param name="unemploymentFund"></param>
-    /// <param name="startDate"></param>
-    /// <param name="endDate"></param>
-    /// <returns></returns>
+    [Description("A-kasse")]
     public TestPersonBuilder WithUnemploymentFund(string unemploymentFund, DateTime startDate, DateTime? endDate)
     {
         _unemploymentFundCode = unemploymentFund;
@@ -127,74 +106,28 @@ public class TestPersonBuilder
         return this;
     }
 
-    /// <summary>
-    /// CV
-    /// </summary>
-    /// <returns></returns>
+    [Description("CV")]
     public TestPersonBuilder WithCv()
     {
         _jobSearchTestPersonCreator.WithCv(x => x.WithEverydayLifeInfo());
         return this;
     }
 
-    /// <summary>
-    /// Borgerens navn
-    /// </summary>
-    /// <param name="givenName"></param>
-    /// <param name="middleName"></param>
-    /// <param name="surname"></param>
-    /// <returns></returns>
+    [Description("Borgerens navn")]
     public TestPersonBuilder WithPersonName(string givenName = "John", string? middleName = null, string surname = "Doe")
     {
         _jobSearchTestPersonCreator.WithPersonName(givenName, middleName, surname);
         return this;
     }
 
-    /// <summary>
-    /// Adresse
-    /// </summary>
-    /// <param name="streetName"></param>
-    /// <param name="streetBuildingIdentifier"></param>
-    /// <param name="postCodeIdentifier"></param>
-    /// <param name="districtName"></param>
-    /// <returns></returns>
-    public TestPersonBuilder WithPersonAddress(string streetName, string streetBuildingIdentifier, string postCodeIdentifier, string districtName)
-    {
-        _jobSearchTestPersonCreator.WithPersonAddress(streetName: streetName, streetBuildingIdentifier: streetBuildingIdentifier, postCodeIdentifier: postCodeIdentifier, districtName: districtName);
-        return this;
-    }
-
-    /// <summary>
-    /// Adresse
-    /// </summary>
-    /// <param name="coName"></param>
-    /// <param name="mailDeliverySublocationIdentifier"></param>
-    /// <param name="streetName"></param>
-    /// <param name="streetNameAbbreviated"></param>
-    /// <param name="streetBuildingIdentifier"></param>
-    /// <param name="floorIdentifier"></param>
-    /// <param name="suiteIdentifier"></param>
-    /// <param name="districtSubdivisionIdentifier"></param>
-    /// <param name="postOfficeBoxIdentifier"></param>
-    /// <param name="postCodeIdentifier"></param>
-    /// <param name="districtName"></param>
-    /// <param name="municipalityCode"></param>
-    /// <param name="protectedStartDate"></param>
-    /// <param name="protectedEndDate"></param>
-    /// <returns></returns>
+    [Description("Adresse")]
     public TestPersonBuilder WithPersonAddress(string coName = "C/O", string mailDeliverySublocationIdentifier = "Rundetårn", string streetName = "Købmagergade", string streetNameAbbreviated = "Gågade", string streetBuildingIdentifier = "52A", string floorIdentifier = "ST", string suiteIdentifier = "th", string districtSubdivisionIdentifier = "Hovedstaden", short? postOfficeBoxIdentifier = 9999, string postCodeIdentifier = "1150", string districtName = "København K", short municipalityCode = 101, DateTime? protectedStartDate = null, DateTime? protectedEndDate = null)
     {
         _jobSearchTestPersonCreator.WithPersonAddress(coName, mailDeliverySublocationIdentifier, streetName, streetNameAbbreviated, streetBuildingIdentifier, floorIdentifier, suiteIdentifier, districtSubdivisionIdentifier, postOfficeBoxIdentifier, postCodeIdentifier, districtName, municipalityCode, protectedStartDate, protectedEndDate);
         return this;
     }
 
-    /// <summary>
-    /// Kontaktgruppe
-    /// </summary>
-    /// <param name="contactGroup"></param>
-    /// <param name="startDate"></param>
-    /// <param name="endDate"></param>
-    /// <returns></returns>
+    [Description("Kontaktgruppe")]
     public TestPersonBuilder WithContactGroup(ContactGroupCodeList contactGroup, DateTime startDate, DateTime? endDate)
     {
         _jobSearchTestPersonCreator.WithContactGroup((JobSearch.Cv.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);

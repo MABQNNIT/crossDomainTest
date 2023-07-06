@@ -22,7 +22,6 @@ public static class EnvironmentLoader
         await environment.StartAsync();
 
         var profileDataBuilder = new ProfileDataBuilder(environment.ProfileDataDbContainer!.GetConnectionString(true));
-        //await profileDataBuilder.Build(Constants.ModerniseringFunktionscertifikatFid);
         await profileDataBuilder.Build(Constants.LSSCertSubjectName);
 
         _isLoaded = true;

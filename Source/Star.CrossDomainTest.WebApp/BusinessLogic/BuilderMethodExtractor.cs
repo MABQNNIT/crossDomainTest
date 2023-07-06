@@ -1,5 +1,5 @@
-﻿using System.Reflection;
-using System.Xml;
+﻿using System.ComponentModel;
+using System.Reflection;
 
 namespace Star.CrossDomainTest.WebApp.BusinessLogic
 {
@@ -7,10 +7,6 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
     {
         public static IEnumerable<Method> Extract(Type builderType)
         {
-            string path = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location)!, "Star.CrossDomainTest.Infrastructure.xml");
-            XmlDocument doc = new XmlDocument();
-            doc.Load(path);
-
             MethodInfo[] methods = GetMethods(builderType);
 
             foreach (MethodInfo method in methods)
@@ -18,24 +14,16 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                 var parameters = method.GetParameters()
                     .Select(MapParameter).ToArray();
 
-                string? comment = ResolveComment(doc, method);
+                string comment = ResolveComment(method);
 
                 yield return new Method(method.Name, method.ToString()!, comment, parameters);
             }
         }
 
-        private static string? ResolveComment(XmlDocument doc, MethodInfo method)
+        private static string ResolveComment(MethodInfo method)
         {
-            foreach (XmlElement element in doc.GetElementsByTagName("member"))
-            {
-                string lookup = $".{method.Name}(";
-                if (element.GetAttribute("name").Contains(lookup))
-                {
-                    return element.FirstChild?.InnerText.Trim();
-                }
-            }
-
-            return null;
+            string? comment = method.GetCustomAttribute<DescriptionAttribute>()?.Description;
+            return comment is null ? string.Empty : $"({comment})";
         }
 
         private static MethodInfo[] GetMethods(Type builderType)

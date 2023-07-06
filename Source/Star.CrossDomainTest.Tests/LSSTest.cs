@@ -23,6 +23,8 @@ public class LssTest
             .WithBorgerkommunikationWebApi()
             .WithVisiteringOgStatusDb()
             .WithVisiteringOgStatusWebApi()
+            .WithKontaktforloebDb()
+            .WithKontaktforloebWebApi()
             .WithLss()
             .Build();
 

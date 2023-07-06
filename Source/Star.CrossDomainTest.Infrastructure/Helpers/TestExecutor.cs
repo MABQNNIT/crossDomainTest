@@ -6,7 +6,9 @@ using Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
+using Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
+using Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
@@ -17,7 +19,6 @@ using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
-using Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -72,18 +73,21 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<EksterneDataBatchJobFacade>();
         services.AddTransient<EksternKommunikationBatchJobFacade>();
         services.AddTransient<JobSearchBatchJobFacade>();
+        services.AddTransient<KontaktforloebBatchJobFacade>();
         services.AddTransient<TaxonomyBatchJobFacade>();
         services.AddTransient<VisiteringOgStatusBatchJobFacade>();
 
         services.AddTransient<IBorgerkommunikationDefaultDataProvider, BorgerkommunikationDefaultDataProvider>();
         services.AddTransient<IEksternKommunikationDefaultDataProvider, EksternKommunikationDefaultDataProvider>();
         services.AddTransient<IJobSearchDefaultDataProvider, JobSearchDefaultDataProvider>();
+        services.AddTransient<IKontaktforloebDefaultDataProvider, KontaktforloebDefaultDataProvider>();
         services.AddTransient<ITaxonomyDefaultDataProvider, TaxonomyDefaultDataProvider>();
         services.AddTransient<IVisiteringOgStatusDefaultDataProvider, VisiteringOgStatusDefaultDataProvider>();
 
         services.AddSingleton<IBorgerkommunikationEndpointProvider>(x => new BorgerkommunikationEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IEksternKommunikationEndpointProvider>(x => new EksternKommunikationEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(_containerEnvironmentBuilder));
+        services.AddSingleton<IKontaktforloebEndpointProvider>(x => new KontaktforloebEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<ITaxonomyEndpointProvider>(x => new TaxonomyEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IVisiteringOgStatusEndpointProvider>(x => new VisiteringOgStatusEndpointProvider(_containerEnvironmentBuilder));
 
@@ -140,6 +144,11 @@ public class TestExecutor : IAsyncDisposable
     public VisiteringOgStatusTestContext InVisiteringOgStatus()
     {
         return new VisiteringOgStatusTestContext(TestPerson, ServiceProvider.GetRequiredService<VisiteringOgStatusBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
+    }
+
+    public KontaktforloebTestContext InKontaktforloeb()
+    {
+        return new KontaktforloebTestContext(TestPerson, ServiceProvider.GetRequiredService<KontaktforloebBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public TaxonomyTestContext InTaxonomy()

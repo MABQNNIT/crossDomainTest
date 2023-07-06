@@ -32,6 +32,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null);
     public BorgerkommunikationEnvironment Borgerkommunikation { get; private set; } = new("latest-stable", null, null, null, null, null);
     public VisiteringOgStatusEnvironment VisiteringOgStatus { get; private set; } = new("latest-stable", null, null, null, null, null);
+    public KontaktforloebEnvironment Kontaktforloeb { get; private set; } = new("latest-stable", null, null, null, null, null);
     public WebApiContainer? Lss { get; private set; }
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
     public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
@@ -448,6 +449,129 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     }
     #endregion
 
+    #region Kontaktforloeb
+    public IContainerEnvironmentBuilderStep WithKontaktforloebDb()
+    {
+        //UsernamePasswordSet credentialSet = new(
+        //    AppCredential: new("Kontaktforleob_user", "Kontaktforleob_user123@"),
+        //    DeployCredentials: new("Kontaktforloeb_Deploy", "Kontaktforloeb_Deploy123@"),
+        //    BatchjobCredentials:new("Kontaktforloeb_Batch", "Kontaktforloeb_Batch123@"),
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+
+        const string databaseName = "Kontaktforloeb";
+        Kontaktforloeb = Kontaktforloeb with
+        {
+            Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
+        };
+
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/kontaktforloeb-db:4", databaseName, "Kontaktforloeb.mdf", "Kontaktforloeb_log.ldf", credentialSet);
+        _dataFilesList.Add(databaseFiles);
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithKontaktforloebWebApi()
+    {
+        int port = _webApiPortCounter;
+        Increment(ref _webApiPortCounter);
+
+        var container = new WebApiBuilder()
+            .WithImage($"starplatform.azurecr.io/kontaktforloeb-webapi:{Kontaktforloeb.ImageVersion}")
+            .WithName(GetNameSeed("kontaktforloeb-webapi.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("KontaktforloebUserConnectionString", Kontaktforloeb.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .DependsOn(Kontaktforloeb.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .DependsOn(ProfileDataDbContainer?.Access.Container)
+            .Build();
+
+        _containers.Add(container);
+        Kontaktforloeb = Kontaktforloeb with
+        {
+            WebApi = container
+        };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithKontaktforloebBorgerkommEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/kontaktforloeb-borgerkomm-eventreceiver:{Kontaktforloeb.ImageVersion}")
+            .WithName(GetNameSeed("kontaktforloeb-borgerkomm-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__KontaktforloebUserConnectionString", Kontaktforloeb!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(Kontaktforloeb.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        Kontaktforloeb = Kontaktforloeb with
+        {
+            EventReceiverBorgerkomm = container
+        };
+
+        return this;
+    }
+    public IContainerEnvironmentBuilderStep WithKontaktforloebVisiteringOgStatusEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/kontaktforloeb-visiteringogstatus-eventreceiver:{Kontaktforloeb.ImageVersion}")
+            .WithName(GetNameSeed("kontaktforloeb-visiteringogstatus-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__KontaktforloebUserConnectionString", Kontaktforloeb!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(Kontaktforloeb.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        Kontaktforloeb = Kontaktforloeb with
+        {
+            EventReceiverVisiteringOgStatus = container
+        };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithKontaktforloebEksterneDataEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/kontaktforloeb-eksternedata-eventreceiver:{Kontaktforloeb.ImageVersion}")
+            .WithName(GetNameSeed("kontaktforloeb-eksternedata-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__KontaktforloebUserConnectionString", Kontaktforloeb!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(Kontaktforloeb.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        Kontaktforloeb = Kontaktforloeb with
+        {
+            EventReceiverEksterneData = container
+        };
+
+        return this;
+    }
+    #endregion
+
     #region Taxonomy
     public IContainerEnvironmentBuilderStep WithTaxonomyDb()
     {
@@ -740,7 +864,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("AppSettings__JobSearch.BaseUrl", "https://" + GetNameSeed("jobsearch-webapi.star.localhost"))
             .WithEnvironment("AppSettings__Ydelsesudstilling.BaseUrl", "http://" + Dfdg!.ToDockerHttpEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__Taxonomy.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
-            .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
+            .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "https://" + GetNameSeed("kontaktforloeb-webapi.star.localhost"))
             .WithEnvironment("AppSettings__Borgerkommunikation.BaseUrl", "https://" + GetNameSeed("borgerkommunikation-webapi.star.localhost"))
             .WithEnvironment("AppSettings__Virksomhedsindsats.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__VisiteringOgStatus.BaseUrl", "https://" + GetNameSeed("visiteringogstatus-webapi.star.localhost"))

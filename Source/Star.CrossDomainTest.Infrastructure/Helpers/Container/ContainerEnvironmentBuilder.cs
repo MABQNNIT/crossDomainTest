@@ -3,7 +3,6 @@ using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
 using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
-using NetTopologySuite.Index.HPRtree;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
@@ -824,7 +823,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
         await StartDatabaseServer(_dataFilesList);
 
-        List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync()).ToList();
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        using ContainerExitedObserver containerExitedObserver = ContainerExitedObserver.Start(_containers, cancellationTokenSource);
+
+        List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync(cancellationTokenSource.Token)).ToList();
+
         await Task.WhenAll(containerStartTask);
     }
 

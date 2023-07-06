@@ -58,6 +58,7 @@ public class TestExecutor : IAsyncDisposable
             var b = new ProfileDataBuilder(environmentBuilder.ProfileDataDbContainer.GetConnectionString(true));
             await b.Build(Constants.ModerniseringFunktionscertifikatFid);
         }
+
         return executor;
     }
 
@@ -151,7 +152,7 @@ public class TestExecutor : IAsyncDisposable
 
         if (_containerEnvironmentBuilder is IAsyncDisposable disposable)
         {
-	        await disposable.DisposeAsync();
+            await disposable.DisposeAsync();
         }
     }
 }

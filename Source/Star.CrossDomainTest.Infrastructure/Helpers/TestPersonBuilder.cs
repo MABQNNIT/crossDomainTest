@@ -5,6 +5,7 @@ using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Security;
 using Star.JobSearch.CrossDomainTest;
+using Star.VisiteringOgStatus.CrossDomainTest;
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
@@ -21,6 +22,7 @@ public class TestPersonBuilder
     private readonly IJobSearchTestPersonCreator _jobSearchTestPersonCreator;
     private readonly IEksternKommunikationTestPersonCreator _eksternKommunikationTestPersonCreator;
     private readonly IBorgerkommunikationTestPersonCreator _borgerKommunikationTestPersonCreator;
+    private readonly IVisiteringOgStatusTestPersonCreator _visiteringOgStatusTestPersonCreator;
     private readonly List<Action> _actions = new();
 
     private TestPersonBuilder(IContainerEnvironmentBuilder? containerEnvironmentBuilder)
@@ -36,6 +38,10 @@ public class TestPersonBuilder
         _borgerKommunikationTestPersonCreator = containerEnvironmentBuilder?.Borgerkommunikation?.Database is null
            ? new NullBorgerkommunikationTestPersonCreator()
            : new BorgerkommunikationTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Borgerkommunikation!.Database!.GetConnectionString(true, x => x.DeployCredentials));
+
+        _visiteringOgStatusTestPersonCreator = containerEnvironmentBuilder?.VisiteringOgStatus?.Database is null
+            ? new NullVisiteringOgStatusTestPersonCreator()
+            : new VisiteringOgStatusTestPersonCreatorFactory().Create(containerEnvironmentBuilder.VisiteringOgStatus!.Database!.GetConnectionString(true, x => x.DeployCredentials));
     }
 
     public static TestPersonBuilder Create(IContainerEnvironmentBuilder builder)
@@ -93,6 +99,7 @@ public class TestPersonBuilder
         _jobSearchTestPersonCreator.WithJobCenter(jobCenter);
         _eksternKommunikationTestPersonCreator.WithJobCenter(jobCenter);
         _borgerKommunikationTestPersonCreator.WithJobCenter(jobCenter);
+        _visiteringOgStatusTestPersonCreator.WithJobCenter(int.Parse(jobCenter));
         return this;
     }
 
@@ -108,6 +115,7 @@ public class TestPersonBuilder
         _unemploymentFundCode = unemploymentFund;
         _jobSearchTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
         _eksternKommunikationTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
+        _visiteringOgStatusTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
         return this;
     }
 
@@ -184,6 +192,7 @@ public class TestPersonBuilder
         _jobSearchTestPersonCreator.WithContactGroup((JobSearch.Cv.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
         _eksternKommunikationTestPersonCreator.WithContactGroup((EksternKommunikation.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
         _borgerKommunikationTestPersonCreator.WithContactGroup((Borgerkommunikation.DomainModel.CodeLists.Static.KontaktgruppeTypeCodeList)contactGroup, startDate, endDate);
+        _visiteringOgStatusTestPersonCreator.WithContactGroup((VisiteringOgStatus.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
         return this;
     }
 
@@ -201,6 +210,7 @@ public class TestPersonBuilder
         await _jobSearchTestPersonCreator.Create(input, securityContext);
         await _eksternKommunikationTestPersonCreator.Create(input, securityContext);
         await _borgerKommunikationTestPersonCreator.Create(input, securityContext);
+        await _visiteringOgStatusTestPersonCreator.Create(input, securityContext);
 
         foreach (var action in _actions)
         {

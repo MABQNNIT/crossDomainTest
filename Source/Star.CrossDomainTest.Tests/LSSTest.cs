@@ -21,6 +21,8 @@ public class LssTest
             .WithJobSearchWebApi()
             .WithBorgerkommunikationDb()
             .WithBorgerkommunikationWebApi()
+            .WithVisiteringOgStatusDb()
+            .WithVisiteringOgStatusWebApi()
             .WithLss()
             .Build();
 

@@ -19,6 +19,11 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithVisiteringOgStatusEksterneDataEventreceiver();
     IContainerEnvironmentBuilderStep WithVisiteringOgStatusDFDGEventreceiver();
     IContainerEnvironmentBuilderStep WithVisiteringOgStatusBorgerkommEventreceiver();
+    IContainerEnvironmentBuilderStep WithKontaktforloebDb();
+    IContainerEnvironmentBuilderStep WithKontaktforloebWebApi();
+    IContainerEnvironmentBuilderStep WithKontaktforloebBorgerkommEventreceiver();
+    IContainerEnvironmentBuilderStep WithKontaktforloebVisiteringOgStatusEventreceiver();
+    IContainerEnvironmentBuilderStep WithKontaktforloebEksterneDataEventreceiver();
     IContainerEnvironmentBuilderStep WithStagingDwh();
     IContainerEnvironmentBuilderStep WithRabbitMq();
     IContainerEnvironmentBuilderStep WithTaxonomyDb();

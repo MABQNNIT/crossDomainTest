@@ -23,6 +23,7 @@ public interface IContainerEnvironmentBuilder
     public EksternKommunikationEnvironment EksternKommunikation { get; }
     public BorgerkommunikationEnvironment Borgerkommunikation { get; }
     public VisiteringOgStatusEnvironment VisiteringOgStatus { get; }
+    public KontaktforloebEnvironment Kontaktforloeb { get; }
     public WebApiContainer? Lss { get; }
     public IContainer? RabbitMqContainer { get; }
     public DatabaseContext? ProfileDataDbContainer { get; }

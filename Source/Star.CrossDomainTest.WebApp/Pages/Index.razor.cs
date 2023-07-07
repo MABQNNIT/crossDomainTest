@@ -12,31 +12,29 @@ namespace Star.CrossDomainTest.WebApp.Pages
 {
     public partial class Index : ComponentBase
     {
-        private List<MethodDefinitionModel> _methods = new List<MethodDefinitionModel>();
+        private List<MethodDefinitionModel> _methods = new();
         private MethodModel _currentModel = GetNullMethod();
-        private List<BuilderActionModel> _actions = new List<BuilderActionModel>();
-        private List<PersonaModel> _personas = new List<PersonaModel>();
-        private List<PersonaModel> _history = new List<PersonaModel>();
+        private List<BuilderActionModel> _actions = new();
+        private List<PersonaModel> _personas = new();
+        private readonly List<PersonaModel> _history = new();
         private bool _loading = true;
-        private List<WebApiEndpoint> _webApiEndpoints = new List<WebApiEndpoint>();
+        private List<WebApiEndpoint> _webApiEndpoints = new();
 
         [Inject]
-        public IJSRuntime JavaScriptExecutor { get; set; }
+        public IJSRuntime? JavaScriptExecutor { get; set; }
 
         protected override void OnInitialized()
         {
-            var dataProvider = new DataProvider();
-
-            _methods = dataProvider.GetMethodDefinitions().OrderBy(x => x.Name).ToList();
+            _methods = DataProvider.GetMethodDefinitions().OrderBy(x => x.Name).ToList();
             _methods.Insert(0, GetDefaultMethodDefinition());
-            _personas = dataProvider.GetPersonas().ToList();
+            _personas = DataProvider.GetPersonas().ToList();
         }
 
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
             if (firstRender)
             {
-                await Task.Run(() => EnvironmentLoader.Load());
+                await Task.Run(EnvironmentLoader.Load);
                 var environment = EnvironmentLoader.GetEnvironment();
                 _webApiEndpoints = environment.GetWebApiEndpoints().ToList();
 
@@ -51,15 +49,15 @@ namespace Star.CrossDomainTest.WebApp.Pages
             try
             {
                 // Tasken kan ikke awaites direkte, da det giver deadlocks
-                TestPerson testPerson = await Task.Run(() => new DataProvider().Build(_actions.ToArray()));
+                TestPerson testPerson = await Task.Run(() => DataProvider.Build(_actions.ToArray()));
 
                 _history.Add(BuildPersona(_actions, testPerson.CivilRegistrationIdentifier));
                 _actions.Clear();
-                await JavaScriptExecutor.InvokeVoidAsync("showMessageBox", "Person successfully created");
+                await JavaScriptExecutor!.InvokeVoidAsync("showMessageBox", "Person successfully created");
             }
             catch (Exception ex)
             {
-                await JavaScriptExecutor.InvokeVoidAsync("alert", ex.Message);
+                await JavaScriptExecutor!.InvokeVoidAsync("alert", ex.Message);
             }
         }
 
@@ -95,8 +93,8 @@ namespace Star.CrossDomainTest.WebApp.Pages
         {
             List<MethodModel> methodCalls = actions.Select(x => x.Method).ToList();
 
-            string? fullName = methodCalls.FirstOrDefault(x => x.MethodName.In("WithPersonName"))?.Arguments.Select(x => x.Value).StringJoin(" ");
-            string? specifiedCpr = methodCalls.FirstOrDefault(x => x.MethodName == "WithCpr")?.Arguments.First().Value;
+            string? fullName = methodCalls.FirstOrDefault(x => x.MethodName.In(nameof(TestPersonBuilder.WithPersonName)))?.Arguments.Select(x => x.Value).StringJoin(" ");
+            string? specifiedCpr = methodCalls.FirstOrDefault(x => x.MethodName == nameof(TestPersonBuilder.WithCpr))?.Arguments.First().Value;
             int? specifiedAge = GetSpecifiedAge(methodCalls);
 
             return new PersonaModel
@@ -111,7 +109,7 @@ namespace Star.CrossDomainTest.WebApp.Pages
 
         private static int? GetSpecifiedAge(List<MethodModel> methodCalls)
         {
-            string? value = methodCalls.FirstOrDefault(x => x.MethodName == "WithAge")?.Arguments.First().Value;
+            string? value = methodCalls.FirstOrDefault(x => x.MethodName == nameof(TestPersonBuilder.WithAge))?.Arguments.First().Value;
             if (value == null)
             {
                 return null;
@@ -203,7 +201,8 @@ namespace Star.CrossDomainTest.WebApp.Pages
                 Id = "NULL",
                 FullName = "Choose an action",
                 Name = "Choose an action",
-                Parameters = Enumerable.Empty<ParameterDefinitionModel>()
+                Parameters = Enumerable.Empty<ParameterDefinitionModel>(),
+                Description = null
             };
         }
     }

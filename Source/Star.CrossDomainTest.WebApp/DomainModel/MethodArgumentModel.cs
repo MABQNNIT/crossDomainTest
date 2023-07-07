@@ -2,18 +2,10 @@
 {
     public class MethodArgumentModel
     {
-        public string Name { get; set; }
-        public string? Value { get; set; }
-        public bool IsCodeList { get; set; }
-        public IEnumerable<CodeListItem>? CodeListItems { get; set; }
+        public required string Name { get; init; }
+        public required string? Value { get; set; }
+        public required bool IsCodeList { get; set; }
+        public required IEnumerable<CodeListItem>? CodeListItems { get; set; }
         public string InputType => "text";
-    }
-
-    public static class InputTypeResolver
-    {
-        public static string GetInputType(string typeFullName)
-        {
-            throw new NotImplementedException();
-        }
     }
 }

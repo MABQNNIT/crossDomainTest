@@ -4,9 +4,9 @@ using Star.CrossDomainTest.WebApp.DomainModel;
 
 namespace Star.CrossDomainTest.WebApp.BusinessLogic
 {
-    public class DataProvider
+    public static class DataProvider
     {
-        public IEnumerable<MethodDefinitionModel> GetMethodDefinitions()
+        public static IEnumerable<MethodDefinitionModel> GetMethodDefinitions()
         {
             var methods = BuilderMethodExtractor.Extract(typeof(TestPersonBuilder));
 
@@ -15,7 +15,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                 Id = x.Id,
                 FullName = x.FullName,
                 Name = x.Name,
-                Description = x.Description != null ? $"({x.Description})" : string.Empty,
+                Description = x.Description,
                 Parameters = x.Parameters.Select(p => new ParameterDefinitionModel
                 {
                     Name = p.Name,
@@ -27,28 +27,35 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
             }).ToList();
         }
 
-        public IEnumerable<PersonaModel> GetPersonas()
+        public static IEnumerable<PersonaModel> GetPersonas()
         {
             return new List<PersonaModel>
             {
-                new PersonaModel
+                new()
                 {
                     Id = Guid.NewGuid(),
                     Age = 32, Cpr = "0101010000", Name = "Hans-Age", MethodCalls = new List<MethodModel>
                     {
-                        new MethodModel
+                        new()
                         {
                             MethodId = "a", MethodName = "WithCpr", Arguments = new List<MethodArgumentModel>
                             {
-                                new MethodArgumentModel { Name = "cpr", Value = "0101010000" }
-                            }
+                                new()
+                                {
+                                    Name = "cpr", 
+                                    Value = "0101010000",
+                                    CodeListItems = new List<CodeListItem>(),
+                                    IsCodeList = false
+                                }
+                            },
+                            Description = null
                         }
                     }
                 }
             };
         }
 
-        public async Task<TestPerson> Build(IEnumerable<BuilderActionModel> actions)
+        public static async Task<TestPerson> Build(IEnumerable<BuilderActionModel> actions)
         {
             IContainerEnvironmentBuilder environment = EnvironmentLoader.GetEnvironment();
 

@@ -19,6 +19,7 @@ using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
+using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -70,6 +71,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
         services.AddSingleton<EventHandlerManager>();
         
+        services.AddTransient<BorgerindsatsBatchJobFacade>();
         services.AddTransient<BorgerkommunikationBatchJobFacade>();
         services.AddTransient<EksterneDataBatchJobFacade>();
         services.AddTransient<EksternKommunikationBatchJobFacade>();
@@ -78,6 +80,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<TaxonomyBatchJobFacade>();
         services.AddTransient<VisiteringOgStatusBatchJobFacade>();
 
+        services.AddTransient<IBorgerindsatsDefaultDataProvider, BorgerindsatsDefaultDataProvider>();
         services.AddTransient<IBorgerkommunikationDefaultDataProvider, BorgerkommunikationDefaultDataProvider>();
         services.AddTransient<IEksternKommunikationDefaultDataProvider, EksternKommunikationDefaultDataProvider>();
         services.AddTransient<IJobSearchDefaultDataProvider, JobSearchDefaultDataProvider>();
@@ -85,6 +88,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<ITaxonomyDefaultDataProvider, TaxonomyDefaultDataProvider>();
         services.AddTransient<IVisiteringOgStatusDefaultDataProvider, VisiteringOgStatusDefaultDataProvider>();
 
+        services.AddSingleton<IBorgerindsatsEndpointProvider>(x => new BorgerindsatsEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IBorgerkommunikationEndpointProvider>(x => new BorgerkommunikationEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IEksternKommunikationEndpointProvider>(x => new EksternKommunikationEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(_containerEnvironmentBuilder));
@@ -150,6 +154,11 @@ public class TestExecutor : IAsyncDisposable
     public KontaktforloebTestContext InKontaktforloeb()
     {
         return new KontaktforloebTestContext(TestPerson, ServiceProvider.GetRequiredService<KontaktforloebBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
+    }
+
+    public BorgerinsdatsTestContext InBorgerindsats()
+    {
+        return new BorgerinsdatsTestContext(TestPerson, ServiceProvider.GetRequiredService<BorgerindsatsBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public TaxonomyTestContext InTaxonomy()

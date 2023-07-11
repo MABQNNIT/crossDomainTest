@@ -29,6 +29,12 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithBorgerindsatsBorgerkommEventreceiver();
     IContainerEnvironmentBuilderStep WithBorgerindsatsVisiteringOgStatusEventreceiver();
     IContainerEnvironmentBuilderStep WithBorgerindsatsEksterneDataEventreceiver();
+    IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsDb();
+    IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsWebApi();
+    IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsBorgerkommEventreceiver();
+    IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsVisiteringOgStatusEventreceiver();
+    IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsEksterneDataEventreceiver();
+    IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsTaxonomyEventreceiver();
     IContainerEnvironmentBuilderStep WithStagingDwh();
     IContainerEnvironmentBuilderStep WithRabbitMq();
     IContainerEnvironmentBuilderStep WithTaxonomyDb();

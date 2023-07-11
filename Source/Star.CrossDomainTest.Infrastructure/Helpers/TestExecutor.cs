@@ -20,6 +20,8 @@ using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats;
+using Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats;
+using BorgerkommunikationBatchJobFacade = Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation.BorgerkommunikationBatchJobFacade;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -78,6 +80,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<JobSearchBatchJobFacade>();
         services.AddTransient<KontaktforloebBatchJobFacade>();
         services.AddTransient<TaxonomyBatchJobFacade>();
+        services.AddTransient<VirksomhedsIndsatsBatchJobFacade>();
         services.AddTransient<VisiteringOgStatusBatchJobFacade>();
 
         services.AddTransient<IBorgerindsatsDefaultDataProvider, BorgerindsatsDefaultDataProvider>();
@@ -86,6 +89,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<IJobSearchDefaultDataProvider, JobSearchDefaultDataProvider>();
         services.AddTransient<IKontaktforloebDefaultDataProvider, KontaktforloebDefaultDataProvider>();
         services.AddTransient<ITaxonomyDefaultDataProvider, TaxonomyDefaultDataProvider>();
+        services.AddTransient<IVirksomhedsIndsatsDefaultDataProvider, VirksomhedsIndsatsDefaultDataProvider>();
         services.AddTransient<IVisiteringOgStatusDefaultDataProvider, VisiteringOgStatusDefaultDataProvider>();
 
         services.AddSingleton<IBorgerindsatsEndpointProvider>(x => new BorgerindsatsEndpointProvider(_containerEnvironmentBuilder));
@@ -94,6 +98,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IKontaktforloebEndpointProvider>(x => new KontaktforloebEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<ITaxonomyEndpointProvider>(x => new TaxonomyEndpointProvider(_containerEnvironmentBuilder));
+        services.AddSingleton<IVirksomhedsIndsatsEndpointProvider>(x => new VirksomhedsIndsatsEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IVisiteringOgStatusEndpointProvider>(x => new VisiteringOgStatusEndpointProvider(_containerEnvironmentBuilder));
 
         services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
@@ -159,6 +164,11 @@ public class TestExecutor : IAsyncDisposable
     public BorgerinsdatsTestContext InBorgerindsats()
     {
         return new BorgerinsdatsTestContext(TestPerson, ServiceProvider.GetRequiredService<BorgerindsatsBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
+    }
+
+    public VirksomhedsIndsatsTestContext InVirksomhedsIndsats()
+    {
+        return new VirksomhedsIndsatsTestContext(TestPerson, ServiceProvider.GetRequiredService<VirksomhedsIndsatsBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public TaxonomyTestContext InTaxonomy()

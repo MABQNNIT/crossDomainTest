@@ -26,6 +26,8 @@
 		<PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2023.3.0.62" />
 		<PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2023.3.0.16" />
 		<PackageReference Include="Star.JobSearch.ClientApi" Version="2023.3.0.44" />
+		<PackageReference Include="Star.VirksomhedsIndsats.ClientApi" Version="2023.3.0.155" />
+		<PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2023.3.0.155" />
 		<PackageReference Include="Star.VisiteringOgStatus.ClientApi" Version="2023.3.0.41" />
 		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2023.3.0.41" />
 		<PackageReference Include="TestContainers" Version="3.3.0" />

@@ -33,6 +33,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public BorgerkommunikationEnvironment Borgerkommunikation { get; private set; } = new("latest-stable", null, null, null, null, null);
     public VisiteringOgStatusEnvironment VisiteringOgStatus { get; private set; } = new("latest-stable", null, null, null, null, null);
     public KontaktforloebEnvironment Kontaktforloeb { get; private set; } = new("latest-stable", null, null, null, null, null);
+    public BorgerindsatsEnvironment Borgerindsats { get; private set; } = new("latest-stable", null, null, null, null, null);
     public WebApiContainer? Lss { get; private set; }
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
     public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
@@ -134,6 +135,124 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         _containers.Add(_initContainer);
     }
 
+    #region Borgerindsats
+    public IContainerEnvironmentBuilderStep WithBorgerindsatsDb()
+    {
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+
+        const string databaseName = "Borgerindsats";
+        Borgerindsats = Borgerindsats with
+        {
+            Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
+        };
+
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/borgerindsats-db:13", databaseName, "Borgerindsats.mdf", "Borgerindsats_log.ldf", credentialSet);
+        _dataFilesList.Add(databaseFiles);
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithBorgerindsatsWebApi()
+    {
+        int port = _webApiPortCounter;
+        Increment(ref _webApiPortCounter);
+
+        var container = new WebApiBuilder()
+            .WithImage($"starplatform.azurecr.io/borgerindsats-webapi:{Borgerindsats.ImageVersion}")
+            .WithName(GetNameSeed("borgerindsats-webapi.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("UserConnectionString", Borgerindsats.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .DependsOn(Borgerindsats.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .DependsOn(ProfileDataDbContainer?.Access.Container)
+            .Build();
+
+        _containers.Add(container);
+        Borgerindsats = Borgerindsats with
+        {
+            WebApi = container
+        };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithBorgerindsatsBorgerkommEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/borgerindsats-borgerkomm-eventreceiver:{Borgerindsats.ImageVersion}")
+            .WithName(GetNameSeed("borgerindsats-borgerkomm-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__UserConnectionString", Borgerindsats!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(Borgerindsats.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        Borgerindsats = Borgerindsats with
+        {
+            EventReceiverBorgerkomm = container
+        };
+
+        return this;
+    }
+    public IContainerEnvironmentBuilderStep WithBorgerindsatsVisiteringOgStatusEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/borgerindsats-visiteringogstatus-eventreceiver:{Borgerindsats.ImageVersion}")
+            .WithName(GetNameSeed("borgerindsats-visiteringogstatus-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__UserConnectionString", Borgerindsats!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(Borgerindsats.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        Borgerindsats = Borgerindsats with
+        {
+            EventReceiverVisiteringOgStatus = container
+        };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithBorgerindsatsEksterneDataEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/borgerindsats-eksternedata-eventreceiver:{Borgerindsats.ImageVersion}")
+            .WithName(GetNameSeed("borgerindsats-eksternedata-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__UserConnectionString", Borgerindsats!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(Borgerindsats.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        Borgerindsats = Borgerindsats with
+        {
+            EventReceiverEksterneData = container
+        };
+
+        return this;
+    }
+    #endregion
     #region Borgerkommunikation
     public IContainerEnvironmentBuilderStep WithBorgerkommunikationDb()
     {

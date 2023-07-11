@@ -1,4 +1,5 @@
-﻿using Star.Borgerkommunikation.CrossDomainTest;
+﻿using Star.Borgerindsats.CrossDomainTest;
+using Star.Borgerkommunikation.CrossDomainTest;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.CrossDomainTestFramework;
@@ -26,6 +27,7 @@ public class TestPersonBuilder
     private readonly IBorgerkommunikationTestPersonCreator _borgerKommunikationTestPersonCreator;
     private readonly IVisiteringOgStatusTestPersonCreator _visiteringOgStatusTestPersonCreator;
     private readonly IKontaktforloebTestPersonCreator _kontaktforloebTestPersonCreator;
+    private readonly IBorgerindsatsTestPersonCreator _borgerindsatsTestPersonCreator;
     private readonly List<Action> _actions = new();
 
     private TestPersonBuilder(IContainerEnvironmentBuilder? containerEnvironmentBuilder)
@@ -49,6 +51,10 @@ public class TestPersonBuilder
         _kontaktforloebTestPersonCreator = containerEnvironmentBuilder?.Kontaktforloeb?.Database is null
             ? new NullKontaktforloebTestPersonCreator()
             : new KontaktforloebTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Kontaktforloeb!.Database!.GetConnectionString(true, x => x.DeployCredentials));
+
+        _borgerindsatsTestPersonCreator = containerEnvironmentBuilder?.Borgerindsats?.Database is null
+            ? new NullBorgerindsatsTestPersonCreator()
+            : new BorgerindsatsTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Borgerindsats!.Database!.GetConnectionString(true, x => x.DeployCredentials));
     }
 
     public static TestPersonBuilder Create(IContainerEnvironmentBuilder builder)
@@ -92,6 +98,7 @@ public class TestPersonBuilder
         _borgerKommunikationTestPersonCreator.WithJobCenter(jobCenter);
         _visiteringOgStatusTestPersonCreator.WithJobCenter(int.Parse(jobCenter));
         _kontaktforloebTestPersonCreator.WithJobCenter(jobCenter);
+        _borgerindsatsTestPersonCreator.WithJobCenter(jobCenter);
         return this;
     }
 
@@ -135,6 +142,7 @@ public class TestPersonBuilder
         _borgerKommunikationTestPersonCreator.WithContactGroup((Borgerkommunikation.DomainModel.CodeLists.Static.KontaktgruppeTypeCodeList)contactGroup, startDate, endDate);
         _visiteringOgStatusTestPersonCreator.WithContactGroup((VisiteringOgStatus.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
         _kontaktforloebTestPersonCreator.WithKontaktgruppe((Kontaktforloeb.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
+        _borgerindsatsTestPersonCreator.WithContactGroup((Borgerindsats.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup);
         return this;
     }
 
@@ -154,6 +162,7 @@ public class TestPersonBuilder
         await _borgerKommunikationTestPersonCreator.Create(input, securityContext);
         await _visiteringOgStatusTestPersonCreator.Create(input, securityContext);
         await _kontaktforloebTestPersonCreator.Create(input, securityContext);
+        await _borgerindsatsTestPersonCreator.Create(input, securityContext);
 
         foreach (var action in _actions)
         {

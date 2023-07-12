@@ -35,6 +35,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public KontaktforloebEnvironment Kontaktforloeb { get; private set; } = new("latest-stable", null, null, null, null, null);
     public BorgerindsatsEnvironment Borgerindsats { get; private set; } = new("latest-stable", null, null, null, null, null);
     public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; private set; } = new("latest-stable", null, null, null, null, null, null);
+    public MatchEnvironment Match { get; private set; } = new("latest-stable", null, null);
     public WebApiContainer? Lss { get; private set; }
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
     public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
@@ -687,6 +688,54 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         Kontaktforloeb = Kontaktforloeb with
         {
             EventReceiverEksterneData = container
+        };
+
+        return this;
+    }
+    #endregion
+
+    #region Match
+    public IContainerEnvironmentBuilderStep WithMatchDb()
+    {
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+
+        const string databaseName = "Match";
+        Match = Match with
+        {
+            Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
+        };
+
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/match-db:3", databaseName, "Match.mdf", "Match_log.ldf", credentialSet);
+        _dataFilesList.Add(databaseFiles);
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithMatchWebApi()
+    {
+        int port = _webApiPortCounter;
+        Increment(ref _webApiPortCounter);
+
+        var container = new WebApiBuilder()
+            .WithImage($"starplatform.azurecr.io/match-webapi:{Match.ImageVersion}")
+            .WithName(GetNameSeed("match-webapi.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("UserConnectionString", Match.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .DependsOn(Match.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .DependsOn(ProfileDataDbContainer?.Access.Container)
+            .Build();
+
+        _containers.Add(container);
+        Match = Match with
+        {
+            WebApi = container
         };
 
         return this;

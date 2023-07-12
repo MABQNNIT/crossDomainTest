@@ -35,6 +35,8 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsVisiteringOgStatusEventreceiver();
     IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsEksterneDataEventreceiver();
     IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsTaxonomyEventreceiver();
+    IContainerEnvironmentBuilderStep WithMatchDb();
+    IContainerEnvironmentBuilderStep WithMatchWebApi();
     IContainerEnvironmentBuilderStep WithStagingDwh();
     IContainerEnvironmentBuilderStep WithRabbitMq();
     IContainerEnvironmentBuilderStep WithTaxonomyDb();

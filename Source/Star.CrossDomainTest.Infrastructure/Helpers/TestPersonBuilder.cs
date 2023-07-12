@@ -7,6 +7,7 @@ using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Security;
 using Star.JobSearch.CrossDomainTest;
 using Star.Kontaktforloeb.CrossDomainTest;
+using Star.Match.CrossDomainTest;
 using Star.VirksomhedsIndsats.CrossDomainTest;
 using Star.VisiteringOgStatus.CrossDomainTest;
 using System;
@@ -30,6 +31,7 @@ public class TestPersonBuilder
     private readonly IKontaktforloebTestPersonCreator _kontaktforloebTestPersonCreator;
     private readonly IBorgerindsatsTestPersonCreator _borgerindsatsTestPersonCreator;
     private readonly IVirksomhedsIndsatsTestPersonCreator _virksomhedsIndsatsTestPersonCreator;
+    private readonly IMatchTestPersonCreator _matchTestPersonCreator;
     private readonly List<Action> _actions = new();
 
     private TestPersonBuilder(IContainerEnvironmentBuilder? containerEnvironmentBuilder)
@@ -61,6 +63,10 @@ public class TestPersonBuilder
         _virksomhedsIndsatsTestPersonCreator = containerEnvironmentBuilder?.VirksomhedsIndsats?.Database is null
             ? new NullVirksomhedsIndsatsTestPersonCreator()
             : new VirksomhedsIndsatsTestPersonCreatorFactory().Create(containerEnvironmentBuilder.VirksomhedsIndsats!.Database!.GetConnectionString(true, x => x.DeployCredentials));
+
+        _matchTestPersonCreator = containerEnvironmentBuilder?.Match?.Database is null
+            ? new NullMatchTestPersonCreator()
+            : new MatchTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Match!.Database!.GetConnectionString(true, x => x.DeployCredentials));
     }
 
     public static TestPersonBuilder Create(IContainerEnvironmentBuilder builder)
@@ -173,6 +179,7 @@ public class TestPersonBuilder
         await _kontaktforloebTestPersonCreator.Create(input, securityContext);
         await _borgerindsatsTestPersonCreator.Create(input, securityContext);
         await _virksomhedsIndsatsTestPersonCreator.Create(input, securityContext);
+        await _matchTestPersonCreator.Create(input, securityContext);
 
         foreach (var action in _actions)
         {

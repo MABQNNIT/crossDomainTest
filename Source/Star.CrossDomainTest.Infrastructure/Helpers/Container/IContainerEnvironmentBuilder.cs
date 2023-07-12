@@ -26,6 +26,7 @@ public interface IContainerEnvironmentBuilder
     public KontaktforloebEnvironment Kontaktforloeb { get; }
     public BorgerindsatsEnvironment Borgerindsats { get; }
     public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; }
+    public MatchEnvironment Match { get; }
     public WebApiContainer? Lss { get; }
     public IContainer? RabbitMqContainer { get; }
     public DatabaseContext? ProfileDataDbContainer { get; }

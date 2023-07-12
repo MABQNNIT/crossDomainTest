@@ -25,6 +25,8 @@ public class LssTest
             .WithVisiteringOgStatusWebApi()
             .WithKontaktforloebDb()
             .WithKontaktforloebWebApi()
+            .WithVirksomhedsIndsatsDb()
+            .WithVirksomhedsIndsatsWebApi()
             .WithLss()
             .Build();
 

@@ -34,6 +34,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public VisiteringOgStatusEnvironment VisiteringOgStatus { get; private set; } = new("latest-stable", null, null, null, null, null);
     public KontaktforloebEnvironment Kontaktforloeb { get; private set; } = new("latest-stable", null, null, null, null, null);
     public BorgerindsatsEnvironment Borgerindsats { get; private set; } = new("latest-stable", null, null, null, null, null);
+    public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public WebApiContainer? Lss { get; private set; }
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
     public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
@@ -253,6 +254,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
     #endregion
+
     #region Borgerkommunikation
     public IContainerEnvironmentBuilderStep WithBorgerkommunikationDb()
     {
@@ -738,6 +740,149 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     }
     #endregion
 
+    #region VirksomhedsIndsats
+    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsDb()
+    {
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+
+        const string databaseName = "VirksomhedsIndsats";
+        VirksomhedsIndsats = VirksomhedsIndsats with
+        {
+            Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
+        };
+
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/virksomhedsindsats-db:2", databaseName, "VirksomhedsIndsats.mdf", "VirksomhedsIndsats_log.ldf", credentialSet);
+        _dataFilesList.Add(databaseFiles);
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsWebApi()
+    {
+        int port = _webApiPortCounter;
+        Increment(ref _webApiPortCounter);
+
+        var container = new WebApiBuilder()
+            .WithImage($"starplatform.azurecr.io/virksomhedsindsats-webapi:{VirksomhedsIndsats.ImageVersion}")
+            .WithName(GetNameSeed("virksomhedsindsats-webapi.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("VirksomhedsIndsatsUserConnectionString", VirksomhedsIndsats.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .DependsOn(VirksomhedsIndsats.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .DependsOn(ProfileDataDbContainer?.Access.Container)
+            .Build();
+
+        _containers.Add(container);
+        VirksomhedsIndsats = VirksomhedsIndsats with
+        {
+            WebApi = container
+        };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsBorgerkommEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/virksomhedsindsats-borgerkomm-eventreceiver:{VirksomhedsIndsats.ImageVersion}")
+            .WithName(GetNameSeed("virksomhedsindsats-borgerkomm-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__VirksomhedsIndsatsUserConnectionString", VirksomhedsIndsats!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(VirksomhedsIndsats.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        VirksomhedsIndsats = VirksomhedsIndsats with
+        {
+            EventReceiverBorgerkomm = container
+        };
+
+        return this;
+    }
+    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsVisiteringOgStatusEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/virksomhedsindsats-visiteringogstatus-eventreceiver:{VirksomhedsIndsats.ImageVersion}")
+            .WithName(GetNameSeed("virksomhedsindsats-visiteringogstatus-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__VirksomhedsIndsatsUserConnectionString", VirksomhedsIndsats!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(VirksomhedsIndsats.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        VirksomhedsIndsats = VirksomhedsIndsats with
+        {
+            EventReceiverVisiteringOgStatus = container
+        };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsEksterneDataEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/virksomhedsindsats-eksternedata-eventreceiver:{VirksomhedsIndsats.ImageVersion}")
+            .WithName(GetNameSeed("virksomhedsindsats-eksternedata-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__VirksomhedsIndsatsUserConnectionString", VirksomhedsIndsats!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(VirksomhedsIndsats.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        VirksomhedsIndsats = VirksomhedsIndsats with
+        {
+            EventReceiverEksterneData = container
+        };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsTaxonomyEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/virksomhedsindsats-taxonomy-eventreceiver:{VirksomhedsIndsats.ImageVersion}")
+            .WithName(GetNameSeed("virksomhedsindsats-taxonomy-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__VirksomhedsIndsatsUserConnectionString", VirksomhedsIndsats!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(VirksomhedsIndsats.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        VirksomhedsIndsats = VirksomhedsIndsats with
+        {
+            EventReceiverTaxonomy = container
+        };
+
+        return this;
+    }
+    #endregion
+
     #region VisiteringOgStatus
     public IContainerEnvironmentBuilderStep WithVisiteringOgStatusDb()
     {
@@ -985,7 +1130,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("AppSettings__Taxonomy.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "https://" + GetNameSeed("kontaktforloeb-webapi.star.localhost"))
             .WithEnvironment("AppSettings__Borgerkommunikation.BaseUrl", "https://" + GetNameSeed("borgerkommunikation-webapi.star.localhost"))
-            .WithEnvironment("AppSettings__Virksomhedsindsats.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
+            .WithEnvironment("AppSettings__Virksomhedsindsats.BaseUrl", "https://" + GetNameSeed("virksomhedsindsats-webapi.star.localhost"))
             .WithEnvironment("AppSettings__VisiteringOgStatus.BaseUrl", "https://" + GetNameSeed("visiteringogstatus-webapi.star.localhost"))
             .WithEnvironment("AppSettings__EksterneData.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__ExternalSystemUrl.JobnetGodkendelsesModul", Jobnet!.ToDockerHttpsEndpoint(includeProtocol: false))

@@ -2,12 +2,15 @@
 using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
+using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 using Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb;
+using Star.CrossDomainTest.Infrastructure.Facades.Match;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
+using Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats;
 using Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
@@ -19,8 +22,6 @@ using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
-using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats;
-using Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats;
 using BorgerkommunikationBatchJobFacade = Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation.BorgerkommunikationBatchJobFacade;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
@@ -79,6 +80,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<EksternKommunikationBatchJobFacade>();
         services.AddTransient<JobSearchBatchJobFacade>();
         services.AddTransient<KontaktforloebBatchJobFacade>();
+        services.AddTransient<MatchBatchJobFacade>();
         services.AddTransient<TaxonomyBatchJobFacade>();
         services.AddTransient<VirksomhedsIndsatsBatchJobFacade>();
         services.AddTransient<VisiteringOgStatusBatchJobFacade>();
@@ -88,6 +90,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<IEksternKommunikationDefaultDataProvider, EksternKommunikationDefaultDataProvider>();
         services.AddTransient<IJobSearchDefaultDataProvider, JobSearchDefaultDataProvider>();
         services.AddTransient<IKontaktforloebDefaultDataProvider, KontaktforloebDefaultDataProvider>();
+        services.AddTransient<IMatchDefaultDataProvider, MatchDefaultDataProvider>();
         services.AddTransient<ITaxonomyDefaultDataProvider, TaxonomyDefaultDataProvider>();
         services.AddTransient<IVirksomhedsIndsatsDefaultDataProvider, VirksomhedsIndsatsDefaultDataProvider>();
         services.AddTransient<IVisiteringOgStatusDefaultDataProvider, VisiteringOgStatusDefaultDataProvider>();
@@ -97,6 +100,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddSingleton<IEksternKommunikationEndpointProvider>(x => new EksternKommunikationEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IKontaktforloebEndpointProvider>(x => new KontaktforloebEndpointProvider(_containerEnvironmentBuilder));
+        services.AddSingleton<IMatchEndpointProvider>(x => new MatchEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<ITaxonomyEndpointProvider>(x => new TaxonomyEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IVirksomhedsIndsatsEndpointProvider>(x => new VirksomhedsIndsatsEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IVisiteringOgStatusEndpointProvider>(x => new VisiteringOgStatusEndpointProvider(_containerEnvironmentBuilder));
@@ -169,6 +173,11 @@ public class TestExecutor : IAsyncDisposable
     public VirksomhedsIndsatsTestContext InVirksomhedsIndsats()
     {
         return new VirksomhedsIndsatsTestContext(TestPerson, ServiceProvider.GetRequiredService<VirksomhedsIndsatsBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
+    }
+
+    public MatchTestContext InMatch()
+    {
+        return new MatchTestContext(TestPerson, ServiceProvider.GetRequiredService<MatchBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
     public TaxonomyTestContext InTaxonomy()

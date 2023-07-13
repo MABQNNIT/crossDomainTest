@@ -14,11 +14,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
             throw new NotImplementedException();
         }
 
-        public AbonnementV1Facade.UpdateAbonnementRequestDtoWrapper GetDefaultDataForUpdateAbonnementInAbonnementV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
         public AbonnementV1Facade.UpdateAbonnerendeSystemRequestDtoWrapper GetDefaultDataForUpdateAbonnerendeSystemInAbonnementV1Facade()
         {
             throw new NotImplementedException();

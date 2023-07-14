@@ -76,11 +76,21 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
         {
              public string Navn { get; set; }
              public string BaseUrl { get; set; }
+             public ClientSystemTypeCodeList EjersystemType { get; set; }
 
              public CreateAbonnerendeSystemRequestDto Build()
              {
-                 return new CreateAbonnerendeSystemRequestDto(BaseUrl, Navn);
+                 return new CreateAbonnerendeSystemRequestDto(BaseUrl, EjersystemType, Navn);
              }
+        }
+
+        public async Task DeleteAbonnerendeSystem(Guid systemIdentifier)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.DeleteAbonnerendeSystemAsync(systemIdentifier, activeOrganisation, requestUserMetadata, requestId));
         }
 
         public async Task<GetAbonnementResponseDto> GetAbonnementer()

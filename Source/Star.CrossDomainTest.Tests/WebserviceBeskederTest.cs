@@ -14,6 +14,7 @@ using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
+using EntityTypeCodeList = Star.EksternKommunikation.ClientApi.Shared.EntityTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -59,8 +60,9 @@ internal class WebserviceBeskederTest
         IContainerEnvironmentBuilder environment = GetEnvironment();
 
         const string jobcenterId = "53000";
-        const int externalMessageTypeId = (int)EksternKommunikation.ClientApi.Shared.EntityTypeCodeList.Cv;
+        const EntityTypeCodeList entityType = EntityTypeCodeList.Cv;
         const string systemName = "System 1";
+        const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager(environment, jobcenterId, "530");
         string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
@@ -68,18 +70,18 @@ internal class WebserviceBeskederTest
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
             // Arrange
-            var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, systemName);
+            var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName);
             Guid systemIdentifier = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
 
-            var createRequest2 = new CreateTilladtAbonnementRequestDto(externalMessageTypeId, OrganisationTypeCodeList.JobCenter);
+            var createRequest2 = new CreateTilladtAbonnementRequestDto((int)entityType, OrganisationTypeCodeList.JobCenter);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtAbonnement(createRequest2));
 
-            var createRequest3 = new CreateTilladtSystemAbonnementRequestDto(externalMessageTypeId, jobcenterId, OrganisationTypeCodeList.JobCenter, systemIdentifier);
+            var createRequest3 = new CreateTilladtSystemAbonnementRequestDto((int)entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, systemIdentifier);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequest3));
 
             List<CreateAbonnementDto> subscriptions = new List<CreateAbonnementDto>
             {
-                new CreateAbonnementDto(EksternKommunikation.ClientApi.Shared.EntityTypeCodeList.Cv, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
+                new CreateAbonnementDto(entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
             };
             var createRequest4 = new CreateAbonnementRequestDto(subscriptions, systemIdentifier);
             await executor.InEksternKommunikation().AsJobCenter(jobcenterId).Call(x => x.Abonnement.V1.CreateAbonnement(createRequest4));

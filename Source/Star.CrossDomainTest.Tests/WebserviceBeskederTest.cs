@@ -9,6 +9,7 @@ using Star.EksternKommunikation.ClientApi.V1.Beskedtype;
 using Star.EksternKommunikation.DomainModel.CodeLists.Static;
 using Star.Foundation.Framework.Security;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
@@ -27,7 +28,7 @@ internal class WebserviceBeskederTest
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment);
 
-        const int externalMessageTypeId = (int)EntityTypeCodeList.Cv;
+        const int externalMessageTypeId = (int)EksternKommunikation.ClientApi.Shared.EntityTypeCodeList.Cv;
         const string systemName = "System 1";
         const string unemploymentFundId = "15";
         string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
@@ -58,7 +59,7 @@ internal class WebserviceBeskederTest
         IContainerEnvironmentBuilder environment = GetEnvironment();
 
         const string jobcenterId = "53000";
-        const int externalMessageTypeId = (int)EntityTypeCodeList.Cv;
+        const int externalMessageTypeId = (int)EksternKommunikation.ClientApi.Shared.EntityTypeCodeList.Cv;
         const string systemName = "System 1";
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager(environment, jobcenterId, "530");
@@ -76,7 +77,11 @@ internal class WebserviceBeskederTest
             var createRequest3 = new CreateTilladtSystemAbonnementRequestDto(externalMessageTypeId, jobcenterId, OrganisationTypeCodeList.JobCenter, systemIdentifier);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequest3));
 
-            var createRequest4 = new CreateAbonnementRequestDto(externalMessageTypeId, null, DateTime.Now, "/webhook");
+            List<CreateAbonnementDto> subscriptions = new List<CreateAbonnementDto>
+            {
+                new CreateAbonnementDto(EksternKommunikation.ClientApi.Shared.EntityTypeCodeList.Cv, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
+            };
+            var createRequest4 = new CreateAbonnementRequestDto(subscriptions, systemIdentifier);
             await executor.InEksternKommunikation().AsJobCenter(jobcenterId).Call(x => x.Abonnement.V1.CreateAbonnement(createRequest4));
 
             // Act
@@ -153,7 +158,7 @@ internal class WebserviceBeskederTest
 
     private static async Task TriggerWebhookInvocation(TestExecutor executor, string baseUrl, string webhook)
     {
-        const int externalMessageTypeId = (int)EntityTypeCodeList.Cv;
+        const int externalMessageTypeId = (int)EksternKommunikation.ClientApi.Shared.EntityTypeCodeList.Cv;
         const string systemName = "System 1";
         const string unemploymentFundId = "15";
 
@@ -185,17 +190,17 @@ internal class WebserviceBeskederTest
     // code-generated from the published JSON-schema(s) of EksternKommunikation.
     private class WebServiceMessageModel
     {
-        public WebServiceMessageHeaderModel Metadata { get; set; }
+        public WebServiceMessageHeaderModel? Metadata { get; set; }
     }
 
     private class WebServiceMessageHeaderModel
     {
-        public WebServiceMessageHeaderOriginModel Oprindelse { get; set; }
+        public WebServiceMessageHeaderOriginModel? Oprindelse { get; set; }
     }
 
     private class WebServiceMessageHeaderOriginModel
     {
         public int SystemId { get; set; }
-        public string Systemnavn { get; set; }
+        public string? Systemnavn { get; set; }
     }
 }

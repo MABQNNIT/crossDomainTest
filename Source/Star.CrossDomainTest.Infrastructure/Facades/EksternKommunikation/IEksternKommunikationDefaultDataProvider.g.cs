@@ -8,7 +8,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
     {
         AbonnementV1Facade.CreateAbonnementRequestDtoWrapper GetDefaultDataForCreateAbonnementInAbonnementV1Facade();
         AbonnementV1Facade.CreateAbonnerendeSystemRequestDtoWrapper GetDefaultDataForCreateAbonnerendeSystemInAbonnementV1Facade();
-        AbonnementV1Facade.UpdateAbonnementRequestDtoWrapper GetDefaultDataForUpdateAbonnementInAbonnementV1Facade();
         AbonnementV1Facade.UpdateAbonnerendeSystemRequestDtoWrapper GetDefaultDataForUpdateAbonnerendeSystemInAbonnementV1Facade();
         BeskedV1Facade.GetBeskederRequestDtoWrapper GetDefaultDataForGetBeskederInBeskedV1Facade();
         BeskedtypeV1Facade.CreateBeskedtypeRequestDtoWrapper GetDefaultDataForCreateBeskedtypeInBeskedtypeV1Facade();

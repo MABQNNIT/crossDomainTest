@@ -19,6 +19,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
             throw new NotImplementedException();
         }
 
+        public BeskedV1Facade.GenafsendWebservicebeskederRequestDtoWrapper GetDefaultDataForGenafsendWebservicebeskederInBeskedV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public BeskedV1Facade.GetBeskederRequestDtoWrapper GetDefaultDataForGetBeskederInBeskedV1Facade()
         {
             throw new NotImplementedException();

@@ -25,6 +25,40 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
             _endpointProvider = serviceProvider.GetRequiredService<IEksternKommunikationEndpointProvider>();
         }
 
+        public async Task GenafsendWebservicebeskeder(GenafsendWebservicebeskederRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.GenafsendWebservicebeskederAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task GenafsendWebservicebeskeder(Action<GenafsendWebservicebeskederRequestDtoWrapper>? action = null)
+        {
+            GenafsendWebservicebeskederRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForGenafsendWebservicebeskederInBeskedV1Facade();
+            action?.Invoke(input);
+            GenafsendWebservicebeskederRequestDto body = input.Build();
+
+            await GenafsendWebservicebeskeder(body);
+        }
+
+        public class GenafsendWebservicebeskederRequestDtoWrapper
+        {
+             public EntityTypeCodeList? BeskedTypeId { get; set; }
+             public DateTime Starttidspunkt { get; set; }
+             public DateTime? Sluttidspunkt { get; set; }
+             public OrganisationTypeCodeList OrganisationType { get; set; }
+             public string OrganisationKode { get; set; }
+             public Guid SystemIdentifier { get; set; }
+
+             public GenafsendWebservicebeskederRequestDto Build()
+             {
+                 return new GenafsendWebservicebeskederRequestDto(BeskedTypeId, OrganisationKode, OrganisationType, Sluttidspunkt, Starttidspunkt, SystemIdentifier);
+             }
+        }
+
         public async Task<GetBeskederResponseDto> GetBeskeder(GetBeskederRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;

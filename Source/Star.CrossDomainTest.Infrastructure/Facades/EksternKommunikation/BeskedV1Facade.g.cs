@@ -25,34 +25,47 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
             _endpointProvider = serviceProvider.GetRequiredService<IEksternKommunikationEndpointProvider>();
         }
 
-        public async Task<GetBeskederResponseDto> GetBeskeder(GetBeskederRequestDto body)
+        public async Task GenafsendWebservicebeskeder(GenafsendWebservicebeskederRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.GenafsendWebservicebeskederAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task GenafsendWebservicebeskeder(Action<GenafsendWebservicebeskederRequestDtoWrapper>? action = null)
+        {
+            GenafsendWebservicebeskederRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForGenafsendWebservicebeskederInBeskedV1Facade();
+            action?.Invoke(input);
+            GenafsendWebservicebeskederRequestDto body = input.Build();
+
+            await GenafsendWebservicebeskeder(body);
+        }
+
+        public class GenafsendWebservicebeskederRequestDtoWrapper
+        {
+             public EntityTypeCodeList? BeskedTypeId { get; set; }
+             public DateTime Starttidspunkt { get; set; }
+             public DateTime? Sluttidspunkt { get; set; }
+             public OrganisationTypeCodeList OrganisationType { get; set; }
+             public string OrganisationKode { get; set; }
+             public Guid SystemIdentifier { get; set; }
+
+             public GenafsendWebservicebeskederRequestDto Build()
+             {
+                 return new GenafsendWebservicebeskederRequestDto(BeskedTypeId, OrganisationKode, OrganisationType, Sluttidspunkt, Starttidspunkt, SystemIdentifier);
+             }
+        }
+
+        public async Task<GetBeskederResponseDto> GetBeskeder()
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetBeskederAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, body));
-        }
-
-        public async Task<GetBeskederResponseDto> GetBeskeder(Action<GetBeskederRequestDtoWrapper>? action = null)
-        {
-            GetBeskederRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForGetBeskederInBeskedV1Facade();
-            action?.Invoke(input);
-            GetBeskederRequestDto body = input.Build();
-
-            return await GetBeskeder(body);
-        }
-
-        public class GetBeskederRequestDtoWrapper
-        {
-             public DateTime? StartTidspunkt { get; set; }
-             public DateTime? SlutTidspunkt { get; set; }
-             public int? BeskedtypeId { get; set; }
-
-             public GetBeskederRequestDto Build()
-             {
-                 return new GetBeskederRequestDto(BeskedtypeId, SlutTidspunkt, StartTidspunkt);
-             }
+            return await Execute(x => x.GetBeskederAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         protected override BeskedClient GetServiceClient(HttpClient httpClient) => new BeskedClient(httpClient);

@@ -6,7 +6,6 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.EksternKommunikation.ClientApi.Shared;
 using Star.EksternKommunikation.ClientApi.V1.Abonnement;
 using Star.EksternKommunikation.ClientApi.V1.Beskedtype;
-using Star.EksternKommunikation.DomainModel.CodeLists.Static;
 using Star.Foundation.Framework.Security;
 using System;
 using System.Collections.Generic;
@@ -29,15 +28,15 @@ internal class WebserviceBeskederTest
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment);
 
-        const int externalMessageTypeId = (int)EksternKommunikation.ClientApi.Shared.EntityTypeCodeList.Cv;
+        const int entityType = (int)EntityTypeCodeList.Cv;
         const string systemName = "System 1";
         const string unemploymentFundId = "15";
         string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription(externalMessageTypeId, 2, unemploymentFundId, systemName, baseUrl);
-            await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription(externalMessageTypeId, 2, unemploymentFundId, systemName, "/webhook");
+            await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription(entityType, 2, unemploymentFundId, systemName, baseUrl);
+            await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription(entityType, 2, unemploymentFundId, systemName, "/webhook");
 
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
@@ -84,7 +83,7 @@ internal class WebserviceBeskederTest
                 new CreateAbonnementDto(entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
             };
             var createRequest4 = new CreateAbonnementRequestDto(subscriptions, systemIdentifier);
-            await executor.InEksternKommunikation().AsJobCenter(jobcenterId).Call(x => x.Abonnement.V1.CreateAbonnement(createRequest4));
+            await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnement(createRequest4));
 
             // Act
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());

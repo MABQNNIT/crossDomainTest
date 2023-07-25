@@ -15,19 +15,19 @@
 		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2023.3.0.54" />
 		<PackageReference Include="Star.Borgerkommunikation.ClientApi" Version="2023.3.0.88" />
 		<PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2023.3.0.88" />
-		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2023.3.0.118" />
+		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2023.3.0.122" />
 		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2023.3.0.75" />
-		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2023.3.0.118" />
+		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2023.3.0.122" />
 		<PackageReference Include="Star.Foundation.Framework" Version="2023.3.0.75" />
 		<PackageReference Include="Star.Foundation.Security" Version="2023.3.0.75" />
 		<PackageReference Include="Star.Foundation.DataAccess" Version="2023.3.0.75" />
-		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2023.3.0.44" />
+		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2023.3.0.59" />
 		<PackageReference Include="Star.Kontaktforloeb.ClientApi" Version="2023.3.0.62" />
 		<PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2023.3.0.62" />
 		<PackageReference Include="Star.Match.ClientApi" Version="2023.3.0.22" />
 		<PackageReference Include="Star.Match.CrossDomainTest" Version="2023.3.0.22" />
 		<PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2023.3.0.16" />
-		<PackageReference Include="Star.JobSearch.ClientApi" Version="2023.3.0.44" />
+		<PackageReference Include="Star.JobSearch.ClientApi" Version="2023.3.0.59" />
 		<PackageReference Include="Star.VirksomhedsIndsats.ClientApi" Version="2023.3.0.155" />
 		<PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2023.3.0.155" />
 		<PackageReference Include="Star.VisiteringOgStatus.ClientApi" Version="2023.3.0.41" />

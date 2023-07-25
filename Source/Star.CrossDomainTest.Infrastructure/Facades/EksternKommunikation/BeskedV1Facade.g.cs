@@ -59,34 +59,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
              }
         }
 
-        public async Task<GetBeskederResponseDto> GetBeskeder(GetBeskederRequestDto body)
+        public async Task<GetBeskederResponseDto> GetBeskeder()
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetBeskederAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, body));
-        }
-
-        public async Task<GetBeskederResponseDto> GetBeskeder(Action<GetBeskederRequestDtoWrapper>? action = null)
-        {
-            GetBeskederRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForGetBeskederInBeskedV1Facade();
-            action?.Invoke(input);
-            GetBeskederRequestDto body = input.Build();
-
-            return await GetBeskeder(body);
-        }
-
-        public class GetBeskederRequestDtoWrapper
-        {
-             public DateTime? StartTidspunkt { get; set; }
-             public DateTime? SlutTidspunkt { get; set; }
-             public int? BeskedtypeId { get; set; }
-
-             public GetBeskederRequestDto Build()
-             {
-                 return new GetBeskederRequestDto(BeskedtypeId, SlutTidspunkt, StartTidspunkt);
-             }
+            return await Execute(x => x.GetBeskederAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         protected override BeskedClient GetServiceClient(HttpClient httpClient) => new BeskedClient(httpClient);

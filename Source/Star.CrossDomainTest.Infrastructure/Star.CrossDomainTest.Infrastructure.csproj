@@ -32,6 +32,8 @@
 		<PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2023.3.0.155" />
 		<PackageReference Include="Star.VisiteringOgStatus.ClientApi" Version="2023.3.0.41" />
 		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2023.3.0.41" />
+		<PackageReference Include="Star.Ydelsesudstilling.ClientApi" Version="2023.3.0.85" />
+		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2023.3.0.85" />
 		<PackageReference Include="TestContainers" Version="3.3.0" />
 	</ItemGroup>
 </Project>

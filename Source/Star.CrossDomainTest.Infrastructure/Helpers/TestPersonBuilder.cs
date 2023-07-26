@@ -14,6 +14,7 @@ using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Threading.Tasks;
+using Star.Ydelsesudstilling.CrossDomainTest;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -32,6 +33,7 @@ public class TestPersonBuilder
     private readonly IBorgerindsatsTestPersonCreator _borgerindsatsTestPersonCreator;
     private readonly IVirksomhedsIndsatsTestPersonCreator _virksomhedsIndsatsTestPersonCreator;
     private readonly IMatchTestPersonCreator _matchTestPersonCreator;
+    private readonly IYdelsesudstillingTestPersonCreator _ydelsesudstillingTestPersonCreator;
     private readonly List<Action> _actions = new();
 
     private TestPersonBuilder(IContainerEnvironmentBuilder? containerEnvironmentBuilder)
@@ -67,6 +69,10 @@ public class TestPersonBuilder
         _matchTestPersonCreator = containerEnvironmentBuilder?.Match?.Database is null
             ? new NullMatchTestPersonCreator()
             : new MatchTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Match!.Database!.GetConnectionString(true, x => x.DeployCredentials));
+
+        _ydelsesudstillingTestPersonCreator = containerEnvironmentBuilder?.Ydelsesudstilling?.Database is null
+            ? new NullYdelsesudstillingTestPersonCreator()
+            : new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Ydelsesudstilling!.Database!.GetConnectionString(true, x => x.DeployCredentials));
     }
 
     public static TestPersonBuilder Create(IContainerEnvironmentBuilder builder)
@@ -112,6 +118,7 @@ public class TestPersonBuilder
         _kontaktforloebTestPersonCreator.WithJobCenter(jobCenter);
         _borgerindsatsTestPersonCreator.WithJobCenter(jobCenter);
         _virksomhedsIndsatsTestPersonCreator.WithJobCenter(int.Parse(jobCenter));
+        _ydelsesudstillingTestPersonCreator.WithJobCenter(int.Parse(jobCenter));
         return this;
     }
 
@@ -124,6 +131,7 @@ public class TestPersonBuilder
         _visiteringOgStatusTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
         _kontaktforloebTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
         _virksomhedsIndsatsTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
+        _ydelsesudstillingTestPersonCreator.WithUnemploymentFund(int.Parse(unemploymentFund), startDate, endDate);
         return this;
     }
 
@@ -158,6 +166,7 @@ public class TestPersonBuilder
         _kontaktforloebTestPersonCreator.WithKontaktgruppe((Kontaktforloeb.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
         _borgerindsatsTestPersonCreator.WithContactGroup((Borgerindsats.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup);
         _virksomhedsIndsatsTestPersonCreator.InContactGroup((VirksomhedsIndsats.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
+        _ydelsesudstillingTestPersonCreator.WithContactGroup((Ydelsesudstilling.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
         return this;
     }
 
@@ -180,6 +189,7 @@ public class TestPersonBuilder
         await _borgerindsatsTestPersonCreator.Create(input, securityContext);
         await _virksomhedsIndsatsTestPersonCreator.Create(input, securityContext);
         await _matchTestPersonCreator.Create(input, securityContext);
+        await _ydelsesudstillingTestPersonCreator.Create(input, securityContext);
 
         foreach (var action in _actions)
         {

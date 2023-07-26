@@ -1,0 +1,17 @@
+﻿using System;
+using System.CodeDom.Compiler;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
+{
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
+    public interface IYdelsesudstillingDefaultDataProvider
+    {
+        DagpengeV1Facade.CreateDagpengeRequestDtoWrapper GetDefaultDataForCreateDagpengeInDagpengeV1Facade();
+        DagpengeV1Facade.CreateUgerMedSupplerendeDagpengeRequestDtoWrapper GetDefaultDataForCreateUgerMedSupplerendeDagpengeInDagpengeV1Facade();
+        EfterloensretV1Facade.CreateEfterloensretRequestDtoWrapper GetDefaultDataForCreateEfterloensretInEfterloensretV1Facade();
+        EfterloensudbetalingV1Facade.CreateEfterloensudbetalingRequestDtoWrapper GetDefaultDataForCreateEfterloensudbetalingInEfterloensudbetalingV1Facade();
+        EOESDagpengeV1Facade.CreateEOESDagpengeperiodeRequestDtoWrapper GetDefaultDataForCreateEOESDagpengeperiodeInEOESDagpengeV1Facade();
+        EOESDagpengeV1Facade.UpdateEOESDagpengeperiodeRequestDtoWrapper GetDefaultDataForUpdateEOESDagpengeperiodeInEOESDagpengeV1Facade();
+        FeriedagpengeV1Facade.CreateFeriedagpengeperiodeRequestDtoWrapper GetDefaultDataForCreateFeriedagpengeperiodeInFeriedagpengeV1Facade();
+    }
+}

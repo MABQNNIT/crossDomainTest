@@ -35,7 +35,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public KontaktforloebEnvironment Kontaktforloeb { get; private set; } = new("latest-stable", null, null, null, null, null);
     public BorgerindsatsEnvironment Borgerindsats { get; private set; } = new("latest-stable", null, null, null, null, null);
     public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; private set; } = new("latest-stable", null, null, null, null, null, null);
-    public MatchEnvironment Match { get; private set; } = new("latest-stable", null, null);
+    public MatchEnvironment Match { get; private set; } = new("latest-stable", null, null); 
+    public YdelsesudstillingEnvironment Ydelsesudstilling { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public WebApiContainer? Lss { get; private set; }
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
     public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
@@ -1050,6 +1051,149 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         VisiteringOgStatus = VisiteringOgStatus with
         {
             EventReceiverBorgerkomm = container
+        };
+
+        return this;
+    }
+    #endregion
+
+    #region Ydelsesudstilling
+    public IContainerEnvironmentBuilderStep WithYdelsesudstillingDb()
+    {
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+
+        const string databaseName = "Ydelsesudstilling";
+        Ydelsesudstilling = Ydelsesudstilling with
+        {
+            Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
+        };
+
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/ydelsesudstilling-db:3", databaseName, "Ydelsesudstilling.mdf", "Ydelsesudstilling_log.ldf", credentialSet);
+        _dataFilesList.Add(databaseFiles);
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithYdelsesudstillingWebApi()
+    {
+        int port = _webApiPortCounter;
+        Increment(ref _webApiPortCounter);
+
+        var container = new WebApiBuilder()
+            .WithImage($"starplatform.azurecr.io/ydelsesudstilling-webapi:{Ydelsesudstilling.ImageVersion}")
+            .WithName(GetNameSeed("ydelsesudstilling-webapi.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("YdelsesudstillingUserConnectionString", Ydelsesudstilling.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .DependsOn(Ydelsesudstilling.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .DependsOn(ProfileDataDbContainer?.Access.Container)
+            .Build();
+
+        _containers.Add(container);
+        Ydelsesudstilling = Ydelsesudstilling with
+        {
+            WebApi = container
+        };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithYdelsesudstillingBorgerkommEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/ydelsesudstilling-borgerkomm-eventreceiver:{Ydelsesudstilling.ImageVersion}")
+            .WithName(GetNameSeed("ydelsesudstilling-borgerkomm-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__YdelsesudstillingUserConnectionString", Ydelsesudstilling!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(Ydelsesudstilling.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        Ydelsesudstilling = Ydelsesudstilling with
+        {
+            EventReceiverBorgerkomm = container
+        };
+
+        return this;
+    }
+    public IContainerEnvironmentBuilderStep WithYdelsesudstillingVisiteringOgStatusEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/ydelsesudstilling-visiteringogstatus-eventreceiver:{Ydelsesudstilling.ImageVersion}")
+            .WithName(GetNameSeed("ydelsesudstilling-visiteringogstatus-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__YdelsesudstillingUserConnectionString", Ydelsesudstilling!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(Ydelsesudstilling.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        Ydelsesudstilling = Ydelsesudstilling with
+        {
+            EventReceiverVisiteringOgStatus = container
+        };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithYdelsesudstillingEksterneDataEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/ydelsesudstilling-eksternedata-eventreceiver:{Ydelsesudstilling.ImageVersion}")
+            .WithName(GetNameSeed("ydelsesudstilling-eksternedata-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__YdelsesudstillingUserConnectionString", Ydelsesudstilling!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(Ydelsesudstilling.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        Ydelsesudstilling = Ydelsesudstilling with
+        {
+            EventReceiverEksterneData = container
+        };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithYdelsesudstillingTaxonomyEventreceiver()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/ydelsesudstilling-taxonomy-eventreceiver:{Ydelsesudstilling.ImageVersion}")
+            .WithName(GetNameSeed("ydelsesudstilling-taxonomy-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__YdelsesudstillingUserConnectionString", Ydelsesudstilling!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(Ydelsesudstilling.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        Ydelsesudstilling = Ydelsesudstilling with
+        {
+            EventReceiverTaxonomy = container
         };
 
         return this;

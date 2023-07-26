@@ -27,6 +27,7 @@ public interface IContainerEnvironmentBuilder
     public BorgerindsatsEnvironment Borgerindsats { get; }
     public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; }
     public MatchEnvironment Match { get; }
+    public YdelsesudstillingEnvironment Ydelsesudstilling { get; }
     public WebApiContainer? Lss { get; }
     public IContainer? RabbitMqContainer { get; }
     public DatabaseContext? ProfileDataDbContainer { get; }

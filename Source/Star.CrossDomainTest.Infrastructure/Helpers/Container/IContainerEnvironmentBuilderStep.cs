@@ -37,6 +37,12 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsTaxonomyEventreceiver();
     IContainerEnvironmentBuilderStep WithMatchDb();
     IContainerEnvironmentBuilderStep WithMatchWebApi();
+    IContainerEnvironmentBuilderStep WithYdelsesudstillingDb();
+    IContainerEnvironmentBuilderStep WithYdelsesudstillingWebApi();
+    IContainerEnvironmentBuilderStep WithYdelsesudstillingBorgerkommEventreceiver();
+    IContainerEnvironmentBuilderStep WithYdelsesudstillingVisiteringOgStatusEventreceiver();
+    IContainerEnvironmentBuilderStep WithYdelsesudstillingEksterneDataEventreceiver();
+    IContainerEnvironmentBuilderStep WithYdelsesudstillingTaxonomyEventreceiver();
     IContainerEnvironmentBuilderStep WithStagingDwh();
     IContainerEnvironmentBuilderStep WithRabbitMq();
     IContainerEnvironmentBuilderStep WithTaxonomyDb();

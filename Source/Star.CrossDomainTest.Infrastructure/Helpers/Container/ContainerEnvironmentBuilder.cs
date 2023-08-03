@@ -747,12 +747,20 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #region Taxonomy
     public IContainerEnvironmentBuilderStep WithTaxonomyDb()
     {
-        //Taxonomy = Taxonomy with
-        //{
-        //    Database = WithDatabase("starplatform.azurecr.io/taxonomy-db:1.0.0", "Taxonomy", GetNameSeed("taxonomy-db.star.localhost"), MsSqlBuilder.DefaultCredentials)
-        //};
-        //return this;
-        throw new NotImplementedException("Must be refactored to it fits with other components");
+        //might have to customize this?
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+
+        const string databaseName = "Taxonomy";
+        Taxonomy = Taxonomy with
+        {
+            //Is this databaseAccess because we are working on a single db now?
+            Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
+        };
+
+        //Just filled in datale and logfile by copying Kontaktforloeb db, no idea if it's relevant for taxonomydb
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/taxonomy-db:1.0.0", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
+        _dataFilesList.Add(databaseFiles);
+        return this;
     }
     public IContainerEnvironmentBuilderStep WithTaxonomyWebApi()
     {
@@ -1204,14 +1212,20 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #region IdentityServer
     public IContainerEnvironmentBuilderStep WithIDSDb()
     {
-        //string pwd = "yourStrong(!)Password";
-        //IdentityServer = IdentityServer with
-        //{
-        //    Database = WithDatabase("starplatform.azurecr.io/mssql/server:2017-CU31-ubuntu-18.04", "IdentityServer", GetNameSeed("identity-server-db.star.localhost"), new UsernamePasswordSet(new UsernamePassword("sa", pwd)),
-        //        x => x.WithEnvironment("MSSQL_SA_PASSWORD", pwd).WithEnvironment("ACCEPT_EULA", "Y"))
-        //};
-        //return this;
-        throw new NotImplementedException("Must be refactored to it fits with other components");
+        //might have to customize this?
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+
+        const string databaseName = "IdentityServer";
+        IdentityServer = IdentityServer with
+        {
+            //Is this databaseAccess because we are working on a single db now?
+            Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
+        };
+
+        //Just filled in datale and logfile by copying Kontaktforloeb db, no idea if it's relevant for taxonomydb
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/mssql/server:2017-CU31-ubuntu-18.04", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
+        _dataFilesList.Add(databaseFiles);
+        return this;
     }
 
     public IContainerEnvironmentBuilderStep WithIDS()
@@ -1252,11 +1266,19 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #region AuthAccess
     public IContainerEnvironmentBuilderStep WithAuthAccessDb()
     {
-        AuthAccess = AuthAccess with
+        //might have to customize this?
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+
+        const string databaseName = "AuthAccessDb";
+        IdentityServer = IdentityServer with
         {
-            Database = WithDatabase("starplatform.azurecr.io/authdb:6", "AuthAccessDb", GetNameSeed("authaccessenginedatabase"), x => x.WithEnvironment("MSSQL_SA_PASSWORD", "Your_password123").WithEnvironment("ACCEPT_EULA", "Y")
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new AltWaitUntil("Your_password123", "sa"))))
+            //Is this databaseAccess because we are working on a single db now?
+            Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
         };
+
+        //Just filled in datale and logfile by copying Kontaktforloeb db, no idea if it's relevant for taxonomydb
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/authdb:7", databaseName, "AuthAccessDb.mdf", "AuthAccessDb_log.ldf", credentialSet);
+        _dataFilesList.Add(databaseFiles);
         return this;
     }
 
@@ -1270,13 +1292,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithName(GetNameSeed(AuthAccess.BaseName()))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .WithEnvironment("ConnectionStrings__DefaultConnection", Constants.GetAuthAccessConnectionString(IsLocalHost, AuthAccess.Database!))
-            .AddLogConfiguration("authaccess")
+            .WithEnvironment("ConnectionStrings__DefaultConnection", AuthAccess.Database!.GetConnectionString(IsLocalHost))
+            .AddLogConfiguration("authaccess") 
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(_initContainer)
-            .DependsOn(AuthAccess.Database)
+            .DependsOn(AuthAccess.Database?.Access.Container)
             .Build();
 
         _containers.Add(container);

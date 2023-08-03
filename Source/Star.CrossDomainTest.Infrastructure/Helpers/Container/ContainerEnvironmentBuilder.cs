@@ -1270,7 +1270,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "AuthAccessDb";
-        IdentityServer = IdentityServer with
+        AuthAccess = AuthAccess with
         {
             //Is this databaseAccess because we are working on a single db now?
             Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)

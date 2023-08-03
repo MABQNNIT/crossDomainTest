@@ -747,18 +747,15 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #region Taxonomy
     public IContainerEnvironmentBuilderStep WithTaxonomyDb()
     {
-        //might have to customize this?
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "Taxonomy";
         Taxonomy = Taxonomy with
         {
-            //Is this databaseAccess because we are working on a single db now?
             Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
         };
 
-        //Just filled in datale and logfile by copying Kontaktforloeb db, no idea if it's relevant for taxonomydb
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/taxonomy-db:1.0.0", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/taxonomy-db:1.0.0", databaseName, "Taxonomy/Taxonomy.mdf", "Taxonomy/Taxonomy_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -1212,17 +1209,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #region IdentityServer
     public IContainerEnvironmentBuilderStep WithIDSDb()
     {
-        //might have to customize this?
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "IdentityServer";
         IdentityServer = IdentityServer with
         {
-            //Is this databaseAccess because we are working on a single db now?
             Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
         };
 
-        //Just filled in datale and logfile by copying Kontaktforloeb db, no idea if it's relevant for taxonomydb
         DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/mssql/server:2017-CU31-ubuntu-18.04", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
@@ -1266,17 +1260,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #region AuthAccess
     public IContainerEnvironmentBuilderStep WithAuthAccessDb()
     {
-        //might have to customize this?
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "AuthAccessDb";
         AuthAccess = AuthAccess with
         {
-            //Is this databaseAccess because we are working on a single db now?
             Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
         };
 
-        //Just filled in datale and logfile by copying Kontaktforloeb db, no idea if it's relevant for taxonomydb
         DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/authdb:7", databaseName, "AuthAccessDb.mdf", "AuthAccessDb_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;

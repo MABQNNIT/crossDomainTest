@@ -1,8 +1,10 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.JSInterop;
+using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.WebApp.BusinessLogic;
 using Star.CrossDomainTest.WebApp.DomainModel;
+using Star.Foundation.Framework.Utilities;
 using System.Text;
 using System.Text.Json;
 
@@ -10,30 +12,34 @@ namespace Star.CrossDomainTest.WebApp.Pages
 {
     public partial class Index : ComponentBase
     {
-        private List<MethodDefinitionModel> _methods = new List<MethodDefinitionModel>();
+        private List<MethodDefinitionModel> _methods = new();
         private MethodModel _currentModel = GetNullMethod();
-        private List<BuilderActionModel> _actions = new List<BuilderActionModel>();
-        private List<PersonaModel> _personas = new List<PersonaModel>();
+        private List<BuilderActionModel> _actions = new();
+        private List<PersonaModel> _personas = new();
+        private readonly List<PersonaModel> _history = new();
         private bool _loading = true;
+        private List<WebApiEndpoint> _webApiEndpoints = new();
 
         [Inject]
-        public IJSRuntime JavaScriptExecutor { get; set; }
+        public IJSRuntime? JavaScriptExecutor { get; set; }
 
         protected override void OnInitialized()
         {
-            var dataProvider = new DataProvider();
-
-            _methods = dataProvider.GetMethodDefinitions().ToList();
+            _methods = DataProvider.GetMethodDefinitions().OrderBy(x => x.Name).ToList();
             _methods.Insert(0, GetDefaultMethodDefinition());
-            _personas = dataProvider.GetPersonas().ToList();
+            _personas = DataProvider.GetPersonas().ToList();
         }
 
         protected override async Task OnAfterRenderAsync(bool firstRender)
         {
             if (firstRender)
             {
-                await Task.Run(() => EnvironmentLoader.Load());
+                await Task.Run(EnvironmentLoader.Load);
+                var environment = EnvironmentLoader.GetEnvironment();
+                _webApiEndpoints = environment.GetWebApiEndpoints().ToList();
+
                 _loading = false;
+
                 StateHasChanged();
             }
         }
@@ -43,14 +49,15 @@ namespace Star.CrossDomainTest.WebApp.Pages
             try
             {
                 // Tasken kan ikke awaites direkte, da det giver deadlocks
-                await Task.Run(() => new DataProvider().Build(_actions.ToArray()));
+                TestPerson testPerson = await Task.Run(() => DataProvider.Build(_actions.ToArray()));
 
+                _history.Add(BuildPersona(_actions, testPerson.CivilRegistrationIdentifier));
                 _actions.Clear();
-                await JavaScriptExecutor.InvokeVoidAsync("alert", "Person successfully created");
+                await JavaScriptExecutor!.InvokeVoidAsync("showMessageBox", "Person successfully created");
             }
             catch (Exception ex)
             {
-                await JavaScriptExecutor.InvokeVoidAsync("alert", ex.Message);
+                await JavaScriptExecutor!.InvokeVoidAsync("alert", ex.Message);
             }
         }
 
@@ -82,28 +89,45 @@ namespace Star.CrossDomainTest.WebApp.Pages
             return Task.CompletedTask;
         }
 
-        private async Task SavePersona()
+        private static PersonaModel BuildPersona(IEnumerable<BuilderActionModel> actions, string? cpr)
         {
-            var methodCalls = _actions.Select(x => x.Method).ToList();
+            List<MethodModel> methodCalls = actions.Select(x => x.Method).ToList();
 
-            string? name = await JavaScriptExecutor.InvokeAsync<string?>("prompt", "Please provide a name for the persona");
-            if (name == null)
+            string? fullName = methodCalls.FirstOrDefault(x => x.MethodName.In(nameof(TestPersonBuilder.WithPersonName)))?.Arguments.Select(x => x.Value).StringJoin(" ");
+            string? specifiedCpr = methodCalls.FirstOrDefault(x => x.MethodName == nameof(TestPersonBuilder.WithCpr))?.Arguments.First().Value;
+            int? specifiedAge = GetSpecifiedAge(methodCalls);
+
+            return new PersonaModel
             {
-                return;
+                Id = Guid.NewGuid(),
+                MethodCalls = methodCalls,
+                Cpr = cpr ?? specifiedCpr,
+                Name = fullName ?? "Noname",
+                Age = specifiedAge ?? AgeAndDateOfBirthCalculator.GetAge(cpr)
+            };
+        }
+
+        private static int? GetSpecifiedAge(List<MethodModel> methodCalls)
+        {
+            string? value = methodCalls.FirstOrDefault(x => x.MethodName == nameof(TestPersonBuilder.WithAge))?.Arguments.First().Value;
+            if (value == null)
+            {
+                return null;
             }
 
-            PersonaModel persona = new PersonaModel
-            {
-                MethodCalls = methodCalls,
-                Cpr = methodCalls.SelectMany(x => x.Arguments).FirstOrDefault(x => x.Name == "cpr")?.Value ?? string.Empty,
-                Name = name,
-                Age = 0
-            };
+            return int.Parse(value);
+        }
+
+        private async Task SavePersona()
+        {
+            List<MethodModel> methodCalls = _actions.Select(x => x.Method).ToList();
+
+            var persona = BuildPersona(_actions, null);
 
             string json = JsonSerializer.Serialize(persona);
             var bytes = Encoding.UTF8.GetBytes(json);
             var fileStream = new MemoryStream(bytes);
-            var fileName = $"{name}.json";
+            var fileName = $"{persona.Name}.json";
 
             using DotNetStreamReference streamReference = new DotNetStreamReference(stream: fileStream);
             await JavaScriptExecutor.InvokeVoidAsync("downloadFileFromStream", fileName, streamReference);
@@ -136,12 +160,25 @@ namespace Star.CrossDomainTest.WebApp.Pages
                 }).ToList();
         }
 
+        private void ApplyPreviouslyBuiltPerson(Guid personaId)
+        {
+            PersonaModel persona = _history.Single(x => x.Id == personaId);
+
+            _actions = persona.MethodCalls
+                .Select(x => new BuilderActionModel
+                {
+                    Id = Guid.NewGuid(),
+                    Method = x
+                }).ToList();
+        }
+
         private static MethodModel MapMethodModel(MethodDefinitionModel method)
         {
             return new MethodModel
             {
                 MethodId = method.Id,
                 MethodName = method.Name,
+                Description = method.Description,
                 Arguments = method.Parameters.Select(x => new MethodArgumentModel
                 {
                     Name = x.Name,
@@ -164,7 +201,8 @@ namespace Star.CrossDomainTest.WebApp.Pages
                 Id = "NULL",
                 FullName = "Choose an action",
                 Name = "Choose an action",
-                Parameters = Enumerable.Empty<ParameterDefinitionModel>()
+                Parameters = Enumerable.Empty<ParameterDefinitionModel>(),
+                Description = null
             };
         }
     }

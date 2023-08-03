@@ -4,7 +4,7 @@ using System.IO;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
-using Renci.SshNet.Messages;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
@@ -53,5 +53,22 @@ public static class Extensions
             .WithEnvironment("LOG_ENVIRONMENT_NAME", "Development")
             .WithEnvironment("LOG_MINIMUM_LEVEL", "Debug")
             .WithEnvironment("LOG_SILENT_FAIL", "false");
+    }
+
+    public static string GetConnectionString(this DatabaseContext db, bool isLocalhost)
+    {
+        return GetConnectionString(db, isLocalhost, x => x.AppCredential);
+    }
+
+    public static string GetConnectionString(this DatabaseContext db, bool isLocalhost, Func<UsernamePasswordSet, UsernamePassword?> selector)
+    {
+        UsernamePassword? credentials = selector(db.Credentials);
+        if (credentials is null)
+        {
+            throw new ArgumentNullException("Cannot identify credentials", nameof(credentials));
+        }
+
+        string server = isLocalhost ? $".,{db.Access.ExternalPort}" : $"{db.Access.ContainerName},1433";
+        return $@"Server={server};Database={db.DatabaseName}; User Id={credentials.UserName}; Password={credentials.Password};Trusted_Connection=False;Pooling=true;TrustServerCertificate=true";
     }
 }

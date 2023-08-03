@@ -2,8 +2,10 @@
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.EksternKommunikation.CrossDomainTest;
+using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Security;
 using System;
+using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
 
@@ -12,7 +14,7 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
     private readonly ISubscriptionBuilder _subscriptionBuilder;
     protected sealed override string GetConnectionString()
     {
-        return Constants.GetConnectionString(true, ContainerEnvironmentBuilder.EksternKommunikation!.Database!);
+        return ContainerEnvironmentBuilder.EksternKommunikation!.Database!.GetConnectionString(true);
     }
 
     protected override IContainer? EventReceiverContainer => ContainerEnvironmentBuilder.EksternKommunikation.EventReceiver;
@@ -21,6 +23,22 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
         : base(testPerson, StarApplication.EksternKommunikation, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
     {
         _subscriptionBuilder = new SubscriptionBuilderFactory().Create(GetConnectionString());
+    }
+
+    public async Task StoreClientSystemCertificate(string certificateSerialNumber, ClientSystemTypeCodeList clientSystemType)
+    {
+        var dbHelper = new DbHelper(GetConnectionString());
+        await dbHelper.Insert("Certificate", new { SerialNumber = certificateSerialNumber });
+
+        object? queryResult = null;
+
+        await dbHelper.QueryAsync(cmd =>
+        {
+            cmd.CommandText = $"SELECT [Id] FROM [Certificate] WHERE [SerialNumber]= '{certificateSerialNumber}'";
+            queryResult = cmd.ExecuteScalar();   
+        });
+    
+        await dbHelper.Insert("ClientSystemCertificate", new { CertificateId = (int?)queryResult, ClientSystemTypeId = (int) clientSystemType });
     }
 
     protected override EksternKommunikationImpersonatedTestContext Create(Helpers.TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)

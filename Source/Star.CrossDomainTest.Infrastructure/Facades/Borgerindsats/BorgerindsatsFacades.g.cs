@@ -1,0 +1,32 @@
+﻿using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.Foundation.Framework.Security;
+using System;
+using System.CodeDom.Compiler;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
+{
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
+    public partial class BorgerindsatsFacades : IFacades
+    {
+        public BorgerindsatsFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        {
+            Aktivitet = new AktivitetFacades(testPerson, securityContext, serviceProvider);
+            Asylovergivelse = new AsylovergivelseFacades(testPerson, securityContext, serviceProvider);
+            CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
+            Integrationslov = new IntegrationslovFacades(testPerson, securityContext, serviceProvider);
+            LetasylIntegrationslov = new LetasylIntegrationslovFacades(testPerson, securityContext, serviceProvider);
+            Plan = new PlanFacades(testPerson, securityContext, serviceProvider);
+            Rehabiliteringsforloeb = new RehabiliteringsforloebFacades(testPerson, securityContext, serviceProvider);
+            Rehabiliteringsindstilling = new RehabiliteringsindstillingFacades(testPerson, securityContext, serviceProvider);
+        }
+
+        public AktivitetFacades Aktivitet { get; }
+        public AsylovergivelseFacades Asylovergivelse { get; }
+        public CodeListsFacades CodeLists { get; }
+        public IntegrationslovFacades Integrationslov { get; }
+        public LetasylIntegrationslovFacades LetasylIntegrationslov { get; }
+        public PlanFacades Plan { get; }
+        public RehabiliteringsforloebFacades Rehabiliteringsforloeb { get; }
+        public RehabiliteringsindstillingFacades Rehabiliteringsindstilling { get; }
+    }
+}

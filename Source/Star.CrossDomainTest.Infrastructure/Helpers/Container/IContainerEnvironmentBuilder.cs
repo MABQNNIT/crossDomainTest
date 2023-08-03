@@ -1,7 +1,6 @@
 ﻿using DotNet.Testcontainers.Containers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 using System;
 using System.Collections.Generic;
@@ -22,11 +21,19 @@ public interface IContainerEnvironmentBuilder
     public TaxonomyEnvironment Taxonomy { get; }
     public EksterneDataEnvironment EksterneData { get; }
     public EksternKommunikationEnvironment EksternKommunikation { get; }
+    public BorgerkommunikationEnvironment Borgerkommunikation { get; }
+    public VisiteringOgStatusEnvironment VisiteringOgStatus { get; }
+    public KontaktforloebEnvironment Kontaktforloeb { get; }
+    public BorgerindsatsEnvironment Borgerindsats { get; }
+    public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; }
+    public MatchEnvironment Match { get; }
+    public YdelsesudstillingEnvironment Ydelsesudstilling { get; }
+    public WebApiContainer? Lss { get; }
     public IContainer? Lss { get; }
     public IContainer? ApiGateway { get; }
 
     public IContainer? RabbitMqContainer { get; }
-    public MsSqlContainer? ProfileDataDbContainer { get; }
+    public DatabaseContext? ProfileDataDbContainer { get; }
     IReadOnlyCollection<IContainer> Containers { get; }
 
     Task StartAsync();

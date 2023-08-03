@@ -19,3 +19,13 @@ function loadDateTimePickers() {
         language: 'pt-BR'
     });
 }
+
+var _modal = null;
+
+function showMessageBox() {
+    if (_modal == null) {
+        _modal = new bootstrap.Modal(document.getElementById('messageDialog'), {});
+    }
+
+    _modal.show();
+}

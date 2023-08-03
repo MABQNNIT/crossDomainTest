@@ -19,10 +19,18 @@ public class LssTest
             .WithMockServerLegacy("Simple1")
             .WithJobSearchDb()
             .WithJobSearchWebApi()
+            .WithBorgerkommunikationDb()
+            .WithBorgerkommunikationWebApi()
+            .WithVisiteringOgStatusDb()
+            .WithVisiteringOgStatusWebApi()
+            .WithKontaktforloebDb()
+            .WithKontaktforloebWebApi()
+            .WithVirksomhedsIndsatsDb()
+            .WithVirksomhedsIndsatsWebApi()
             .WithLss()
             .Build();
 
-        TestPersonBuilder builder = TestPersonBuilder.Empty();
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
@@ -33,12 +41,10 @@ public class LssTest
     public async Task TestLssForSit()
     {
 	    IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
-            //.WithMockServerAmportal("Simple1")
-            //.WithMockServerSsoService("Simple1")
             .WithLssForSit()
             .Build();
 
-        TestPersonBuilder builder = TestPersonBuilder.Empty();
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {

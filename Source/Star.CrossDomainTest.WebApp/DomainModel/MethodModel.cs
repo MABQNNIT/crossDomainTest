@@ -2,8 +2,9 @@
 {
     public class MethodModel
     {
-        public string MethodId { get; set; }
-        public string MethodName { get; set; }
-        public List<MethodArgumentModel> Arguments { get; set; } = new List<MethodArgumentModel>();
+        public required string MethodId { get; set; }
+        public required string MethodName { get; set; }
+        public required List<MethodArgumentModel> Arguments { get; set; } = new();
+        public required string? Description { get; set; }
     }
 }

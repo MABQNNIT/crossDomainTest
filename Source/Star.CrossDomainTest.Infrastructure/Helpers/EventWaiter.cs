@@ -38,7 +38,7 @@ internal class EventWaiter
             MatchCollection matches = _eventFinishPattern.Matches(stdout);
             _logger.LogInformation("Searching for match in {container} from {publisher}. {contentlength}", container.Name, publisherApplication.ToString(), stdout.Length);
 
-            foreach (Match match in matches)
+            foreach (System.Text.RegularExpressions.Match match in matches)
             {
                 if (match.Groups[3].Value == publisherApplication.ToString())
                 {

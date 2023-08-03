@@ -1,0 +1,35 @@
+﻿using System;
+using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+
+namespace Star.CrossDomainTest.Infrastructure
+{
+    public class DataCatalog
+    {
+        // TODO:
+        // Below code-chunks contains a lot of redundant code.
+        // When the data catalog is more mature is makes sense to look for refactor patterns
+        
+        public TestPersonBuilder GetDagPengeModtager(IContainerEnvironmentBuilder builder, string jobCenter = "10100", string municipality = "101")
+        {
+            return TestPersonBuilder.Create(builder)
+                .WithJobCenter(jobCenter)
+                .WithMunicipality(municipality)
+                .WithPersonName()
+                .WithPersonAddress()
+                .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+                .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null);
+        }
+
+        public TestPersonBuilder GetKontanthjaelpsmodtager(IContainerEnvironmentBuilder builder, string jobCenter = "10100", string municipality = "101")
+        {
+            return TestPersonBuilder.Create(builder)
+                .WithJobCenter(jobCenter)
+                .WithMunicipality(municipality)
+                .WithPersonName()
+                .WithPersonAddress()
+                .WithContactGroup(ContactGroupCodeList.Kontanthjaelpsmodtager, DateTime.Today.AddDays(-30), null)
+                .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null);
+        }
+    }
+}

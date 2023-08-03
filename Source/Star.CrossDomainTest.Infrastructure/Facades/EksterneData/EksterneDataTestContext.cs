@@ -11,7 +11,7 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
 {
     protected override string GetConnectionString()
     {
-        return Constants.GetConnectionString(true, ContainerEnvironmentBuilder.EksterneData!.Database!);
+        return ContainerEnvironmentBuilder.EksterneData!.Database!.GetConnectionString(true);
     }
 
     protected override IContainer? EventReceiverContainer => null;

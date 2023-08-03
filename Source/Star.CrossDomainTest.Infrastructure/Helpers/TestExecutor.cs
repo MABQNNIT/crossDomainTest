@@ -2,10 +2,16 @@
 using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
+using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats;
+using Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
+using Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb;
+using Star.CrossDomainTest.Infrastructure.Facades.Match;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
+using Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats;
+using Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
@@ -16,6 +22,8 @@ using System.Linq;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
+using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling;
+using BorgerkommunikationBatchJobFacade = Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation.BorgerkommunikationBatchJobFacade;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -54,9 +62,10 @@ public class TestExecutor : IAsyncDisposable
 
         if (environmentBuilder.ProfileDataDbContainer is not null)
         {
-            var b = new ProfileDataBuilder(Constants.GetConnectionString(true, environmentBuilder.ProfileDataDbContainer));
+            var b = new ProfileDataBuilder(environmentBuilder.ProfileDataDbContainer.GetConnectionString(true));
             await b.Build(Constants.ModerniseringFunktionscertifikatFid);
         }
+
         return executor;
     }
 
@@ -65,14 +74,40 @@ public class TestExecutor : IAsyncDisposable
         IServiceCollection services = new ServiceCollection();
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
         services.AddSingleton<EventHandlerManager>();
-        services.AddTransient<JobSearchBatchJobFacade>();
-        services.AddTransient<TaxonomyBatchJobFacade>();
-        services.AddTransient<EksternKommunikationBatchJobFacade>();
+        
+        services.AddTransient<BorgerindsatsBatchJobFacade>();
+        services.AddTransient<BorgerkommunikationBatchJobFacade>();
         services.AddTransient<EksterneDataBatchJobFacade>();
+        services.AddTransient<EksternKommunikationBatchJobFacade>();
+        services.AddTransient<JobSearchBatchJobFacade>();
+        services.AddTransient<KontaktforloebBatchJobFacade>();
+        services.AddTransient<MatchBatchJobFacade>();
+        services.AddTransient<TaxonomyBatchJobFacade>();
+        services.AddTransient<VirksomhedsIndsatsBatchJobFacade>();
+        services.AddTransient<VisiteringOgStatusBatchJobFacade>();
+        services.AddTransient<YdelsesudstillingBatchJobFacade>();
+
+        services.AddTransient<IBorgerindsatsDefaultDataProvider, BorgerindsatsDefaultDataProvider>();
+        services.AddTransient<IBorgerkommunikationDefaultDataProvider, BorgerkommunikationDefaultDataProvider>();
+        services.AddTransient<IEksternKommunikationDefaultDataProvider, EksternKommunikationDefaultDataProvider>();
         services.AddTransient<IJobSearchDefaultDataProvider, JobSearchDefaultDataProvider>();
-        services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(_containerEnvironmentBuilder));
+        services.AddTransient<IKontaktforloebDefaultDataProvider, KontaktforloebDefaultDataProvider>();
+        services.AddTransient<IMatchDefaultDataProvider, MatchDefaultDataProvider>();
         services.AddTransient<ITaxonomyDefaultDataProvider, TaxonomyDefaultDataProvider>();
+        services.AddTransient<IVirksomhedsIndsatsDefaultDataProvider, VirksomhedsIndsatsDefaultDataProvider>();
+        services.AddTransient<IVisiteringOgStatusDefaultDataProvider, VisiteringOgStatusDefaultDataProvider>();
+        services.AddTransient<IYdelsesudstillingDefaultDataProvider, YdelsesudstillingDefaultDataProvider>();
+
+        services.AddSingleton<IBorgerindsatsEndpointProvider>(x => new BorgerindsatsEndpointProvider(_containerEnvironmentBuilder));
+        services.AddSingleton<IBorgerkommunikationEndpointProvider>(x => new BorgerkommunikationEndpointProvider(_containerEnvironmentBuilder));
+        services.AddSingleton<IEksternKommunikationEndpointProvider>(x => new EksternKommunikationEndpointProvider(_containerEnvironmentBuilder));
+        services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(_containerEnvironmentBuilder));
+        services.AddSingleton<IKontaktforloebEndpointProvider>(x => new KontaktforloebEndpointProvider(_containerEnvironmentBuilder));
+        services.AddSingleton<IMatchEndpointProvider>(x => new MatchEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<ITaxonomyEndpointProvider>(x => new TaxonomyEndpointProvider(_containerEnvironmentBuilder));
+        services.AddSingleton<IVirksomhedsIndsatsEndpointProvider>(x => new VirksomhedsIndsatsEndpointProvider(_containerEnvironmentBuilder));
+        services.AddSingleton<IVisiteringOgStatusEndpointProvider>(x => new VisiteringOgStatusEndpointProvider(_containerEnvironmentBuilder));
+        services.AddSingleton<IYdelsesudstillingEndpointProvider>(x => new YdelsesudstillingEndpointProvider(_containerEnvironmentBuilder));
 
         services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
         return services.BuildServiceProvider();
@@ -119,6 +154,41 @@ public class TestExecutor : IAsyncDisposable
         return new EksternKommunikationTestContext(TestPerson, ServiceProvider.GetRequiredService<EksternKommunikationBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
+    public BorgerkommunikationTestContext InBorgerkommunikation()
+    {
+        return new BorgerkommunikationTestContext(TestPerson, ServiceProvider.GetRequiredService<BorgerkommunikationBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
+    }
+
+    public VisiteringOgStatusTestContext InVisiteringOgStatus()
+    {
+        return new VisiteringOgStatusTestContext(TestPerson, ServiceProvider.GetRequiredService<VisiteringOgStatusBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
+    }
+
+    public KontaktforloebTestContext InKontaktforloeb()
+    {
+        return new KontaktforloebTestContext(TestPerson, ServiceProvider.GetRequiredService<KontaktforloebBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
+    }
+
+    public BorgerinsdatsTestContext InBorgerindsats()
+    {
+        return new BorgerinsdatsTestContext(TestPerson, ServiceProvider.GetRequiredService<BorgerindsatsBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
+    }
+
+    public VirksomhedsIndsatsTestContext InVirksomhedsIndsats()
+    {
+        return new VirksomhedsIndsatsTestContext(TestPerson, ServiceProvider.GetRequiredService<VirksomhedsIndsatsBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
+    }
+
+    public MatchTestContext InMatch()
+    {
+        return new MatchTestContext(TestPerson, ServiceProvider.GetRequiredService<MatchBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
+    }
+
+    public YdelsesudstillingTestContext InYdelsesudstilling()
+    {
+        return new YdelsesudstillingTestContext(TestPerson, ServiceProvider.GetRequiredService<YdelsesudstillingBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
+    }
+
     public TaxonomyTestContext InTaxonomy()
     {
         return new TaxonomyTestContext(TestPerson, ServiceProvider.GetRequiredService<TaxonomyBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
@@ -140,7 +210,7 @@ public class TestExecutor : IAsyncDisposable
 
         if (_containerEnvironmentBuilder is IAsyncDisposable disposable)
         {
-	        await disposable.DisposeAsync();
+            await disposable.DisposeAsync();
         }
     }
 }

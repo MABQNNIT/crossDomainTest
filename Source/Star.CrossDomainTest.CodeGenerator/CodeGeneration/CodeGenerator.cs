@@ -6,7 +6,7 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
 {
     internal static class CodeGenerator
     {
-        public static IEnumerable<GeneratedCode> Generate(string catalogName, string clientApiNamespace, IEnumerable<Service> services)
+        public static IEnumerable<GeneratedCode> Generate(string catalogName, string clientApiNamespace, ICollection<Service> services)
         {
             List<string> serviceNames = services.Select(x => x.Name).Distinct().Order().ToList();
 
@@ -106,7 +106,7 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
             builder.AppendLine($"        private readonly I{catalogName}DefaultDataProvider _defaultDataProvider;");
             builder.AppendLine($"        private readonly I{catalogName}EndpointProvider _endpointProvider;");
             builder.AppendLine();
-            builder.AppendLine($"        public {service.Name}V{service.Version}Facade(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)");
+            builder.AppendLine($"        public {service.Name}V{service.Version}Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)");
             builder.AppendLine("        {");
             builder.AppendLine($"            _defaultDataProvider = serviceProvider.GetRequiredService<I{catalogName}DefaultDataProvider>();");
             builder.AppendLine($"            _endpointProvider = serviceProvider.GetRequiredService<I{catalogName}EndpointProvider>();");
@@ -116,7 +116,7 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
             foreach (var operation in service.Operations.OrderBy(x => x.Name))
             {
                 Argument? bodyArgument = GetBodyArgument(operation);
-                IEnumerable<Argument> exposedArguments = GetExposedArguments(operation);
+                var exposedArguments = GetExposedArguments(operation).ToArray();
                 bool isVoid = operation.ReturnType == typeof(Task);
 
                 var argumentString = string.Join(", ", exposedArguments.Select(x => x.Type.Format() + " " + x.Name));
@@ -245,7 +245,7 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
             return arguments.SingleOrDefault();
         }
 
-        private static GeneratedCode GenerateServiceFacadeWrapper(string catalogName, IEnumerable<int> versions, string serviceName)
+        private static GeneratedCode GenerateServiceFacadeWrapper(string catalogName, ICollection<int> versions, string serviceName)
         {
             StringBuilder builder = new StringBuilder();
             builder.AppendLine("using Star.CrossDomainTest.Infrastructure.Helpers;");
@@ -258,7 +258,7 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
             builder.AppendLine("    [GeneratedCode(\"Star.CrossDomainTest.CodeGenerator\", null)]");
             builder.AppendLine($"    public partial class {serviceName}Facades");
             builder.AppendLine("    {");
-            builder.AppendLine($"        public {serviceName}Facades(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)");
+            builder.AppendLine($"        public {serviceName}Facades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)");
             builder.AppendLine("        {");
 
             foreach (var version in versions)
@@ -296,7 +296,7 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
             builder.AppendLine("    [GeneratedCode(\"Star.CrossDomainTest.CodeGenerator\", null)]");
             builder.AppendLine($"    public partial class {catalogName}Facades : IFacades");
             builder.AppendLine("    {");
-            builder.AppendLine($"        public {catalogName}Facades(ITestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)");
+            builder.AppendLine($"        public {catalogName}Facades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)");
             builder.AppendLine("        {");
 
             foreach (var serviceName in serviceNames)

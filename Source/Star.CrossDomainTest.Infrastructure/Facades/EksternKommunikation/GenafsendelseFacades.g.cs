@@ -1,0 +1,18 @@
+﻿using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.Foundation.Framework.Security;
+using System;
+using System.CodeDom.Compiler;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
+{
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
+    public partial class GenafsendelseFacades
+    {
+        public GenafsendelseFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        {
+            V1 = new GenafsendelseV1Facade(testPerson, securityContext, serviceProvider);
+        }
+
+        public GenafsendelseV1Facade V1 { get; }
+    }
+}

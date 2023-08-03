@@ -1,6 +1,3 @@
-# Starter pipeline
-# Start with a minimal pipeline that you can customize to build and deploy your code.
-# Add steps that build, run tests, deploy, and more:
 # https://aka.ms/yaml
 
 pool:
@@ -12,6 +9,15 @@ trigger:
   tags:
     include:
     - '*'
+
+schedules:
+- cron: "0 8,12 * * 1-5" # 8,12 => run at 10AM and 14PM DK time (dependent on summer time)
+  displayName: Auto scheduled build
+  branches:
+    include:
+    - main
+    - RC
+  always: true # run always as there might have been updates to latest docker images which are pulled at runtime
 
 variables:
   - group: SIG

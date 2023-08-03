@@ -1,34 +1,78 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿using Star.Borgerindsats.CrossDomainTest;
+using Star.Borgerkommunikation.CrossDomainTest;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Security;
 using Star.JobSearch.CrossDomainTest;
+using Star.Kontaktforloeb.CrossDomainTest;
+using Star.Match.CrossDomainTest;
+using Star.VirksomhedsIndsats.CrossDomainTest;
+using Star.VisiteringOgStatus.CrossDomainTest;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Threading.Tasks;
+using Star.Ydelsesudstilling.CrossDomainTest;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 public class TestPersonBuilder
 {
+    public static readonly DataCatalog DataCatalog = new();
     private string? _jobCenterCode = null;
     private string? _unemploymentFundCode = null;
     private string? _cpr = null;
     private int _age = 25;
     private readonly IJobSearchTestPersonCreator _jobSearchTestPersonCreator;
     private readonly IEksternKommunikationTestPersonCreator _eksternKommunikationTestPersonCreator;
+    private readonly IBorgerkommunikationTestPersonCreator _borgerKommunikationTestPersonCreator;
+    private readonly IVisiteringOgStatusTestPersonCreator _visiteringOgStatusTestPersonCreator;
+    private readonly IKontaktforloebTestPersonCreator _kontaktforloebTestPersonCreator;
+    private readonly IBorgerindsatsTestPersonCreator _borgerindsatsTestPersonCreator;
+    private readonly IVirksomhedsIndsatsTestPersonCreator _virksomhedsIndsatsTestPersonCreator;
+    private readonly IMatchTestPersonCreator _matchTestPersonCreator;
+    private readonly IYdelsesudstillingTestPersonCreator _ydelsesudstillingTestPersonCreator;
     private readonly List<Action> _actions = new();
 
     private TestPersonBuilder(IContainerEnvironmentBuilder? containerEnvironmentBuilder)
     {
         _jobSearchTestPersonCreator = containerEnvironmentBuilder?.JobSearch?.Database is null
             ? new NullJobSearchTestPersonCreator()
-            : new JobSearchTestPersonCreatorFactory().Create(Constants.GetConnectionString(true, containerEnvironmentBuilder.JobSearch!.Database!));
+            : new JobSearchTestPersonCreatorFactory().Create(containerEnvironmentBuilder.JobSearch!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _eksternKommunikationTestPersonCreator = containerEnvironmentBuilder?.EksternKommunikation?.Database is null
             ? new NullEksternKommunikationTestPersonCreator()
-            : new EksternKommunikationTestPersonCreatorFactory().Create(Constants.GetConnectionString(true, containerEnvironmentBuilder.EksternKommunikation!.Database!));
+            : new EksternKommunikationTestPersonCreatorFactory().Create(containerEnvironmentBuilder.EksternKommunikation!.Database!.GetConnectionString(true, x => x.DeployCredentials));
+
+        _borgerKommunikationTestPersonCreator = containerEnvironmentBuilder?.Borgerkommunikation?.Database is null
+           ? new NullBorgerkommunikationTestPersonCreator()
+           : new BorgerkommunikationTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Borgerkommunikation!.Database!.GetConnectionString(true, x => x.DeployCredentials));
+
+        _visiteringOgStatusTestPersonCreator = containerEnvironmentBuilder?.VisiteringOgStatus?.Database is null
+            ? new NullVisiteringOgStatusTestPersonCreator()
+            : new VisiteringOgStatusTestPersonCreatorFactory().Create(containerEnvironmentBuilder.VisiteringOgStatus!.Database!.GetConnectionString(true, x => x.DeployCredentials));
+
+        _kontaktforloebTestPersonCreator = containerEnvironmentBuilder?.Kontaktforloeb?.Database is null
+            ? new NullKontaktforloebTestPersonCreator()
+            : new KontaktforloebTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Kontaktforloeb!.Database!.GetConnectionString(true, x => x.DeployCredentials));
+
+        _borgerindsatsTestPersonCreator = containerEnvironmentBuilder?.Borgerindsats?.Database is null
+            ? new NullBorgerindsatsTestPersonCreator()
+            : new BorgerindsatsTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Borgerindsats!.Database!.GetConnectionString(true, x => x.DeployCredentials));
+
+        _virksomhedsIndsatsTestPersonCreator = containerEnvironmentBuilder?.VirksomhedsIndsats?.Database is null
+            ? new NullVirksomhedsIndsatsTestPersonCreator()
+            : new VirksomhedsIndsatsTestPersonCreatorFactory().Create(containerEnvironmentBuilder.VirksomhedsIndsats!.Database!.GetConnectionString(true, x => x.DeployCredentials));
+
+        _matchTestPersonCreator = containerEnvironmentBuilder?.Match?.Database is null
+            ? new NullMatchTestPersonCreator()
+            : new MatchTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Match!.Database!.GetConnectionString(true, x => x.DeployCredentials));
+
+        _ydelsesudstillingTestPersonCreator = containerEnvironmentBuilder?.Ydelsesudstilling?.Database is null
+            ? new NullYdelsesudstillingTestPersonCreator()
+            : new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Ydelsesudstilling!.Database!.GetConnectionString(true, x => x.DeployCredentials));
     }
 
     public static TestPersonBuilder Create(IContainerEnvironmentBuilder builder)
@@ -41,23 +85,21 @@ public class TestPersonBuilder
         return new TestPersonBuilder(null);
     }
 
-    public static TestPersonBuilder Empty()
-    {
-        return new TestPersonBuilder(null);
-    }
-
+    [Description("Cpr")]
     public TestPersonBuilder WithCpr(string cpr)
     {
         _cpr = cpr;
         return this;
     }
 
+    [Description("Alder")]
     public TestPersonBuilder WithAge(int age)
     {
         _age = age;
         return this;
     }
 
+    [Description("Kommunetilknytning")]
     public TestPersonBuilder WithMunicipality(string municipality)
     {
         _jobSearchTestPersonCreator.WithMunicipality(municipality);
@@ -65,50 +107,66 @@ public class TestPersonBuilder
         return this;
     }
 
+    [Description("Jobcenter")]
     public TestPersonBuilder WithJobCenter(string jobCenter)
     {
         _jobCenterCode = jobCenter;
         _jobSearchTestPersonCreator.WithJobCenter(jobCenter);
         _eksternKommunikationTestPersonCreator.WithJobCenter(jobCenter);
+        _borgerKommunikationTestPersonCreator.WithJobCenter(jobCenter);
+        _visiteringOgStatusTestPersonCreator.WithJobCenter(int.Parse(jobCenter));
+        _kontaktforloebTestPersonCreator.WithJobCenter(jobCenter);
+        _borgerindsatsTestPersonCreator.WithJobCenter(jobCenter);
+        _virksomhedsIndsatsTestPersonCreator.WithJobCenter(int.Parse(jobCenter));
+        _ydelsesudstillingTestPersonCreator.WithJobCenter(int.Parse(jobCenter));
         return this;
     }
 
+    [Description("A-kasse")]
     public TestPersonBuilder WithUnemploymentFund(string unemploymentFund, DateTime startDate, DateTime? endDate)
     {
         _unemploymentFundCode = unemploymentFund;
         _jobSearchTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
         _eksternKommunikationTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
+        _visiteringOgStatusTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
+        _kontaktforloebTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
+        _virksomhedsIndsatsTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
+        _ydelsesudstillingTestPersonCreator.WithUnemploymentFund(int.Parse(unemploymentFund), startDate, endDate);
         return this;
     }
 
+    [Description("CV")]
     public TestPersonBuilder WithCv()
     {
         _jobSearchTestPersonCreator.WithCv(x => x.WithEverydayLifeInfo());
         return this;
     }
 
-    public TestPersonBuilder WithPersonName()
+    [Description("Borgerens navn")]
+    public TestPersonBuilder WithPersonName(string givenName = "John", string? middleName = null, string surname = "Doe")
     {
-        _jobSearchTestPersonCreator.WithPersonName();
+        _jobSearchTestPersonCreator.WithPersonName(givenName, middleName, surname);
         return this;
     }
 
-    public TestPersonBuilder WithPersonAddress(string streetName, string streetBuildingIdentifier, string postCodeIdentifier, string districtName)
-    {
-        _jobSearchTestPersonCreator.WithPersonAddress(streetName: streetName, streetBuildingIdentifier: streetBuildingIdentifier, postCodeIdentifier: postCodeIdentifier, districtName: districtName);
-        return this;
-    }
-
+    [Description("Adresse")]
     public TestPersonBuilder WithPersonAddress(string coName = "C/O", string mailDeliverySublocationIdentifier = "Rundetårn", string streetName = "Købmagergade", string streetNameAbbreviated = "Gågade", string streetBuildingIdentifier = "52A", string floorIdentifier = "ST", string suiteIdentifier = "th", string districtSubdivisionIdentifier = "Hovedstaden", short? postOfficeBoxIdentifier = 9999, string postCodeIdentifier = "1150", string districtName = "København K", short municipalityCode = 101, DateTime? protectedStartDate = null, DateTime? protectedEndDate = null)
     {
         _jobSearchTestPersonCreator.WithPersonAddress(coName, mailDeliverySublocationIdentifier, streetName, streetNameAbbreviated, streetBuildingIdentifier, floorIdentifier, suiteIdentifier, districtSubdivisionIdentifier, postOfficeBoxIdentifier, postCodeIdentifier, districtName, municipalityCode, protectedStartDate, protectedEndDate);
         return this;
     }
 
+    [Description("Kontaktgruppe")]
     public TestPersonBuilder WithContactGroup(ContactGroupCodeList contactGroup, DateTime startDate, DateTime? endDate)
     {
         _jobSearchTestPersonCreator.WithContactGroup((JobSearch.Cv.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
         _eksternKommunikationTestPersonCreator.WithContactGroup((EksternKommunikation.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
+        _borgerKommunikationTestPersonCreator.WithContactGroup((Borgerkommunikation.DomainModel.CodeLists.Static.KontaktgruppeTypeCodeList)contactGroup, startDate, endDate);
+        _visiteringOgStatusTestPersonCreator.WithContactGroup((VisiteringOgStatus.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
+        _kontaktforloebTestPersonCreator.WithKontaktgruppe((Kontaktforloeb.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
+        _borgerindsatsTestPersonCreator.WithContactGroup((Borgerindsats.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup);
+        _virksomhedsIndsatsTestPersonCreator.InContactGroup((VirksomhedsIndsats.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
+        _ydelsesudstillingTestPersonCreator.WithContactGroup((Ydelsesudstilling.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
         return this;
     }
 
@@ -125,6 +183,13 @@ public class TestPersonBuilder
         IBuilderInput input = new BuilderInput(cpr);
         await _jobSearchTestPersonCreator.Create(input, securityContext);
         await _eksternKommunikationTestPersonCreator.Create(input, securityContext);
+        await _borgerKommunikationTestPersonCreator.Create(input, securityContext);
+        await _visiteringOgStatusTestPersonCreator.Create(input, securityContext);
+        await _kontaktforloebTestPersonCreator.Create(input, securityContext);
+        await _borgerindsatsTestPersonCreator.Create(input, securityContext);
+        await _virksomhedsIndsatsTestPersonCreator.Create(input, securityContext);
+        await _matchTestPersonCreator.Create(input, securityContext);
+        await _ydelsesudstillingTestPersonCreator.Create(input, securityContext);
 
         foreach (var action in _actions)
         {

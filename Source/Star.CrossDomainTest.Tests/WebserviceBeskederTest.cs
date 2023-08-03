@@ -13,6 +13,7 @@ using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
+using static Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus.UnderretningV1Facade;
 using EntityTypeCodeList = Star.EksternKommunikation.ClientApi.Shared.EntityTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests;
@@ -24,7 +25,7 @@ internal class WebserviceBeskederTest
     //[TestCaseNumber(48057)]
     public async Task ReceivedEvent_UnemploymentFundSubscription_ExpectMessages()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironment();
+        IContainerEnvironmentBuilder environment = GetEnvironmentWithJobSearch();
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment);
 
@@ -56,7 +57,7 @@ internal class WebserviceBeskederTest
     [Test]
     public async Task ReceivedEvent_JobcenterSubscriptionSetupWithServices_ExpectMessages()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironment();
+        IContainerEnvironmentBuilder environment = GetEnvironmentWithJobSearch();
 
         const string jobcenterId = "53000";
         const EntityTypeCodeList entityType = EntityTypeCodeList.Cv;
@@ -104,7 +105,7 @@ internal class WebserviceBeskederTest
     [Test]
     public async Task ReceivedEvent_WithKnownCertificate_ExpectWsmMetadataToContainSystemInfo()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironment();
+        IContainerEnvironmentBuilder environment = GetEnvironmentWithJobSearch();
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment);
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
@@ -132,7 +133,7 @@ internal class WebserviceBeskederTest
     [Test]
     public async Task ReceivedEvent_WithUnknownCertificate_ExpectWsmMetadataToContainDefaultSystemInfo()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironment();
+        IContainerEnvironmentBuilder environment = GetEnvironmentWithJobSearch();
 
         TestPersonBuilder builder = TestPersonBuilder
             .Create(environment)
@@ -157,6 +158,54 @@ internal class WebserviceBeskederTest
         }
     }
 
+    [Test]
+    public async Task ReceivedWebServiceMessage_JobcenterSubscription_Expect_NuphUddybendeSpoergsmaal_And_NuphUddybendeSvar()
+    {
+        IContainerEnvironmentBuilder environment = GetEnvironmentWithVisiteringOgStatus();
+
+        const string jobcenterId = "53000";
+        const EntityTypeCodeList entityType = EntityTypeCodeList.Cv;
+        const string systemName = "System 1";
+        const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
+
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager(environment, jobcenterId, "530");
+        string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        {
+            // Arrange
+            var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName);
+            Guid systemIdentifier = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
+
+            var createRequest2 = new CreateTilladtAbonnementRequestDto((int)entityType, OrganisationTypeCodeList.JobCenter);
+            await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtAbonnement(createRequest2));
+
+            var createRequest3 = new CreateTilladtSystemAbonnementRequestDto((int)entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, systemIdentifier);
+            await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequest3));
+
+            List<CreateAbonnementDto> subscriptions = new List<CreateAbonnementDto>
+            {
+                new CreateAbonnementDto(entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
+            };
+            var createRequest4 = new CreateAbonnementRequestDto(subscriptions, systemIdentifier);
+            await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnement(createRequest4));
+
+            // Act
+            var response = await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateUnderretning());
+            await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateForespoergselPaaYderligereOplysning(x => x.UnderretningIdentifier = response.UnderretningIdentifier));
+
+            await executor.InEksternKommunikation().WaitForConsumedEvent(StarApplication.VisiteringOgStatus);
+
+            // Assert
+            await executor.InCustomMockServer(environment.Webhook).Verify(x =>
+            {
+                x.Requests.Count.Should().Be(1);
+                x.Requests.Single().WasMatched.Should().BeTrue();
+                x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
+            });
+        }
+    }
+
     private static async Task TriggerWebhookInvocation(TestExecutor executor, string baseUrl, string webhook)
     {
         const int externalMessageTypeId = (int)EksternKommunikation.ClientApi.Shared.EntityTypeCodeList.Cv;
@@ -172,13 +221,27 @@ internal class WebserviceBeskederTest
         await executor.InEksternKommunikation().WaitForConsumedEvent(StarApplication.JobSearch);
     }
 
-    private static IContainerEnvironmentBuilder GetEnvironment()
+    private static IContainerEnvironmentBuilder GetEnvironmentWithJobSearch()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithProfileData()
             .WithRabbitMq()
             .WithJobSearchDb()
             .WithJobSearchWebApi()
+            .WithEksternkommunikationDb()
+            .WithEksternkommunikationEventReceiver()
+            .WithEksternkommunikationWebApi()
+            .WithMockServerWebHook("Success")
+            .Build();
+    }
+
+    private static IContainerEnvironmentBuilder GetEnvironmentWithVisiteringOgStatus()
+    {
+        return ContainerEnvironmentBuilderFactory.Create()
+            .WithProfileData()
+            .WithRabbitMq()
+            .WithVisiteringOgStatusDb()
+            .WithVisiteringOgStatusWebApi()
             .WithEksternkommunikationDb()
             .WithEksternkommunikationEventReceiver()
             .WithEksternkommunikationWebApi()

@@ -114,7 +114,7 @@ public class TestPersonBuilder
         _jobSearchTestPersonCreator.WithJobCenter(jobCenter);
         _eksternKommunikationTestPersonCreator.WithJobCenter(jobCenter);
         _borgerKommunikationTestPersonCreator.WithJobCenter(jobCenter);
-        _visiteringOgStatusTestPersonCreator.WithJobCenter(int.Parse(jobCenter));
+        _visiteringOgStatusTestPersonCreator.WithJobCenter(jobCenter);
         _kontaktforloebTestPersonCreator.WithJobCenter(jobCenter);
         _borgerindsatsTestPersonCreator.WithJobCenter(jobCenter);
         _virksomhedsIndsatsTestPersonCreator.WithJobCenter(int.Parse(jobCenter));

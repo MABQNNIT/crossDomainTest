@@ -40,6 +40,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public WebApiContainer? Lss { get; private set; }
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
     public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
+    public AuthAccessEnvironment AuthAccess { get; private set; } = new("RC", null, null);
     public IContainer? ApiGateway { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public DatabaseContext? ProfileDataDbContainer { get; private set; }
@@ -746,12 +747,17 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #region Taxonomy
     public IContainerEnvironmentBuilderStep WithTaxonomyDb()
     {
-        //Taxonomy = Taxonomy with
-        //{
-        //    Database = WithDatabase("starplatform.azurecr.io/taxonomy-db:1.0.0", "Taxonomy", GetNameSeed("taxonomy-db.star.localhost"), MsSqlBuilder.DefaultCredentials)
-        //};
-        //return this;
-        throw new NotImplementedException("Must be refactored to it fits with other components");
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+
+        const string databaseName = "Taxonomy";
+        Taxonomy = Taxonomy with
+        {
+            Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
+        };
+
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/taxonomy-db:1.0.0", databaseName, "../taxonomy/Taxonomy.mdf", "../taxonomy/Taxonomy_log.ldf", credentialSet);
+        _dataFilesList.Add(databaseFiles);
+        return this;
     }
     public IContainerEnvironmentBuilderStep WithTaxonomyWebApi()
     {
@@ -760,13 +766,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/taxonomy:{Taxonomy.ImageVersion}")
-            .WithName(GetNameSeed(Taxonomy.BaseName()))
+            .WithName(GetNameSeed("taxonomybackend.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("ConnectionStrings__TaxonomyUserConnectionString", Taxonomy.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("AppSettings__ConceptUriNameSpace", "http://data.star.dk/esco-star/occupation/")
-            .WithEnvironment("IdentityServer__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
+            //.WithEnvironment("IdentityServer__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
             //.WithEnvironment("IdentityServer__ValidIssuer", "https://identityserverfrontend.star.localhost/auth")
             .WithEnvironment("IdentityServer__Audience", "taxonomy")
             .AddLogConfiguration("taxonomy")
@@ -1203,14 +1209,17 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #region IdentityServer
     public IContainerEnvironmentBuilderStep WithIDSDb()
     {
-        //string pwd = "yourStrong(!)Password";
-        //IdentityServer = IdentityServer with
-        //{
-        //    Database = WithDatabase("starplatform.azurecr.io/mssql/server:2017-CU31-ubuntu-18.04", "IdentityServer", GetNameSeed("identity-server-db.star.localhost"), new UsernamePasswordSet(new UsernamePassword("sa", pwd)),
-        //        x => x.WithEnvironment("MSSQL_SA_PASSWORD", pwd).WithEnvironment("ACCEPT_EULA", "Y"))
-        //};
-        //return this;
-        throw new NotImplementedException("Must be refactored to it fits with other components");
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+
+        const string databaseName = "IdentityServer";
+        IdentityServer = IdentityServer with
+        {
+            Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
+        };
+
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/mssql/server:2017-CU31-ubuntu-18.04", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
+        _dataFilesList.Add(databaseFiles);
+        return this;
     }
 
     public IContainerEnvironmentBuilderStep WithIDS()
@@ -1219,18 +1228,19 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
-            .WithImage($"starplatform.azurecr.io/identityserverbackend:0.0.1-throw-no-catch-seed.C145e422")
+            .WithImage($"starplatform.azurecr.io/identityserverbackend:{IdentityServer.ImageVersion}")
             .WithName(GetNameSeed(IdentityServer.BaseName()))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("ConnectionString", IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .AddLogConfiguration("identityserverbackend")
-            //.WithEnvironment("IdentityServerClientSettings__RedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signin-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
-            //.WithEnvironment("IdentityServerClientSettings__PostLogoutRedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signout-callback-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
+            .WithEnvironment("IdentityServerClientSettings__RedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signin-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
+            .WithEnvironment("IdentityServerClientSettings__PostLogoutRedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signout-callback-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
             .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
             .WithEnvironment("AZURE_CLIENT_SECRET", "or58Q~T6tEq7prrdlX8zrpWjjhFrzlyRhwCYzbPC") //Will expire at some point
             .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d7")
             .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
+            .WithEnvironment("UserAccessRestService__BaseUrl", AuthAccess.ToDockerHttpsWebServiceUserEndpoint(GetNameSeed(AuthAccess.BaseName())))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -1247,20 +1257,66 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     }
     #endregion
 
+    #region AuthAccess
+    public IContainerEnvironmentBuilderStep WithAuthAccessDb()
+    {
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+
+        const string databaseName = "AuthAccessDb";
+        AuthAccess = AuthAccess with
+        {
+            Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
+        };
+
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/authdb:7", databaseName, "AuthAccessDb.mdf", "AuthAccessDb_log.ldf", credentialSet);
+        _dataFilesList.Add(databaseFiles);
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithAuthAccess()
+    {
+        int port = _webApiPortCounter;
+        Interlocked.Increment(ref _webApiPortCounter);
+
+        var container = new WebApiBuilder()
+            .WithImage($"starplatform.azurecr.io/authaccessengine:{AuthAccess.ImageVersion}")
+            .WithName(GetNameSeed(AuthAccess.BaseName()))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .WithEnvironment("ConnectionStrings__DefaultConnection", AuthAccess.Database!.GetConnectionString(IsLocalHost))
+            .AddLogConfiguration("authaccess") 
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .DependsOn(AuthAccess.Database?.Access.Container)
+            .Build();
+
+        _containers.Add(container);
+        AuthAccess = AuthAccess with
+        {
+            AuthAccess = container
+        };
+        return this;
+    }
+
+    #endregion
+
     public IContainerEnvironmentBuilderStep WithApiGateway()
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
 
         var apiGateway = new WebApiBuilder()
-            .WithImage("starplatform.azurecr.io/apigateway:latest-stable")
+            .WithImage("starplatform.azurecr.io/apigateway:RC")
             .WithName(GetNameSeed("apigateway.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("ApiGateway")
+            .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("IdentityServerSettings__DiscoveryUrl", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
             .WithEnvironment("IdentityServerSettings__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
-            .WithEnvironment("IdentityServerSettings__ValidIssuer", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName()))) //TODO Implement frontend or ignore it
+            .WithEnvironment("IdentityServerSettings__ValidIssuer", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
             .WithEnvironment("YarpProxyAddressesSettings__TaxonomyBackend", Taxonomy.ToDockerHttpsEndpoint(GetNameSeed(Taxonomy.BaseName())))
             .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
             .WithEnvironment("AZURE_CLIENT_SECRET", "or58Q~T6tEq7prrdlX8zrpWjjhFrzlyRhwCYzbPC") //Will expire at some point
@@ -1317,8 +1373,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("AppSettings__SamlHost", "amportalt13.startest.dk")
             .WithEnvironment("AppSettings__SamlTarget", "LssDocker")
             .WithEnvironment("AppSettings__WcfServiceAddress", Dfdg!.ToDockerHttpsEndpoint(includeProtocol: false))
-            //.WithEnvironment("AppSettings__JobSearch.BaseUrl", JobSearch.WebApi!.ToDockerHttpsEndpoint())
-            .WithEnvironment("AppSettings__JobSearch.BaseUrl", "https://" + GetNameSeed("jobsearch-webapi.star.localhost"))
+            .WithEnvironment("AppSettings__JobSearch.BaseUrl", JobSearch.WebApi!.ToDockerHttpsEndpoint())
+            //.WithEnvironment("AppSettings__JobSearch.BaseUrl", "https://" + GetNameSeed("jobsearch-webapi.star.localhost"))
             .WithEnvironment("AppSettings__Ydelsesudstilling.BaseUrl", "http://" + Dfdg!.ToDockerHttpEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__Taxonomy.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "https://" + GetNameSeed("kontaktforloeb-webapi.star.localhost"))

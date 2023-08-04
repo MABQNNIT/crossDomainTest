@@ -49,6 +49,8 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithTaxonomyWebApi();
     IContainerEnvironmentBuilderStep WithIDS();
     IContainerEnvironmentBuilderStep WithIDSDb();
+    IContainerEnvironmentBuilderStep WithAuthAccessDb();
+    IContainerEnvironmentBuilderStep WithAuthAccess();
     IContainerEnvironmentBuilderStep WithApiGateway();
     IContainerEnvironmentBuilderStep WithLss();
     IContainerEnvironmentBuilderStep WithLssForSit();

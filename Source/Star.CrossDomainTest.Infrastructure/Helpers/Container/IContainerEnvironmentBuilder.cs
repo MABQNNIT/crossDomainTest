@@ -29,10 +29,10 @@ public interface IContainerEnvironmentBuilder
     public MatchEnvironment Match { get; }
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; }
     public WebApiContainer? Lss { get; }
+    public IContainer? ApiGateway { get; }
     public IContainer? RabbitMqContainer { get; }
     public DatabaseContext? ProfileDataDbContainer { get; }
     IReadOnlyCollection<IContainer> Containers { get; }
-
     Task StartAsync();
     string GetNameSeed(string containerName);
     IContainer WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId);

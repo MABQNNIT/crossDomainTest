@@ -141,6 +141,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     }
 
     #region Borgerindsats
+
+    public IContainerEnvironmentBuilderStep WithKontaktforloebEventReceiver(StarApplication publisherApplication)
+    {
+        throw new NotImplementedException();
+    }
+
     public IContainerEnvironmentBuilderStep WithBorgerindsatsDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
@@ -187,79 +193,29 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithBorgerindsatsBorgerkommEventreceiver()
+    public IContainerEnvironmentBuilderStep WithBorgerindsatsEventReceiver(StarApplication publisherApplication)
     {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/borgerindsats-borgerkomm-eventreceiver:{Borgerindsats.ImageVersion}")
-            .WithName(GetNameSeed("borgerindsats-borgerkomm-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__UserConnectionString", Borgerindsats!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(Borgerindsats.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        Borgerindsats = Borgerindsats with
+        var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            EventReceiverBorgerkomm = container
+            { StarApplication.Borgerkommunikation, (cont) => Borgerindsats = Borgerindsats with { EventReceiverBorgerkomm = cont } },
+            { StarApplication.EksterneData, (cont) => Borgerindsats = Borgerindsats with { EventReceiverEksterneData = cont } },
+            { StarApplication.VisiteringOgStatus, (cont) => Borgerindsats = Borgerindsats with { EventReceiverVisiteringOgStatus = cont } },
         };
 
-        return this;
-    }
-    public IContainerEnvironmentBuilderStep WithBorgerindsatsVisiteringOgStatusEventreceiver()
-    {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/borgerindsats-visiteringogstatus-eventreceiver:{Borgerindsats.ImageVersion}")
-            .WithName(GetNameSeed("borgerindsats-visiteringogstatus-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__UserConnectionString", Borgerindsats!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(Borgerindsats.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        Borgerindsats = Borgerindsats with
-        {
-            EventReceiverVisiteringOgStatus = container
-        };
-
-        return this;
-    }
-
-    public IContainerEnvironmentBuilderStep WithBorgerindsatsEksterneDataEventreceiver()
-    {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/borgerindsats-eksternedata-eventreceiver:{Borgerindsats.ImageVersion}")
-            .WithName(GetNameSeed("borgerindsats-eksternedata-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__UserConnectionString", Borgerindsats!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(Borgerindsats.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        Borgerindsats = Borgerindsats with
-        {
-            EventReceiverEksterneData = container
-        };
-
-        return this;
+        EventReceiverArgs args = new EventReceiverArgs(
+            publisherApplication,
+            ImageName: $"starplatform.azurecr.io/borgerindsats-{publisherApplication.ToString().ToLower()}-eventreceiver:{Borgerkommunikation.ImageVersion}",
+            NameSeedPrefix: "borgerindsats",
+            ConnectionString: new ConnectionStringValue("ConnectionStrings__UserConnectionString", Borgerindsats!.Database!.GetConnectionString(IsLocalHost)),
+            DatabaseContainer: Borgerindsats.Database?.Access.Container,
+            InitializationAction: map[publisherApplication]
+        );
+        return WithEventReceiver(args);
     }
     #endregion
 
     #region Borgerkommunikation
+
     public IContainerEnvironmentBuilderStep WithBorgerkommunikationDb()
     {
         //UsernamePasswordSet credentialSet = new(
@@ -386,28 +342,22 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithJobSearchEventReceiver()
+    public IContainerEnvironmentBuilderStep WithJobSearchEventReceiver(StarApplication publisherApplication)
     {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/jobsearch-eksternedata-eventreceiver:{JobSearch.ImageVersion}")
-            .WithName(GetNameSeed("jobsearch-eksternedata-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", JobSearch!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(JobSearch.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        JobSearch = JobSearch with
+        var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            EventReceiver = container
+            { StarApplication.EksterneData, (cont) => JobSearch = JobSearch with { EksterneDataEventReceiver = cont } },
         };
 
-        return this;
+        EventReceiverArgs args = new EventReceiverArgs(
+            publisherApplication,
+            ImageName: $"starplatform.azurecr.io/jobsearch-{publisherApplication.ToString().ToLower()}-eventreceiver:{Borgerkommunikation.ImageVersion}",
+            NameSeedPrefix: "jobsearch",
+            ConnectionString: new ConnectionStringValue("ConnectionStrings__JobSearchUserConnectionString", JobSearch!.Database!.GetConnectionString(IsLocalHost)),
+            DatabaseContainer: JobSearch.Database?.Access.Container,
+            InitializationAction: map[publisherApplication]
+        );
+        return WithEventReceiver(args);
     }
     #endregion
 
@@ -459,6 +409,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
+    public IContainerEnvironmentBuilderStep WithEksternkommunikationEventReceiver(StarApplication publisherApplication)
+    {
+        throw new NotImplementedException();
+    }
+
     public IContainerEnvironmentBuilderStep WithEksternkommunikationEventReceiver()
     {
         var container = new ContainerBuilder()
@@ -506,6 +461,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
         return container;
     }
+
+    public IContainerEnvironmentBuilderStep WithYdelsesudstillingEventReceiver(StarApplication publisherApplication)
+    {
+        throw new NotImplementedException();
+    }
+
     public IContainerEnvironmentBuilderStep WithStagingDwh()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials);
@@ -645,6 +606,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #endregion
 
     #region Match
+
+    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsEventReceiver(StarApplication publisherApplication)
+    {
+        throw new NotImplementedException();
+    }
+
     public IContainerEnvironmentBuilderStep WithMatchDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
@@ -936,6 +903,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         };
 
         return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithVisiteringOgStatusEventReceiver(StarApplication publisherApplication)
+    {
+        throw new NotImplementedException();
     }
 
     public IContainerEnvironmentBuilderStep WithVisiteringOgStatusEksterneDataEventreceiver()
@@ -1633,11 +1605,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
 public record ConnectionStringValue(string ConfigurationName, string ConnectionString);
 public record EventReceiverArgs(StarApplication PublisherApplication, string ImageName, string NameSeedPrefix, ConnectionStringValue ConnectionString, MsSqlContainer DatabaseContainer, Action<EventReceiverContainer>? InitializationAction);
-
 public record DatabaseContext(DatabaseAccess Access, string DatabaseName, UsernamePasswordSet Credentials);
-
 public record DatabaseAccess(MsSqlContainer Container, int ExternalPort, string ContainerName);
-
 public record DatabaseFiles(string ImageName, string DatabaseName, string DataFile, string LogFile, UsernamePasswordSet Credentials)
 {
     public string GetCreateDatabaseScript(string datafile, string logfile)

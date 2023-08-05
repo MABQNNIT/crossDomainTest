@@ -4,7 +4,6 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.Foundation.Framework.Security;
 using System;
 using System.Collections.Generic;
-using System.Linq;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation;
 
@@ -25,10 +24,10 @@ public class BorgerkommunikationTestContext : TestContextBase<Borgerkommunikatio
         return ContainerEnvironmentBuilder.Borgerkommunikation!.Database!.GetConnectionString(true);
     }
 
-    protected override IEnumerable<EventReceiverContainer> EventReceiverContainers => new[]
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => new[]
     {
         ContainerEnvironmentBuilder.Borgerkommunikation!.EventReceiverEksterneData,
         ContainerEnvironmentBuilder.Borgerkommunikation!.EventReceiverVisiteringOgStatus,
         ContainerEnvironmentBuilder.Borgerkommunikation!.EventReceiverBorgerindsats
-    }.Where(x => x is not null)!;
+    };
 }

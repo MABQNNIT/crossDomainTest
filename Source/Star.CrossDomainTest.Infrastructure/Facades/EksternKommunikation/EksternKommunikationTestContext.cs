@@ -1,10 +1,11 @@
-﻿using DotNet.Testcontainers.Containers;
-using Star.CrossDomainTest.Infrastructure.Helpers;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Security;
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
@@ -17,7 +18,10 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
         return ContainerEnvironmentBuilder.EksternKommunikation!.Database!.GetConnectionString(true);
     }
 
-    protected override IContainer? EventReceiverContainer => ContainerEnvironmentBuilder.EksternKommunikation.EventReceiver;
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => new[]
+    {
+        ContainerEnvironmentBuilder.EksternKommunikation!.EventReceiver
+    };
 
     public EksternKommunikationTestContext(Helpers.TestPerson testPerson, EksternKommunikationBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
         : base(testPerson, StarApplication.EksternKommunikation, batchJobFacade, serviceProvider, containerEnvironmentBuilder)

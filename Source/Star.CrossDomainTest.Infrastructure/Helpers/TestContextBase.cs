@@ -86,16 +86,14 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         await func(dbHelper, _testPerson);
     }
 
-    protected abstract IEnumerable<EventReceiverContainer> EventReceiverContainers { get; }
+    protected abstract IEnumerable<EventReceiverContainer?> EventReceiverContainers { get; }
 
     public async Task WaitForConsumedEventFrom(StarApplication publisherApplication, int timeoutInMilliseconds = 20_000)
     {
-        if (EventReceiverContainers is null)
-        {
-            throw new NotSupportedException("EventReceiver is not defined for this component");
-        }
+        IContainer container = EventReceiverContainers
+            .Where(x => x is not null)
+            .Single(x => x.PublisherApplication == publisherApplication);
 
-        IContainer container = EventReceiverContainers.Single(x => x.PublisherApplication == publisherApplication);
         var waiter = new EventWaiter(_serviceProvider.GetRequiredService<ICorrelationIdCollector>(), _serviceProvider.GetRequiredService<ILogger<EventWaiter>>());
         await waiter.WaitForConsumedEvent(container, publisherApplication, timeoutInMilliseconds);
     }

@@ -311,107 +311,25 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithBorgerkommunikationBorgerindsatsEventreceiver()
+    
+    public IContainerEnvironmentBuilderStep WithBorgerkommunikationEventReceiver(StarApplication publisherApplication)
     {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/borgerkomm-borgerindsats-eventreceiver:{Borgerkommunikation.ImageVersion}")
-            //.WithImage($"borgerkomm-borgerindsats-eventreceiver:latest") //til test lokalt
-            .WithName(GetNameSeed("borgerkomm-borgerindsats-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__BorgerkommunikationUserConnectionString", Borgerkommunikation!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(Borgerkommunikation.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        Borgerkommunikation = Borgerkommunikation with
+        var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            EventReceiverBorgerindsats = container
+            { StarApplication.EksterneData, (cont) => Borgerkommunikation = Borgerkommunikation with { EventReceiverEksterneData = cont } },
+            { StarApplication.VisiteringOgStatus, (cont) => Borgerkommunikation = Borgerkommunikation with { EventReceiverVisiteringOgStatus = cont } },
+            { StarApplication.Borgerindsats, (cont) => Borgerkommunikation = Borgerkommunikation with { EventReceiverBorgerindsats = cont } },
         };
 
-        return this;
-    }
-    public IContainerEnvironmentBuilderStep WithBorgerkommunikationVisiteringOgStatusEventreceiver()
-    {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/borgerkomm-visiteringogstatus-eventreceiver:{Borgerkommunikation.ImageVersion}")
-            //.WithImage($"borgerkomm-visiteringogstatus-eventreceiver:latest") //til test lokalt
-            .WithName(GetNameSeed("borgerkomm-visiteringogstatus-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__BorgerkommunikationUserConnectionString", Borgerkommunikation!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(Borgerkommunikation.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        Borgerkommunikation = Borgerkommunikation with
-        {
-            EventReceiverVisiteringOgStatus = container
-        };
-
-        return this;
-    }
-
-    public IContainerEnvironmentBuilderStep WithBorgerkommunikationEventreceiver(StarApplication publisherApplication)
-    {
-        var container = new EventReceiverContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/borgerkomm-{publisherApplication.ToString().ToLower()}-eventreceiver:{Borgerkommunikation.ImageVersion}")
-            .WithPublisherApplication(publisherApplication)
-            .WithName(GetNameSeed($"borgerkomm-{publisherApplication.ToString().ToLower()}-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__BorgerkommunikationUserConnectionString", Borgerkommunikation!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(Borgerkommunikation.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        var map = new Dictionary<StarApplication, Action>
-        {
-            { StarApplication.EksterneData, () => Borgerkommunikation = Borgerkommunikation with { EventReceiverEksterneData = container } },
-            { StarApplication.EksterneData, () => Borgerkommunikation = Borgerkommunikation with { EventReceiverEksterneData = container } },
-            { StarApplication.EksterneData, () => Borgerkommunikation = Borgerkommunikation with { EventReceiverEksterneData = container } },
-        };
-
-        map[publisherApplication]();
-
-        return this;
-    }
-
-    public IContainerEnvironmentBuilderStep WithBorgerkommunikationEksterneDataEventreceiver()
-    {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/borgerkomm-eksternedata-eventreceiver:{Borgerkommunikation.ImageVersion}")
-            //.WithImage($"borgerkomm-eksternedata-eventreceiver:latest")
-            .WithName(GetNameSeed("borgerkomm-eksternedata-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__BorgerkommunikationUserConnectionString", Borgerkommunikation!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(Borgerkommunikation.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        Borgerkommunikation = Borgerkommunikation with
-        {
-            EventReceiverEksterneData = container
-        };
-
-        return this;
+        EventReceiverArgs args = new EventReceiverArgs(
+            publisherApplication, 
+            ImageName: $"starplatform.azurecr.io/borgerkomm-{publisherApplication.ToString().ToLower()}-eventreceiver:{Borgerkommunikation.ImageVersion}",
+            NameSeedPrefix: "borgerkomm",
+            ConnectionString: new ConnectionStringValue("ConnectionStrings__BorgerkommunikationUserConnectionString", Borgerkommunikation!.Database!.GetConnectionString(IsLocalHost)),
+            DatabaseContainer: Borgerkommunikation.Database?.Access.Container,
+            InitializationAction: map[publisherApplication]
+            );
+        return WithEventReceiver(args);
     }
     #endregion
 
@@ -1551,6 +1469,32 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
+    private IContainerEnvironmentBuilderStep WithEventReceiver(EventReceiverArgs args)
+    {
+        if (args.InitializationAction is null)
+        {
+            throw new ArgumentException($"Cannot connect EventReceiver from image {args.ImageName} to publisher application {args.PublisherApplication}");
+        }
+
+        EventReceiverContainer container = new EventReceiverContainerBuilder()
+            .WithImage(args.ImageName)
+            .WithPublisherApplication(args.PublisherApplication)
+            .WithName(GetNameSeed($"{args.NameSeedPrefix}-{args.PublisherApplication.ToString().ToLower()}-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment(args.ConnectionString.ConfigurationName, args.ConnectionString.ConnectionString)
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(args.DatabaseContainer)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        args.InitializationAction(container);
+        return this;
+    }
+
     private IContainerEnvironmentBuilderStep WithCustomMockServer<T>(DockerMockedServer<T> component)
         where T : ICustomMockServerEndpoint
     {
@@ -1686,6 +1630,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         }
     }
 }
+
+public record ConnectionStringValue(string ConfigurationName, string ConnectionString);
+public record EventReceiverArgs(StarApplication PublisherApplication, string ImageName, string NameSeedPrefix, ConnectionStringValue ConnectionString, MsSqlContainer DatabaseContainer, Action<EventReceiverContainer>? InitializationAction);
 
 public record DatabaseContext(DatabaseAccess Access, string DatabaseName, UsernamePasswordSet Credentials);
 

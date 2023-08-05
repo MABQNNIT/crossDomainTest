@@ -1,8 +1,10 @@
 ﻿using DotNet.Testcontainers.Containers;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.Foundation.Framework.Security;
 using System;
+using System.Collections.Generic;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats;
 
@@ -23,5 +25,11 @@ public class VirksomhedsIndsatsTestContext : TestContextBase<VirksomhedsIndsatsI
         return ContainerEnvironmentBuilder.VirksomhedsIndsats!.Database!.GetConnectionString(true);
     }
 
-    protected override IContainer? EventReceiverContainer => throw new NotImplementedException();
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => new[]
+    {
+        ContainerEnvironmentBuilder.VirksomhedsIndsats.EventReceiverBorgerkomm,
+        ContainerEnvironmentBuilder.VirksomhedsIndsats.EventReceiverVisiteringOgStatus,
+        ContainerEnvironmentBuilder.VirksomhedsIndsats.EventReceiverTaxonomy,
+        ContainerEnvironmentBuilder.VirksomhedsIndsats.EventReceiverEksterneData,
+    };
 }

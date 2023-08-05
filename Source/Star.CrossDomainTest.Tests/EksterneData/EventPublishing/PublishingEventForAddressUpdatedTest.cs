@@ -87,8 +87,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 //.WithJobSearchDb()
                 //.WithJobSearchWebApi()
                 //.WithJobSearchEventReceiver()
-                .WithBorgerkommunikationEksterneDataEventreceiver()
-                .WithBorgerkommunikationEventreceiver(StarApplication.EksterneData)
+                .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
                 .Build();
         }
     }

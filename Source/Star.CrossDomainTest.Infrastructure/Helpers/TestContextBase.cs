@@ -2,10 +2,12 @@
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Cqs.BatchJob;
 using Star.Foundation.Framework.Security;
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -84,16 +86,16 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         await func(dbHelper, _testPerson);
     }
 
-    protected abstract IContainer? EventReceiverContainer { get; }
+    protected abstract IEnumerable<EventReceiverContainer> EventReceiverContainers { get; }
 
-    public async Task WaitForConsumedEvent(StarApplication publisherApplication, int timeoutInMilliseconds = 20_000)
+    public async Task WaitForConsumedEventFrom(StarApplication publisherApplication, int timeoutInMilliseconds = 20_000)
     {
-        if (EventReceiverContainer is null)
+        if (EventReceiverContainers is null)
         {
             throw new NotSupportedException("EventReceiver is not defined for this component");
         }
 
-        IContainer container = ContainerEnvironmentBuilder!.Containers.Single(x => x.Name == EventReceiverContainer.Name);
+        IContainer container = EventReceiverContainers.Single(x => x.PublisherApplication == publisherApplication);
         var waiter = new EventWaiter(_serviceProvider.GetRequiredService<ICorrelationIdCollector>(), _serviceProvider.GetRequiredService<ILogger<EventWaiter>>());
         await waiter.WaitForConsumedEvent(container, publisherApplication, timeoutInMilliseconds);
     }

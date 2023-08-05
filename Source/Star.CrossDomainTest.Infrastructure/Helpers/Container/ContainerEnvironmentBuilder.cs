@@ -7,6 +7,7 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
+using Star.Foundation.Framework.Security;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -35,7 +36,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public KontaktforloebEnvironment Kontaktforloeb { get; private set; } = new("latest-stable", null, null, null, null, null);
     public BorgerindsatsEnvironment Borgerindsats { get; private set; } = new("latest-stable", null, null, null, null, null);
     public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; private set; } = new("latest-stable", null, null, null, null, null, null);
-    public MatchEnvironment Match { get; private set; } = new("latest-stable", null, null); 
+    public MatchEnvironment Match { get; private set; } = new("latest-stable", null, null);
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public WebApiContainer? Lss { get; private set; }
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
@@ -355,6 +356,35 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         {
             EventReceiverVisiteringOgStatus = container
         };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilderStep WithBorgerkommunikationEventreceiver(StarApplication publisherApplication)
+    {
+        var container = new EventReceiverContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/borgerkomm-{publisherApplication.ToString().ToLower()}-eventreceiver:{Borgerkommunikation.ImageVersion}")
+            .WithPublisherApplication(publisherApplication)
+            .WithName(GetNameSeed($"borgerkomm-{publisherApplication.ToString().ToLower()}-eventreceiver.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetNameSeed)
+            .WithEnvironment("ConnectionStrings__BorgerkommunikationUserConnectionString", Borgerkommunikation!.Database!.GetConnectionString(IsLocalHost))
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .DependsOn(_initContainer)
+            .DependsOn(Borgerkommunikation.Database?.Access.Container)
+            .DependsOn(RabbitMqContainer)
+            .Build();
+        _containers.Add(container);
+
+        var map = new Dictionary<StarApplication, Action>
+        {
+            { StarApplication.EksterneData, () => Borgerkommunikation = Borgerkommunikation with { EventReceiverEksterneData = container } },
+            { StarApplication.EksterneData, () => Borgerkommunikation = Borgerkommunikation with { EventReceiverEksterneData = container } },
+            { StarApplication.EksterneData, () => Borgerkommunikation = Borgerkommunikation with { EventReceiverEksterneData = container } },
+        };
+
+        map[publisherApplication]();
 
         return this;
     }
@@ -1284,7 +1314,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("ConnectionStrings__DefaultConnection", AuthAccess.Database!.GetConnectionString(IsLocalHost))
-            .AddLogConfiguration("authaccess") 
+            .AddLogConfiguration("authaccess")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)

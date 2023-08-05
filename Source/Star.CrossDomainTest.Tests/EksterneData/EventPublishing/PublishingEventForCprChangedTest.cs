@@ -37,7 +37,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // 3. Afvent at JobsearchEventReceiver modtager event
-                await executor.InJobSearch().WaitForConsumedEvent(StarApplication.EksterneData);
+                await executor.InJobSearch().WaitForConsumedEventFrom(StarApplication.EksterneData);
 
                 // 4. Hent CV igen på borgerens nye CPR nummer.
                 GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());

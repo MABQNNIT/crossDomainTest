@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿using Star.Foundation.Framework.Security;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public interface IContainerEnvironmentBuilderStep
 {
@@ -11,9 +13,9 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithEksternkommunikationEventReceiver();
     IContainerEnvironmentBuilderStep WithBorgerkommunikationDb();
     IContainerEnvironmentBuilderStep WithBorgerkommunikationWebApi();
-    IContainerEnvironmentBuilderStep WithBorgerkommunikationBorgerindsatsEventreceiver();
-    IContainerEnvironmentBuilderStep WithBorgerkommunikationVisiteringOgStatusEventreceiver();
-    IContainerEnvironmentBuilderStep WithBorgerkommunikationEksterneDataEventreceiver();
+    //IContainerEnvironmentBuilderStep WithBorgerkommunikationBorgerindsatsEventreceiver();
+    //IContainerEnvironmentBuilderStep WithBorgerkommunikationVisiteringOgStatusEventreceiver();
+    IContainerEnvironmentBuilderStep WithBorgerkommunikationEventreceiver(StarApplication publisherApplication);
     IContainerEnvironmentBuilderStep WithVisiteringOgStatusDb();
     IContainerEnvironmentBuilderStep WithVisiteringOgStatusWebApi();
     IContainerEnvironmentBuilderStep WithVisiteringOgStatusEksterneDataEventreceiver();

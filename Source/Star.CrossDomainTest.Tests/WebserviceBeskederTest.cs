@@ -41,7 +41,7 @@ internal class WebserviceBeskederTest
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
 
-            await executor.InEksternKommunikation().WaitForConsumedEvent(StarApplication.JobSearch);
+            await executor.InEksternKommunikation().WaitForConsumedEventFrom(StarApplication.JobSearch);
 
             await executor.InCustomMockServer(environment.Webhook).Verify(x =>
             {
@@ -89,7 +89,7 @@ internal class WebserviceBeskederTest
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
 
-            await executor.InEksternKommunikation().WaitForConsumedEvent(StarApplication.JobSearch);
+            await executor.InEksternKommunikation().WaitForConsumedEventFrom(StarApplication.JobSearch);
 
             // Assert
             await executor.InCustomMockServer(environment.Webhook).Verify(x =>
@@ -169,7 +169,7 @@ internal class WebserviceBeskederTest
         await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
         await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
 
-        await executor.InEksternKommunikation().WaitForConsumedEvent(StarApplication.JobSearch);
+        await executor.InEksternKommunikation().WaitForConsumedEventFrom(StarApplication.JobSearch);
     }
 
     private static IContainerEnvironmentBuilder GetEnvironment()

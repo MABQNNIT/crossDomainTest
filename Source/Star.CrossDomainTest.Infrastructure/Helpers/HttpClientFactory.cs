@@ -11,7 +11,7 @@ internal static class HttpClientFactory
 {
     public static CustomHttpClient Create(string baseUrl)
     {
-        var clientCertificate = new X509Certificate2(GetClientCertificate(), Constants.CertificatePassword);
+        var clientCertificate = new X509Certificate2(GetClientCertificate(), Constants.ModerniseringFunktionscertifikatCertInfo.Password);
         ServicePointManager.Expect100Continue = true;
 
         HttpClientHandler httpClientHandler = new HttpClientHandler

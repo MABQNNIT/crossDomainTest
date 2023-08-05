@@ -47,8 +47,8 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithRabbitMq();
     IContainerEnvironmentBuilderStep WithTaxonomyDb();
     IContainerEnvironmentBuilderStep WithTaxonomyWebApi();
-    IContainerEnvironmentBuilderStep WithIDS();
-    IContainerEnvironmentBuilderStep WithIDSDb();
+    IContainerEnvironmentBuilderStep WithIdentityServer();
+    IContainerEnvironmentBuilderStep WithIdentityServerDb();
     IContainerEnvironmentBuilderStep WithAuthAccessDb();
     IContainerEnvironmentBuilderStep WithAuthAccess();
     IContainerEnvironmentBuilderStep WithApiGateway();

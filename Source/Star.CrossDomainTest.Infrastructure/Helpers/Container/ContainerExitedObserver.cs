@@ -33,7 +33,7 @@ internal class ContainerExitedObserver : IDisposable
                 IContainer? exitedContainer = containers.FirstOrDefault(x => x.State == TestcontainersStates.Exited);
                 if (exitedContainer is not null)
                 {
-                    await Console.Out.WriteLineAsync("This container has exited unexpectedly: " + exitedContainer.Name);
+                    await Console.Error.WriteLineAsync("This container has exited unexpectedly: " + exitedContainer.Name);
                     cancellationTokenSource.Cancel();
                 }
                 await Task.Delay(100);

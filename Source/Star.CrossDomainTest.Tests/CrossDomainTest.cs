@@ -54,11 +54,11 @@ public class CrossDomainTest
     {
 	    IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
 		    .WithTaxonomyDb()
-		    .WithIDSDb()
+		    .WithIdentityServerDb()
             .WithAuthAccessDb()
 		    .WithRabbitMq()
             .WithAuthAccess()
-            .WithIDS()
+            .WithIdentityServer()
 		    .WithTaxonomyWebApi()
 		    .WithApiGateway()
 		    .Build();

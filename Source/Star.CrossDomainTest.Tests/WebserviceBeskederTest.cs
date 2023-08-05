@@ -111,7 +111,7 @@ internal class WebserviceBeskederTest
         {
             // Assign the certifcate used in CrossDomainTests as belonging to the client system 'EdoraJobTech'
             var clientSystemType = Foundation.Framework.CodeListEnums.ClientSystemTypeCodeList.EdoraJobTech;
-            await executor.InEksternKommunikation().StoreClientSystemCertificate(Constants.ModerniseringFunktionscertifikatFid, clientSystemType);
+            await executor.InEksternKommunikation().StoreClientSystemCertificate(Constants.ModerniseringFunktionscertifikatCertInfo.SubjectName, clientSystemType);
 
             string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
             await TriggerWebhookInvocation(executor, baseUrl, "/webhook");

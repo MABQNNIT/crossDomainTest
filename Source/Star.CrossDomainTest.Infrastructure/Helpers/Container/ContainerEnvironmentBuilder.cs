@@ -1207,7 +1207,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #endregion
 
     #region IdentityServer
-    public IContainerEnvironmentBuilderStep WithIDSDb()
+    public IContainerEnvironmentBuilderStep WithIdentityServerDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -1222,7 +1222,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithIDS()
+    public IContainerEnvironmentBuilderStep WithIdentityServer()
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
@@ -1268,7 +1268,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/authdb:7", databaseName, "AuthAccessDb.mdf", "AuthAccessDb_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/authdb:9", databaseName, "AuthAccessDb.mdf", "AuthAccessDb_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -1295,7 +1295,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         _containers.Add(container);
         AuthAccess = AuthAccess with
         {
-            AuthAccess = container
+            WebApi = container
         };
         return this;
     }
@@ -1368,8 +1368,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithNetwork(_network)
             .WithEnvironment("AppSettings__LoginPath", "/Security/SamlReceiver")
             .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
-            .WithEnvironment("ClientCertPassword", Constants.LSSClientCertPassword)
-            .WithEnvironment("LssFunctionCertificateSubjectName", Constants.LSSCertSubjectName)
+            .WithEnvironment("ClientCertPassword", Constants.LSSClientCertInfo.Password)
+            .WithEnvironment("LssFunctionCertificateSubjectName", Constants.LSSClientCertInfo.SubjectName)
             .WithEnvironment("AppSettings__SamlHost", "amportalt13.startest.dk")
             .WithEnvironment("AppSettings__SamlTarget", "LssDocker")
             .WithEnvironment("AppSettings__WcfServiceAddress", Dfdg!.ToDockerHttpsEndpoint(includeProtocol: false))
@@ -1406,8 +1406,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
-            .WithEnvironment("ClientCertPassword", Constants.LSSClientCertPassword)
-            .WithEnvironment("LssFunctionCertificateSubjectName", Constants.LSSCertSubjectName)
+            .WithEnvironment("ClientCertPassword", Constants.LSSClientCertInfo.Password)
+            .WithEnvironment("LssFunctionCertificateSubjectName", Constants.LSSClientCertInfo.SubjectName)
             .WithEnvironment("AppSettings__SamlHost", "amportalt13.startest.dk")
             .WithEnvironment("AppSettings__SamlTarget", "LssDocker")
             .WithEnvironment("AppSettings__WcfServiceAddress", "serviceT13.startest.dk")

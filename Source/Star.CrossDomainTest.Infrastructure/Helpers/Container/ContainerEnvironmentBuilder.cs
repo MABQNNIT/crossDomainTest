@@ -200,8 +200,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             x,
             ImageName: $"starplatform.azurecr.io/borgerindsats-{x.GetValueForDockerImage()}-eventreceiver:{Borgerindsats.ImageVersion}",
             NameSeedPrefix: "borgerindsats",
-            ConnectionString: new ConnectionStringValue("ConnectionStrings__UserConnectionString", Borgerindsats!.Database!.GetConnectionString(IsLocalHost)),
-            DatabaseContainer: Borgerindsats.Database?.Access.Container,
+            ConnectionStringConfigurationName: "ConnectionStrings__UserConnectionString",
+            DatabaseContext: Borgerindsats.Database,
             InitializationAction: map[x]
         ));
         return WithEventReceiver(args);
@@ -275,8 +275,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             x,
             ImageName: $"starplatform.azurecr.io/borgerkomm-{x.GetValueForDockerImage()}-eventreceiver:{Borgerkommunikation.ImageVersion}",
             NameSeedPrefix: "borgerkomm",
-            ConnectionString: new ConnectionStringValue("ConnectionStrings__BorgerkommunikationUserConnectionString", Borgerkommunikation!.Database!.GetConnectionString(IsLocalHost)),
-            DatabaseContainer: Borgerkommunikation.Database?.Access.Container,
+            ConnectionStringConfigurationName: "ConnectionStrings__BorgerkommunikationUserConnectionString",
+            DatabaseContext: Borgerkommunikation.Database,
             InitializationAction: map[x]
             ));
         return WithEventReceiver(args);
@@ -347,8 +347,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             x,
             ImageName: $"starplatform.azurecr.io/jobsearch-{x.GetValueForDockerImage()}-eventreceiver:{JobSearch.ImageVersion}",
             NameSeedPrefix: "jobsearch",
-            ConnectionString: new ConnectionStringValue("ConnectionStrings__JobSearchUserConnectionString", JobSearch!.Database!.GetConnectionString(IsLocalHost)),
-            DatabaseContainer: JobSearch.Database?.Access.Container,
+            ConnectionStringConfigurationName: "ConnectionStrings__JobSearchUserConnectionString",
+            DatabaseContext: JobSearch.Database,
             InitializationAction: map[x]
         ));
         return WithEventReceiver(args);
@@ -414,8 +414,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             x,
             ImageName: $"starplatform.azurecr.io/eksternkommunikation-eventreceiver:{EksternKommunikation.ImageVersion}",
             NameSeedPrefix: "eksternkommunikation",
-            ConnectionString: new ConnectionStringValue("ConnectionStrings__UserConnectionString", EksternKommunikation!.Database!.GetConnectionString(IsLocalHost)),
-            DatabaseContainer: EksternKommunikation.Database?.Access.Container,
+            ConnectionStringConfigurationName: "ConnectionStrings__UserConnectionString",
+            DatabaseContext: EksternKommunikation.Database,
             InitializationAction: map[x]
         ));
         return WithEventReceiver(args);
@@ -526,8 +526,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             x,
             ImageName: $"starplatform.azurecr.io/kontaktforloeb-{x.GetValueForDockerImage()}-eventreceiver:{Kontaktforloeb.ImageVersion}",
             NameSeedPrefix: "kontaktforloeb",
-            ConnectionString: new ConnectionStringValue("ConnectionStrings__KontaktforloebUserConnectionString", Kontaktforloeb!.Database!.GetConnectionString(IsLocalHost)),
-            DatabaseContainer: Kontaktforloeb.Database?.Access.Container,
+            ConnectionStringConfigurationName: "ConnectionStrings__KontaktforloebUserConnectionString",
+            DatabaseContext: Kontaktforloeb.Database,
             InitializationAction: map[x]
         ));
         return WithEventReceiver(args);
@@ -695,8 +695,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             x,
             ImageName: $"starplatform.azurecr.io/virksomhedsindsats-{x.GetValueForDockerImage()}-eventreceiver:{VirksomhedsIndsats.ImageVersion}",
             NameSeedPrefix: "virksomhedsindsats",
-            ConnectionString: new ConnectionStringValue("ConnectionStrings__VirksomhedsIndsatsUserConnectionString", VirksomhedsIndsats!.Database!.GetConnectionString(IsLocalHost)),
-            DatabaseContainer: VirksomhedsIndsats.Database?.Access.Container,
+            ConnectionStringConfigurationName: "ConnectionStrings__VirksomhedsIndsatsUserConnectionString",
+            DatabaseContext: VirksomhedsIndsats.Database,
             InitializationAction: map[x]
         ));
         return WithEventReceiver(args);
@@ -767,8 +767,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             x,
             ImageName: $"starplatform.azurecr.io/visiteringogstatus-{x.GetValueForDockerImage()}-eventreceiver:{VisiteringOgStatus.ImageVersion}",
             NameSeedPrefix: "visiteringogstatus",
-            ConnectionString: new ConnectionStringValue("ConnectionStrings__UserConnectionString", VisiteringOgStatus!.Database!.GetConnectionString(IsLocalHost)),
-            DatabaseContainer: VisiteringOgStatus.Database?.Access.Container,
+            ConnectionStringConfigurationName: "ConnectionStrings__UserConnectionString",
+            DatabaseContext: VisiteringOgStatus.Database,
             InitializationAction: map[x]
         ));
         return WithEventReceiver(args);
@@ -836,8 +836,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             x,
             ImageName: $"starplatform.azurecr.io/ydelsesudstilling-{x.GetValueForDockerImage()}-eventreceiver:{Ydelsesudstilling.ImageVersion}",
             NameSeedPrefix: "ydelsesudstilling",
-            ConnectionString: new ConnectionStringValue("ConnectionStrings__YdelsesudstillingUserConnectionString", Ydelsesudstilling!.Database!.GetConnectionString(IsLocalHost)),
-            DatabaseContainer: Ydelsesudstilling.Database?.Access.Container,
+            ConnectionStringConfigurationName: "ConnectionStrings__YdelsesudstillingUserConnectionString",
+            DatabaseContext: Ydelsesudstilling.Database,
             InitializationAction: map[x]
         ));
         return WithEventReceiver(args);
@@ -1168,19 +1168,22 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
                 throw new ArgumentException($"Cannot connect EventReceiver from image {arg.ImageName} to publisher application {arg.PublisherApplication}");
             }
 
+            if (arg.DatabaseContext is null)
+            {
+                throw new ArgumentException($"Cannot connect EventReceiver without a database context");
+            }
+
             EventReceiverContainer container = new EventReceiverContainerBuilder()
                 .WithImage(arg.ImageName)
                 .WithPublisherApplication(arg.PublisherApplication)
-                .WithName(GetNameSeed(
-                    $"{arg.NameSeedPrefix}-{arg.PublisherApplication.ToString().ToLower()}-eventreceiver.star.localhost"))
+                .WithName(GetNameSeed($"{arg.NameSeedPrefix}-{arg.PublisherApplication.GetValueForDockerImage()}-eventreceiver.star.localhost"))
                 .WithCleanUp(DoCleanUp)
                 .WithNetwork(_network)
                 .AddEventBrokerConfiguration(GetNameSeed)
-                .WithEnvironment(arg.ConnectionString.ConfigurationName, arg.ConnectionString.ConnectionString)
-                .WithWaitStrategy(Wait.ForUnixContainer()
-                    .AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+                .WithEnvironment(arg.ConnectionStringConfigurationName, arg.DatabaseContext.GetConnectionString(IsLocalHost))
+                .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
                 .DependsOn(_initContainer)
-                .DependsOn(arg.DatabaseContainer)
+                .DependsOn(arg.DatabaseContext.Access.Container)
                 .DependsOn(RabbitMqContainer)
                 .Build();
             _containers.Add(container);
@@ -1326,9 +1329,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         }
     }
 }
-
-public record ConnectionStringValue(string ConfigurationName, string ConnectionString);
-public record EventReceiverArgs(StarApplication PublisherApplication, string ImageName, string NameSeedPrefix, ConnectionStringValue ConnectionString, MsSqlContainer DatabaseContainer, Action<EventReceiverContainer>? InitializationAction);
+public record EventReceiverArgs(StarApplication PublisherApplication, string ImageName, string NameSeedPrefix, string ConnectionStringConfigurationName, DatabaseContext? DatabaseContext, Action<EventReceiverContainer>? InitializationAction);
 public record DatabaseContext(DatabaseAccess Access, string DatabaseName, UsernamePasswordSet Credentials);
 public record DatabaseAccess(MsSqlContainer Container, int ExternalPort, string ContainerName);
 public record DatabaseFiles(string ImageName, string DatabaseName, string DataFile, string LogFile, UsernamePasswordSet Credentials)

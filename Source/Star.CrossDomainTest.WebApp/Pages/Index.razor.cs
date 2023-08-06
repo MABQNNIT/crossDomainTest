@@ -79,7 +79,7 @@ namespace Star.CrossDomainTest.WebApp.Pages
         private async Task OnAddActionDialogSubmitted()
         {
             _actions.Add(new BuilderActionModel { Id = Guid.NewGuid(), Method = _currentModel });
-            await JavaScriptExecutor.InvokeVoidAsync("resetActionPickerDropdown");
+            await JavaScriptExecutor!.InvokeVoidAsync("resetActionPickerDropdown");
             _currentModel = GetNullMethod();
         }
 
@@ -130,7 +130,7 @@ namespace Star.CrossDomainTest.WebApp.Pages
             var fileName = $"{persona.Name}.json";
 
             using DotNetStreamReference streamReference = new DotNetStreamReference(stream: fileStream);
-            await JavaScriptExecutor.InvokeVoidAsync("downloadFileFromStream", fileName, streamReference);
+            await JavaScriptExecutor!.InvokeVoidAsync("downloadFileFromStream", fileName, streamReference);
         }
 
         private async Task UploadPersona(InputFileChangeEventArgs e)

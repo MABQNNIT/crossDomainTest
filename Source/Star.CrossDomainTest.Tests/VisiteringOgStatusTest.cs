@@ -4,6 +4,7 @@ using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using System;
 using System.Threading.Tasks;
+using Star.Foundation.Framework.Security;
 
 namespace Star.CrossDomainTest.Tests
 {
@@ -34,9 +35,7 @@ namespace Star.CrossDomainTest.Tests
                 .WithRabbitMq()
                 .WithVisiteringOgStatusDb()
                 .WithVisiteringOgStatusWebApi()
-                .WithVisiteringOgStatusBorgerkommEventreceiver()
-                .WithVisiteringOgStatusDFDGEventreceiver()
-                //.WithVisiteringOgStatusEksterneDataEventreceiver() //Denne eventreceiver er disabled i services.xml og forventes at tages i brug i fremtiden. (DS-13378)
+                .WithVisiteringOgStatusEventReceiver(StarApplication.Borgerkommunikation, StarApplication.DFDG/*, StarApplication.EksterneData //Denne eventreceiver er disabled i services.xml og forventes at tages i brug i fremtiden. (DS-13378)*/)
                 .Build();
         }
     }

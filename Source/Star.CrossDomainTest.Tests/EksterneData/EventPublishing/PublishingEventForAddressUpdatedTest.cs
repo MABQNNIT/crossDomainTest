@@ -11,9 +11,32 @@ using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDa
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {
+
     [TestFixture]
     public class PublishingEventForAddressUpdatedTest
     {
+        [Test]
+        public async Task FailedEventTest()
+        {
+            IContainerEnvironmentBuilder environment = CreateEnvironment();
+
+            TestPersonBuilder builder = TestPersonBuilder.Create(environment);
+            //.WithJobCenter("10100")
+            //.WithPersonName()
+            //.WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
+            //.WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+            //.WithCv();
+
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            {
+                await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
+                await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
+
+                // 3. Afvent at JobsearchEventReceiver modtager event
+                await executor.InBorgerkommunikation().WaitForConsumedEventFrom(StarApplication.EksterneData);
+            }
+        }
+
         [Test]
         public async Task PublishBorgerstamdataOpdateretEvent_WithAddressChange_ExpectAdressUpdatedAtPersonsCV()
         {
@@ -37,7 +60,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // 3. Afvent at JobsearchEventReceiver modtager event
-                await executor.InJobSearch().WaitForConsumedEvent(StarApplication.EksterneData);
+                await executor.InJobSearch().WaitForConsumedEventFrom(StarApplication.EksterneData);
 
                 // 4. Hent CV igen og verificér at adresse er opdateret
                 GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.GetCv());
@@ -60,9 +83,11 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithProfileData()
                 .WithStagingDwh()
                 .WithRabbitMq()
-                .WithJobSearchDb()
-                .WithJobSearchWebApi()
-                .WithJobSearchEventReceiver()
+                .WithBorgerkommunikationDb()
+                //.WithJobSearchDb()
+                //.WithJobSearchWebApi()
+                //.WithJobSearchEventReceiver()
+                .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
                 .Build();
         }
     }

@@ -5,11 +5,21 @@ using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
+using Star.Foundation.Framework.Security;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public static class Extensions
 {
+    public static string GetValueForDockerImage(this StarApplication application)
+    {
+        return application switch
+        {
+            StarApplication.Borgerkommunikation => "borgerkomm", //caused by char-limitations in windows borgerkomunikation has been shortened to borgerkomm,
+            _ => application.ToString().ToLower()
+        };
+    }
+
     public static ContainerBuilder<T, T2, T3> WithEnvironmentIfValueNotNull<T, T2, T3>(this ContainerBuilder<T, T2, T3> builder, string name, string? value)
         where T : ContainerBuilder<T, T2, T3>
         where T2 : IContainer

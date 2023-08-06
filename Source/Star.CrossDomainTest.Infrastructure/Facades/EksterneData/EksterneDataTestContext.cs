@@ -3,7 +3,10 @@ using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.Framework.Security;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 
@@ -14,7 +17,7 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
         return ContainerEnvironmentBuilder.EksterneData!.Database!.GetConnectionString(true);
     }
 
-    protected override IContainer? EventReceiverContainer => null;
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Enumerable.Empty<EventReceiverContainer?>();
 
     public EksterneDataTestContext(TestPerson testPerson, EksterneDataBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder) 
         : base(testPerson, StarApplication.EksterneData, batchJobFacade, serviceProvider, containerEnvironmentBuilder)

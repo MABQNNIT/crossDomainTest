@@ -1,8 +1,10 @@
 ﻿using DotNet.Testcontainers.Containers;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.Foundation.Framework.Security;
 using System;
+using System.Collections.Generic;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus;
 
@@ -23,5 +25,10 @@ public class VisiteringOgStatusTestContext : TestContextBase<VisiteringOgStatusI
         return ContainerEnvironmentBuilder.VisiteringOgStatus!.Database!.GetConnectionString(true);
     }
 
-    protected override IContainer? EventReceiverContainer => throw new NotImplementedException();
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => new[]
+    {
+        ContainerEnvironmentBuilder.VisiteringOgStatus!.EventReceiverBorgerkomm,
+        ContainerEnvironmentBuilder.VisiteringOgStatus!.EventReceiverEksterneData,
+        ContainerEnvironmentBuilder.VisiteringOgStatus!.EventReceiverDFDG,
+    };
 }

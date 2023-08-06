@@ -1,8 +1,9 @@
-﻿using DotNet.Testcontainers.Containers;
-using Star.CrossDomainTest.Infrastructure.Helpers;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.Foundation.Framework.Security;
 using System;
+using System.Collections.Generic;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats;
 
@@ -23,5 +24,10 @@ public class BorgerinsdatsTestContext : TestContextBase<BorgerindsatsImpersonate
         return ContainerEnvironmentBuilder.Borgerindsats!.Database!.GetConnectionString(true);
     }
 
-    protected override IContainer? EventReceiverContainer => throw new NotImplementedException();
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => new[]
+    {
+        ContainerEnvironmentBuilder.Borgerindsats!.EventReceiverBorgerkomm,
+        ContainerEnvironmentBuilder.Borgerindsats!.EventReceiverEksterneData,
+        ContainerEnvironmentBuilder.Borgerindsats!.EventReceiverVisiteringOgStatus
+    };
 }

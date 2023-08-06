@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using System.Reflection;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
@@ -15,5 +16,10 @@ internal static class Extensions
         using MemoryStream memoryStream = new MemoryStream();
         stream.CopyTo(memoryStream);
         return memoryStream.ToArray();
+    }
+
+    internal static string[] GetLines(this string input)
+    {
+        return input.Split(new string[] { "\r\n", "\n" }, StringSplitOptions.None);
     }
 }

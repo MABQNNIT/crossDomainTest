@@ -61,7 +61,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     private const bool IsLocalHost = false;
     private const bool DoCleanUp = true;
 
-    //below fields are static to ensure that port numbers are calculated across all parallel running tests (==> no port collision)
+    //below fields are static to ensure that port numbers are calculated across all parallel running tests (==> expect no port collision)
     private static int _wireMockPortCounter = 6000;
     private static int _sqlPortCounter = 1434;
     private static int _webApiPortCounter = 5010;
@@ -141,12 +141,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     }
 
     #region Borgerindsats
-
-    public IContainerEnvironmentBuilderStep WithKontaktforloebEventReceiver(StarApplication publisherApplication)
-    {
-        throw new NotImplementedException();
-    }
-
     public IContainerEnvironmentBuilderStep WithBorgerindsatsDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
@@ -204,7 +198,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
         EventReceiverArgs args = new EventReceiverArgs(
             publisherApplication,
-            ImageName: $"starplatform.azurecr.io/borgerindsats-{publisherApplication.ToString().ToLower()}-eventreceiver:{Borgerkommunikation.ImageVersion}",
+            ImageName: $"starplatform.azurecr.io/borgerindsats-{publisherApplication.ToString().ToLower()}-eventreceiver:{Borgerindsats.ImageVersion}",
             NameSeedPrefix: "borgerindsats",
             ConnectionString: new ConnectionStringValue("ConnectionStrings__UserConnectionString", Borgerindsats!.Database!.GetConnectionString(IsLocalHost)),
             DatabaseContainer: Borgerindsats.Database?.Access.Container,
@@ -267,7 +261,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    
+
     public IContainerEnvironmentBuilderStep WithBorgerkommunikationEventReceiver(StarApplication publisherApplication)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
@@ -278,7 +272,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         };
 
         EventReceiverArgs args = new EventReceiverArgs(
-            publisherApplication, 
+            publisherApplication,
             ImageName: $"starplatform.azurecr.io/borgerkomm-{publisherApplication.ToString().ToLower()}-eventreceiver:{Borgerkommunikation.ImageVersion}",
             NameSeedPrefix: "borgerkomm",
             ConnectionString: new ConnectionStringValue("ConnectionStrings__BorgerkommunikationUserConnectionString", Borgerkommunikation!.Database!.GetConnectionString(IsLocalHost)),
@@ -351,7 +345,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
         EventReceiverArgs args = new EventReceiverArgs(
             publisherApplication,
-            ImageName: $"starplatform.azurecr.io/jobsearch-{publisherApplication.ToString().ToLower()}-eventreceiver:{Borgerkommunikation.ImageVersion}",
+            ImageName: $"starplatform.azurecr.io/jobsearch-{publisherApplication.ToString().ToLower()}-eventreceiver:{JobSearch.ImageVersion}",
             NameSeedPrefix: "jobsearch",
             ConnectionString: new ConnectionStringValue("ConnectionStrings__JobSearchUserConnectionString", JobSearch!.Database!.GetConnectionString(IsLocalHost)),
             DatabaseContainer: JobSearch.Database?.Access.Container,
@@ -411,29 +405,20 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     public IContainerEnvironmentBuilderStep WithEksternkommunikationEventReceiver(StarApplication publisherApplication)
     {
-        throw new NotImplementedException();
-    }
-
-    public IContainerEnvironmentBuilderStep WithEksternkommunikationEventReceiver()
-    {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/eksternkommunikation-eventreceiver:{EksternKommunikation.ImageVersion}")
-            .WithName(GetNameSeed("eksternkommunikation-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__UserConnectionString", EksternKommunikation!.Database!.GetConnectionString(IsLocalHost))
-            .DependsOn(EksternKommunikation.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        EksternKommunikation = EksternKommunikation with
+        var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            EventReceiver = container
+            { StarApplication.EOeS_SkalSlettes/*BUG: hvilken app skal der stå her?*/, (cont) => EksternKommunikation = EksternKommunikation with { EventReceiver = cont } },
         };
 
-        return this;
+        EventReceiverArgs args = new EventReceiverArgs(
+            publisherApplication,
+            ImageName: $"starplatform.azurecr.io/eksternkommunikation-eventreceiver:{EksternKommunikation.ImageVersion}",
+            NameSeedPrefix: "eksternkommunikation",
+            ConnectionString: new ConnectionStringValue("ConnectionStrings__UserConnectionString", EksternKommunikation!.Database!.GetConnectionString(IsLocalHost)),
+            DatabaseContainer: EksternKommunikation.Database?.Access.Container,
+            InitializationAction: map[publisherApplication]
+        );
+        return WithEventReceiver(args);
     }
     #endregion
 
@@ -460,11 +445,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         };
 
         return container;
-    }
-
-    public IContainerEnvironmentBuilderStep WithYdelsesudstillingEventReceiver(StarApplication publisherApplication)
-    {
-        throw new NotImplementedException();
     }
 
     public IContainerEnvironmentBuilderStep WithStagingDwh()
@@ -533,85 +513,28 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithKontaktforloebBorgerkommEventreceiver()
+    public IContainerEnvironmentBuilderStep WithKontaktforloebEventReceiver(StarApplication publisherApplication)
     {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/kontaktforloeb-borgerkomm-eventreceiver:{Kontaktforloeb.ImageVersion}")
-            .WithName(GetNameSeed("kontaktforloeb-borgerkomm-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__KontaktforloebUserConnectionString", Kontaktforloeb!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(Kontaktforloeb.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        Kontaktforloeb = Kontaktforloeb with
+        var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            EventReceiverBorgerkomm = container
+            { StarApplication.VisiteringOgStatus, (cont) => Kontaktforloeb = Kontaktforloeb with { EventReceiverVisiteringOgStatus = cont } },
+            { StarApplication.Borgerkommunikation, (cont) => Kontaktforloeb = Kontaktforloeb with { EventReceiverBorgerkomm = cont } },
+            { StarApplication.EksterneData, (cont) => Kontaktforloeb = Kontaktforloeb with { EventReceiverEksterneData = cont } },
         };
 
-        return this;
-    }
-    public IContainerEnvironmentBuilderStep WithKontaktforloebVisiteringOgStatusEventreceiver()
-    {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/kontaktforloeb-visiteringogstatus-eventreceiver:{Kontaktforloeb.ImageVersion}")
-            .WithName(GetNameSeed("kontaktforloeb-visiteringogstatus-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__KontaktforloebUserConnectionString", Kontaktforloeb!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(Kontaktforloeb.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        Kontaktforloeb = Kontaktforloeb with
-        {
-            EventReceiverVisiteringOgStatus = container
-        };
-
-        return this;
-    }
-
-    public IContainerEnvironmentBuilderStep WithKontaktforloebEksterneDataEventreceiver()
-    {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/kontaktforloeb-eksternedata-eventreceiver:{Kontaktforloeb.ImageVersion}")
-            .WithName(GetNameSeed("kontaktforloeb-eksternedata-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__KontaktforloebUserConnectionString", Kontaktforloeb!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(Kontaktforloeb.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        Kontaktforloeb = Kontaktforloeb with
-        {
-            EventReceiverEksterneData = container
-        };
-
-        return this;
+        EventReceiverArgs args = new EventReceiverArgs(
+            publisherApplication,
+            ImageName: $"starplatform.azurecr.io/kontaktforloeb-{publisherApplication.ToString().ToLower()}-eventreceiver:{Kontaktforloeb.ImageVersion}",
+            NameSeedPrefix: "kontaktforloeb",
+            ConnectionString: new ConnectionStringValue("ConnectionStrings__KontaktforloebUserConnectionString", Kontaktforloeb!.Database!.GetConnectionString(IsLocalHost)),
+            DatabaseContainer: Kontaktforloeb.Database?.Access.Container,
+            InitializationAction: map[publisherApplication]
+        );
+        return WithEventReceiver(args);
     }
     #endregion
 
     #region Match
-
-    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsEventReceiver(StarApplication publisherApplication)
-    {
-        throw new NotImplementedException();
-    }
-
     public IContainerEnvironmentBuilderStep WithMatchDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
@@ -758,99 +681,25 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsBorgerkommEventreceiver()
+    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsEventReceiver(StarApplication publisherApplication)
     {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/virksomhedsindsats-borgerkomm-eventreceiver:{VirksomhedsIndsats.ImageVersion}")
-            .WithName(GetNameSeed("virksomhedsindsats-borgerkomm-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__VirksomhedsIndsatsUserConnectionString", VirksomhedsIndsats!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(VirksomhedsIndsats.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        VirksomhedsIndsats = VirksomhedsIndsats with
+        var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            EventReceiverBorgerkomm = container
+            { StarApplication.Borgerkommunikation, (cont) => VirksomhedsIndsats = VirksomhedsIndsats with { EventReceiverBorgerkomm = cont } },
+            { StarApplication.VisiteringOgStatus, (cont) => VirksomhedsIndsats = VirksomhedsIndsats with { EventReceiverVisiteringOgStatus = cont } },
+            { StarApplication.EksterneData, (cont) => VirksomhedsIndsats = VirksomhedsIndsats with { EventReceiverEksterneData = cont } },
+            { StarApplication.Taxonomy, (cont) => VirksomhedsIndsats = VirksomhedsIndsats with { EventReceiverTaxonomy = cont } },
         };
 
-        return this;
-    }
-    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsVisiteringOgStatusEventreceiver()
-    {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/virksomhedsindsats-visiteringogstatus-eventreceiver:{VirksomhedsIndsats.ImageVersion}")
-            .WithName(GetNameSeed("virksomhedsindsats-visiteringogstatus-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__VirksomhedsIndsatsUserConnectionString", VirksomhedsIndsats!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(VirksomhedsIndsats.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        VirksomhedsIndsats = VirksomhedsIndsats with
-        {
-            EventReceiverVisiteringOgStatus = container
-        };
-
-        return this;
-    }
-
-    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsEksterneDataEventreceiver()
-    {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/virksomhedsindsats-eksternedata-eventreceiver:{VirksomhedsIndsats.ImageVersion}")
-            .WithName(GetNameSeed("virksomhedsindsats-eksternedata-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__VirksomhedsIndsatsUserConnectionString", VirksomhedsIndsats!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(VirksomhedsIndsats.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        VirksomhedsIndsats = VirksomhedsIndsats with
-        {
-            EventReceiverEksterneData = container
-        };
-
-        return this;
-    }
-
-    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsTaxonomyEventreceiver()
-    {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/virksomhedsindsats-taxonomy-eventreceiver:{VirksomhedsIndsats.ImageVersion}")
-            .WithName(GetNameSeed("virksomhedsindsats-taxonomy-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__VirksomhedsIndsatsUserConnectionString", VirksomhedsIndsats!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(VirksomhedsIndsats.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        VirksomhedsIndsats = VirksomhedsIndsats with
-        {
-            EventReceiverTaxonomy = container
-        };
-
-        return this;
+        EventReceiverArgs args = new EventReceiverArgs(
+            publisherApplication,
+            ImageName: $"starplatform.azurecr.io/virksomhedsindsats-{publisherApplication.ToString().ToLower()}-eventreceiver:{VirksomhedsIndsats.ImageVersion}",
+            NameSeedPrefix: "virksomhedsindsats",
+            ConnectionString: new ConnectionStringValue("ConnectionStrings__VirksomhedsIndsatsUserConnectionString", VirksomhedsIndsats!.Database!.GetConnectionString(IsLocalHost)),
+            DatabaseContainer: VirksomhedsIndsats.Database?.Access.Container,
+            InitializationAction: map[publisherApplication]
+        );
+        return WithEventReceiver(args);
     }
     #endregion
 
@@ -907,79 +756,22 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     public IContainerEnvironmentBuilderStep WithVisiteringOgStatusEventReceiver(StarApplication publisherApplication)
     {
-        throw new NotImplementedException();
-    }
-
-    public IContainerEnvironmentBuilderStep WithVisiteringOgStatusEksterneDataEventreceiver()
-    {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/visiteringogstatus-eksternedata-eventreceiver:{VisiteringOgStatus.ImageVersion}")
-            .WithName(GetNameSeed("visiteringogstatus-eksternedata-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__UserConnectionString", VisiteringOgStatus!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(VisiteringOgStatus.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        VisiteringOgStatus = VisiteringOgStatus with
+        var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            EventReceiverEksterneData = container
+            { StarApplication.EksterneData, (cont) => VisiteringOgStatus = VisiteringOgStatus with { EventReceiverEksterneData = cont } },
+            { StarApplication.Borgerkommunikation, (cont) => VisiteringOgStatus = VisiteringOgStatus with { EventReceiverBorgerkomm = cont } },
+            { StarApplication.DFDG, (cont) => VisiteringOgStatus = VisiteringOgStatus with { EventReceiverDFDG = cont } },
         };
 
-        return this;
-    }
-
-    public IContainerEnvironmentBuilderStep WithVisiteringOgStatusDFDGEventreceiver()
-    {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/visiteringogstatus-dfdg-eventreceiver:{VisiteringOgStatus.ImageVersion}")
-            .WithName(GetNameSeed("visiteringogstatus-dfdg-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__UserConnectionString", VisiteringOgStatus!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(VisiteringOgStatus.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        VisiteringOgStatus = VisiteringOgStatus with
-        {
-            EventReceiverDFDG = container
-        };
-
-        return this;
-    }
-
-    public IContainerEnvironmentBuilderStep WithVisiteringOgStatusBorgerkommEventreceiver()
-    {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/visiteringogstatus-borgerkomm-eventreceiver:{VisiteringOgStatus.ImageVersion}")
-            .WithName(GetNameSeed("visiteringogstatus-borgerkomm-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__UserConnectionString", VisiteringOgStatus!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(VisiteringOgStatus.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        VisiteringOgStatus = VisiteringOgStatus with
-        {
-            EventReceiverBorgerkomm = container
-        };
-
-        return this;
+        EventReceiverArgs args = new EventReceiverArgs(
+            publisherApplication,
+            ImageName: $"starplatform.azurecr.io/visiteringogstatus-{publisherApplication.ToString().ToLower()}-eventreceiver:{VisiteringOgStatus.ImageVersion}",
+            NameSeedPrefix: "visiteringogstatus",
+            ConnectionString: new ConnectionStringValue("ConnectionStrings__UserConnectionString", VisiteringOgStatus!.Database!.GetConnectionString(IsLocalHost)),
+            DatabaseContainer: VisiteringOgStatus.Database?.Access.Container,
+            InitializationAction: map[publisherApplication]
+        );
+        return WithEventReceiver(args);
     }
     #endregion
 
@@ -1030,99 +822,25 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithYdelsesudstillingBorgerkommEventreceiver()
+    public IContainerEnvironmentBuilderStep WithYdelsesudstillingEventReceiver(StarApplication publisherApplication)
     {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/ydelsesudstilling-borgerkomm-eventreceiver:{Ydelsesudstilling.ImageVersion}")
-            .WithName(GetNameSeed("ydelsesudstilling-borgerkomm-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__YdelsesudstillingUserConnectionString", Ydelsesudstilling!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(Ydelsesudstilling.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        Ydelsesudstilling = Ydelsesudstilling with
+        var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            EventReceiverBorgerkomm = container
+            { StarApplication.VisiteringOgStatus, (cont) => Ydelsesudstilling = Ydelsesudstilling with { EventReceiverVisiteringOgStatus = cont } },
+            { StarApplication.Taxonomy, (cont) => Ydelsesudstilling = Ydelsesudstilling with { EventReceiverTaxonomy = cont } },
+            { StarApplication.EksterneData, (cont) => Ydelsesudstilling = Ydelsesudstilling with { EventReceiverEksterneData = cont } },
+            { StarApplication.Borgerkommunikation, (cont) => Ydelsesudstilling = Ydelsesudstilling with { EventReceiverBorgerkomm = cont } },
         };
 
-        return this;
-    }
-    public IContainerEnvironmentBuilderStep WithYdelsesudstillingVisiteringOgStatusEventreceiver()
-    {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/ydelsesudstilling-visiteringogstatus-eventreceiver:{Ydelsesudstilling.ImageVersion}")
-            .WithName(GetNameSeed("ydelsesudstilling-visiteringogstatus-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__YdelsesudstillingUserConnectionString", Ydelsesudstilling!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(Ydelsesudstilling.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        Ydelsesudstilling = Ydelsesudstilling with
-        {
-            EventReceiverVisiteringOgStatus = container
-        };
-
-        return this;
-    }
-
-    public IContainerEnvironmentBuilderStep WithYdelsesudstillingEksterneDataEventreceiver()
-    {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/ydelsesudstilling-eksternedata-eventreceiver:{Ydelsesudstilling.ImageVersion}")
-            .WithName(GetNameSeed("ydelsesudstilling-eksternedata-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__YdelsesudstillingUserConnectionString", Ydelsesudstilling!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(Ydelsesudstilling.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        Ydelsesudstilling = Ydelsesudstilling with
-        {
-            EventReceiverEksterneData = container
-        };
-
-        return this;
-    }
-
-    public IContainerEnvironmentBuilderStep WithYdelsesudstillingTaxonomyEventreceiver()
-    {
-        var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/ydelsesudstilling-taxonomy-eventreceiver:{Ydelsesudstilling.ImageVersion}")
-            .WithName(GetNameSeed("ydelsesudstilling-taxonomy-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__YdelsesudstillingUserConnectionString", Ydelsesudstilling!.Database!.GetConnectionString(IsLocalHost))
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(Ydelsesudstilling.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        Ydelsesudstilling = Ydelsesudstilling with
-        {
-            EventReceiverTaxonomy = container
-        };
-
-        return this;
+        EventReceiverArgs args = new EventReceiverArgs(
+            publisherApplication,
+            ImageName: $"starplatform.azurecr.io/ydelsesudstilling-{publisherApplication.ToString().ToLower()}-eventreceiver:{Ydelsesudstilling.ImageVersion}",
+            NameSeedPrefix: "ydelsesudstilling",
+            ConnectionString: new ConnectionStringValue("ConnectionStrings__YdelsesudstillingUserConnectionString", Ydelsesudstilling!.Database!.GetConnectionString(IsLocalHost)),
+            DatabaseContainer: Ydelsesudstilling.Database?.Access.Container,
+            InitializationAction: map[publisherApplication]
+        );
+        return WithEventReceiver(args);
     }
     #endregion
 

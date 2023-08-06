@@ -17,7 +17,6 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithVisiteringOgStatusDb();
     IContainerEnvironmentBuilderStep WithVisiteringOgStatusWebApi();
     IContainerEnvironmentBuilderStep WithVisiteringOgStatusEventReceiver(StarApplication publisherApplication);
-    IContainerEnvironmentBuilderStep WithVisiteringOgStatusDFDG###();
     IContainerEnvironmentBuilderStep WithKontaktforloebDb();
     IContainerEnvironmentBuilderStep WithKontaktforloebWebApi();
     IContainerEnvironmentBuilderStep WithKontaktforloebEventReceiver(StarApplication publisherApplication);

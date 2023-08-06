@@ -2,7 +2,6 @@
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.Framework.Security;
 using System;
-using DotNet.Testcontainers.Containers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using System.Collections.Generic;
 
@@ -27,6 +26,6 @@ public class JobSearchTestContext : TestContextBase<JobSearchImpersonatedTestCon
 
     protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => new[]
     {
-        ContainerEnvironmentBuilder.JobSearch!.EventReceiver
+        ContainerEnvironmentBuilder.JobSearch!.EksterneDataEventReceiver
     };
 }

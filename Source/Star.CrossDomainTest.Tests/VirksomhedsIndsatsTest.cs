@@ -4,6 +4,7 @@ using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using System;
 using System.Threading.Tasks;
+using Star.Foundation.Framework.Security;
 
 namespace Star.CrossDomainTest.Tests
 {
@@ -34,10 +35,7 @@ namespace Star.CrossDomainTest.Tests
                 .WithRabbitMq()
                 .WithVirksomhedsIndsatsDb()
                 .WithVirksomhedsIndsatsWebApi()
-                .WithVirksomhedsIndsatsBorgerkommEventreceiver()
-                .WithVirksomhedsIndsatsEksterneDataEventreceiver()
-                .WithVirksomhedsIndsatsVisiteringOgStatusEventreceiver()
-                .WithVirksomhedsIndsatsTaxonomyEventreceiver()
+                .WithVirksomhedsIndsatsEventReceiver(StarApplication.EksterneData, StarApplication.VisiteringOgStatus, StarApplication.Taxonomy, StarApplication.Borgerkommunikation)
                 .Build();
         }
     }

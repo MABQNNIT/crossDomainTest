@@ -35,9 +35,7 @@ namespace Star.CrossDomainTest.Tests
                 .WithRabbitMq()
                 .WithBorgerkommunikationDb()
                 .WithBorgerkommunikationWebApi()
-                .WithBorgerkommunikationEventReceiver(StarApplication.Borgerindsats)
-                .WithBorgerkommunikationEksterneDataEventreceiver()
-                .WithBorgerkommunikationVisiteringOgStatusEventreceiver()
+                .WithBorgerkommunikationEventReceiver(StarApplication.Borgerindsats, StarApplication.EksterneData, StarApplication.VisiteringOgStatus)
                 .Build();
         }
     }

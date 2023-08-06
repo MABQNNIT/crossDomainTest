@@ -187,7 +187,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithBorgerindsatsEventReceiver(StarApplication publisherApplication)
+    public IContainerEnvironmentBuilderStep WithBorgerindsatsEventReceiver(params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -196,14 +196,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             { StarApplication.VisiteringOgStatus, (cont) => Borgerindsats = Borgerindsats with { EventReceiverVisiteringOgStatus = cont } },
         };
 
-        EventReceiverArgs args = new EventReceiverArgs(
-            publisherApplication,
-            ImageName: $"starplatform.azurecr.io/borgerindsats-{publisherApplication.ToString().ToLower()}-eventreceiver:{Borgerindsats.ImageVersion}",
+        var args = publisherApplications.Select(x => new EventReceiverArgs(
+            x,
+            ImageName: $"starplatform.azurecr.io/borgerindsats-{x.GetValueForDockerImage()}-eventreceiver:{Borgerindsats.ImageVersion}",
             NameSeedPrefix: "borgerindsats",
             ConnectionString: new ConnectionStringValue("ConnectionStrings__UserConnectionString", Borgerindsats!.Database!.GetConnectionString(IsLocalHost)),
             DatabaseContainer: Borgerindsats.Database?.Access.Container,
-            InitializationAction: map[publisherApplication]
-        );
+            InitializationAction: map[x]
+        ));
         return WithEventReceiver(args);
     }
     #endregion
@@ -262,7 +262,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     }
 
 
-    public IContainerEnvironmentBuilderStep WithBorgerkommunikationEventReceiver(StarApplication publisherApplication)
+    public IContainerEnvironmentBuilderStep WithBorgerkommunikationEventReceiver(params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -271,14 +271,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             { StarApplication.Borgerindsats, (cont) => Borgerkommunikation = Borgerkommunikation with { EventReceiverBorgerindsats = cont } },
         };
 
-        EventReceiverArgs args = new EventReceiverArgs(
-            publisherApplication,
-            ImageName: $"starplatform.azurecr.io/borgerkomm-{publisherApplication.ToString().ToLower()}-eventreceiver:{Borgerkommunikation.ImageVersion}",
+        var args = publisherApplications.Select(x => new EventReceiverArgs(
+            x,
+            ImageName: $"starplatform.azurecr.io/borgerkomm-{x.GetValueForDockerImage()}-eventreceiver:{Borgerkommunikation.ImageVersion}",
             NameSeedPrefix: "borgerkomm",
             ConnectionString: new ConnectionStringValue("ConnectionStrings__BorgerkommunikationUserConnectionString", Borgerkommunikation!.Database!.GetConnectionString(IsLocalHost)),
             DatabaseContainer: Borgerkommunikation.Database?.Access.Container,
-            InitializationAction: map[publisherApplication]
-            );
+            InitializationAction: map[x]
+            ));
         return WithEventReceiver(args);
     }
     #endregion
@@ -336,21 +336,21 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithJobSearchEventReceiver(StarApplication publisherApplication)
+    public IContainerEnvironmentBuilderStep WithJobSearchEventReceiver(params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
             { StarApplication.EksterneData, (cont) => JobSearch = JobSearch with { EksterneDataEventReceiver = cont } },
         };
 
-        EventReceiverArgs args = new EventReceiverArgs(
-            publisherApplication,
-            ImageName: $"starplatform.azurecr.io/jobsearch-{publisherApplication.ToString().ToLower()}-eventreceiver:{JobSearch.ImageVersion}",
+        var args = publisherApplications.Select(x => new EventReceiverArgs(
+            x,
+            ImageName: $"starplatform.azurecr.io/jobsearch-{x.GetValueForDockerImage()}-eventreceiver:{JobSearch.ImageVersion}",
             NameSeedPrefix: "jobsearch",
             ConnectionString: new ConnectionStringValue("ConnectionStrings__JobSearchUserConnectionString", JobSearch!.Database!.GetConnectionString(IsLocalHost)),
             DatabaseContainer: JobSearch.Database?.Access.Container,
-            InitializationAction: map[publisherApplication]
-        );
+            InitializationAction: map[x]
+        ));
         return WithEventReceiver(args);
     }
     #endregion
@@ -403,21 +403,21 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithEksternkommunikationEventReceiver(StarApplication publisherApplication)
+    public IContainerEnvironmentBuilderStep WithEksternkommunikationEventReceiver(params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            { StarApplication.EOeS_SkalSlettes/*BUG: hvilken app skal der stå her?*/, (cont) => EksternKommunikation = EksternKommunikation with { EventReceiver = cont } },
+            { StarApplication.JobSearch/*HACK: hvilken app skal der stå her?*/, (cont) => EksternKommunikation = EksternKommunikation with { EventReceiver = cont } },
         };
 
-        EventReceiverArgs args = new EventReceiverArgs(
-            publisherApplication,
+        var args = publisherApplications.Select(x => new EventReceiverArgs(
+            x,
             ImageName: $"starplatform.azurecr.io/eksternkommunikation-eventreceiver:{EksternKommunikation.ImageVersion}",
             NameSeedPrefix: "eksternkommunikation",
             ConnectionString: new ConnectionStringValue("ConnectionStrings__UserConnectionString", EksternKommunikation!.Database!.GetConnectionString(IsLocalHost)),
             DatabaseContainer: EksternKommunikation.Database?.Access.Container,
-            InitializationAction: map[publisherApplication]
-        );
+            InitializationAction: map[x]
+        ));
         return WithEventReceiver(args);
     }
     #endregion
@@ -513,7 +513,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithKontaktforloebEventReceiver(StarApplication publisherApplication)
+    public IContainerEnvironmentBuilderStep WithKontaktforloebEventReceiver(params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -522,14 +522,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             { StarApplication.EksterneData, (cont) => Kontaktforloeb = Kontaktforloeb with { EventReceiverEksterneData = cont } },
         };
 
-        EventReceiverArgs args = new EventReceiverArgs(
-            publisherApplication,
-            ImageName: $"starplatform.azurecr.io/kontaktforloeb-{publisherApplication.ToString().ToLower()}-eventreceiver:{Kontaktforloeb.ImageVersion}",
+        var args = publisherApplications.Select(x => new EventReceiverArgs(
+            x,
+            ImageName: $"starplatform.azurecr.io/kontaktforloeb-{x.GetValueForDockerImage()}-eventreceiver:{Kontaktforloeb.ImageVersion}",
             NameSeedPrefix: "kontaktforloeb",
             ConnectionString: new ConnectionStringValue("ConnectionStrings__KontaktforloebUserConnectionString", Kontaktforloeb!.Database!.GetConnectionString(IsLocalHost)),
             DatabaseContainer: Kontaktforloeb.Database?.Access.Container,
-            InitializationAction: map[publisherApplication]
-        );
+            InitializationAction: map[x]
+        ));
         return WithEventReceiver(args);
     }
     #endregion
@@ -681,7 +681,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsEventReceiver(StarApplication publisherApplication)
+    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsEventReceiver(params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -691,14 +691,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             { StarApplication.Taxonomy, (cont) => VirksomhedsIndsats = VirksomhedsIndsats with { EventReceiverTaxonomy = cont } },
         };
 
-        EventReceiverArgs args = new EventReceiverArgs(
-            publisherApplication,
-            ImageName: $"starplatform.azurecr.io/virksomhedsindsats-{publisherApplication.ToString().ToLower()}-eventreceiver:{VirksomhedsIndsats.ImageVersion}",
+        var args = publisherApplications.Select(x => new EventReceiverArgs(
+            x,
+            ImageName: $"starplatform.azurecr.io/virksomhedsindsats-{x.GetValueForDockerImage()}-eventreceiver:{VirksomhedsIndsats.ImageVersion}",
             NameSeedPrefix: "virksomhedsindsats",
             ConnectionString: new ConnectionStringValue("ConnectionStrings__VirksomhedsIndsatsUserConnectionString", VirksomhedsIndsats!.Database!.GetConnectionString(IsLocalHost)),
             DatabaseContainer: VirksomhedsIndsats.Database?.Access.Container,
-            InitializationAction: map[publisherApplication]
-        );
+            InitializationAction: map[x]
+        ));
         return WithEventReceiver(args);
     }
     #endregion
@@ -754,7 +754,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithVisiteringOgStatusEventReceiver(StarApplication publisherApplication)
+    public IContainerEnvironmentBuilderStep WithVisiteringOgStatusEventReceiver(params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -763,14 +763,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             { StarApplication.DFDG, (cont) => VisiteringOgStatus = VisiteringOgStatus with { EventReceiverDFDG = cont } },
         };
 
-        EventReceiverArgs args = new EventReceiverArgs(
-            publisherApplication,
-            ImageName: $"starplatform.azurecr.io/visiteringogstatus-{publisherApplication.ToString().ToLower()}-eventreceiver:{VisiteringOgStatus.ImageVersion}",
+        var args = publisherApplications.Select(x => new EventReceiverArgs(
+            x,
+            ImageName: $"starplatform.azurecr.io/visiteringogstatus-{x.GetValueForDockerImage()}-eventreceiver:{VisiteringOgStatus.ImageVersion}",
             NameSeedPrefix: "visiteringogstatus",
             ConnectionString: new ConnectionStringValue("ConnectionStrings__UserConnectionString", VisiteringOgStatus!.Database!.GetConnectionString(IsLocalHost)),
             DatabaseContainer: VisiteringOgStatus.Database?.Access.Container,
-            InitializationAction: map[publisherApplication]
-        );
+            InitializationAction: map[x]
+        ));
         return WithEventReceiver(args);
     }
     #endregion
@@ -822,7 +822,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithYdelsesudstillingEventReceiver(StarApplication publisherApplication)
+    public IContainerEnvironmentBuilderStep WithYdelsesudstillingEventReceiver(params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -832,14 +832,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             { StarApplication.Borgerkommunikation, (cont) => Ydelsesudstilling = Ydelsesudstilling with { EventReceiverBorgerkomm = cont } },
         };
 
-        EventReceiverArgs args = new EventReceiverArgs(
-            publisherApplication,
-            ImageName: $"starplatform.azurecr.io/ydelsesudstilling-{publisherApplication.ToString().ToLower()}-eventreceiver:{Ydelsesudstilling.ImageVersion}",
+        var args = publisherApplications.Select(x => new EventReceiverArgs(
+            x,
+            ImageName: $"starplatform.azurecr.io/ydelsesudstilling-{x.GetValueForDockerImage()}-eventreceiver:{Ydelsesudstilling.ImageVersion}",
             NameSeedPrefix: "ydelsesudstilling",
             ConnectionString: new ConnectionStringValue("ConnectionStrings__YdelsesudstillingUserConnectionString", Ydelsesudstilling!.Database!.GetConnectionString(IsLocalHost)),
             DatabaseContainer: Ydelsesudstilling.Database?.Access.Container,
-            InitializationAction: map[publisherApplication]
-        );
+            InitializationAction: map[x]
+        ));
         return WithEventReceiver(args);
     }
     #endregion
@@ -1159,29 +1159,35 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    private IContainerEnvironmentBuilderStep WithEventReceiver(EventReceiverArgs args)
+    private IContainerEnvironmentBuilderStep WithEventReceiver(IEnumerable<EventReceiverArgs> args)
     {
-        if (args.InitializationAction is null)
+        foreach (EventReceiverArgs arg in args)
         {
-            throw new ArgumentException($"Cannot connect EventReceiver from image {args.ImageName} to publisher application {args.PublisherApplication}");
+            if (arg.InitializationAction is null)
+            {
+                throw new ArgumentException($"Cannot connect EventReceiver from image {arg.ImageName} to publisher application {arg.PublisherApplication}");
+            }
+
+            EventReceiverContainer container = new EventReceiverContainerBuilder()
+                .WithImage(arg.ImageName)
+                .WithPublisherApplication(arg.PublisherApplication)
+                .WithName(GetNameSeed(
+                    $"{arg.NameSeedPrefix}-{arg.PublisherApplication.ToString().ToLower()}-eventreceiver.star.localhost"))
+                .WithCleanUp(DoCleanUp)
+                .WithNetwork(_network)
+                .AddEventBrokerConfiguration(GetNameSeed)
+                .WithEnvironment(arg.ConnectionString.ConfigurationName, arg.ConnectionString.ConnectionString)
+                .WithWaitStrategy(Wait.ForUnixContainer()
+                    .AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+                .DependsOn(_initContainer)
+                .DependsOn(arg.DatabaseContainer)
+                .DependsOn(RabbitMqContainer)
+                .Build();
+            _containers.Add(container);
+
+            arg.InitializationAction(container);
         }
 
-        EventReceiverContainer container = new EventReceiverContainerBuilder()
-            .WithImage(args.ImageName)
-            .WithPublisherApplication(args.PublisherApplication)
-            .WithName(GetNameSeed($"{args.NameSeedPrefix}-{args.PublisherApplication.ToString().ToLower()}-eventreceiver.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment(args.ConnectionString.ConfigurationName, args.ConnectionString.ConnectionString)
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-            .DependsOn(_initContainer)
-            .DependsOn(args.DatabaseContainer)
-            .DependsOn(RabbitMqContainer)
-            .Build();
-        _containers.Add(container);
-
-        args.InitializationAction(container);
         return this;
     }
 

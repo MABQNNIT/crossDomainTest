@@ -180,7 +180,7 @@ internal class WebserviceBeskederTest
             .WithJobSearchDb()
             .WithJobSearchWebApi()
             .WithEksternkommunikationDb()
-            .WithEksternkommunikationEventReceiver()
+            .WithEksternkommunikationEventReceiver(StarApplication.JobSearch)
             .WithEksternkommunikationWebApi()
             .WithMockServerWebHook("Success")
             .Build();

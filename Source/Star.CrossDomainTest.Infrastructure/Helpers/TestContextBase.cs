@@ -90,9 +90,14 @@ public abstract class TestContextBase<T, TBatchJobFacade>
 
     public async Task WaitForConsumedEventFrom(StarApplication publisherApplication, int timeoutInMilliseconds = 20_000)
     {
-        IContainer container = EventReceiverContainers
+        IContainer? container = EventReceiverContainers
             .Where(x => x is not null)
-            .Single(x => x.PublisherApplication == publisherApplication);
+            .SingleOrDefault(x => x!.PublisherApplication == publisherApplication);
+
+        if (container is null)
+        {
+            throw new ArgumentException($"Cannot find event receiver for publisherapplication '{publisherApplication}' in {GetType().Name}. Make sure that the event receiver has been started.");
+        }
 
         var waiter = new EventWaiter(_serviceProvider.GetRequiredService<ICorrelationIdCollector>(), _serviceProvider.GetRequiredService<ILogger<EventWaiter>>());
         await waiter.WaitForConsumedEvent(container, publisherApplication, timeoutInMilliseconds);

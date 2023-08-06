@@ -38,7 +38,7 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
 
         await dbHelper.QueryAsync(cmd =>
         {
-            cmd.CommandText = $"SELECT [Id] FROM [Certificate] WHERE [SerialNumber]= '{certificateSerialNumber}'";
+            cmd.CommandText = $"SELECT [Id] FROM [Certificate] WHERE [SerialNumber] = '{certificateSerialNumber}'";
             queryResult = cmd.ExecuteScalar();   
         });
     

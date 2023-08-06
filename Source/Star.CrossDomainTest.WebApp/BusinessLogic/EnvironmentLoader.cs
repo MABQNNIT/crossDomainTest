@@ -22,7 +22,7 @@ public static class EnvironmentLoader
         await environment.StartAsync();
 
         var profileDataBuilder = new ProfileDataBuilder(environment.ProfileDataDbContainer!.GetConnectionString(true));
-        await profileDataBuilder.Build(Constants.LSSCertSubjectName);
+        await profileDataBuilder.Build(Constants.LSSClientCertInfo.SubjectName);
 
         _isLoaded = true;
         _environment = environment;
@@ -37,16 +37,18 @@ public static class EnvironmentLoader
             .WithMockServerDfdg("Simple1")
             .WithMockServerJobnet("Simple1")
             .WithMockServerLegacy("Simple1")
-            .WithJobSearchDb()
-            .WithJobSearchWebApi()
-            .WithBorgerkommunikationDb()
-            .WithBorgerkommunikationWebApi()
-            .WithEksternkommunikationDb()
-            .WithEksternkommunikationWebApi()
+            .WithJobSearchDb().WithJobSearchWebApi()
+            .WithBorgerkommunikationDb().WithBorgerkommunikationWebApi()
+            .WithEksternkommunikationDb().WithEksternkommunikationWebApi()
+            .WithKontaktforloebDb().WithKontaktforloebWebApi()
+            .WithBorgerindsatsDb().WithBorgerindsatsWebApi()
+            .WithVirksomhedsIndsatsDb().WithVirksomhedsIndsatsWebApi()
+            .WithVisiteringOgStatusDb().WithVisiteringOgStatusWebApi()
+            .WithYdelsesudstillingDb().WithYdelsesudstillingWebApi()
             .WithLss()
             .Build();
     }
-
+   
     public static IContainerEnvironmentBuilder GetEnvironment()
     {
         return _environment ?? throw new Exception("TODO");

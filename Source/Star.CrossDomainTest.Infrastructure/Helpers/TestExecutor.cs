@@ -24,6 +24,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling;
 using BorgerkommunikationBatchJobFacade = Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation.BorgerkommunikationBatchJobFacade;
+using System.Text.RegularExpressions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -60,10 +61,20 @@ public class TestExecutor : IAsyncDisposable
         await environmentBuilder.StartAsync();
         executor.TestPerson = await builder.Build(environmentBuilder);
 
+        static string ExtractGuid(string inputString)
+        {
+            string guidPattern = @"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}";
+            Guid guid = Regex.Match(inputString, guidPattern).Success
+                ? new Guid(Regex.Match(inputString, guidPattern).Value)
+                : throw new Exception("GUID not found in the input string."); 
+
+            return guid.ToString();
+        }
+
         if (environmentBuilder.ProfileDataDbContainer is not null)
         {
             var b = new ProfileDataBuilder(environmentBuilder.ProfileDataDbContainer.GetConnectionString(true));
-            await b.Build(Constants.ModerniseringFunktionscertifikatFid);
+            await b.Build(ExtractGuid(Constants.ModerniseringFunktionscertifikatCertInfo.SubjectName));
         }
 
         return executor;

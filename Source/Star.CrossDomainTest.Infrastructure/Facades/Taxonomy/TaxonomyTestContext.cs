@@ -1,8 +1,10 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.Foundation.Framework.Security;
 using System;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using DotNet.Testcontainers.Containers;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 
@@ -21,5 +23,5 @@ public class TaxonomyTestContext : TestContextBase<TaxonomyImpersonatedTestConte
 
     protected override string GetConnectionString() => throw new NotImplementedException();
 
-    protected override IContainer? EventReceiverContainer => null;
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Enumerable.Empty<EventReceiverContainer?>();
 }

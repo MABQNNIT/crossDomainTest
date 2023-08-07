@@ -11,6 +11,7 @@ using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDa
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {
+
     [TestFixture]
     public class PublishingEventForAddressUpdatedTest
     {
@@ -37,7 +38,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // 3. Afvent at JobsearchEventReceiver modtager event
-                await executor.InJobSearch().WaitForConsumedEvent(StarApplication.EksterneData);
+                await executor.InJobSearch().WaitForConsumedEventFrom(StarApplication.EksterneData);
 
                 // 4. Hent CV igen og verificér at adresse er opdateret
                 GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.GetCv());
@@ -62,7 +63,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithRabbitMq()
                 .WithJobSearchDb()
                 .WithJobSearchWebApi()
-                .WithJobSearchEventReceiver()
+                .WithJobSearchEventReceiver(StarApplication.EksterneData)
                 .Build();
         }
     }

@@ -1,8 +1,10 @@
-﻿using DotNet.Testcontainers.Containers;
-using Star.CrossDomainTest.Infrastructure.Helpers;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.Foundation.Framework.Security;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Match;
 
@@ -23,5 +25,5 @@ public class MatchTestContext : TestContextBase<MatchImpersonatedTestContext, Ma
         return ContainerEnvironmentBuilder.Match!.Database!.GetConnectionString(true);
     }
 
-    protected override IContainer? EventReceiverContainer => throw new NotImplementedException();
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Enumerable.Empty<EventReceiverContainer?>();
 }

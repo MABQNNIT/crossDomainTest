@@ -49,14 +49,16 @@ public class CrossDomainTest
     }
 
     [Test]
-    [Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
+    //[Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
     public async Task TaxonomySimple()
     {
 	    IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
 		    .WithTaxonomyDb()
-		    .WithIDSDb()
+		    .WithIdentityServerDb()
+            .WithAuthAccessDb()
 		    .WithRabbitMq()
-		    .WithIDS()
+            .WithAuthAccess()
+            .WithIdentityServer()
 		    .WithTaxonomyWebApi()
 		    .WithApiGateway()
 		    .Build();

@@ -42,7 +42,7 @@ internal class WebserviceBeskederTest
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
 
-            await executor.InEksternKommunikation().WaitForConsumedEvent(StarApplication.JobSearch);
+            await executor.InEksternKommunikation().WaitForConsumedEventFrom(StarApplication.JobSearch);
 
             await executor.InCustomMockServer(environment.Webhook).Verify(x =>
             {
@@ -90,7 +90,7 @@ internal class WebserviceBeskederTest
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
 
-            await executor.InEksternKommunikation().WaitForConsumedEvent(StarApplication.JobSearch);
+            await executor.InEksternKommunikation().WaitForConsumedEventFrom(StarApplication.JobSearch);
 
             // Assert
             await executor.InCustomMockServer(environment.Webhook).Verify(x =>
@@ -112,7 +112,7 @@ internal class WebserviceBeskederTest
         {
             // Assign the certifcate used in CrossDomainTests as belonging to the client system 'EdoraJobTech'
             var clientSystemType = Foundation.Framework.CodeListEnums.ClientSystemTypeCodeList.EdoraJobTech;
-            await executor.InEksternKommunikation().StoreClientSystemCertificate(Constants.ModerniseringFunktionscertifikatFid, clientSystemType);
+            await executor.InEksternKommunikation().StoreClientSystemCertificate(Constants.ModerniseringFunktionscertifikatCertInfo.SubjectName, clientSystemType);
 
             string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
             await TriggerWebhookInvocation(executor, baseUrl, "/webhook");
@@ -218,7 +218,7 @@ internal class WebserviceBeskederTest
         await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
         await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
 
-        await executor.InEksternKommunikation().WaitForConsumedEvent(StarApplication.JobSearch);
+        await executor.InEksternKommunikation().WaitForConsumedEventFrom(StarApplication.JobSearch);
     }
 
     private static IContainerEnvironmentBuilder GetEnvironmentWithJobSearch()
@@ -229,7 +229,7 @@ internal class WebserviceBeskederTest
             .WithJobSearchDb()
             .WithJobSearchWebApi()
             .WithEksternkommunikationDb()
-            .WithEksternkommunikationEventReceiver()
+            .WithEksternkommunikationEventReceiver(StarApplication.JobSearch)
             .WithEksternkommunikationWebApi()
             .WithMockServerWebHook("Success")
             .Build();

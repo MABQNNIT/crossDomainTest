@@ -1,8 +1,10 @@
 ﻿using DotNet.Testcontainers.Containers;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.Foundation.Framework.Security;
 using System;
+using System.Collections.Generic;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb;
 
@@ -23,5 +25,10 @@ public class KontaktforloebTestContext : TestContextBase<KontaktforloebImpersona
         return ContainerEnvironmentBuilder.Kontaktforloeb!.Database!.GetConnectionString(true);
     }
 
-    protected override IContainer? EventReceiverContainer => throw new NotImplementedException();
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => new[]
+    {
+        ContainerEnvironmentBuilder.Kontaktforloeb!.EventReceiverBorgerkomm,
+        ContainerEnvironmentBuilder.Kontaktforloeb!.EventReceiverVisiteringOgStatus,
+        ContainerEnvironmentBuilder.Kontaktforloeb!.EventReceiverEksterneData,
+    };
 }

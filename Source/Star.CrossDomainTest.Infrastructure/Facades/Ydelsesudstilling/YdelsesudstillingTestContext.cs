@@ -1,8 +1,10 @@
 ﻿using DotNet.Testcontainers.Containers;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.Foundation.Framework.Security;
 using System;
+using System.Collections.Generic;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling;
 
@@ -23,5 +25,11 @@ public class YdelsesudstillingTestContext : TestContextBase<YdelsesudstillingImp
         return ContainerEnvironmentBuilder.Ydelsesudstilling!.Database!.GetConnectionString(true);
     }
 
-    protected override IContainer? EventReceiverContainer => throw new NotImplementedException();
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => new[]
+    {
+        ContainerEnvironmentBuilder.Ydelsesudstilling.EventReceiverBorgerkomm,
+        ContainerEnvironmentBuilder.Ydelsesudstilling.EventReceiverVisiteringOgStatus,
+        ContainerEnvironmentBuilder.Ydelsesudstilling.EventReceiverEksterneData,
+        ContainerEnvironmentBuilder.Ydelsesudstilling.EventReceiverTaxonomy,
+    };
 }

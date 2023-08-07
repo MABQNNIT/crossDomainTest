@@ -13,7 +13,6 @@ using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
-using static Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus.UnderretningV1Facade;
 using EntityTypeCodeList = Star.EksternKommunikation.ClientApi.Shared.EntityTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests;
@@ -194,7 +193,7 @@ internal class WebserviceBeskederTest
             var response = await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateUnderretning());
             await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateForespoergselPaaYderligereOplysning(x => x.UnderretningIdentifier = response.UnderretningIdentifier));
 
-            await executor.InEksternKommunikation().WaitForConsumedEvent(StarApplication.VisiteringOgStatus);
+            await executor.InEksternKommunikation().WaitForConsumedEventFrom(StarApplication.VisiteringOgStatus);
 
             // Assert
             await executor.InCustomMockServer(environment.Webhook).Verify(x =>
@@ -208,7 +207,7 @@ internal class WebserviceBeskederTest
 
     private static async Task TriggerWebhookInvocation(TestExecutor executor, string baseUrl, string webhook)
     {
-        const int externalMessageTypeId = (int)EksternKommunikation.ClientApi.Shared.EntityTypeCodeList.Cv;
+        const int externalMessageTypeId = (int)EntityTypeCodeList.Cv;
         const string systemName = "System 1";
         const string unemploymentFundId = "15";
 

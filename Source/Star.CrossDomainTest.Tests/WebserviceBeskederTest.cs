@@ -7,13 +7,13 @@ using Star.EksternKommunikation.ClientApi.Shared;
 using Star.EksternKommunikation.ClientApi.V1.Abonnement;
 using Star.EksternKommunikation.ClientApi.V1.Beskedtype;
 using Star.Foundation.Framework.Security;
+using Star.VisiteringOgStatus.ClientApi.V1.Underretning;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
-using EntityTypeCodeList = Star.EksternKommunikation.ClientApi.Shared.EntityTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -167,7 +167,7 @@ internal class WebserviceBeskederTest
         const string systemName = "System 1";
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager(environment, jobcenterId, "530");
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment);
         string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
@@ -190,8 +190,10 @@ internal class WebserviceBeskederTest
             await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnement(createRequest4));
 
             // Act
-            var response = await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateUnderretning());
-            await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateForespoergselPaaYderligereOplysning(x => x.UnderretningIdentifier = response.UnderretningIdentifier));
+            CreateUnderretningRequestDto createUnderretningRequestDto = new CreateUnderretningRequestDto(null, DateTime.Today, null, "Underretning i Tvaergaaende test", null, VisiteringOgStatus.ClientApi.Shared.NUPHTypeCodeList.AfslagEllerOphoerPaaHenvistJob);
+            var response = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Underretning.V1.CreateUnderretning(createUnderretningRequestDto));
+            CreateForespoergselPaaYderligereOplysningRequestDto createForespoergselPaaYderligereOplysningRequestDto = new CreateForespoergselPaaYderligereOplysningRequestDto("Jeg har et spoergsmål", response.UnderretningIdentifier, null);
+            await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateForespoergselPaaYderligereOplysning(createForespoergselPaaYderligereOplysningRequestDto));
 
             await executor.InEksternKommunikation().WaitForConsumedEventFrom(StarApplication.VisiteringOgStatus);
 

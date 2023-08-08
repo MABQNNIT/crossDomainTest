@@ -21,7 +21,7 @@ public static class EnvironmentLoader
 
         await environment.StartAsync();
 
-        var profileDataBuilder = new ProfileDataBuilder(environment.ProfileDataDbContainer!.GetConnectionString(true));
+        var profileDataBuilder = new ProfileDataBuilder(environment.ProfileDataDb!.GetConnectionString(true));
         await profileDataBuilder.Build(Constants.LSSClientCertInfo.SubjectName);
 
         _isLoaded = true;
@@ -48,7 +48,7 @@ public static class EnvironmentLoader
             .WithLss()
             .Build();
     }
-   
+
     public static IContainerEnvironmentBuilder GetEnvironment()
     {
         return _environment ?? throw new Exception("TODO");

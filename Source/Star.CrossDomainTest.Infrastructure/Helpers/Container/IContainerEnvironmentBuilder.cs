@@ -31,7 +31,8 @@ public interface IContainerEnvironmentBuilder
     public WebApiContainer? Lss { get; }
     public IContainer? ApiGateway { get; }
     public IContainer? RabbitMqContainer { get; }
-    public DatabaseContext? ProfileDataDbContainer { get; }
+    public DatabaseContext? ProfileDataDb { get; }
+    public DatabaseContext? BrokerServicesDb { get; }
     IReadOnlyCollection<IContainer> Containers { get; }
     Task StartAsync();
     string GetNameSeed(string containerName);

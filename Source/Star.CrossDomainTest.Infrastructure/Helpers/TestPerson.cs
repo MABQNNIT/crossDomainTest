@@ -2,7 +2,7 @@
 
 public class TestPerson
 {
-    public TestPerson(string civilRegistrationIdentifier, string jobCenter, string unemploymentFund)
+    public TestPerson(string civilRegistrationIdentifier, string? jobCenter, string? unemploymentFund)
     {
         CivilRegistrationIdentifier = civilRegistrationIdentifier;
         JobCenter = jobCenter;
@@ -11,7 +11,7 @@ public class TestPerson
 
     public string CivilRegistrationIdentifier { get; internal set; }
 
-    public string JobCenter { get; }
+    public string? JobCenter { get; }
 
-    public string UnemploymentFund { get; }
+    public string? UnemploymentFund { get; }
 }

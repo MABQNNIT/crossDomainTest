@@ -44,7 +44,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public AuthAccessEnvironment AuthAccess { get; private set; } = new("RC", null, null);
     public IContainer? ApiGateway { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
-    public DatabaseContext? ProfileDataDbContainer { get; private set; }
+    public DatabaseContext? ProfileDataDb { get; private set; }
+    public DatabaseContext? BrokerServicesDb { get; private set; }
     private readonly DatabaseAccess _databaseAccess;
 
     private bool _disposed;
@@ -119,7 +120,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public IContainerEnvironmentBuilderStep WithProfileData()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials);
-        ProfileDataDbContainer = new DatabaseContext(_databaseAccess, "ProfileData", credentialSet);
+        ProfileDataDb = new DatabaseContext(_databaseAccess, "ProfileData", credentialSet);
+        BrokerServicesDb = new DatabaseContext(_databaseAccess, "BrokerServices", credentialSet);
         DatabaseFiles databaseFiles1 = new DatabaseFiles("starplatform.azurecr.io/profiledata-db:3", "BrokerServices", "BrokerServices.mdf", "BrokerServices_log.ldf", credentialSet);
         DatabaseFiles databaseFiles2 = new DatabaseFiles("starplatform.azurecr.io/profiledata-db:3", "ProfileData", "ProfileData.mdf", "ProfileData_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles1);
@@ -168,14 +170,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("UserConnectionString", Borgerindsats.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(_initContainer)
             .DependsOn(Borgerindsats.Database?.Access.Container)
             .DependsOn(RabbitMqContainer)
-            .DependsOn(ProfileDataDbContainer?.Access.Container)
+            .DependsOn(ProfileDataDb?.Access.Container)
             .Build();
 
         _containers.Add(container);
@@ -242,14 +244,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("BorgerkommunikationUserConnectionString", Borgerkommunikation.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(_initContainer)
             .DependsOn(Borgerkommunikation.Database?.Access.Container)
             .DependsOn(RabbitMqContainer)
-            .DependsOn(ProfileDataDbContainer?.Access.Container)
+            .DependsOn(ProfileDataDb?.Access.Container)
             .Build();
 
         _containers.Add(container);
@@ -314,7 +316,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("JobSearchUserConnectionString", JobSearch.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", Dawa?.Endpoint.GetEndpoint(Dawa.ToDockerHttpEndpoint()))
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress", AnkiroManagement?.Endpoint.GetEndpoint(AnkiroManagement.ToDockerHttpEndpoint()))
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress", AnkiroSearch?.Endpoint.GetEndpoint(AnkiroSearch.ToDockerHttpEndpoint()))
@@ -324,7 +326,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .DependsOn(_initContainer)
             .DependsOn(JobSearch.Database?.Access.Container)
             .DependsOn(RabbitMqContainer)
-            .DependsOn(ProfileDataDbContainer?.Access.Container)
+            .DependsOn(ProfileDataDb?.Access.Container)
             .Build();
 
         _containers.Add(container);
@@ -385,7 +387,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("UserConnectionString", EksternKommunikation.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -494,14 +496,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("KontaktforloebUserConnectionString", Kontaktforloeb.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(_initContainer)
             .DependsOn(Kontaktforloeb.Database?.Access.Container)
             .DependsOn(RabbitMqContainer)
-            .DependsOn(ProfileDataDbContainer?.Access.Container)
+            .DependsOn(ProfileDataDb?.Access.Container)
             .Build();
 
         _containers.Add(container);
@@ -562,14 +564,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("UserConnectionString", Match.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(_initContainer)
             .DependsOn(Match.Database?.Access.Container)
             .DependsOn(RabbitMqContainer)
-            .DependsOn(ProfileDataDbContainer?.Access.Container)
+            .DependsOn(ProfileDataDb?.Access.Container)
             .Build();
 
         _containers.Add(container);
@@ -662,14 +664,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("VirksomhedsIndsatsUserConnectionString", VirksomhedsIndsats.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(_initContainer)
             .DependsOn(VirksomhedsIndsats.Database?.Access.Container)
             .DependsOn(RabbitMqContainer)
-            .DependsOn(ProfileDataDbContainer?.Access.Container)
+            .DependsOn(ProfileDataDb?.Access.Container)
             .Build();
 
         _containers.Add(container);
@@ -735,14 +737,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("UserConnectionString", VisiteringOgStatus.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(_initContainer)
             .DependsOn(VisiteringOgStatus.Database?.Access.Container)
             .DependsOn(RabbitMqContainer)
-            .DependsOn(ProfileDataDbContainer?.Access.Container)
+            .DependsOn(ProfileDataDb?.Access.Container)
             .Build();
 
         _containers.Add(container);
@@ -803,14 +805,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("YdelsesudstillingUserConnectionString", Ydelsesudstilling.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDbContainer!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(_initContainer)
             .DependsOn(Ydelsesudstilling.Database?.Access.Container)
             .DependsOn(RabbitMqContainer)
-            .DependsOn(ProfileDataDbContainer?.Access.Container)
+            .DependsOn(ProfileDataDb?.Access.Container)
             .Build();
 
         _containers.Add(container);
@@ -1161,6 +1163,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     private IContainerEnvironmentBuilderStep WithEventReceiver(IEnumerable<EventReceiverArgs> args)
     {
+        if (!args.Any())
+        {
+            throw new ArgumentException("Please specify at least one publisher application as argument");
+        }
+
         foreach (EventReceiverArgs arg in args)
         {
             if (arg.InitializationAction is null)

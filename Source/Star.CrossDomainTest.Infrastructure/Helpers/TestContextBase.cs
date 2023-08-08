@@ -45,6 +45,17 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         return Create(_testPerson, securityContext, _serviceProvider);
     }
 
+    public T AsUnemploymentFund(string? organisationCode = null)
+    {
+        ISecurityContext securityContext = new SecurityContextBuilder()
+            .WithCallingAuthority(OrganisationTypeCodeList.AKasse, organisationCode ?? _testPerson.UnemploymentFund)
+            .WithImpersonatedAuthority(OrganisationTypeCodeList.AKasse, organisationCode ?? _testPerson.UnemploymentFund)
+            .WithCaller("fullname", "identifier", null, RequestUserTypeCodeList.Caseworker)
+            .Build();
+
+        return Create(_testPerson, securityContext, _serviceProvider);
+    }
+
     public T AsStar(StarApplication starApplication = StarApplication.DFDG)
     {
         ISecurityContext securityContext = new SecurityContextBuilder()

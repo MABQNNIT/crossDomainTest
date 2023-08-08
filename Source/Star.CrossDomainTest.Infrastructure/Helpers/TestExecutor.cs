@@ -13,6 +13,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats;
 using Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
+using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
@@ -21,10 +22,9 @@ using System.IO;
 using System.Linq;
 using System.Net.Http;
 using System.Text;
-using System.Threading.Tasks;
-using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling;
-using BorgerkommunikationBatchJobFacade = Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation.BorgerkommunikationBatchJobFacade;
 using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using BorgerkommunikationBatchJobFacade = Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation.BorgerkommunikationBatchJobFacade;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -66,14 +66,14 @@ public class TestExecutor : IAsyncDisposable
             string guidPattern = @"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}";
             Guid guid = Regex.Match(inputString, guidPattern).Success
                 ? new Guid(Regex.Match(inputString, guidPattern).Value)
-                : throw new Exception("GUID not found in the input string."); 
+                : throw new Exception("GUID not found in the input string.");
 
             return guid.ToString();
         }
 
-        if (environmentBuilder.ProfileDataDbContainer is not null)
+        if (environmentBuilder.ProfileDataDb is not null)
         {
-            var b = new ProfileDataBuilder(environmentBuilder.ProfileDataDbContainer.GetConnectionString(true));
+            var b = new ProfileDataBuilder(environmentBuilder.ProfileDataDb.GetConnectionString(true));
             await b.Build(ExtractGuid(Constants.ModerniseringFunktionscertifikatCertInfo.SubjectName));
         }
 
@@ -85,7 +85,7 @@ public class TestExecutor : IAsyncDisposable
         IServiceCollection services = new ServiceCollection();
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
         services.AddSingleton<EventHandlerManager>();
-        
+
         services.AddTransient<BorgerindsatsBatchJobFacade>();
         services.AddTransient<BorgerkommunikationBatchJobFacade>();
         services.AddTransient<EksterneDataBatchJobFacade>();

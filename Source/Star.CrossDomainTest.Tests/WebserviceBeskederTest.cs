@@ -244,7 +244,7 @@ internal class WebserviceBeskederTest
             .WithVisiteringOgStatusDb()
             .WithVisiteringOgStatusWebApi()
             .WithEksternkommunikationDb()
-            .WithEksternkommunikationEventReceiver()
+            .WithEksternkommunikationEventReceiver(StarApplication.VisiteringOgStatus)
             .WithEksternkommunikationWebApi()
             .WithMockServerWebHook("Success")
             .Build();

@@ -1,5 +1,4 @@
 ﻿using System.Net.Http;
-using System.Threading;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 

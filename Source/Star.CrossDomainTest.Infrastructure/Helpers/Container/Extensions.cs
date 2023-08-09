@@ -1,8 +1,4 @@
-﻿using System.IO;
-using DotNet.Testcontainers.Builders;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public static class Extensions
 {

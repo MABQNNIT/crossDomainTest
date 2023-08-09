@@ -1,14 +1,7 @@
-﻿using DotNet.Testcontainers.Builders;
-using DotNet.Testcontainers.Networks;
+﻿using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
-using System.IO;
-using System.Text;
-using System.Threading;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApp;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;

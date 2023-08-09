@@ -1,6 +1,4 @@
-﻿using DotNet.Testcontainers.Builders;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 
 public sealed class WebApiBuilder : ContainerBuilder<WebApiBuilder, WebApiContainer, WebApiConfiguration>
 {

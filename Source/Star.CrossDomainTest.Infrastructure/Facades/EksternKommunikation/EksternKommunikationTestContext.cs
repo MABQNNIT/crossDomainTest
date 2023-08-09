@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.Framework.CodeListEnums;
 

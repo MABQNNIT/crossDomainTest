@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Cqs.BatchJob;
 

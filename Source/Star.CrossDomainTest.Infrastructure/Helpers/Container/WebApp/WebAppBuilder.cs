@@ -1,6 +1,4 @@
-﻿using DotNet.Testcontainers.Builders;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApp;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApp;
 
 public sealed class WebAppBuilder : ContainerBuilder<WebAppBuilder, WebAppContainer, WebAppConfiguration>
 {

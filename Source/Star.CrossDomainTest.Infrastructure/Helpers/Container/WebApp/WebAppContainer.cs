@@ -1,6 +1,4 @@
-﻿using Microsoft.Extensions.Logging;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApp;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApp;
 
 public sealed class WebAppContainer : DockerContainer
 {

@@ -1,6 +1,4 @@
-﻿using DotNet.Testcontainers.Builders;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
 
 public sealed class EventReceiverConfiguration : ContainerConfiguration
 {

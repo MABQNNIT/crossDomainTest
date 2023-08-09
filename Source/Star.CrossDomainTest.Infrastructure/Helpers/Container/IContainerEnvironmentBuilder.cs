@@ -1,6 +1,5 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 

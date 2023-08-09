@@ -1,5 +1,4 @@
-﻿using Microsoft.Extensions.Logging;
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 

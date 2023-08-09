@@ -1,6 +1,4 @@
-﻿using System.Threading;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 internal class ContainerExitedObserver : IDisposable
 {

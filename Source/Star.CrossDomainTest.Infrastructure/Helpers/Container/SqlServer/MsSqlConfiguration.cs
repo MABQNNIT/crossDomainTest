@@ -1,6 +1,4 @@
-﻿using DotNet.Testcontainers.Builders;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 
 public sealed class MsSqlConfiguration : ContainerConfiguration
 {

@@ -1,7 +1,4 @@
-﻿using DotNet.Testcontainers.Builders;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
 
 public sealed class EventReceiverContainerBuilder : ContainerBuilder<EventReceiverContainerBuilder, EventReceiverContainer, EventReceiverConfiguration>
 {

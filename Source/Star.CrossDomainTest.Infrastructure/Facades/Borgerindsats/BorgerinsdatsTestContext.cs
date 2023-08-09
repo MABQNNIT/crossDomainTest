@@ -4,6 +4,7 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.Foundation.Framework.Security;
 using System;
 using System.Collections.Generic;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats;
 

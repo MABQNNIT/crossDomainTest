@@ -49,13 +49,14 @@ public class TaxonomyTest
     {
         IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
             .WithTaxonomyDb()
-            //.WithIdentityServerDb()
-            //.WithAuthAccessDb()
+            .WithIdentityServerDb()
+            .WithAuthAccessDb()
             //.WithRabbitMq()
-            //.WithAuthAccess()
-            //.WithIdentityServer()
+            .WithAuthAccess()
+            .WithIdentityServer()
             .WithTaxonomyWebApi()
-            //.WithApiGateway()
+            .WithApiGateway()
+            .WithTaxonomyAdmin()
             .Build();
 
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();

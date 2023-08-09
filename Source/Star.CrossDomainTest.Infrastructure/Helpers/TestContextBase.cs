@@ -10,6 +10,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 

@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;

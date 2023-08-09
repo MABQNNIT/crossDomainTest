@@ -11,6 +11,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using DotNet.Testcontainers.Containers;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
 

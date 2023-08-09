@@ -2,7 +2,7 @@
 using Microsoft.Extensions.Logging;
 using Star.Foundation.Framework.Security;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
 
 public sealed class EventReceiverContainer : DockerContainer
 {

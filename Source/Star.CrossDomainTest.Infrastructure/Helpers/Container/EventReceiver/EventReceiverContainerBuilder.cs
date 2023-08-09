@@ -1,11 +1,12 @@
-﻿using Docker.DotNet.Models;
+﻿using System.Threading.Tasks;
+using Docker.DotNet.Models;
 using DotNet.Testcontainers.Builders;
 using DotNet.Testcontainers.Configurations;
 using DotNet.Testcontainers.Containers;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.Foundation.Framework.Security;
-using System.Threading.Tasks;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
 
 public sealed class EventReceiverContainerBuilder : ContainerBuilder<EventReceiverContainerBuilder, EventReceiverContainer, EventReceiverConfiguration>
 {

@@ -34,6 +34,7 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithYdelsesudstillingEventReceiver(params StarApplication[] publisherApplications);
     IContainerEnvironmentBuilderStep WithStagingDwh();
     IContainerEnvironmentBuilderStep WithRabbitMq();
+    IContainerEnvironmentBuilderStep WithTaxonomyAdmin();
     IContainerEnvironmentBuilderStep WithTaxonomyDb();
     IContainerEnvironmentBuilderStep WithTaxonomyWebApi();
     IContainerEnvironmentBuilderStep WithIdentityServer();

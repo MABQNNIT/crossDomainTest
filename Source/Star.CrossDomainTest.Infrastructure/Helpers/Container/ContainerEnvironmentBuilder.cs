@@ -30,7 +30,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
     public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null);
     public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null);
-    public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null);
+    public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public BorgerkommunikationEnvironment Borgerkommunikation { get; private set; } = new("latest-stable", null, null, null, null, null);
     public VisiteringOgStatusEnvironment VisiteringOgStatus { get; private set; } = new("latest-stable", null, null, null, null, null);
     public KontaktforloebEnvironment Kontaktforloeb { get; private set; } = new("latest-stable", null, null, null, null, null);
@@ -42,10 +42,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
     public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
     public AuthAccessEnvironment AuthAccess { get; private set; } = new("RC", null, null);
-    public IContainer? ApiGateway { get; private set; }
+    public WebApiContainer? ApiGateway { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public DatabaseContext? ProfileDataDbContainer { get; private set; }
-    private readonly DatabaseAccess _databaseAccess;
+    private readonly DatabaseServer _databaseAccess;
 
     private bool _disposed;
     private IContainer? _initContainer;
@@ -86,7 +86,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         Increment(ref _sqlPortCounter);
         string sqlServerContainerName = GetNameSeed("sql-server.star.localhost");
         MsSqlContainer sqlContainer = WithSqlServer(port, sqlServerContainerName);
-        _databaseAccess = new DatabaseAccess(sqlContainer, port, sqlServerContainerName);
+        _databaseAccess = new DatabaseServer(sqlContainer, port, sqlServerContainerName);
     }
 
     public async ValueTask DisposeAsync()
@@ -151,7 +151,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/borgerindsats-db:13", databaseName, "Borgerindsats.mdf", "Borgerindsats_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/borgerindsats-db:14", databaseName, "Borgerindsats.mdf", "Borgerindsats_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -209,7 +209,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #endregion
 
     #region Borgerkommunikation
-
     public IContainerEnvironmentBuilderStep WithBorgerkommunikationDb()
     {
         //UsernamePasswordSet credentialSet = new(
@@ -224,7 +223,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/borgerkommunikation-db:8", databaseName, "BorgerKommunikation.mdf", "BorgerKommunikation_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/borgerkommunikation-db:10", databaseName, "BorgerKommunikation.mdf", "BorgerKommunikation_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -370,7 +369,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/eksternkommunikation-db:45", databaseName, "Eksternkommunikation.mdf", "Eksternkommunikation_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/eksternkommunikation-db:47", databaseName, "Eksternkommunikation.mdf", "Eksternkommunikation_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -407,18 +406,33 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            { StarApplication.JobSearch/*HACK: hvilken app skal der stå her?*/, (cont) => EksternKommunikation = EksternKommunikation with { EventReceiver = cont } },
+            { StarApplication.Borgerkommunikation, (cont) => EksternKommunikation = EksternKommunikation with { BorgerkommunikationEventReceiver = cont } },
+            { StarApplication.EksterneData, (cont) => EksternKommunikation = EksternKommunikation with { EksterneDataEventReceiver = cont } },
+            { StarApplication.VisiteringOgStatus, (cont) => EksternKommunikation = EksternKommunikation with { VisiteringOgStatusEventReceiver = cont } },
         };
 
         var args = publisherApplications.Select(x => new EventReceiverArgs(
             x,
-            ImageName: $"starplatform.azurecr.io/eksternkommunikation-eventreceiver:{EksternKommunikation.ImageVersion}",
+            ImageName: $"starplatform.azurecr.io/eksternkommunikation-{x.GetValueForDockerImage()}-eventreceiver:{EksternKommunikation.ImageVersion}",
             NameSeedPrefix: "eksternkommunikation",
             ConnectionStringConfigurationName: "ConnectionStrings__UserConnectionString",
             DatabaseContext: EksternKommunikation.Database,
             InitializationAction: map[x]
         ));
         return WithEventReceiver(args);
+    }
+
+    public IContainerEnvironmentBuilderStep WithEksternkommunikationFromFoundationEventReceiver()
+    {
+        var arg = new EventReceiverArgs(
+            default,
+            ImageName: $"starplatform.azurecr.io/eksternkommunikation-foundation-eventreceiver:{EksternKommunikation.ImageVersion}",
+            NameSeedPrefix: "eksternkommunikation",
+            ConnectionStringConfigurationName: "ConnectionStrings__UserConnectionString",
+            DatabaseContext: EksternKommunikation.Database,
+            InitializationAction: (cont) => EksternKommunikation = EksternKommunikation with { Foundation = cont }
+        );
+        return WithEventReceiver(new[] { arg });
     }
     #endregion
 
@@ -477,7 +491,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/kontaktforloeb-db:4", databaseName, "Kontaktforloeb.mdf", "Kontaktforloeb_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/kontaktforloeb-db:5", databaseName, "Kontaktforloeb.mdf", "Kontaktforloeb_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -718,7 +732,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/visiteringogstatus-db:2", databaseName, "VisiteringOgStatus.mdf", "VisiteringOgStatus_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/visiteringogstatus-db:4", databaseName, "VisiteringOgStatus.mdf", "VisiteringOgStatus_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -786,7 +800,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/ydelsesudstilling-db:3", databaseName, "Ydelsesudstilling.mdf", "Ydelsesudstilling_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/ydelsesudstilling-db:4", databaseName, "Ydelsesudstilling.mdf", "Ydelsesudstilling_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -1330,8 +1344,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     }
 }
 public record EventReceiverArgs(StarApplication PublisherApplication, string ImageName, string NameSeedPrefix, string ConnectionStringConfigurationName, DatabaseContext? DatabaseContext, Action<EventReceiverContainer>? InitializationAction);
-public record DatabaseContext(DatabaseAccess Access, string DatabaseName, UsernamePasswordSet Credentials);
-public record DatabaseAccess(MsSqlContainer Container, int ExternalPort, string ContainerName);
+public record DatabaseContext(DatabaseServer Access, string DatabaseName, UsernamePasswordSet Credentials);
+public record DatabaseServer(MsSqlContainer Container, int ExternalPort, string ContainerName);
 public record DatabaseFiles(string ImageName, string DatabaseName, string DataFile, string LogFile, UsernamePasswordSet Credentials)
 {
     public string GetCreateDatabaseScript(string datafile, string logfile)

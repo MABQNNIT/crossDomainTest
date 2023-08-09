@@ -11,6 +11,7 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithEksternkommunikationDb();
     IContainerEnvironmentBuilderStep WithEksternkommunikationWebApi();
     IContainerEnvironmentBuilderStep WithEksternkommunikationEventReceiver(params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilderStep WithEksternkommunikationFromFoundationEventReceiver();
     IContainerEnvironmentBuilderStep WithBorgerkommunikationDb();
     IContainerEnvironmentBuilderStep WithBorgerkommunikationWebApi();
     IContainerEnvironmentBuilderStep WithBorgerkommunikationEventReceiver(params StarApplication[] publisherApplications);

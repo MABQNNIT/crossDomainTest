@@ -6,13 +6,13 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.EksternKommunikation.ClientApi.Shared;
 using Star.EksternKommunikation.ClientApi.V1.Abonnement;
 using Star.EksternKommunikation.ClientApi.V1.Beskedtype;
-using Star.Foundation.Framework.Security;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
 using System.Text.Json;
 using System.Threading.Tasks;
+using Star.Foundation.Framework.Security;
 using EntityTypeCodeList = Star.EksternKommunikation.ClientApi.Shared.EntityTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests;
@@ -41,7 +41,7 @@ internal class WebserviceBeskederTest
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
 
-            await executor.InEksternKommunikation().WaitForConsumedEventFrom(StarApplication.JobSearch);
+            await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.JobSearch);
 
             await executor.InCustomMockServer(environment.Webhook).Verify(x =>
             {
@@ -80,7 +80,7 @@ internal class WebserviceBeskederTest
 
             List<CreateAbonnementDto> subscriptions = new List<CreateAbonnementDto>
             {
-                new CreateAbonnementDto(entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
+                new (entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
             };
             var createRequest4 = new CreateAbonnementRequestDto(subscriptions, systemIdentifier);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnement(createRequest4));
@@ -89,7 +89,7 @@ internal class WebserviceBeskederTest
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
 
-            await executor.InEksternKommunikation().WaitForConsumedEventFrom(StarApplication.JobSearch);
+            await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.JobSearch);
 
             // Assert
             await executor.InCustomMockServer(environment.Webhook).Verify(x =>
@@ -159,7 +159,7 @@ internal class WebserviceBeskederTest
 
     private static async Task TriggerWebhookInvocation(TestExecutor executor, string baseUrl, string webhook)
     {
-        const int externalMessageTypeId = (int)EksternKommunikation.ClientApi.Shared.EntityTypeCodeList.Cv;
+        const int externalMessageTypeId = (int)EntityTypeCodeList.Cv;
         const string systemName = "System 1";
         const string unemploymentFundId = "15";
 
@@ -169,7 +169,7 @@ internal class WebserviceBeskederTest
         await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
         await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
 
-        await executor.InEksternKommunikation().WaitForConsumedEventFrom(StarApplication.JobSearch);
+        await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.JobSearch);
     }
 
     private static IContainerEnvironmentBuilder GetEnvironment()
@@ -180,7 +180,7 @@ internal class WebserviceBeskederTest
             .WithJobSearchDb()
             .WithJobSearchWebApi()
             .WithEksternkommunikationDb()
-            .WithEksternkommunikationEventReceiver(StarApplication.JobSearch)
+            .WithEksternkommunikationFromFoundationEventReceiver()
             .WithEksternkommunikationWebApi()
             .WithMockServerWebHook("Success")
             .Build();

@@ -21,7 +21,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     private readonly TestPerson _testPerson;
     private readonly StarApplication _application;
     private readonly TBatchJobFacade _batchJobFacade;
-    private readonly IServiceProvider _serviceProvider;
+    protected readonly IServiceProvider ServiceProvider;
 
     protected abstract T Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider);
 
@@ -31,7 +31,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         _testPerson = testPerson;
         _application = application;
         _batchJobFacade = batchJobFacade;
-        _serviceProvider = serviceProvider;
+        ServiceProvider = serviceProvider;
     }
 
     public T AsJobCenter(string? organisationCode = null)
@@ -42,7 +42,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
             .WithCaller("fullname", "identifier", null, RequestUserTypeCodeList.Caseworker)
             .Build();
 
-        return Create(_testPerson, securityContext, _serviceProvider);
+        return Create(_testPerson, securityContext, ServiceProvider);
     }
 
     public T AsStar(StarApplication starApplication = StarApplication.DFDG)
@@ -53,7 +53,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
             .WithCaller("fullname", "identifier", null, RequestUserTypeCodeList.Caseworker)
             .Build();
 
-        return Create(_testPerson, securityContext, _serviceProvider);
+        return Create(_testPerson, securityContext, ServiceProvider);
     }
 
     public T AsCitizen(StarApplication starApplication = StarApplication.DFDG)
@@ -64,12 +64,12 @@ public abstract class TestContextBase<T, TBatchJobFacade>
             .WithCaller("fullname", "identifier", null, RequestUserTypeCodeList.Caseworker)
             .Build();
 
-        return Create(_testPerson, securityContext, _serviceProvider);
+        return Create(_testPerson, securityContext, ServiceProvider);
     }
 
     public void OnEventHandledFrom(StarApplication publisher, Func<Task> eventHandlerExecuted)
     {
-        _serviceProvider.GetRequiredService<EventHandlerManager>().AddEventHandler(publisher, _application, eventHandlerExecuted);
+        ServiceProvider.GetRequiredService<EventHandlerManager>().AddEventHandler(publisher, _application, eventHandlerExecuted);
     }
 
     public async Task<ReturnCode> RunBatchJob(Func<TBatchJobFacade, IBatchJob> body)
@@ -99,7 +99,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
             throw new ArgumentException($"Cannot find event receiver for publisherapplication '{publisherApplication}' in {GetType().Name}. Make sure that the event receiver has been started.");
         }
 
-        var waiter = new EventWaiter(_serviceProvider.GetRequiredService<ICorrelationIdCollector>(), _serviceProvider.GetRequiredService<ILogger<EventWaiter>>());
+        var waiter = new EventWaiter(ServiceProvider.GetRequiredService<ICorrelationIdCollector>(), ServiceProvider.GetRequiredService<ILogger<EventWaiter>>());
         await waiter.WaitForConsumedEvent(container, publisherApplication, timeoutInMilliseconds);
     }
 }

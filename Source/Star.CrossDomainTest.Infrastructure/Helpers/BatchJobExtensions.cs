@@ -1,6 +1,4 @@
 ﻿using System.Threading.Tasks;
-using DotNet.Testcontainers.Containers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Foundation.Framework.Cqs.BatchJob;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;

@@ -1,8 +1,4 @@
-﻿using System;
-using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-
-namespace Star.CrossDomainTest.Infrastructure
+﻿namespace Star.CrossDomainTest.Infrastructure
 {
     public class DataCatalog
     {

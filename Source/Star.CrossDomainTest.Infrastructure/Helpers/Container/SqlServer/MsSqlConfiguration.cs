@@ -1,6 +1,4 @@
-﻿using Docker.DotNet.Models;
-using DotNet.Testcontainers.Builders;
-using DotNet.Testcontainers.Configurations;
+﻿using DotNet.Testcontainers.Builders;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 

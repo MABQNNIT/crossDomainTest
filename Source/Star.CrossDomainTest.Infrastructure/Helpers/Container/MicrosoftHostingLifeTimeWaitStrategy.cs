@@ -1,6 +1,4 @@
-﻿using DotNet.Testcontainers.Configurations;
-using DotNet.Testcontainers.Containers;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 

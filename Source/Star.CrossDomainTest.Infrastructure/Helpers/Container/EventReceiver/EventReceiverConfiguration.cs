@@ -1,7 +1,4 @@
-﻿using Docker.DotNet.Models;
-using DotNet.Testcontainers.Builders;
-using DotNet.Testcontainers.Configurations;
-using Star.Foundation.Framework.Security;
+﻿using DotNet.Testcontainers.Builders;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
 

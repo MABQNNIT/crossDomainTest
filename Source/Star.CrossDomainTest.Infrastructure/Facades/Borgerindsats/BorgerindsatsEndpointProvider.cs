@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
 {
     public class BorgerindsatsEndpointProvider : IBorgerindsatsEndpointProvider
     {

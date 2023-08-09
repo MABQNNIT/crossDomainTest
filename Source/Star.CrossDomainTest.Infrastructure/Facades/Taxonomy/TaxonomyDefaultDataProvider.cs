@@ -1,6 +1,4 @@
 ﻿#nullable disable
-using System;
-
 namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 
 public class TaxonomyDefaultDataProvider : ITaxonomyDefaultDataProvider

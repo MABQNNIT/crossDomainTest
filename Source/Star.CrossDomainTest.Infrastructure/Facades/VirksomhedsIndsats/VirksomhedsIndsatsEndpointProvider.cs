@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 {
     public class VirksomhedsIndsatsEndpointProvider : IVirksomhedsIndsatsEndpointProvider
     {

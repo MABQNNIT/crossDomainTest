@@ -1,6 +1,4 @@
-﻿using Star.Foundation.Framework.Security;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public interface IContainerEnvironmentBuilderStep
 {

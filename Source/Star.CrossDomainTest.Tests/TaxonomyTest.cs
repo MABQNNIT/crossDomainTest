@@ -1,10 +1,5 @@
-using NUnit.Framework;
-using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.Foundation.Framework.Security;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
-using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Tests;
 

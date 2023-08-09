@@ -1,5 +1,4 @@
-﻿using DotNet.Testcontainers.Containers;
-using Microsoft.Extensions.Logging;
+﻿using Microsoft.Extensions.Logging;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 

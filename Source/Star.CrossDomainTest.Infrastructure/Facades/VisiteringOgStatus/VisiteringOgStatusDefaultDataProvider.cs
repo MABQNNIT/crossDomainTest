@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 {
     internal class VisiteringOgStatusDefaultDataProvider : IVisiteringOgStatusDefaultDataProvider
     {

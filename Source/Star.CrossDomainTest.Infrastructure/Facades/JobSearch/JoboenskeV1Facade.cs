@@ -1,5 +1,4 @@
 ﻿using Star.JobSearch.ClientApi.V1.Joboenske;
-using System;
 using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;

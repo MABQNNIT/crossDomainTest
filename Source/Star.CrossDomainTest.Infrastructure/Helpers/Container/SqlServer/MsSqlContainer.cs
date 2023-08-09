@@ -1,11 +1,8 @@
-﻿using System;
-using System.Linq;
-using System.Collections.Generic;
+﻿using System.Linq;
 using System.IO;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using DotNet.Testcontainers.Containers;
 using Microsoft.Extensions.Logging;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;

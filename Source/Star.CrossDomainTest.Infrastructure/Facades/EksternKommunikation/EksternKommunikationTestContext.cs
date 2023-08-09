@@ -1,17 +1,9 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
-using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.Framework.CodeListEnums;
-using Star.Foundation.Framework.Security;
-using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using DotNet.Testcontainers.Containers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
 

@@ -1,7 +1,5 @@
-﻿using System;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using Star.Foundation.CrossDomainTestFramework;
-using Star.Foundation.Framework.Security;
 using Star.Kontaktforloeb.CrossDomainTest;
 using Star.Kontaktforloeb.DomainModel.CodeLists.Static;
 

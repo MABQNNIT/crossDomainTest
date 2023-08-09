@@ -1,12 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.Foundation.Framework.Security;
-using System;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-using System.Collections.Generic;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 
 public class JobSearchTestContext : TestContextBase<JobSearchImpersonatedTestContext, JobSearchBatchJobFacade>
 {

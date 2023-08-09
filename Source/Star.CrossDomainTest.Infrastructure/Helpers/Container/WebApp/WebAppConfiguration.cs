@@ -1,7 +1,4 @@
-﻿using Docker.DotNet.Models;
-using DotNet.Testcontainers.Configurations;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApp;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApp;
 
 public sealed class WebAppConfiguration : ContainerConfiguration
 {

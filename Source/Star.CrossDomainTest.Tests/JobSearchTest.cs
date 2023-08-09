@@ -1,8 +1,4 @@
 using FluentAssertions;
-using NUnit.Framework;
-using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Tests;
 

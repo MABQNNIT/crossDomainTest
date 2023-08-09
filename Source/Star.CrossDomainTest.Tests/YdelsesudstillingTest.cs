@@ -1,10 +1,4 @@
-﻿using NUnit.Framework;
-using Star.CrossDomainTest.Infrastructure;
-using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using System;
-using System.Threading.Tasks;
-using Star.Foundation.Framework.Security;
+﻿using Star.CrossDomainTest.Infrastructure;
 
 namespace Star.CrossDomainTest.Tests
 {

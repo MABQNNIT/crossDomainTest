@@ -1,11 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-using Star.Foundation.Framework.Security;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
+﻿using System.Linq;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 

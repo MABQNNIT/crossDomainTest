@@ -1,6 +1,4 @@
-﻿using System.Threading.Tasks;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades;
 
 public abstract class ImpersonatedTestContextBase<TFacades> : IImpersonatedTestContext where TFacades : IFacades
 {

@@ -1,5 +1,4 @@
-﻿using System.Threading.Tasks;
-using Star.EksternKommunikation.CrossDomainTest;
+﻿using Star.EksternKommunikation.CrossDomainTest;
 using Star.EksternKommunikation.DomainModel.CodeLists.Static;
 using Star.Foundation.CrossDomainTestFramework;
 

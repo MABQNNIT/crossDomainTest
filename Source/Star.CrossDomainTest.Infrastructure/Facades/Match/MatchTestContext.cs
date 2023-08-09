@@ -1,6 +1,4 @@
-﻿using System.Linq;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.Match;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Match;
 
 public class MatchTestContext : TestContextBase<MatchImpersonatedTestContext, MatchBatchJobFacade>
 {

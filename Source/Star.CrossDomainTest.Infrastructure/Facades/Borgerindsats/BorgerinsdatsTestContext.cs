@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats;
 
 public class BorgerinsdatsTestContext : TestContextBase<BorgerindsatsImpersonatedTestContext, BorgerindsatsBatchJobFacade>
 {

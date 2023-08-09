@@ -1,5 +1,4 @@
-﻿using System.Threading.Tasks;
-using DotNet.Testcontainers.Builders;
+﻿using DotNet.Testcontainers.Builders;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;

@@ -1,6 +1,4 @@
-﻿using System.Linq;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 
 public class TaxonomyTestContext : TestContextBase<TaxonomyImpersonatedTestContext, TaxonomyBatchJobFacade>
 {

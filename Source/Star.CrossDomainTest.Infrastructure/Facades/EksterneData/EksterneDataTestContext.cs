@@ -1,7 +1,4 @@
-﻿using System.Linq;
-using System.Threading.Tasks;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 
 public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedTestContext, EksterneDataBatchJobFacade>
 {

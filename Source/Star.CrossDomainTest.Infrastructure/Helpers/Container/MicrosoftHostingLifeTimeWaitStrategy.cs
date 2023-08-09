@@ -1,6 +1,4 @@
-﻿using System.Threading.Tasks;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 internal sealed class MicrosoftHostingLifeTimeWaitStrategy : IWaitUntil
 {

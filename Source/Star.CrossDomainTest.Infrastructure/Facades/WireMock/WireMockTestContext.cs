@@ -2,7 +2,6 @@
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using System.Net.Http;
 using System.Net.Http.Json;
-using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 

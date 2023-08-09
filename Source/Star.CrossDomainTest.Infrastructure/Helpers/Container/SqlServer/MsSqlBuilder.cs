@@ -1,5 +1,4 @@
 ﻿using DotNet.Testcontainers.Builders;
-using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 

@@ -1,6 +1,4 @@
 ﻿using Microsoft.Data.SqlClient;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 

@@ -2,8 +2,6 @@
 using Microsoft.Extensions.Logging;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.Framework.CodeListEnums;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
 

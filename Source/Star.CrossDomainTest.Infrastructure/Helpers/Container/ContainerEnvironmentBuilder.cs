@@ -6,10 +6,8 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 using System.IO;
-using System.Linq;
 using System.Text;
 using System.Threading;
-using System.Threading.Tasks;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApp;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 

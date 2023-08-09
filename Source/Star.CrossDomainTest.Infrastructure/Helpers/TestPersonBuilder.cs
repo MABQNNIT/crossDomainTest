@@ -9,7 +9,6 @@ using Star.Match.CrossDomainTest;
 using Star.VirksomhedsIndsats.CrossDomainTest;
 using Star.VisiteringOgStatus.CrossDomainTest;
 using System.ComponentModel;
-using System.Threading.Tasks;
 using Star.Ydelsesudstilling.CrossDomainTest;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;

@@ -1,7 +1,6 @@
 ﻿using Star.Foundation.CrossDomainTestFramework;
 using Star.VirksomhedsIndsats.CrossDomainTest;
 using Star.VirksomhedsIndsats.DomainModel.CodeLists.Static;
-using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 

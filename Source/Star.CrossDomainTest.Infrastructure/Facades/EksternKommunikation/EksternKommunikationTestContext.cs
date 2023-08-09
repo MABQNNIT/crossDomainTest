@@ -1,4 +1,6 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers;
+﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
+using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.EksternKommunikation.CrossDomainTest;
@@ -6,7 +8,9 @@ using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Security;
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
+using DotNet.Testcontainers.Containers;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
 
@@ -20,7 +24,10 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
 
     protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => new[]
     {
-        ContainerEnvironmentBuilder.EksternKommunikation!.EventReceiver
+        ContainerEnvironmentBuilder.EksternKommunikation!.EksterneDataEventReceiver,
+        ContainerEnvironmentBuilder.EksternKommunikation!.Foundation,
+        ContainerEnvironmentBuilder.EksternKommunikation!.BorgerkommunikationEventReceiver,
+        ContainerEnvironmentBuilder.EksternKommunikation!.VisiteringOgStatusEventReceiver
     };
 
     public EksternKommunikationTestContext(Helpers.TestPerson testPerson, EksternKommunikationBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
@@ -48,6 +55,21 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
     protected override EksternKommunikationImpersonatedTestContext Create(Helpers.TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
     {
         return new EksternKommunikationImpersonatedTestContext(new EksternKommunikationFacades(testPerson, securityContext, serviceProvider));
+    }
+
+    public async Task WaitForConsumedFoundationEventFrom(StarApplication publisherApplication, int timeoutInMilliseconds = 20_000)
+    {
+        IContainer? container = EventReceiverContainers
+            .Where(x => x is not null)
+            .SingleOrDefault(x => x.Image.FullName.Contains("eksternkommunikation-foundation-eventreceiver"));
+
+        if (container is null)
+        {
+            throw new ArgumentException($"Cannot find eksternkommunikation event receiver for handling foundation events. Make sure that the event receiver has been started via '{nameof(IContainerEnvironmentBuilderStep.WithEksternkommunikationFromFoundationEventReceiver)}'.");
+        }
+
+        var waiter = new EventWaiter(ServiceProvider.GetRequiredService<ICorrelationIdCollector>(), ServiceProvider.GetRequiredService<ILogger<EventWaiter>>());
+        await waiter.WaitForConsumedEvent(container, publisherApplication, timeoutInMilliseconds);
     }
 
     public ISubscriptionBuilder GetSubscriptionBuilder() => _subscriptionBuilder;

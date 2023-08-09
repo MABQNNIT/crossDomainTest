@@ -41,7 +41,7 @@ internal class WebserviceBeskederTest
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
 
-            await executor.InEksternKommunikation().WaitForConsumedEventFrom(StarApplication.JobSearch);
+            await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.JobSearch);
 
             await executor.InCustomMockServer(environment.Webhook).Verify(x =>
             {
@@ -80,7 +80,7 @@ internal class WebserviceBeskederTest
 
             List<CreateAbonnementDto> subscriptions = new List<CreateAbonnementDto>
             {
-                new CreateAbonnementDto(entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
+                new (entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
             };
             var createRequest4 = new CreateAbonnementRequestDto(subscriptions, systemIdentifier);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnement(createRequest4));
@@ -89,7 +89,7 @@ internal class WebserviceBeskederTest
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
 
-            await executor.InEksternKommunikation().WaitForConsumedEventFrom(StarApplication.JobSearch);
+            await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.JobSearch);
 
             // Assert
             await executor.InCustomMockServer(environment.Webhook).Verify(x =>
@@ -219,7 +219,7 @@ internal class WebserviceBeskederTest
         await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
         await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
 
-        await executor.InEksternKommunikation().WaitForConsumedEventFrom(StarApplication.JobSearch);
+        await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.JobSearch);
     }
 
     private static IContainerEnvironmentBuilder GetEnvironmentWithJobSearch()
@@ -230,7 +230,7 @@ internal class WebserviceBeskederTest
             .WithJobSearchDb()
             .WithJobSearchWebApi()
             .WithEksternkommunikationDb()
-            .WithEksternkommunikationEventReceiver(StarApplication.JobSearch)
+            .WithEksternkommunikationFromFoundationEventReceiver()
             .WithEksternkommunikationWebApi()
             .WithMockServerWebHook("Success")
             .Build();

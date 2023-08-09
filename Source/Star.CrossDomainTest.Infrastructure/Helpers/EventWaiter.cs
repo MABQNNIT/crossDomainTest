@@ -22,7 +22,7 @@ internal class EventWaiter
     private readonly ICorrelationIdCollector _correlationIdCollector;
     private readonly ILogger<EventWaiter> _logger;
 
-    private static readonly Dictionary<StarApplication, int> _currentLineNumbers = new Dictionary<StarApplication, int>();
+    private static readonly Dictionary<StarApplication, int> CurrentLineNumbers = new();
 
     public async Task WaitForConsumedEvent(IContainer container, StarApplication publisherApplication, int timeoutInMilliseconds)
     {
@@ -40,7 +40,7 @@ internal class EventWaiter
             var (stdout, _) = await container.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
 
             string[] lines = stdout.GetLines();
-            int currentLineNumber = _currentLineNumbers.GetValueOrDefault(publisherApplication);
+            int currentLineNumber = CurrentLineNumbers.GetValueOrDefault(publisherApplication);
 
             _logger.LogInformation("Searching for match in {container} from {publisher}. {contentlength}", container.Name, publisherApplication.ToString(), stdout.Length);
 
@@ -49,20 +49,20 @@ internal class EventWaiter
                 string line = lines[currentLineNumber];
                 if (IsMessageConsumedSuccessfully(line, publisherApplication))
                 {
-                    _currentLineNumbers[publisherApplication] = currentLineNumber;
+                    CurrentLineNumbers[publisherApplication] = currentLineNumber;
                     return;
                 }
 
                 if (IsMessageFailed(line, publisherApplication))
                 {
-                    _currentLineNumbers[publisherApplication] = currentLineNumber;
+                    CurrentLineNumbers[publisherApplication] = currentLineNumber;
                     throw new EventFailedException(publisherApplication, line);
                 }
 
                 currentLineNumber++;
             }
 
-            _currentLineNumbers[publisherApplication] = currentLineNumber;
+            CurrentLineNumbers[publisherApplication] = currentLineNumber;
         }
     }
 
@@ -75,6 +75,7 @@ internal class EventWaiter
     {
         return IsMessageMatched(_eventFailedPattern, line, publisherApplication);
     }
+
     private bool IsMessageMatched(Regex regex, string line, StarApplication publisherApplication)
     {
         System.Text.RegularExpressions.Match match = regex.Match(line);

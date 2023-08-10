@@ -33,7 +33,7 @@ internal class EventWaiter
             if (DateTime.Now > expiryTime)
             {
                 string message = $"{container.Name} did not receive an event within the specified timeout of '{timeoutInMilliseconds}' milliseconds";
-                //throw new TimeoutException(message);
+                throw new TimeoutException(message);
             }
 
             await Task.Delay(100);

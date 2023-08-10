@@ -1,9 +1,6 @@
 ﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerindsats.DomainModel.CodeLists.Static;
 using Star.Foundation.CrossDomainTestFramework;
-using Star.Foundation.Framework.Security;
-using System;
-using System.Threading.Tasks;
 using PersonCivilRegistrationStatusTypeCodeList = Star.Borgerindsats.DomainModel.CodeLists.Static.PersonCivilRegistrationStatusTypeCodeList;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;

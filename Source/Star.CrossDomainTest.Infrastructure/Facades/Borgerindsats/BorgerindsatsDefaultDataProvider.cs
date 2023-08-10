@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
 {
     internal class BorgerindsatsDefaultDataProvider : IBorgerindsatsDefaultDataProvider
     {

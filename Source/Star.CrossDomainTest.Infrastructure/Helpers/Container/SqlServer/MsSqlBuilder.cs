@@ -1,10 +1,4 @@
-﻿using Docker.DotNet.Models;
-using DotNet.Testcontainers.Builders;
-using DotNet.Testcontainers.Configurations;
-using DotNet.Testcontainers.Containers;
-using System.Threading.Tasks;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 
 public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer, MsSqlConfiguration>
 {

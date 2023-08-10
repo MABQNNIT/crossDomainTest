@@ -1,18 +1,8 @@
 ﻿using FluentAssertions;
-using NUnit.Framework;
 using Star.CrossDomainTest.Infrastructure;
-using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.EksternKommunikation.ClientApi.Shared;
 using Star.EksternKommunikation.ClientApi.V1.Abonnement;
 using Star.EksternKommunikation.ClientApi.V1.Beskedtype;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Net.Http;
-using System.Text.Json;
-using System.Threading.Tasks;
-using Star.Foundation.Framework.Security;
 using EntityTypeCodeList = Star.EksternKommunikation.ClientApi.Shared.EntityTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests;

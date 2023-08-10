@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 {
     public class VisiteringOgStatusEndpointProvider : IVisiteringOgStatusEndpointProvider
     {

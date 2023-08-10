@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 public class RandomCprGenerator
 {

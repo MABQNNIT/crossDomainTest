@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 
 public class JobSearchEndpointProvider : IJobSearchEndpointProvider
 {

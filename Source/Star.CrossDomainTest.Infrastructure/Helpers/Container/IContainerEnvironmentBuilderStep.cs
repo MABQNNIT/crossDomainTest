@@ -1,6 +1,4 @@
-﻿using Star.Foundation.Framework.Security;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public interface IContainerEnvironmentBuilderStep
 {
@@ -34,6 +32,7 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithYdelsesudstillingEventReceiver(params StarApplication[] publisherApplications);
     IContainerEnvironmentBuilderStep WithStagingDwh();
     IContainerEnvironmentBuilderStep WithRabbitMq();
+    IContainerEnvironmentBuilderStep WithTaxonomyAdmin();
     IContainerEnvironmentBuilderStep WithTaxonomyDb();
     IContainerEnvironmentBuilderStep WithTaxonomyWebApi();
     IContainerEnvironmentBuilderStep WithIdentityServer();

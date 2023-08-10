@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
 {
     internal class EksternKommunikationDefaultDataProvider : IEksternKommunikationDefaultDataProvider
     {

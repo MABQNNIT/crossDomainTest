@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 {
     internal class KontaktforloebDefaultDataProvider : IKontaktforloebDefaultDataProvider
     {

@@ -1,12 +1,6 @@
 ﻿using FluentAssertions;
-using NUnit.Framework;
 using Star.CrossDomainTest.Infrastructure;
-using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.Foundation.Framework.Security;
 using Star.JobSearch.ClientApi.V3.Cv;
-using System;
-using System.Threading.Tasks;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing

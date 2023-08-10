@@ -1,7 +1,4 @@
-﻿using System.Linq;
-using System.Reflection;
-using NUnit.Framework;
-using Star.CrossDomainTest.Infrastructure.Helpers;
+﻿using System.Reflection;
 
 namespace Star.CrossDomainTest.Tests;
 

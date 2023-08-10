@@ -1,11 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-using Star.Foundation.Framework.Security;
-using System;
-using System.Collections.Generic;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation;
 
 public class BorgerkommunikationTestContext : TestContextBase<BorgerkommunikationImpersonatedTestContext, BorgerkommunikationBatchJobFacade>
 {

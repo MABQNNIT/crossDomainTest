@@ -1,14 +1,4 @@
-﻿using DotNet.Testcontainers.Containers;
-using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.Foundation.Framework.Security;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 
 public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedTestContext, EksterneDataBatchJobFacade>
 {

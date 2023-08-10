@@ -1,10 +1,5 @@
-using NUnit.Framework;
-using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.Foundation.Framework.Security;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
-using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -49,13 +44,14 @@ public class TaxonomyTest
     {
         IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
             .WithTaxonomyDb()
-            //.WithIdentityServerDb()
-            //.WithAuthAccessDb()
+            .WithIdentityServerDb()
+            .WithAuthAccessDb()
             //.WithRabbitMq()
-            //.WithAuthAccess()
-            //.WithIdentityServer()
+            .WithAuthAccess()
+            .WithIdentityServer()
             .WithTaxonomyWebApi()
-            //.WithApiGateway()
+            .WithApiGateway()
+            .WithTaxonomyAdmin()
             .Build();
 
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();

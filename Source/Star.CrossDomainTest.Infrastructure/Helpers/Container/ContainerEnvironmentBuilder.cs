@@ -1,20 +1,7 @@
-﻿using DotNet.Testcontainers.Builders;
-using DotNet.Testcontainers.Configurations;
-using DotNet.Testcontainers.Containers;
-using DotNet.Testcontainers.Networks;
+﻿using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
-using Star.Foundation.Framework.Security;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
@@ -40,6 +27,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public WebApiContainer? Lss { get; private set; }
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
+    public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable", null, null);
     public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
     public AuthAccessEnvironment AuthAccess { get; private set; } = new("RC", null, null);
     public WebApiContainer? ApiGateway { get; private set; }
@@ -64,7 +52,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     //below fields are static to ensure that port numbers are calculated across all parallel running tests (==> expect no port collision)
     private static int _wireMockPortCounter = 6000;
     private static int _sqlPortCounter = 1434;
-    private static int _webApiPortCounter = 5010;
+    private static int _webApiPortCounter = 5000;
+    private static int _webAppPortCounter = 7000;
     private static int _rabbitMqGuiPortCounter = 15673;
     private static int _rabbitMqServerPortCounter = 5673;
 
@@ -597,6 +586,72 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #endregion
 
     #region Taxonomy
+
+    public IContainerEnvironmentBuilderStep WithTaxonomyAdmin()
+    {
+        if(ApiGateway is null)
+        {
+            throw new InvalidOperationException("ApiGateway must be set before TaxonomyAdmin can be added");
+        }
+        if (IdentityServer.WebApi is null)
+        {
+            throw new InvalidOperationException("IdentityServer must be set before TaxonomyAdmin can be added");
+        }
+       
+        int apiPort = _webApiPortCounter;
+        Increment(ref _webApiPortCounter);
+
+        var containerBff = new WebApiBuilder()
+            .WithImage($"starplatform.azurecr.io/taxonomyadminbff:{TaxonomyAdmin.ImageVersion}")
+            .WithName(GetNameSeed("taxonomyadminbff.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddLogConfiguration("taxonomyadminbff")
+            .WithEnvironment("OpenIdConnectSettings__Authority", $"{IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
+            .WithEnvironment("OpenIdConnectSettings__ClientId", "TaxonomyAdmin")
+            .WithEnvironment("OpenIdConnectSettings__ClientSecret", "SecretFromAzureKeyvault")
+            .WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
+            .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{ApiGateway.ToDockerHttpsEndpoint()}")
+            .WithEnvironment("TaxonomyAdminBffOptions__SessionLifetime", "15")
+            .WithPortBinding(apiPort, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .DependsOn(IdentityServer.WebApi)
+            .Build();
+
+        _containers.Add(containerBff);
+        TaxonomyAdmin = TaxonomyAdmin with
+        {
+            BackendForFrontend = containerBff
+        };
+
+        int appPort = _webAppPortCounter;
+        Increment(ref _webAppPortCounter);
+        var containerUi = new WebAppBuilder()
+            .WithImage($"starplatform.azurecr.io/taxonomyadminbff:{TaxonomyAdmin.ImageVersion}")
+            .WithName(GetNameSeed("taxonomyadminbff.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddLogConfiguration("taxonomyadminbff")
+            .WithEnvironment("NEXT_PUBLIC_API_URL", $"https://taxonomyadmin-t12.star.localhost/bff") //TODO: fix me
+            .WithEnvironment("NEXT_PUBLIC_LOGIN_URL", "https://taxonomyadmin-t12.star.localhost/bff/duendebff/login") //TODO: fix me
+            .WithPortBinding(appPort, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .DependsOn(IdentityServer.WebApi)
+            .Build();
+
+        _containers.Add(containerUi);
+        TaxonomyAdmin = TaxonomyAdmin with
+        {
+            Ui = containerUi
+        };
+
+        return this;
+    }
+
     public IContainerEnvironmentBuilderStep WithTaxonomyDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
@@ -606,7 +661,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         {
             Database = new DatabaseContext(_databaseAccess, databaseName, credentialSet)
         };
-        
+
         DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/taxonomy-db-thin:22", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
@@ -1252,7 +1307,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         }
     }
 
-    private void Increment(ref int portCounter)
+    private static void Increment(ref int portCounter)
     {
         Interlocked.Increment(ref portCounter);
     }

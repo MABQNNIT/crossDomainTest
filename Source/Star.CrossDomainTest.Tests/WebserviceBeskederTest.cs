@@ -189,14 +189,14 @@ internal class WebserviceBeskederTest
             var createRequest4 = new CreateAbonnementRequestDto(subscriptions, systemIdentifier);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnement(createRequest4));
 
-            // Act
-            CreateUnderretningRequestDto createUnderretningRequestDto = new CreateUnderretningRequestDto(null, DateTime.Today, null, "Underretning i Tvaergaaende test", null, VisiteringOgStatus.ClientApi.Shared.NUPHTypeCodeList.AfslagEllerOphoerPaaHenvistJob);
+            var createUnderretningRequestDto = new CreateUnderretningRequestDto(null, DateTime.Today, null, "Underretning i Tvaergaaende test", null, VisiteringOgStatus.ClientApi.Shared.NUPHTypeCodeList.AfslagEllerOphoerPaaHenvistJob);
             var response = await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateUnderretning(createUnderretningRequestDto));
-            await executor.InEksternKommunikation().WaitForConsumedEventFrom(StarApplication.VisiteringOgStatus);
+            await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.VisiteringOgStatus);
 
-            CreateForespoergselPaaYderligereOplysningRequestDto createForespoergselPaaYderligereOplysningRequestDto = new CreateForespoergselPaaYderligereOplysningRequestDto("Jeg har et spoergsmaal", response.UnderretningIdentifier, null);
+            // Act
+            var createForespoergselPaaYderligereOplysningRequestDto = new CreateForespoergselPaaYderligereOplysningRequestDto("Jeg har et spoergsmaal", response.UnderretningIdentifier, null);
             await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateForespoergselPaaYderligereOplysning(createForespoergselPaaYderligereOplysningRequestDto));
-            await executor.InEksternKommunikation().WaitForConsumedEventFrom(StarApplication.VisiteringOgStatus);
+            await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.VisiteringOgStatus);
 
             // Assert
             await executor.InCustomMockServer(environment.Webhook).Verify(x =>
@@ -245,7 +245,8 @@ internal class WebserviceBeskederTest
             .WithVisiteringOgStatusDb()
             .WithVisiteringOgStatusWebApi()
             .WithEksternkommunikationDb()
-            .WithEksternkommunikationEventReceiver(StarApplication.VisiteringOgStatus)
+            .WithEksternkommunikationFromFoundationEventReceiver()
+            //.WithEksternkommunikationEventReceiver(StarApplication.VisiteringOgStatus)
             .WithEksternkommunikationWebApi()
             .WithMockServerWebHook("Success")
             .Build();

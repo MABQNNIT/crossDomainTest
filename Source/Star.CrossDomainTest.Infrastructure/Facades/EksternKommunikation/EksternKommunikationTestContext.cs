@@ -1,5 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
+﻿using DotNet.Testcontainers.Containers;
+using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
@@ -10,7 +10,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using DotNet.Testcontainers.Containers;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
 
@@ -46,10 +45,10 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
         await dbHelper.QueryAsync(cmd =>
         {
             cmd.CommandText = $"SELECT [Id] FROM [Certificate] WHERE [SerialNumber] = '{certificateSerialNumber}'";
-            queryResult = cmd.ExecuteScalar();   
+            queryResult = cmd.ExecuteScalar();
         });
-    
-        await dbHelper.Insert("ClientSystemCertificate", new { CertificateId = (int?)queryResult, ClientSystemTypeId = (int) clientSystemType });
+
+        await dbHelper.Insert("ClientSystemCertificate", new { CertificateId = (int?)queryResult, ClientSystemTypeId = (int)clientSystemType });
     }
 
     protected override EksternKommunikationImpersonatedTestContext Create(Helpers.TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
@@ -68,7 +67,7 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
             throw new ArgumentException($"Cannot find eksternkommunikation event receiver for handling foundation events. Make sure that the event receiver has been started via '{nameof(IContainerEnvironmentBuilderStep.WithEksternkommunikationFromFoundationEventReceiver)}'.");
         }
 
-        var waiter = new EventWaiter(ServiceProvider.GetRequiredService<ICorrelationIdCollector>(), ServiceProvider.GetRequiredService<ILogger<EventWaiter>>());
+        EventWaiter waiter = ServiceProvider.GetRequiredService<EventWaiter>();
         await waiter.WaitForConsumedEvent(container, publisherApplication, timeoutInMilliseconds);
     }
 

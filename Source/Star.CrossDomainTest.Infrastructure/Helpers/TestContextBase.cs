@@ -1,6 +1,5 @@
 ﻿using DotNet.Testcontainers.Containers;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.Foundation.Framework.CodeListEnums;
@@ -78,10 +77,10 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         return Create(_testPerson, securityContext, ServiceProvider);
     }
 
-    public void OnEventHandledFrom(StarApplication publisher, Func<Task> eventHandlerExecuted)
-    {
-        ServiceProvider.GetRequiredService<EventHandlerManager>().AddEventHandler(publisher, _application, eventHandlerExecuted);
-    }
+    //public void OnEventHandledFrom(StarApplication publisher, Func<Task> eventHandlerExecuted)
+    //{
+    //    ServiceProvider.GetRequiredService<EventHandlerManager>().AddEventHandler(publisher, _application, eventHandlerExecuted);
+    //}
 
     public async Task<ReturnCode> RunBatchJob(Func<TBatchJobFacade, IBatchJob> body)
     {
@@ -110,7 +109,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
             throw new ArgumentException($"Cannot find event receiver for publisherapplication '{publisherApplication}' in {GetType().Name}. Make sure that the event receiver has been started.");
         }
 
-        var waiter = new EventWaiter(ServiceProvider.GetRequiredService<ICorrelationIdCollector>(), ServiceProvider.GetRequiredService<ILogger<EventWaiter>>());
+        EventWaiter waiter = ServiceProvider.GetRequiredService<EventWaiter>();
         await waiter.WaitForConsumedEvent(container, publisherApplication, timeoutInMilliseconds);
     }
 }

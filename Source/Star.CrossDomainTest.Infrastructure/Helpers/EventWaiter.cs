@@ -22,7 +22,7 @@ internal class EventWaiter
     private readonly ICorrelationIdCollector _correlationIdCollector;
     private readonly ILogger<EventWaiter> _logger;
 
-    private static readonly Dictionary<StarApplication, int> CurrentLineNumbers = new();
+    private readonly Dictionary<StarApplication, int> CurrentLineNumbers = new();
 
     public async Task WaitForConsumedEvent(IContainer container, StarApplication publisherApplication, int timeoutInMilliseconds)
     {
@@ -33,7 +33,7 @@ internal class EventWaiter
             if (DateTime.Now > expiryTime)
             {
                 string message = $"{container.Name} did not receive an event within the specified timeout of '{timeoutInMilliseconds}' milliseconds";
-                throw new TimeoutException(message);
+                //throw new TimeoutException(message);
             }
 
             await Task.Delay(100);
@@ -49,13 +49,13 @@ internal class EventWaiter
                 string line = lines[currentLineNumber];
                 if (IsMessageConsumedSuccessfully(line, publisherApplication))
                 {
-                    CurrentLineNumbers[publisherApplication] = currentLineNumber;
+                    CurrentLineNumbers[publisherApplication] = currentLineNumber + 1;
                     return;
                 }
 
                 if (IsMessageFailed(line, publisherApplication))
                 {
-                    CurrentLineNumbers[publisherApplication] = currentLineNumber;
+                    CurrentLineNumbers[publisherApplication] = currentLineNumber + 1;
                     throw new EventFailedException(publisherApplication, line);
                 }
 

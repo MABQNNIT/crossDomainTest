@@ -1,10 +1,5 @@
-﻿using DotNet.Testcontainers.Containers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 

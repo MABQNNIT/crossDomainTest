@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 {
     public class KontaktforloebEndpointProvider : IKontaktforloebEndpointProvider
     {

@@ -1,12 +1,4 @@
-﻿using DotNet.Testcontainers.Containers;
-using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-using Star.Foundation.Framework.Security;
-using System;
-using System.Collections.Generic;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats;
 
 public class VirksomhedsIndsatsTestContext : TestContextBase<VirksomhedsIndsatsImpersonatedTestContext, VirksomhedsIndsatsBatchJobFacade>
 {

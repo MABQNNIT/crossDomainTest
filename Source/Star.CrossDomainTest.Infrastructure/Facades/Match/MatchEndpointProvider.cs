@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.Match
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Match
 {
     public class MatchEndpointProvider : IMatchEndpointProvider
     {

@@ -1,13 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using DotNet.Testcontainers.Builders;
-using DotNet.Testcontainers.Configurations;
-using DotNet.Testcontainers.Containers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-using Star.Foundation.Framework.Security;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public static class Extensions
 {

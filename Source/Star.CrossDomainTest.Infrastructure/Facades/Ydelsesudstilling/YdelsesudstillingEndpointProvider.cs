@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
 {
     public class YdelsesudstillingEndpointProvider : IYdelsesudstillingEndpointProvider
     {

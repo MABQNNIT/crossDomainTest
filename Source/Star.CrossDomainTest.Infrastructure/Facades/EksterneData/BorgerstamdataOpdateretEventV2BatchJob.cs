@@ -1,8 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.Foundation.Framework.Cqs.BatchJob;
-using System;
-using System.Threading.Tasks;
+﻿using Star.Foundation.Framework.Cqs.BatchJob;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 

@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
 {
     public class BorgerkommunikationEndpointProvider : IBorgerkommunikationEndpointProvider
     {

@@ -1,8 +1,4 @@
-﻿using Docker.DotNet.Models;
-using DotNet.Testcontainers.Builders;
-using DotNet.Testcontainers.Configurations;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 
 public sealed class WebApiBuilder : ContainerBuilder<WebApiBuilder, WebApiContainer, WebApiConfiguration>
 {

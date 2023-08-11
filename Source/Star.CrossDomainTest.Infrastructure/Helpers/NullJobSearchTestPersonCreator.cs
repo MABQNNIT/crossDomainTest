@@ -1,7 +1,4 @@
-﻿using System;
-using System.Threading.Tasks;
-using Star.Foundation.CrossDomainTestFramework;
-using Star.Foundation.Framework.Security;
+﻿using Star.Foundation.CrossDomainTestFramework;
 using Star.JobSearch.CrossDomainTest;
 using Star.JobSearch.Cv.DomainModel.CodeLists.Static;
 

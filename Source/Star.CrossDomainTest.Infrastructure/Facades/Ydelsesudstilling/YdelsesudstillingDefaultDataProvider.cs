@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
 {
     internal class YdelsesudstillingDefaultDataProvider : IYdelsesudstillingDefaultDataProvider
     {

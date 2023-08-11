@@ -1,6 +1,4 @@
 ﻿#nullable disable
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-
 namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 
 public class TaxonomyEndpointProvider : ITaxonomyEndpointProvider

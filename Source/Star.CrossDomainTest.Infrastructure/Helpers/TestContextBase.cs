@@ -1,14 +1,6 @@
-﻿using DotNet.Testcontainers.Containers;
-using Microsoft.Extensions.DependencyInjection;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
+﻿using Microsoft.Extensions.DependencyInjection;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Cqs.BatchJob;
-using Star.Foundation.Framework.Security;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 

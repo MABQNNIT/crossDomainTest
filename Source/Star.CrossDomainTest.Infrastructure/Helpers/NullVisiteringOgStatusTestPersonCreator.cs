@@ -1,9 +1,6 @@
 ﻿using Star.Foundation.CrossDomainTestFramework;
-using Star.Foundation.Framework.Security;
 using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.VisiteringOgStatus.DomainModel.CodeLists.Static;
-using System;
-using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers
 {

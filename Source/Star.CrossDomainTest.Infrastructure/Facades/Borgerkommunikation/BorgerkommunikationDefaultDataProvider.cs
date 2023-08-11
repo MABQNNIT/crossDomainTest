@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
 {
     internal class BorgerkommunikationDefaultDataProvider : IBorgerkommunikationDefaultDataProvider
     {

@@ -1,9 +1,6 @@
-﻿using System;
-using System.Threading.Tasks;
-using Star.Borgerkommunikation.CrossDomainTest;
+﻿using Star.Borgerkommunikation.CrossDomainTest;
 using Star.Borgerkommunikation.DomainModel.CodeLists.Static;
 using Star.Foundation.CrossDomainTestFramework;
-using Star.Foundation.Framework.Security;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 

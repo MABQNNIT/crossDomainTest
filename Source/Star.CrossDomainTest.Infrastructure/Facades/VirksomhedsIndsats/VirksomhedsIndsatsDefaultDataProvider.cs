@@ -1,6 +1,4 @@
-﻿using System;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 {
     internal class VirksomhedsIndsatsDefaultDataProvider : IVirksomhedsIndsatsDefaultDataProvider
     {

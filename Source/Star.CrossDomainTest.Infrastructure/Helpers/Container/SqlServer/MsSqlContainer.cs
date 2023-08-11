@@ -1,14 +1,4 @@
-﻿using System;
-using System.Linq;
-using System.Collections.Generic;
-using System.IO;
-using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
-using DotNet.Testcontainers.Containers;
-using Microsoft.Extensions.Logging;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 
 public record UsernamePassword(string UserName, string Password);
 

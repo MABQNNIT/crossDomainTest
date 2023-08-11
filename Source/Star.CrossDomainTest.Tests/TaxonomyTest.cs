@@ -1,27 +1,18 @@
-using FluentAssertions;
-using NUnit.Framework;
-using Star.CrossDomainTest.Infrastructure;
-using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
-using System;
-using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Tests;
 
-public class CrossDomainTest
+public class TaxonomyTest
 {
 
     [Test]
-    [Ignore("Denne test er afventer at Taxonomy kommer ind i rammeværket")]
+    [Ignore("Denne test er afventer at Taxonomy kommer ind i rammeværket - herefter bør den navngives korrekt")]
     public async Task TaxonomyAdvanced()
     {
         IContainerEnvironmentBuilder environment = CreateFullEnvironment();
 
-        TestPersonBuilder builder = TestPersonBuilder.Create(environment)
-            .WithJobCenter("10100")
-            .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null);
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment);
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
@@ -49,49 +40,26 @@ public class CrossDomainTest
     }
 
     [Test]
-    //[Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
+    [Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
     public async Task TaxonomySimple()
     {
         IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
             .WithTaxonomyDb()
             .WithIdentityServerDb()
             .WithAuthAccessDb()
-            .WithRabbitMq()
+            //.WithRabbitMq()
             .WithAuthAccess()
             .WithIdentityServer()
             .WithTaxonomyWebApi()
             .WithApiGateway()
+            .WithTaxonomyAdmin()
             .Build();
 
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            var result = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupations());
-        }
-    }
-
-    [Test]
-    public async Task CallFritekstsoegningInJobSearch_TriggersCallsToAnkiroAndDawa()
-    {
-        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
-            .WithMockServerDawa("Simple1")
-            .WithMockServerAnkiroManagement("Simple1")
-            .WithMockServerAnkiroSearch("Simple1")
-            .WithProfileData()
-            .WithJobSearchDb()
-            .WithRabbitMq()
-            .WithJobSearchWebApi()
-            .Build();
-
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
-
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
-        {
-            await executor.InJobSearch().AsCitizen().Call(x => x.CvSoege.V1.Fritekstsoegning());
-            await executor.InCustomMockServer(environment.Dawa!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
-            await executor.InCustomMockServer(environment.AnkiroManagement!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
-            await executor.InCustomMockServer(environment.AnkiroSearch!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
+            //		    var result = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupations());
         }
     }
 

@@ -1,7 +1,4 @@
-﻿using Star.Foundation.Framework.Security;
-using System;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 public class EventFailedException : Exception
 {

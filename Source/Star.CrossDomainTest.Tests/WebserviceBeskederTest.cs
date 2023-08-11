@@ -189,12 +189,63 @@ internal class WebserviceBeskederTest
             var createRequest4 = new CreateAbonnementRequestDto(subscriptions, systemIdentifier);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnement(createRequest4));
 
-            var createUnderretningRequestDto = new CreateUnderretningRequestDto(null, DateTime.Today, null, "Underretning i Tvaergaaende test", null, VisiteringOgStatus.ClientApi.Shared.NUPHTypeCodeList.AfslagEllerOphoerPaaHenvistJob);
+            var createUnderretningRequestDto = new CreateUnderretningRequestDto(null, DateTime.Today, null, "Underretning i Tværgående test", null, VisiteringOgStatus.ClientApi.Shared.NUPHTypeCodeList.AfslagEllerOphoerPaaHenvistJob);
             var response = await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateUnderretning(createUnderretningRequestDto));
             await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.VisiteringOgStatus);
 
             // Act
-            var createForespoergselPaaYderligereOplysningRequestDto = new CreateForespoergselPaaYderligereOplysningRequestDto("Jeg har et spoergsmaal", response.UnderretningIdentifier, null);
+            var createForespoergselPaaYderligereOplysningRequestDto = new CreateForespoergselPaaYderligereOplysningRequestDto("Jeg har et spørgsmål", response.UnderretningIdentifier, null);
+            await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateForespoergselPaaYderligereOplysning(createForespoergselPaaYderligereOplysningRequestDto));
+            await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.VisiteringOgStatus);
+
+            // Assert
+            await executor.InCustomMockServer(environment.Webhook).Verify(x =>
+            {
+                x.Requests.Count.Should().Be(1);
+                x.Requests.Single().WasMatched.Should().BeTrue();
+                x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
+            });
+        }
+    }
+
+    [Test]
+    public async Task ReceivedWebServiceMessage_JobcenterSubscription_Expect_NuphUddybendeSpoergsmaal_And_NuphUddybendeSvar_version2()
+    {
+        IContainerEnvironmentBuilder environment = GetEnvironmentWithVisiteringOgStatus();
+
+        const string jobcenterId = "53000";
+        const EntityTypeCodeList entityType = EntityTypeCodeList.NuphUddybendeSpoergsmaal;
+        const string systemName = "System 1";
+        const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
+
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment, jobcenterId, "530");
+        string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        {
+            // Arrange
+            var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName);
+            Guid systemIdentifier = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
+
+            var createRequest2 = new CreateTilladtAbonnementRequestDto((int)entityType, OrganisationTypeCodeList.JobCenter);
+            await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtAbonnement(createRequest2));
+
+            var createRequest3 = new CreateTilladtSystemAbonnementRequestDto((int)entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, systemIdentifier);
+            await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequest3));
+
+            List<CreateAbonnementDto> subscriptions = new List<CreateAbonnementDto>
+            {
+                new CreateAbonnementDto(entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook1")
+            };
+            var createRequest4 = new CreateAbonnementRequestDto(subscriptions, systemIdentifier);
+            await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnement(createRequest4));
+
+            var createUnderretningRequestDto = new CreateUnderretningRequestDto(null, DateTime.Today, null, "Underretning i Tværgående test", null, VisiteringOgStatus.ClientApi.Shared.NUPHTypeCodeList.AfslagEllerOphoerPaaHenvistJob);
+            var response = await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateUnderretning(createUnderretningRequestDto));
+            await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.VisiteringOgStatus);
+
+            // Act
+            var createForespoergselPaaYderligereOplysningRequestDto = new CreateForespoergselPaaYderligereOplysningRequestDto("Jeg har et spørgsmål", response.UnderretningIdentifier, null);
             await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateForespoergselPaaYderligereOplysning(createForespoergselPaaYderligereOplysningRequestDto));
             await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.VisiteringOgStatus);
 
@@ -246,7 +297,6 @@ internal class WebserviceBeskederTest
             .WithVisiteringOgStatusWebApi()
             .WithEksternkommunikationDb()
             .WithEksternkommunikationFromFoundationEventReceiver()
-            //.WithEksternkommunikationEventReceiver(StarApplication.VisiteringOgStatus)
             .WithEksternkommunikationWebApi()
             .WithMockServerWebHook("Success")
             .Build();

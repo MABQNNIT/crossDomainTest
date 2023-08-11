@@ -31,7 +31,7 @@ internal class WebserviceBeskederTest
         const int entityType = (int)EntityTypeCodeList.Cv;
         const string systemName = "System 1";
         const string unemploymentFundId = "15";
-        string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
+        string baseUrl = environment.Webhooks[0].ToDockerHttpEndpoint();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
@@ -43,7 +43,7 @@ internal class WebserviceBeskederTest
 
             await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.JobSearch);
 
-            await executor.InCustomMockServer(environment.Webhook).Verify(x =>
+            await executor.InCustomMockServer(environment.Webhooks[0]).Verify(x =>
             {
                 x.Requests.Count.Should().Be(1);
                 x.Requests.Single().WasMatched.Should().BeTrue();
@@ -64,7 +64,7 @@ internal class WebserviceBeskederTest
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager(environment, jobcenterId, "530");
-        string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
+        string baseUrl = environment.Webhooks[0].ToDockerHttpEndpoint();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
@@ -92,7 +92,7 @@ internal class WebserviceBeskederTest
             await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.JobSearch);
 
             // Assert
-            await executor.InCustomMockServer(environment.Webhook).Verify(x =>
+            await executor.InCustomMockServer(environment.Webhooks[0]).Verify(x =>
             {
                 x.Requests.Count.Should().Be(1);
                 x.Requests.Single().WasMatched.Should().BeTrue();
@@ -113,10 +113,10 @@ internal class WebserviceBeskederTest
             var clientSystemType = Foundation.Framework.CodeListEnums.ClientSystemTypeCodeList.EdoraJobTech;
             await executor.InEksternKommunikation().StoreClientSystemCertificate(Constants.ModerniseringFunktionscertifikatCertInfo.SubjectName, clientSystemType);
 
-            string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
+            string baseUrl = environment.Webhooks[0].ToDockerHttpEndpoint();
             await TriggerWebhookInvocation(executor, baseUrl, "/webhook");
 
-            await executor.InCustomMockServer(environment.Webhook).Verify(x =>
+            await executor.InCustomMockServer(environment.Webhooks[0]).Verify(x =>
             {
                 x.Requests.Count.Should().Be(1);
                 x.Requests.Single().WasMatched.Should().BeTrue();
@@ -141,13 +141,13 @@ internal class WebserviceBeskederTest
             .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
             .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Now.AddDays(-10), null);
 
-        string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
+        string baseUrl = environment.Webhooks[0].ToDockerHttpEndpoint();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
             await TriggerWebhookInvocation(executor, baseUrl, "/webhook");
 
-            await executor.InCustomMockServer(environment.Webhook).Verify(x =>
+            await executor.InCustomMockServer(environment.Webhooks[0]).Verify(x =>
             {
                 var wsm = JsonSerializer.Deserialize<WebServiceMessageModel>(x.Requests.Single().Request.Body)!;
                 var defaultClientSystemType = Foundation.Framework.CodeListEnums.ClientSystemTypeCodeList.Andet;
@@ -160,7 +160,7 @@ internal class WebserviceBeskederTest
     [Test]
     public async Task ReceivedWebServiceMessage_JobcenterSubscription_Expect_NuphUddybendeSpoergsmaal_And_NuphUddybendeSvar()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironmentWithVisiteringOgStatus();
+        IContainerEnvironmentBuilder environment = GetEnvironmentWithVisiteringOgStatus().Build();
 
         const string jobcenterId = "53000";
         const EntityTypeCodeList entityType = EntityTypeCodeList.NuphUddybendeSpoergsmaal;
@@ -168,7 +168,7 @@ internal class WebserviceBeskederTest
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment, jobcenterId, "530");
-        string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
+        string baseUrl = environment.Webhooks[0]!.ToDockerHttpEndpoint();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
@@ -199,7 +199,7 @@ internal class WebserviceBeskederTest
             await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.VisiteringOgStatus);
 
             // Assert
-            await executor.InCustomMockServer(environment.Webhook).Verify(x =>
+            await executor.InCustomMockServer(environment.Webhooks[0]).Verify(x =>
             {
                 x.Requests.Count.Should().Be(1);
                 x.Requests.Single().WasMatched.Should().BeTrue();
@@ -211,7 +211,10 @@ internal class WebserviceBeskederTest
     [Test]
     public async Task ReceivedWebServiceMessage_JobcenterSubscription_Expect_NuphUddybendeSpoergsmaal_And_NuphUddybendeSvar_version2()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironmentWithVisiteringOgStatus();
+        IContainerEnvironmentBuilder environment = GetEnvironmentWithVisiteringOgStatus()
+            .WithMockServerWebHook("Success") //webhook 1
+            .WithMockServerWebHook("Success") //webhook 2
+            .Build();
 
         const string jobcenterId = "53000";
         const EntityTypeCodeList entityType = EntityTypeCodeList.NuphUddybendeSpoergsmaal;
@@ -219,7 +222,8 @@ internal class WebserviceBeskederTest
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment, jobcenterId, "530");
-        string baseUrl = environment.Webhook!.ToDockerHttpEndpoint();
+        string baseUrl = environment.Webhooks[0].ToDockerHttpEndpoint();
+        string baseUrl2 = environment.Webhooks[1].ToDockerHttpEndpoint();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
@@ -250,7 +254,7 @@ internal class WebserviceBeskederTest
             await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.VisiteringOgStatus);
 
             // Assert
-            await executor.InCustomMockServer(environment.Webhook).Verify(x =>
+            await executor.InCustomMockServer(environment.Webhooks[0]).Verify(x =>
             {
                 x.Requests.Count.Should().Be(1);
                 x.Requests.Single().WasMatched.Should().BeTrue();
@@ -288,7 +292,7 @@ internal class WebserviceBeskederTest
             .Build();
     }
 
-    private static IContainerEnvironmentBuilder GetEnvironmentWithVisiteringOgStatus()
+    private static IContainerEnvironmentBuilderStep GetEnvironmentWithVisiteringOgStatus()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithProfileData()
@@ -297,9 +301,7 @@ internal class WebserviceBeskederTest
             .WithVisiteringOgStatusWebApi()
             .WithEksternkommunikationDb()
             .WithEksternkommunikationFromFoundationEventReceiver()
-            .WithEksternkommunikationWebApi()
-            .WithMockServerWebHook("Success")
-            .Build();
+            .WithEksternkommunikationWebApi();
     }
 
     // For now this is just a minimal representation of a WSM, only including

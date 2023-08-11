@@ -22,7 +22,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, IContainerEnvironmentBuilder, IAsyncDisposable
 {
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
-    public DockerMockedServer<WebHookMockServerEndpoint>? Webhook { get; private set; }
+    public IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; } = new List<DockerMockedServer<WebHookMockServerEndpoint>>();
     public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; private set; }
     public DockerMockedServer<JobnetMockServerEndpoint>? Jobnet { get; private set; }
     public DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; private set; }
@@ -71,7 +71,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     internal ContainerEnvironmentBuilder()
     {
-        _randomSeed = Guid.NewGuid().ToString("D").Substring(0, 4) + "-";
+        _randomSeed = GenerateRandomSeed() + "-";
         _network = new NetworkBuilder()
             .WithDriver(NetworkDriver.Bridge)
             .WithName(_randomSeed + "cross-domain-test-network")
@@ -599,6 +599,72 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #endregion
 
     #region Taxonomy
+
+    public IContainerEnvironmentBuilderStep WithTaxonomyAdmin()
+    {
+        if (ApiGateway is null)
+        {
+            throw new InvalidOperationException("ApiGateway must be set before TaxonomyAdmin can be added");
+        }
+        if (IdentityServer.WebApi is null)
+        {
+            throw new InvalidOperationException("IdentityServer must be set before TaxonomyAdmin can be added");
+        }
+
+        int apiPort = _webApiPortCounter;
+        Increment(ref _webApiPortCounter);
+
+        var containerBff = new WebApiBuilder()
+            .WithImage($"starplatform.azurecr.io/taxonomyadminbff:{TaxonomyAdmin.ImageVersion}")
+            .WithName(GetNameSeed("taxonomyadminbff.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddLogConfiguration("taxonomyadminbff")
+            .WithEnvironment("OpenIdConnectSettings__Authority", $"{IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
+            .WithEnvironment("OpenIdConnectSettings__ClientId", "TaxonomyAdmin")
+            .WithEnvironment("OpenIdConnectSettings__ClientSecret", "SecretFromAzureKeyvault")
+            .WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
+            .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{ApiGateway.ToDockerHttpsEndpoint()}")
+            .WithEnvironment("TaxonomyAdminBffOptions__SessionLifetime", "15")
+            .WithPortBinding(apiPort, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .DependsOn(IdentityServer.WebApi)
+            .Build();
+
+        _containers.Add(containerBff);
+        TaxonomyAdmin = TaxonomyAdmin with
+        {
+            BackendForFrontend = containerBff
+        };
+
+        int appPort = _webAppPortCounter;
+        Increment(ref _webAppPortCounter);
+        var containerUi = new WebAppBuilder()
+            .WithImage($"starplatform.azurecr.io/taxonomyadminbff:{TaxonomyAdmin.ImageVersion}")
+            .WithName(GetNameSeed("taxonomyadminbff.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddLogConfiguration("taxonomyadminbff")
+            .WithEnvironment("NEXT_PUBLIC_API_URL", $"https://taxonomyadmin-t12.star.localhost/bff") //TODO: fix me
+            .WithEnvironment("NEXT_PUBLIC_LOGIN_URL", "https://taxonomyadmin-t12.star.localhost/bff/duendebff/login") //TODO: fix me
+            .WithPortBinding(appPort, 443)
+            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOn(_initContainer)
+            .DependsOn(IdentityServer.WebApi)
+            .Build();
+
+        _containers.Add(containerUi);
+        TaxonomyAdmin = TaxonomyAdmin with
+        {
+            Ui = containerUi
+        };
+
+        return this;
+    }
+
     public IContainerEnvironmentBuilderStep WithTaxonomyDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
@@ -1088,14 +1154,16 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     public IContainerEnvironmentBuilderStep WithMockServerWebHook(string scriptSubFolder)
     {
-        EnsureOnlyOneInstance(x => x.Webhook);
         int httpPort = _wireMockPortCounter;
         Increment(ref _wireMockPortCounter);
         int httpsPort = _wireMockPortCounter;
         Increment(ref _wireMockPortCounter);
 
-        Webhook = new DockerMockedServer<WebHookMockServerEndpoint>(GetNameSeed("webhook"), httpPort, httpsPort, new WebHookMockServerEndpoint(scriptSubFolder));
-        return WithCustomMockServer(Webhook);
+        string webhookSeed = GenerateRandomSeed();
+
+        var webhook = new DockerMockedServer<WebHookMockServerEndpoint>(GetNameSeed($"webhook{webhookSeed}"), httpPort, httpsPort, new WebHookMockServerEndpoint(scriptSubFolder));
+        Webhooks.Add(webhook);
+        return WithCustomMockServer(webhook);
     }
 
     public IContainerEnvironmentBuilderStep WithMockServerDawa(string scriptSubFolder)
@@ -1349,6 +1417,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             await container.DisposeAsync();
         }
     }
+    private static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);
 }
 public record EventReceiverArgs(StarApplication PublisherApplication, string ImageName, string NameSeedPrefix, string ConnectionStringConfigurationName, DatabaseContext? DatabaseContext, Action<EventReceiverContainer>? InitializationAction);
 public record DatabaseContext(DatabaseServer Access, string DatabaseName, UsernamePasswordSet Credentials);

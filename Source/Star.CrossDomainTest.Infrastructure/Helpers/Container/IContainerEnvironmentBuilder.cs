@@ -10,7 +10,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public interface IContainerEnvironmentBuilder
 {
-    public DockerMockedServer<WebHookMockServerEndpoint>? Webhook { get; }
+    public IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; }
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; }
     public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; }
     DockerMockedServer<JobnetMockServerEndpoint>? Jobnet { get; }

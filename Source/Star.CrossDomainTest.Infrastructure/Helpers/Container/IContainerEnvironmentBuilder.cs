@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public interface IContainerEnvironmentBuilder
 {
-    public DockerMockedServer<WebHookMockServerEndpoint>? Webhook { get; }
+    public IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; }
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; }
     public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; }
     DockerMockedServer<JobnetMockServerEndpoint>? Jobnet { get; }
@@ -26,7 +26,8 @@ public interface IContainerEnvironmentBuilder
     public WebApiContainer? Lss { get; }
     public WebApiContainer? ApiGateway { get; }
     public IContainer? RabbitMqContainer { get; }
-    public DatabaseContext? ProfileDataDbContainer { get; }
+    public DatabaseContext? ProfileDataDb { get; }
+    public DatabaseContext? BrokerServicesDb { get; }
     IReadOnlyCollection<IContainer> Containers { get; }
     Task StartAsync();
     string GetNameSeed(string containerName);

@@ -29,10 +29,15 @@ public class TestPersonBuilder
     private readonly IVirksomhedsIndsatsTestPersonCreator _virksomhedsIndsatsTestPersonCreator;
     private readonly IMatchTestPersonCreator _matchTestPersonCreator;
     private readonly IYdelsesudstillingTestPersonCreator _ydelsesudstillingTestPersonCreator;
+    private readonly IBrokerServicesTestPersonCreator _brokerServicesTestPersonCreator;
     private readonly List<Action> _actions = new();
 
     private TestPersonBuilder(IContainerEnvironmentBuilder? containerEnvironmentBuilder)
     {
+        _brokerServicesTestPersonCreator = containerEnvironmentBuilder?.BrokerServicesDb is null
+           ? new NullBrokerServicesTestPersonCreator()
+           : new BrokerServicesTestPersonCreator(containerEnvironmentBuilder.BrokerServicesDb.GetConnectionString(true));
+
         _jobSearchTestPersonCreator = containerEnvironmentBuilder?.JobSearch?.Database is null
             ? new NullJobSearchTestPersonCreator()
             : new JobSearchTestPersonCreatorFactory().Create(containerEnvironmentBuilder.JobSearch!.Database!.GetConnectionString(true, x => x.DeployCredentials));
@@ -106,10 +111,12 @@ public class TestPersonBuilder
     public TestPersonBuilder WithJobCenter(string jobCenter)
     {
         _jobCenterCode = jobCenter;
+
+        _brokerServicesTestPersonCreator.WithJobCenter(jobCenter);
         _jobSearchTestPersonCreator.WithJobCenter(jobCenter);
         _eksternKommunikationTestPersonCreator.WithJobCenter(jobCenter);
         _borgerKommunikationTestPersonCreator.WithJobCenter(jobCenter);
-        _visiteringOgStatusTestPersonCreator.WithJobCenter(int.Parse(jobCenter));
+        _visiteringOgStatusTestPersonCreator.WithJobCenter(jobCenter);
         _kontaktforloebTestPersonCreator.WithJobCenter(jobCenter);
         _borgerindsatsTestPersonCreator.WithJobCenter(jobCenter);
         _virksomhedsIndsatsTestPersonCreator.WithJobCenter(int.Parse(jobCenter));
@@ -120,6 +127,7 @@ public class TestPersonBuilder
     [Description("A-kasse")]
     public TestPersonBuilder WithUnemploymentFund(string unemploymentFund, DateTime startDate, DateTime? endDate)
     {
+        _brokerServicesTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
         _unemploymentFundCode = unemploymentFund;
         _jobSearchTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
         _eksternKommunikationTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
@@ -185,12 +193,13 @@ public class TestPersonBuilder
         await _virksomhedsIndsatsTestPersonCreator.Create(input, securityContext);
         await _matchTestPersonCreator.Create(input, securityContext);
         await _ydelsesudstillingTestPersonCreator.Create(input, securityContext);
+        await _brokerServicesTestPersonCreator.Create(input, securityContext);
 
         foreach (var action in _actions)
         {
             action();
         }
 
-        return new TestPerson(cpr, _jobCenterCode ?? "10100", _unemploymentFundCode ?? "42");
+        return new TestPerson(cpr, _jobCenterCode, _unemploymentFundCode);
     }
 }

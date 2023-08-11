@@ -36,6 +36,17 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         return Create(_testPerson, securityContext, ServiceProvider);
     }
 
+    public T AsUnemploymentFund(string? organisationCode = null)
+    {
+        ISecurityContext securityContext = new SecurityContextBuilder()
+            .WithCallingAuthority(OrganisationTypeCodeList.AKasse, organisationCode ?? _testPerson.UnemploymentFund)
+            .WithImpersonatedAuthority(OrganisationTypeCodeList.AKasse, organisationCode ?? _testPerson.UnemploymentFund)
+            .WithCaller("fullname", "identifier", null, RequestUserTypeCodeList.Caseworker)
+            .Build();
+
+        return Create(_testPerson, securityContext, ServiceProvider);
+    }
+
     public T AsStar(StarApplication starApplication = StarApplication.DFDG)
     {
         ISecurityContext securityContext = new SecurityContextBuilder()
@@ -58,10 +69,10 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         return Create(_testPerson, securityContext, ServiceProvider);
     }
 
-    public void OnEventHandledFrom(StarApplication publisher, Func<Task> eventHandlerExecuted)
-    {
-        ServiceProvider.GetRequiredService<EventHandlerManager>().AddEventHandler(publisher, _application, eventHandlerExecuted);
-    }
+    //public void OnEventHandledFrom(StarApplication publisher, Func<Task> eventHandlerExecuted)
+    //{
+    //    ServiceProvider.GetRequiredService<EventHandlerManager>().AddEventHandler(publisher, _application, eventHandlerExecuted);
+    //}
 
     public async Task<ReturnCode> RunBatchJob(Func<TBatchJobFacade, IBatchJob> body)
     {
@@ -90,7 +101,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
             throw new ArgumentException($"Cannot find event receiver for publisherapplication '{publisherApplication}' in {GetType().Name}. Make sure that the event receiver has been started.");
         }
 
-        var waiter = new EventWaiter(ServiceProvider.GetRequiredService<ICorrelationIdCollector>(), ServiceProvider.GetRequiredService<ILogger<EventWaiter>>());
+        EventWaiter waiter = ServiceProvider.GetRequiredService<EventWaiter>();
         await waiter.WaitForConsumedEvent(container, publisherApplication, timeoutInMilliseconds);
     }
 }

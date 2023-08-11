@@ -109,7 +109,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
         public class CreateUnderretningRequestDtoWrapper
         {
              public Guid? UnderretningIdentifier { get; set; }
-             public int UnderrettendeJobcenter { get; set; }
              public NUPHTypeCodeList UnderretningType { get; set; }
              public DateTime Haendelsesstartdato { get; set; }
              public DateTime? Haendelsesslutdato { get; set; }
@@ -118,7 +117,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
              public CreateUnderretningRequestDto Build()
              {
-                 return new CreateUnderretningRequestDto(Haendelsesslutdato, Haendelsesstartdato, KobletTil, Kommentar, UnderretningIdentifier, UnderretningType, UnderrettendeJobcenter);
+                 return new CreateUnderretningRequestDto(Haendelsesslutdato, Haendelsesstartdato, KobletTil, Kommentar, UnderretningIdentifier, UnderretningType);
              }
         }
 

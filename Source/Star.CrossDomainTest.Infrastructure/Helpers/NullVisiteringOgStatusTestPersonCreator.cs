@@ -14,7 +14,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
 
         public IVisiteringOgStatusTestPersonCreator WithContactGroup(ContactGroupTypeCodeList contactGroupType, DateTime? startTime = null, DateTime? endTime = null) => this;
 
-        public IVisiteringOgStatusTestPersonCreator WithJobCenter(int jobCenterCode) => this;
+        public IVisiteringOgStatusTestPersonCreator WithJobCenter(string jobCenterCode) => this;
 
         public IVisiteringOgStatusTestPersonCreator WithPersonCategory(CategoryTypeCodeList personCategory, string correctionComment = null, DateTime? insertDateTime = null) => this;
 

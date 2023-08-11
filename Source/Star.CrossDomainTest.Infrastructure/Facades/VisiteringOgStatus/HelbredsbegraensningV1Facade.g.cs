@@ -68,15 +68,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             await Execute(x => x.DeleteHelbredsbegraensningAsync(civilRegistrationIdentifier, helbredsbegraensningId, berigtigelseskommentar, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task DeleteHelbredsbegraensningLegacy(Guid helbredsbegraensningId, string berigtigelseskommentar)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.DeleteHelbredsbegraensningLegacyAsync(helbredsbegraensningId, berigtigelseskommentar, activeOrganisation, requestUserMetadata, requestId));
-        }
-
         public async Task<GetHelbredsbegraensningResponseDto> GetHelbredsbegraensning()
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;

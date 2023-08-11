@@ -15,7 +15,7 @@ internal class EventWaiter
     private readonly ICorrelationIdCollector _correlationIdCollector;
     private readonly ILogger<EventWaiter> _logger;
 
-    private static readonly Dictionary<StarApplication, int> CurrentLineNumbers = new();
+    private readonly Dictionary<StarApplication, int> CurrentLineNumbers = new();
 
     public async Task WaitForConsumedEvent(IContainer container, StarApplication publisherApplication, int timeoutInMilliseconds)
     {
@@ -42,13 +42,13 @@ internal class EventWaiter
                 string line = lines[currentLineNumber];
                 if (IsMessageConsumedSuccessfully(line, publisherApplication))
                 {
-                    CurrentLineNumbers[publisherApplication] = currentLineNumber;
+                    CurrentLineNumbers[publisherApplication] = currentLineNumber + 1;
                     return;
                 }
 
                 if (IsMessageFailed(line, publisherApplication))
                 {
-                    CurrentLineNumbers[publisherApplication] = currentLineNumber;
+                    CurrentLineNumbers[publisherApplication] = currentLineNumber + 1;
                     throw new EventFailedException(publisherApplication, line);
                 }
 

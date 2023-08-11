@@ -3,6 +3,7 @@ using Star.CrossDomainTest.Infrastructure;
 using Star.EksternKommunikation.ClientApi.Shared;
 using Star.EksternKommunikation.ClientApi.V1.Abonnement;
 using Star.EksternKommunikation.ClientApi.V1.Beskedtype;
+using Star.VisiteringOgStatus.ClientApi.V1.Underretning;
 using EntityTypeCodeList = Star.EksternKommunikation.ClientApi.Shared.EntityTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests;
@@ -202,8 +203,8 @@ internal class WebserviceBeskederTest
     public async Task ReceivedWebServiceMessage_JobcenterSubscription_Expect_NuphUddybendeSpoergsmaal_And_NuphUddybendeSvar_version2()
     {
         IContainerEnvironmentBuilder environment = GetEnvironmentWithVisiteringOgStatus()
-            .WithMockServerWebHook("Success") //webhook 1
-            .WithMockServerWebHook("Success") //webhook 2
+            .WithMockServerWebHook("Success") //webhook index [0]
+            .WithMockServerWebHook("Success") //webhook index [1]
             .Build();
 
         const string jobcenterId = "53000";
@@ -212,12 +213,12 @@ internal class WebserviceBeskederTest
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment, jobcenterId, "530");
-        string baseUrl = environment.Webhooks[0].ToDockerHttpEndpoint();
-        string baseUrl2 = environment.Webhooks[1].ToDockerHttpEndpoint();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
             // Arrange
+            string baseUrl = environment.Webhooks[0].ToDockerHttpEndpoint();
+            string baseUrl2 = environment.Webhooks[1].ToDockerHttpEndpoint();
             var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName);
             Guid systemIdentifier = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
 

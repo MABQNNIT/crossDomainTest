@@ -15,6 +15,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using System.Net.Http;
+using System.Text.RegularExpressions;
 using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling;
 using BorgerkommunikationBatchJobFacade = Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation.BorgerkommunikationBatchJobFacade;
 

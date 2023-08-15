@@ -3,7 +3,7 @@
 public class KontaktforloebTestContext : TestContextBase<KontaktforloebImpersonatedTestContext, KontaktforloebBatchJobFacade>
 {
     public KontaktforloebTestContext(TestPerson testPerson, KontaktforloebBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, StarApplication.Kontaktforloeb, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
     {
     }
 

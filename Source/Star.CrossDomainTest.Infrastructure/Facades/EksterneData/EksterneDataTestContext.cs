@@ -10,7 +10,7 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
     protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Enumerable.Empty<EventReceiverContainer?>();
 
     public EksterneDataTestContext(TestPerson testPerson, EksterneDataBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder) 
-        : base(testPerson, StarApplication.EksterneData, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
     {
     }
 

@@ -3,7 +3,7 @@
 public class VisiteringOgStatusTestContext : TestContextBase<VisiteringOgStatusImpersonatedTestContext, VisiteringOgStatusBatchJobFacade>
 {
     public VisiteringOgStatusTestContext(TestPerson testPerson, VisiteringOgStatusBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, StarApplication.VisiteringOgStatus, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
     {
     }
 

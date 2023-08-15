@@ -3,7 +3,7 @@
 public class MatchTestContext : TestContextBase<MatchImpersonatedTestContext, MatchBatchJobFacade>
 {
     public MatchTestContext(TestPerson testPerson, MatchBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, StarApplication.Match, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
     {
     }
 

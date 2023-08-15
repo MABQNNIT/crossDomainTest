@@ -10,17 +10,15 @@ public abstract class TestContextBase<T, TBatchJobFacade>
 {
     protected IContainerEnvironmentBuilder ContainerEnvironmentBuilder { get; }
     private readonly TestPerson _testPerson;
-    private readonly StarApplication _application;
     private readonly TBatchJobFacade _batchJobFacade;
     protected readonly IServiceProvider ServiceProvider;
 
     protected abstract T Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider);
 
-    protected TestContextBase(TestPerson testPerson, StarApplication application, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
+    protected TestContextBase(TestPerson testPerson, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
     {
         ContainerEnvironmentBuilder = containerEnvironmentBuilder;
         _testPerson = testPerson;
-        _application = application;
         _batchJobFacade = batchJobFacade;
         ServiceProvider = serviceProvider;
     }
@@ -68,11 +66,6 @@ public abstract class TestContextBase<T, TBatchJobFacade>
 
         return Create(_testPerson, securityContext, ServiceProvider);
     }
-
-    //public void OnEventHandledFrom(StarApplication publisher, Func<Task> eventHandlerExecuted)
-    //{
-    //    ServiceProvider.GetRequiredService<EventHandlerManager>().AddEventHandler(publisher, _application, eventHandlerExecuted);
-    //}
 
     public async Task<ReturnCode> RunBatchJob(Func<TBatchJobFacade, IBatchJob> body)
     {

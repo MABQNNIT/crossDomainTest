@@ -3,7 +3,7 @@
 public class VirksomhedsIndsatsTestContext : TestContextBase<VirksomhedsIndsatsImpersonatedTestContext, VirksomhedsIndsatsBatchJobFacade>
 {
     public VirksomhedsIndsatsTestContext(TestPerson testPerson, VirksomhedsIndsatsBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, StarApplication.Virksomhedsindsats, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
     {
     }
 

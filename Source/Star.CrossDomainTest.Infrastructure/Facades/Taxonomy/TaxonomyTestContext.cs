@@ -4,7 +4,7 @@ public class TaxonomyTestContext : TestContextBase<TaxonomyImpersonatedTestConte
 {
 
     public TaxonomyTestContext(TestPerson testPerson, TaxonomyBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder) 
-        : base(testPerson, StarApplication.Taxonomy, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
     {
     }
 

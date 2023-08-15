@@ -22,7 +22,7 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
     };
 
     public EksternKommunikationTestContext(Helpers.TestPerson testPerson, EksternKommunikationBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, StarApplication.EksternKommunikation, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
     {
         _subscriptionBuilder = new SubscriptionBuilderFactory().Create(GetConnectionString());
     }

@@ -44,15 +44,15 @@ public class TaxonomyTest
     public async Task TaxonomySimple()
     {
         IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
-            //.WithTaxonomyDb()
+            .WithTaxonomyDb()
             //.WithIdentityServerDb()
             //.WithAuthAccessDb()
-            //.WithRabbitMq()
+            .WithRabbitMq()
             //.WithAuthAccess()
             //.WithIdentityServer()
-            //.WithTaxonomyWebApi()
-            //.WithApiGateway()
-            .WithTaxonomyAdmin()
+            .WithTaxonomyWebApi()
+            .WithApiGateway()
+            //.WithTaxonomyAdmin()
             .Build();
 
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();

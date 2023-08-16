@@ -1,4 +1,5 @@
-﻿using DotNet.Testcontainers.Networks;
+﻿using System.Linq.Expressions;
+using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
@@ -163,10 +164,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(_initContainer)
-            .DependsOn(Borgerindsats.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .DependsOn(ProfileDataDb?.Access.Container)
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => Borgerindsats.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
@@ -236,10 +237,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(_initContainer)
-            .DependsOn(Borgerkommunikation.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .DependsOn(ProfileDataDb?.Access.Container)
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => Borgerkommunikation.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
@@ -311,10 +312,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(_initContainer)
-            .DependsOn(JobSearch.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .DependsOn(ProfileDataDb?.Access.Container)
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => JobSearch.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
@@ -383,9 +384,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(_initContainer)
-            .DependsOn(RabbitMqContainer)
-            .DependsOn(EksternKommunikation.Database?.Access.Container)
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => EksternKommunikation.Database)
             .Build();
         _containers.Add(container);
 
@@ -444,8 +445,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("ConnectionStrings__BiStaging", EksterneData.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("CorrelationId", correlationId.ToString())
             .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJob.Name)
-            .DependsOn(EksterneData.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
+            .DependsOnExpression(() => EksterneData.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
             .Build();
 
         EksterneData = EksterneData with
@@ -507,10 +508,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(_initContainer)
-            .DependsOn(Kontaktforloeb.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .DependsOn(ProfileDataDb?.Access.Container)
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => Kontaktforloeb.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
@@ -575,10 +576,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(_initContainer)
-            .DependsOn(Match.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .DependsOn(ProfileDataDb?.Access.Container)
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => Match.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
@@ -622,8 +623,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithPortBinding(apiPort, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(_initContainer)
-            //.DependsOn(IdentityServer.WebApi)
+            .DependsOnExpression(() => _initContainer)
+            //.DependsOnExpression(() => IdentityServer.WebApi)
             .Build();
 
         _containers.Add(containerBff);
@@ -644,8 +645,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithPortBinding(appPort, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(_initContainer)
-            //.DependsOn(IdentityServer.WebApi)
+            .DependsOnExpression(() => _initContainer)
+            //.DependsOnExpression(() => IdentityServer.WebApi)
             .Build();
 
         _containers.Add(containerUi);
@@ -688,14 +689,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             //.WithEnvironment("IdentityServer__ValidIssuer", "https://identityserverfrontend.star.localhost/auth")
             .WithEnvironment("IdentityServer__Audience", "taxonomy")
             .AddLogConfiguration("taxonomy")
-            .WithEnvironment("LOG_FILE_PATH", "starlogs/taxonomy.log")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(_initContainer)
-            .DependsOn(Taxonomy.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .DependsOn(IdentityServer.Database?.Access.Container)
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => Taxonomy.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => ApiGateway)
             .Build();
 
         _containers.Add(container);
@@ -740,10 +740,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(_initContainer)
-            .DependsOn(VirksomhedsIndsats.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .DependsOn(ProfileDataDb?.Access.Container)
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => VirksomhedsIndsats.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
@@ -813,10 +813,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(_initContainer)
-            .DependsOn(VisiteringOgStatus.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .DependsOn(ProfileDataDb?.Access.Container)
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => VisiteringOgStatus.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
@@ -881,10 +881,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(_initContainer)
-            .DependsOn(Ydelsesudstilling.Database?.Access.Container)
-            .DependsOn(RabbitMqContainer)
-            .DependsOn(ProfileDataDb?.Access.Container)
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => Ydelsesudstilling.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
@@ -956,8 +956,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(_initContainer)
-            .DependsOn(IdentityServer.Database?.Access.Container)
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => IdentityServer.Database)
             .Build();
 
         _containers.Add(container);
@@ -1000,8 +1000,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(_initContainer)
-            .DependsOn(AuthAccess.Database?.Access.Container)
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => AuthAccess.Database)
             .Build();
 
         _containers.Add(container);
@@ -1037,9 +1037,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(_initContainer)
-            .DependsOn(IdentityServer.WebApi)
-            .DependsOn(Taxonomy.WebApi)
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => IdentityServer.WebApi)
+            .DependsOnExpression(() => Taxonomy.WebApi)
             .Build();
 
         ApiGateway = apiGateway;
@@ -1099,7 +1099,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(_initContainer)
+            .DependsOnExpression(() => _initContainer)
             .Build();
         _containers.Add(container);
 
@@ -1135,7 +1135,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOn(_initContainer)
+            .DependsOnExpression(() => _initContainer)
             .Build();
         _containers.Add(container);
 
@@ -1256,9 +1256,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
                 .AddEventBrokerConfiguration(GetNameSeed)
                 .WithEnvironment(arg.ConnectionStringConfigurationName, arg.DatabaseContext!.GetConnectionString(IsLocalHost))
                 .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-                .DependsOn(_initContainer)
-                .DependsOn(arg.DatabaseContext!.Access.Container)
-                .DependsOn(RabbitMqContainer)
+                .DependsOnExpression(() => _initContainer)
+                .DependsOnExpression(() => arg.DatabaseContext!.Access.Container)
+                .DependsOnExpression(() => RabbitMqContainer)
                 .Build();
             _containers.Add(container);
 
@@ -1374,7 +1374,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithPortBinding(port, 1433)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MsSqlBuilder.WaitUntil(MsSqlBuilder.SaCredentials)))
-            .DependsOn(_initContainer)
+            .DependsOnExpression(() => _initContainer)
             .Build();
         _containers.Add(container);
 

@@ -1,4 +1,8 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿using System.Linq.Expressions;
+using System.Reflection;
+using System.Runtime.CompilerServices;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public static class Extensions
 {
@@ -29,6 +33,44 @@ public static class Extensions
             builder = builder.WithBindMount(responseFile, $"/home/wiremock/__files/{Path.GetFileName(responseFile)}", AccessMode.ReadWrite);
         }
         return builder;
+    }
+
+    public static ContainerBuilder<T, T2, T3> DependsOnExpression<T, T2, T3>(this ContainerBuilder<T, T2, T3> builder, Expression<Func<DatabaseContext?>> expression, [CallerMemberName] string callingMethod = "")
+        where T : ContainerBuilder<T, T2, T3>
+        where T2 : IContainer
+        where T3 : IContainerConfiguration
+    {
+        DatabaseContext? context = expression.Compile()();
+        CheckContainer(context, expression, callingMethod);
+        builder = builder.DependsOn(context?.Access.Container);
+        return builder;
+    }
+
+    public static ContainerBuilder<T, T2, T3> DependsOnExpression<T, T2, T3>(this ContainerBuilder<T, T2, T3> builder, Expression<Func<IContainer?>> expression, [CallerMemberName] string callingMethod = "")
+        where T : ContainerBuilder<T, T2, T3>
+        where T2 : IContainer
+        where T3 : IContainerConfiguration
+    {
+        IContainer? container = expression.Compile()();
+        CheckContainer(container, expression, callingMethod);
+        builder = builder.DependsOn(container);
+        return builder;
+    }
+
+    private static void CheckContainer<T>(T? container, Expression<Func<T?>> expression, string callingMethod)
+        where T : class
+    {
+        if (container is null)
+        {
+            string containerName = GetContainerName(expression);
+            throw new ArgumentException($"Cannot execute {callingMethod} as dependent container {containerName} is not initialized");
+        }
+    }
+
+    private static string GetContainerName<T>(Expression<Func<T?>> expression)
+        where T : class
+    {
+        return ((MemberExpression)expression.Body).Member.Name;
     }
 
     public static ContainerBuilder<T, T2, T3> AddEventBrokerConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, Func<string, string> containerNameFunc)

@@ -91,7 +91,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
 
         if (container is null)
         {
-            throw new ArgumentException($"Cannot find event receiver for publisherapplication '{publisherApplication}' in {GetType().Name}. Make sure that the event receiver has been started.");
+            throw new ArgumentException($"Cannot find event receiver for publisher application '{publisherApplication}' in {GetType().Name}. Make sure that the event receiver has been started.");
         }
 
         EventWaiter waiter = ServiceProvider.GetRequiredService<EventWaiter>();

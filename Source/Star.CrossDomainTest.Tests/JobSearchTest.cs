@@ -13,7 +13,7 @@ public class JobSearchTest
 		    .WithMockServerAnkiroSearch("Simple1")
 		    .WithProfileData()
 		    .WithJobSearchDb()
-		    .WithRabbitMq()
+            .WithRabbitMq()
 		    .WithJobSearchWebApi()
 		    .Build();
 
@@ -21,10 +21,10 @@ public class JobSearchTest
 
 	    await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
 	    {
-		    await executor.InJobSearch().AsCitizen().Call(x => x.CvSoege.V1.Fritekstsoegning());
-		    await executor.InCustomMockServer(environment.Dawa!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
-		    await executor.InCustomMockServer(environment.AnkiroManagement!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
-		    await executor.InCustomMockServer(environment.AnkiroSearch!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
-	    }
+			await executor.InJobSearch().AsCitizen().Call(x => x.CvSoege.V1.Fritekstsoegning());
+			await executor.InCustomMockServer(environment.Dawa!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
+			await executor.InCustomMockServer(environment.AnkiroManagement!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
+			await executor.InCustomMockServer(environment.AnkiroSearch!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
+		}
     }
 }

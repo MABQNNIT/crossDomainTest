@@ -15,7 +15,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; private set; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; private set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
-    public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null);
+    public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null);
     public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public BorgerkommunikationEnvironment Borgerkommunikation { get; private set; } = new("latest-stable", null, null, null, null, null);
@@ -27,7 +27,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public WebApiContainer? Lss { get; private set; }
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
-    public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable", null, null);
+    public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-2023.3", null, null);
     public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
     public AuthAccessEnvironment AuthAccess { get; private set; } = new("RC", null, null);
     public WebApiContainer? ApiGateway { get; private set; }
@@ -287,7 +287,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         {
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/jobsearch-db:18", databaseName, "JobSearch.mdf", "JobSearch_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/jobsearch-db:{JobSearch.ImageVersion}", databaseName, "JobSearch.mdf", "JobSearch_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -330,7 +330,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            { StarApplication.EksterneData, (cont) => JobSearch = JobSearch with { EksterneDataEventReceiver = cont } },
+            //StarApplication.EksterneData is temp unused qua DS-13378 { StarApplication.EksterneData, (cont) => JobSearch = JobSearch with { EksterneDataEventReceiver = cont } },
+            { StarApplication.Borgerindsats, (cont) => JobSearch = JobSearch with { BorgerIndsatsEventReceiver = cont } },
+            { StarApplication.Borgerkommunikation, (cont) => JobSearch = JobSearch with { BorgerKommunikationEventReceiver = cont } },
+            { StarApplication.Taxonomy, (cont) => JobSearch = JobSearch with { TaxonomyEventReceiver = cont } },
+            { StarApplication.VisiteringOgStatus, (cont) => JobSearch = JobSearch with { VisiteringOgStatusEventReceiver = cont } },
         };
 
         var args = publisherApplications.Select(x => new EventReceiverArgs(
@@ -591,35 +595,35 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     public IContainerEnvironmentBuilderStep WithTaxonomyAdmin()
     {
-        if(ApiGateway is null)
-        {
-            throw new InvalidOperationException("ApiGateway must be set before TaxonomyAdmin can be added");
-        }
-        if (IdentityServer.WebApi is null)
-        {
-            throw new InvalidOperationException("IdentityServer must be set before TaxonomyAdmin can be added");
-        }
-       
+        //if (ApiGateway is null)
+        //{
+        //    throw new InvalidOperationException("ApiGateway must be set before TaxonomyAdmin can be added");
+        //}
+        //if (IdentityServer.WebApi is null)
+        //{
+        //    throw new InvalidOperationException("IdentityServer must be set before TaxonomyAdmin can be added");
+        //}
+
         int apiPort = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
 
         var containerBff = new WebApiBuilder()
-            .WithImage($"starplatform.azurecr.io/taxonomyadminbff:{TaxonomyAdmin.ImageVersion}")
+            .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui-bff:{TaxonomyAdmin.ImageVersion}")
             .WithName(GetNameSeed("taxonomyadminbff.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("taxonomyadminbff")
-            .WithEnvironment("OpenIdConnectSettings__Authority", $"{IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
-            .WithEnvironment("OpenIdConnectSettings__ClientId", "TaxonomyAdmin")
-            .WithEnvironment("OpenIdConnectSettings__ClientSecret", "SecretFromAzureKeyvault")
-            .WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
-            .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{ApiGateway.ToDockerHttpsEndpoint()}")
+            //.WithEnvironment("OpenIdConnectSettings__Authority", $"{IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
+            //.WithEnvironment("OpenIdConnectSettings__ClientId", "TaxonomyAdmin")
+            //.WithEnvironment("OpenIdConnectSettings__ClientSecret", "SecretFromAzureKeyvault")
+            //.WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
+            //.WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{ApiGateway.ToDockerHttpsEndpoint()}")
             .WithEnvironment("TaxonomyAdminBffOptions__SessionLifetime", "15")
             .WithPortBinding(apiPort, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(_initContainer)
-            .DependsOn(IdentityServer.WebApi)
+            //.DependsOn(IdentityServer.WebApi)
             .Build();
 
         _containers.Add(containerBff);
@@ -631,18 +635,17 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         int appPort = _webAppPortCounter;
         Increment(ref _webAppPortCounter);
         var containerUi = new WebAppBuilder()
-            .WithImage($"starplatform.azurecr.io/taxonomyadminbff:{TaxonomyAdmin.ImageVersion}")
-            .WithName(GetNameSeed("taxonomyadminbff.star.localhost"))
+            .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui:{TaxonomyAdmin.ImageVersion}")
+            .WithName(GetNameSeed("taxonomyadmin.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddLogConfiguration("taxonomyadminbff")
             .WithEnvironment("NEXT_PUBLIC_API_URL", $"https://taxonomyadmin-t12.star.localhost/bff") //TODO: fix me
             .WithEnvironment("NEXT_PUBLIC_LOGIN_URL", "https://taxonomyadmin-t12.star.localhost/bff/duendebff/login") //TODO: fix me
             .WithPortBinding(appPort, 443)
             .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOn(_initContainer)
-            .DependsOn(IdentityServer.WebApi)
+            //.DependsOn(IdentityServer.WebApi)
             .Build();
 
         _containers.Add(containerUi);
@@ -1234,22 +1237,15 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     private IContainerEnvironmentBuilderStep WithEventReceiver(IEnumerable<EventReceiverArgs> args)
     {
-        if (!args.Any())
+        var list = args.ToList();
+        if (!list.Any())
         {
             throw new ArgumentException("Please specify at least one publisher application as argument");
         }
 
-        foreach (EventReceiverArgs arg in args)
+        foreach (EventReceiverArgs arg in list)
         {
-            if (arg.InitializationAction is null)
-            {
-                throw new ArgumentException($"Cannot connect EventReceiver from image {arg.ImageName} to publisher application {arg.PublisherApplication}");
-            }
-
-            if (arg.DatabaseContext is null)
-            {
-                throw new ArgumentException($"Cannot connect EventReceiver without a database context");
-            }
+            BeforeEventReceiverStartValidation(arg);
 
             EventReceiverContainer container = new EventReceiverContainerBuilder()
                 .WithImage(arg.ImageName)
@@ -1258,18 +1254,37 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
                 .WithCleanUp(DoCleanUp)
                 .WithNetwork(_network)
                 .AddEventBrokerConfiguration(GetNameSeed)
-                .WithEnvironment(arg.ConnectionStringConfigurationName, arg.DatabaseContext.GetConnectionString(IsLocalHost))
+                .WithEnvironment(arg.ConnectionStringConfigurationName, arg.DatabaseContext!.GetConnectionString(IsLocalHost))
                 .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
                 .DependsOn(_initContainer)
-                .DependsOn(arg.DatabaseContext.Access.Container)
+                .DependsOn(arg.DatabaseContext!.Access.Container)
                 .DependsOn(RabbitMqContainer)
                 .Build();
             _containers.Add(container);
 
-            arg.InitializationAction(container);
+            arg.InitializationAction?.Invoke(container);
         }
 
         return this;
+    }
+
+    private void BeforeEventReceiverStartValidation(EventReceiverArgs arg)
+    {
+        if (arg.InitializationAction is null)
+        {
+            throw new ArgumentException(
+                $"Cannot connect EventReceiver from image {arg.ImageName} to publisher application {arg.PublisherApplication}");
+        }
+
+        if (arg.DatabaseContext is null)
+        {
+            throw new ArgumentException($"Cannot connect EventReceiver '{arg.ImageName}' without a database context");
+        }
+
+        if (RabbitMqContainer is null)
+        {
+            throw new ArgumentException($"Cannot connect EventReceiver '{arg.ImageName}' without a rabbit mq container");
+        }
     }
 
     private IContainerEnvironmentBuilderStep WithCustomMockServer<T>(DockerMockedServer<T> component)

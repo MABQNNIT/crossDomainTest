@@ -1,3 +1,3 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-public record JobSearchEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database, EventReceiverContainer? EksterneDataEventReceiver);
+public record JobSearchEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database, EventReceiverContainer? BorgerIndsatsEventReceiver, EventReceiverContainer? BorgerKommunikationEventReceiver, EventReceiverContainer? TaxonomyEventReceiver, EventReceiverContainer? VisiteringOgStatusEventReceiver);

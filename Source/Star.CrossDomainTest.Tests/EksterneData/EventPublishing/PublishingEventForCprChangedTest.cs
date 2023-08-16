@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
     [TestFixture]
     public class PublishingEventForCprChangedTest
     {
-        [Test]
+        [Test] //Not running because of DS-13378
         public async Task PublishBorgerstamdataOpdateretEvent_WithCprChange_ExpectAccessToPersonsCvWithNewCpr()
         {
             IContainerEnvironmentBuilder environment = CreateEnvironment();
@@ -47,7 +47,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithRabbitMq()
                 .WithJobSearchDb()
                 .WithJobSearchWebApi()
-                .WithJobSearchEventReceiver()
+                .WithJobSearchEventReceiver(StarApplication.EksterneData)
                 .Build();
         }
     }

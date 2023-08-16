@@ -19,6 +19,9 @@ public class JobSearchTestContext : TestContextBase<JobSearchImpersonatedTestCon
 
     protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => new[]
     {
-        ContainerEnvironmentBuilder.JobSearch!.EksterneDataEventReceiver
+        ContainerEnvironmentBuilder.JobSearch!.VisiteringOgStatusEventReceiver,
+        ContainerEnvironmentBuilder.JobSearch!.TaxonomyEventReceiver,
+        ContainerEnvironmentBuilder.JobSearch!.BorgerIndsatsEventReceiver,
+        ContainerEnvironmentBuilder.JobSearch!.BorgerKommunikationEventReceiver
     };
 }

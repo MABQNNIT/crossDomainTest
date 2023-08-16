@@ -9,7 +9,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
     [TestFixture]
     public class PublishingEventForAddressUpdatedTest
     {
-        [Test]
+        [Test] //Not running because of DS-13378
         public async Task PublishBorgerstamdataOpdateretEvent_WithAddressChange_ExpectAdressUpdatedAtPersonsCV()
         {
             IContainerEnvironmentBuilder environment = CreateEnvironment();

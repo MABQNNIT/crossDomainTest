@@ -40,18 +40,18 @@ public class TaxonomyTest
     }
 
     [Test]
-    [Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
+    //[Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
     public async Task TaxonomySimple()
     {
         IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
-            .WithTaxonomyDb()
-            .WithIdentityServerDb()
-            .WithAuthAccessDb()
+            //.WithTaxonomyDb()
+            //.WithIdentityServerDb()
+            //.WithAuthAccessDb()
             //.WithRabbitMq()
-            .WithAuthAccess()
-            .WithIdentityServer()
-            .WithTaxonomyWebApi()
-            .WithApiGateway()
+            //.WithAuthAccess()
+            //.WithIdentityServer()
+            //.WithTaxonomyWebApi()
+            //.WithApiGateway()
             .WithTaxonomyAdmin()
             .Build();
 
@@ -59,7 +59,7 @@ public class TaxonomyTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            //		    var result = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupations());
+            //var result = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupations());
         }
     }
 

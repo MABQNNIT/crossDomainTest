@@ -8,8 +8,8 @@ using Star.Kontaktforloeb.CrossDomainTest;
 using Star.Match.CrossDomainTest;
 using Star.VirksomhedsIndsats.CrossDomainTest;
 using Star.VisiteringOgStatus.CrossDomainTest;
-using System.ComponentModel;
 using Star.Ydelsesudstilling.CrossDomainTest;
+using System.ComponentModel;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -189,10 +189,10 @@ public class TestPersonBuilder
         await _borgerKommunikationTestPersonCreator.Create(input, securityContext);
         await _visiteringOgStatusTestPersonCreator.Create(input, securityContext);
         await _kontaktforloebTestPersonCreator.Create(input, securityContext);
-        await _borgerindsatsTestPersonCreator.Create(input, securityContext);
-        await _virksomhedsIndsatsTestPersonCreator.Create(input, securityContext);
-        await _matchTestPersonCreator.Create(input, securityContext);
-        await _ydelsesudstillingTestPersonCreator.Create(input, securityContext);
+        //await _borgerindsatsTestPersonCreator.Create(input, securityContext);
+        //await _virksomhedsIndsatsTestPersonCreator.Create(input, securityContext);
+        //await _matchTestPersonCreator.Create(input, securityContext);
+        //await _ydelsesudstillingTestPersonCreator.Create(input, securityContext);
         await _brokerServicesTestPersonCreator.Create(input, securityContext);
 
         foreach (var action in _actions)

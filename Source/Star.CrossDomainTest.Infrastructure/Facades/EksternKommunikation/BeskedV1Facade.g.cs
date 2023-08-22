@@ -46,7 +46,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
 
         public class GenafsendWebservicebeskederRequestDtoWrapper
         {
-             public EntityTypeCodeList? BeskedTypeId { get; set; }
+             public EntityTypeCodeList? EntitetType { get; set; }
              public DateTime Starttidspunkt { get; set; }
              public DateTime? Sluttidspunkt { get; set; }
              public OrganisationTypeCodeList OrganisationType { get; set; }
@@ -55,7 +55,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
 
              public GenafsendWebservicebeskederRequestDto Build()
              {
-                 return new GenafsendWebservicebeskederRequestDto(BeskedTypeId, OrganisationKode, OrganisationType, Sluttidspunkt, Starttidspunkt, SystemIdentifier);
+                 return new GenafsendWebservicebeskederRequestDto(EntitetType, OrganisationKode, OrganisationType, Sluttidspunkt, Starttidspunkt, SystemIdentifier);
              }
         }
 

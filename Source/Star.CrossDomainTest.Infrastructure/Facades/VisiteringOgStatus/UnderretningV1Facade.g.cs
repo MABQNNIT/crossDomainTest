@@ -142,7 +142,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
         public class CreateUnderretningSvarRequestDtoWrapper
         {
-             public int BesvarendeAkasse { get; set; }
              public string Kommentar { get; set; }
              public Guid? FravaerIdentifier { get; set; }
              public ICollection<Guid> Sanktioner { get; set; }
@@ -152,7 +151,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
              public CreateUnderretningSvarRequestDto Build()
              {
-                 return new CreateUnderretningSvarRequestDto(BesvarendeAkasse, FravaerIdentifier, Kommentar, Sanktioner, UnderretningSvarIdentifier, UnderretningSvarType, UnderretningSvarAarsagType);
+                 return new CreateUnderretningSvarRequestDto(FravaerIdentifier, Kommentar, Sanktioner, UnderretningSvarIdentifier, UnderretningSvarType, UnderretningSvarAarsagType);
              }
         }
 
@@ -248,14 +247,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
         public class UpdateUnderretningSvarRequestDtoWrapper
         {
-             public int BesvarendeAkasse { get; set; }
              public string Kommentar { get; set; }
              public Guid? FravaerIdentifier { get; set; }
              public ICollection<Guid> Sanktioner { get; set; }
 
              public UpdateUnderretningSvarRequestDto Build()
              {
-                 return new UpdateUnderretningSvarRequestDto(BesvarendeAkasse, FravaerIdentifier, Kommentar, Sanktioner);
+                 return new UpdateUnderretningSvarRequestDto(FravaerIdentifier, Kommentar, Sanktioner);
              }
         }
 

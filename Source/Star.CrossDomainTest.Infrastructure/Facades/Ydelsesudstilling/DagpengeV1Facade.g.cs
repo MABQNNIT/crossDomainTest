@@ -51,13 +51,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
              public ForsikringsgradTypeCodeList? Forsikringsgrad { get; set; }
              public double UdbetalteTimerPrimoSats { get; set; }
              public double? UdbetalteTimerUltimoSats { get; set; }
-             public double PrimoMaanedssats { get; set; }
              public double? UltimoMaanedssats { get; set; }
              public double ForbrugteDagpengetimer { get; set; }
              public double Karantaenetimer { get; set; }
              public double? TimerFrivilligtUloennetArbejde { get; set; }
              public double FradragForUdbetaltElevloen { get; set; }
              public ICollection<DagMedBelaegningDto> DageMedBelaegning { get; set; }
+             public double PrimoMaanedssats { get; set; }
 
              public CreateDagpengeRequestDto Build()
              {

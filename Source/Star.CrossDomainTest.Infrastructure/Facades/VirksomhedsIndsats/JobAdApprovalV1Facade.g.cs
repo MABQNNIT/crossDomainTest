@@ -25,33 +25,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task<ApproveJobPostingAndGetNextResponseDto> ApproveJobPostingAndGetNext(ApproveJobPostingAndGetNextRequestDto body)
+        public async Task<ApproveJobPostingAndGetNextResponseDto> ApproveJobPostingAndGetNext(int jobAdId, string caseworker)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.ApproveJobPostingAndGetNextAsync(activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task<ApproveJobPostingAndGetNextResponseDto> ApproveJobPostingAndGetNext(Action<ApproveJobPostingAndGetNextRequestDtoWrapper>? action = null)
-        {
-            ApproveJobPostingAndGetNextRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForApproveJobPostingAndGetNextInJobAdApprovalV1Facade();
-            action?.Invoke(input);
-            ApproveJobPostingAndGetNextRequestDto body = input.Build();
-
-            return await ApproveJobPostingAndGetNext(body);
-        }
-
-        public class ApproveJobPostingAndGetNextRequestDtoWrapper
-        {
-             public JobAdApprovalDto JobAdApproval { get; set; }
-             public string Caseworker { get; set; }
-
-             public ApproveJobPostingAndGetNextRequestDto Build()
-             {
-                 return new ApproveJobPostingAndGetNextRequestDto(Caseworker, JobAdApproval);
-             }
+            return await Execute(x => x.ApproveJobPostingAndGetNextAsync(jobAdId, caseworker, activeOrganisation, requestUserMetadata, requestId));
         }
 
         public async Task CloseJobPosting(int jobAdId, CloseJobPostingRequestDto body)
@@ -134,6 +114,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             return await Execute(x => x.GetAccumulatedStatisticsAsync(interval, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task<GetJobAdApprovalByIdResponseDto> GetJobAdApprovalById(int jobAdId)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetJobAdApprovalByIdAsync(jobAdId, activeOrganisation, requestUserMetadata));
+        }
+
         public async Task<GetJobAdByIdResponseDto> GetJobAdById(int jobAdId)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -142,12 +130,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             return await Execute(x => x.GetJobAdByIdAsync(jobAdId, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetJobAdDuplicatesResponseDto> GetJobAdDuplicates(int jobAdId, int discoAmsId, string companyName, string companyPNumber)
+        public async Task<GetJobAdDuplicatesResponseDto> GetJobAdDuplicates(int jobAdId, string occupationUri, string companyName, string companyPNumber)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetJobAdDuplicatesAsync(jobAdId, discoAmsId, companyName, companyPNumber, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetJobAdDuplicatesAsync(jobAdId, occupationUri, companyName, companyPNumber, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetJobAdStateHistoryResponseDto> GetJobAdStateHistory(int jobAdId)
@@ -174,12 +162,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             return await Execute(x => x.GetNextJobPostingAsync(caseworker, takeLock, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetNumberOfWaitingJobAdsForApprovalResponseDto> GetNumberOJobAdsfWaitingForApproval()
+        public async Task<GetNumberOfJobAdsWaitingForApprovalResponseDto> GetNumberOfJobAdsWaitingForApproval()
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetNumberOJobAdsfWaitingForApprovalAsync(activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetNumberOfJobAdsWaitingForApprovalAsync(activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetOwnOrIndividualStatisticsResponseDto> GetOwnOrIndividualStatistics(string username, int interval)
@@ -237,60 +225,22 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
              }
         }
 
-        public async Task ReleaseJobPosting(ReleaseJobPostingRequestDto body)
+        public async Task ReleaseJobPosting(string caseworker)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.ReleaseJobPostingAsync(activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.ReleaseJobPostingAsync(caseworker, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task ReleaseJobPosting(Action<ReleaseJobPostingRequestDtoWrapper>? action = null)
-        {
-            ReleaseJobPostingRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForReleaseJobPostingInJobAdApprovalV1Facade();
-            action?.Invoke(input);
-            ReleaseJobPostingRequestDto body = input.Build();
-
-            await ReleaseJobPosting(body);
-        }
-
-        public class ReleaseJobPostingRequestDtoWrapper
-        {
-             public string Caseworker { get; set; }
-
-             public ReleaseJobPostingRequestDto Build()
-             {
-                 return new ReleaseJobPostingRequestDto(Caseworker);
-             }
-        }
-
-        public async Task ReopenJobPosting(int jobAdId, ReopenJobPostingRequestDto body)
+        public async Task<ReopenJobPostingResponseDto> ReopenJobPosting(int jobAdId, string caseworker)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.ReopenJobPostingAsync(jobAdId, activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task ReopenJobPosting(int jobAdId, Action<ReopenJobPostingRequestDtoWrapper>? action = null)
-        {
-            ReopenJobPostingRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForReopenJobPostingInJobAdApprovalV1Facade();
-            action?.Invoke(input);
-            ReopenJobPostingRequestDto body = input.Build();
-
-            await ReopenJobPosting(jobAdId, body);
-        }
-
-        public class ReopenJobPostingRequestDtoWrapper
-        {
-             public string Caseworker { get; set; }
-
-             public ReopenJobPostingRequestDto Build()
-             {
-                 return new ReopenJobPostingRequestDto(Caseworker);
-             }
+            return await Execute(x => x.ReopenJobPostingAsync(jobAdId, caseworker, activeOrganisation, requestUserMetadata, requestId));
         }
 
         protected override JobAdApprovalClient GetServiceClient(HttpClient httpClient) => new JobAdApprovalClient(httpClient);

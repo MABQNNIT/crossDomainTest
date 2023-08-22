@@ -22,11 +22,6 @@
             throw new NotImplementedException();
         }
 
-        public BeskedtypeV1Facade.CreateBeskedtypeRequestDtoWrapper GetDefaultDataForCreateBeskedtypeInBeskedtypeV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
         public BeskedtypeV1Facade.CreateDistributionsstrategiRequestDtoWrapper GetDefaultDataForCreateDistributionsstrategiInBeskedtypeV1Facade()
         {
             throw new NotImplementedException();
@@ -58,11 +53,6 @@
         }
 
         public BeskedtypeV1Facade.UpdateBeskedtypeRequestDtoWrapper GetDefaultDataForUpdateBeskedtypeInBeskedtypeV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public MessageV1Facade.GetAfsendteBeskederRequestDtoWrapper GetDefaultDataForGetMessageDistributionInMessageV1Facade()
         {
             throw new NotImplementedException();
         }

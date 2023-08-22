@@ -25,12 +25,69 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task<GetAktivAnnonceIDsResponseDto> GetAktiveAnnoncerID()
+        public async Task<GetActiveJobAdIdsResponseDto> GetActiveJobAdIds()
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetAktiveAnnoncerIDAsync(activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetActiveJobAdIdsAsync(activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetJobAdForAnkiroResponseDto> GetJobAdForAnkiro(int jobAdId)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetJobAdForAnkiroAsync(jobAdId, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetJobAdLogoByIdResponseDto> GetJobAdLogoById(int jobAdId)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetJobAdLogoByIdAsync(jobAdId, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetJobPositionPostingResponseDto> GetJobPositionPosting(int jobAdId)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetJobPositionPostingAsync(jobAdId, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetPublicJobPositionPostingResponseDto> GetPublicJobPositionPosting(Boolean includeSalarySubsidization, Boolean includeFutureJobAd, int jobAdId)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetPublicJobPositionPostingAsync(includeSalarySubsidization, includeFutureJobAd, jobAdId, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task IncrementJobAdVisits(int jobAdId)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.IncrementJobAdVisitsAsync(jobAdId, activeOrganisation, requestUserMetadata, requestId));
+        }
+
+        public async Task<IsJobAdCreatedByOrganisationResponseDto> IsJobAdCreatedByOrganisation(string userId, int jobAdId)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.IsJobAdCreatedByOrganisationAsync(userId, jobAdId, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<IsTicketValidResponseDto> IsTicketValid(long ticket, int jobAdId)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.IsTicketValidAsync(ticket, jobAdId, activeOrganisation, requestUserMetadata));
         }
 
         protected override FindJobClient GetServiceClient(HttpClient httpClient) => new FindJobClient(httpClient);

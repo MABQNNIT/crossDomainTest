@@ -27,11 +27,6 @@
             throw new NotImplementedException();
         }
 
-        public JobAdApprovalV1Facade.ApproveJobPostingAndGetNextRequestDtoWrapper GetDefaultDataForApproveJobPostingAndGetNextInJobAdApprovalV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
         public JobAdApprovalV1Facade.CloseJobPostingRequestDtoWrapper GetDefaultDataForCloseJobPostingInJobAdApprovalV1Facade()
         {
             throw new NotImplementedException();
@@ -43,16 +38,6 @@
         }
 
         public JobAdApprovalV1Facade.ParkJobPostingAndGetNextRequestDtoWrapper GetDefaultDataForParkJobPostingAndGetNextInJobAdApprovalV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public JobAdApprovalV1Facade.ReleaseJobPostingRequestDtoWrapper GetDefaultDataForReleaseJobPostingInJobAdApprovalV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public JobAdApprovalV1Facade.ReopenJobPostingRequestDtoWrapper GetDefaultDataForReopenJobPostingInJobAdApprovalV1Facade()
         {
             throw new NotImplementedException();
         }

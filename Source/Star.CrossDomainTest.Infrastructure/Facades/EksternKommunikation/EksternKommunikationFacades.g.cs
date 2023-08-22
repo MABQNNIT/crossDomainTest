@@ -15,8 +15,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
             Beskedtype = new BeskedtypeFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
             Genafsendelse = new GenafsendelseFacades(testPerson, securityContext, serviceProvider);
-            Message = new MessageFacades(testPerson, securityContext, serviceProvider);
-            Webhook = new WebhookFacades(testPerson, securityContext, serviceProvider);
         }
 
         public AbonnementFacades Abonnement { get; }
@@ -24,7 +22,5 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
         public BeskedtypeFacades Beskedtype { get; }
         public CodeListsFacades CodeLists { get; }
         public GenafsendelseFacades Genafsendelse { get; }
-        public MessageFacades Message { get; }
-        public WebhookFacades Webhook { get; }
     }
 }

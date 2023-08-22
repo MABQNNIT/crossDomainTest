@@ -1,7 +1,4 @@
 ﻿using Star.Foundation.CrossDomainTestFramework;
-using Star.Foundation.Framework.Security;
-using System;
-using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 

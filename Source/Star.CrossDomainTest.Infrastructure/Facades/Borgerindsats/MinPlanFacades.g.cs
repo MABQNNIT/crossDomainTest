@@ -1,0 +1,18 @@
+﻿using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.Foundation.Framework.Security;
+using System;
+using System.CodeDom.Compiler;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
+{
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
+    public partial class MinPlanFacades
+    {
+        public MinPlanFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        {
+            V1 = new MinPlanV1Facade(testPerson, securityContext, serviceProvider);
+        }
+
+        public MinPlanV1Facade V1 { get; }
+    }
+}

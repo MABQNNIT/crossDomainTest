@@ -20,4 +20,13 @@ internal class NullBorgerindsatsTestPersonCreator : IBorgerindsatsTestPersonCrea
     public IBorgerindsatsTestPersonCreator WithPersonAddress(DateTime? protectedStartDate = null, DateTime? protectedEndDate = null) => this;
 
     public IBorgerindsatsTestPersonCreator WithPersonCivilRegistrationStatusType(PersonCivilRegistrationStatusTypeCodeList personCivilRegistrationStatus) => this;
+
+    public IBorgerindsatsTestPersonCreator WithContactGroup(ContactGroupTypeCodeList contactGroupId, DateTime? startDate = null, DateTime? endDate = null) => this;
+
+    public IBorgerindsatsTestPersonCreator WithUnemploymentFund(string unemploymentFundCode, DateTime startDate, DateTime? endDate = null) => this;
+
+    public IBorgerindsatsTestPersonCreator WithPersonkategori(PersonCategoryTypeCodeList personkategori, DateTime? incidentDate = null, Guid? externalIdentifier = null) => this;
+
+
+    public IBorgerindsatsTestPersonCreator WithPersonkategori(PersonCategoryTypeCodeList personkategoriTypeId, DateTime incidentDate) => this;
 }

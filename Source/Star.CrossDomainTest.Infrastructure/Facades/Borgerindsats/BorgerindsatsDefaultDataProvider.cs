@@ -27,6 +27,11 @@
             throw new NotImplementedException();
         }
 
+        public KravTilJobsoegningV1Facade.CreateKravTilJobsoegningRequestDtoWrapper GetDefaultDataForCreateKravTilJobsoegningInKravTilJobsoegningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public PlanV1Facade.CreatePlanRequestDtoWrapper GetDefaultDataForCreatePlanInPlanV1Facade()
         {
             throw new NotImplementedException();

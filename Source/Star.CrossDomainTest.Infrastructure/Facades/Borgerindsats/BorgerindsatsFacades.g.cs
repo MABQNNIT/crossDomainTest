@@ -14,7 +14,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             Asylovergivelse = new AsylovergivelseFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
             Integrationslov = new IntegrationslovFacades(testPerson, securityContext, serviceProvider);
+            KravTilJobsoegning = new KravTilJobsoegningFacades(testPerson, securityContext, serviceProvider);
             LetasylIntegrationslov = new LetasylIntegrationslovFacades(testPerson, securityContext, serviceProvider);
+            MinPlan = new MinPlanFacades(testPerson, securityContext, serviceProvider);
             Plan = new PlanFacades(testPerson, securityContext, serviceProvider);
             Rehabiliteringsforloeb = new RehabiliteringsforloebFacades(testPerson, securityContext, serviceProvider);
             Rehabiliteringsindstilling = new RehabiliteringsindstillingFacades(testPerson, securityContext, serviceProvider);
@@ -24,7 +26,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
         public AsylovergivelseFacades Asylovergivelse { get; }
         public CodeListsFacades CodeLists { get; }
         public IntegrationslovFacades Integrationslov { get; }
+        public KravTilJobsoegningFacades KravTilJobsoegning { get; }
         public LetasylIntegrationslovFacades LetasylIntegrationslov { get; }
+        public MinPlanFacades MinPlan { get; }
         public PlanFacades Plan { get; }
         public RehabiliteringsforloebFacades Rehabiliteringsforloeb { get; }
         public RehabiliteringsindstillingFacades Rehabiliteringsindstilling { get; }

@@ -18,7 +18,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
     public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null);
-    public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null, null, null, null);
+    public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null, null, null, null, null);
     public BorgerkommunikationEnvironment Borgerkommunikation { get; private set; } = new("latest-stable", null, null, null, null, null);
     public VisiteringOgStatusEnvironment VisiteringOgStatus { get; private set; } = new("latest-stable", null, null, null, null, null);
     public KontaktforloebEnvironment Kontaktforloeb { get; private set; } = new("latest-stable", null, null, null, null, null);
@@ -368,7 +368,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/eksternkommunikation-db:47", databaseName, "Eksternkommunikation.mdf", "Eksternkommunikation_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/eksternkommunikation-db:{EksternKommunikation.ImageVersion}", databaseName, "Eksternkommunikation.mdf", "Eksternkommunikation_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -400,6 +400,33 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
         return this;
     }
+
+    public IContainerEnvironmentBuilderStep WithEksternkommunikationQueuedMessageDispatchService()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/eksternkommunikation-queued-message-dispatch-service:{EksternKommunikation.ImageVersion}")
+            .WithName(GetNameSeed("eksternkommunikation-queued-message-dispatch-service.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .WithEnvironment("AppSettings__CallerIdentifier", "CVR:55568510-FID:9200000000964")
+            .WithEnvironment("AppSettings__EnvironmentName", "CROSSDOMAINTEST")
+            .WithEnvironment("AppSettings__MinimumDurationBetweenBackgroundTaskRunsInSeconds", "10")
+            .WithEnvironment("AppSettings__MinimumDurationBetweenMessageDistributionRetriesInSeconds", "10")
+            .WithEnvironment("ConnectionStrings__UserConnectionString", EksternKommunikation.Database!.GetConnectionString(IsLocalHost))
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => EksternKommunikation.Database)
+            //.WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .Build();
+        _containers.Add(container);
+
+        EksternKommunikation = EksternKommunikation with
+        {
+            QueuedMessageDispatchService = container
+        };
+
+        return this;
+    }
+
 
     public IContainerEnvironmentBuilderStep WithEksternkommunikationEventReceiver(params StarApplication[] publisherApplications)
     {
@@ -1350,7 +1377,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         _sslTrustStoreCreated = true;
 
         //Set a breakpoint here to get a complete manual docker pull statement list.
-        string fullDockerPullDebugString = string.Join(Environment.NewLine, _containers.Select(x => "docker pull " + x.Image.FullName));
+        string fullDockerPullDebugString = string.Join(Environment.NewLine, _containers.Select(x => "docker pull " + x.Image.FullName).Distinct());
 
         await StartDatabaseServer(_dataFilesList);
 

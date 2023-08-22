@@ -1,4 +1,4 @@
-﻿using System.Linq.Expressions;
+﻿using DotNet.Testcontainers;
 using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
@@ -70,6 +70,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         _sslTrustStore = new VolumeBuilder()
             .WithName(_randomSeed + "cross-domain-test-ssl-trust-store")
             .Build();
+
+        StarLogger.Instance.MinLogLevel = LogLevel.Warning;
+        TestcontainersSettings.Logger = StarLogger.Instance;
 
         WithInit();
 
@@ -1385,10 +1388,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     {
         await _databaseServer.Container.StartAsync();
 
-        foreach (DatabaseFiles item in dataFilesList.AsParallel())
+        IEnumerable<Task> tasks = dataFilesList.Select(async item =>
         {
             string name = GetNameSeed($"{item.DatabaseName}_dbfiles");
-            var container = new ContainerBuilder()
+            await using var container = new ContainerBuilder()
                 .WithName(name)
                 .WithImage(item.ImageName)
                 .WithCleanUp(DoCleanUp)
@@ -1396,7 +1399,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
             await container.StartAsync();
 
-            var files = new[] { item.DataFile, item.LogFile };
+            string[] files = { item.DataFile, item.LogFile };
 
             //Copy database files from source container to real sql server
             foreach (var file in files)
@@ -1405,22 +1408,24 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
                 string destinationDataFilePath = $"/var/opt/mssql/data/{file}";
                 await _databaseServer.Container.CopyFileAsync(destinationDataFilePath, sourceFileBytes);
             }
-            var addLoginScriptBytes = await container.ReadFileAsync($"/app/AddLogins.sql");
+            byte[]? addLoginScriptBytes = await container.ReadFileAsync($"/app/AddLogins.sql");
 
             string sql = item.GetCreateDatabaseScript(files[0], files[1]);
-
             await _databaseServer.Container.ExecScriptAsync(sql, MsSqlBuilder.SaCredentials);
-            var sql2 = Encoding.Default.GetString(addLoginScriptBytes);
+
+            string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
             await _databaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
 
-            foreach (var user in item.Credentials.GetAllUserNames())
+            foreach (string user in item.Credentials.GetAllUserNames())
             {
                 string sql3 = $"EXEC sp_change_users_login 'Auto_Fix', '{user}';";
                 await _databaseServer.Container.ExecScriptAsync(sql3, MsSqlBuilder.SaCredentials);
             }
-            await container.DisposeAsync();
-        }
+        });
+
+        await Task.WhenAll(tasks);
     }
+
     private static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);
 }
 public record EventReceiverArgs(StarApplication PublisherApplication, string ImageName, string NameSeedPrefix, string ConnectionStringConfigurationName, DatabaseContext? DatabaseContext, Action<EventReceiverContainer>? InitializationAction);

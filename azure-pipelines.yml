@@ -29,20 +29,22 @@ resources:
   repositories:
   - repository: Templates
     type: git
-    name: crossDomainTest
-    ref: RC
-  # - repository: PipeLineTemplates
-  #   type: git
-  #   name: pipelineTemplate
-  #   ref: main    
+    name: pipelineTemplate
+    ref: adhb-add-solution    
 
 stages:
-- template: Pipeline/Stages/BuildTest.yml@Templates
-  parameters:
-    Project: crossDomainTest
-    BuildCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
-    IgnoreIntegrationTestFail: false
-    ContainerRegistry: 'starplatform ACR'
-    SnykOrganization: starplatform
-    SnykAllowIssues: false
-    ProjectSLNFilePath: Source/Star.CrossDomainTest.sln
+- stage: BuildAndTest
+  displayName: Build, Test and Create Artifact
+  jobs:
+  - template: Jobs/Dotnet/BuildAndTest.yml@Templates
+    parameters:
+      Project: crossDomainTest
+      BuildSolutionPath: Source/Star.CrossDomainTest.sln
+      IgnoreIntegrationTestFail: false
+      SnykOrganization: starplatform
+      SnykAllowIssues: false
+      ProjectFilePath: Source/Star.CrossDomainTest.sln
+      SonarProjectKey: 'starplatform_crossdomaintest'
+      SonarProjectName: 'crossDomainTest'
+      DotnetSDKContainerVersion: "7.0"
+      ContainerRegistry: 'starplatform ACR'

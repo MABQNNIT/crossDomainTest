@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 
@@ -50,8 +51,8 @@ public class TaxonomyTest
             .WithRabbitMq()
             //.WithAuthAccess()
             //.WithIdentityServer()
+            //.WithApiGateway()
             .WithTaxonomyWebApi()
-            .WithApiGateway()
             //.WithTaxonomyAdmin()
             .Build();
 
@@ -59,6 +60,9 @@ public class TaxonomyTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
+            var v = await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines();
+            var v2 = await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines(LogLevel.Debug);
+            var v3 = await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines(LogLevel.Information, LogLevel.Debug);
             //var result = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupations());
         }
     }

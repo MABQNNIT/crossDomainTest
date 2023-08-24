@@ -139,9 +139,9 @@ public class TestPersonBuilder
     }
 
     [Description("CV")]
-    public TestPersonBuilder WithCv()
+    public TestPersonBuilder WithCv(Action<IJobSearchCvCreator> creatorAction = null)
     {
-        _jobSearchTestPersonCreator.WithCv(x => x.WithEverydayLifeInfo());
+        _jobSearchTestPersonCreator.WithCv(creatorAction);
         return this;
     }
 

@@ -1,8 +1,8 @@
 ﻿namespace Star.CrossDomainTest.WebApp.BusinessLogic
 {
-    public class ParameterValue
+    public class ParameterNameAndValue
     {
-        public ParameterValue(string name, string? value)
+        public ParameterNameAndValue(string name, string? value)
         {
             Name = name;
             Value = value;

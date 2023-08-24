@@ -16,8 +16,24 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
 
                 string comment = ResolveComment(method);
 
-                yield return new Method(method.Name, method.ToString()!, comment, parameters);
+                IEnumerable<Method> subMethods = GetSubMethods(method);
+
+                yield return new Method(method.Name, method.ToString()!, comment, parameters, subMethods);
             }
+        }
+
+        private static IEnumerable<Method> GetSubMethods(MethodInfo method)
+        {
+            var parameters = method.GetParameters();
+            foreach (var parameter in parameters)
+            {
+                if (parameter.ParameterType.IsGenericType && parameter.ParameterType.GetGenericTypeDefinition() == typeof(Action<>))
+                {
+                    return Extract(parameter.ParameterType.GetGenericArguments().Single());
+                }
+            }
+
+            return Enumerable.Empty<Method>();
         }
 
         private static string ResolveComment(MethodInfo method)

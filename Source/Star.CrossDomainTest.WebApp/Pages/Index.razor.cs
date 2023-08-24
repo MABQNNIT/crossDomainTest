@@ -23,11 +23,14 @@ namespace Star.CrossDomainTest.WebApp.Pages
         [Inject]
         public IJSRuntime? JavaScriptExecutor { get; set; }
 
+        [Inject]
+        public IPersonaProvider? PersonaProvider { get; set; }
+
         protected override void OnInitialized()
         {
-            _methods = DataProvider.GetMethodDefinitions().OrderBy(x => x.Name).ToList();
+            _methods = MethodDefinitionProvider.GetMethodDefinitions().OrderBy(x => x.Name).ToList();
             _methods.Insert(0, GetDefaultMethodDefinition());
-            _personas = DataProvider.GetPersonas().ToList();
+            _personas = PersonaProvider.GetPersonas().ToList();
         }
 
         protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -37,7 +40,6 @@ namespace Star.CrossDomainTest.WebApp.Pages
                 await Task.Run(EnvironmentLoader.Load);
                 var environment = EnvironmentLoader.GetEnvironment();
                 _webApiEndpoints = environment.GetWebApiEndpoints().ToList();
-
                 _loading = false;
 
                 StateHasChanged();
@@ -49,7 +51,7 @@ namespace Star.CrossDomainTest.WebApp.Pages
             try
             {
                 // Tasken kan ikke awaites direkte, da det giver deadlocks
-                TestPerson testPerson = await Task.Run(() => DataProvider.Build(_actions.ToArray()));
+                TestPerson testPerson = await Task.Run(() => PersonBuilder.Build(_actions.ToArray()));
 
                 _history.Add(BuildPersona(_actions, testPerson.CivilRegistrationIdentifier));
                 _actions.Clear();
@@ -66,6 +68,17 @@ namespace Star.CrossDomainTest.WebApp.Pages
             StateHasChanged();
         }
 
+        private Guid? _parentActionId = null;
+
+        private void ShowModal2(Guid parentActionId)
+        {
+            _methods = _methods.Single(m => m.Name == "WithCv").SubMethods.ToList();
+            _methods.Insert(0, GetDefaultMethodDefinition());
+
+            _parentActionId = parentActionId;
+            StateHasChanged();
+        }
+
         private void RemoveAction(string methodId)
         {
             _actions.RemoveAll(x => x.Method.MethodId == methodId);
@@ -78,7 +91,19 @@ namespace Star.CrossDomainTest.WebApp.Pages
 
         private async Task OnAddActionDialogSubmitted()
         {
-            _actions.Add(new BuilderActionModel { Id = Guid.NewGuid(), Method = _currentModel });
+            var parentActionId = _parentActionId;
+            if (_parentActionId.HasValue)
+            {
+                _actions.Single(x => x.Id == _parentActionId.Value).SubActions.Add(new BuilderActionModel { Id = Guid.NewGuid(), Method = _currentModel });
+                _parentActionId = null;
+
+                OnInitialized();
+            }
+            else
+            {
+                _actions.Add(new BuilderActionModel { Id = Guid.NewGuid(), Method = _currentModel });
+            }
+
             await JavaScriptExecutor!.InvokeVoidAsync("resetActionPickerDropdown");
             _currentModel = GetNullMethod();
         }
@@ -202,7 +227,8 @@ namespace Star.CrossDomainTest.WebApp.Pages
                 FullName = "Choose an action",
                 Name = "Choose an action",
                 Parameters = Enumerable.Empty<ParameterDefinitionModel>(),
-                Description = null
+                Description = null,
+                SubMethods = Enumerable.Empty<MethodDefinitionModel>()
             };
         }
     }

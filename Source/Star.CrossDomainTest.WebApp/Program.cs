@@ -1,3 +1,5 @@
+using Star.CrossDomainTest.WebApp.BusinessLogic;
+
 namespace Star.CrossDomainTest.WebApp
 {
     public class Program
@@ -9,6 +11,7 @@ namespace Star.CrossDomainTest.WebApp
             // Add services to the container.
             builder.Services.AddRazorPages();
             builder.Services.AddServerSideBlazor();
+            builder.Services.AddTransient<IPersonaProvider, PersonaProvider>();
 
             var app = builder.Build();
 

@@ -1,4 +1,5 @@
-﻿using DotNet.Testcontainers.Networks;
+﻿using DotNet.Testcontainers;
+using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
@@ -17,7 +18,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
     public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null);
-    public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null, null, null, null);
+    public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null, null, null, null, null);
     public BorgerkommunikationEnvironment Borgerkommunikation { get; private set; } = new("latest-stable", null, null, null, null, null);
     public VisiteringOgStatusEnvironment VisiteringOgStatus { get; private set; } = new("latest-stable", null, null, null, null, null);
     public KontaktforloebEnvironment Kontaktforloeb { get; private set; } = new("latest-stable", null, null, null, null, null);
@@ -69,6 +70,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         _sslTrustStore = new VolumeBuilder()
             .WithName(_randomSeed + "cross-domain-test-ssl-trust-store")
             .Build();
+
+        StarLogger.Instance.MinLogLevel = LogLevel.Warning;
+        TestcontainersSettings.Logger = StarLogger.Instance;
 
         WithInit();
 
@@ -364,7 +368,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/eksternkommunikation-db:47", databaseName, "Eksternkommunikation.mdf", "Eksternkommunikation_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/eksternkommunikation-db:{EksternKommunikation.ImageVersion}", databaseName, "Eksternkommunikation.mdf", "Eksternkommunikation_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -396,6 +400,33 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
         return this;
     }
+
+    public IContainerEnvironmentBuilderStep WithEksternkommunikationQueuedMessageDispatchService()
+    {
+        var container = new ContainerBuilder()
+            .WithImage($"starplatform.azurecr.io/eksternkommunikation-queued-message-dispatch-service:{EksternKommunikation.ImageVersion}")
+            .WithName(GetNameSeed("eksternkommunikation-queued-message-dispatch-service.star.localhost"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .WithEnvironment("AppSettings__CallerIdentifier", "CVR:55568510-FID:9200000000964")
+            .WithEnvironment("AppSettings__EnvironmentName", "CROSSDOMAINTEST")
+            .WithEnvironment("AppSettings__MinimumDurationBetweenBackgroundTaskRunsInSeconds", "10")
+            .WithEnvironment("AppSettings__MinimumDurationBetweenMessageDistributionRetriesInSeconds", "10")
+            .WithEnvironment("ConnectionStrings__UserConnectionString", EksternKommunikation.Database!.GetConnectionString(IsLocalHost))
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => EksternKommunikation.Database)
+            //.WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            .Build();
+        _containers.Add(container);
+
+        EksternKommunikation = EksternKommunikation with
+        {
+            QueuedMessageDispatchService = container
+        };
+
+        return this;
+    }
+
 
     public IContainerEnvironmentBuilderStep WithEksternkommunikationEventReceiver(params StarApplication[] publisherApplications)
     {
@@ -1346,7 +1377,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         _sslTrustStoreCreated = true;
 
         //Set a breakpoint here to get a complete manual docker pull statement list.
-        string fullDockerPullDebugString = string.Join(Environment.NewLine, _containers.Select(x => "docker pull " + x.Image.FullName));
+        string fullDockerPullDebugString = string.Join(Environment.NewLine, _containers.Select(x => "docker pull " + x.Image.FullName).Distinct());
 
         await StartDatabaseServer(_dataFilesList);
 
@@ -1384,10 +1415,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     {
         await _databaseServer.Container.StartAsync();
 
-        foreach (DatabaseFiles item in dataFilesList.AsParallel())
+        IEnumerable<Task> tasks = dataFilesList.Select(async item =>
         {
             string name = GetNameSeed($"{item.DatabaseName}_dbfiles");
-            var container = new ContainerBuilder()
+            await using var container = new ContainerBuilder()
                 .WithName(name)
                 .WithImage(item.ImageName)
                 .WithCleanUp(DoCleanUp)
@@ -1395,7 +1426,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
             await container.StartAsync();
 
-            var files = new[] { item.DataFile, item.LogFile };
+            string[] files = { item.DataFile, item.LogFile };
 
             //Copy database files from source container to real sql server
             foreach (var file in files)
@@ -1404,22 +1435,24 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
                 string destinationDataFilePath = $"/var/opt/mssql/data/{file}";
                 await _databaseServer.Container.CopyFileAsync(destinationDataFilePath, sourceFileBytes);
             }
-            var addLoginScriptBytes = await container.ReadFileAsync($"/app/AddLogins.sql");
+            byte[]? addLoginScriptBytes = await container.ReadFileAsync($"/app/AddLogins.sql");
 
             string sql = item.GetCreateDatabaseScript(files[0], files[1]);
-
             await _databaseServer.Container.ExecScriptAsync(sql, MsSqlBuilder.SaCredentials);
-            var sql2 = Encoding.Default.GetString(addLoginScriptBytes);
+
+            string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
             await _databaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
 
-            foreach (var user in item.Credentials.GetAllUserNames())
+            foreach (string user in item.Credentials.GetAllUserNames())
             {
                 string sql3 = $"EXEC sp_change_users_login 'Auto_Fix', '{user}';";
                 await _databaseServer.Container.ExecScriptAsync(sql3, MsSqlBuilder.SaCredentials);
             }
-            await container.DisposeAsync();
-        }
+        });
+
+        await Task.WhenAll(tasks);
     }
+
     private static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);
 }
 public record EventReceiverArgs(StarApplication PublisherApplication, string ImageName, string NameSeedPrefix, string ConnectionStringConfigurationName, DatabaseContext? DatabaseContext, Action<EventReceiverContainer>? InitializationAction);

@@ -18,6 +18,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             JobAdApprovalFurtherProcessingTemplate = new JobAdApprovalFurtherProcessingTemplateFacades(testPerson, securityContext, serviceProvider);
             JobAdApprovalIllegalWord = new JobAdApprovalIllegalWordFacades(testPerson, securityContext, serviceProvider);
             JobAdApprovalJobPosting = new JobAdApprovalJobPostingFacades(testPerson, securityContext, serviceProvider);
+            JobAdBatch = new JobAdBatchFacades(testPerson, securityContext, serviceProvider);
+            JobAdBatchjob = new JobAdBatchjobFacades(testPerson, securityContext, serviceProvider);
             Jobannonce = new JobannonceFacades(testPerson, securityContext, serviceProvider);
             Jobordre = new JobordreFacades(testPerson, securityContext, serviceProvider);
             PersonStatus = new PersonStatusFacades(testPerson, securityContext, serviceProvider);
@@ -32,6 +34,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         public JobAdApprovalFurtherProcessingTemplateFacades JobAdApprovalFurtherProcessingTemplate { get; }
         public JobAdApprovalIllegalWordFacades JobAdApprovalIllegalWord { get; }
         public JobAdApprovalJobPostingFacades JobAdApprovalJobPosting { get; }
+        public JobAdBatchFacades JobAdBatch { get; }
+        public JobAdBatchjobFacades JobAdBatchjob { get; }
         public JobannonceFacades Jobannonce { get; }
         public JobordreFacades Jobordre { get; }
         public PersonStatusFacades PersonStatus { get; }

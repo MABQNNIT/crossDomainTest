@@ -17,18 +17,18 @@
     <ProjectReference Include="..\Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Star.Foundation.Framework" Version="2023.3.0.95" />
-    <PackageReference Include="Star.Foundation.Security" Version="2023.3.0.95" />
-    <PackageReference Include="Star.Foundation.DataAccess" Version="2023.3.0.95" />
-    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2023.3.0.95" />
-    <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2023.3.0.62" />
-    <PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2023.3.0.16" />
+    <PackageReference Include="Star.Foundation.Framework" Version="2023.4.0.10" />
+    <PackageReference Include="Star.Foundation.Security" Version="2023.4.0.10" />
+    <PackageReference Include="Star.Foundation.DataAccess" Version="2023.4.0.10" />
+    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2023.4.0.10" />
+    <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2023.4.0.8" />
+    <PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2023.4.0.6" />
     <PackageReference Include="System.ServiceModel.Duplex" Version="4.10.2" />
     <PackageReference Include="System.ServiceModel.Federation" Version="4.10.2" />
     <PackageReference Include="System.ServiceModel.Http" Version="4.10.2" />
     <PackageReference Include="System.ServiceModel.NetTcp" Version="4.10.2" />
     <PackageReference Include="System.ServiceModel.Security" Version="4.10.2" />
-    <PackageReference Include="Star.JobSearch.ClientApi" Version="2023.3.0.62" />
+    <PackageReference Include="Star.JobSearch.ClientApi" Version="2023.4.0.8" />
     <PackageReference Include="TestContainers" Version="3.3.0" />
   </ItemGroup>
   <ItemGroup>

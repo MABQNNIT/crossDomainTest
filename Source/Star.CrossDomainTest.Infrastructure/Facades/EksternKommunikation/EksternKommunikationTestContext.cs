@@ -1,5 +1,4 @@
-﻿using DotNet.Testcontainers.Containers;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.Framework.CodeListEnums;
 

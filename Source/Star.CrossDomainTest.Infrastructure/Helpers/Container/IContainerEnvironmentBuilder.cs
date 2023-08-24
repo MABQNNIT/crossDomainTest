@@ -5,29 +5,29 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public interface IContainerEnvironmentBuilder
 {
-    public IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; }
-    public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; }
-    public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; }
+    IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; }
+    DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; }
+    DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; }
     DockerMockedServer<JobnetMockServerEndpoint>? Jobnet { get; }
-    public DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; }
-    public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; }
-    public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; }
-    public JobSearchEnvironment JobSearch { get; }
-    public TaxonomyEnvironment Taxonomy { get; }
-    public EksterneDataEnvironment EksterneData { get; }
-    public EksternKommunikationEnvironment EksternKommunikation { get; }
-    public BorgerkommunikationEnvironment Borgerkommunikation { get; }
-    public VisiteringOgStatusEnvironment VisiteringOgStatus { get; }
-    public KontaktforloebEnvironment Kontaktforloeb { get; }
-    public BorgerindsatsEnvironment Borgerindsats { get; }
-    public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; }
-    public MatchEnvironment Match { get; }
-    public YdelsesudstillingEnvironment Ydelsesudstilling { get; }
-    public WebApiContainer? Lss { get; }
-    public WebApiContainer? ApiGateway { get; }
-    public IContainer? RabbitMqContainer { get; }
-    public DatabaseContext? ProfileDataDb { get; }
-    public DatabaseContext? BrokerServicesDb { get; }
+    DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; }
+    DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; }
+    DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; }
+    JobSearchEnvironment JobSearch { get; }
+    TaxonomyEnvironment Taxonomy { get; }
+    EksterneDataEnvironment EksterneData { get; }
+    EksternKommunikationEnvironment EksternKommunikation { get; }
+    BorgerkommunikationEnvironment Borgerkommunikation { get; }
+    VisiteringOgStatusEnvironment VisiteringOgStatus { get; }
+    KontaktforloebEnvironment Kontaktforloeb { get; }
+    BorgerindsatsEnvironment Borgerindsats { get; }
+    VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; }
+    MatchEnvironment Match { get; }
+    YdelsesudstillingEnvironment Ydelsesudstilling { get; }
+    WebApiContainer? Lss { get; }
+    WebApiContainer? ApiGateway { get; }
+    IContainer? RabbitMqContainer { get; }
+    DatabaseContext? ProfileDataDb { get; }
+    DatabaseContext? BrokerServicesDb { get; }
     IReadOnlyCollection<IContainer> Containers { get; }
     Task StartAsync();
     string GetNameSeed(string containerName);

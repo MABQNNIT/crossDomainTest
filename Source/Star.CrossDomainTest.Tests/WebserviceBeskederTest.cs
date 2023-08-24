@@ -37,7 +37,6 @@ internal class WebserviceBeskederTest
                 x.Requests.Count.Should().Be(1);
                 x.Requests.Single().WasMatched.Should().BeTrue();
                 x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
-                //x.Requests.Single().Request.Url..Method.Should().Be(HttpMethod.Post.ToString());
             });
         }
     }
@@ -61,10 +60,10 @@ internal class WebserviceBeskederTest
             var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName);
             Guid systemIdentifier = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
 
-            var createRequest2 = new CreateTilladtAbonnementRequestDto((int)entityType, OrganisationTypeCodeList.JobCenter);
+            var createRequest2 = new CreateTilladtAbonnementRequestDto(entityType, OrganisationTypeCodeList.JobCenter);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtAbonnement(createRequest2));
 
-            var createRequest3 = new CreateTilladtSystemAbonnementRequestDto((int)entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, systemIdentifier);
+            var createRequest3 = new CreateTilladtSystemAbonnementRequestDto(entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, systemIdentifier);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequest3));
 
             List<CreateAbonnementDto> subscriptions = new List<CreateAbonnementDto>
@@ -176,16 +175,16 @@ internal class WebserviceBeskederTest
             var createRequestSystem1 = new CreateAbonnerendeSystemRequestDto(baseUrl1, clientSystem, systemName1);
             Guid systemIdentifier1 = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequestSystem1));
 
-            var createRequestTilladtAbonnement0 = new CreateTilladtAbonnementRequestDto((int)entityType0, OrganisationTypeCodeList.JobCenter);
+            var createRequestTilladtAbonnement0 = new CreateTilladtAbonnementRequestDto(entityType0, OrganisationTypeCodeList.JobCenter);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtAbonnement(createRequestTilladtAbonnement0));
 
-            var createRequestTilladtAbonnement1 = new CreateTilladtAbonnementRequestDto((int)entityType1, OrganisationTypeCodeList.JobCenter);
+            var createRequestTilladtAbonnement1 = new CreateTilladtAbonnementRequestDto(entityType1, OrganisationTypeCodeList.JobCenter);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtAbonnement(createRequestTilladtAbonnement1));
 
-            var createRequestTilladtSystemAbonnement0 = new CreateTilladtSystemAbonnementRequestDto((int)entityType0, jobcenterId, OrganisationTypeCodeList.JobCenter, systemIdentifier0);
+            var createRequestTilladtSystemAbonnement0 = new CreateTilladtSystemAbonnementRequestDto(entityType0, jobcenterId, OrganisationTypeCodeList.JobCenter, systemIdentifier0);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequestTilladtSystemAbonnement0));
 
-            var createRequestTilladtSystemAbonnement1 = new CreateTilladtSystemAbonnementRequestDto((int)entityType1, jobcenterId, OrganisationTypeCodeList.JobCenter, systemIdentifier1);
+            var createRequestTilladtSystemAbonnement1 = new CreateTilladtSystemAbonnementRequestDto(entityType1, jobcenterId, OrganisationTypeCodeList.JobCenter, systemIdentifier1);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequestTilladtSystemAbonnement1));
 
             List<CreateAbonnementDto> subscriptions0 = new List<CreateAbonnementDto>
@@ -271,6 +270,7 @@ internal class WebserviceBeskederTest
             .WithEksternkommunikationDb()
             .WithEksternkommunikationFromFoundationEventReceiver()
             .WithEksternkommunikationWebApi()
+            .WithEksternkommunikationQueuedMessageDispatchService()
             .WithMockServerWebHook("Success")
             .Build();
     }
@@ -284,7 +284,8 @@ internal class WebserviceBeskederTest
             .WithVisiteringOgStatusWebApi()
             .WithEksternkommunikationDb()
             .WithEksternkommunikationFromFoundationEventReceiver()
-            .WithEksternkommunikationWebApi();
+            .WithEksternkommunikationWebApi()
+            .WithEksternkommunikationQueuedMessageDispatchService();
     }
 
     // For now this is just a minimal representation of a WSM, only including

@@ -3,38 +3,37 @@
 using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.Foundation.Framework.Security;
-using Star.EksternKommunikation.ClientApi.Shared;
-using Star.EksternKommunikation.ClientApi.V1.Webhook;
+using Star.VirksomhedsIndsats.ClientApi.Shared;
+using Star.VirksomhedsIndsats.ClientApi.V1.JobAdBatchjob;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.CodeDom.Compiler;
 
-namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
+namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public partial class WebhookV1Facade : ServiceFacadeBase<WebhookClient>
+    public partial class JobAdBatchjobV1Facade : ServiceFacadeBase<JobAdBatchjobClient>
     {
-        private readonly IEksternKommunikationDefaultDataProvider _defaultDataProvider;
-        private readonly IEksternKommunikationEndpointProvider _endpointProvider;
+        private readonly IVirksomhedsIndsatsDefaultDataProvider _defaultDataProvider;
+        private readonly IVirksomhedsIndsatsEndpointProvider _endpointProvider;
 
-        public WebhookV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        public JobAdBatchjobV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
         {
-            _defaultDataProvider = serviceProvider.GetRequiredService<IEksternKommunikationDefaultDataProvider>();
-            _endpointProvider = serviceProvider.GetRequiredService<IEksternKommunikationEndpointProvider>();
+            _defaultDataProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsDefaultDataProvider>();
+            _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task Receive(string body)
+        public async Task<GetJobAdsReadyToArchiveResponseDto> GetJobAdsReadyToArchive(int? daysToKeepJobAds)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.ReceiveAsync(activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.GetJobAdsReadyToArchiveAsync(daysToKeepJobAds, activeOrganisation, requestUserMetadata));
         }
 
-        protected override WebhookClient GetServiceClient(HttpClient httpClient) => new WebhookClient(httpClient);
+        protected override JobAdBatchjobClient GetServiceClient(HttpClient httpClient) => new JobAdBatchjobClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
 

@@ -1,5 +1,4 @@
 ﻿using Star.Foundation.CrossDomainTestFramework;
-using System;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers
 {

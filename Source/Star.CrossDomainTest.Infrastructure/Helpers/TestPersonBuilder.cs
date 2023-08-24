@@ -139,7 +139,7 @@ public class TestPersonBuilder
     }
 
     [Description("CV")]
-    public TestPersonBuilder WithCv(Action<IJobSearchCvCreator> creatorAction = null)
+    public TestPersonBuilder WithCv(Action<IJobSearchCvCreator> creatorAction)
     {
         _jobSearchTestPersonCreator.WithCv(creatorAction);
         return this;
@@ -184,21 +184,26 @@ public class TestPersonBuilder
             .Build();
 
         IBuilderInput input = new BuilderInput(cpr);
-        await _jobSearchTestPersonCreator.Create(input, securityContext);
-        await _eksternKommunikationTestPersonCreator.Create(input, securityContext);
-        await _borgerKommunikationTestPersonCreator.Create(input, securityContext);
-        await _visiteringOgStatusTestPersonCreator.Create(input, securityContext);
-        await _kontaktforloebTestPersonCreator.Create(input, securityContext);
-        //await _borgerindsatsTestPersonCreator.Create(input, securityContext);
-        //await _virksomhedsIndsatsTestPersonCreator.Create(input, securityContext);
-        //await _matchTestPersonCreator.Create(input, securityContext);
-        //await _ydelsesudstillingTestPersonCreator.Create(input, securityContext);
-        await _brokerServicesTestPersonCreator.Create(input, securityContext);
+        Task jobSearchTask = _jobSearchTestPersonCreator.Create(input, securityContext);
+        Task eksternKommunikationTask = _eksternKommunikationTestPersonCreator.Create(input, securityContext);
+        Task borgerKommunikationTask = _borgerKommunikationTestPersonCreator.Create(input, securityContext);
+        Task visiteringOgStatusTask = _visiteringOgStatusTestPersonCreator.Create(input, securityContext);
+        Task kontaktforloebTask = _kontaktforloebTestPersonCreator.Create(input, securityContext);
+        Task borgerindsatsTask = _borgerindsatsTestPersonCreator.Create(input, securityContext);
+        Task virksomhedsIndsatsTask = _virksomhedsIndsatsTestPersonCreator.Create(input, securityContext);
+        Task matchTask = _matchTestPersonCreator.Create(input, securityContext);
+        Task ydelsesudstillingTask = _ydelsesudstillingTestPersonCreator.Create(input, securityContext);
+        Task brokerServicesTask = _brokerServicesTestPersonCreator.Create(input, securityContext);
+
+        Task[] tasks = { jobSearchTask, eksternKommunikationTask, borgerKommunikationTask, visiteringOgStatusTask, kontaktforloebTask, borgerindsatsTask, virksomhedsIndsatsTask, matchTask, ydelsesudstillingTask, brokerServicesTask };
+
+        await Task.WhenAll(tasks);
 
         foreach (var action in _actions)
         {
             action();
         }
+
 
         return new TestPerson(cpr, _jobCenterCode, _unemploymentFundCode);
     }

@@ -8,6 +8,7 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithJobSearchEventReceiver(params StarApplication[] publisherApplications);
     IContainerEnvironmentBuilderStep WithEksternkommunikationDb();
     IContainerEnvironmentBuilderStep WithEksternkommunikationWebApi();
+    IContainerEnvironmentBuilderStep WithEksternkommunikationQueuedMessageDispatchService();
     IContainerEnvironmentBuilderStep WithEksternkommunikationEventReceiver(params StarApplication[] publisherApplications);
     IContainerEnvironmentBuilderStep WithEksternkommunikationFromFoundationEventReceiver();
     IContainerEnvironmentBuilderStep WithBorgerkommunikationDb();

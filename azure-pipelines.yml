@@ -15,8 +15,7 @@ schedules:
   displayName: Auto scheduled build
   branches:
     include:
-    - main
-    - RC
+    - 2023-4/master
   always: true # run always as there might have been updates to latest docker images which are pulled at runtime
 
 variables:

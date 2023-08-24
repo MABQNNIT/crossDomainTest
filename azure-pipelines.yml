@@ -29,7 +29,7 @@ resources:
   - repository: Templates
     type: git
     name: pipelineTemplates
-    ref: adhb-add-solution    
+    #ref: adhb-add-solution    
 
 stages:
 - stage: BuildAndTest

@@ -35,7 +35,7 @@ stages:
 - stage: BuildAndTest
   displayName: Build, Test and Create Artifact
   jobs:
-  - template: Jobs/Dotnet/BuildandTest.yml@Templates
+  - template: Jobs/Dotnet/BuildAndTest.yml@Templates
     parameters:
       Project: crossDomainTest
       BuildSolutionPath: Source/Star.CrossDomainTest.sln

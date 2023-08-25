@@ -90,10 +90,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             return;
         }
 
-        foreach (IContainer container in _containers)
-        {
-            await container.DisposeAsync();
-        }
+        var tasks = _containers.Select(container => container.DisposeAsync().AsTask()).ToArray();
+        await Task.WhenAll(tasks);
 
         if (_networkCreated)
         {

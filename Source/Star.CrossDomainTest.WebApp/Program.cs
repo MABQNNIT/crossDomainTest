@@ -12,6 +12,8 @@ public class Program
         builder.Services.AddRazorPages();
         builder.Services.AddServerSideBlazor();
         builder.Services.AddTransient<IPersonaProvider, PersonaProvider>();
+        builder.Services.AddTransient<IBuilderInvoker, BuilderInvoker>();
+        builder.Services.AddTransient<IPersonBuilder, PersonBuilder>();
 
         var app = builder.Build();
 

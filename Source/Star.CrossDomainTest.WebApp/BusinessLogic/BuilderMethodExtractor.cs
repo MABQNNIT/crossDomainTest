@@ -1,11 +1,12 @@
 ﻿using System.ComponentModel;
 using System.Reflection;
+using Star.CrossDomainTest.WebApp.DomainModel;
 
 namespace Star.CrossDomainTest.WebApp.BusinessLogic
 {
-    public static class BuilderMethodExtractor
+    internal static class BuilderMethodExtractor
     {
-        public static IEnumerable<Method> Extract(Type builderType)
+        public static IEnumerable<BuilderMethod> Extract(Type builderType)
         {
             MethodInfo[] methods = GetMethods(builderType);
 
@@ -16,13 +17,13 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
 
                 string comment = ResolveComment(method);
 
-                IEnumerable<Method> subMethods = GetSubMethods(method);
+                IEnumerable<BuilderMethod> subMethods = GetSubMethods(method);
 
-                yield return new Method(method.Name, method.ToString()!, comment, parameters, subMethods);
+                yield return new BuilderMethod(method.Name, method.ToString()!, comment, parameters, subMethods);
             }
         }
 
-        private static IEnumerable<Method> GetSubMethods(MethodInfo method)
+        private static IEnumerable<BuilderMethod> GetSubMethods(MethodInfo method)
         {
             var parameters = method.GetParameters();
             foreach (var parameter in parameters)
@@ -33,7 +34,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                 }
             }
 
-            return Enumerable.Empty<Method>();
+            return Enumerable.Empty<BuilderMethod>();
         }
 
         private static string ResolveComment(MethodInfo method)

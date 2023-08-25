@@ -4,15 +4,20 @@ using Star.CrossDomainTest.WebApp.DomainModel;
 
 namespace Star.CrossDomainTest.WebApp.BusinessLogic
 {
-    public static class PersonBuilder
+    public class PersonBuilder : IPersonBuilder
     {
+        private readonly IBuilderInvoker _builderInvoker;
 
-        public static async Task<TestPerson> Build(IEnumerable<BuilderActionModel> actions)
+        public PersonBuilder(IBuilderInvoker builderInvoker)
+        {
+            _builderInvoker = builderInvoker;
+        }
+        public async Task<TestPerson> Build(IEnumerable<BuilderActionModel> actions)
         {
             IContainerEnvironmentBuilder environment = EnvironmentLoader.GetEnvironment();
             IEnumerable<MethodCall> methodCalls = Map(actions);
 
-            return await new BuilderInvoker().Invoke(methodCalls, environment);
+            return await _builderInvoker.Invoke(methodCalls, environment);
         }
 
         private static IEnumerable<MethodCall> Map(IEnumerable<BuilderActionModel> actions)

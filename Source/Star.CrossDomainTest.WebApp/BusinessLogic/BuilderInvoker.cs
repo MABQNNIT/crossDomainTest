@@ -1,12 +1,13 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.WebApp.DomainModel;
+using Star.CrossDomainTest.WebApp.Helpers;
 using System.ComponentModel;
 using System.Reflection;
 
 namespace Star.CrossDomainTest.WebApp.BusinessLogic
 {
-    public class BuilderInvoker
+    public class BuilderInvoker : IBuilderInvoker
     {
         public async Task<TestPerson> Invoke(IEnumerable<MethodCall> methodsCalls, IContainerEnvironmentBuilder environment)
         {

@@ -4,6 +4,7 @@ using Microsoft.JSInterop;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.WebApp.BusinessLogic;
 using Star.CrossDomainTest.WebApp.DomainModel;
+using Star.CrossDomainTest.WebApp.Helpers;
 using Star.Foundation.Framework.Utilities;
 using System.Text;
 using System.Text.Json;
@@ -12,13 +13,14 @@ namespace Star.CrossDomainTest.WebApp.Pages
 {
     public partial class Index : ComponentBase
     {
-        private List<MethodDefinitionModel> _methods = new();
-        private MethodModel _currentModel = GetNullMethod();
+        private List<MethodDefinitionModel> _methodDefinitions = new();
+        private MethodModel _currentMethod = GetNullMethod();
         private List<BuilderActionModel> _actions = new();
         private List<PersonaModel> _personas = new();
         private readonly List<PersonaModel> _history = new();
         private bool _loading = true;
         private List<WebApiEndpoint> _webApiEndpoints = new();
+        private Guid? _parentActionId = null;
 
         [Inject]
         public IJSRuntime? JavaScriptExecutor { get; set; }
@@ -26,10 +28,13 @@ namespace Star.CrossDomainTest.WebApp.Pages
         [Inject]
         public IPersonaProvider? PersonaProvider { get; set; }
 
+        [Inject]
+        public IPersonBuilder PersonBuilder { get; set; }
+
         protected override void OnInitialized()
         {
-            _methods = MethodDefinitionProvider.GetMethodDefinitions().OrderBy(x => x.Name).ToList();
-            _methods.Insert(0, GetDefaultMethodDefinition());
+            _methodDefinitions = MethodDefinitionProvider.GetMethodDefinitions().OrderBy(x => x.Name).ToList();
+            _methodDefinitions.Insert(0, GetDefaultMethodDefinition());
             _personas = PersonaProvider.GetPersonas().ToList();
         }
 
@@ -68,12 +73,11 @@ namespace Star.CrossDomainTest.WebApp.Pages
             StateHasChanged();
         }
 
-        private Guid? _parentActionId = null;
-
         private void ShowModal2(Guid parentActionId)
         {
-            _methods = _methods.Single(m => m.Name == "WithCv").SubMethods.ToList();
-            _methods.Insert(0, GetDefaultMethodDefinition());
+            //TODO: 
+            _methodDefinitions = _methodDefinitions.Single(m => m.Name == "WithCv").SubMethods.ToList();
+            _methodDefinitions.Insert(0, GetDefaultMethodDefinition());
 
             _parentActionId = parentActionId;
             StateHasChanged();
@@ -86,7 +90,7 @@ namespace Star.CrossDomainTest.WebApp.Pages
 
         private void SetCurrentAction(Guid actionId)
         {
-            _currentModel = _actions.Single(x => x.Id == actionId).Method;
+            _currentMethod = _actions.Single(x => x.Id == actionId).Method;
         }
 
         private async Task OnAddActionDialogSubmitted()
@@ -94,23 +98,23 @@ namespace Star.CrossDomainTest.WebApp.Pages
             var parentActionId = _parentActionId;
             if (_parentActionId.HasValue)
             {
-                _actions.Single(x => x.Id == _parentActionId.Value).SubActions.Add(new BuilderActionModel { Id = Guid.NewGuid(), Method = _currentModel });
+                _actions.Single(x => x.Id == _parentActionId.Value).SubActions.Add(new BuilderActionModel { Id = Guid.NewGuid(), Method = _currentMethod, AllowSubActions = false });
                 _parentActionId = null;
 
                 OnInitialized();
             }
             else
             {
-                _actions.Add(new BuilderActionModel { Id = Guid.NewGuid(), Method = _currentModel });
+                _actions.Add(new BuilderActionModel { Id = Guid.NewGuid(), Method = _currentMethod, AllowSubActions = _currentMethod.AllowSubMethods });
             }
 
             await JavaScriptExecutor!.InvokeVoidAsync("resetActionPickerDropdown");
-            _currentModel = GetNullMethod();
+            _currentMethod = GetNullMethod();
         }
 
         private Task OnEditActionDialogSubmitted()
         {
-            _currentModel = GetNullMethod();
+            _currentMethod = GetNullMethod();
             return Task.CompletedTask;
         }
 
@@ -169,9 +173,9 @@ namespace Star.CrossDomainTest.WebApp.Pages
 
         private void OnActionChanged(ChangeEventArgs eventArgs)
         {
-            var method = _methods.Single(x => x.Id == eventArgs.Value as string);
+            MethodDefinitionModel method = _methodDefinitions.Single(x => x.Id == eventArgs.Value as string);
 
-            _currentModel = MapMethodModel(method);
+            _currentMethod = MapMethodModel(method);
         }
 
         private void ApplyPersona(Guid personaId)
@@ -204,14 +208,33 @@ namespace Star.CrossDomainTest.WebApp.Pages
                 MethodId = method.Id,
                 MethodName = method.Name,
                 Description = method.Description,
+                AllowSubMethods = method.Parameters.Any(x => x.IsSubBuilderAction),
                 Arguments = method.Parameters.Select(x => new MethodArgumentModel
                 {
                     Name = x.Name,
                     Value = x.DefaultValue?.ToString(),
                     IsCodeList = x.IsCodeList,
-                    CodeListItems = x.CodeListItems
+                    CodeListItems = x.CodeListItems,
+                    Visible = !x.IsSubBuilderAction,
+                    InputType = ResolveInputType( x.ParameterType)
                 }).ToList(),
             };
+        }
+
+        private static string ResolveInputType(Type parameterType)
+        {
+            if(parameterType.In(typeof(DateTime), typeof(DateTime?)))
+            {
+                return "date";
+            }
+            else if(parameterType.In(typeof(int), typeof(int?), typeof(long), typeof(long?), typeof(float), typeof(float?), typeof(double), typeof(double?), typeof(decimal), typeof(decimal?)))
+            {
+                return "number";
+            }
+            else
+            {
+                return "text";
+            }
         }
 
         private static MethodModel GetNullMethod()

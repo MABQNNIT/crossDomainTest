@@ -1,6 +1,6 @@
 ﻿using System.Diagnostics;
 
-namespace Star.CrossDomainTest.WebApp.BusinessLogic
+namespace Star.CrossDomainTest.WebApp.DomainModel
 {
     [DebuggerDisplay("{Method}")]
     public class MethodCall

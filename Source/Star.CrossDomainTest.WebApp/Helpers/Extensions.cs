@@ -1,7 +1,8 @@
 ﻿using System.Security.Cryptography;
 using System.Text;
+using Star.CrossDomainTest.WebApp.DomainModel;
 
-namespace Star.CrossDomainTest.WebApp.DomainModel
+namespace Star.CrossDomainTest.WebApp.Helpers
 {
     public static class Extensions
     {

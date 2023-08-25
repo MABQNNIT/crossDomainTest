@@ -6,5 +6,6 @@
         public required string MethodName { get; set; }
         public required List<MethodArgumentModel> Arguments { get; set; } = new();
         public required string? Description { get; set; }
+        public bool AllowSubMethods { get; set; }
     }
 }

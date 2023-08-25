@@ -6,6 +6,7 @@
         public required string? Value { get; set; }
         public required bool IsCodeList { get; set; }
         public required IEnumerable<CodeListItem>? CodeListItems { get; set; }
-        public string InputType => "text";
+        public string InputType { get; set; }
+        public bool Visible { get; set; }
     }
 }

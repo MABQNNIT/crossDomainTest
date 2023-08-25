@@ -163,14 +163,14 @@ else
             </div>
             <div class="modal-body" style="border-bottom:1px solid #dee2e6">
                 <select class="form-control" name="action" id="drpAction" @onchange="OnActionChanged">
-                    @foreach (var method in _methods)
+                    @foreach (var method in _methodDefinitions)
                     {
                         <option value="@method.Id">@method.Name @method.Description</option>
                     }
                 </select>
             </div>
             <div class="modal-body">
-                <BuilderActionEditorForm FormElementId="addActionForm" Method="_currentModel" OnSubmit="OnAddActionDialogSubmitted" />
+                <BuilderActionEditorForm FormElementId="addActionForm" Method="_currentMethod" OnSubmit="OnAddActionDialogSubmitted" />
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
@@ -189,7 +189,7 @@ else
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
-                <BuilderActionEditorForm FormElementId="editActionForm" Method="_currentModel" OnSubmit="OnEditActionDialogSubmitted" />
+                <BuilderActionEditorForm FormElementId="editActionForm" Method="_currentMethod" OnSubmit="OnEditActionDialogSubmitted" />
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>

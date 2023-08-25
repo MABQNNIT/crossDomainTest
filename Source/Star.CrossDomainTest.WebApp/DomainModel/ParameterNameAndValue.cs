@@ -1,4 +1,4 @@
-﻿namespace Star.CrossDomainTest.WebApp.BusinessLogic
+﻿namespace Star.CrossDomainTest.WebApp.DomainModel
 {
     public class ParameterNameAndValue
     {

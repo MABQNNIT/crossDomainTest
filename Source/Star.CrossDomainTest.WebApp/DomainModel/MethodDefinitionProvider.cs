@@ -1,18 +1,19 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.WebApp.DomainModel;
+using Star.CrossDomainTest.WebApp.BusinessLogic;
+using Star.CrossDomainTest.WebApp.Helpers;
 
-namespace Star.CrossDomainTest.WebApp.BusinessLogic
+namespace Star.CrossDomainTest.WebApp.DomainModel
 {
     public static class MethodDefinitionProvider
     {
         public static IEnumerable<MethodDefinitionModel> GetMethodDefinitions()
         {
-            var methods = BuilderMethodExtractor.Extract(typeof(TestPersonBuilder));
+            IEnumerable<BuilderMethod> methods = BuilderMethodExtractor.Extract(typeof(TestPersonBuilder));
 
             return methods.Select(BuildMethodDefinition).ToList();
         }
 
-        private static MethodDefinitionModel BuildMethodDefinition(Method method)
+        private static MethodDefinitionModel BuildMethodDefinition(BuilderMethod method)
         {
             return new MethodDefinitionModel
             {
@@ -24,9 +25,10 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                 {
                     Name = p.Name,
                     DefaultValue = p.DefaultValue,
-                    ParameterType = p.ParameterType.FullName,
+                    ParameterType = p.ParameterType,
                     IsCodeList = p.ParameterType.IsEnum,
                     CodeListItems = p.ParameterType.GetCodeListItems().ToArray(),
+                    IsSubBuilderAction = p.ParameterType.IsGenericType && p.ParameterType.GetGenericTypeDefinition() == typeof(Action<>)
                 }).ToList(),
                 SubMethods = method.SubMethods.Select(BuildMethodDefinition).ToList()
             };

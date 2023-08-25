@@ -2,7 +2,7 @@
 @if (Method is not null)
 {
     <EditForm id="@FormElementId" Model="Method" OnSubmit="OnSubmit">
-    @foreach (var parameter in Method.Arguments)
+    @foreach (var parameter in Method.Arguments.Where(x => x.Visible))
     {
         <div class="row pb-2">
             <div class="col-md-3 text-md-end pt-1 ellipsis">

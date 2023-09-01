@@ -39,6 +39,7 @@ stages:
     parameters:
       Project: crossDomainTest
       BuildSolutionPath: Source/Star.CrossDomainTest.sln
+      IntTestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
       IgnoreIntegrationTestFail: false
       SnykOrganization: starplatform
       SnykAllowIssues: false

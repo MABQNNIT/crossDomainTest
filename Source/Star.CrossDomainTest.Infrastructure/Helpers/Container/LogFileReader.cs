@@ -28,15 +28,24 @@ internal class LogFileReader : ILogFileReader
         var logLines = content.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.RemoveEmptyEntries);
 
         var logEntries = from le in logLines
-                         let logEntry = JsonSerializer.Deserialize<LogEntry>(le)
-                         where levels.Length == 0 || levels.Contains(Enum.Parse<LogLevel>(logEntry.level))
+                         let logEntry = JsonSerializer.Deserialize<LogEntry>(le, GetOptions())
+                         where levels.Length == 0 || levels.Contains(Enum.Parse<LogLevel>(logEntry.Level))
                          select le;
 
         return logEntries;
     }
 
-    internal class LogEntry
+    public async Task<IEnumerable<T>> ReadLogLines<T>(params LogLevel[] levels)
     {
-        public string level { get; set; }
+        var lines = await ReadLogLines(levels);
+        return lines.Select(x=> JsonSerializer.Deserialize<T>(x, GetOptions()))!;
+    }
+
+    private static JsonSerializerOptions GetOptions()
+    {
+        return new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        };
     }
 }

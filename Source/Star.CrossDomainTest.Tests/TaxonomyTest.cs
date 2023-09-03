@@ -11,7 +11,7 @@ public class TaxonomyTest
     [Ignore("Denne test er afventer at Taxonomy kommer ind i rammeværket - herefter bør den navngives korrekt")]
     public async Task TaxonomyAdvanced()
     {
-        IContainerEnvironmentBuilder environment = CreateFullEnvironment();
+        IContainerEnvironmentBuilder environment = CreateEnvironment();
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment);
 
@@ -60,14 +60,14 @@ public class TaxonomyTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            var v = await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines();
-            var v2 = await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines(LogLevel.Debug);
-            var v3 = await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines(LogLevel.Information, LogLevel.Debug);
             //var result = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupations());
+            var v = await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<LogEntry>();
+            var v2 = await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines(LogLevel.Debug);
+            var v3 = await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<LogEntry>(LogLevel.Information, LogLevel.Debug);
         }
     }
 
-    public static IContainerEnvironmentBuilder CreateFullEnvironment()
+    public static IContainerEnvironmentBuilder CreateEnvironment()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithProfileData()

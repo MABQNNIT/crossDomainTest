@@ -3,7 +3,7 @@ using Star.Borgerkommunikation.DomainModel.CodeLists.Static;
 using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.CodeListEnums;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers;
+namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation;
 
 internal class NullBorgerkommunikationTestPersonCreator : IBorgerkommunikationTestPersonCreator
 {

@@ -2,7 +2,7 @@
 using Star.EksternKommunikation.DomainModel.CodeLists.Static;
 using Star.Foundation.CrossDomainTestFramework;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers;
+namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
 
 internal class NullEksternKommunikationTestPersonCreator : IEksternKommunikationTestPersonCreator
 {

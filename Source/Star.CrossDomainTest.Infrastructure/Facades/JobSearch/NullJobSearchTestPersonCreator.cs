@@ -2,7 +2,7 @@
 using Star.JobSearch.CrossDomainTest;
 using Star.JobSearch.Cv.DomainModel.CodeLists.Static;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers;
+namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 
 public class NullJobSearchTestPersonCreator : IJobSearchTestPersonCreator
 {

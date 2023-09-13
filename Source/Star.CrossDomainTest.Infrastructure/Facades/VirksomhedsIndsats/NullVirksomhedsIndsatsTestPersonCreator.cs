@@ -2,7 +2,7 @@
 using Star.VirksomhedsIndsats.CrossDomainTest;
 using Star.VirksomhedsIndsats.DomainModel.CodeLists.Static;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers;
+namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats;
 
 internal class NullVirksomhedsIndsatsTestPersonCreator : IVirksomhedsIndsatsTestPersonCreator
 {

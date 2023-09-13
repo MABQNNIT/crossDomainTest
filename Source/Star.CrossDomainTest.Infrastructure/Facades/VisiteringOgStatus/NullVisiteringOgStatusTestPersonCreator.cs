@@ -2,7 +2,7 @@
 using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.VisiteringOgStatus.DomainModel.CodeLists.Static;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers
+namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 {
     internal class NullVisiteringOgStatusTestPersonCreator : IVisiteringOgStatusTestPersonCreator
     {

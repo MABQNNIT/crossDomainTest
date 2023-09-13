@@ -2,18 +2,10 @@
 using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
-using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats;
-using Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
-using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
-using Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
-using Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb;
 using Star.CrossDomainTest.Infrastructure.Facades.Match;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
-using Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats;
-using Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
-using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling;
 using System.Net.Http;
 using BorgerkommunikationBatchJobFacade = Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation.BorgerkommunikationBatchJobFacade;
 

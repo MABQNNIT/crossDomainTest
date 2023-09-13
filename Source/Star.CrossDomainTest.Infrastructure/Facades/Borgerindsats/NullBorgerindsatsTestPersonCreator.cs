@@ -3,7 +3,7 @@ using Star.Borgerindsats.DomainModel.CodeLists.Static;
 using Star.Foundation.CrossDomainTestFramework;
 using PersonCivilRegistrationStatusTypeCodeList = Star.Borgerindsats.DomainModel.CodeLists.Static.PersonCivilRegistrationStatusTypeCodeList;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers;
+namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats;
 
 internal class NullBorgerindsatsTestPersonCreator : IBorgerindsatsTestPersonCreator
 {

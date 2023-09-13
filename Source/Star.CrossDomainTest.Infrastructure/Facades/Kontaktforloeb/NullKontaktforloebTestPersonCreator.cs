@@ -2,7 +2,7 @@
 using Star.Kontaktforloeb.CrossDomainTest;
 using Star.Kontaktforloeb.DomainModel.CodeLists.Static;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers
+namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 {
     internal class NullKontaktforloebTestPersonCreator : IKontaktforloebTestPersonCreator
     {

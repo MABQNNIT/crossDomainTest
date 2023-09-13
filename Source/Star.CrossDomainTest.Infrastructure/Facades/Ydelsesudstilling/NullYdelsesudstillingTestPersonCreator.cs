@@ -3,7 +3,7 @@ using Star.Ydelsesudstilling.CrossDomainTest;
 using Star.Ydelsesudstilling.DomainModel.CodeLists.Static;
 using ContactGroupTypeCodeList = Star.Ydelsesudstilling.DomainModel.CodeLists.Static.ContactGroupTypeCodeList;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers;
+namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling;
 
 internal class NullYdelsesudstillingTestPersonCreator : IYdelsesudstillingTestPersonCreator
 {

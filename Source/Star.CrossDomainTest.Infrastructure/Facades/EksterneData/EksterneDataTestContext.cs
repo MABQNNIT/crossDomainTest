@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
+﻿using Microsoft.Extensions.DependencyInjection;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 
 public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedTestContext, EksterneDataBatchJobFacade>
 {
@@ -7,16 +9,18 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
         return ContainerEnvironmentBuilder.EksterneData!.Database!.GetConnectionString(true);
     }
 
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Enumerable.Empty<EventReceiverContainer?>();
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => ContainerEnvironmentBuilder.EksterneData.GetEventReceiverContainers();
 
-    public EksterneDataTestContext(TestPerson testPerson, EksterneDataBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder) 
+    public EksterneDataTestContext(TestPerson testPerson, EksterneDataBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
         : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
     {
     }
 
     protected override EksterneDataImpersonatedTestContext Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
     {
-        return new EksterneDataImpersonatedTestContext(new EksterneDataFacades(testPerson, securityContext, serviceProvider));
+        IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
+        ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
+        return new EksterneDataImpersonatedTestContext(new EksterneDataFacades(testPerson, securityContext, serviceProvider), ContainerEnvironmentBuilder, eventMonitor, correlationIdCollector);
     }
 
     public static async Task InsertCprChange(string oldCivilRegistrationIdentifier, string newCivilRegistrationIdentifier, DbHelper dbHelper)

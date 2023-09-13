@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats;
+﻿using Microsoft.Extensions.DependencyInjection;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats;
 
 public class VirksomhedsIndsatsTestContext : TestContextBase<VirksomhedsIndsatsImpersonatedTestContext, VirksomhedsIndsatsBatchJobFacade>
 {
@@ -9,7 +11,9 @@ public class VirksomhedsIndsatsTestContext : TestContextBase<VirksomhedsIndsatsI
 
     protected override VirksomhedsIndsatsImpersonatedTestContext Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
     {
-        return new VirksomhedsIndsatsImpersonatedTestContext(new VirksomhedsIndsatsFacades(testPerson, securityContext, serviceProvider));
+        IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
+        ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
+        return new VirksomhedsIndsatsImpersonatedTestContext(new VirksomhedsIndsatsFacades(testPerson, securityContext, serviceProvider), ContainerEnvironmentBuilder, eventMonitor, correlationIdCollector);
     }
 
     protected override string GetConnectionString()
@@ -17,11 +21,5 @@ public class VirksomhedsIndsatsTestContext : TestContextBase<VirksomhedsIndsatsI
         return ContainerEnvironmentBuilder.VirksomhedsIndsats!.Database!.GetConnectionString(true);
     }
 
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => new[]
-    {
-        ContainerEnvironmentBuilder.VirksomhedsIndsats.EventReceiverBorgerkomm,
-        ContainerEnvironmentBuilder.VirksomhedsIndsats.EventReceiverVisiteringOgStatus,
-        ContainerEnvironmentBuilder.VirksomhedsIndsats.EventReceiverTaxonomy,
-        ContainerEnvironmentBuilder.VirksomhedsIndsats.EventReceiverEksterneData,
-    };
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => ContainerEnvironmentBuilder.VirksomhedsIndsats.GetEventReceiverContainers();
 }

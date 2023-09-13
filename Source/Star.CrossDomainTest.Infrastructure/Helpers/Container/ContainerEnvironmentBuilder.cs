@@ -1,8 +1,6 @@
-﻿using DotNet.Testcontainers;
-using DotNet.Testcontainers.Networks;
+﻿using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
@@ -82,6 +80,21 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         MsSqlContainer sqlContainer = WithSqlServer(port, sqlServerContainerName);
         _databaseServer = new DatabaseServer(sqlContainer, port, sqlServerContainerName);
     }
+
+    public IEnumerable<IEnvironment> GetEnvironments()
+    {
+        yield return Borgerindsats;
+        yield return Borgerkommunikation;
+        yield return EksterneData;
+        yield return EksternKommunikation;
+        yield return JobSearch;
+        yield return Kontaktforloeb;
+        yield return Taxonomy;
+        yield return VirksomhedsIndsats;
+        yield return VisiteringOgStatus;
+        yield return Ydelsesudstilling;
+    }
+
 
     public async ValueTask DisposeAsync()
     {
@@ -265,7 +278,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
         var args = publisherApplications.Select(x => new EventReceiverArgs(
             x,
+            //
             ImageName: $"starplatform.azurecr.io/borgerkomm-{x.GetValueForDockerImage()}-eventreceiver:{Borgerkommunikation.ImageVersion}",
+            //ImageName: $"borgerkomm-{x.GetValueForDockerImage()}-eventreceiver:latest",
             NameSeedPrefix: "borgerkomm",
             ConnectionStringConfigurationName: "ConnectionStrings__BorgerkommunikationUserConnectionString",
             DatabaseContext: Borgerkommunikation.Database,
@@ -342,6 +357,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         var args = publisherApplications.Select(x => new EventReceiverArgs(
             x,
             ImageName: $"starplatform.azurecr.io/jobsearch-{x.GetValueForDockerImage()}-eventreceiver:{JobSearch.ImageVersion}",
+            //ImageName: $"jobsearch-{x.GetValueForDockerImage()}-eventreceiver:latest",
             NameSeedPrefix: "jobsearch",
             ConnectionStringConfigurationName: "ConnectionStrings__JobSearchUserConnectionString",
             DatabaseContext: JobSearch.Database,
@@ -471,7 +487,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("BiStaging", EksterneData.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__BiStaging", EksterneData.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("CorrelationId", correlationId.ToString())
+            .WithEnvironment("CorrelationId", correlationId.ToString()) //TODO: verify if this CorrelationId still is required
             .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJob.Name)
             .DependsOnExpression(() => EksterneData.Database)
             .DependsOnExpression(() => RabbitMqContainer)

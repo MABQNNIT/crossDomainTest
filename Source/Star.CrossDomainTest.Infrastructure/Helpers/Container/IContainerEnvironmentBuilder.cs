@@ -1,5 +1,4 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
@@ -32,4 +31,5 @@ public interface IContainerEnvironmentBuilder
     Task StartAsync();
     string GetNameSeed(string containerName);
     IContainer WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId);
+    IEnumerable<IEnvironment> GetEnvironments();
 }

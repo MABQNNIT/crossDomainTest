@@ -9,8 +9,6 @@ public static class BatchJobExtensions
         await container.StartAsync();
         long exitCode = await container.GetExitCodeAsync();
         var logs = await container.GetLogsAsync();
-        await container.StopAsync();
-        await container.DisposeAsync();
 
         var result = new ContainerExecutionResult(exitCode, logs.Stdout);
         ReturnCode returnCode = (ReturnCode)result.ExitCode;

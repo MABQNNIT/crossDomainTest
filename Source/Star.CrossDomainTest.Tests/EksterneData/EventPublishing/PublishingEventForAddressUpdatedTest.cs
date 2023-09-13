@@ -5,7 +5,6 @@ using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDa
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {
-
     [TestFixture]
     public class PublishingEventForAddressUpdatedTest
     {
@@ -24,19 +23,19 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
                 // 1. Hent borgers CV og verificér korrekt adresse
-                GetCvResponseDto cvBeforeUpdate = await executor.InJobSearch().AsJobCenter().Call(x => x.Cv.V3.GetCv());
-                VerifyAddress(cvBeforeUpdate, "Vermundsgade", "38", "2100", "København Ø");
+                var cvBeforeUpdate = await executor.InJobSearch().AsJobCenter().Call(x => x.Cv.V3.GetCv());
+                VerifyAddress(cvBeforeUpdate.ReturnValue, "Vermundsgade", "38", "2100", "København Ø");
 
                 // 2. Opdatér adresse i BI og afvikl EventPublisher
                 await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
-                await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
+                var handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // 3. Afvent at JobsearchEventReceiver modtager event
-                await executor.InJobSearch().WaitForConsumedEventFrom(StarApplication.EksterneData);
+                await handle.WaitForAllEventsToComplete();
 
                 // 4. Hent CV igen og verificér at adresse er opdateret
-                GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.GetCv());
-                VerifyAddress(cvAfterUpdate, "Gærtorvet", "1", "1799", "København");
+                var cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.GetCv());
+                VerifyAddress(cvAfterUpdate.ReturnValue, "Gærtorvet", "1", "1799", "København");
             }
         }
 
@@ -56,8 +55,10 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithStagingDwh()
                 .WithRabbitMq()
                 .WithJobSearchDb()
+                .WithBorgerkommunikationDb()
                 .WithJobSearchWebApi()
-                .WithJobSearchEventReceiver(StarApplication.EksterneData)
+                .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
+                .WithJobSearchEventReceiver(StarApplication.Borgerkommunikation)
                 .Build();
         }
     }

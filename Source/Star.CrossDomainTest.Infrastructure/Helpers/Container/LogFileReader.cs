@@ -1,6 +1,4 @@
-﻿using System.Text.Json;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 internal class LogFileReader : ILogFileReader
 {

@@ -1,27 +1,15 @@
-﻿using Star.Foundation.Framework.Cqs.BatchJob;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 
-namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
-
-public class BorgerstamdataOpdateretEventV2BatchJob : IBatchJob
+public class BorgerstamdataOpdateretEventV2BatchJob : BatchJobBase
 {
-    private readonly ICorrelationIdCollector _correlationIdCollector;
-
-    public BorgerstamdataOpdateretEventV2BatchJob(ICorrelationIdCollector correlationIdCollector)
+    public BorgerstamdataOpdateretEventV2BatchJob(ICorrelationIdCollector correlationIdCollector) : base(correlationIdCollector)
     {
-        _correlationIdCollector = correlationIdCollector;
     }
 
-    public string Name => "BorgerstamdataOpdateretEventV2";
+    public override string Name => "BorgerstamdataOpdateretEventV2";
 
-    public async Task<ReturnCode> Execute(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+    protected override IContainer GetContainer(IContainerEnvironmentBuilder environment, Guid correlationId)
     {
-        Guid correlationId = Guid.NewGuid();
-        _correlationIdCollector.AddCorrelationId(correlationId);
-
-        var result = await containerEnvironmentBuilder
-            .WithEksterneDataEventPublisher(this, correlationId)
-            .Execute();
-
-        return result;
+        return environment.WithEksterneDataEventPublisher(this, correlationId);
     }
 }

@@ -2,7 +2,8 @@
 {
     public class KontaktforloebImpersonatedTestContext : ImpersonatedTestContextBase<KontaktforloebFacades>
     {
-        public KontaktforloebImpersonatedTestContext(KontaktforloebFacades facades) : base(facades)
+        public KontaktforloebImpersonatedTestContext(KontaktforloebFacades facades, IContainerEnvironmentBuilder environment, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
+            : base(facades, environment, x => x.Kontaktforloeb, eventMonitor, correlationIdCollector)
         {
         }
     }

@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus;
+﻿using Microsoft.Extensions.DependencyInjection;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus;
 
 public class VisiteringOgStatusTestContext : TestContextBase<VisiteringOgStatusImpersonatedTestContext, VisiteringOgStatusBatchJobFacade>
 {
@@ -9,7 +11,9 @@ public class VisiteringOgStatusTestContext : TestContextBase<VisiteringOgStatusI
 
     protected override VisiteringOgStatusImpersonatedTestContext Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
     {
-        return new VisiteringOgStatusImpersonatedTestContext(new VisiteringOgStatusFacades(testPerson, securityContext, serviceProvider));
+        IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
+        ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
+        return new VisiteringOgStatusImpersonatedTestContext(new VisiteringOgStatusFacades(testPerson, securityContext, serviceProvider), ContainerEnvironmentBuilder, eventMonitor, correlationIdCollector);
     }
 
     protected override string GetConnectionString()
@@ -17,10 +21,5 @@ public class VisiteringOgStatusTestContext : TestContextBase<VisiteringOgStatusI
         return ContainerEnvironmentBuilder.VisiteringOgStatus!.Database!.GetConnectionString(true);
     }
 
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => new[]
-    {
-        ContainerEnvironmentBuilder.VisiteringOgStatus!.EventReceiverBorgerkomm,
-        ContainerEnvironmentBuilder.VisiteringOgStatus!.EventReceiverEksterneData,
-        ContainerEnvironmentBuilder.VisiteringOgStatus!.EventReceiverDFDG,
-    };
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => ContainerEnvironmentBuilder.VisiteringOgStatus.GetEventReceiverContainers();
 }

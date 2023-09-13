@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Match;
+﻿using Microsoft.Extensions.DependencyInjection;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Match;
 
 public class MatchTestContext : TestContextBase<MatchImpersonatedTestContext, MatchBatchJobFacade>
 {
@@ -9,7 +11,9 @@ public class MatchTestContext : TestContextBase<MatchImpersonatedTestContext, Ma
 
     protected override MatchImpersonatedTestContext Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
     {
-        return new MatchImpersonatedTestContext(new MatchFacades(testPerson, securityContext, serviceProvider));
+        IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
+        ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
+        return new MatchImpersonatedTestContext(new MatchFacades(testPerson, securityContext, serviceProvider), ContainerEnvironmentBuilder, eventMonitor, correlationIdCollector);
     }
 
     protected override string GetConnectionString()
@@ -17,5 +21,5 @@ public class MatchTestContext : TestContextBase<MatchImpersonatedTestContext, Ma
         return ContainerEnvironmentBuilder.Match!.Database!.GetConnectionString(true);
     }
 
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Enumerable.Empty<EventReceiverContainer?>();
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => ContainerEnvironmentBuilder.Match.GetEventReceiverContainers();
 }

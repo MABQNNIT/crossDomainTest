@@ -13,10 +13,8 @@ using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats;
 using Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
-using System.Net.Http;
-using System.Text.RegularExpressions;
 using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling;
+using System.Net.Http;
 using BorgerkommunikationBatchJobFacade = Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation.BorgerkommunikationBatchJobFacade;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
@@ -78,7 +76,7 @@ public class TestExecutor : IAsyncDisposable
         IServiceCollection services = new ServiceCollection();
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
         services.AddSingleton<EventWaiter>();
-
+        services.AddSingleton<IEventMonitor, EventMonitor>();
         services.AddTransient<BorgerindsatsBatchJobFacade>();
         services.AddTransient<BorgerkommunikationBatchJobFacade>();
         services.AddTransient<EksterneDataBatchJobFacade>();
@@ -163,7 +161,7 @@ public class TestExecutor : IAsyncDisposable
         return new BorgerkommunikationTestContext(TestPerson, ServiceProvider.GetRequiredService<BorgerkommunikationBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
     }
 
-    public VisiteringOgStatusTestContext InVisiteringOgStatus()
+    public VisiteringOgStatusTestContext InVisiteringOgStatus()     
     {
         return new VisiteringOgStatusTestContext(TestPerson, ServiceProvider.GetRequiredService<VisiteringOgStatusBatchJobFacade>(), ServiceProvider, _containerEnvironmentBuilder);
     }

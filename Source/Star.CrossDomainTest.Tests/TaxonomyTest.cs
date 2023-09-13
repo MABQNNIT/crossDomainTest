@@ -18,13 +18,13 @@ public class TaxonomyTest
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
             // 1. Hent stillingsbetegnelsen 'Helikoptorpilot' fra Taxonomy
-            GetOccupationResponseDto occupation = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupation("http://data.star.dk/esco/occupation/713b3b6a-7f49-405c-adfd-52f761bd70d6"));
+            var handle = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupation("http://data.star.dk/esco/occupation/713b3b6a-7f49-405c-adfd-52f761bd70d6"));
 
             // 2. Opret 'Jeg søger job som' som 'Helikoptorpilot' i JobSearch
-            await executor.InJobSearch().AsCitizen().Call(x => x.Joboenske.V1.CreateJoboensker(occupation.Occupation.ConceptUriDa));
+            await executor.InJobSearch().AsCitizen().Call(x => x.Joboenske.V1.CreateJoboensker(handle.ReturnValue.Occupation.ConceptUriDa));
 
             // 3. Deaktiver stillingsbetegnelsen 'Helikoptorpilot' i Taxonomy
-            UpdateOccupationDto updateOccupationDto = new UpdateOccupationDto(occupation.Occupation.AdditionalInformation, occupation.Occupation.ConceptUriDa, occupation.Occupation.DescriptionDa, EscoStarStatusCodeList.Inaktiv, occupation.Occupation.EscoStarType, EuEscoStatusTypeCodeList.Opdateret, occupation.Occupation.PreferredLabelDa);
+            UpdateOccupationDto updateOccupationDto = new UpdateOccupationDto(handle.ReturnValue.Occupation.AdditionalInformation, handle.ReturnValue.Occupation.ConceptUriDa, handle.ReturnValue.Occupation.DescriptionDa, EscoStarStatusCodeList.Inaktiv, handle.ReturnValue.Occupation.EscoStarType, EuEscoStatusTypeCodeList.Opdateret, handle.ReturnValue.Occupation.PreferredLabelDa);
             await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.UpdateOccupation(new UpdateOccupationRequestDto(updateOccupationDto)));
 
             //TODO: Rewrite

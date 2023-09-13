@@ -1,6 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Star.Foundation.Framework.CodeListEnums;
-using Star.Foundation.Framework.Cqs.BatchJob;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -67,14 +66,17 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         return Create(_testPerson, securityContext, ServiceProvider);
     }
 
-    public async Task<ReturnCode> RunBatchJob(Func<TBatchJobFacade, IBatchJob> body)
+    public async Task<IBatchJobResult> RunBatchJob(Func<TBatchJobFacade, IBatchJob> body)
     {
         IBatchJob batchJob = body(_batchJobFacade);
-        ReturnCode returnCode = await batchJob.Execute(ContainerEnvironmentBuilder);
-        return returnCode;
+        BatchJobExecutionResult batchJobResult = await batchJob.Execute(ContainerEnvironmentBuilder);
+
+        IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
+        return new BatchJobCompletedResult(eventMonitor, batchJobResult.ReturnCode, batchJob.CorrelationId, ContainerEnvironmentBuilder, batchJobResult.LogOutput);
     }
 
     protected abstract string GetConnectionString();
+
     public async Task ExecuteDbOperationAsync(Func<DbHelper, TestPerson, Task> func)
     {
         var dbHelper = new DbHelper(GetConnectionString());
@@ -82,19 +84,4 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     }
 
     protected abstract IEnumerable<EventReceiverContainer?> EventReceiverContainers { get; }
-
-    public async Task WaitForConsumedEventFrom(StarApplication publisherApplication, int timeoutInMilliseconds = 20_000)
-    {
-        IContainer? container = EventReceiverContainers
-            .Where(x => x is not null)
-            .SingleOrDefault(x => x!.PublisherApplication == publisherApplication);
-
-        if (container is null)
-        {
-            throw new ArgumentException($"Cannot find event receiver for publisher application '{publisherApplication}' in {GetType().Name}. Make sure that the event receiver has been started.");
-        }
-
-        EventWaiter waiter = ServiceProvider.GetRequiredService<EventWaiter>();
-        await waiter.WaitForConsumedEvent(container, publisherApplication, timeoutInMilliseconds);
-    }
 }

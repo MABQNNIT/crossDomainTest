@@ -42,6 +42,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 
         public IKontaktforloebTestPersonCreator WithPersonkategori(PersonCategoryTypeCodeList personkategori, DateTime? incidentDate = null, Guid? externalIdentifier = null) => this;
 
+        public IKontaktforloebTestPersonCreator WithPersonkategori(Star.Kontaktforloeb.DomainModel.CodeLists.Static.PersonCategoryTypeCodeList personkategoriTypeId, DateTime incidentDate) => this;
+
+        public IKontaktforloebTestPersonCreator WithPersonkategori(Star.Kontaktforloeb.DomainModel.CodeLists.Static.PersonCategoryTypeCodeList personkategori, DateTime? incidentDate = null, Guid? externalIdentifier = null) => this;
+
         public IKontaktforloebTestPersonCreator WithTilmelding(ClientCategoryTypeCodeList clientCategoryTypeCodeList, DateTime? tilmeldingsdato = null, DateTime? afmeldingsdato = null) => this;
 
         public IKontaktforloebTestPersonCreator WithUnemploymentFund(string unemploymentFundCode, DateTime startDate, DateTime? endDate) => this;

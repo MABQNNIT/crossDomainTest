@@ -12,6 +12,7 @@
 		<EmbeddedResource Include="Modernisering funktionscertifikat.pfx" />
 	</ItemGroup>
 	<ItemGroup>
+		<PackageReference Include="Microsoft.Playwright.NUnit" Version="1.35.0" />
 		<PackageReference Include="Microsoft.Extensions.Http" Version="7.0.0" />
 		<PackageReference Include="Microsoft.Extensions.Http.Polly" Version="7.0.5" />
 		<PackageReference Include="Star.Borgerindsats.ClientApi" Version="2023.4.0.11" />

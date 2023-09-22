@@ -10,6 +10,7 @@ public static class Extensions
         return application switch
         {
             StarApplication.Borgerkommunikation => "borgerkomm", //caused by char-limitations in windows borgerkomunikation has been shortened to borgerkomm,
+            ContainerEnvironmentBuilder.FoundationApplication  => "foundation", //this "magic value" is used to mark the special foundation events which are sent from all domains."
             _ => application.ToString().ToLower()
         };
     }
@@ -69,7 +70,15 @@ public static class Extensions
     private static string GetContainerName<T>(Expression<Func<T?>> expression)
         where T : class
     {
-        return ((MemberExpression)expression.Body).Member.Name;
+        if (expression.Body is MemberExpression memberExp)
+        {
+            var className = memberExp.Member.DeclaringType?.Name;
+            var propertyName = memberExp.Member.Name;
+            return $"{className}.{propertyName}";
+        }
+
+        throw new ArgumentException("Expression should represent a member access.");
+
     }
 
     public static ContainerBuilder<T, T2, T3> AddEventBrokerConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, Func<string, string> containerNameFunc)

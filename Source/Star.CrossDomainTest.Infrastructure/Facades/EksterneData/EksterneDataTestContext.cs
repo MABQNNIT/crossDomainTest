@@ -11,8 +11,8 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
 
     protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => ContainerEnvironmentBuilder.EksterneData.GetEventReceiverContainers();
 
-    public EksterneDataTestContext(TestPerson testPerson, EksterneDataBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+    public EksterneDataTestContext(TestContextArgs<EksterneDataBatchJobFacade> args) 
+        : base(args)
     {
     }
 

@@ -4,8 +4,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 
 public class TaxonomyTestContext : TestContextBase<TaxonomyImpersonatedTestContext, TaxonomyBatchJobFacade>
 {
-    public TaxonomyTestContext(TestPerson testPerson, TaxonomyBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+
+    public TaxonomyTestContext(TestContextArgs<TaxonomyBatchJobFacade> args) 
+        : base(args)
     {
     }
 

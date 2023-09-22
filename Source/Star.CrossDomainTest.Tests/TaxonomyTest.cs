@@ -13,7 +13,7 @@ public class TaxonomyTest
     {
         IContainerEnvironmentBuilder environment = CreateEnvironment();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment);
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {

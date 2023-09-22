@@ -4,8 +4,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match;
 
 public class MatchTestContext : TestContextBase<MatchImpersonatedTestContext, MatchBatchJobFacade>
 {
-    public MatchTestContext(TestPerson testPerson, MatchBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+    public MatchTestContext(TestContextArgs<MatchBatchJobFacade> args)
+        : base(args)
     {
     }
 

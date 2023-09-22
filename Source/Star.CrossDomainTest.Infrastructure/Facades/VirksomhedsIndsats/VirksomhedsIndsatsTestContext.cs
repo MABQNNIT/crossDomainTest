@@ -4,8 +4,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats;
 
 public class VirksomhedsIndsatsTestContext : TestContextBase<VirksomhedsIndsatsImpersonatedTestContext, VirksomhedsIndsatsBatchJobFacade>
 {
-    public VirksomhedsIndsatsTestContext(TestPerson testPerson, VirksomhedsIndsatsBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+    public VirksomhedsIndsatsTestContext(TestContextArgs<VirksomhedsIndsatsBatchJobFacade> args)
+        : base(args)
     {
     }
 

@@ -10,7 +10,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
     public IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; } = new List<DockerMockedServer<WebHookMockServerEndpoint>>();
     public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; private set; }
-    public DockerMockedServer<JobnetMockServerEndpoint>? Jobnet { get; private set; }
+    public DockerMockedServer<JobnetMockServerEndpoint>? JobnetData { get; private set; }
     public DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; private set; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; private set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
@@ -24,7 +24,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public MatchEnvironment Match { get; private set; } = new("latest-stable", null, null);
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; private set; } = new("latest-stable", null, null, null, null, null, null);
-    public WebApiContainer? Lss { get; private set; }
+    public WebAppContainer? Lss { get; private set; }
+    public JobnetEnvironment? JobnetApp { get; } = new("NOT_IMPLEMENTED", null, null);
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-2023.3", null, null);
     public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
@@ -56,6 +57,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     private static int _webAppPortCounter = 7000;
     private static int _rabbitMqGuiPortCounter = 15673;
     private static int _rabbitMqServerPortCounter = 5673;
+    internal const StarApplication FoundationApplication = default;
 
     internal ContainerEnvironmentBuilder()
     {
@@ -126,8 +128,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials);
         ProfileDataDb = new DatabaseContext(_databaseServer, "ProfileData", credentialSet);
         BrokerServicesDb = new DatabaseContext(_databaseServer, "BrokerServices", credentialSet);
-        DatabaseFiles databaseFiles1 = new DatabaseFiles("starplatform.azurecr.io/profiledata-db:3", "BrokerServices", "BrokerServices.mdf", "BrokerServices_log.ldf", credentialSet);
-        DatabaseFiles databaseFiles2 = new DatabaseFiles("starplatform.azurecr.io/profiledata-db:3", "ProfileData", "ProfileData.mdf", "ProfileData_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles1 = new DatabaseFiles("starplatform.azurecr.io/profiledata-db:latest-stable", "BrokerServices", "BrokerServices.mdf", "BrokerServices_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles2 = new DatabaseFiles("starplatform.azurecr.io/profiledata-db:latest-stable", "ProfileData", "ProfileData.mdf", "ProfileData_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles1);
         _dataFilesList.Add(databaseFiles2);
         return this;
@@ -176,7 +178,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("UserConnectionString", Borgerindsats.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
-            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => Borgerindsats.Database)
@@ -249,7 +251,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("BorgerkommunikationUserConnectionString", Borgerkommunikation.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
-            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => Borgerkommunikation.Database)
@@ -326,7 +328,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress", AnkiroManagement?.Endpoint.GetEndpoint(AnkiroManagement.ToDockerHttpEndpoint()))
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress", AnkiroSearch?.Endpoint.GetEndpoint(AnkiroSearch.ToDockerHttpEndpoint()))
             .WithPortBinding(port, 443)
-            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => JobSearch.Database)
@@ -399,7 +401,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("UserConnectionString", EksternKommunikation.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
-            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => RabbitMqContainer)
@@ -465,7 +467,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public IContainerEnvironmentBuilderStep WithEksternkommunikationFromFoundationEventReceiver()
     {
         var arg = new EventReceiverArgs(
-            default,
+            FoundationApplication,
             ImageName: $"starplatform.azurecr.io/eksternkommunikation-foundation-eventreceiver:{EksternKommunikation.ImageVersion}",
             NameSeedPrefix: "eksternkommunikation",
             ConnectionStringConfigurationName: "ConnectionStrings__UserConnectionString",
@@ -550,7 +552,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("KontaktforloebUserConnectionString", Kontaktforloeb.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
-            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => Kontaktforloeb.Database)
@@ -618,7 +620,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("UserConnectionString", Match.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
-            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => Match.Database)
@@ -665,7 +667,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             //.WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{ApiGateway.ToDockerHttpsEndpoint()}")
             .WithEnvironment("TaxonomyAdminBffOptions__SessionLifetime", "15")
             .WithPortBinding(apiPort, 443)
-            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
             //.DependsOnExpression(() => IdentityServer.WebApi)
@@ -687,7 +689,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("NEXT_PUBLIC_API_URL", $"https://taxonomyadmin-t12.star.localhost/bff") //TODO: fix me
             .WithEnvironment("NEXT_PUBLIC_LOGIN_URL", "https://taxonomyadmin-t12.star.localhost/bff/duendebff/login") //TODO: fix me
             .WithPortBinding(appPort, 443)
-            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
             //.DependsOnExpression(() => IdentityServer.WebApi)
@@ -734,7 +736,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("IdentityServer__Audience", "taxonomy")
             .AddLogConfiguration("taxonomy")
             .WithPortBinding(port, 443)
-            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => Taxonomy.Database)
@@ -783,7 +785,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("VirksomhedsIndsatsUserConnectionString", VirksomhedsIndsats.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
-            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => VirksomhedsIndsats.Database)
@@ -856,7 +858,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("UserConnectionString", VisiteringOgStatus.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
-            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => VisiteringOgStatus.Database)
@@ -924,7 +926,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("YdelsesudstillingUserConnectionString", Ydelsesudstilling.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
-            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => Ydelsesudstilling.Database)
@@ -999,7 +1001,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
             .WithEnvironment("UserAccessRestService__BaseUrl", AuthAccess.ToDockerHttpsWebServiceUserEndpoint(GetNameSeed(AuthAccess.BaseName())))
             .WithPortBinding(port, 443)
-            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => IdentityServer.Database)
@@ -1043,7 +1045,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("ConnectionStrings__DefaultConnection", AuthAccess.Database!.GetConnectionString(IsLocalHost))
             .AddLogConfiguration("authaccess")
             .WithPortBinding(port, 443)
-            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => AuthAccess.Database)
@@ -1080,7 +1082,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d7")
             .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
             .WithPortBinding(port, 443)
-            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => IdentityServer.WebApi)
@@ -1117,32 +1119,45 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
-        var container = new WebApiBuilder()
-            .WithImage("starplatform.azurecr.io/lss-webapp:14")
+        var container = new WebAppBuilder()
+            .WithImage("starplatform.azurecr.io/lss-webapp:latest-stable")
+            //.WithImage("lss-webapp:latest")
             .WithName(GetNameSeed("lss-webapp.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
+            .WithEnvironment("IgnoreClientCertificate", "true")
             .WithEnvironment("AppSettings__LoginPath", "/Security/SamlReceiver")
             .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
             .WithEnvironment("ClientCertPassword", Constants.LSSClientCertInfo.Password)
             .WithEnvironment("LssFunctionCertificateSubjectName", Constants.LSSClientCertInfo.SubjectName)
-            .WithEnvironment("AppSettings__SamlHost", "amportalt13.startest.dk")
+            .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Path", Constants.LocalPfxPath)
+            .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", Constants.LocalPfxPassword)
+            //.WithEnvironment("AppSettings__SamlHost", "amportalt13.startest.dk")
             .WithEnvironment("AppSettings__SamlTarget", "LssDocker")
             .WithEnvironment("AppSettings__WcfServiceAddress", Dfdg!.ToDockerHttpsEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__JobSearch.BaseUrl", JobSearch.WebApi!.ToDockerHttpsEndpoint())
-            //.WithEnvironment("AppSettings__JobSearch.BaseUrl", "https://" + GetNameSeed("jobsearch-webapi.star.localhost"))
             .WithEnvironment("AppSettings__Ydelsesudstilling.BaseUrl", "http://" + Dfdg!.ToDockerHttpEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__Taxonomy.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "https://" + GetNameSeed("kontaktforloeb-webapi.star.localhost"))
             .WithEnvironment("AppSettings__Borgerkommunikation.BaseUrl", "https://" + GetNameSeed("borgerkommunikation-webapi.star.localhost"))
             .WithEnvironment("AppSettings__Virksomhedsindsats.BaseUrl", "https://" + GetNameSeed("virksomhedsindsats-webapi.star.localhost"))
             .WithEnvironment("AppSettings__VisiteringOgStatus.BaseUrl", "https://" + GetNameSeed("visiteringogstatus-webapi.star.localhost"))
+            .WithEnvironment("AppSettings__Borgerindsats.BaseUrl", "https://" + GetNameSeed("borgerindsats-webapi.star.localhost"))
             .WithEnvironment("AppSettings__EksterneData.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
-            .WithEnvironment("AppSettings__ExternalSystemUrl.JobnetGodkendelsesModul", Jobnet!.ToDockerHttpsEndpoint(includeProtocol: false))
+            .WithEnvironment("AppSettings__ExternalSystemUrl.JobnetGodkendelsesModul", JobnetData!.ToDockerHttpsEndpoint(includeProtocol: false))
             .WithPortBinding(port, 443)
-            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => JobSearch.WebApi)
+            .DependsOnExpression(() => Ydelsesudstilling.WebApi)
+            //.DependsOnExpression(() => Taxonomy.WebApi) //TODO: wait for this to be included correctly in crossdomaintest (NOT "Legacy")
+            .DependsOnExpression(() => Kontaktforloeb.WebApi)
+            .DependsOnExpression(() => Borgerkommunikation.WebApi)
+            .DependsOnExpression(() => VirksomhedsIndsats.WebApi)
+            //.DependsOnExpression(() => EksterneData.WebApi) //TODO: wait for this to be included correctly in crossdomaintest (NOT "Legacy")
+            .DependsOnExpression(() => Borgerindsats.WebApi)
             .DependsOnExpression(() => _initContainer)
             .Build();
         _containers.Add(container);
@@ -1155,7 +1170,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
-        var container = new WebApiBuilder()
+        var container = new WebAppBuilder()
             .WithImage("starplatform.azurecr.io/lss-webapp:latest-stable")
             //.WithImage($"lss-webapp")
             .WithName(GetNameSeed("lss-webapp.star.localhost"))
@@ -1176,7 +1191,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("VisiteringOgStatus.BaseUrl", "https://visiteringogstatusT13.startest.dk")
             .WithEnvironment("EksterneData.BaseUrl", "https://eksternedatat13.startest.dk/")
             .WithPortBinding(port, 443)
-            .WithResourceMapping(GetLocalCertificate(), "/https/local.pfx")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
@@ -1228,14 +1243,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     public IContainerEnvironmentBuilderStep WithMockServerJobnet(string scriptSubFolder)
     {
-        EnsureOnlyOneInstance(x => x.Jobnet);
+        EnsureOnlyOneInstance(x => x.JobnetData);
         int httpPort = _wireMockPortCounter;
         Increment(ref _wireMockPortCounter);
         int httpsPort = _wireMockPortCounter;
         Increment(ref _wireMockPortCounter);
 
-        Jobnet = new DockerMockedServer<JobnetMockServerEndpoint>(GetNameSeed("jobnet"), httpPort, httpsPort, new JobnetMockServerEndpoint(scriptSubFolder));
-        return WithCustomMockServer(Jobnet);
+        JobnetData = new DockerMockedServer<JobnetMockServerEndpoint>(GetNameSeed("jobnet"), httpPort, httpsPort, new JobnetMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(JobnetData);
     }
 
     public IContainerEnvironmentBuilderStep WithMockServerLegacy(string scriptSubFolder)
@@ -1382,7 +1397,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     public string GetNameSeed(string containerName) => _randomSeed + containerName;
 
-    public async Task StartAsync()
+    public async Task StartAsync(Func<IContainerEnvironmentBuilder, Task> onAfterDatabaseStartup)
     {
         await _network.CreateAsync().ConfigureAwait(false);
         _networkCreated = true;
@@ -1394,7 +1409,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         string fullDockerPullDebugString = string.Join(Environment.NewLine, _containers.Select(x => "docker pull " + x.Image.FullName).Distinct());
 
         await StartDatabaseServer(_dataFilesList);
-
+        await onAfterDatabaseStartup(this);
         CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
         using ContainerExitedObserver containerExitedObserver = ContainerExitedObserver.Start(_containers, cancellationTokenSource);
 

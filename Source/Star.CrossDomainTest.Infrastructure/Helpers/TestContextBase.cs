@@ -14,12 +14,16 @@ public abstract class TestContextBase<T, TBatchJobFacade>
 
     protected abstract T Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider);
 
-    protected TestContextBase(TestPerson testPerson, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
+    private TestContextBase(TestPerson testPerson, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
     {
         ContainerEnvironmentBuilder = containerEnvironmentBuilder;
         _testPerson = testPerson;
         _batchJobFacade = batchJobFacade;
         ServiceProvider = serviceProvider;
+    }
+
+    protected TestContextBase(TestContextArgs<TBatchJobFacade> args) : this(args.TestPerson, args.BatchJobFacade, args.ServiceProvider, args.ContainerEnvironmentBuilder)
+    {
     }
 
     public T AsJobCenter(string? organisationCode = null)

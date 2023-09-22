@@ -1,11 +1,12 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using static Star.CrossDomainTest.Infrastructure.Helpers.TestExecutor;
+
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 
 public class JobSearchTestContext : TestContextBase<JobSearchImpersonatedTestContext, JobSearchBatchJobFacade>
 {
-    public JobSearchTestContext(TestPerson testPerson, JobSearchBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+    public JobSearchTestContext(TestContextArgs<JobSearchBatchJobFacade> args) : base(args)
     {
     }
 

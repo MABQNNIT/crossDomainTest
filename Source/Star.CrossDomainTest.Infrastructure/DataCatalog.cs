@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure
+﻿using Star.Borgerkommunikation.DomainModel.CodeLists.Static;
+
+namespace Star.CrossDomainTest.Infrastructure
 {
     public class DataCatalog
     {
@@ -6,7 +8,7 @@
         // Below code-chunks contains a lot of redundant code.
         // When the data catalog is more mature is makes sense to look for refactor patterns
 
-        public TestPersonBuilder GetDagPengeModtager(IContainerEnvironmentBuilder builder, string jobCenter = "10100", string municipality = "101")
+        public TestPersonBuilder GetDagpengeModtager(IContainerEnvironmentBuilder builder, string jobCenter = "10100", string municipality = "101")
         {
             return TestPersonBuilder.Create(builder)
                 .WithJobCenter(jobCenter)
@@ -14,7 +16,8 @@
                 .WithPersonName()
                 .WithPersonAddress()
                 .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
-                .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null);
+                .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
+                .InBorgerkommunikation(x => x.WithBorgerstamdata(PersonCivilRegistrationStatusTypeCodeList.RegistreretMedBopaelIDanskFolkeregister));
         }
 
         public TestPersonBuilder GetKontanthjaelpsmodtager(IContainerEnvironmentBuilder builder, string jobCenter = "10100", string municipality = "101")

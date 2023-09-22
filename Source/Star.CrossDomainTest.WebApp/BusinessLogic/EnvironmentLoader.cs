@@ -19,10 +19,12 @@ public static class EnvironmentLoader
 
         IContainerEnvironmentBuilder environment = CreateFullEnvironment();
 
-        await environment.StartAsync();
+        await environment.StartAsync(async builder =>
+        {
+            var profileDataBuilder = new ProfileDataBuilder(builder.ProfileDataDb!.GetConnectionString(true));
+            await profileDataBuilder.Build(Constants.LSSClientCertInfo.SubjectName);
+        });
 
-        var profileDataBuilder = new ProfileDataBuilder(environment.ProfileDataDb!.GetConnectionString(true));
-        await profileDataBuilder.Build(Constants.LSSClientCertInfo.SubjectName);
 
         _isLoaded = true;
         _environment = environment;

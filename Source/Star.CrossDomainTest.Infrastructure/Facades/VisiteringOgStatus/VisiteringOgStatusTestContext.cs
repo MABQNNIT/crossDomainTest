@@ -4,8 +4,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus;
 
 public class VisiteringOgStatusTestContext : TestContextBase<VisiteringOgStatusImpersonatedTestContext, VisiteringOgStatusBatchJobFacade>
 {
-    public VisiteringOgStatusTestContext(TestPerson testPerson, VisiteringOgStatusBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+    public VisiteringOgStatusTestContext(TestContextArgs<VisiteringOgStatusBatchJobFacade> args)
+        : base(args)
     {
     }
 

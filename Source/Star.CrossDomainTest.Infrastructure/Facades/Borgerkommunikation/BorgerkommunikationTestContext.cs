@@ -4,8 +4,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation;
 
 public class BorgerkommunikationTestContext : TestContextBase<BorgerkommunikationImpersonatedTestContext, BorgerkommunikationBatchJobFacade>
 {
-    public BorgerkommunikationTestContext(TestPerson testPerson, BorgerkommunikationBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+    public BorgerkommunikationTestContext(TestContextArgs<BorgerkommunikationBatchJobFacade> args)
+        : base(args)
     {
     }
 

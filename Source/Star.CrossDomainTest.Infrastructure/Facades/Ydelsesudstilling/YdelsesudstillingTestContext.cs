@@ -4,8 +4,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling;
 
 public class YdelsesudstillingTestContext : TestContextBase<YdelsesudstillingImpersonatedTestContext, YdelsesudstillingBatchJobFacade>
 {
-    public YdelsesudstillingTestContext(TestPerson testPerson, YdelsesudstillingBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+    public YdelsesudstillingTestContext(TestContextArgs<YdelsesudstillingBatchJobFacade> args)
+        : base(args)
     {
     }
 

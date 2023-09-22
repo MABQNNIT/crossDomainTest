@@ -15,7 +15,7 @@ internal class WebserviceBeskederTest
     {
         IContainerEnvironmentBuilder environment = GetEnvironmentWithJobSearch();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment);
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
 
         const int entityType = (int)EntityTypeCodeList.Cv;
         const string systemName = "System 1";
@@ -91,7 +91,7 @@ internal class WebserviceBeskederTest
     public async Task ReceivedEvent_WithKnownCertificate_ExpectWsmMetadataToContainSystemInfo()
     {
         IContainerEnvironmentBuilder environment = GetEnvironmentWithJobSearch();
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment);
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
@@ -159,7 +159,7 @@ internal class WebserviceBeskederTest
         const string systemName1 = "System 1";
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment, jobcenterId, "530");
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment, jobcenterId, "530");
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {

@@ -4,8 +4,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb;
 
 public class KontaktforloebTestContext : TestContextBase<KontaktforloebImpersonatedTestContext, KontaktforloebBatchJobFacade>
 {
-    public KontaktforloebTestContext(TestPerson testPerson, KontaktforloebBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+    public KontaktforloebTestContext(TestContextArgs<KontaktforloebBatchJobFacade> args)
+        : base(args)
     {
     }
 

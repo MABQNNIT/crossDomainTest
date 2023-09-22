@@ -4,8 +4,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats;
 
 public class BorgerinsdatsTestContext : TestContextBase<BorgerindsatsImpersonatedTestContext, BorgerindsatsBatchJobFacade>
 {
-    public BorgerinsdatsTestContext(TestPerson testPerson, BorgerindsatsBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+    public BorgerinsdatsTestContext(TestContextArgs<BorgerindsatsBatchJobFacade> args)
+        : base(args)
     {
     }
 

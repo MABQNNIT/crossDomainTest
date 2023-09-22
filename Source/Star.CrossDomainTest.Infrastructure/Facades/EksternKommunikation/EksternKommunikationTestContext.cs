@@ -15,8 +15,8 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
 
     protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => ContainerEnvironmentBuilder.EksternKommunikation.GetEventReceiverContainers();
 
-    public EksternKommunikationTestContext(Helpers.TestPerson testPerson, EksternKommunikationBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+    public EksternKommunikationTestContext(TestContextArgs<EksternKommunikationBatchJobFacade> args)
+        : base(args)
     {
         _subscriptionBuilder = new SubscriptionBuilderFactory().Create(GetConnectionString());
     }

@@ -9,12 +9,7 @@ namespace Star.CrossDomainTest.Tests
         {
             IContainerEnvironmentBuilder environment = GetEnvironment();
 
-            TestPersonBuilder builder = TestPersonBuilder
-                .Create(environment)
-                .WithMunicipality("101")
-                .WithJobCenter("10100")
-                .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
-                .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Now.AddDays(-10), null);
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {

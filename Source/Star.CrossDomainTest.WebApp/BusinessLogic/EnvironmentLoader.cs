@@ -1,6 +1,7 @@
 ﻿using Star.CrossDomainTest.Infrastructure;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.Foundation.Framework.Security;
 
 namespace Star.CrossDomainTest.WebApp.BusinessLogic;
 
@@ -21,8 +22,12 @@ public static class EnvironmentLoader
 
         await environment.StartAsync(async builder =>
         {
-            var profileDataBuilder = new ProfileDataBuilder(builder.ProfileDataDb!.GetConnectionString(true));
-            await profileDataBuilder.Build(Constants.LSSClientCertInfo.SubjectName);
+            if (builder.ProfileDataDb is not null)
+            {
+                await new ProfileDataBuilder(builder.ProfileDataDb.GetConnectionString(true))
+                    .AddWebServiceUser(Constants.LSSClientCertInfo.SubjectName, x => x.WithStarApplication(StarApplication.LSS))
+                    .Build();
+            }
         });
 
 

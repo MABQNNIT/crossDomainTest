@@ -11,6 +11,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Match;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.CrossDomainTest.Infrastructure.UiTest;
+using Star.Foundation.Framework.CodeListEnums;
 using System.Net.Http;
 using BorgerkommunikationBatchJobFacade = Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation.BorgerkommunikationBatchJobFacade;
 
@@ -69,11 +70,16 @@ public class TestExecutor : IAsyncDisposable
     {
         if (builder.ProfileDataDb is not null)
         {
-            var b = new ProfileDataBuilder(builder.ProfileDataDb.GetConnectionString(true));
-            var cert = useLssCert ?
-                Constants.LSSClientCertInfo.SubjectName :
-                ExtractGuid(Constants.ModerniseringFunktionscertifikatCertInfo.SubjectName);
-            await b.Build(cert);
+            string functionCertificateUserName = ExtractGuid(Constants.ModerniseringFunktionscertifikatCertInfo.SubjectName);
+            string lssUserName = Constants.LSSClientCertInfo.SubjectName;
+
+            await new ProfileDataBuilder(builder.ProfileDataDb.GetConnectionString(true))
+                .AddWebServiceUser(functionCertificateUserName, x => x
+                    .WithStarApplication(StarApplication.DFDG, StarApplication.Jobnet)
+                    .WithOrganisation(OrganisationTypeCodeList.JobCenter, "10100", "75100")
+                    .WithOrganisation(OrganisationTypeCodeList.AKasse, "17", "42"))
+                .AddWebServiceUser(lssUserName, x => x.WithStarApplication(StarApplication.LSS))
+                .Build();
         }
     }
 

@@ -184,8 +184,18 @@ public class TestPersonBuilder
         return this;
     }
 
+    [Description("Anden aktør-henvisning")]
+    public TestPersonBuilder WithExternalOperatorRun(string cvr = "12345678", string jobCenterCode = "10100", DateTime? startDate = null, DateTime? endDate = null)
+    {
+        DateTime startDateToInsert = DateTime.Today.AddMonths(-1);
+        DateTime endDateToInsert = DateTime.Today.AddDays(1);
+        _brokerServicesTestPersonCreator.WithExternalOperatorRun(cvr, "1234567890", jobCenterCode, startDateToInsert, endDateToInsert);
+        InBorgerkommunikation(x => x.WithExternalOperatorRun(cvr, jobCenterCode, startDateToInsert, endDateToInsert));
+        return this;
+    }
+
     [Description("Jobcenter")]
-    public TestPersonBuilder WithJobCenter(string jobCenter)
+    public TestPersonBuilder WithJobCenter(string jobCenter = "10100")
     {
         _jobCenterCode = jobCenter;
         _brokerServicesTestPersonCreator.WithJobCenter(jobCenter);
@@ -202,7 +212,13 @@ public class TestPersonBuilder
     }
 
     [Description("A-kasse")]
-    public TestPersonBuilder WithUnemploymentFund(string unemploymentFund, DateTime startDate, DateTime? endDate)
+    public TestPersonBuilder WithUnemploymentFund(string unemploymentFund = "42")
+    {
+        return WithUnemploymentFund(unemploymentFund, DateTime.Today.AddDays(-1), null);
+    }
+
+    [Description("A-kasse")]
+    public TestPersonBuilder WithUnemploymentFund(string unemploymentFund, DateTime startDate, DateTime? endDate = null)
     {
         _unemploymentFundCode = unemploymentFund;
         _brokerServicesTestPersonCreator.WithUnemploymentFund(unemploymentFund, startDate, endDate);
@@ -260,6 +276,7 @@ public class TestPersonBuilder
         return this;
     }
 
+    [Description("Personkategori")]
     public TestPersonBuilder WithPersonCategory(PersonCategoryTypeCodeList personCategory, DateTime? incidentDate = null, Guid? externalIdentifier = null, string correctionComment = "Personkategori rettet")
     {
         _kontaktforloebTestPersonCreator.WithPersonkategori((Kontaktforloeb.DomainModel.CodeLists.Static.PersonCategoryTypeCodeList)personCategory, incidentDate, externalIdentifier);

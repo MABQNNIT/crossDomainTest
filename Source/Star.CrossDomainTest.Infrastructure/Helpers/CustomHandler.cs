@@ -14,12 +14,21 @@ internal class CustomHandler : DelegatingHandler
     {
         HttpResponseMessage? response = await base.SendAsync(request, cancellationToken);
 
-        //TODO: Skal fjernes, når serialisering til ErrorDetails fungerer
         if (response.StatusCode != System.Net.HttpStatusCode.OK)
         {
             string content = await response.Content.ReadAsStringAsync(cancellationToken);
-            string? reqString = request.RequestUri?.ToString();
-            throw new Exception(reqString + ":" + content);
+            string endpoint = request.RequestUri!.ToString();
+
+            try
+            {
+                ErrorDetails errorDetails = JsonSerializer.Deserialize<ErrorDetails>(content, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
+                throw new ServiceCallFailedException(endpoint, errorDetails.ErrorCode, errorDetails.ErrorMessage, errorDetails.Details);
+            }
+            catch (Exception ex)
+            {
+                await Console.Out.WriteLineAsync(ex.ToString());
+                throw;
+            }
         }
 
         if (response.Headers.TryGetValues("X-CorrelationId", out IEnumerable<string>? values))
@@ -32,6 +41,20 @@ internal class CustomHandler : DelegatingHandler
         }
 
         return response;
+    }
+
+    private class ErrorDetails
+    {
+        public ErrorDetails(int errorCode, string errorMessage, string details)
+        {
+            ErrorCode = errorCode;
+            ErrorMessage = errorMessage;
+            Details = details;
+        }
+
+        public int ErrorCode { get; }
+        public string ErrorMessage { get; }
+        public string Details { get; }
     }
 }
 

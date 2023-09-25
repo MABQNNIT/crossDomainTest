@@ -23,18 +23,34 @@ public class DbHelper
         }
     }
 
-    public Task Insert(string tableName, object parameters)
+    public async Task<int> Insert(string tableName, object parameters, string identityColumn)
+    {
+        return await InsertPrivate(tableName, parameters, identityColumn);
+    }
+
+    public async Task Insert(string tableName, object parameters)
+    {
+        await InsertPrivate(tableName, parameters, null);
+    }
+
+    private Task<int> InsertPrivate(string tableName, object parameters, string? identityColumn)
     {
         Type type = parameters.GetType();
         Dictionary<string, object?> data = type.GetProperties().ToDictionary(x => x.Name, x => x.GetValue(parameters));
-        return Insert(tableName, data);
+        return InsertPrivate(tableName, data, identityColumn);
     }
 
-    public async Task Insert(string tableName, Dictionary<string, object?> parameters)
+    private async Task<int> InsertPrivate(string tableName, Dictionary<string, object?> parameters, string? identityColumn = null)
     {
         Dictionary<string, object> temp = parameters.Where(x => x.Value != null).ToDictionary(x => x.Key, x => x!.Value);
 
-        string sql = $@"INSERT INTO {tableName} ({string.Join(",", temp.Keys.Select(x => $"[{x}]"))}) SELECT {string.Join(",", temp.Keys.Select(x => $"@{x}"))}";
+        string formattedTableName = FormatTableName(tableName);
+        string sql = $@"INSERT INTO {formattedTableName} ({string.Join(",", temp.Keys.Select(x => $"[{x}]"))}) SELECT {string.Join(",", temp.Keys.Select(x => $"@{x}"))};";
+
+        if (identityColumn != null)
+        {
+            sql += "SELECT cast(SCOPE_IDENTITY() as int)";
+        }
 
         await using (SqlConnection connection = new SqlConnection(_connectionString))
         {
@@ -48,8 +64,21 @@ public class DbHelper
                     command.Parameters.AddWithValue(parameter.Key, parameter.Value);
                 }
 
-                await command.ExecuteNonQueryAsync();
+                if (identityColumn == null)
+                {
+                    await command.ExecuteNonQueryAsync();
+                    return 0;
+                }
+                else
+                {
+                    return (int)await command.ExecuteScalarAsync();
+                }
             }
         }
+    }
+
+    private string FormatTableName(string tableName)
+    {
+        return string.Join(".", tableName.Split('.').Select(x => $"[{x}]"));
     }
 }

@@ -39,11 +39,11 @@ public abstract class ImpersonatedTestContextBase<TFacades> : IImpersonatedTestC
             AssertFail($"Expected ErrorCode {expectedErrorCode} but no exception was thrown");
             return;
         }
-        catch (Star.JobSearch.ClientApi.V1.Joboenske.StarWebApiException<Star.JobSearch.ClientApi.V1.Joboenske.ErrorDetails> ex)
+        catch (ServiceCallFailedException ex)
         {
-            if (ex.Result.ErrorCode != expectedErrorCode)
+            if (ex.ErrorCode != expectedErrorCode)
             {
-                AssertFail($"Expected ErrorCode {expectedErrorCode} but caught {ex.StatusCode} instead");
+                AssertFail($"Expected ErrorCode {expectedErrorCode} but caught {ex.ErrorCode} instead");
             }
         }
         catch (Exception ex)

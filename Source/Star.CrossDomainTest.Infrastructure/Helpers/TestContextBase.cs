@@ -37,6 +37,17 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         return Create(_testPerson, securityContext, ServiceProvider);
     }
 
+    public T AsExtermalOperator(string cvr = "12345678", string? jobCenterCode = null)
+    {
+        ISecurityContext securityContext = new SecurityContextBuilder()
+            .WithCallingAuthority(OrganisationTypeCodeList.AndenAktoer, cvr)
+            .WithImpersonatedAuthority(OrganisationTypeCodeList.JobCenter, jobCenterCode ?? _testPerson.JobCenter)
+            .WithCaller("fullname", "identifier", null, RequestUserTypeCodeList.Caseworker)
+            .Build();
+
+        return Create(_testPerson, securityContext, ServiceProvider);
+    }
+
     public T AsUnemploymentFund(string? organisationCode = null)
     {
         ISecurityContext securityContext = new SecurityContextBuilder()
@@ -59,7 +70,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         return Create(_testPerson, securityContext, ServiceProvider);
     }
 
-    public T AsCitizen(StarApplication starApplication = StarApplication.DFDG)
+    public T AsCitizen(StarApplication starApplication = StarApplication.Jobnet)
     {
         ISecurityContext securityContext = new SecurityContextBuilder()
             .WithCallingAuthority(OrganisationTypeCodeList.STAR, ((int)starApplication).ToString())

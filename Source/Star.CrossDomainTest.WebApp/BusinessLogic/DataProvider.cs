@@ -20,7 +20,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                 {
                     Name = p.Name,
                     DefaultValue = p.DefaultValue,
-                    ParameterType = p.ParameterType.FullName,
+                    ParameterType = p.ParameterType.FullName!,
                     IsCodeList = p.ParameterType.IsEnum,
                     CodeListItems = p.ParameterType.GetCodeListItems().ToArray(),
                 }).ToList()
@@ -42,7 +42,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                             {
                                 new()
                                 {
-                                    Name = "cpr", 
+                                    Name = "cpr",
                                     Value = "0101010000",
                                     CodeListItems = new List<CodeListItem>(),
                                     IsCodeList = false

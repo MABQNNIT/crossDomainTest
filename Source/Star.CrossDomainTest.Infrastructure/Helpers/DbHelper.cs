@@ -42,7 +42,7 @@ public class DbHelper
 
     private async Task<int> InsertPrivate(string tableName, Dictionary<string, object?> parameters, string? identityColumn = null)
     {
-        Dictionary<string, object> temp = parameters.Where(x => x.Value != null).ToDictionary(x => x.Key, x => x!.Value);
+        Dictionary<string, object> temp = parameters.Where(x => x.Value != null).ToDictionary(x => x.Key, x => x!.Value!);
 
         string formattedTableName = FormatTableName(tableName);
         string sql = $@"INSERT INTO {formattedTableName} ({string.Join(",", temp.Keys.Select(x => $"[{x}]"))}) SELECT {string.Join(",", temp.Keys.Select(x => $"@{x}"))};";
@@ -71,7 +71,8 @@ public class DbHelper
                 }
                 else
                 {
-                    return (int)await command.ExecuteScalarAsync();
+                    int? value = await command!.ExecuteScalarAsync()! as int?;
+                    return value ?? throw new ApplicationException("No identity value returned");
                 }
             }
         }

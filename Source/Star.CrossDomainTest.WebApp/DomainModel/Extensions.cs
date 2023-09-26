@@ -21,7 +21,7 @@ namespace Star.CrossDomainTest.WebApp.DomainModel
             {
                 foreach (object item in Enum.GetValues(enumType))
                 {
-                    yield return new CodeListItem(item.ToString(), (int)item);
+                    yield return new CodeListItem(item.ToString()!, (int)item);
                 }
             }
         }

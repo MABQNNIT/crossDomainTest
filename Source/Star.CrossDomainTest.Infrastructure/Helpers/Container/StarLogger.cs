@@ -23,7 +23,14 @@ public sealed class StarLogger : ILogger
     {
         if (IsEnabled(logLevel))
         {
-            Console.Out.WriteLine("[testcontainers.org {0:hh\\:mm\\:ss\\.ff}] {1}", _stopwatch.Elapsed, formatter.Invoke(state, exception));
+            if (exception is not null)
+            {
+                Console.Out.WriteLine("[testcontainers.org {0:hh\\:mm\\:ss\\.ff}] {1}", _stopwatch.Elapsed, formatter.Invoke(state, exception));
+            }
+            else
+            {
+                Console.Out.WriteLine("[testcontainers.org {0:hh\\:mm\\:ss\\.ff}]", _stopwatch.Elapsed);
+            }
         }
     }
 

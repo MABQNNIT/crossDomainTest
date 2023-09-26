@@ -55,6 +55,9 @@ internal class WebserviceBeskederTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
+            //TODO: Fjern denne linje, når ssl bug er løst
+            await Task.Delay(2000);
+
             // Arrange
             var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName);
             var handle = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
@@ -109,8 +112,8 @@ internal class WebserviceBeskederTest
                 x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
 
                 var wsm = JsonSerializer.Deserialize<WebServiceMessageModel>(x.Requests.Single().Request.Body)!;
-                wsm.Metadata.Oprindelse.SystemId.Should().Be((int)clientSystemType);
-                wsm.Metadata.Oprindelse.Systemnavn.Should().Be(clientSystemType.ToString());
+                wsm.Metadata!.Oprindelse!.SystemId.Should().Be((int)clientSystemType);
+                wsm.Metadata!.Oprindelse.Systemnavn.Should().Be(clientSystemType.ToString());
             });
         }
     }
@@ -137,7 +140,7 @@ internal class WebserviceBeskederTest
             {
                 var wsm = JsonSerializer.Deserialize<WebServiceMessageModel>(x.Requests.Single().Request.Body)!;
                 var defaultClientSystemType = Foundation.Framework.CodeListEnums.ClientSystemTypeCodeList.Andet;
-                wsm.Metadata.Oprindelse.SystemId.Should().Be((int)defaultClientSystemType);
+                wsm.Metadata!.Oprindelse!.SystemId.Should().Be((int)defaultClientSystemType);
                 wsm.Metadata.Oprindelse.Systemnavn.Should().Be(defaultClientSystemType.ToString());
             });
         }
@@ -163,6 +166,9 @@ internal class WebserviceBeskederTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
+            //TODO: Fjern denne linje, når ssl bug er løst
+            await Task.Delay(2000);
+
             // Arrange
             string baseUrl0 = environment.Webhooks[0].ToDockerHttpEndpoint();
             string baseUrl1 = environment.Webhooks[1].ToDockerHttpEndpoint();

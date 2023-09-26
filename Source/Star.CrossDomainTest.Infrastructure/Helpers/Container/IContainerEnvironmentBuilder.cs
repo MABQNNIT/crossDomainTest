@@ -23,7 +23,7 @@ public interface IContainerEnvironmentBuilder
     MatchEnvironment Match { get; }
     YdelsesudstillingEnvironment Ydelsesudstilling { get; }
     WebAppContainer? Lss { get; }
-    JobnetEnvironment JobnetApp { get; }
+    JobnetEnvironment? JobnetApp { get; }
     WebApiContainer? ApiGateway { get; }
     IContainer? RabbitMqContainer { get; }
     DatabaseContext? ProfileDataDb { get; }

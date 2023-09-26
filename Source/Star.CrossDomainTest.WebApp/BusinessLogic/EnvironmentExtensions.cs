@@ -27,7 +27,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                 {
                     if (subProperty.PropertyType.DescendsFrom<WebApiContainer>())
                     {
-                        WebApiContainer? webApiContainer2 = (WebApiContainer)subProperty.GetValue(value);
+                        WebApiContainer? webApiContainer2 = subProperty.GetValue(value) as WebApiContainer;
                         if (webApiContainer2 is not null)
                         {
                             yield return new WebApiEndpoint(webApiContainer2.Image.Name, $"https://star.localhost:{webApiContainer2.GetMappedPublicPort(443)}");

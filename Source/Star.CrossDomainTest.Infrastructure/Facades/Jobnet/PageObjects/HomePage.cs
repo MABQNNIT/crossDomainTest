@@ -19,7 +19,7 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
         await _okButton.ClickAsync();
     }
 
-    private void page_Dialog_EventHandler(object sender, IDialog dialog)
+    private void page_Dialog_EventHandler(object? sender, IDialog dialog)
     {
         dialog.DismissAsync();
         Arguments.Page.Dialog -= page_Dialog_EventHandler;

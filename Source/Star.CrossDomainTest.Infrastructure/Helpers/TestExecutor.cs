@@ -20,15 +20,16 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers;
 public class TestExecutor : IAsyncDisposable
 {
     private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
-    public TestPerson TestPerson { get; private set; }
+    public TestPerson TestPerson { get; }
     public IServiceProvider ServiceProvider { get; }
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
 
-    private TestExecutor(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+    private TestExecutor(IContainerEnvironmentBuilder containerEnvironmentBuilder, TestPerson testPerson)
     {
         _containerEnvironmentBuilder = containerEnvironmentBuilder;
+        TestPerson = testPerson;
         ServiceProvider = BuildServiceProvider();
     }
 
@@ -47,12 +48,12 @@ public class TestExecutor : IAsyncDisposable
         throw new Exception("Unable to generate new cpr number");
     }
 
-    public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder, bool useLssCert = false)
+    public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
-        TestExecutor executor = new TestExecutor(environmentBuilder);
-        await environmentBuilder.StartAsync(x => OnAfterDatabaseStartup(x, useLssCert));
-        executor.TestPerson = await builder.Build(environmentBuilder);
+        await environmentBuilder.StartAsync(x => OnAfterDatabaseStartup(x));
+        var testPerson = await builder.Build(environmentBuilder);
 
+        TestExecutor executor = new TestExecutor(environmentBuilder, testPerson);
         return executor;
     }
 
@@ -66,7 +67,7 @@ public class TestExecutor : IAsyncDisposable
         return guid.ToString();
     }
 
-    private static async Task OnAfterDatabaseStartup(IContainerEnvironmentBuilder builder, bool useLssCert)
+    private static async Task OnAfterDatabaseStartup(IContainerEnvironmentBuilder builder)
     {
         if (builder.ProfileDataDb is not null)
         {

@@ -30,7 +30,7 @@ public class LssTest
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment).WithCv();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment, useLssCert: true))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
             LssTestContext context = await executor.CreateLssContext();
             FrontPage frontPage = await context.GotoFrontPage();

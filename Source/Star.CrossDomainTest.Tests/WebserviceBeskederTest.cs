@@ -55,9 +55,6 @@ internal class WebserviceBeskederTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            //TODO: Fjern denne linje, når ssl bug er løst
-            await Task.Delay(2000);
-
             // Arrange
             var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName);
             var handle = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
@@ -166,9 +163,6 @@ internal class WebserviceBeskederTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            //TODO: Fjern denne linje, når ssl bug er løst
-            await Task.Delay(2000);
-
             // Arrange
             string baseUrl0 = environment.Webhooks[0].ToDockerHttpEndpoint();
             string baseUrl1 = environment.Webhooks[1].ToDockerHttpEndpoint();

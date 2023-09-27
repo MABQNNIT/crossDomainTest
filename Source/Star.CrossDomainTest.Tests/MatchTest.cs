@@ -11,9 +11,6 @@
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
-                //TODO: Fjern denne linje, når ssl bug er løst
-                await Task.Delay(2000);
-
                 await executor.InMatch().AsStar().Call(x => x.CodeLists.V1.GetCodeLists());
             }
         }

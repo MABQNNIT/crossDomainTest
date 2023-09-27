@@ -22,9 +22,6 @@ public class JobSearchTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            //TODO: Fjern denne linje, når ssl bug er løst
-            await Task.Delay(2000);
-
             await executor.InJobSearch().AsStar().Call(x => x.CvSoege.V1.Fritekstsoegning());
             await executor.InCustomMockServer(environment.Dawa!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
             await executor.InCustomMockServer(environment.AnkiroManagement!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });

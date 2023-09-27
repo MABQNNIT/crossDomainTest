@@ -33,8 +33,7 @@ public sealed class WebApiBuilder : ContainerBuilder<WebApiBuilder, WebApiContai
             .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithExposedPort(443)
-            //.WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy())) //TODO: this ought to be in place, but causes timeout exception when starting LSS in webapp.
-            ;
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy())); //TODO: this ought to be in place, but causes timeout exception when starting LSS in webapp.
     }
 
     protected override WebApiBuilder Clone(IResourceConfiguration<CreateContainerParameters> resourceConfiguration)

@@ -77,8 +77,8 @@ public class TestExecutor : IAsyncDisposable
             await new ProfileDataBuilder(builder.ProfileDataDb.GetConnectionString(true))
                 .AddWebServiceUser(functionCertificateUserName, x => x
                     .WithStarApplication(StarApplication.DFDG, StarApplication.Jobnet)
-                    .WithOrganisation(OrganisationTypeCodeList.JobCenter, "10100", "75100")
-                    .WithOrganisation(OrganisationTypeCodeList.AKasse, "17", "42"))
+                    .WithOrganisation(OrganisationTypeCodeList.JobCenter, "10100", "75100", "53000")
+                    .WithOrganisation(OrganisationTypeCodeList.AKasse, "15", "17", "42"))
                 .AddWebServiceUser(lssUserName, x => x.WithStarApplication(StarApplication.LSS))
                 .Build();
         }

@@ -11,24 +11,11 @@ public class LssTest
     [Test]
     public async Task TestLss()
     {
-        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
-            .WithRabbitMq()
-            .WithProfileData()
-            .WithStagingDwh()
-            .WithMockServerDfdg(scriptSubFolder: "Simple1")
-            .WithMockServerJobnet(scriptSubFolder: "Simple1")
-            .WithMockServerLegacy(scriptSubFolder: "Simple1")
-            .WithJobSearchDb().WithJobSearchWebApi()
-            .WithBorgerkommunikationDb().WithBorgerkommunikationWebApi()
-            .WithBorgerindsatsDb().WithBorgerindsatsWebApi()
-            .WithVisiteringOgStatusDb().WithVisiteringOgStatusWebApi()
-            .WithKontaktforloebDb().WithKontaktforloebWebApi()
-            .WithVirksomhedsIndsatsDb().WithVirksomhedsIndsatsWebApi()
-            .WithYdelsesudstillingDb().WithYdelsesudstillingWebApi()
-            .WithLss()
-            .Build();
+        IContainerEnvironmentBuilder environment = GetEnvironment();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment).WithCv();
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog
+            .GetDagpengeModtager(environment)
+            .WithCv();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
@@ -57,5 +44,25 @@ public class LssTest
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
         }
+    }
+
+    private static IContainerEnvironmentBuilder GetEnvironment()
+    {
+        return ContainerEnvironmentBuilderFactory.Create()
+            .WithRabbitMq()
+            .WithProfileData()
+            .WithStagingDwh()
+            .WithMockServerDfdg(scriptSubFolder: "Simple1")
+            .WithMockServerJobnet(scriptSubFolder: "Simple1")
+            .WithMockServerLegacy(scriptSubFolder: "Simple1")
+            .WithJobSearchDb().WithJobSearchWebApi()
+            .WithBorgerkommunikationDb().WithBorgerkommunikationWebApi()
+            .WithBorgerindsatsDb().WithBorgerindsatsWebApi()
+            .WithVisiteringOgStatusDb().WithVisiteringOgStatusWebApi()
+            .WithKontaktforloebDb().WithKontaktforloebWebApi()
+            .WithVirksomhedsIndsatsDb().WithVirksomhedsIndsatsWebApi()
+            .WithYdelsesudstillingDb().WithYdelsesudstillingWebApi()
+            .WithLss()
+            .Build();
     }
 }

@@ -14,9 +14,6 @@ public class SecurityTests
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            //TODO: Fjern nedenstående linje, når SSL fejlen er rettet
-            await Task.Delay(2000);
-
             await executor.InJobSearch().AsCitizen().Call(x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
             await executor.InJobSearch().AsStar().Call(x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
             await executor.InJobSearch().AsJobCenter().Call(x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
@@ -37,9 +34,6 @@ public class SecurityTests
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            //TODO: Fjern nedenstående linje, når SSL fejlen er rettet
-            await Task.Delay(2000);
-
             const int expectedErrorCode = 4575;
             await executor.InJobSearch().AsJobCenter("75100").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
             await executor.InJobSearch().AsUnemploymentFund("17").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
@@ -59,9 +53,6 @@ public class SecurityTests
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            //TODO: Fjern nedenstående linje, når SSL fejlen er rettet
-            await Task.Delay(2000);
-
             const int expectedErrorCode = 1100;
             await executor.InJobSearch().AsStar(StarApplication.EOeS).ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
             await executor.InJobSearch().AsJobCenter("47900").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());

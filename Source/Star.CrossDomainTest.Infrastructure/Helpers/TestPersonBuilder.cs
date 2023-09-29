@@ -310,6 +310,14 @@ public class TestPersonBuilder
         return this;
     }
 
+    [Description("Læg data i AuthorityDirectMunicipalityJobCenterRelation tabellen")]
+    public TestPersonBuilder WithAuthorityDirectMunicipalityJobCenterRelationTestData(int? onlyMunicipalityCode = null)
+    {
+        _borgerKommunikationTestPersonCreator.WithAuthorityDirectMunicipalityJobCenterRelationTestData(onlyMunicipalityCode);
+
+        return this;
+    }    
+
     public async Task<TestPerson> Build(IContainerEnvironmentBuilder builder)
     {
         string cpr = _cpr ?? new RandomCprGenerator().Generate(_age, cpr => false);

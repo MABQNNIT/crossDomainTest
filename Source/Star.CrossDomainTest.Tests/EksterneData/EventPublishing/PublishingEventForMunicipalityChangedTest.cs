@@ -15,10 +15,12 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             Guid indkaldelseIdentifier = Guid.NewGuid();
             DateTime moedeStart = DateTime.Now.AddDays(10);
 
+            int newMunicipality = 157;
+
             TestPersonBuilder builder = TestPersonBuilder.Create(environment)
+                .WithAuthorityDirectMunicipalityJobCenterRelationTestData(newMunicipality)
                 .WithJobCenter("10101")
                 .WithMunicipality("101")
-                .WithPersonName()
                 .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .WithCompanyCoreDataAndProductionUnit("12345678", "1234567890")
                 .WithExternalOperatorRun("12345678", "10101", DateTime.Today.AddDays(-100), null)
@@ -31,24 +33,24 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 var Jobcentertilknytning = await executor.InBorgerkommunikation().AsStar().Call(x => x.Jobcentertilknytning.V1.GetJobcentertilknytning());
                 Assert.AreEqual(10101, Jobcentertilknytning.ReturnValue.Jobcentertilknytning.JobcenterKode);
 
-                var henvisning = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetHenvisningerForJobcenter(10101));
-                Assert.AreEqual(1, henvisning.ReturnValue.AndenAktoererDto.Count());
+                var henvisninger = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetHenvisningerForJobcenter(10101));
+                Assert.AreEqual(1, henvisninger.ReturnValue.AndenAktoererDto.Count());
 
                 var indkaldelser = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V1.GetIndkaldelser());
                 Assert.AreEqual(1, indkaldelser.ReturnValue.Indkaldelser.Count());
 
                 // Opdatér kommune i BI og afvikl EventPublisher
-                await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertMunicipalityChange(157, db, testPerson));
+                await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertMunicipalityChange(newMunicipality, db, testPerson));
                 var handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
-                // Afvent at alle event er håndterer også de videresendte event fra Borgerkommunikation
+                // Afvent at alle events er håndteret også de videresendte event fra Borgerkommunikation
                 await handle.WaitForAllEventsToComplete();
 
                 Jobcentertilknytning = await executor.InBorgerkommunikation().AsStar().Call(x => x.Jobcentertilknytning.V1.GetJobcentertilknytning());
-                Assert.AreEqual(15700, Jobcentertilknytning.ReturnValue.Jobcentertilknytning.JobcenterKode);
+                Assert.AreEqual(newMunicipality * 100 + 1, Jobcentertilknytning.ReturnValue.Jobcentertilknytning.JobcenterKode);
 
-                henvisning = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetHenvisningerForJobcenter(10101));
-                Assert.AreEqual(0, henvisning.ReturnValue.AndenAktoererDto.Count());
+                henvisninger = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetHenvisningerForJobcenter(10101));
+                Assert.AreEqual(0, henvisninger.ReturnValue.AndenAktoererDto.Count());
 
                 indkaldelser = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V1.GetIndkaldelser());
                 Assert.AreEqual(0, indkaldelser.ReturnValue.Indkaldelser.Count());

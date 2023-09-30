@@ -472,7 +472,18 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             NameSeedPrefix: "eksternkommunikation",
             ConnectionStringConfigurationName: "ConnectionStrings__UserConnectionString",
             DatabaseContext: EksternKommunikation.Database,
-            InitializationAction: (cont) => EksternKommunikation = EksternKommunikation with { Foundation = cont }
+            InitializationAction: (cont) => EksternKommunikation = EksternKommunikation with { Foundation = cont },
+            PostAction: builder => builder
+                .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
+                .WithEnvironment("ClientCertPassword", Constants.LSSClientCertInfo.Password)
+/*
+ Add this:
+"AppSettings": {
+"CallerIdentifier": "CVR:55568510-FID:9200000000964",
+"EnvironmentName": "DEVELOPMENT",
+"CertificateSerialNumber": "UI:DK-O:G:943CDD6F-374F-413D-AF54-6E677AB0F439",
+"ExternalCertificateSerialNumber": "UI:DK-O:G:04e49b3b-847e-47ec-b292-a6e3a48e6d37"
+}*/
         );
         return WithEventReceiver(new[] { arg });
     }
@@ -1306,7 +1317,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         {
             BeforeEventReceiverStartValidation(arg);
 
-            EventReceiverContainer container = new EventReceiverContainerBuilder()
+            var builder = new EventReceiverContainerBuilder()
                 .WithImage(arg.ImageName)
                 .WithPublisherApplication(arg.PublisherApplication)
                 .WithName(GetNameSeed($"{arg.NameSeedPrefix}-{arg.PublisherApplication.GetValueForDockerImage()}-eventreceiver.star.localhost"))
@@ -1317,8 +1328,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
                 .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
                 .DependsOnExpression(() => _initContainer)
                 .DependsOnExpression(() => arg.DatabaseContext!.Access.Container)
-                .DependsOnExpression(() => RabbitMqContainer)
-                .Build();
+                .DependsOnExpression(() => RabbitMqContainer);
+
+            if (arg.PostAction is not null)
+            {
+                builder = arg.PostAction(builder);
+            }
+
+            var container = builder.Build();
             _containers.Add(container);
 
             arg.InitializationAction?.Invoke(container);
@@ -1484,7 +1501,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     private static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);
 }
-public record EventReceiverArgs(StarApplication PublisherApplication, string ImageName, string NameSeedPrefix, string ConnectionStringConfigurationName, DatabaseContext? DatabaseContext, Action<EventReceiverContainer>? InitializationAction);
+public record EventReceiverArgs(StarApplication PublisherApplication, string ImageName, string NameSeedPrefix, string ConnectionStringConfigurationName, DatabaseContext? DatabaseContext, Action<EventReceiverContainer>? InitializationAction, Func<ContainerBuilder<EventReceiverContainerBuilder, EventReceiverContainer, EventReceiverConfiguration>, ContainerBuilder<EventReceiverContainerBuilder, EventReceiverContainer, EventReceiverConfiguration>>? PostAction = null);
 public record DatabaseContext(DatabaseServer Access, string DatabaseName, UsernamePasswordSet Credentials);
 public record DatabaseServer(MsSqlContainer Container, int ExternalPort, string ContainerName);
 public record DatabaseFiles(string ImageName, string DatabaseName, string DataFile, string LogFile, UsernamePasswordSet Credentials)

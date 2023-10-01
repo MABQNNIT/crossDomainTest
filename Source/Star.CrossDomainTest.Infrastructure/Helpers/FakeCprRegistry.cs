@@ -2,6 +2,10 @@
 {
     internal static class FakeCprRegistry
     {
+        /// <summary>
+        /// Returnerer lovlige falske cprnumre fra denne liste: https://starwiki.atlassian.net/wiki/spaces/CITY/pages/1422721068/Fiktive+Test-CPR-numre+personnumre
+        /// </summary>
+        /// <returns></returns>
         public static IEnumerable<string> GetFakeCprs() => new[]
         {
             "0110729995",

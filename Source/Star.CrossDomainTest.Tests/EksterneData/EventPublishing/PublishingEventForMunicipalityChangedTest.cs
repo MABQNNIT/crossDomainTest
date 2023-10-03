@@ -18,15 +18,15 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             int newMunicipality = 157;
 
             TestPersonBuilder builder = TestPersonBuilder.Create(environment)
-                .WithAuthorityDirectMunicipalityJobCenterRelationTestData(newMunicipality)
+                .InBorgerkommunikation(x => x.WithAuthorityDirectMunicipalityJobCenterRelationTestData(newMunicipality))
                 .WithJobCenter("10101")
                 .WithMunicipality("101")
                 .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
-                .WithCompanyCoreDataAndProductionUnit("12345678", "1234567890")
+                .InBorgerkommunikation(x => x.WithCompanyCoreDataAndProductionUnit("12345678", "1234567890"))
                 .WithExternalOperatorRun("12345678", "10101", DateTime.Today.AddDays(-100), null)
-                .WithCustomIndkaldelse(x => x.WithIdentifier(indkaldelseIdentifier)
+                .InKontaktforloeb(x => x.WithCustomIndkaldelse(y => y.WithIdentifier(indkaldelseIdentifier)
                     .WithOprindeligeIndkaldendeMyndighed(OrganisationTypeCodeList.JobCenter, 10101)
-                    .WithMoedeTid(moedeStart));
+                    .WithMoedeTid(moedeStart)));
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {

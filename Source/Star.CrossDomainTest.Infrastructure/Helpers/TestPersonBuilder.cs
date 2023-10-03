@@ -286,38 +286,6 @@ public class TestPersonBuilder
         return this;
     }
 
-    [Description("Indkaldelse")]
-    public TestPersonBuilder WithCustomIndkaldelse(Action<IIndkaldelseBuilder> builder)
-    {
-        _kontaktforloebTestPersonCreator.WithCustomIndkaldelse(builder);
-
-        return this;
-    }
-
-    [Description("Virksomheds CVR og P-nummer")]
-    public TestPersonBuilder WithCompanyCoreDataAndProductionUnit(string cvr, string pUnit)
-    {
-        _borgerKommunikationTestPersonCreator.WithCompanyCoreDataAndProductionUnit(cvr, pUnit);
-
-        return this;
-    }
-
-    [Description("Anden aktør henvisning")]
-    public TestPersonBuilder WithExternalOperatorRun(string cvr, string impersonatedOrganisationCode, DateTime startDate, DateTime? endDate = null)
-    {
-        _borgerKommunikationTestPersonCreator.WithExternalOperatorRun(cvr, impersonatedOrganisationCode, startDate, endDate);
-
-        return this;
-    }
-
-    [Description("Læg data i AuthorityDirectMunicipalityJobCenterRelation tabellen")]
-    public TestPersonBuilder WithAuthorityDirectMunicipalityJobCenterRelationTestData(int? onlyMunicipalityCode = null)
-    {
-        _borgerKommunikationTestPersonCreator.WithAuthorityDirectMunicipalityJobCenterRelationTestData(onlyMunicipalityCode);
-
-        return this;
-    }    
-
     public async Task<TestPerson> Build(IContainerEnvironmentBuilder builder)
     {
         string cpr = _cpr ?? new RandomCprGenerator().Generate(_age, cpr => false);

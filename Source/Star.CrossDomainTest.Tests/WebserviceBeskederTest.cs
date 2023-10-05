@@ -15,7 +15,7 @@ internal class WebserviceBeskederTest
     {
         IContainerEnvironmentBuilder environment = GetEnvironmentWithJobSearch();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         const int entityType = (int)EntityTypeCodeList.Cv;
         const string systemName = "System 1";
@@ -26,7 +26,7 @@ internal class WebserviceBeskederTest
         {
             await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription(entityType, 2, unemploymentFundId, systemName, baseUrl);
             await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription(entityType, 2, unemploymentFundId, systemName, "/webhook");
-
+            await executor.InEventBroker().PublishEvent(new Kasper());
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
             IServiceCallResult<Guid> handle = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
             await handle.WaitForAllEventsToComplete();

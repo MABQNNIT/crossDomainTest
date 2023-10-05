@@ -1,5 +1,6 @@
 ﻿using System.Linq.Expressions;
 using System.Runtime.CompilerServices;
+using Star.Foundation.EventBroker.Shared.Configuration;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
@@ -86,14 +87,27 @@ public static class Extensions
             where T2 : IContainer
             where T3 : IContainerConfiguration
     {
+        var config = GetRabbitMqConfiguration(containerNameFunc("myrabbitMq.star.localhost"));
         return container
-            .WithEnvironment("RabbitMq__HostName", containerNameFunc("myrabbitMq.star.localhost"))
-            .WithEnvironment("RabbitMq__UserName", "guest")
-            .WithEnvironment("RabbitMq__Password", "guest")
-            .WithEnvironment("RabbitMq__VirtualHost", "/")
+            .WithEnvironment("RabbitMq__HostName", config.HostName)
+            .WithEnvironment("RabbitMq__UserName", config.UserName)
+            .WithEnvironment("RabbitMq__Password", config.Password)
+            .WithEnvironment("RabbitMq__VirtualHost", config.VirtualHost)
             .WithEnvironment("RabbitMq__ConcurrentMessageLimit", "1")
             .WithEnvironment("RabbitMq__PrefetchCount", "1");
     }
+
+    public static RabbitMqConfiguration GetRabbitMqConfiguration(string host)
+    {
+        return new RabbitMqConfiguration
+        {
+            UserName = "guest",
+            Password = "guest",
+            VirtualHost = "/",
+            HostName = host
+        };
+    }
+
     public static ContainerBuilder<T, T2, T3> AddLogConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, string servicename)
        where T : ContainerBuilder<T, T2, T3>
        where T2 : IContainer

@@ -22,6 +22,7 @@
 		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2023.4.0.19" />
 		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2023.4.0.10" />
 		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2023.4.0.19" />
+		<PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2023.4.0.10" />
 		<PackageReference Include="Star.Foundation.Framework" Version="2023.4.0.10" />
 		<PackageReference Include="Star.Foundation.Security" Version="2023.4.0.10" />
 		<PackageReference Include="Star.Foundation.DataAccess" Version="2023.4.0.10" />

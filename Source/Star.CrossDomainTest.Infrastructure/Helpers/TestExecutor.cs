@@ -13,7 +13,11 @@ using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.CrossDomainTest.Infrastructure.UiTest;
 using Star.Foundation.Framework.CodeListEnums;
 using System.Net.Http;
-using BorgerkommunikationBatchJobFacade = Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation.BorgerkommunikationBatchJobFacade;
+using Star.CrossDomainTest.Infrastructure.Facades;
+using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker;
+using Star.Foundation.EventBroker.Publish.Extensions;
+using Star.Foundation.Framework.Cqs.Decorators.EventBrokerPublisher;
+using Star.Foundation.Framework.DependencyInjection;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -30,7 +34,7 @@ public class TestExecutor : IAsyncDisposable
     {
         _containerEnvironmentBuilder = containerEnvironmentBuilder;
         TestPerson = testPerson;
-        ServiceProvider = BuildServiceProvider();
+        ServiceProvider = BuildServiceProvider(_containerEnvironmentBuilder);
     }
 
     public string SwitchCpr()
@@ -84,7 +88,7 @@ public class TestExecutor : IAsyncDisposable
         }
     }
 
-    private IServiceProvider BuildServiceProvider()
+    private IServiceProvider BuildServiceProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
     {
         IServiceCollection services = new ServiceCollection();
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
@@ -101,6 +105,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<VirksomhedsIndsatsBatchJobFacade>();
         services.AddTransient<VisiteringOgStatusBatchJobFacade>();
         services.AddTransient<YdelsesudstillingBatchJobFacade>();
+        services.AddTransient<NoBatchJobFacade>();
 
         services.AddTransient<IBorgerindsatsDefaultDataProvider, BorgerindsatsDefaultDataProvider>();
         services.AddTransient<IBorgerkommunikationDefaultDataProvider, BorgerkommunikationDefaultDataProvider>();
@@ -125,6 +130,20 @@ public class TestExecutor : IAsyncDisposable
         services.AddSingleton<IYdelsesudstillingEndpointProvider>(x => new YdelsesudstillingEndpointProvider(_containerEnvironmentBuilder));
 
         services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
+        services.AddTransient<ISecurityContextProvider, A>();
+        if (containerEnvironmentBuilder.RabbitMqContainer is not null)
+        {
+            services.AddFeatures(options =>
+            {
+                options.AddPipelineExtension(new EventBrokerPublisherPipelineExtension());
+            }, new[] { GetType().Assembly });
+            services.AddEventPublisher(eventPublisherOptions =>
+                {
+                    eventPublisherOptions.LogOutgoingEventMessages = true;
+                },
+                options => options.Application = StarApplication.Uspecificeret,
+                Container.Extensions.GetRabbitMqConfiguration("localhost")); //we should use localhost here as eventpublishing is initiated from host-machine
+        }
         return services.BuildServiceProvider();
     }
 
@@ -254,6 +273,10 @@ public class TestExecutor : IAsyncDisposable
         //return new JobnetTestContext(new UiTestArguments(this, page, new Uri(_containerEnvironmentBuilder.JobnetApp.WebApp.ToDockerExternalHttpsEndpoint())));
         return new JobnetTestContext(new UiTestArguments(this, page, new Uri("https://jobnet-ui.star.localhost/")));
     }
+    public EventBrokerTestContext InEventBroker()
+    {
+        return new EventBrokerTestContext(TestContextArgs<NoBatchJobFacade>.Create<NoBatchJobFacade>(TestPerson, ServiceProvider, _containerEnvironmentBuilder));
+    }
 
     public async ValueTask DisposeAsync()
     {
@@ -290,3 +313,4 @@ public class TestExecutor : IAsyncDisposable
         return _context;
     }
 }
+

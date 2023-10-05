@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure;
+﻿using Star.Borgerkommunikation.ClientApi.V1.Jobcentertilknytning;
+using Star.CrossDomainTest.Infrastructure;
 using Star.Foundation.Framework.CodeListEnums;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
@@ -8,7 +9,10 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
     public class PublishingEventForMunicipalityChangedTest
     {
         [Test]
-        public async Task PublishBorgerstamdataOpdateretEvent_WithMunicipalityChange_ExpectSeveralEffects()
+        [TestCase(false)]
+        [TestCase(true)]
+        // [TestCaseNumber(69645)]
+        public async Task PublishBorgerstamdataOpdateretEvent_WithMunicipalityChange_ExpectSeveralEffects(bool newJobcenterHasPulledCitizen)
         {
             IContainerEnvironmentBuilder environment = CreateEnvironment();
 
@@ -19,6 +23,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             DateTime andenAktoerInitialSlutDato = DateTime.Today.AddDays(100);
 
             int newMunicipality = 157;
+            int newJobcenter = newMunicipality * 100 + 1;
 
             TestPersonBuilder builder = TestPersonBuilder.Create(environment)
                 .InBorgerkommunikation(x => x.WithAuthorityDirectMunicipalityJobCenterRelationTestData(newMunicipality))
@@ -54,6 +59,29 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 
                 // Act
                 
+                if (newJobcenterHasPulledCitizen)
+                {
+                    UpdateJobcentertilknytningRequestDto request = new(newJobcenter);
+                    //handle = await executor.InBorgerkommunikation().AsJobCenter(newJobcenter.ToString()).Call(x => x.Jobcentertilknytning.V1.UpdateJobcentertilknytning(request));
+                    var handleUpdate = await executor.InBorgerkommunikation().AsStar().Call(x => x.Jobcentertilknytning.V1.UpdateJobcentertilknytning(request));
+
+                    await handleUpdate.WaitForAllEventsToComplete();
+
+                    // Assert
+
+                    var JobcentertilknytningForPulledCitizen = await executor.InBorgerkommunikation().AsStar().Call(x => x.Jobcentertilknytning.V1.GetJobcentertilknytning());
+                    Assert.AreEqual(newJobcenter, JobcentertilknytningForPulledCitizen.ReturnValue.Jobcentertilknytning.JobcenterKode);
+
+                    var henvisningerForPulledCitizen = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetAndenAktoerHenvisninger());
+                    Assert.AreEqual(1, henvisningerForPulledCitizen.ReturnValue.Henvisninger.Count());
+                    Assert.AreEqual(andenAktoerInitialSlutDato, henvisningerForPulledCitizen.ReturnValue.Henvisninger.ElementAt(0).SlutDato);
+
+                    var indkaldelserForPulledCitizen = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V1.GetIndkaldelser());
+                    Assert.AreEqual(1, indkaldelserForPulledCitizen.ReturnValue.Indkaldelser.Count());
+                }
+
+                // Act
+
                 // Opdatér kommune i BI og afvikl EventPublisher
                 await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertMunicipalityChange(newMunicipality, db, testPerson));
                 handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
@@ -64,7 +92,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 // Assert
 
                 var JobcentertilknytningAfter = await executor.InBorgerkommunikation().AsStar().Call(x => x.Jobcentertilknytning.V1.GetJobcentertilknytning());
-                Assert.AreEqual(newMunicipality * 100 + 1, JobcentertilknytningAfter.ReturnValue.Jobcentertilknytning.JobcenterKode);
+                Assert.AreEqual(newJobcenter, JobcentertilknytningAfter.ReturnValue.Jobcentertilknytning.JobcenterKode);
 
                 var henvisningerAfter = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetAndenAktoerHenvisninger());
                 Assert.AreEqual(1, henvisningerAfter.ReturnValue.Henvisninger.Count());

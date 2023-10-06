@@ -26,10 +26,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public WebAppContainer? Lss { get; private set; }
     public JobnetEnvironment? JobnetApp { get; } = new("NOT_IMPLEMENTED", null, null);
-    public TaxonomyEnvironment Taxonomy { get; private set; } = new("99", null, null);
+    public TaxonomyEnvironment Taxonomy { get; private set; } = new("198", null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-2023.3", null, null);
-    public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
-    public AuthAccessEnvironment AuthAccess { get; private set; } = new("RC", null, null);
+    public IdentityServerEnvironment IdentityServer { get; private set; } = new("4-RC", null, null);
+    public AuthAccessEnvironment AuthAccess { get; private set; } = new("9-RC", null, null);
     public WebApiContainer? ApiGateway { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public DatabaseContext? ProfileDataDb { get; private set; }
@@ -976,7 +976,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/identityserver-db:1", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/identityserver-db-crossdomaintest:4-RC", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -1000,6 +1000,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d75")
             .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
             .WithEnvironment("UserAccessRestService__BaseUrl", AuthAccess.ToDockerHttpsWebServiceUserEndpoint(GetNameSeed(AuthAccess.BaseName())))
+            .WithEnvironment("UserAccessRestService__GetAccessScopesPath", "/accessscopes/{subjectSerialNumber}/{organisationCode}/{organisationType}/{domainName}")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -1027,7 +1028,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/authaccess-db-thin:latest-stable-RC", databaseName, "AuthAccessDb.mdf", "AuthAccessDb_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/authaccess-db-thin:latest-stable-RC", databaseName, "AuthAccessEngineDb.mdf", "AuthAccessEngineDb_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -1067,7 +1068,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         Increment(ref _webApiPortCounter);
 
         var apiGateway = new WebApiBuilder()
-            .WithImage("starplatform.azurecr.io/apigateway:RC")
+            .WithImage("starplatform.azurecr.io/apigateway:0.0.3-RC.C3f4a30d")
             .WithName(GetNameSeed("apigateway.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -1081,6 +1082,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("AZURE_CLIENT_SECRET", ".lT8Q~OTWByg_kluhuoFm6l1cpaMyjAtcu6CYatc") //Will expire at some point
             .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d75")
             .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
+            
+            .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
+            .WithEnvironment("FeatureManagement__DisableAllRevocationChecks", "true")
+            .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
+            .WithEnvironment("ProviderOptions__CertificateForwardingHeader", "X-Forwarded-Tls-Client-Cert")
+            
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -1413,9 +1420,17 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
         using ContainerExitedObserver containerExitedObserver = ContainerExitedObserver.Start(_containers, cancellationTokenSource);
 
-        List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync(cancellationTokenSource.Token)).ToList();
 
-        await Task.WhenAll(containerStartTask);
+        _containers.ForEach(async obj =>
+        {
+            Console.WriteLine(obj.Image.Name);
+            await obj.StartAsync(cancellationTokenSource.Token);
+            Console.WriteLine($"{obj.Image.Name} was processed.");
+        });
+
+        //List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync(cancellationTokenSource.Token)).ToList();
+
+        //await Task.WhenAll(containerStartTask);
     }
 
     private MsSqlContainer WithSqlServer(int port, string sqlServerContainerName)
@@ -1464,13 +1479,26 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
                 string destinationDataFilePath = $"/var/opt/mssql/data/{file}";
                 await _databaseServer.Container.CopyFileAsync(destinationDataFilePath, sourceFileBytes);
             }
-            byte[]? addLoginScriptBytes = await container.ReadFileAsync($"/app/AddLogins.sql");
+
+            byte[]? addLoginScriptBytes = null;
+
+            try
+            {
+                addLoginScriptBytes = await container.ReadFileAsync($"/app/AddLogins.sql");
+            }
+            catch (FileNotFoundException e)
+            {
+                // We don't need this file.
+            }
 
             string sql = item.GetCreateDatabaseScript(files[0], files[1]);
             await _databaseServer.Container.ExecScriptAsync(sql, MsSqlBuilder.SaCredentials);
 
+            if (addLoginScriptBytes != null)
+            {
             string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
             await _databaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
+            }
 
             foreach (string user in item.Credentials.GetAllUserNames())
             {

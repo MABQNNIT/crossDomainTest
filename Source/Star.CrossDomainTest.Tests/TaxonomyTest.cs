@@ -53,7 +53,7 @@ public class TaxonomyTest
             .WithTaxonomyDb()
             .WithIdentityServerDb()
             .WithAuthAccessDb()
-            .WithRabbitMq()
+            //.WithRabbitMq()
             .WithAuthAccess()
             .WithIdentityServer()
             .WithApiGateway()
@@ -65,15 +65,15 @@ public class TaxonomyTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            //var connectionString = environment.AuthAccess.Database.GetConnectionString(true);
+            var connectionString = environment.AuthAccess.Database.GetConnectionString(true);
 
-            //await using (var conn = new SqlConnection(connectionString))
-            //{
-            //    var cmd = conn.CreateCommand();
-            //    cmd.CommandText = GetCmdCommandText();
-            //    conn.Open();
-            //    cmd.ExecuteNonQuery();
-            //}
+            await using (var conn = new SqlConnection(connectionString))
+            {
+                var cmd = conn.CreateCommand();
+                cmd.CommandText = GetCmdCommandText();
+                conn.Open();
+                cmd.ExecuteNonQuery();
+            }
 
             var result = await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations());
             var v = await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<LogEntry>();

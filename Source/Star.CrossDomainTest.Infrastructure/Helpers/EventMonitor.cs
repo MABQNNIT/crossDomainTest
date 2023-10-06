@@ -34,7 +34,7 @@ internal class EventMonitor : IEventMonitor
     private async Task WaitForPublishedEvent(IContainer container, IContainerEnvironmentBuilder environment, PublishedEvent publishedEvent)
     {
         EventConsumedResult handle = await _eventWaiter.WaitForConsumedEventOfType(container, publishedEvent, 20000);
-        
+
         foreach (PublishedEvent @event in handle.PublishedEvents)
         {
             IEnumerable<IContainer> listeningContainers = ResolveListeningContainers(environment, @event);
@@ -47,10 +47,18 @@ internal class EventMonitor : IEventMonitor
 
     private IEnumerable<IContainer> ResolveListeningContainers(IContainerEnvironmentBuilder environment, PublishedEvent @event)
     {
-        return environment.GetEnvironments()
+        IEnumerable<EventReceiverContainer> eventReceivers = environment.GetEnvironments()
             .SelectMany(x => x.GetEventReceiverContainers())
             .Where(x => x is not null)
-            .Where(x => x!.PublisherApplication.In(@event.PublisherApplication, default)) //TODO: fix magic value for the special foundational events
+            .ToList()!;
+
+        if (@event.FullName.StartsWith("Star.Foundation.Events."))
+        {
+            return eventReceivers.Where(x => x.Name.Contains("eksternkommunikation-foundation-eventreceiver"));
+        }
+
+        return eventReceivers
+            .Where(x => x!.PublisherApplication.In(@event.PublisherApplication))
             .ToList()!;
     }
 

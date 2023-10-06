@@ -38,6 +38,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
+                // TODO: Hvis følgende 3 kodelinjer kunne erstattes af noget i builderen, så ville det være pænere
                 // Læg data i tabellen [Borgerkommunikation].[dbo].[Borgerstamdata] ved at sende et BorgerstamdataOpdateretEvent
                 await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertMunicipalityChange(101, db, testPerson));
                 var handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
@@ -62,7 +63,8 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 if (newJobcenterHasPulledCitizen)
                 {
                     UpdateJobcentertilknytningRequestDto request = new(newJobcenter);
-                    //handle = await executor.InBorgerkommunikation().AsJobCenter(newJobcenter.ToString()).Call(x => x.Jobcentertilknytning.V1.UpdateJobcentertilknytning(request));
+                    // TODO: Jeg ville gerne kalde som Jobcenter i den følgende linje, men det virker ikke
+                    //handleUpdate = await executor.InBorgerkommunikation().AsJobCenter(newJobcenter.ToString()).Call(x => x.Jobcentertilknytning.V1.UpdateJobcentertilknytning(request));
                     var handleUpdate = await executor.InBorgerkommunikation().AsStar().Call(x => x.Jobcentertilknytning.V1.UpdateJobcentertilknytning(request));
 
                     await handleUpdate.WaitForAllEventsToComplete();

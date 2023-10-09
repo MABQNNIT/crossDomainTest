@@ -1318,6 +1318,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
                 .DependsOnExpression(() => _initContainer)
                 .DependsOnExpression(() => arg.DatabaseContext!.Access.Container)
                 .DependsOnExpression(() => RabbitMqContainer)
+                .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
+                .WithEnvironment("ClientCertPassword", Constants.ModerniseringFunktionscertifikatCertInfo.Password)
+                .WithResourceMapping(GetClientCertificate(), "/https/clientcert.pfx")
                 .Build();
             _containers.Add(container);
 

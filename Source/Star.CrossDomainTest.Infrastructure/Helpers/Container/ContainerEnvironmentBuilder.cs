@@ -1,6 +1,7 @@
 ﻿using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
+using Star.JobSearch.Cv.DomainModel.Common;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
@@ -28,8 +29,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public JobnetEnvironment? JobnetApp { get; } = new("NOT_IMPLEMENTED", null, null);
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("198", null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-2023.3", null, null);
-    public IdentityServerEnvironment IdentityServer { get; private set; } = new("4-RC", null, null);
-    public AuthAccessEnvironment AuthAccess { get; private set; } = new("9-RC", null, null);
+    public IdentityServerEnvironment IdentityServer { get; private set; } = new("10-RC", null, null);
+    public AuthAccessEnvironment AuthAccess { get; private set; } = new("13-RC", null, null);
     public WebApiContainer? ApiGateway { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public DatabaseContext? ProfileDataDb { get; private set; }
@@ -116,9 +117,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
         if (_sslTrustStoreCreated)
         {
-            await _sslTrustStore.DeleteAsync();
+            //await _sslTrustStore.DeleteAsync();
         }
-        await _sslTrustStore.DisposeAsync();
+       // await _sslTrustStore.DisposeAsync();
 
         _disposed = true;
     }
@@ -981,6 +982,26 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
+    public IContainerEnvironmentBuilderStep WithIdentityServerDbSeeder()
+    {
+        var container = new ContainerBuilder()
+            .WithImage("starplatform.azurecr.io/identityserverseeder:8-RC")
+            .WithName(GetNameSeed($"{IdentityServer.BaseName()}-seeder"))
+            
+            .WithEnvironment("ConnectionString", IdentityServer.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
+            .WithEnvironment("AZURE_CLIENT_SECRET", ".lT8Q~OTWByg_kluhuoFm6l1cpaMyjAtcu6CYatc") //Will expire at some point
+            .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d75")
+            .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
+            .DependsOnExpression(() => IdentityServer.Database)
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .Build();
+
+        _containers.Add(container);
+        return this;
+    }
+
     public IContainerEnvironmentBuilderStep WithIdentityServer()
     {
         int port = _webApiPortCounter;
@@ -1068,7 +1089,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         Increment(ref _webApiPortCounter);
 
         var apiGateway = new WebApiBuilder()
-            .WithImage("starplatform.azurecr.io/apigateway:0.0.3-RC.C3f4a30d")
+            .WithImage("starplatform.azurecr.io/apigateway:0.0.3-RC.C34d1957")
             .WithName(GetNameSeed("apigateway.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)

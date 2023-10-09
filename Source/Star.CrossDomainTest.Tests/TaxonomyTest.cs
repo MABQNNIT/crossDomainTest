@@ -54,6 +54,7 @@ public class TaxonomyTest
             .WithIdentityServerDb()
             .WithAuthAccessDb()
             //.WithRabbitMq()
+            //.WithIdentityServerDbSeeder()
             .WithAuthAccess()
             .WithIdentityServer()
             .WithApiGateway()
@@ -87,7 +88,7 @@ public class TaxonomyTest
     {
         return @"DECLARE @providerName VARCHAR(200) = 'System2System'
 DECLARE @displayName VARCHAR(200) = 'JanD'
-DECLARE @subjectSerialNumber VARCHAR(200) = 'CVR:29973334'
+DECLARE @subjectSerialNumber VARCHAR(200) = '4e642f22-92e0-4d8f-8bcc-adf9b7ce39c5'
 DECLARE @organisationId INT = 44
 
 

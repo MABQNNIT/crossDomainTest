@@ -29,7 +29,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public JobnetEnvironment? JobnetApp { get; } = new("NOT_IMPLEMENTED", null, null);
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("198", null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-2023.3", null, null);
-    public IdentityServerEnvironment IdentityServer { get; private set; } = new("10-RC", null, null);
+    public IdentityServerEnvironment IdentityServer { get; private set; } = new("12-RC", null, null);
     public AuthAccessEnvironment AuthAccess { get; private set; } = new("13-RC", null, null);
     public WebApiContainer? ApiGateway { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
@@ -977,7 +977,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/identityserver-db-crossdomaintest:4-RC", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/identityserver-db-crossdomaintest:11-RC", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -1022,6 +1022,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
             .WithEnvironment("UserAccessRestService__BaseUrl", AuthAccess.ToDockerHttpsWebServiceUserEndpoint(GetNameSeed(AuthAccess.BaseName())))
             .WithEnvironment("UserAccessRestService__GetAccessScopesPath", "/accessscopes/{subjectSerialNumber}/{organisationCode}/{organisationType}/{domainName}")
+            .WithEnvironment("Parameters__ActiveOrganisationParameterName", "activeOrganisation")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -1043,7 +1044,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
-        const string databaseName = "AuthAccessDb";
+        const string databaseName = "AuthAccessEngineDb";
         AuthAccess = AuthAccess with
         {
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
@@ -1064,7 +1065,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithName(GetNameSeed(AuthAccess.BaseName()))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .WithEnvironment("ConnectionStrings__DefaultConnection", AuthAccess.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__UserConnectionString", AuthAccess.Database!.GetConnectionString(IsLocalHost))
             .AddLogConfiguration("authaccess")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
@@ -1441,17 +1442,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
         using ContainerExitedObserver containerExitedObserver = ContainerExitedObserver.Start(_containers, cancellationTokenSource);
 
+        List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync(cancellationTokenSource.Token)).ToList();
 
-        _containers.ForEach(async obj =>
-        {
-            Console.WriteLine(obj.Image.Name);
-            await obj.StartAsync(cancellationTokenSource.Token);
-            Console.WriteLine($"{obj.Image.Name} was processed.");
-        });
-
-        //List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync(cancellationTokenSource.Token)).ToList();
-
-        //await Task.WhenAll(containerStartTask);
+        await Task.WhenAll(containerStartTask);
     }
 
     private MsSqlContainer WithSqlServer(int port, string sqlServerContainerName)

@@ -54,7 +54,7 @@ public class TaxonomyTest
             .WithIdentityServerDb()
             .WithAuthAccessDb()
             //.WithRabbitMq()
-            //.WithIdentityServerDbSeeder()
+            .WithIdentityServerDbSeeder()
             .WithAuthAccess()
             .WithIdentityServer()
             .WithApiGateway()
@@ -66,16 +66,9 @@ public class TaxonomyTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            var connectionString = environment.AuthAccess.Database.GetConnectionString(true);
 
-            await using (var conn = new SqlConnection(connectionString))
-            {
-                var cmd = conn.CreateCommand();
-                cmd.CommandText = GetCmdCommandText();
-                conn.Open();
-                cmd.ExecuteNonQuery();
-            }
-
+            await CreateIdentity(environment);
+            
             var result = await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations());
             var v = await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<LogEntry>();
             var v2 = await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines(LogLevel.Debug);
@@ -84,53 +77,41 @@ public class TaxonomyTest
         }
     }
 
-    private static string GetCmdCommandText()
+    private async Task CreateIdentity(IContainerEnvironmentBuilder environment, 
+        string displayName = "Test-user-001", 
+        string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5", // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
+        int organisationId = 44)
     {
-        return @"DECLARE @providerName VARCHAR(200) = 'System2System'
-DECLARE @displayName VARCHAR(200) = 'JanD'
-DECLARE @subjectSerialNumber VARCHAR(200) = '4e642f22-92e0-4d8f-8bcc-adf9b7ce39c5'
-DECLARE @organisationId INT = 44
+        ArgumentNullException.ThrowIfNull(environment.AuthAccess.Database);
+
+        var connectionString = environment.AuthAccess.Database.GetConnectionString(true);
+
+        await using var conn = new SqlConnection(connectionString);
+
+        var cmd = conn.CreateCommand();
+        cmd.CommandText = @$"
+                    DECLARE @IdentityId INT;
+
+                    INSERT INTO[AuthAccessEngine].[Identity]
+                        ([DisplayName], [Active], [LastLogon], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
+                    VALUES
+                        ('{displayName}', 1, GETDATE(), GETDATE(), GETDATE(), NEWID(), '{{}}');
+                    SET @IdentityId = SCOPE_IDENTITY();
 
 
--- Husk at indsætte jeres egne værdier ifht.hvad i har brug for. Providername, displayname, key_value f.eks.subjectserialnumber
-DECLARE @IdentityTypeId INT;
-DECLARE @IdentityId INT;
-        DECLARE @IdentityKeyId INT;
-        DECLARE @UserOrganisationId INT;
+                    INSERT INTO[AuthAccessEngine].[IdentityKey]
+                        ([IdentityId], [IdentityTypeId], [KeyValue], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
+                    VALUES
+                        (@IdentityId, 1, '{subjectSerialNumber}', GETDATE(), GETDATE(), NEWID(), '{{}}');
 
-        --Insert a new IdentityType
-INSERT INTO[AuthAccessEngine].[IdentityType]
-        ([Type], [ProviderName], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
-VALUES
-           (1, @providerName, GETDATE(), GETDATE(), NEWID(), '{}');
-        SET @IdentityTypeId = SCOPE_IDENTITY();
+                    INSERT INTO[AuthAccessEngine].[UserOrganisation]
+                        ([OrganisationId], [IdentityId], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
+                    VALUES
+                        ({organisationId}, @IdentityId, GETDATE(), GETDATE(), NEWID(), '{{}}');
+                ";
 
-        --Insert a new Identity
-INSERT INTO[AuthAccessEngine].[Identity]
-        ([DisplayName], [Active], [LastLogon], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
-VALUES
-           (@displayName, 1, GETDATE(), GETDATE(), GETDATE(), NEWID(), '{}');
-        SET @IdentityId = SCOPE_IDENTITY();
-
-        --Insert a new IdentityKey
-INSERT INTO[AuthAccessEngine].[IdentityKey]
-        ([IdentityId], [IdentityTypeId], [KeyValue], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
-VALUES
-           (@IdentityId, @IdentityTypeId, @subjectSerialNumber, GETDATE(), GETDATE(), NEWID(), '{}');
-        SET @IdentityKeyId = SCOPE_IDENTITY();
-
-        --Insert a new UserOrganisation
-INSERT INTO[AuthAccessEngine].[UserOrganisation]
-        ([OrganisationId], [IdentityId], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
-VALUES
-           (@organisationId, @IdentityId, GETDATE(), GETDATE(), NEWID(), '{}');
-        SET @UserOrganisationId = SCOPE_IDENTITY();
-
-        --Insert a new UserOrganisationAccessScope -- - nr.scope afgør hvilket scope du tilknytter din bruger
-        INSERT INTO[AuthAccessEngine].[UserOrganisationAccessScope]
-                   ([UserOrganisationId], [AccessScopeId], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
-VALUES
-           (@UserOrganisationId, 1, GETDATE(), GETDATE(), NEWID(), '{}'); ";
+        conn.Open();
+        cmd.ExecuteNonQuery();
     }
 
     public static IContainerEnvironmentBuilder CreateEnvironment()

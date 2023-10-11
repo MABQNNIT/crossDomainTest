@@ -14,6 +14,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="Star.EksternKommunikation.Events" Version="2023.4.0.66" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj" />

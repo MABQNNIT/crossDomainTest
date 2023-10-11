@@ -1,5 +1,7 @@
-﻿using Star.Foundation.EventCore;
+﻿using Star.EksternKommunikation.Events.Security.V1;
+using Star.Foundation.EventCore;
 using Star.Foundation.EventCore.EventReplay;
+using Star.Foundation.Framework.CodeListEnums;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -16,13 +18,23 @@ internal class IamTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            IEvent i = new DummyEvent()
+            var @event = new BrugerOpdateretEvent
             {
-                Name = "Jensen"
+                Active = true,
+                ClientSystemTypeId = 1,
+                Displayname = "Test",
+                IsOrganisationCertificate = true,
+                Key = "Test",
+                Organisations = new List<Organisation>
+                {
+                    new Organisation { Code = "10100", Type = (int)OrganisationTypeCodeList.JobCenter }
+                }
             };
 
-            var result = await executor.InEventBroker().PublishEvent(i);
+            var result = await executor.InEventBroker().PublishEvent(@event);
             await result.WaitForAllEventsToComplete();
+
+
         }
     }
 
@@ -31,6 +43,8 @@ internal class IamTest
         return ContainerEnvironmentBuilderFactory.Create()
             .WithRabbitMq()
             .WithProfileData()
+            .WithEksternkommunikationDb()
+            .WithEksternkommunikationEventReceiver(StarApplication.DFDG)
             .Build();
     }
 }

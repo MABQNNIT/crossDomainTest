@@ -16,7 +16,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
     public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null);
-    public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null, null, null, null, null);
+    public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null, null, null, null, null, null);
     public BorgerkommunikationEnvironment Borgerkommunikation { get; private set; } = new("latest-stable", null, null, null, null, null);
     public VisiteringOgStatusEnvironment VisiteringOgStatus { get; private set; } = new("latest-stable", null, null, null, null, null);
     public KontaktforloebEnvironment Kontaktforloeb { get; private set; } = new("latest-stable", null, null, null, null, null);
@@ -451,6 +451,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             { StarApplication.Borgerkommunikation, (cont) => EksternKommunikation = EksternKommunikation with { BorgerkommunikationEventReceiver = cont } },
             { StarApplication.EksterneData, (cont) => EksternKommunikation = EksternKommunikation with { EksterneDataEventReceiver = cont } },
             { StarApplication.VisiteringOgStatus, (cont) => EksternKommunikation = EksternKommunikation with { VisiteringOgStatusEventReceiver = cont } },
+            { StarApplication.DFDG, (cont) => EksternKommunikation = EksternKommunikation with { DfdgEventReceiver = cont } },
         };
 
         var args = publisherApplications.Select(x => new EventReceiverArgs(

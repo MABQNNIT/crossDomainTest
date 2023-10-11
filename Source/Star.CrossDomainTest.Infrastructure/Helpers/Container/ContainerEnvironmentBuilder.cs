@@ -1166,43 +1166,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithLssForSit()
-    {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
-        var container = new WebAppBuilder()
-            .WithImage("starplatform.azurecr.io/lss-webapp:latest-stable")
-            //.WithImage($"lss-webapp")
-            .WithName(GetNameSeed("lss-webapp.star.localhost"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
-            .WithEnvironment("ClientCertPassword", Constants.LSSClientCertInfo.Password)
-            .WithEnvironment("LssFunctionCertificateSubjectName", Constants.LSSClientCertInfo.SubjectName)
-            .WithEnvironment("AppSettings__SamlHost", "amportalt13.startest.dk")
-            .WithEnvironment("AppSettings__SamlTarget", "LssDocker")
-            .WithEnvironment("AppSettings__WcfServiceAddress", "serviceT13.startest.dk")
-            .WithEnvironment("JobSearch.BaseUrl", "https://jobsearchT13.jobnettest.dk")
-            .WithEnvironment("Ydelsesudstilling.BaseUrl", "https://ydelsesudstillingt13.startest.dk")
-            .WithEnvironment("Taxonomy.BaseUrl", "https://taxonomyt13.startest.dk")
-            .WithEnvironment("Kontaktforloeb.BaseUrl", "https://kontaktforloebt13.startest.dk")
-            .WithEnvironment("Borgerkommunikation.BaseUrl", "https://borgerkommunikationt13.startest.dk")
-            .WithEnvironment("Virksomhedsindsats.BaseUrl", "https://virksomhedsindsatsT13.startest.dk")
-            .WithEnvironment("VisiteringOgStatus.BaseUrl", "https://visiteringogstatusT13.startest.dk")
-            .WithEnvironment("EksterneData.BaseUrl", "https://eksternedatat13.startest.dk/")
-            .WithPortBinding(port, 443)
-            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
-            .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
-            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .Build();
-        _containers.Add(container);
-
-        Lss = container;
-
-        return this;
-    }
-
     public IContainerEnvironmentBuilderStep WithMockServerWebHook(string scriptSubFolder)
     {
         int httpPort = _wireMockPortCounter;

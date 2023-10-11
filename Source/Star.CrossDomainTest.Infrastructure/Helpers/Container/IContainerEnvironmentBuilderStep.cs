@@ -42,7 +42,6 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithAuthAccess();
     IContainerEnvironmentBuilderStep WithApiGateway();
     IContainerEnvironmentBuilderStep WithLss();
-    IContainerEnvironmentBuilderStep WithLssForSit();
     IContainerEnvironmentBuilderStep WithMockServerWebHook(string scriptSubFolder);
     IContainerEnvironmentBuilderStep WithMockServerDawa(string scriptSubFolder);
     IContainerEnvironmentBuilderStep WithMockServerDfdg(string scriptSubFolder);

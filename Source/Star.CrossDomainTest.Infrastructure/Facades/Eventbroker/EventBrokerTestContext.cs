@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Star.Foundation.EventCore;
 using Star.Foundation.Framework.Cqs;
-using Star.Foundation.Framework.Logging;
 using Star.Foundation.Framework.Utilities.Correlation;
 using Star.Foundation.TestFramework.Authorization;
 
@@ -16,9 +15,18 @@ public class EventBrokerTestContext : TestContextBase<EventBrokerImpersonatedTes
 
     public async Task<IActionCompletedResult> PublishEvent(IEvent @event)
     {
-        var feature = ServiceProvider.GetRequiredService<ICommandFeature<PublishEventCommandRequest>>();
-        await feature.Execute(new PublishEventCommandRequest(@event, new TestDataSecurityContext()));
-        return new ServiceCallResult(Guid.Empty, null!, null!, null!);
+        ICommandFeature<PublishEventCommandRequest> feature = ServiceProvider.GetRequiredService<ICommandFeature<PublishEventCommandRequest>>();
+        IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
+
+        ICorrelationIdProvider correlationIdProvider = ServiceProvider.GetRequiredService<ICorrelationIdProvider>();
+
+        PublishEventCommandRequest request = new PublishEventCommandRequest(@event, correlationIdProvider.GetCorrelationId(), new TestDataSecurityContext());
+        await feature.Execute(request);
+
+        INotificationReader notificationReader = ServiceProvider.GetRequiredService<INotificationReader>();
+        string text = notificationReader.GetAllText();
+
+        return new EventPublishedResult(eventMonitor, correlationIdProvider.GetCorrelationId(), ContainerEnvironmentBuilder, text);
     }
 
     protected override EventBrokerImpersonatedTestContext Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
@@ -32,54 +40,4 @@ public class EventBrokerTestContext : TestContextBase<EventBrokerImpersonatedTes
     }
 
     protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers { get; } = Enumerable.Empty<EventReceiverContainer?>();
-}
-
-public class IdentificationProvider : IIdentificationProvider
-{
-    public string GetIdentification(bool throwErrorOnInvalidFormat = true)
-    {
-        return string.Empty;
-    }
-}
-
-public class CorrelationIdProvider : ICorrelationIdProvider
-{
-    private readonly Guid _correlationId = Guid.NewGuid();
-
-    public Guid GetCorrelationId() => _correlationId;
-}
-
-public class CertificateSerialNumberResolver : ICertificateSerialNumberResolver
-{
-    public string GetCertificateSerialNumber()
-    {
-        return string.Empty;
-    }
-}
-
-internal class StarStructuredEventMessageLogger : IEventMessageLogger
-{
-    private readonly ILogger<StarStructuredEventMessageLogger> _structuredLogger;
-
-    public StarStructuredEventMessageLogger(ILogger<StarStructuredEventMessageLogger> structuredLogger)
-    {
-        _structuredLogger = structuredLogger;
-    }
-
-    public void LogEventMessage<TEvent>(EventMessageWay eventMessageWay, EventMessage<TEvent> eventMessage)
-        where TEvent : class, IEvent
-    {
-        _structuredLogger.LogInformation("Message: {Way}: {@Message}", eventMessageWay, eventMessage);
-    }
-
-    public void LogException<TEvent>(EventMessageWay eventMessageWay, EventMessage<TEvent> eventMessage,
-        Exception exception) where TEvent : class, IEvent
-    {
-        _structuredLogger.LogError(exception, "Exception on message: {Way}: {@Message}", eventMessageWay, eventMessage);
-    }
-
-    void IEventMessageLogger.LogEventProcessTime<TEvent>(TimeSpan duration, EventMessage<TEvent> eventMessage)
-    {
-        _structuredLogger.LogInformation("Message: {Duration}: {@Message}", (int)duration.TotalMilliseconds, eventMessage);
-    }
 }

@@ -4,22 +4,23 @@ using NUnit.Framework;
 using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
+using Star.CrossDomainTest.Infrastructure.Facades;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
+using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss;
 using Star.CrossDomainTest.Infrastructure.Facades.Match;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.CrossDomainTest.Infrastructure.UiTest;
-using Star.Foundation.Framework.CodeListEnums;
-using System.Net.Http;
-using Star.CrossDomainTest.Infrastructure.Facades;
-using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker;
 using Star.Foundation.EventBroker.Publish.Extensions;
+using Star.Foundation.EventBroker.Shared.Notification;
+using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Cqs.Decorators.EventBrokerPublisher;
 using Star.Foundation.Framework.DependencyInjection;
-using Star.Foundation.Framework.Utilities.Correlation;
 using Star.Foundation.Framework.Logging;
+using Star.Foundation.Framework.Utilities.Correlation;
+using System.Net.Http;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -132,14 +133,14 @@ public class TestExecutor : IAsyncDisposable
         services.AddSingleton<IYdelsesudstillingEndpointProvider>(x => new YdelsesudstillingEndpointProvider(_containerEnvironmentBuilder));
 
         services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
-        services.AddTransient<ISecurityContextProvider, A>();
+        services.AddTransient<ISecurityContextProvider, SecurityContextProvider>();
         if (containerEnvironmentBuilder.RabbitMqContainer is not null)
         {
             var config = Container.Extensions.GetRabbitMqConfiguration($"localhost"); //:{containerEnvironmentBuilder.RabbitMqContainer.GetMappedPublicPort(15672)}
             services.AddScoped<IIdentificationProvider, IdentificationProvider>();
             services.AddScoped<ICertificateSerialNumberResolver, CertificateSerialNumberResolver>();
             services.AddScoped<ICorrelationIdProvider, CorrelationIdProvider>();
-            services.AddScoped<IEventMessageLogger, StarStructuredEventMessageLogger>(); 
+            services.AddScoped<IEventMessageLogger, StarStructuredEventMessageLogger>();
             services.AddFeatures(options =>
             {
                 options.AddPipelineExtension(new EventBrokerPublisherPipelineExtension());
@@ -150,6 +151,9 @@ public class TestExecutor : IAsyncDisposable
                 },
                 options => options.Application = StarApplication.Uspecificeret,
                 config); //we should use localhost here as eventpublishing is initiated from host-machine
+
+            services.AddScoped<INotificationWriter, NotificationWriterAndReader>();
+            services.AddTransient(x => (INotificationReader)x.GetRequiredService<INotificationWriter>());
         }
         return services.BuildServiceProvider();
     }
@@ -280,6 +284,7 @@ public class TestExecutor : IAsyncDisposable
         //return new JobnetTestContext(new UiTestArguments(this, page, new Uri(_containerEnvironmentBuilder.JobnetApp.WebApp.ToDockerExternalHttpsEndpoint())));
         return new JobnetTestContext(new UiTestArguments(this, page, new Uri("https://jobnet-ui.star.localhost/")));
     }
+
     public EventBrokerTestContext InEventBroker()
     {
         return new EventBrokerTestContext(TestContextArgs<NoBatchJobFacade>.Create<NoBatchJobFacade>(TestPerson, ServiceProvider, _containerEnvironmentBuilder));

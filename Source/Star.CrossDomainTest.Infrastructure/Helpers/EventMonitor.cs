@@ -11,9 +11,9 @@ internal class EventMonitor : IEventMonitor
         _eventWaiter = eventWaiter;
     }
 
-    public async Task WaitForAllEventsToComplete(string stdOut, IContainerEnvironmentBuilder environment, Guid correlationId)
+    public async Task WaitForAllEventsToComplete(string logOutput, IContainerEnvironmentBuilder environment, Guid correlationId)
     {
-        IEnumerable<PublishedEvent> publishedEvents = ExtractPublishedEvents(stdOut, correlationId).ToList();
+        IEnumerable<PublishedEvent> publishedEvents = ExtractPublishedEvents(logOutput, correlationId).ToList();
 
         foreach (var publishedEvent in publishedEvents)
         {
@@ -31,10 +31,10 @@ internal class EventMonitor : IEventMonitor
         await WaitForAllEventsToComplete(logs.Stdout, environment, correlationId);
     }
 
-    public async Task WaitForPublishedEvent(IContainer container, IContainerEnvironmentBuilder environment, PublishedEvent publishedEvent)
+    private async Task WaitForPublishedEvent(IContainer container, IContainerEnvironmentBuilder environment, PublishedEvent publishedEvent)
     {
         EventConsumedResult handle = await _eventWaiter.WaitForConsumedEventOfType(container, publishedEvent, 20000);
-        
+
         foreach (PublishedEvent @event in handle.PublishedEvents)
         {
             IEnumerable<IContainer> listeningContainers = ResolveListeningContainers(environment, @event);

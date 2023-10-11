@@ -26,7 +26,7 @@ internal class WebserviceBeskederTest
         {
             await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription(entityType, 2, unemploymentFundId, systemName, baseUrl);
             await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription(entityType, 2, unemploymentFundId, systemName, "/webhook");
-            await executor.InEventBroker().PublishEvent(new Kasper());
+            await executor.InEventBroker().PublishEvent(new DummyEvent());
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
             IServiceCallResult<Guid> handle = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
             await handle.WaitForAllEventsToComplete();

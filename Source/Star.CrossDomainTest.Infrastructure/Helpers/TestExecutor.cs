@@ -18,6 +18,8 @@ using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker;
 using Star.Foundation.EventBroker.Publish.Extensions;
 using Star.Foundation.Framework.Cqs.Decorators.EventBrokerPublisher;
 using Star.Foundation.Framework.DependencyInjection;
+using Star.Foundation.Framework.Utilities.Correlation;
+using Star.Foundation.Framework.Logging;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -133,6 +135,11 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<ISecurityContextProvider, A>();
         if (containerEnvironmentBuilder.RabbitMqContainer is not null)
         {
+            var config = Container.Extensions.GetRabbitMqConfiguration($"localhost"); //:{containerEnvironmentBuilder.RabbitMqContainer.GetMappedPublicPort(15672)}
+            services.AddScoped<IIdentificationProvider, IdentificationProvider>();
+            services.AddScoped<ICertificateSerialNumberResolver, CertificateSerialNumberResolver>();
+            services.AddScoped<ICorrelationIdProvider, CorrelationIdProvider>();
+            services.AddScoped<IEventMessageLogger, StarStructuredEventMessageLogger>(); 
             services.AddFeatures(options =>
             {
                 options.AddPipelineExtension(new EventBrokerPublisherPipelineExtension());
@@ -142,7 +149,7 @@ public class TestExecutor : IAsyncDisposable
                     eventPublisherOptions.LogOutgoingEventMessages = true;
                 },
                 options => options.Application = StarApplication.Uspecificeret,
-                Container.Extensions.GetRabbitMqConfiguration("localhost")); //we should use localhost here as eventpublishing is initiated from host-machine
+                config); //we should use localhost here as eventpublishing is initiated from host-machine
         }
         return services.BuildServiceProvider();
     }

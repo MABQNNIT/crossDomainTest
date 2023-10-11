@@ -31,7 +31,7 @@ internal class EventMonitor : IEventMonitor
         await WaitForAllEventsToComplete(logs.Stdout, environment, correlationId);
     }
 
-    private async Task WaitForPublishedEvent(IContainer container, IContainerEnvironmentBuilder environment, PublishedEvent publishedEvent)
+    public async Task WaitForPublishedEvent(IContainer container, IContainerEnvironmentBuilder environment, PublishedEvent publishedEvent)
     {
         EventConsumedResult handle = await _eventWaiter.WaitForConsumedEventOfType(container, publishedEvent, 20000);
         

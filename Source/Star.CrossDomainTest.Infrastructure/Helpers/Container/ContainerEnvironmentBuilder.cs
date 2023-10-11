@@ -56,7 +56,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     private static int _webApiPortCounter = 5000;
     private static int _webAppPortCounter = 7000;
     private static int _rabbitMqGuiPortCounter = 15673;
-    private static int _rabbitMqServerPortCounter = 5673;
+    private static int _rabbitMqServerPortCounter = 5672;
     internal const StarApplication FoundationApplication = default;
 
     internal ContainerEnvironmentBuilder()
@@ -95,8 +95,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         yield return VirksomhedsIndsats;
         yield return VisiteringOgStatus;
         yield return Ydelsesudstilling;
+        yield return Match;
     }
-
 
     public async ValueTask DisposeAsync()
     {

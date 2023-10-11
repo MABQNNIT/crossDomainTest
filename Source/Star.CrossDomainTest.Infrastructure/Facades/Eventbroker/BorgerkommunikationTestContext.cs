@@ -1,6 +1,7 @@
 ﻿using Star.Foundation.EventCore;
 using Star.Foundation.Framework.Cqs.Decorators.EventBrokerPublisher;
 using Star.Foundation.Framework.Cqs;
+using Star.Foundation.TestFramework.Authorization;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Eventbroker;
 
@@ -8,7 +9,7 @@ public class A : ISecurityContextProvider
 {
     public ISecurityContext GetSecurityContext()
     {
-        throw new NotImplementedException();
+        return new TestDataSecurityContext();
     }
 }
 public class PublishEventCommandFeature : ICommandFeature<PublishEventCommandRequest>

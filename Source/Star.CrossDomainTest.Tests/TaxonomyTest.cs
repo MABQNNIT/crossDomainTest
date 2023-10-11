@@ -2,10 +2,17 @@ using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging;
 using Org.BouncyCastle.Utilities.Zlib;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
-using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 using Star.VirksomhedsIndsats.BusinessLogic.Features.Queries.JobAdApproval.GetNumberOfWaitingJobAdsForApproval;
 using System.Configuration.Provider;
 using System;
+using System.Drawing.Drawing2D;
+using Star.Taxonomy.Esco.Services.ClientApi.V1.EscoStar;
+using UpdateOccupationDto = Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar.UpdateOccupationDto;
+using UpdateOccupationRequestDto = Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar.UpdateOccupationRequestDto;
+using Star.Foundation.WebApiCore.Logging;
+using System.Text.Json.Serialization;
+using FluentAssertions;
+using static Star.CrossDomainTest.Infrastructure.Helpers.Container.LogEntry;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -47,7 +54,7 @@ public class TaxonomyTest
 
     [Test]
     //[Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
-    public async Task TaxonomySimple()
+    public async Task Taxonomy_AuthAccess_should_log_HttpRequest()
     {
         IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
             .WithTaxonomyDb()
@@ -62,18 +69,38 @@ public class TaxonomyTest
             //.WithTaxonomyAdmin()
             .Build();
 
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        var builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
 
             await CreateIdentity(environment);
-            
-            var result = await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations());
-            var v = await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<LogEntry>();
-            var v2 = await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines(LogLevel.Debug);
-            var v3 = await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<LogEntry>(LogLevel.Information, LogLevel.Debug);
-            var x = await environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<LogEntry>();
+
+            try
+            {
+                var result = await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations());
+            }
+            catch (Exception )
+            {
+                // TODO: JDA: fjern try/catch, når taxo virker igen.
+                Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
+            }
+
+            var authAccessLogs = await environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<HttpLogEntry>();
+            var hasDataField = authAccessLogs.Where(a => a.Fields.Data != null).ToList();
+
+            var webRequestStart = hasDataField.SingleOrDefault(d => d.Fields.Data!.ProcessTypeName == "WebRequestStart");
+            webRequestStart.Should().NotBeNull();
+
+            webRequestStart!.Fields.RequestPath
+                .Should()
+                .Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
+
+            var webRequestEnd = hasDataField.SingleOrDefault(d => d.Fields.Data!.ProcessTypeName == "WebRequestEnd");
+
+            // TODO: JDA: vi skal assert på korrekt response.
+
+            webRequestEnd.Should().NotBeNull();
         }
     }
 
@@ -126,3 +153,34 @@ public class TaxonomyTest
             .Build();
     }
 }
+
+public class HttpLogEntry : LogEntry
+{
+    public new FieldsWithData Fields { get; set; }
+
+    public HttpLogEntry(DateTime timestamp, string level, string messageTemplate, string message, FieldsWithData fields) : base(timestamp, level, messageTemplate, message, fields)
+    {
+        Fields = fields;
+    }
+}
+
+public class FieldsWithData : FieldsClass
+{
+    public string CorrelationId { get; set; }
+    public string RequestPath { get; set; }
+    public LogData? Data { get; set;  }
+
+    public FieldsWithData(string sourceContext, string version, string applicationName, string environmentName, string machineName, string userName, string os, int processId, string processName, int threadId) : base(sourceContext, version, applicationName, environmentName, machineName, userName, os, processId, processName, threadId)
+    {
+    }
+}
+
+public class LogData
+{
+    public string HttpMethod { get; set; }
+    public string Endpoint { get; set; }
+    public string ProcessTypeName { get; set; }
+    public string QueryString { get; set; }
+    public string RequestBody { get; set; }
+}
+

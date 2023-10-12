@@ -1,6 +1,4 @@
-﻿using Star.Foundation.Framework.Extensions;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 internal class EventMonitor : IEventMonitor
 {
@@ -56,9 +54,7 @@ internal class EventMonitor : IEventMonitor
 
         foreach (var eventReceiver in eventReceivers)
         {
-            var logs = await eventReceiver.GetLogsAsync();
-
-            var subscribedEvents = GetSubscribedEvents(logs.Stdout);
+            IEnumerable<string> subscribedEvents = await GetSubscribedEvents(eventReceiver);
 
             if (subscribedEvents.Contains(@event.FullName))
             {
@@ -67,25 +63,12 @@ internal class EventMonitor : IEventMonitor
         }
 
         return result;
-
-        if (@event.FullName.StartsWith("Star.Foundation.Events."))
-        {
-            return eventReceivers.Where(x => x.Name.Contains("eksternkommunikation-foundation-eventreceiver"));
-        }
-
-        if (@event.FullName.StartsWith("Star.EksternKommunikation.Events.Security."))
-        {
-            return eventReceivers.Where(x => x.Name.Contains("eksternkommunikation-dfdg-eventreceiver"));
-        }
-
-        return eventReceivers
-            .Where(x => x!.PublisherApplication.In(@event.PublisherApplication))
-            .ToList()!;
     }
 
-    private static IEnumerable<string> GetSubscribedEvents(string logOutput)
+    private static async Task<IEnumerable<string>> GetSubscribedEvents(EventReceiverContainer eventReceiverContainer)
     {
-        System.Text.RegularExpressions.Match match = Regex.Match(logOutput, @"Subscribing on the following event types: (.+)$", RegexOptions.Multiline);
+        var logs = await eventReceiverContainer.GetLogsAsync();
+        System.Text.RegularExpressions.Match match = Regex.Match(logs.Stdout, @"Subscribing on the following event types: (.+)$", RegexOptions.Multiline);
 
         if (match.Success)
         {
@@ -93,7 +76,7 @@ internal class EventMonitor : IEventMonitor
             return text.Split(',').Select(x => x.Trim()).ToHashSet();
         }
 
-        return Enumerable.Empty<string>();
+        throw new NotSupportedException($"EventReceiver {eventReceiverContainer.Name} does not output subscribed event types");
     }
 
     private IEnumerable<PublishedEvent> ExtractPublishedEvents(string stdout, Guid correlationId)

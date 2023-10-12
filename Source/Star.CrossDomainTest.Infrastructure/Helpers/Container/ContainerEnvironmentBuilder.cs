@@ -57,7 +57,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     private static int _webAppPortCounter = 7000;
     private static int _rabbitMqGuiPortCounter = 15673;
     private static int _rabbitMqServerPortCounter = 5672;
-    internal const StarApplication FoundationApplication = default;
 
     internal ContainerEnvironmentBuilder()
     {
@@ -205,7 +204,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         };
 
         var args = publisherApplications.Select(x => new EventReceiverArgs(
-            x,
+            Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/borgerindsats-{x.GetValueForDockerImage()}-eventreceiver:{Borgerindsats.ImageVersion}",
             NameSeedPrefix: "borgerindsats",
             ConnectionStringConfigurationName: "ConnectionStrings__UserConnectionString",
@@ -279,8 +278,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         };
 
         var args = publisherApplications.Select(x => new EventReceiverArgs(
-            x,
-            //
+            Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/borgerkomm-{x.GetValueForDockerImage()}-eventreceiver:{Borgerkommunikation.ImageVersion}",
             //ImageName: $"borgerkomm-{x.GetValueForDockerImage()}-eventreceiver:latest",
             NameSeedPrefix: "borgerkomm",
@@ -357,7 +355,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         };
 
         var args = publisherApplications.Select(x => new EventReceiverArgs(
-            x,
+            Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/jobsearch-{x.GetValueForDockerImage()}-eventreceiver:{JobSearch.ImageVersion}",
             //ImageName: $"jobsearch-{x.GetValueForDockerImage()}-eventreceiver:latest",
             NameSeedPrefix: "jobsearch",
@@ -455,7 +453,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         };
 
         var args = publisherApplications.Select(x => new EventReceiverArgs(
-            x,
+            Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/eksternkommunikation-{x.GetValueForDockerImage()}-eventreceiver:{EksternKommunikation.ImageVersion}",
             NameSeedPrefix: "eksternkommunikation",
             ConnectionStringConfigurationName: "ConnectionStrings__UserConnectionString",
@@ -468,7 +466,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public IContainerEnvironmentBuilderStep WithEksternkommunikationFromFoundationEventReceiver()
     {
         var arg = new EventReceiverArgs(
-            FoundationApplication,
+            Name: "foundation",
             ImageName: $"starplatform.azurecr.io/eksternkommunikation-foundation-eventreceiver:{EksternKommunikation.ImageVersion}",
             NameSeedPrefix: "eksternkommunikation",
             ConnectionStringConfigurationName: "ConnectionStrings__UserConnectionString",
@@ -580,7 +578,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         };
 
         var args = publisherApplications.Select(x => new EventReceiverArgs(
-            x,
+            Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/kontaktforloeb-{x.GetValueForDockerImage()}-eventreceiver:{Kontaktforloeb.ImageVersion}",
             NameSeedPrefix: "kontaktforloeb",
             ConnectionStringConfigurationName: "ConnectionStrings__KontaktforloebUserConnectionString",
@@ -814,7 +812,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         };
 
         var args = publisherApplications.Select(x => new EventReceiverArgs(
-            x,
+            Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/virksomhedsindsats-{x.GetValueForDockerImage()}-eventreceiver:{VirksomhedsIndsats.ImageVersion}",
             NameSeedPrefix: "virksomhedsindsats",
             ConnectionStringConfigurationName: "ConnectionStrings__VirksomhedsIndsatsUserConnectionString",
@@ -886,7 +884,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         };
 
         var args = publisherApplications.Select(x => new EventReceiverArgs(
-            x,
+            Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/visiteringogstatus-{x.GetValueForDockerImage()}-eventreceiver:{VisiteringOgStatus.ImageVersion}",
             NameSeedPrefix: "visiteringogstatus",
             ConnectionStringConfigurationName: "ConnectionStrings__UserConnectionString",
@@ -955,7 +953,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         };
 
         var args = publisherApplications.Select(x => new EventReceiverArgs(
-            x,
+            Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/ydelsesudstilling-{x.GetValueForDockerImage()}-eventreceiver:{Ydelsesudstilling.ImageVersion}",
             NameSeedPrefix: "ydelsesudstilling",
             ConnectionStringConfigurationName: "ConnectionStrings__YdelsesudstillingUserConnectionString",
@@ -1272,8 +1270,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
             EventReceiverContainer container = new EventReceiverContainerBuilder()
                 .WithImage(arg.ImageName)
-                .WithPublisherApplication(arg.PublisherApplication)
-                .WithName(GetNameSeed($"{arg.NameSeedPrefix}-{arg.PublisherApplication.GetValueForDockerImage()}-eventreceiver.star.localhost"))
+                .WithName(GetNameSeed($"{arg.NameSeedPrefix}-{arg.Name}-eventreceiver.star.localhost"))
                 .WithCleanUp(DoCleanUp)
                 .WithNetwork(_network)
                 .AddEventBrokerConfiguration(GetNameSeed)
@@ -1299,7 +1296,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         if (arg.InitializationAction is null)
         {
             throw new ArgumentException(
-                $"Cannot connect EventReceiver from image {arg.ImageName} to publisher application {arg.PublisherApplication}");
+                $"Cannot connect EventReceiver from image {arg.ImageName} to publisher application");
         }
 
         if (arg.DatabaseContext is null)
@@ -1451,7 +1448,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     private static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);
 }
-public record EventReceiverArgs(StarApplication PublisherApplication, string ImageName, string NameSeedPrefix, string ConnectionStringConfigurationName, DatabaseContext? DatabaseContext, Action<EventReceiverContainer>? InitializationAction);
+public record EventReceiverArgs(string Name, string ImageName, string NameSeedPrefix, string ConnectionStringConfigurationName, DatabaseContext? DatabaseContext, Action<EventReceiverContainer>? InitializationAction);
 public record DatabaseContext(DatabaseServer Access, string DatabaseName, UsernamePasswordSet Credentials);
 public record DatabaseServer(MsSqlContainer Container, int ExternalPort, string ContainerName);
 public record DatabaseFiles(string ImageName, string DatabaseName, string DataFile, string LogFile, UsernamePasswordSet Credentials)

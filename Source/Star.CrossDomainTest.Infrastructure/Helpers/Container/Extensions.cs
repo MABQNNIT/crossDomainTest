@@ -1,6 +1,6 @@
-﻿using System.Linq.Expressions;
+﻿using Star.Foundation.EventBroker.Shared.Configuration;
+using System.Linq.Expressions;
 using System.Runtime.CompilerServices;
-using Star.Foundation.EventBroker.Shared.Configuration;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
@@ -11,7 +11,6 @@ public static class Extensions
         return application switch
         {
             StarApplication.Borgerkommunikation => "borgerkomm", //caused by char-limitations in windows borgerkomunikation has been shortened to borgerkomm,
-            ContainerEnvironmentBuilder.FoundationApplication  => "foundation", //this "magic value" is used to mark the special foundation events which are sent from all domains."
             _ => application.ToString().ToLower()
         };
     }

@@ -2,11 +2,8 @@
 
 public sealed class EventReceiverConfiguration : ContainerConfiguration
 {
-    public StarApplication? PublisherApplication { get; }
-
-    public EventReceiverConfiguration(StarApplication? publisherApplication = null)
+    public EventReceiverConfiguration()
     {
-        PublisherApplication = publisherApplication;
     }
 
     public EventReceiverConfiguration(IResourceConfiguration<CreateContainerParameters> resourceConfiguration)
@@ -27,6 +24,5 @@ public sealed class EventReceiverConfiguration : ContainerConfiguration
     public EventReceiverConfiguration(EventReceiverConfiguration oldValue, EventReceiverConfiguration newValue)
         : base(oldValue, newValue)
     {
-        PublisherApplication = BuildConfiguration.Combine(oldValue.PublisherApplication, newValue.PublisherApplication);
     }
 }

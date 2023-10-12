@@ -10,6 +10,4 @@ public sealed class EventReceiverContainer : DockerContainer
     {
         _configuration = configuration;
     }
-
-    public StarApplication PublisherApplication => _configuration.PublisherApplication!.Value;
 }

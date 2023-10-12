@@ -1,4 +1,5 @@
-﻿using Star.Borgerkommunikation.CrossDomainTest;
+﻿using Star.Borgerkommunikation.CodeLists;
+using Star.Borgerkommunikation.CrossDomainTest;
 using Star.Borgerkommunikation.DomainModel.CodeLists.Static;
 using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.CodeListEnums;

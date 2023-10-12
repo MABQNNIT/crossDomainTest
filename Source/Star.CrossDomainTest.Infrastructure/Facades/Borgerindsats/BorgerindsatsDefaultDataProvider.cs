@@ -7,16 +7,6 @@
             throw new NotImplementedException();
         }
 
-        public AsylovergivelseV1Facade.CreateAsylOvergivelseRequestDtoWrapper GetDefaultDataForCreateAsylOvergivelseInAsylovergivelseV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public AsylovergivelseV1Facade.UpdateAsylOvergivelseRequestDtoWrapper GetDefaultDataForUpdateAsylOvergivelseInAsylovergivelseV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
         public IntegrationslovV1Facade.AfslutKontraktRequestDtoWrapper GetDefaultDataForAfslutKontraktInIntegrationslovV1Facade()
         {
             throw new NotImplementedException();
@@ -48,6 +38,36 @@
         }
 
         public RehabiliteringsindstillingV1Facade.UpdateRehabiliteringsindstillingRequestDtoWrapper GetDefaultDataForUpdateRehabiliteringsindstillingInRehabiliteringsindstillingV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public AktivitetV1Facade.UpdateAktivitetRequestDtoWrapper GetDefaultDataForUpdateAktivitetInAktivitetV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public AsylovergivelseV1Facade.CreateAsylovergivelseRequestDtoWrapper GetDefaultDataForCreateAsylovergivelseInAsylovergivelseV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public AsylovergivelseV1Facade.UpdateAsylovergivelseRequestDtoWrapper GetDefaultDataForUpdateAsylovergivelseInAsylovergivelseV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PlanV2Facade.CreatePlanRequestDtoWrapper GetDefaultDataForCreatePlanInPlanV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PlanV2Facade.UpdateMaalbeskrivelseRequestDtoWrapper GetDefaultDataForUpdateMaalbeskrivelseInPlanV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PlanV2Facade.UpdatePlanbeskrivelseRequestDtoWrapper GetDefaultDataForUpdatePlanbeskrivelseInPlanV2Facade()
         {
             throw new NotImplementedException();
         }

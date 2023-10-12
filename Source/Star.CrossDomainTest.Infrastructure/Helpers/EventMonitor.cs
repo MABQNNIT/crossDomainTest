@@ -17,7 +17,7 @@ internal class EventMonitor : IEventMonitor
 
         foreach (var publishedEvent in publishedEvents)
         {
-            IEnumerable<IContainer> listeningContainers = ResolveListeningContainers(environment, publishedEvent);
+            IEnumerable<IContainer> listeningContainers = await ResolveListeningContainers(environment, publishedEvent);
             foreach (var listeningContainer in listeningContainers)
             {
                 await WaitForPublishedEvent(listeningContainer, environment, publishedEvent);
@@ -37,7 +37,7 @@ internal class EventMonitor : IEventMonitor
 
         foreach (PublishedEvent @event in handle.PublishedEvents)
         {
-            IEnumerable<IContainer> listeningContainers = ResolveListeningContainers(environment, @event);
+            IEnumerable<IContainer> listeningContainers = await ResolveListeningContainers(environment, @event);
             foreach (var listeningContainer in listeningContainers)
             {
                 await WaitForPublishedEvent(listeningContainer, environment, @event);
@@ -45,12 +45,28 @@ internal class EventMonitor : IEventMonitor
         }
     }
 
-    private IEnumerable<IContainer> ResolveListeningContainers(IContainerEnvironmentBuilder environment, PublishedEvent @event)
+    private async Task<IEnumerable<IContainer>> ResolveListeningContainers(IContainerEnvironmentBuilder environment, PublishedEvent @event)
     {
         IEnumerable<EventReceiverContainer> eventReceivers = environment.GetEnvironments()
             .SelectMany(x => x.GetEventReceiverContainers())
             .Where(x => x is not null)
             .ToList()!;
+
+        List<EventReceiverContainer> result = new List<EventReceiverContainer>();
+
+        foreach (var eventReceiver in eventReceivers)
+        {
+            var logs = await eventReceiver.GetLogsAsync();
+
+            var subscribedEvents = GetSubscribedEvents(logs.Stdout);
+
+            if (subscribedEvents.Contains(@event.FullName))
+            {
+                result.Add(eventReceiver);
+            }
+        }
+
+        return result;
 
         if (@event.FullName.StartsWith("Star.Foundation.Events."))
         {
@@ -65,6 +81,19 @@ internal class EventMonitor : IEventMonitor
         return eventReceivers
             .Where(x => x!.PublisherApplication.In(@event.PublisherApplication))
             .ToList()!;
+    }
+
+    private static IEnumerable<string> GetSubscribedEvents(string logOutput)
+    {
+        System.Text.RegularExpressions.Match match = Regex.Match(logOutput, @"Subscribing on the following event types: (.+)$", RegexOptions.Multiline);
+
+        if (match.Success)
+        {
+            string text = match.Groups[1].Value;
+            return text.Split(',').Select(x => x.Trim()).ToHashSet();
+        }
+
+        return Enumerable.Empty<string>();
     }
 
     private IEnumerable<PublishedEvent> ExtractPublishedEvents(string stdout, Guid correlationId)

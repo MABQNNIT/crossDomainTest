@@ -8,7 +8,7 @@ namespace Star.CrossDomainTest.Tests;
 internal class IamTest
 {
     [Test]
-    public async Task TestLss()
+    public async Task TestIam()
     {
         IContainerEnvironmentBuilder environment = GetEnvironment();
 
@@ -33,8 +33,6 @@ internal class IamTest
 
             var result = await executor.InEventBroker().PublishEvent(@event);
             await result.WaitForAllEventsToComplete();
-
-
         }
     }
 

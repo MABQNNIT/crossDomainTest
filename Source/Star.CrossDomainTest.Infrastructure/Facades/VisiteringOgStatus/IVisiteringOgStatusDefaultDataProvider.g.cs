@@ -22,7 +22,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
         UnderretningV1Facade.CreateForespoergselPaaYderligereOplysningRequestDtoWrapper GetDefaultDataForCreateForespoergselPaaYderligereOplysningInUnderretningV1Facade();
         UnderretningV1Facade.CreateSvarPaaYderligereOplysningRequestDtoWrapper GetDefaultDataForCreateSvarPaaYderligereOplysningInUnderretningV1Facade();
         UnderretningV1Facade.CreateUnderretningRequestDtoWrapper GetDefaultDataForCreateUnderretningInUnderretningV1Facade();
+        UnderretningV1Facade.DokumentInputDtoWrapper GetDefaultDataForCreateUnderretningDokumentInUnderretningV1Facade();
         UnderretningV1Facade.CreateUnderretningSvarRequestDtoWrapper GetDefaultDataForCreateUnderretningSvarInUnderretningV1Facade();
+        UnderretningV1Facade.DokumentInputDtoWrapper GetDefaultDataForCreateUnderretningSvarDokumentInUnderretningV1Facade();
         UnderretningV1Facade.UpdateUnderretningRequestDtoWrapper GetDefaultDataForUpdateUnderretningInUnderretningV1Facade();
         UnderretningV1Facade.UpdateUnderretningSvarRequestDtoWrapper GetDefaultDataForUpdateUnderretningSvarInUnderretningV1Facade();
     }

@@ -15,7 +15,7 @@ internal class WebserviceBeskederTest
     {
         IContainerEnvironmentBuilder environment = GetEnvironmentWithJobSearch();
 
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
 
         const int entityType = (int)EntityTypeCodeList.Cv;
         const string systemName = "System 1";

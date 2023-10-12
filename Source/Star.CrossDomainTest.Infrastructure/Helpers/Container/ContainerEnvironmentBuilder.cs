@@ -231,7 +231,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/borgerkommunikation-db:10", databaseName, "BorgerKommunikation.mdf", "BorgerKommunikation_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/borgerkommunikation-db:12", databaseName, "BorgerKommunikation.mdf", "BorgerKommunikation_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -534,7 +534,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/kontaktforloeb-db:5", databaseName, "Kontaktforloeb.mdf", "Kontaktforloeb_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/kontaktforloeb-db:9", databaseName, "Kontaktforloeb.mdf", "Kontaktforloeb_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -998,7 +998,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("IdentityServerClientSettings__PostLogoutRedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signout-callback-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
             .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
             .WithEnvironment("AZURE_CLIENT_SECRET", ".lT8Q~OTWByg_kluhuoFm6l1cpaMyjAtcu6CYatc") //Will expire at some point
-            .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d7")
+            .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d75")
             .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
             .WithEnvironment("UserAccessRestService__BaseUrl", AuthAccess.ToDockerHttpsWebServiceUserEndpoint(GetNameSeed(AuthAccess.BaseName())))
             .WithPortBinding(port, 443)
@@ -1080,7 +1080,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironmentIfValueNotNull("YarpProxyAddressesSettings__TaxonomyBackend", Taxonomy.ToDockerHttpsEndpoint(GetNameSeed(Taxonomy.BaseName())))
             .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
             .WithEnvironment("AZURE_CLIENT_SECRET", ".lT8Q~OTWByg_kluhuoFm6l1cpaMyjAtcu6CYatc") //Will expire at some point
-            .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d7")
+            .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d75")
             .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
@@ -1282,6 +1282,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
                 .DependsOnExpression(() => _initContainer)
                 .DependsOnExpression(() => arg.DatabaseContext!.Access.Container)
                 .DependsOnExpression(() => RabbitMqContainer)
+                .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
+                .WithEnvironment("ClientCertPassword", Constants.ModerniseringFunktionscertifikatCertInfo.Password)
+                .WithResourceMapping(GetClientCertificate(), "/https/clientcert.pfx")
                 .Build();
             _containers.Add(container);
 

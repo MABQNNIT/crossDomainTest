@@ -19,7 +19,8 @@ public class TestPersonBuilder
     private string? _jobCenterCode = null;
     private string? _unemploymentFundCode = null;
     private string? _cpr = null;
-    private int _age = 25;
+    private int? _minAge = null;
+    private int? _maxAge = null;
     private readonly IJobSearchTestPersonCreator _jobSearchTestPersonCreator;
     private readonly IEksternKommunikationTestPersonCreator _eksternKommunikationTestPersonCreator;
     private readonly IBorgerkommunikationTestPersonCreator _borgerKommunikationTestPersonCreator;
@@ -95,7 +96,14 @@ public class TestPersonBuilder
     [Description("Alder")]
     public TestPersonBuilder WithAge(int age)
     {
-        _age = age;
+        return WithAge(age, age);
+    }
+
+    [Description("Alder")]
+    public TestPersonBuilder WithAge(int minAge, int maxAge)
+    {
+        _minAge = minAge;
+        _maxAge = maxAge;
         return this;
     }
 
@@ -187,8 +195,8 @@ public class TestPersonBuilder
     [Description("Anden aktør-henvisning")]
     public TestPersonBuilder WithExternalOperatorRun(string cvr = "12345678", string jobCenterCode = "10100", DateTime? startDate = null, DateTime? endDate = null)
     {
-        DateTime startDateToInsert = DateTime.Today.AddMonths(-1);
-        DateTime endDateToInsert = DateTime.Today.AddDays(1);
+        DateTime startDateToInsert = startDate ?? DateTime.Today.AddMonths(-1);
+        DateTime endDateToInsert = endDate ?? DateTime.Today.AddDays(1);
         _brokerServicesTestPersonCreator.WithExternalOperatorRun(cvr, "1234567890", jobCenterCode, startDateToInsert, endDateToInsert);
         InBorgerkommunikation(x => x.WithExternalOperatorRun(cvr, jobCenterCode, startDateToInsert, endDateToInsert));
         return this;
@@ -288,7 +296,9 @@ public class TestPersonBuilder
 
     public async Task<TestPerson> Build(IContainerEnvironmentBuilder builder)
     {
-        string cpr = _cpr ?? new RandomCprGenerator().Generate(_age, cpr => false);
+        ICprGenerator cprGenerator = new FakeCprGenerator();
+
+        string cpr = _cpr ?? cprGenerator.Generate(_minAge ?? 15, _maxAge ?? 150, cpr => false);
 
         ISecurityContext securityContext = new SecurityContextBuilder()
             .WithCallingAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)

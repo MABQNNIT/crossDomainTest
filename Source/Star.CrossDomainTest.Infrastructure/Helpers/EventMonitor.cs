@@ -47,10 +47,23 @@ internal class EventMonitor : IEventMonitor
 
     private IEnumerable<IContainer> ResolveListeningContainers(IContainerEnvironmentBuilder environment, PublishedEvent @event)
     {
-        return environment.GetEnvironments()
+        IEnumerable<EventReceiverContainer> eventReceivers = environment.GetEnvironments()
             .SelectMany(x => x.GetEventReceiverContainers())
             .Where(x => x is not null)
-            .Where(x => x!.PublisherApplication.In(@event.PublisherApplication, default)) //TODO: fix magic value for the special foundational events
+            .ToList()!;
+
+        if (@event.FullName.StartsWith("Star.Foundation.Events."))
+        {
+            return eventReceivers.Where(x => x.Name.Contains("eksternkommunikation-foundation-eventreceiver"));
+        }
+
+        if (@event.FullName.StartsWith("Star.EksternKommunikation.Events.Security."))
+        {
+            return eventReceivers.Where(x => x.Name.Contains("eksternkommunikation-dfdg-eventreceiver"));
+        }
+
+        return eventReceivers
+            .Where(x => x!.PublisherApplication.In(@event.PublisherApplication))
             .ToList()!;
     }
 

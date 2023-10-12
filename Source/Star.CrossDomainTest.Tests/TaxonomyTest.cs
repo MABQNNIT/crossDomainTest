@@ -124,6 +124,51 @@ public class TaxonomyTest
         }
     }
 
+    [Test]
+
+    public async Task Taxonomy_should_log_HttpRequest()
+    {
+        var environment = CreateTaxonomyEnvironment();
+
+        var builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        {
+            await CreateIdentity(environment);
+
+            try
+            {
+                var result = await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations());
+            }
+            catch (Exception)
+            {
+                // TODO: JDA: fjern try/catch, når taxo virker igen.
+                Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
+            }
+
+
+            var httpLogs = (await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<HttpLogEntry>()).ToList();
+            httpLogs.Should().NotBeNull();
+
+            var webRequests = httpLogs.Where(l => l.Fields.Data != null).ToList();
+            webRequests.Should().NotBeNull();
+
+            var webRequestStart = webRequests.SingleOrDefault(d => d.Fields.Data!.ProcessTypeName == "WebRequestStart");
+            webRequestStart.Should().NotBeNull();
+
+            webRequestStart!.Fields.RequestPath
+                .Should()
+                .Be("/v2/EscoStar/occupations");
+
+            var webRequestEnd = webRequests.SingleOrDefault(d => d.Fields.Data!.ProcessTypeName == "WebRequestEnd");
+
+            // TODO: JDA: vi skal assert på korrekt response.
+            webRequestEnd.Should().NotBeNull();
+        }
+    }
+
+
+
     private static IContainerEnvironmentBuilder CreateTaxonomyEnvironment()
     {
         IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()

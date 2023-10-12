@@ -20,7 +20,7 @@ public class TaxonomyTest
 {
 
     [Test]
-    [Ignore("Denne test er afventer at Taxonomy kommer ind i rammev�rket - herefter b�r den navngives korrekt")]
+    [Ignore("Denne test er afventer at Taxonomy kommer ind i rammeværket - herefter bør den navngives korrekt")]
     public async Task TaxonomyAdvanced()
     {
         IContainerEnvironmentBuilder environment = CreateEnvironment();
@@ -32,7 +32,7 @@ public class TaxonomyTest
             // 1. Hent stillingsbetegnelsen 'Helikoptorpilot' fra Taxonomy
             var handle = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupation("http://data.star.dk/esco/occupation/713b3b6a-7f49-405c-adfd-52f761bd70d6"));
 
-            // 2. Opret 'Jeg s�ger job som' som 'Helikoptorpilot' i JobSearch
+            // 2. Opret 'Jeg søger job som' som 'Helikoptorpilot' i JobSearch
             await executor.InJobSearch().AsCitizen().Call(x => x.Joboenske.V1.CreateJoboensker(handle.ReturnValue.Occupation.ConceptUriDa));
 
             // 3. Deaktiver stillingsbetegnelsen 'Helikoptorpilot' i Taxonomy
@@ -43,7 +43,7 @@ public class TaxonomyTest
             // 4. Afvent callback fra eventhandler
             //executor.InJobSearch().OnEventHandledFrom(StarApplication.Taxonomy, async () =>
             //{
-            //    // 5. Opret 'Jeg s�ger job som' som 'Helikoptorpilot' i JobSearch og forvent fejl
+            //    // 5. Opret 'Jeg søger job som' som 'Helikoptorpilot' i JobSearch og forvent fejl
             //    int expectedErrorCode = 8282;
             //    await executor.InJobSearch().AsCitizen().ExpectErrorCode(expectedErrorCode, x => x.Joboenske.V1.CreateJoboensker(occupation.Occupation.ConceptUriDa));
             //});

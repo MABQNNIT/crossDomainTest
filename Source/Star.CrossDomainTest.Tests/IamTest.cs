@@ -1,6 +1,4 @@
 ﻿using Star.EksternKommunikation.Events.Security.V1;
-using Star.Foundation.EventCore;
-using Star.Foundation.EventCore.EventReplay;
 using Star.Foundation.Framework.CodeListEnums;
 
 namespace Star.CrossDomainTest.Tests;
@@ -44,19 +42,5 @@ internal class IamTest
             .WithEksternkommunikationDb()
             .WithEksternkommunikationEventReceiver(StarApplication.DFDG)
             .Build();
-    }
-}
-
-public class DummyEvent : IEvent
-{
-    public IReplayStrategy GetReplayStrategy()
-    {
-        throw new NotImplementedException();
-    }
-
-    public string? Name
-    {
-        get;
-        set;
     }
 }

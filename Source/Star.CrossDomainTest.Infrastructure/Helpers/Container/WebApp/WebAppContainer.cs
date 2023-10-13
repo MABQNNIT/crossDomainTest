@@ -10,5 +10,6 @@ public sealed class WebAppContainer : DockerContainer
         _configuration = configuration;
     }
 
-    public string ToDockerHttpsEndpoint() => $"https://{_configuration.Name}:443/";
+    //public string ToDockerExternalHttpsEndpoint() => $"https://{_configuration.Name}:{_configuration.PortBindings.Single().Value}/";
+    public string ToDockerExternalHttpsEndpoint() => $"https://star.localhost:{_configuration.PortBindings.Single().Value}/";
 }

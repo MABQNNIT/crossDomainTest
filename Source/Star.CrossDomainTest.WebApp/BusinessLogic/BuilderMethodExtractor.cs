@@ -53,7 +53,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
 
         private static Parameter MapParameter(ParameterInfo x)
         {
-            return new Parameter(x.Name, x.ParameterType, x.DefaultValue);
+            return new Parameter(x.Name!, x.ParameterType, x.DefaultValue);
         }
     }
 }

@@ -63,6 +63,69 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             return await Execute(x => x.GetAktivitetAsync(civilRegistrationIdentifier, activityIdentifier, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task<GetAktiviteterResponseDto> GetAktiviteter()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetAktiviteterAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetJobcenterAktiviteterDto> GetJobcenterAktiviteter(DateTime fraDato, DateTime tilDato, Boolean aendretIPerioden, int sideNummer, int sideStoerrelse, AktivitetsTypeCodeList? aktivitetsType)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetJobcenterAktiviteterAsync(fraDato, tilDato, aendretIPerioden, sideNummer, sideStoerrelse, aktivitetsType, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetTilskudsansaettelserResponseDto> GetTilskudsanseattelser()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetTilskudsanseattelserAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<VirksomhedsaktiviteterDto> GetVirksomhedsaktiviteter(DateTime startdato, DateTime? slutdato, string cvr, string pNummer)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetVirksomhedsaktiviteterAsync(startdato, slutdato, cvr, pNummer, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task UpdateAktivitet(Guid activityIdentifier, UpdateAktivitetRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateAktivitetAsync(activityIdentifier, civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateAktivitet(Guid activityIdentifier, Action<UpdateAktivitetRequestDtoWrapper>? action = null)
+        {
+            UpdateAktivitetRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateAktivitetInAktivitetV1Facade();
+            action?.Invoke(input);
+            UpdateAktivitetRequestDto body = input.Build();
+
+            await UpdateAktivitet(activityIdentifier, body);
+        }
+
+        public class UpdateAktivitetRequestDtoWrapper
+        {
+             public AktivitetDto Aktivitet { get; set; }
+
+             public UpdateAktivitetRequestDto Build()
+             {
+                 return new UpdateAktivitetRequestDto(Aktivitet);
+             }
+        }
+
         protected override AktivitetClient GetServiceClient(HttpClient httpClient) => new AktivitetClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();

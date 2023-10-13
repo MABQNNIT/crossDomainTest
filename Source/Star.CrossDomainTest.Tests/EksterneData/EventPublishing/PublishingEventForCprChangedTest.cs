@@ -1,5 +1,4 @@
 ﻿using Star.CrossDomainTest.Infrastructure;
-using Star.JobSearch.ClientApi.V3.Cv;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
@@ -21,21 +20,21 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
                 // 1. Hent borgers CV på nuværende CPR nummer.
-                GetCvResponseDto cvBeforeUpdate = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
-                Assert.NotNull(cvBeforeUpdate);
+                var cvBeforeUpdate = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
+                Assert.NotNull(cvBeforeUpdate.ReturnValue);
 
                 // 2. Opdatér CPR i BI og afvikl EventPublisher
                 string oldCivilRegistrationIdentifier = executor.TestPerson.CivilRegistrationIdentifier;
                 string newCivilRegistrationIdentifier = executor.SwitchCpr();
                 await executor.InEksterneData().ExecuteDbOperationAsync((db, _) => InsertCprChange(oldCivilRegistrationIdentifier, newCivilRegistrationIdentifier, db));
-                await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
+                IBatchJobResult handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // 3. Afvent at JobsearchEventReceiver modtager event
-                await executor.InJobSearch().WaitForConsumedEventFrom(StarApplication.EksterneData);
+                await handle.WaitForAllEventsToComplete();
 
                 // 4. Hent CV igen på borgerens nye CPR nummer.
-                GetCvResponseDto cvAfterUpdate = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
-                Assert.NotNull(cvAfterUpdate);
+                var cvAfterUpdate = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
+                Assert.NotNull(cvAfterUpdate.ReturnValue);
             }
         }
 
@@ -47,7 +46,9 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithRabbitMq()
                 .WithJobSearchDb()
                 .WithJobSearchWebApi()
-                .WithJobSearchEventReceiver(StarApplication.EksterneData)
+                .WithBorgerkommunikationDb()
+                .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
+                .WithJobSearchEventReceiver(StarApplication.Borgerkommunikation)
                 .Build();
         }
     }

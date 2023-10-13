@@ -17,13 +17,10 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             {
                 // 1. Publicér event for ukendt borger
                 await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
-                await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
+                var handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // 2. Forvent fejl ved processering af event
-                Assert.ThrowsAsync<EventFailedException>(async () =>
-                {
-                    await executor.InBorgerkommunikation().WaitForConsumedEventFrom(StarApplication.EksterneData);
-                });
+                Assert.ThrowsAsync<EventConsumeFailedException>(handle.WaitForAllEventsToComplete);
             }
         }
 

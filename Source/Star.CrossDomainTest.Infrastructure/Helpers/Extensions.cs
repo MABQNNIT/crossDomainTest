@@ -11,6 +11,11 @@ internal static class Extensions
     private static byte[] GetResource(string name)
     {
         using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
+        if (stream is null)
+        {
+            throw new ApplicationException($"Unable to find resource: {name}");
+        }
+
         using MemoryStream memoryStream = new MemoryStream();
         stream.CopyTo(memoryStream);
         return memoryStream.ToArray();

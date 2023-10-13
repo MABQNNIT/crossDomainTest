@@ -1,48 +1,54 @@
-﻿namespace Star.CrossDomainTest.Tests;
+﻿using Star.CrossDomainTest.Infrastructure.Facades.Lss;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
 
+namespace Star.CrossDomainTest.Tests;
+
+[Parallelizable(ParallelScope.Self)]
+[TestFixture]
+[Category("UiTest")]
 public class LssTest
 {
     [Test]
     public async Task TestLss()
     {
-	    IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
-            .WithRabbitMq()
-            .WithProfileData()
-            .WithStagingDwh()
-            .WithMockServerDfdg("Simple1")
-            .WithMockServerJobnet("Simple1")
-            .WithMockServerLegacy("Simple1")
-            .WithJobSearchDb()
-            .WithJobSearchWebApi()
-            .WithBorgerkommunikationDb()
-            .WithBorgerkommunikationWebApi()
-            .WithVisiteringOgStatusDb()
-            .WithVisiteringOgStatusWebApi()
-            .WithKontaktforloebDb()
-            .WithKontaktforloebWebApi()
-            .WithVirksomhedsIndsatsDb()
-            .WithVirksomhedsIndsatsWebApi()
-            .WithLss()
-            .Build();
+        IContainerEnvironmentBuilder environment = GetEnvironment();
 
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog
+            .GetDagpengeModtager(environment)
+            .WithCv(x => x.WithEverydayLifeInfo().WithJobTarget());
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
+            LssTestContext context = await executor.CreateLssContext();
+            FrontPage frontPage = await context.GotoFrontPage();
+            StatusPage statusPage = await frontPage.SearchPerson();
+            CvPage cvPage = await statusPage.VisCv();
+
+            string? cpr = await cvPage.GetTextByHeading("CPR-nr.");
+            string? name = await cvPage.GetTextByHeading("Navn");
+
+            Assert.AreEqual(executor.TestPerson.CivilRegistrationIdentifier, cpr);
+            Assert.AreEqual("Entesar Vicento Friis-Scheel", name);
         }
     }
 
-    [Test, Ignore("This is only a temp setup test")]
-    public async Task TestLssForSit()
+    private static IContainerEnvironmentBuilder GetEnvironment()
     {
-	    IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
-            .WithLssForSit()
+        return ContainerEnvironmentBuilderFactory.Create()
+            .WithRabbitMq()
+            .WithProfileData()
+            .WithStagingDwh()
+            .WithMockServerDfdg(scriptSubFolder: "Simple1")
+            .WithMockServerJobnet(scriptSubFolder: "Simple1")
+            .WithMockServerLegacy(scriptSubFolder: "Simple1")
+            .WithJobSearchDb().WithJobSearchWebApi()
+            .WithBorgerkommunikationDb().WithBorgerkommunikationWebApi()
+            .WithBorgerindsatsDb().WithBorgerindsatsWebApi()
+            .WithVisiteringOgStatusDb().WithVisiteringOgStatusWebApi()
+            .WithKontaktforloebDb().WithKontaktforloebWebApi()
+            .WithVirksomhedsIndsatsDb().WithVirksomhedsIndsatsWebApi()
+            .WithYdelsesudstillingDb().WithYdelsesudstillingWebApi()
+            .WithLss()
             .Build();
-
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
-
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
-        {
-        }
     }
 }

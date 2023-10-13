@@ -7,21 +7,16 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
 public class EksternKommunikationTestContext : TestContextBase<EksternKommunikationImpersonatedTestContext, EksternKommunikationBatchJobFacade>
 {
     private readonly ISubscriptionBuilder _subscriptionBuilder;
+
     protected sealed override string GetConnectionString()
     {
         return ContainerEnvironmentBuilder.EksternKommunikation!.Database!.GetConnectionString(true);
     }
 
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => new[]
-    {
-        ContainerEnvironmentBuilder.EksternKommunikation!.EksterneDataEventReceiver,
-        ContainerEnvironmentBuilder.EksternKommunikation!.Foundation,
-        ContainerEnvironmentBuilder.EksternKommunikation!.BorgerkommunikationEventReceiver,
-        ContainerEnvironmentBuilder.EksternKommunikation!.VisiteringOgStatusEventReceiver
-    };
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => ContainerEnvironmentBuilder.EksternKommunikation.GetEventReceiverContainers();
 
-    public EksternKommunikationTestContext(Helpers.TestPerson testPerson, EksternKommunikationBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+    public EksternKommunikationTestContext(TestContextArgs<EksternKommunikationBatchJobFacade> args)
+        : base(args)
     {
         _subscriptionBuilder = new SubscriptionBuilderFactory().Create(GetConnectionString());
     }
@@ -44,22 +39,9 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
 
     protected override EksternKommunikationImpersonatedTestContext Create(Helpers.TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
     {
-        return new EksternKommunikationImpersonatedTestContext(new EksternKommunikationFacades(testPerson, securityContext, serviceProvider));
-    }
-
-    public async Task WaitForConsumedFoundationEventFrom(StarApplication publisherApplication, int timeoutInMilliseconds = 20_000)
-    {
-        IContainer? container = EventReceiverContainers
-            .Where(x => x is not null)
-            .SingleOrDefault(x => x.Image.FullName.Contains("eksternkommunikation-foundation-eventreceiver"));
-
-        if (container is null)
-        {
-            throw new ArgumentException($"Cannot find eksternkommunikation event receiver for handling foundation events. Make sure that the event receiver has been started via '{nameof(IContainerEnvironmentBuilderStep.WithEksternkommunikationFromFoundationEventReceiver)}'.");
-        }
-
-        EventWaiter waiter = ServiceProvider.GetRequiredService<EventWaiter>();
-        await waiter.WaitForConsumedEvent(container, publisherApplication, timeoutInMilliseconds);
+        IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
+        ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
+        return new EksternKommunikationImpersonatedTestContext(new EksternKommunikationFacades(testPerson, securityContext, serviceProvider), ContainerEnvironmentBuilder, eventMonitor, correlationIdCollector);
     }
 
     public ISubscriptionBuilder GetSubscriptionBuilder() => _subscriptionBuilder;

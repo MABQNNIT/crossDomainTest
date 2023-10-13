@@ -1,15 +1,19 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation;
+﻿using Microsoft.Extensions.DependencyInjection;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation;
 
 public class BorgerkommunikationTestContext : TestContextBase<BorgerkommunikationImpersonatedTestContext, BorgerkommunikationBatchJobFacade>
 {
-    public BorgerkommunikationTestContext(TestPerson testPerson, BorgerkommunikationBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+    public BorgerkommunikationTestContext(TestContextArgs<BorgerkommunikationBatchJobFacade> args)
+        : base(args)
     {
     }
 
     protected override BorgerkommunikationImpersonatedTestContext Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
     {
-        return new BorgerkommunikationImpersonatedTestContext(new BorgerkommunikationFacades(testPerson, securityContext, serviceProvider));
+        IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
+        ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
+        return new BorgerkommunikationImpersonatedTestContext(new BorgerkommunikationFacades(testPerson, securityContext, serviceProvider), ContainerEnvironmentBuilder, eventMonitor, correlationIdCollector);
     }
 
     protected override string GetConnectionString()
@@ -17,10 +21,5 @@ public class BorgerkommunikationTestContext : TestContextBase<Borgerkommunikatio
         return ContainerEnvironmentBuilder.Borgerkommunikation!.Database!.GetConnectionString(true);
     }
 
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => new[]
-    {
-        ContainerEnvironmentBuilder.Borgerkommunikation!.EventReceiverEksterneData,
-        ContainerEnvironmentBuilder.Borgerkommunikation!.EventReceiverVisiteringOgStatus,
-        ContainerEnvironmentBuilder.Borgerkommunikation!.EventReceiverBorgerindsats
-    };
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => ContainerEnvironmentBuilder.Borgerkommunikation.GetEventReceiverContainers();
 }

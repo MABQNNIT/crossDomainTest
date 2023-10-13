@@ -1,0 +1,49 @@
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+
+internal class LogFileReader : ILogFileReader
+{
+    private readonly IContainer _container;
+    private readonly IReadOnlyDictionary<string, string> _configurationVariables;
+
+    public LogFileReader(IContainer container, IReadOnlyDictionary<string, string> configurationVariables)
+    {
+        _container = container;
+        _configurationVariables = configurationVariables;
+    }
+
+    public async Task<IEnumerable<string>> ReadLogLines(params LogLevel[] levels)
+    {
+        string? logPath = _configurationVariables["LOG_FILE_PATH"];
+        if (logPath is null)
+        {
+            throw new InvalidOperationException("LOG_FILE_PATH environment variable is not set");
+        }
+        string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(logPath);
+        string formattedDate = DateTime.Now.ToString("yyyyMMdd");
+        var fileBytes = await _container.ReadFileAsync($"/app/starlogs/{fileNameWithoutExtension}{formattedDate}.log");
+        string content = Encoding.UTF8.GetString(fileBytes);
+
+        var logLines = content.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.RemoveEmptyEntries);
+
+        var logEntries = from le in logLines
+                         let logEntry = JsonSerializer.Deserialize<LogEntry>(le, GetOptions())
+                         where levels.Length == 0 || levels.Contains(Enum.Parse<LogLevel>(logEntry.Level))
+                         select le;
+
+        return logEntries;
+    }
+
+    public async Task<IEnumerable<T>> ReadLogLines<T>(params LogLevel[] levels)
+    {
+        var lines = await ReadLogLines(levels);
+        return lines.Select(x=> JsonSerializer.Deserialize<T>(x, GetOptions()))!;
+    }
+
+    private static JsonSerializerOptions GetOptions()
+    {
+        return new JsonSerializerOptions
+        {
+            PropertyNameCaseInsensitive = true
+        };
+    }
+}

@@ -1,5 +1,4 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
@@ -8,7 +7,7 @@ public interface IContainerEnvironmentBuilder
     IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; }
     DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; }
     DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; }
-    DockerMockedServer<JobnetMockServerEndpoint>? Jobnet { get; }
+    DockerMockedServer<JobnetMockServerEndpoint>? JobnetData { get; }
     DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; }
     DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; }
     DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; }
@@ -23,13 +22,15 @@ public interface IContainerEnvironmentBuilder
     VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; }
     MatchEnvironment Match { get; }
     YdelsesudstillingEnvironment Ydelsesudstilling { get; }
-    WebApiContainer? Lss { get; }
+    WebAppContainer? Lss { get; }
+    JobnetEnvironment? JobnetApp { get; }
     WebApiContainer? ApiGateway { get; }
     IContainer? RabbitMqContainer { get; }
     DatabaseContext? ProfileDataDb { get; }
     DatabaseContext? BrokerServicesDb { get; }
     IReadOnlyCollection<IContainer> Containers { get; }
-    Task StartAsync();
+    Task StartAsync(Func<IContainerEnvironmentBuilder, Task> onAfterDatabaseStartup);
     string GetNameSeed(string containerName);
     IContainer WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId);
+    IEnumerable<IEnvironment> GetEnvironments();
 }

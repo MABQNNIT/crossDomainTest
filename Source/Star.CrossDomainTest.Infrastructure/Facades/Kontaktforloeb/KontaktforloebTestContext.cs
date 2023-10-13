@@ -1,15 +1,19 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb;
+﻿using Microsoft.Extensions.DependencyInjection;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb;
 
 public class KontaktforloebTestContext : TestContextBase<KontaktforloebImpersonatedTestContext, KontaktforloebBatchJobFacade>
 {
-    public KontaktforloebTestContext(TestPerson testPerson, KontaktforloebBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
-        : base(testPerson, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+    public KontaktforloebTestContext(TestContextArgs<KontaktforloebBatchJobFacade> args)
+        : base(args)
     {
     }
 
     protected override KontaktforloebImpersonatedTestContext Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
     {
-        return new KontaktforloebImpersonatedTestContext(new KontaktforloebFacades(testPerson, securityContext, serviceProvider));
+        IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
+        ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
+        return new KontaktforloebImpersonatedTestContext(new KontaktforloebFacades(testPerson, securityContext, serviceProvider), ContainerEnvironmentBuilder, eventMonitor, correlationIdCollector);
     }
 
     protected override string GetConnectionString()
@@ -17,10 +21,5 @@ public class KontaktforloebTestContext : TestContextBase<KontaktforloebImpersona
         return ContainerEnvironmentBuilder.Kontaktforloeb!.Database!.GetConnectionString(true);
     }
 
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => new[]
-    {
-        ContainerEnvironmentBuilder.Kontaktforloeb!.EventReceiverBorgerkomm,
-        ContainerEnvironmentBuilder.Kontaktforloeb!.EventReceiverVisiteringOgStatus,
-        ContainerEnvironmentBuilder.Kontaktforloeb!.EventReceiverEksterneData,
-    };
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => ContainerEnvironmentBuilder.Kontaktforloeb.GetEventReceiverContainers();
 }

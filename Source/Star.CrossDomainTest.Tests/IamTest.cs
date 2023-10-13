@@ -1,0 +1,46 @@
+﻿using Star.EksternKommunikation.Events.Security.V1;
+using Star.Foundation.Framework.CodeListEnums;
+
+namespace Star.CrossDomainTest.Tests;
+
+internal class IamTest
+{
+    [Test]
+    public async Task TestIam()
+    {
+        IContainerEnvironmentBuilder environment = GetEnvironment();
+
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog
+            .GetDagpengeModtager(environment)
+            .WithCv(x => x.WithEverydayLifeInfo().WithJobTarget());
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        {
+            var @event = new BrugerOpdateretEvent
+            {
+                Active = true,
+                ClientSystemTypeId = 1,
+                Displayname = "Test",
+                IsOrganisationCertificate = true,
+                Key = "Test",
+                Organisations = new List<Organisation>
+                {
+                    new Organisation { Code = "10100", Type = (int)OrganisationTypeCodeList.JobCenter }
+                }
+            };
+
+            var result = await executor.InEventBroker().PublishEvent(@event);
+            await result.WaitForAllEventsToComplete();
+        }
+    }
+
+    private static IContainerEnvironmentBuilder GetEnvironment()
+    {
+        return ContainerEnvironmentBuilderFactory.Create()
+            .WithRabbitMq()
+            .WithProfileData()
+            .WithEksternkommunikationDb()
+            .WithEksternkommunikationEventReceiver(StarApplication.DFDG)
+            .Build();
+    }
+}

@@ -37,11 +37,6 @@ public sealed class EventReceiverContainerBuilder : ContainerBuilder<EventReceiv
         return new EventReceiverContainerBuilder(new EventReceiverConfiguration(oldValue, newValue));
     }
 
-    public EventReceiverContainerBuilder WithPublisherApplication(StarApplication publisherApplication)
-    {
-        return Merge(DockerResourceConfiguration, new EventReceiverConfiguration(publisherApplication));
-    }
-
     public sealed class WaitUntil : IWaitUntil
     {
         private readonly string[] _command;

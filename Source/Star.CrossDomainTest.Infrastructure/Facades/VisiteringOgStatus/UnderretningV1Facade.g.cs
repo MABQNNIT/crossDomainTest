@@ -121,6 +121,36 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
              }
         }
 
+        public async Task<Guid> CreateUnderretningDokument(Guid underretningIdentifier, DokumentInputDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.CreateUnderretningDokumentAsync(civilRegistrationIdentifier, underretningIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<Guid> CreateUnderretningDokument(Guid underretningIdentifier, Action<DokumentInputDtoWrapper>? action = null)
+        {
+            DokumentInputDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateUnderretningDokumentInUnderretningV1Facade();
+            action?.Invoke(input);
+            DokumentInputDto body = input.Build();
+
+            return await CreateUnderretningDokument(underretningIdentifier, body);
+        }
+
+        public class DokumentInputDtoWrapper
+        {
+             public string Titel { get; set; }
+             public Byte[] Dokumentdata { get; set; }
+
+             public DokumentInputDto Build()
+             {
+                 return new DokumentInputDto(Dokumentdata, Titel);
+             }
+        }
+
         public async Task<Guid> CreateUnderretningSvar(Guid underretningIdentifier, CreateUnderretningSvarRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -155,6 +185,25 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
              }
         }
 
+        public async Task<Guid> CreateUnderretningSvarDokument(Guid underretningIdentifier, Guid underretningSvarIdentifier, DokumentInputDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.CreateUnderretningSvarDokumentAsync(civilRegistrationIdentifier, underretningIdentifier, underretningSvarIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<Guid> CreateUnderretningSvarDokument(Guid underretningIdentifier, Guid underretningSvarIdentifier, Action<DokumentInputDtoWrapper>? action = null)
+        {
+            DokumentInputDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateUnderretningSvarDokumentInUnderretningV1Facade();
+            action?.Invoke(input);
+            DokumentInputDto body = input.Build();
+
+            return await CreateUnderretningSvarDokument(underretningIdentifier, underretningSvarIdentifier, body);
+        }
+
         public async Task DeleteUnderretning(Guid underretningIdentifier, string berigtigelseskommentar)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -165,6 +214,16 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             await Execute(x => x.DeleteUnderretningAsync(civilRegistrationIdentifier, underretningIdentifier, berigtigelseskommentar, activeOrganisation, requestUserMetadata, requestId));
         }
 
+        public async Task DeleteUnderretningDokument(Guid underretningIdentifier, Guid dokumentIdentifier, string berigtigelseskommentar)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.DeleteUnderretningDokumentAsync(civilRegistrationIdentifier, underretningIdentifier, dokumentIdentifier, berigtigelseskommentar, activeOrganisation, requestUserMetadata, requestId));
+        }
+
         public async Task DeleteUnderretningSvar(Guid underretningIdentifier, Guid underretningSvarIdentifier, string berigtigelseskommentar)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -173,6 +232,25 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             string requestId = Guid.NewGuid().ToString();
 
             await Execute(x => x.DeleteUnderretningSvarAsync(civilRegistrationIdentifier, underretningIdentifier, underretningSvarIdentifier, berigtigelseskommentar, activeOrganisation, requestUserMetadata, requestId));
+        }
+
+        public async Task DeleteUnderretningSvarDokument(Guid underretningIdentifier, Guid underretningSvarIdentifier, Guid dokumentIdentifier, string berigtigelseskommentar)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.DeleteUnderretningSvarDokumentAsync(civilRegistrationIdentifier, underretningIdentifier, underretningSvarIdentifier, dokumentIdentifier, berigtigelseskommentar, activeOrganisation, requestUserMetadata, requestId));
+        }
+
+        public async Task<DokumentDto> GetDokument(Guid dokumentIdentifier)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetDokumentAsync(civilRegistrationIdentifier, dokumentIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetUnderretningResponseDto> GetUnderretninger(Guid? underretningIdentifier, Guid? underretningSvarIdentifier, IEnumerable<NUPHBehandlingsstatusTypeCodeList> behandlingsstatusser, DateTime? startdato, DateTime? slutdato)

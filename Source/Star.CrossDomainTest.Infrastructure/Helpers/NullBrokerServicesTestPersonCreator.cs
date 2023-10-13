@@ -9,6 +9,11 @@ internal class NullBrokerServicesTestPersonCreator : IBrokerServicesTestPersonCr
         return Task.CompletedTask;
     }
 
+    public IBrokerServicesTestPersonCreator WithExternalOperatorRun(string cvr, string pNumber, string jobCenterCode, DateTime startDate, DateTime? endDate)
+    {
+        return this;
+    }
+
     public IBrokerServicesTestPersonCreator WithJobCenter(string jobCenterCode)
     {
         return this;

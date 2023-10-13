@@ -4,7 +4,7 @@ using System.Runtime.InteropServices;
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 
-public sealed class StarLogger : ILogger, IDisposable
+public sealed class StarLogger : ILogger
 {
     private readonly Stopwatch _stopwatch = Stopwatch.StartNew();
 
@@ -19,21 +19,24 @@ public sealed class StarLogger : ILogger, IDisposable
     }
     public static StarLogger Instance { get; } = new();
 
-    public void Dispose()
-    {
-    }
-    
     public void Log<TState>(LogLevel logLevel, EventId eventId, TState state, Exception? exception, Func<TState, Exception, string> formatter)
     {
         if (IsEnabled(logLevel))
         {
-            Console.Out.WriteLine("[testcontainers.org {0:hh\\:mm\\:ss\\.ff}] {1}", _stopwatch.Elapsed, formatter.Invoke(state, exception));
+            if (exception is not null)
+            {
+                Console.Out.WriteLine("[testcontainers.org {0:hh\\:mm\\:ss\\.ff}] {1}", _stopwatch.Elapsed, formatter.Invoke(state, exception));
+            }
+            else
+            {
+                Console.Out.WriteLine("[testcontainers.org {0:hh\\:mm\\:ss\\.ff}]", _stopwatch.Elapsed);
+            }
         }
     }
 
     public IDisposable? BeginScope<TState>(TState state) where TState : notnull
     {
-        return this;
+        return null;
     }
 
     public bool IsEnabled(LogLevel logLevel)

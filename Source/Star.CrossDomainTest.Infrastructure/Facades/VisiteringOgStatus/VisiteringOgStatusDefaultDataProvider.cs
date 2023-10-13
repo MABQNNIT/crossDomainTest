@@ -96,5 +96,15 @@
         {
             throw new NotImplementedException();
         }
+
+        public UnderretningV1Facade.DokumentInputDtoWrapper GetDefaultDataForCreateUnderretningDokumentInUnderretningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnderretningV1Facade.DokumentInputDtoWrapper GetDefaultDataForCreateUnderretningSvarDokumentInUnderretningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

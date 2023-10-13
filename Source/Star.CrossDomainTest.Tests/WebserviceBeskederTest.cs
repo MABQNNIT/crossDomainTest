@@ -15,7 +15,7 @@ internal class WebserviceBeskederTest
     {
         IContainerEnvironmentBuilder environment = GetEnvironmentWithJobSearch();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment);
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
 
         const int entityType = (int)EntityTypeCodeList.Cv;
         const string systemName = "System 1";
@@ -26,11 +26,9 @@ internal class WebserviceBeskederTest
         {
             await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription(entityType, 2, unemploymentFundId, systemName, baseUrl);
             await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription(entityType, 2, unemploymentFundId, systemName, "/webhook");
-
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
-            await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
-
-            await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.JobSearch);
+            IServiceCallResult<Guid> handle = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
+            await handle.WaitForAllEventsToComplete();
 
             await executor.InCustomMockServer(environment.Webhooks[0]).Verify(x =>
             {
@@ -58,26 +56,25 @@ internal class WebserviceBeskederTest
         {
             // Arrange
             var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName);
-            Guid systemIdentifier = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
+            var handle = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
 
             var createRequest2 = new CreateTilladtAbonnementRequestDto(entityType, OrganisationTypeCodeList.JobCenter);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtAbonnement(createRequest2));
 
-            var createRequest3 = new CreateTilladtSystemAbonnementRequestDto(entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, systemIdentifier);
+            var createRequest3 = new CreateTilladtSystemAbonnementRequestDto(entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, handle.ReturnValue);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequest3));
 
             List<CreateAbonnementDto> subscriptions = new List<CreateAbonnementDto>
             {
                 new (entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
             };
-            var createRequest4 = new CreateAbonnementRequestDto(subscriptions, systemIdentifier);
+            var createRequest4 = new CreateAbonnementRequestDto(subscriptions, handle.ReturnValue);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnement(createRequest4));
 
             // Act
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
-            await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
-
-            await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.JobSearch);
+            IServiceCallResult<Guid> handle2 = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
+            await handle2.WaitForAllEventsToComplete();
 
             // Assert
             await executor.InCustomMockServer(environment.Webhooks[0]).Verify(x =>
@@ -93,7 +90,7 @@ internal class WebserviceBeskederTest
     public async Task ReceivedEvent_WithKnownCertificate_ExpectWsmMetadataToContainSystemInfo()
     {
         IContainerEnvironmentBuilder environment = GetEnvironmentWithJobSearch();
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment);
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
@@ -111,8 +108,8 @@ internal class WebserviceBeskederTest
                 x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
 
                 var wsm = JsonSerializer.Deserialize<WebServiceMessageModel>(x.Requests.Single().Request.Body)!;
-                wsm.Metadata.Oprindelse.SystemId.Should().Be((int)clientSystemType);
-                wsm.Metadata.Oprindelse.Systemnavn.Should().Be(clientSystemType.ToString());
+                wsm.Metadata!.Oprindelse!.SystemId.Should().Be((int)clientSystemType);
+                wsm.Metadata!.Oprindelse.Systemnavn.Should().Be(clientSystemType.ToString());
             });
         }
     }
@@ -139,7 +136,7 @@ internal class WebserviceBeskederTest
             {
                 var wsm = JsonSerializer.Deserialize<WebServiceMessageModel>(x.Requests.Single().Request.Body)!;
                 var defaultClientSystemType = Foundation.Framework.CodeListEnums.ClientSystemTypeCodeList.Andet;
-                wsm.Metadata.Oprindelse.SystemId.Should().Be((int)defaultClientSystemType);
+                wsm.Metadata!.Oprindelse!.SystemId.Should().Be((int)defaultClientSystemType);
                 wsm.Metadata.Oprindelse.Systemnavn.Should().Be(defaultClientSystemType.ToString());
             });
         }
@@ -161,7 +158,7 @@ internal class WebserviceBeskederTest
         const string systemName1 = "System 1";
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagPengeModtager(environment, jobcenterId, "530");
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment, jobcenterId, "530");
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
@@ -170,10 +167,10 @@ internal class WebserviceBeskederTest
             string baseUrl1 = environment.Webhooks[1].ToDockerHttpEndpoint();
 
             var createRequestSystem0 = new CreateAbonnerendeSystemRequestDto(baseUrl0, clientSystem, systemName0);
-            Guid systemIdentifier0 = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequestSystem0));
+            Guid systemIdentifier0 = (await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequestSystem0))).ReturnValue;
 
             var createRequestSystem1 = new CreateAbonnerendeSystemRequestDto(baseUrl1, clientSystem, systemName1);
-            Guid systemIdentifier1 = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequestSystem1));
+            Guid systemIdentifier1 = (await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequestSystem1))).ReturnValue;
 
             var createRequestTilladtAbonnement0 = new CreateTilladtAbonnementRequestDto(entityType0, OrganisationTypeCodeList.JobCenter);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtAbonnement(createRequestTilladtAbonnement0));
@@ -202,13 +199,13 @@ internal class WebserviceBeskederTest
             await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnement(createRequestAbonnement1));
 
             var createUnderretningRequestDto = new CreateUnderretningRequestDto(null, DateTime.Today, null, "Underretning i Tværgående test", null, VisiteringOgStatus.ClientApi.Shared.NUPHTypeCodeList.AfslagEllerOphoerPaaHenvistJob);
-            var response = await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateUnderretning(createUnderretningRequestDto));
-            await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.VisiteringOgStatus);
+            var handle = await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateUnderretning(createUnderretningRequestDto));
+            await handle.WaitForAllEventsToComplete();
 
             // Act
-            var createForespoergselPaaYderligereOplysningRequestDto = new CreateForespoergselPaaYderligereOplysningRequestDto("Jeg har et spørgsmål", response.UnderretningIdentifier, null);
-            await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateForespoergselPaaYderligereOplysning(createForespoergselPaaYderligereOplysningRequestDto));
-            await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.VisiteringOgStatus);
+            var createForespoergselPaaYderligereOplysningRequestDto = new CreateForespoergselPaaYderligereOplysningRequestDto("Jeg har et spørgsmål", handle.ReturnValue.UnderretningIdentifier, null);
+            var handle2 = await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateForespoergselPaaYderligereOplysning(createForespoergselPaaYderligereOplysningRequestDto));
+            await handle2.WaitForAllEventsToComplete();
 
             // Assert
             await executor.InCustomMockServer(environment.Webhooks[1]).Verify(x =>
@@ -226,16 +223,16 @@ internal class WebserviceBeskederTest
             await executor.InCustomMockServer(environment.Webhooks[0]).ClearRequestLog();
 
             // Act
-            var createSvarPaaYderligereOplysningRequestDto = new CreateSvarPaaYderligereOplysningRequestDto("Svar på spørgsmål", response.UnderretningIdentifier, null);
-            await executor.InVisiteringOgStatus().AsUnemploymentFund().Call(x => x.Underretning.V1.CreateSvarPaaYderligereOplysning(createSvarPaaYderligereOplysningRequestDto));
-            await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.VisiteringOgStatus);
+            var createSvarPaaYderligereOplysningRequestDto = new CreateSvarPaaYderligereOplysningRequestDto("Svar på spørgsmål", handle.ReturnValue.UnderretningIdentifier, null);
+            var handle3 = await executor.InVisiteringOgStatus().AsUnemploymentFund().Call(x => x.Underretning.V1.CreateSvarPaaYderligereOplysning(createSvarPaaYderligereOplysningRequestDto));
+            await handle3.WaitForAllEventsToComplete();
 
             // Assert            
             await executor.InCustomMockServer(environment.Webhooks[0]).Verify(x =>
             {
                 x.Requests.Count.Should().Be(0);
             });
-            
+
             await executor.InCustomMockServer(environment.Webhooks[1]).Verify(x =>
             {
                 x.Requests.Count.Should().Be(1);
@@ -255,9 +252,8 @@ internal class WebserviceBeskederTest
         await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription(externalMessageTypeId, 2, unemploymentFundId, systemName, webhook);
 
         await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
-        await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
-
-        await executor.InEksternKommunikation().WaitForConsumedFoundationEventFrom(StarApplication.JobSearch);
+        var handle = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
+        await handle.WaitForAllEventsToComplete();
     }
 
     private static IContainerEnvironmentBuilder GetEnvironmentWithJobSearch()

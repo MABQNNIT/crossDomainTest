@@ -53,6 +53,32 @@ internal class BrokerServicesTestPersonCreator : IBrokerServicesTestPersonCreato
         return this;
     }
 
+    public IBrokerServicesTestPersonCreator WithExternalOperatorRun(string cvr, string pNumber, string jobCenterCode, DateTime startDate, DateTime? endDate)
+    {
+        _actions.Add(async (dbHelper, testPerson) =>
+        {
+            await dbHelper.Insert("tblEoRun", new
+            {
+                RunIdentifier = Guid.NewGuid(),
+                PersonCivilRegistrationIdentifier = testPerson.CivilRegistrationIdentifier,
+                StartDate = startDate,
+                EndDate = endDate,
+                IsCancelled = false,
+                EventDate = startDate,
+                AuthorityTypeId = OrganisationTypeCodeList.JobCenter,
+                AuthorityCode = jobCenterCode,
+                CaseWorkerRID = Guid.NewGuid(),
+                CreateDate = startDate,
+                JobcenterIdentifier = jobCenterCode,
+                CVRnumberIdentifier = cvr,
+                ProductionUnitIdentifier = pNumber,
+                Comment = "Comment"
+            });
+        });
+
+        return this;
+    }
+
     public async Task Create(IBuilderInput testPerson, ISecurityContext? securityContext = null)
     {
         var dbHelper = new DbHelper(_connectionString);

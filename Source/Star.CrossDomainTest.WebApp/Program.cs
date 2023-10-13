@@ -15,7 +15,10 @@ public class Program
         builder.Services.AddTransient<IBuilderInvoker, BuilderInvoker>();
         builder.Services.AddTransient<IPersonBuilder, PersonBuilder>();
 
+
         var app = builder.Build();
+
+
 
         // Configure the HTTP request pipeline.
         if (!app.Environment.IsDevelopment())

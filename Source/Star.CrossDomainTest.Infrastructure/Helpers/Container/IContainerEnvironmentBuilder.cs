@@ -29,6 +29,8 @@ public interface IContainerEnvironmentBuilder
     DatabaseContext? ProfileDataDb { get; }
     DatabaseContext? BrokerServicesDb { get; }
     IReadOnlyCollection<IContainer> Containers { get; }
+    AuthAccessEnvironment AuthAccess { get; }
+    IdentityServerEnvironment IdentityServer { get; }
     Task StartAsync(Func<IContainerEnvironmentBuilder, Task> onAfterDatabaseStartup);
     string GetNameSeed(string containerName);
     IContainer WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId);

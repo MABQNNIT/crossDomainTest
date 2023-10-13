@@ -44,6 +44,7 @@ public class LssTest
             .WithJobSearchDb().WithJobSearchWebApi()
             .WithBorgerkommunikationDb().WithBorgerkommunikationWebApi()
             .WithBorgerindsatsDb().WithBorgerindsatsWebApi()
+            .WithEksterneDataDb().WithEksterneDataWebApi()
             .WithVisiteringOgStatusDb().WithVisiteringOgStatusWebApi()
             .WithKontaktforloebDb().WithKontaktforloebWebApi()
             .WithVirksomhedsIndsatsDb().WithVirksomhedsIndsatsWebApi()

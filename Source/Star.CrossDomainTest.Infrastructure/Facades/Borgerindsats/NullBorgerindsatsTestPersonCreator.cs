@@ -32,4 +32,6 @@ internal class NullBorgerindsatsTestPersonCreator : IBorgerindsatsTestPersonCrea
     public IBorgerindsatsTestPersonCreator WithPersonkategori(Star.Borgerindsats.DomainModel.CodeLists.Static.PersonCategoryTypeCodeList personkategori, DateTime? incidentDate = null, Guid? externalIdentifier = null) => this;
 
     public IBorgerindsatsTestPersonCreator WithPersonkategori(Star.Borgerindsats.DomainModel.CodeLists.Static.PersonCategoryTypeCodeList personkategoriTypeId, DateTime incidentDate) => this;
+
+    public IBorgerindsatsTestPersonCreator WithOccupation(string ConceptUriDa, Guid aliasIdentifier) => this;
 }

@@ -4,16 +4,24 @@ using NUnit.Framework;
 using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
+using Star.CrossDomainTest.Infrastructure.Facades;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
+using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker;
+using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker.Publisher;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss;
 using Star.CrossDomainTest.Infrastructure.Facades.Match;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.CrossDomainTest.Infrastructure.UiTest;
+using Star.Foundation.EventBroker.Publish.Extensions;
+using Star.Foundation.EventBroker.Shared.Notification;
 using Star.Foundation.Framework.CodeListEnums;
+using Star.Foundation.Framework.Cqs.Decorators.EventBrokerPublisher;
+using Star.Foundation.Framework.DependencyInjection;
+using Star.Foundation.Framework.Logging;
+using Star.Foundation.Framework.Utilities.Correlation;
 using System.Net.Http;
-using BorgerkommunikationBatchJobFacade = Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation.BorgerkommunikationBatchJobFacade;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -30,7 +38,7 @@ public class TestExecutor : IAsyncDisposable
     {
         _containerEnvironmentBuilder = containerEnvironmentBuilder;
         TestPerson = testPerson;
-        ServiceProvider = BuildServiceProvider();
+        ServiceProvider = BuildServiceProvider(_containerEnvironmentBuilder);
     }
 
     public string SwitchCpr()
@@ -84,7 +92,7 @@ public class TestExecutor : IAsyncDisposable
         }
     }
 
-    private IServiceProvider BuildServiceProvider()
+    private IServiceProvider BuildServiceProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
     {
         IServiceCollection services = new ServiceCollection();
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
@@ -101,6 +109,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<VirksomhedsIndsatsBatchJobFacade>();
         services.AddTransient<VisiteringOgStatusBatchJobFacade>();
         services.AddTransient<YdelsesudstillingBatchJobFacade>();
+        services.AddTransient<NoBatchJobFacade>();
 
         services.AddTransient<IBorgerindsatsDefaultDataProvider, BorgerindsatsDefaultDataProvider>();
         services.AddTransient<IBorgerkommunikationDefaultDataProvider, BorgerkommunikationDefaultDataProvider>();
@@ -125,6 +134,28 @@ public class TestExecutor : IAsyncDisposable
         services.AddSingleton<IYdelsesudstillingEndpointProvider>(x => new YdelsesudstillingEndpointProvider(_containerEnvironmentBuilder));
 
         services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
+        services.AddTransient<ISecurityContextProvider, SecurityContextProvider>();
+        if (containerEnvironmentBuilder.RabbitMqContainer is not null)
+        {
+            //add event publishing dependencies
+            var config = Container.Extensions.GetRabbitMqConfiguration($"localhost", containerEnvironmentBuilder.RabbitMqContainer.GetMappedPublicPort(5672));
+            services.AddScoped<IIdentificationProvider, IdentificationProvider>();
+            services.AddScoped<ICertificateSerialNumberResolver, CertificateSerialNumberResolver>();
+            services.AddScoped<ICorrelationIdProvider, CorrelationIdProvider>();
+            services.AddScoped<IEventMessageLogger, StarStructuredEventMessageLogger>();
+            services.AddFeatures(options =>
+            {
+                options.AddPipelineExtension(new EventBrokerPublisherPipelineExtension());
+            }, new[] { GetType().Assembly });
+            services.AddEventPublisher(eventPublisherOptions =>
+                {
+                    eventPublisherOptions.LogOutgoingEventMessages = true;
+                },
+                options => options.Application = StarApplication.Uspecificeret, config);
+
+            services.AddScoped<INotificationWriter, NotificationWriterAndReader>();
+            services.AddTransient(x => (INotificationReader)x.GetRequiredService<INotificationWriter>());
+        }
         return services.BuildServiceProvider();
     }
 
@@ -255,6 +286,11 @@ public class TestExecutor : IAsyncDisposable
         return new JobnetTestContext(new UiTestArguments(this, page, new Uri("https://jobnet-ui.star.localhost/")));
     }
 
+    public EventBrokerTestContext InEventBroker()
+    {
+        return new EventBrokerTestContext(TestContextArgs<NoBatchJobFacade>.Create<NoBatchJobFacade>(TestPerson, ServiceProvider, _containerEnvironmentBuilder));
+    }
+
     public async ValueTask DisposeAsync()
     {
         await SaveContainerLogs(_containerEnvironmentBuilder);
@@ -290,3 +326,4 @@ public class TestExecutor : IAsyncDisposable
         return _context;
     }
 }
+

@@ -43,6 +43,26 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             return await Execute(x => x.GetMinPlanVersionerAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task UpdateMinPlan(Guid minPlanVersionId, string aendringskommentar)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateMinPlanAsync(civilRegistrationIdentifier, minPlanVersionId, aendringskommentar, activeOrganisation, requestUserMetadata, requestId));
+        }
+
+        public async Task UpdateMinPlan2(Guid minPlanVersionId)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateMinPlan2Async(civilRegistrationIdentifier, minPlanVersionId, activeOrganisation, requestUserMetadata, requestId));
+        }
+
         protected override MinPlanClient GetServiceClient(HttpClient httpClient) => new MinPlanClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();

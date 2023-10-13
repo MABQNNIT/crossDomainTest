@@ -15,17 +15,17 @@
 		<PackageReference Include="Microsoft.Playwright.NUnit" Version="1.35.0" />
 		<PackageReference Include="Microsoft.Extensions.Http" Version="7.0.0" />
 		<PackageReference Include="Microsoft.Extensions.Http.Polly" Version="7.0.5" />
-		<PackageReference Include="Star.Borgerindsats.ClientApi" Version="2023.4.0.11" />
-		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2023.4.0.11" />
-		<PackageReference Include="Star.Borgerkommunikation.ClientApi" Version="2023.4.0.9" />
-		<PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2023.4.0.9" />
+		<PackageReference Include="Star.Borgerindsats.ClientApi" Version="2023.4.0.65" />
+		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2023.4.0.65" />
+		<PackageReference Include="Star.Borgerkommunikation.ClientApi" Version="2023.4.0.38" />
+		<PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2023.4.0.38" />
 		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2023.4.0.19" />
-		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2023.4.0.38" />
 		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2023.4.0.19" />
-		<PackageReference Include="Star.Foundation.Framework" Version="2023.4.0.38" />
-		<PackageReference Include="Star.Foundation.Security" Version="2023.4.0.38" />
-    <PackageReference Include="Star.Foundation.DataAccess" Version="2023.4.0.38" />
-    <PackageReference Include="Star.Foundation.CodeLists" Version="2023.4.0.38" />
+		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2023.4.0.53" />
+		<PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2023.4.0.53" />
+		<PackageReference Include="Star.Foundation.Framework" Version="2023.4.0.53" />
+		<PackageReference Include="Star.Foundation.Security" Version="2023.4.0.53" />
+		<PackageReference Include="Star.Foundation.DataAccess" Version="2023.4.0.53" />
 		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2023.4.0.8" />
 		<PackageReference Include="Star.Kontaktforloeb.ClientApi" Version="2023.4.0.16" />
 		<PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2023.4.0.16" />
@@ -35,8 +35,8 @@
 		<PackageReference Include="Star.JobSearch.ClientApi" Version="2023.4.0.8" />
 		<PackageReference Include="Star.VirksomhedsIndsats.ClientApi" Version="2023.4.0.11" />
 		<PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2023.4.0.11" />
-		<PackageReference Include="Star.VisiteringOgStatus.ClientApi" Version="2023.4.0.38" />
-		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2023.4.0.38" />
+		<PackageReference Include="Star.VisiteringOgStatus.ClientApi" Version="2023.4.0.40" />
+		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2023.4.0.40" />
 		<PackageReference Include="Star.Ydelsesudstilling.ClientApi" Version="2023.4.0.7" />
 		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2023.4.0.7" />
 		<PackageReference Include="TestContainers" Version="3.3.0" />

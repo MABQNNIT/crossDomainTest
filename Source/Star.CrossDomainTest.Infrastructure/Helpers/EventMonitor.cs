@@ -1,6 +1,4 @@
-﻿using Star.Foundation.Framework.Extensions;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 internal class EventMonitor : IEventMonitor
 {
@@ -11,13 +9,13 @@ internal class EventMonitor : IEventMonitor
         _eventWaiter = eventWaiter;
     }
 
-    public async Task WaitForAllEventsToComplete(string stdOut, IContainerEnvironmentBuilder environment, Guid correlationId)
+    public async Task WaitForAllEventsToComplete(string logOutput, IContainerEnvironmentBuilder environment, Guid correlationId)
     {
-        IEnumerable<PublishedEvent> publishedEvents = ExtractPublishedEvents(stdOut, correlationId).ToList();
+        IEnumerable<PublishedEvent> publishedEvents = ExtractPublishedEvents(logOutput, correlationId).ToList();
 
         foreach (var publishedEvent in publishedEvents)
         {
-            IEnumerable<IContainer> listeningContainers = ResolveListeningContainers(environment, publishedEvent);
+            IEnumerable<IContainer> listeningContainers = await ResolveListeningContainers(environment, publishedEvent);
             foreach (var listeningContainer in listeningContainers)
             {
                 await WaitForPublishedEvent(listeningContainer, environment, publishedEvent);
@@ -37,7 +35,7 @@ internal class EventMonitor : IEventMonitor
 
         foreach (PublishedEvent @event in handle.PublishedEvents)
         {
-            IEnumerable<IContainer> listeningContainers = ResolveListeningContainers(environment, @event);
+            IEnumerable<IContainer> listeningContainers = await ResolveListeningContainers(environment, @event);
             foreach (var listeningContainer in listeningContainers)
             {
                 await WaitForPublishedEvent(listeningContainer, environment, @event);
@@ -45,21 +43,40 @@ internal class EventMonitor : IEventMonitor
         }
     }
 
-    private IEnumerable<IContainer> ResolveListeningContainers(IContainerEnvironmentBuilder environment, PublishedEvent @event)
+    private async Task<IEnumerable<IContainer>> ResolveListeningContainers(IContainerEnvironmentBuilder environment, PublishedEvent @event)
     {
         IEnumerable<EventReceiverContainer> eventReceivers = environment.GetEnvironments()
             .SelectMany(x => x.GetEventReceiverContainers())
             .Where(x => x is not null)
             .ToList()!;
 
-        if (@event.FullName.StartsWith("Star.Foundation.Events."))
+        List<EventReceiverContainer> result = new List<EventReceiverContainer>();
+
+        foreach (var eventReceiver in eventReceivers)
         {
-            return eventReceivers.Where(x => x.Name.Contains("eksternkommunikation-foundation-eventreceiver"));
+            IEnumerable<string> subscribedEvents = await GetSubscribedEvents(eventReceiver);
+
+            if (subscribedEvents.Contains(@event.FullName))
+            {
+                result.Add(eventReceiver);
+            }
         }
 
-        return eventReceivers
-            .Where(x => x!.PublisherApplication.In(@event.PublisherApplication))
-            .ToList()!;
+        return result;
+    }
+
+    private static async Task<IEnumerable<string>> GetSubscribedEvents(EventReceiverContainer eventReceiverContainer)
+    {
+        var logs = await eventReceiverContainer.GetLogsAsync();
+        System.Text.RegularExpressions.Match match = Regex.Match(logs.Stdout, @"Subscribing on the following event types: (.+)$", RegexOptions.Multiline);
+
+        if (match.Success)
+        {
+            string text = match.Groups[1].Value;
+            return text.Split(',').Select(x => x.Trim()).ToHashSet();
+        }
+
+        throw new NotSupportedException($"EventReceiver {eventReceiverContainer.Name} does not output subscribed event types");
     }
 
     private IEnumerable<PublishedEvent> ExtractPublishedEvents(string stdout, Guid correlationId)

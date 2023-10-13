@@ -32,20 +32,6 @@ public class LssTest
         }
     }
 
-    [Test, Ignore("This is only a temp setup test")]
-    public async Task TestLssForSit()
-    {
-        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
-            .WithLssForSit()
-            .Build();
-
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
-
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
-        {
-        }
-    }
-
     private static IContainerEnvironmentBuilder GetEnvironment()
     {
         return ContainerEnvironmentBuilderFactory.Create()

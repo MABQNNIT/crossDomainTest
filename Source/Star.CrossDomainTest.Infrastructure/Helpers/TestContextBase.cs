@@ -8,7 +8,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     where TBatchJobFacade : IBatchJobFacade
 {
     protected IContainerEnvironmentBuilder ContainerEnvironmentBuilder { get; }
-    private readonly TestPerson _testPerson;
+    private TestPerson TestPerson { get; }
     private readonly TBatchJobFacade _batchJobFacade;
     protected readonly IServiceProvider ServiceProvider;
 
@@ -17,7 +17,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     private TestContextBase(TestPerson testPerson, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
     {
         ContainerEnvironmentBuilder = containerEnvironmentBuilder;
-        _testPerson = testPerson;
+        TestPerson = testPerson;
         _batchJobFacade = batchJobFacade;
         ServiceProvider = serviceProvider;
     }
@@ -29,34 +29,34 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     public T AsJobCenter(string? organisationCode = null)
     {
         ISecurityContext securityContext = new SecurityContextBuilder()
-            .WithCallingAuthority(OrganisationTypeCodeList.JobCenter, organisationCode ?? _testPerson.JobCenter)
-            .WithImpersonatedAuthority(OrganisationTypeCodeList.JobCenter, organisationCode ?? _testPerson.JobCenter)
+            .WithCallingAuthority(OrganisationTypeCodeList.JobCenter, organisationCode ?? TestPerson.JobCenter)
+            .WithImpersonatedAuthority(OrganisationTypeCodeList.JobCenter, organisationCode ?? TestPerson.JobCenter)
             .WithCaller("fullname", "identifier", null, RequestUserTypeCodeList.Caseworker)
             .Build();
 
-        return Create(_testPerson, securityContext, ServiceProvider);
+        return Create(TestPerson, securityContext, ServiceProvider);
     }
 
     public T AsExtermalOperator(string cvr = "12345678", string? jobCenterCode = null)
     {
         ISecurityContext securityContext = new SecurityContextBuilder()
             .WithCallingAuthority(OrganisationTypeCodeList.AndenAktoer, cvr)
-            .WithImpersonatedAuthority(OrganisationTypeCodeList.JobCenter, jobCenterCode ?? _testPerson.JobCenter)
+            .WithImpersonatedAuthority(OrganisationTypeCodeList.JobCenter, jobCenterCode ?? TestPerson.JobCenter)
             .WithCaller("fullname", "identifier", null, RequestUserTypeCodeList.Caseworker)
             .Build();
 
-        return Create(_testPerson, securityContext, ServiceProvider);
+        return Create(TestPerson, securityContext, ServiceProvider);
     }
 
     public T AsUnemploymentFund(string? organisationCode = null)
     {
         ISecurityContext securityContext = new SecurityContextBuilder()
-            .WithCallingAuthority(OrganisationTypeCodeList.AKasse, organisationCode ?? _testPerson.UnemploymentFund)
-            .WithImpersonatedAuthority(OrganisationTypeCodeList.AKasse, organisationCode ?? _testPerson.UnemploymentFund)
+            .WithCallingAuthority(OrganisationTypeCodeList.AKasse, organisationCode ?? TestPerson.UnemploymentFund)
+            .WithImpersonatedAuthority(OrganisationTypeCodeList.AKasse, organisationCode ?? TestPerson.UnemploymentFund)
             .WithCaller("fullname", "identifier", null, RequestUserTypeCodeList.Caseworker)
             .Build();
 
-        return Create(_testPerson, securityContext, ServiceProvider);
+        return Create(TestPerson, securityContext, ServiceProvider);
     }
 
     public T AsStar(StarApplication starApplication = StarApplication.DFDG)
@@ -67,7 +67,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
             .WithCaller("fullname", "identifier", null, RequestUserTypeCodeList.Caseworker)
             .Build();
 
-        return Create(_testPerson, securityContext, ServiceProvider);
+        return Create(TestPerson, securityContext, ServiceProvider);
     }
 
     public T AsCitizen(StarApplication starApplication = StarApplication.Jobnet)
@@ -78,7 +78,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
             .WithCaller("fullname", "identifier", null, RequestUserTypeCodeList.Caseworker)
             .Build();
 
-        return Create(_testPerson, securityContext, ServiceProvider);
+        return Create(TestPerson, securityContext, ServiceProvider);
     }
 
     public async Task<IBatchJobResult> RunBatchJob(Func<TBatchJobFacade, IBatchJob> body)
@@ -95,7 +95,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     public async Task ExecuteDbOperationAsync(Func<DbHelper, TestPerson, Task> func)
     {
         var dbHelper = new DbHelper(GetConnectionString());
-        await func(dbHelper, _testPerson);
+        await func(dbHelper, TestPerson);
     }
 
     protected abstract IEnumerable<EventReceiverContainer?> EventReceiverContainers { get; }

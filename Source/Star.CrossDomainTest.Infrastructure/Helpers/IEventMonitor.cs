@@ -3,6 +3,6 @@
     public interface IEventMonitor
     {
         Task WaitForAllEventsToComplete(IContainer container, IContainerEnvironmentBuilder containerEnvironment, Guid correlationId);
-        Task WaitForAllEventsToComplete(string stdOut, IContainerEnvironmentBuilder environment, Guid correlationId);
+        Task WaitForAllEventsToComplete(string logOutput, IContainerEnvironmentBuilder environment, Guid correlationId);
     }
 }

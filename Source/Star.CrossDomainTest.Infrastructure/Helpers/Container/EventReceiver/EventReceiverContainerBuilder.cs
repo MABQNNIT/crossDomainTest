@@ -36,25 +36,4 @@ public sealed class EventReceiverContainerBuilder : ContainerBuilder<EventReceiv
     {
         return new EventReceiverContainerBuilder(new EventReceiverConfiguration(oldValue, newValue));
     }
-
-    public EventReceiverContainerBuilder WithPublisherApplication(StarApplication publisherApplication)
-    {
-        return Merge(DockerResourceConfiguration, new EventReceiverConfiguration(publisherApplication));
-    }
-
-    public sealed class WaitUntil : IWaitUntil
-    {
-        private readonly string[] _command;
-
-        public WaitUntil(UsernamePassword credentials)
-        {
-            _command = new[] { "/opt/EventReceiver-tools/bin/sqlcmd", "-Q", "SELECT 1;", "-U", credentials.UserName, "-P", credentials.Password };
-        }
-
-        public async Task<bool> UntilAsync(IContainer container)
-        {
-            ExecResult execResult = await container.ExecAsync(_command).ConfigureAwait(false);
-            return 0L.Equals(execResult.ExitCode);
-        }
-    }
 }

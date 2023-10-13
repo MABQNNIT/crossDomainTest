@@ -2,8 +2,7 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
-public record TestContextArgs<TBatchJobFacade>(TestPerson TestPerson, IServiceProvider ServiceProvider,
-    IContainerEnvironmentBuilder ContainerEnvironmentBuilder, TBatchJobFacade BatchJobFacade)
+public record TestContextArgs<TBatchJobFacade>(TestPerson TestPerson, IServiceProvider ServiceProvider, IContainerEnvironmentBuilder ContainerEnvironmentBuilder, TBatchJobFacade BatchJobFacade)
     where TBatchJobFacade : IBatchJobFacade
 {
     public static TestContextArgs<T> Create<T>(TestPerson testPerson, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)

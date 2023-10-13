@@ -25,67 +25,67 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             _endpointProvider = serviceProvider.GetRequiredService<IBorgerindsatsEndpointProvider>();
         }
 
-        public async Task CreateAsylOvergivelse(CreateAsylOvergivelseRequestDto body)
+        public async Task CreateAsylovergivelse(CreateAsylovergivelseRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.CreateAsylOvergivelseAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.CreateAsylovergivelseAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task CreateAsylOvergivelse(Action<CreateAsylOvergivelseRequestDtoWrapper>? action = null)
+        public async Task CreateAsylovergivelse(Action<CreateAsylovergivelseRequestDtoWrapper>? action = null)
         {
-            CreateAsylOvergivelseRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateAsylOvergivelseInAsylovergivelseV1Facade();
+            CreateAsylovergivelseRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateAsylovergivelseInAsylovergivelseV1Facade();
             action?.Invoke(input);
-            CreateAsylOvergivelseRequestDto body = input.Build();
+            CreateAsylovergivelseRequestDto body = input.Build();
 
-            await CreateAsylOvergivelse(body);
+            await CreateAsylovergivelse(body);
         }
 
-        public class CreateAsylOvergivelseRequestDtoWrapper
+        public class CreateAsylovergivelseRequestDtoWrapper
         {
              public DateTime Overgivelsesdato { get; set; }
              public DateTime? TidligCvOvergivelsesdato { get; set; }
              public DateTime? TidligKontraktOvergivelsesdato { get; set; }
              public string Overgivelseskommunekode { get; set; }
 
-             public CreateAsylOvergivelseRequestDto Build()
+             public CreateAsylovergivelseRequestDto Build()
              {
-                 return new CreateAsylOvergivelseRequestDto(Overgivelsesdato, Overgivelseskommunekode, TidligCvOvergivelsesdato, TidligKontraktOvergivelsesdato);
+                 return new CreateAsylovergivelseRequestDto(Overgivelsesdato, Overgivelseskommunekode, TidligCvOvergivelsesdato, TidligKontraktOvergivelsesdato);
              }
         }
 
-        public async Task<GetAsylOvergivelseResponseDto> GetAsylOvergivelse()
+        public async Task<GetAsylovergivelseResponseDto> GetAsylovergivelse()
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetAsylOvergivelseAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetAsylovergivelseAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task UpdateAsylOvergivelse(UpdateAsylOvergivelseRequestDto body)
+        public async Task UpdateAsylovergivelse(UpdateAsylovergivelseRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.UpdateAsylOvergivelseAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.UpdateAsylovergivelseAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task UpdateAsylOvergivelse(Action<UpdateAsylOvergivelseRequestDtoWrapper>? action = null)
+        public async Task UpdateAsylovergivelse(Action<UpdateAsylovergivelseRequestDtoWrapper>? action = null)
         {
-            UpdateAsylOvergivelseRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateAsylOvergivelseInAsylovergivelseV1Facade();
+            UpdateAsylovergivelseRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateAsylovergivelseInAsylovergivelseV1Facade();
             action?.Invoke(input);
-            UpdateAsylOvergivelseRequestDto body = input.Build();
+            UpdateAsylovergivelseRequestDto body = input.Build();
 
-            await UpdateAsylOvergivelse(body);
+            await UpdateAsylovergivelse(body);
         }
 
-        public class UpdateAsylOvergivelseRequestDtoWrapper
+        public class UpdateAsylovergivelseRequestDtoWrapper
         {
              public DateTime Overgivelsesdato { get; set; }
              public DateTime? TidligCvOvergivelsesdato { get; set; }
@@ -93,9 +93,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
              public string Overgivelseskommunekode { get; set; }
              public string Kommentar { get; set; }
 
-             public UpdateAsylOvergivelseRequestDto Build()
+             public UpdateAsylovergivelseRequestDto Build()
              {
-                 return new UpdateAsylOvergivelseRequestDto(Kommentar, Overgivelsesdato, Overgivelseskommunekode, TidligCvOvergivelsesdato, TidligKontraktOvergivelsesdato);
+                 return new UpdateAsylovergivelseRequestDto(Kommentar, Overgivelsesdato, Overgivelseskommunekode, TidligCvOvergivelsesdato, TidligKontraktOvergivelsesdato);
              }
         }
 

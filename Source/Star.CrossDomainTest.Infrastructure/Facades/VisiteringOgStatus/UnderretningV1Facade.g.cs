@@ -172,12 +172,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
         public class CreateUnderretningSvarRequestDtoWrapper
         {
+             public Guid? UnderretningSvarIdentifier { get; set; }
+             public SvarPaaNUPHTypeCodeList UnderretningSvarType { get; set; }
+             public SvarPaaNUPHAarsagTypeCodeList? UnderretningSvarAarsagType { get; set; }
              public string Kommentar { get; set; }
              public Guid? FravaerIdentifier { get; set; }
              public ICollection<Guid> Sanktioner { get; set; }
-             public SvarPaaNUPHTypeCodeList UnderretningSvarType { get; set; }
-             public SvarPaaNUPHAarsagTypeCodeList? UnderretningSvarAarsagType { get; set; }
-             public Guid? UnderretningSvarIdentifier { get; set; }
 
              public CreateUnderretningSvarRequestDto Build()
              {

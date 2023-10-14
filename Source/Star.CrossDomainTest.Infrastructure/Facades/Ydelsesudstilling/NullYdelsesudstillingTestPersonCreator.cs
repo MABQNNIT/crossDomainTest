@@ -1,6 +1,6 @@
 ﻿using Star.Foundation.CrossDomainTestFramework;
+using Star.Ydelsesudstilling.CodeLists;
 using Star.Ydelsesudstilling.CrossDomainTest;
-using Star.Ydelsesudstilling.DomainModel.CodeLists.Static;
 using ContactGroupTypeCodeList = Star.Ydelsesudstilling.DomainModel.CodeLists.Static.ContactGroupTypeCodeList;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling;

@@ -1,5 +1,4 @@
 ﻿using Star.Borgerkommunikation.ClientApi.V1.Jobcentertilknytning;
-using Star.CrossDomainTest.Infrastructure;
 using Star.Foundation.Framework.CodeListEnums;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
@@ -29,7 +28,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .InBorgerkommunikation(x => x.WithAuthorityDirectMunicipalityJobCenterRelationTestData(newMunicipality))
                 .WithJobCenter("10101")
                 .WithMunicipality("101")
-                .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+                .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .InBorgerkommunikation(x => x.WithCompanyCoreDataAndProductionUnit("12345678", "1234567890"))
                 .WithExternalOperatorRun("12345678", "10101", andenAktoerInitialStartDato, andenAktoerInitialSlutDato)
                 .InKontaktforloeb(x => x.WithCustomIndkaldelse(y => y.WithIdentifier(indkaldelseIdentifier)
@@ -59,7 +58,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 Assert.AreEqual(1, indkaldelserBefore.ReturnValue.Indkaldelser.Count());
 
                 // Act
-                
+
                 if (newJobcenterHasPulledCitizen)
                 {
                     UpdateJobcentertilknytningRequestDto request = new(newJobcenter);

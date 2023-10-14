@@ -1,4 +1,5 @@
 ﻿using Star.Foundation.CrossDomainTestFramework;
+using Star.VisiteringOgStatus.CodeLists;
 using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.VisiteringOgStatus.DomainModel.CodeLists.Static;
 
@@ -22,7 +23,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
         public IVisiteringOgStatusTestPersonCreator WithNotificationEventDocument(Guid documentIdentifier, byte[]? documentData = null) => this;
 
-        public IVisiteringOgStatusTestPersonCreator WithPersonCategory(CategoryTypeCodeList personCategory, string correctionComment = null, DateTime? insertDateTime = null) => this;
+        public IVisiteringOgStatusTestPersonCreator WithPersonCategory(Star.VisiteringOgStatus.CodeLists.PersonCategoryTypeCodeList personCategory, string correctionComment = null, DateTime? insertDateTime = null) => this;
 
         public IVisiteringOgStatusTestPersonCreator WithPersonCivilRegistrationStatusType(PersonCivilRegistrationStatusTypeCodeList personCivilRegistrationStatus) => this;
 

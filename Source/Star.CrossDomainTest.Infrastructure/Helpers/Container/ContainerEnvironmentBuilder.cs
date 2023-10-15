@@ -83,7 +83,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         _databaseServer = new DatabaseServer(sqlContainer, port, sqlServerContainerName);
     }
 
-    public IEnumerable<IEnvironment> GetEnvironments()
+    public IEnumerable<IBusinessDomainEnvironment> GetEnvironments()
     {
         yield return Borgerindsats;
         yield return Borgerkommunikation;
@@ -118,7 +118,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         {
             //await _sslTrustStore.DeleteAsync();
         }
-       // await _sslTrustStore.DisposeAsync();
+        // await _sslTrustStore.DisposeAsync();
 
         _disposed = true;
     }
@@ -660,17 +660,30 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("taxonomyadminbff")
-            //.WithEnvironment("OpenIdConnectSettings__Authority", $"{IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
-            //.WithEnvironment("OpenIdConnectSettings__ClientId", "TaxonomyAdmin")
-            //.WithEnvironment("OpenIdConnectSettings__ClientSecret", "SecretFromAzureKeyvault")
-            //.WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
-            //.WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{ApiGateway.ToDockerHttpsEndpoint()}")
-            .WithEnvironment("TaxonomyAdminBffOptions__SessionLifetime", "15")
+            //Environment variables are defined here: https://dev.azure.com/STARPLATFORM/STAR/_git/taxonomyAdmin?path=/development/docker/docker-compose.env.yml
+            .WithEnvironment("USE_SSL", "true")
+            .WithEnvironment("UI_URL_BROWSER", "https://taxonomy-admin-ui.star.localhost")
+            .WithEnvironment("UI_URL_SERVER", "https://taxonomy-admin-ui.star.localhost:3000")
+            .WithEnvironment("OpenIdConnectSettings__Authority", $"{IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
+            .WithEnvironment("OpenIdConnectSettings__ValidIssuer", $"{IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
+            .WithEnvironment("OpenIdConnectSettings__ClientId", "TaxonomyAdmin")
+            .WithEnvironment("OpenIdConnectSettings__ClientSecret", "SecretFromAzureKeyvault")
+            .WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
+            .WithEnvironment("TaxonomyAdminBffOptions__SessionLifetime", "60")
+            .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{ApiGateway.ToDockerHttpsEndpoint()}")
+            .WithEnvironment("TaxonomyAdminBffOptions__UmbracoServiceUrl", "https://umbracopoc.star.localhost") //TODO: fix me
+            .WithEnvironment("TaxonomyAdminBffOptions__RedisHosts", "redis-1:6379,redis-2:6379,redis-3:6379")
+            .WithEnvironment("TaxonomyAdminBffOptions__RedisPassword", "bffpassword")
+            .WithEnvironment("TaxonomyAdminBffOptions__RedisUserName", "taxonomyadminbff")
+            .WithEnvironment("TaxonomyAdminBffOptions__RedisPrefix", "taxonomyadminbff")
+            .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
+            .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithPortBinding(apiPort, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
-            //.DependsOnExpression(() => IdentityServer.WebApi)
+            .DependsOnExpression(() => IdentityServer.WebApi)
+            .DependsOnExpression(() => ApiGateway)
             .Build();
 
         _containers.Add(containerBff);
@@ -686,13 +699,18 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithName(GetNameSeed("taxonomyadmin.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .WithEnvironment("NEXT_PUBLIC_API_URL", $"https://taxonomyadmin-t12.star.localhost/bff") //TODO: fix me
-            .WithEnvironment("NEXT_PUBLIC_LOGIN_URL", "https://taxonomyadmin-t12.star.localhost/bff/duendebff/login") //TODO: fix me
+            .WithEnvironment("NODE_EXTRA_CA_CERTS", "/etc/ssl/certs/local-ca.crt")
+            .WithEnvironment("NEXT_PUBLIC_API_URL", $"{TaxonomyAdmin.Ui.ToDockerExternalHttpsEndpoint()}/bff")
+            .WithEnvironment("NEXT_PUBLIC_LOGIN_URL", $"{TaxonomyAdmin.Ui.ToDockerExternalHttpsEndpoint()}/bff/duendebff/login")
+            .WithEnvironment("BFF_URL", $"{TaxonomyAdmin.BackendForFrontend.ToDockerHttpsEndpoint()}")
+            .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
+            .WithEnvironment("HTTPS_PFX_PASSPHRASE", Constants.LocalPfxPassword)
+            .WithEnvironment("WATCHPACK_POLLING", "true")
             .WithPortBinding(appPort, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
-            //.DependsOnExpression(() => IdentityServer.WebApi)
+            .DependsOnExpression(() => TaxonomyAdmin.BackendForFrontend)
             .Build();
 
         _containers.Add(containerUi);
@@ -986,7 +1004,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/identityserverseeder:8-RC")
             .WithName(GetNameSeed($"{IdentityServer.BaseName()}-seeder"))
-            
+
             .WithEnvironment("ConnectionString", IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
             .WithEnvironment("AZURE_CLIENT_SECRET", ".lT8Q~OTWByg_kluhuoFm6l1cpaMyjAtcu6CYatc") //Will expire at some point
@@ -1083,6 +1101,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     #endregion
 
+    #region Jobnet
+
+    #endregion
+
     public IContainerEnvironmentBuilderStep WithApiGateway()
     {
         int port = _webApiPortCounter;
@@ -1103,12 +1125,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("AZURE_CLIENT_SECRET", ".lT8Q~OTWByg_kluhuoFm6l1cpaMyjAtcu6CYatc") //Will expire at some point
             .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d75")
             .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
-            
+
             .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
             .WithEnvironment("FeatureManagement__DisableAllRevocationChecks", "true")
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithEnvironment("ProviderOptions__CertificateForwardingHeader", "X-Forwarded-Tls-Client-Cert")
-            
+
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -1474,8 +1496,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
             if (addLoginScriptBytes != null)
             {
-            string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
-            await _databaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
+                string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
+                await _databaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
             }
 
             foreach (string user in item.Credentials.GetAllUserNames())

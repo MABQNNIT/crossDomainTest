@@ -11,14 +11,14 @@ public class DbHelper
         _connectionString = connectionString;
     }
 
-    public async Task QueryAsync(Action<SqlCommand> commandAction)
+    public async Task QueryAsync(Func<SqlCommand, Task> commandAction)
     {
         await using (SqlConnection connection = new SqlConnection(_connectionString))
         {
             connection.Open();
             await using (SqlCommand command = connection.CreateCommand())
             {
-                commandAction(command);
+                await commandAction(command);
             }
         }
     }

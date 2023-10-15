@@ -7,7 +7,10 @@ namespace Star.CrossDomainTest.Tests
         [Test]
         public async Task BorgerindsatsSimpleTest()
         {
-            IContainerEnvironmentBuilder environment = GetEnvironment();
+            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory
+                .Create()
+                .WithBorgerindsatsDb().WithBorgerindsatsWebApi()
+                .Build(); 
 
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
 

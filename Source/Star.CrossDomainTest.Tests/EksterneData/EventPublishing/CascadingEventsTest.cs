@@ -14,7 +14,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             IContainerEnvironmentBuilder environment = CreateEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.Create(environment)
-                .WithJobCenter("10100")
+                .WithJobCenter()
                 .WithPersonName()
                 .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
                 .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)

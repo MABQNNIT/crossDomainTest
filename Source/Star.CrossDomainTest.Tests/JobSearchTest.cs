@@ -12,8 +12,8 @@ public class JobSearchTest
             .WithMockServerAnkiroManagement("Simple1")
             .WithMockServerAnkiroSearch("Simple1")
             .WithProfileData()
-            .WithJobSearchDb()
             .WithRabbitMq()
+            .WithJobSearchDb()
             .WithJobSearchWebApi()
             .Build();
 

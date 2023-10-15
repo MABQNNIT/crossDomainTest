@@ -74,7 +74,7 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
     public CvV3Facade.UpdateCvAvailabilityRequestDtoWrapper GetDefaultDataForUpdateCvAvailabilityInCvV3Facade() => throw new NotImplementedException();
     public CvV2Facade.UpdateCvReferenceRequestDtoWrapper GetDefaultDataForUpdateCvReferenceInCvV2Facade() => throw new NotImplementedException();
     public CvV3Facade.UpdateCvReferenceRequestDtoWrapper GetDefaultDataForUpdateCvReferenceInCvV3Facade() => throw new NotImplementedException();
-    public CvWorkflowV1Facade.UpdateCvStatusRequestDtoWrapper GetDefaultDataForUpdateCvStatusInCvWorkflowV1Facade() => throw new NotImplementedException();
+    public CvWorkflowV1Facade.UpdateCvStatusRequestDtoWrapper GetDefaultDataForUpdateCvStatusInCvWorkflowV1Facade() => new();
     public CvWorkflowV2Facade.UpdateCvStatusRequestDtoWrapper GetDefaultDataForUpdateCvStatusInCvWorkflowV2Facade() => throw new NotImplementedException();
     public CvV2Facade.UpdateEducationRequestDtoWrapper GetDefaultDataForUpdateEducationInCvV2Facade() => throw new NotImplementedException();
     public CvV3Facade.UpdateEducationRequestDtoWrapper GetDefaultDataForUpdateEducationInCvV3Facade() => throw new NotImplementedException();

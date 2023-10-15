@@ -28,10 +28,10 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
 
         object? queryResult = null;
 
-        await dbHelper.QueryAsync(cmd =>
+        await dbHelper.QueryAsync(async cmd =>
         {
             cmd.CommandText = $"SELECT [Id] FROM [Certificate] WHERE [SerialNumber] = '{certificateSerialNumber}'";
-            queryResult = cmd.ExecuteScalar();
+            queryResult = await cmd.ExecuteScalarAsync();
         });
 
         await dbHelper.Insert("ClientSystemCertificate", new { CertificateId = (int?)queryResult, ClientSystemTypeId = (int)clientSystemType });

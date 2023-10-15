@@ -2,7 +2,7 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
-public static class BatchJobExtensions
+internal static class BatchJobExtensions
 {
     public static async Task<ReturnCode> Execute(this IContainer container)
     {

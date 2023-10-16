@@ -116,9 +116,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
         if (_sslTrustStoreCreated)
         {
-            //await _sslTrustStore.DeleteAsync();
+            await _sslTrustStore.DeleteAsync();
         }
-       // await _sslTrustStore.DisposeAsync();
+        await _sslTrustStore.DisposeAsync();
 
         _disposed = true;
     }

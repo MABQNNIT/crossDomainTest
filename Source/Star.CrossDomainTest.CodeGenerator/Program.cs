@@ -13,10 +13,9 @@ namespace Star.CrossDomainTest.CodeGenerator
             string location = Assembly.GetExecutingAssembly().Location;
             DirectoryInfo root = new FileInfo(location).Directory!.FindAncestor("Source");
 
-            string dllPath = Path.Combine(root.FullName, @"Star.CrossDomainTest.Tests\bin");
             string outputPath = Path.Combine(root.FullName, @"Star.CrossDomainTest.Infrastructure\Facades");
 
-            IEnumerable<Assembly> clientApiAssemblies = AssemblyLoader.Load(dllPath).ToList();
+            IEnumerable<Assembly> clientApiAssemblies = AssemblyLoader.Load(root).ToList();
 
             CodeWriter.RemoveExistingGeneratedCode(outputPath);
 

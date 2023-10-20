@@ -22,6 +22,8 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithKontaktforloebEventReceiver(params StarApplication[] publisherApplications);
     IContainerEnvironmentBuilderStep WithBorgerindsatsDb();
     IContainerEnvironmentBuilderStep WithBorgerindsatsWebApi();
+    IContainerEnvironmentBuilderStep WithEksterneDataDb();
+    IContainerEnvironmentBuilderStep WithEksterneDataWebApi();
     IContainerEnvironmentBuilderStep WithBorgerindsatsEventReceiver(params StarApplication[] publisherApplications);
     IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsDb();
     IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsWebApi();

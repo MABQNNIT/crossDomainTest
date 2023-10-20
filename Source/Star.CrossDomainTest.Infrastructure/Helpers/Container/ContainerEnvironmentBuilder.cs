@@ -27,10 +27,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public WebAppContainer? Lss { get; private set; }
     public JobnetEnvironment? JobnetApp { get; } = new("NOT_IMPLEMENTED", null, null);
-    public TaxonomyEnvironment Taxonomy { get; private set; } = new("198", null, null);
-    public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-2023.3", null, null);
-    public IdentityServerEnvironment IdentityServer { get; private set; } = new("12-RC", null, null);
-    public AuthAccessEnvironment AuthAccess { get; private set; } = new("13-RC", null, null);
+    public TaxonomyEnvironment Taxonomy { get; private set; } = new("latest-stable", null, null);
+    public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-2023.4", null, null);
+    public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
+    public AuthAccessEnvironment AuthAccess { get; private set; } = new("latest-stable", null, null);
     public WebApiContainer? ApiGateway { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public DatabaseContext? ProfileDataDb { get; private set; }
@@ -642,19 +642,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     public IContainerEnvironmentBuilderStep WithTaxonomyAdmin()
     {
-        //if (ApiGateway is null)
-        //{
-        //    throw new InvalidOperationException("ApiGateway must be set before TaxonomyAdmin can be added");
-        //}
-        //if (IdentityServer.WebApi is null)
-        //{
-        //    throw new InvalidOperationException("IdentityServer must be set before TaxonomyAdmin can be added");
-        //}
-
         int apiPort = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
 
         var containerBff = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => IdentityServer.WebApi)
+            .DependsOnExpression(() => Taxonomy.WebApi)
+            .DependsOnExpression(() => ApiGateway)
             .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui-bff:{TaxonomyAdmin.ImageVersion}")
             .WithName(GetNameSeed("taxonomyadminbff.star.localhost"))
             .WithCleanUp(DoCleanUp)
@@ -681,9 +676,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithPortBinding(apiPort, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => IdentityServer.WebApi)
-            .DependsOnExpression(() => ApiGateway)
             .Build();
 
         _containers.Add(containerBff);
@@ -700,8 +692,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("NODE_EXTRA_CA_CERTS", "/etc/ssl/certs/local-ca.crt")
-            .WithEnvironment("NEXT_PUBLIC_API_URL", $"{TaxonomyAdmin.Ui.ToDockerExternalHttpsEndpoint()}/bff")
-            .WithEnvironment("NEXT_PUBLIC_LOGIN_URL", $"{TaxonomyAdmin.Ui.ToDockerExternalHttpsEndpoint()}/bff/duendebff/login")
+            .WithEnvironment("NEXT_PUBLIC_API_URL", $"https://star.localhost:{appPort}/bff")
+            .WithEnvironment("NEXT_PUBLIC_LOGIN_URL", $"https://star.localhost:{appPort}/bff/duendebff/login")
             .WithEnvironment("BFF_URL", $"{TaxonomyAdmin.BackendForFrontend.ToDockerHttpsEndpoint()}")
             .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
             .WithEnvironment("HTTPS_PFX_PASSPHRASE", Constants.LocalPfxPassword)
@@ -1488,7 +1480,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             }
             catch (FileNotFoundException e)
             {
-                // We don't need this file.
+                // TODO: We do need this file but not all have implemented it.
             }
 
             string sql = item.GetCreateDatabaseScript(files[0], files[1]);

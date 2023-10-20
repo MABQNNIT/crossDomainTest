@@ -13,6 +13,7 @@ public interface IContainerEnvironmentBuilder
     DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; }
     JobSearchEnvironment JobSearch { get; }
     TaxonomyEnvironment Taxonomy { get; }
+    TaxonomyAdminEnvironment TaxonomyAdmin { get; }
     EksterneDataEnvironment EksterneData { get; }
     EksternKommunikationEnvironment EksternKommunikation { get; }
     BorgerkommunikationEnvironment Borgerkommunikation { get; }

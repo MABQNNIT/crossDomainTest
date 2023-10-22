@@ -71,5 +71,15 @@
         {
             throw new NotImplementedException();
         }
+
+        public RehabiliteringsforloebV1Facade.CreateRehabiliteringsdokumentRequestDtoWrapper GetDefaultDataForCreateRehabiliteringsdokumentInRehabiliteringsforloebV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public RehabiliteringsforloebV1Facade.UpdateRehabiliteringsdokumentRequestDtoWrapper GetDefaultDataForUpdateRehabiliteringsdokumentInRehabiliteringsforloebV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

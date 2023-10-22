@@ -171,11 +171,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 
         public class GetOmbookingMoedetiderRequestDtoWrapper
         {
-             public Guid MoedetilbudId { get; set; }
              public DateTime StartMoedetidsinterval { get; set; }
              public DateTime SlutMoedetidsinterval { get; set; }
              public SamtaleformTypeCodeList? SamtaleformType { get; set; }
              public string EksterntId { get; set; }
+             public Guid MoedetilbudId { get; set; }
 
              public GetOmbookingMoedetiderRequestDto Build()
              {

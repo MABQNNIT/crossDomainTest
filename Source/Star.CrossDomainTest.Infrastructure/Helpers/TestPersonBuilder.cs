@@ -37,43 +37,43 @@ public class TestPersonBuilder
     private TestPersonBuilder(IContainerEnvironmentBuilder? containerEnvironmentBuilder)
     {
         _brokerServicesTestPersonCreator = containerEnvironmentBuilder?.BrokerServicesDb is null
-           ? new NullBrokerServicesTestPersonCreator()
+           ? NullBuilderFactory.Create<IBrokerServicesTestPersonCreator>()
            : new BrokerServicesTestPersonCreator(containerEnvironmentBuilder.BrokerServicesDb.GetConnectionString(true));
 
         _jobSearchTestPersonCreator = containerEnvironmentBuilder?.JobSearch?.Database is null
-            ? new NullJobSearchTestPersonCreator()
+            ? NullBuilderFactory.Create<IJobSearchTestPersonCreator>()
             : new JobSearchTestPersonCreatorFactory().Create(containerEnvironmentBuilder.JobSearch!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _eksternKommunikationTestPersonCreator = containerEnvironmentBuilder?.EksternKommunikation?.Database is null
-            ? new NullEksternKommunikationTestPersonCreator()
+            ? NullBuilderFactory.Create<IEksternKommunikationTestPersonCreator>()
             : new EksternKommunikationTestPersonCreatorFactory().Create(containerEnvironmentBuilder.EksternKommunikation!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _borgerKommunikationTestPersonCreator = containerEnvironmentBuilder?.Borgerkommunikation?.Database is null
-           ? new NullBorgerkommunikationTestPersonCreator()
+           ? NullBuilderFactory.Create<IBorgerkommunikationTestPersonCreator>()
            : new BorgerkommunikationTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Borgerkommunikation!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _visiteringOgStatusTestPersonCreator = containerEnvironmentBuilder?.VisiteringOgStatus?.Database is null
-            ? new NullVisiteringOgStatusTestPersonCreator()
+            ? NullBuilderFactory.Create<IVisiteringOgStatusTestPersonCreator>()
             : new VisiteringOgStatusTestPersonCreatorFactory().Create(containerEnvironmentBuilder.VisiteringOgStatus!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _kontaktforloebTestPersonCreator = containerEnvironmentBuilder?.Kontaktforloeb?.Database is null
-            ? new NullKontaktforloebTestPersonCreator()
+            ? NullBuilderFactory.Create<IKontaktforloebTestPersonCreator>()
             : new KontaktforloebTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Kontaktforloeb!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _borgerindsatsTestPersonCreator = containerEnvironmentBuilder?.Borgerindsats?.Database is null
-            ? new NullBorgerindsatsTestPersonCreator()
+            ? NullBuilderFactory.Create<IBorgerindsatsTestPersonCreator>()
             : new BorgerindsatsTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Borgerindsats!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _virksomhedsIndsatsTestPersonCreator = containerEnvironmentBuilder?.VirksomhedsIndsats?.Database is null
-            ? new NullVirksomhedsIndsatsTestPersonCreator()
+            ? NullBuilderFactory.Create<IVirksomhedsIndsatsTestPersonCreator>()
             : new VirksomhedsIndsatsTestPersonCreatorFactory().Create(containerEnvironmentBuilder.VirksomhedsIndsats!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _matchTestPersonCreator = containerEnvironmentBuilder?.Match?.Database is null
-            ? new NullMatchTestPersonCreator()
+            ? NullBuilderFactory.Create<IMatchTestPersonCreator>()
             : new MatchTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Match!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _ydelsesudstillingTestPersonCreator = containerEnvironmentBuilder?.Ydelsesudstilling?.Database is null
-            ? new NullYdelsesudstillingTestPersonCreator()
+            ? NullBuilderFactory.Create<IYdelsesudstillingTestPersonCreator>()
             : new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Ydelsesudstilling!.Database!.GetConnectionString(true, x => x.DeployCredentials));
     }
 

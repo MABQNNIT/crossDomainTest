@@ -25,13 +25,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task<ApproveJobPostingAndGetNextResponseDto> ApproveJobPostingAndGetNext(int jobAdId, string caseworker)
+        public async Task ApproveJobPosting(int jobAdId, string caseworker)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.ApproveJobPostingAndGetNextAsync(jobAdId, caseworker, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.ApproveJobPostingAsync(jobAdId, caseworker, activeOrganisation, requestUserMetadata, requestId));
         }
 
         public async Task CloseJobPosting(int jobAdId, CloseJobPostingRequestDto body)
@@ -74,25 +74,25 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             return await Execute(x => x.FindJobAdsAsync(phrase, jobAdId, hiringOrgCvRnumber, hiringOrgName, caseworker, parked, status, pageSize, pageNumber, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<FurtherProcessJobPostingAndGetNextResponseDto> FurtherProcessJobPostingAndGetNext(FurtherProcessJobPostingAndGetNextRequestDto body)
+        public async Task FurtherProcessJobPosting(FurtherProcessJobPostingRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.FurtherProcessJobPostingAndGetNextAsync(activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.FurtherProcessJobPostingAsync(activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<FurtherProcessJobPostingAndGetNextResponseDto> FurtherProcessJobPostingAndGetNext(Action<FurtherProcessJobPostingAndGetNextRequestDtoWrapper>? action = null)
+        public async Task FurtherProcessJobPosting(Action<FurtherProcessJobPostingRequestDtoWrapper>? action = null)
         {
-            FurtherProcessJobPostingAndGetNextRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForFurtherProcessJobPostingAndGetNextInJobAdApprovalV1Facade();
+            FurtherProcessJobPostingRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForFurtherProcessJobPostingInJobAdApprovalV1Facade();
             action?.Invoke(input);
-            FurtherProcessJobPostingAndGetNextRequestDto body = input.Build();
+            FurtherProcessJobPostingRequestDto body = input.Build();
 
-            return await FurtherProcessJobPostingAndGetNext(body);
+            await FurtherProcessJobPosting(body);
         }
 
-        public class FurtherProcessJobPostingAndGetNextRequestDtoWrapper
+        public class FurtherProcessJobPostingRequestDtoWrapper
         {
              public JobAdApprovalDto JobAdApproval { get; set; }
              public string Caseworker { get; set; }
@@ -100,9 +100,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
              public string MailMessage { get; set; }
              public Boolean? ImmediateApprove { get; set; }
 
-             public FurtherProcessJobPostingAndGetNextRequestDto Build()
+             public FurtherProcessJobPostingRequestDto Build()
              {
-                 return new FurtherProcessJobPostingAndGetNextRequestDto(Caseworker, Comment, ImmediateApprove, JobAdApproval, MailMessage);
+                 return new FurtherProcessJobPostingRequestDto(Caseworker, Comment, ImmediateApprove, JobAdApproval, MailMessage);
              }
         }
 
@@ -194,34 +194,34 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             return await Execute(x => x.GetPreviousJobAdDescriptionAsync(jobAdId, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<ParkJobPostingAndGetNextResponseDto> ParkJobPostingAndGetNext(ParkJobPostingAndGetNextRequestDto body)
+        public async Task ParkJobPosting(ParkJobPostingRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.ParkJobPostingAndGetNextAsync(activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.ParkJobPostingAsync(activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<ParkJobPostingAndGetNextResponseDto> ParkJobPostingAndGetNext(Action<ParkJobPostingAndGetNextRequestDtoWrapper>? action = null)
+        public async Task ParkJobPosting(Action<ParkJobPostingRequestDtoWrapper>? action = null)
         {
-            ParkJobPostingAndGetNextRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForParkJobPostingAndGetNextInJobAdApprovalV1Facade();
+            ParkJobPostingRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForParkJobPostingInJobAdApprovalV1Facade();
             action?.Invoke(input);
-            ParkJobPostingAndGetNextRequestDto body = input.Build();
+            ParkJobPostingRequestDto body = input.Build();
 
-            return await ParkJobPostingAndGetNext(body);
+            await ParkJobPosting(body);
         }
 
-        public class ParkJobPostingAndGetNextRequestDtoWrapper
+        public class ParkJobPostingRequestDtoWrapper
         {
              public JobAdApprovalDto JobAdApproval { get; set; }
              public string Caseworker { get; set; }
              public double MinutesToPark { get; set; }
              public string Comment { get; set; }
 
-             public ParkJobPostingAndGetNextRequestDto Build()
+             public ParkJobPostingRequestDto Build()
              {
-                 return new ParkJobPostingAndGetNextRequestDto(Caseworker, Comment, JobAdApproval, MinutesToPark);
+                 return new ParkJobPostingRequestDto(Caseworker, Comment, JobAdApproval, MinutesToPark);
              }
         }
 

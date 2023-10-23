@@ -46,24 +46,24 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 
         public class CreateIndkaldelseRequestDtoWrapper
         {
+             public DateTime? Aflysningsfrist { get; set; }
+             public DateTime MoedeStarttidspunkt { get; set; }
+             public DateTime? MoedeSluttidspunkt { get; set; }
+             public SamtaleTypeCodeList SamtaleType { get; set; }
+             public MoedeGruppeTypeCodeList MoedeGruppeType { get; set; }
+             public SamtaleformTypeCodeList SamtaleformType { get; set; }
              public Guid? GruppemoedeId { get; set; }
              public Boolean OmbookingMulig { get; set; }
              public DateTime? OmbookingFrist { get; set; }
              public Boolean AflysningMulig { get; set; }
-             public DateTime? Aflysningsfrist { get; set; }
-             public Boolean? Selvbooket { get; set; }
-             public DateTime MoedeStarttidspunkt { get; set; }
-             public DateTime? MoedeSluttidspunkt { get; set; }
-             public int? Moedevarighed { get; set; }
-             public SamtaleTypeCodeList SamtaleType { get; set; }
-             public MoedeGruppeTypeCodeList MoedeGruppeType { get; set; }
-             public SamtaleformTypeCodeList SamtaleformType { get; set; }
              public string Moedetitel { get; set; }
              public string Moedebeskrivelse { get; set; }
+             public Boolean VisSagsbehandlernavnForBorger { get; set; }
              public SagsbehandlerDto AfholdendeSagsbehandler { get; set; }
              public MoedeLokationDto MoedeLokation { get; set; }
              public KontaktinformationDto Kontaktinformation { get; set; }
-             public Boolean VisSagsbehandlernavnForBorger { get; set; }
+             public Boolean? Selvbooket { get; set; }
+             public int? Moedevarighed { get; set; }
              public ICollection<MyndighedsdeltagerDto> Myndighedsdeltagere { get; set; }
              public ClientSystemTypeCodeList? GruppemoedeEjersystem { get; set; }
 
@@ -289,24 +289,24 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 
         public class UpdateIndkaldelseRequestDtoWrapper
         {
+             public DateTime? Aflysningsfrist { get; set; }
+             public DateTime MoedeStarttidspunkt { get; set; }
+             public DateTime? MoedeSluttidspunkt { get; set; }
+             public SamtaleTypeCodeList SamtaleType { get; set; }
+             public MoedeGruppeTypeCodeList MoedeGruppeType { get; set; }
+             public SamtaleformTypeCodeList SamtaleformType { get; set; }
              public Guid? GruppemoedeId { get; set; }
              public Boolean OmbookingMulig { get; set; }
              public DateTime? OmbookingFrist { get; set; }
              public Boolean AflysningMulig { get; set; }
-             public DateTime? Aflysningsfrist { get; set; }
-             public Boolean? Selvbooket { get; set; }
-             public DateTime MoedeStarttidspunkt { get; set; }
-             public DateTime? MoedeSluttidspunkt { get; set; }
-             public int? Moedevarighed { get; set; }
-             public SamtaleTypeCodeList SamtaleType { get; set; }
-             public MoedeGruppeTypeCodeList MoedeGruppeType { get; set; }
-             public SamtaleformTypeCodeList SamtaleformType { get; set; }
              public string Moedetitel { get; set; }
              public string Moedebeskrivelse { get; set; }
+             public Boolean VisSagsbehandlernavnForBorger { get; set; }
              public SagsbehandlerDto AfholdendeSagsbehandler { get; set; }
              public MoedeLokationDto MoedeLokation { get; set; }
              public KontaktinformationDto Kontaktinformation { get; set; }
-             public Boolean VisSagsbehandlernavnForBorger { get; set; }
+             public Boolean? Selvbooket { get; set; }
+             public int? Moedevarighed { get; set; }
              public ICollection<MyndighedsdeltagerDto> Myndighedsdeltagere { get; set; }
 
              public UpdateIndkaldelseRequestDto Build()

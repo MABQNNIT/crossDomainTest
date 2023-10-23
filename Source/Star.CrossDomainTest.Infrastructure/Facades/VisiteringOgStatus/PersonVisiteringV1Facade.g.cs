@@ -78,7 +78,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
         public class CreatePersonkategoriRequestDtoWrapper
         {
-             public CategoryTypeCodeList KategoriType { get; set; }
+             public PersonCategoryTypeCodeList KategoriType { get; set; }
              public DateTime Haendelsestidspunkt { get; set; }
 
              public CreatePersonkategoriRequestDto Build()

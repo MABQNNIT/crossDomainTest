@@ -1,7 +1,6 @@
 ﻿using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
-using Star.JobSearch.Cv.DomainModel.Common;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
@@ -159,7 +158,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/borgerindsats-db:14", databaseName, "Borgerindsats.mdf", "Borgerindsats_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/borgerindsats-db:20", databaseName, "Borgerindsats.mdf", "Borgerindsats_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -1034,7 +1033,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/identityserverseeder:8-RC")
             .WithName(GetNameSeed($"{IdentityServer.BaseName()}-seeder"))
-            
+
             .WithEnvironment("ConnectionString", IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
             .WithEnvironment("AZURE_CLIENT_SECRET", ".lT8Q~OTWByg_kluhuoFm6l1cpaMyjAtcu6CYatc") //Will expire at some point
@@ -1151,12 +1150,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("AZURE_CLIENT_SECRET", ".lT8Q~OTWByg_kluhuoFm6l1cpaMyjAtcu6CYatc") //Will expire at some point
             .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d75")
             .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
-            
+
             .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
             .WithEnvironment("FeatureManagement__DisableAllRevocationChecks", "true")
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithEnvironment("ProviderOptions__CertificateForwardingHeader", "X-Forwarded-Tls-Client-Cert")
-            
+
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -1456,7 +1455,18 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
         List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync(cancellationTokenSource.Token)).ToList();
 
-        await Task.WhenAll(containerStartTask);
+        try
+        {
+            await Task.WhenAll(containerStartTask);
+        }
+        catch (TimeoutException)
+        {
+            if (containerExitedObserver.ContainerExitedErrorMessage is not null)
+            {
+                throw new ContainerExitedException(containerExitedObserver.ContainerExitedErrorMessage);
+            }
+            throw;
+        }
     }
 
     private MsSqlContainer WithSqlServer(int port, string sqlServerContainerName)
@@ -1522,8 +1532,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
             if (addLoginScriptBytes != null)
             {
-            string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
-            await _databaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
+                string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
+                await _databaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
             }
 
             foreach (string user in item.Credentials.GetAllUserNames())

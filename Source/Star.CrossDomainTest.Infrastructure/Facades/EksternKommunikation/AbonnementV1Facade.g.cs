@@ -93,12 +93,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
             await Execute(x => x.DeleteAbonnerendeSystemAsync(systemIdentifier, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task<GetAbonnementResponseDto> GetAbonnementer()
+        public async Task<GetAbonnementResponseDto> GetAbonnementer(Guid? subscriberSystemIdentifier)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetAbonnementerAsync(activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetAbonnementerAsync(subscriberSystemIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<AbonnerendeSystemDto> GetAbonnerendeSystem(Guid systemIdentifier)

@@ -1,6 +1,6 @@
 ﻿using FluentAssertions;
-using Star.CrossDomainTest.Infrastructure;
 using Star.JobSearch.ClientApi.V3.Cv;
+using Star.VisiteringOgStatus.CodeLists;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
@@ -17,7 +17,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithJobCenter("10100")
                 .WithPersonName()
                 .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
-                .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+                .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .WithCv();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))

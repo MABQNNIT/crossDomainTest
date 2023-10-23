@@ -11,8 +11,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         public JobordreFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             V1 = new JobordreV1Facade(testPerson, securityContext, serviceProvider);
+            V2 = new JobordreV2Facade(testPerson, securityContext, serviceProvider);
         }
 
         public JobordreV1Facade V1 { get; }
+        public JobordreV2Facade V2 { get; }
     }
 }

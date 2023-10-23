@@ -6,18 +6,16 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
     public interface IVirksomhedsIndsatsDefaultDataProvider
     {
-        CompanyV1Facade.CreateCompanyLogoRequestDtoWrapper GetDefaultDataForCreateLogoInCompanyV1Facade();
         CompanyV1Facade.LockCompanyRequestDtoWrapper GetDefaultDataForLockCompanyInCompanyV1Facade();
+        CompanyV1Facade.SetCompanyLogoRequestDtoWrapper GetDefaultDataForSetLogoInCompanyV1Facade();
         CompanyV1Facade.UnlockCompanyRequestDtoWrapper GetDefaultDataForUnlockCompanyInCompanyV1Facade();
         CompanyV1Facade.UpdateCaseworkerRequestDtoWrapper GetDefaultDataForUpdateCaseworkerInCompanyV1Facade();
         CompanyV1Facade.UpdateCompanyRequestDtoWrapper GetDefaultDataForUpdateCompanyInCompanyV1Facade();
-        CompanyV1Facade.UpdateCompanyLogoRequestDtoWrapper GetDefaultDataForUpdateLogoInCompanyV1Facade();
-        CompanyContactV1Facade.CreateCompanyContactRequestDtoWrapper GetDefaultDataForCreateCompanyContactInCompanyContactV1Facade();
+        CompanyContactV1Facade.CreateContactRequestDtoWrapper GetDefaultDataForCreateContactInCompanyContactV1Facade();
         CompanyContactV1Facade.SetMainContactRequestDtoWrapper GetDefaultDataForSetMainContactInCompanyContactV1Facade();
-        CompanyContactV1Facade.UpdateCompanyContactRequestDtoWrapper GetDefaultDataForUpdateCompanyContactInCompanyContactV1Facade();
-        CompanyProductionUnitV1Facade.CreateProductionUnitLogoRequestDtoWrapper GetDefaultDataForCreateLogoInCompanyProductionUnitV1Facade();
+        CompanyContactV1Facade.UpdateContactRequestDtoWrapper GetDefaultDataForUpdateContactInCompanyContactV1Facade();
         CompanyProductionUnitV1Facade.CreateProductionUnitRequestDtoWrapper GetDefaultDataForCreateProductionUnitInCompanyProductionUnitV1Facade();
-        CompanyProductionUnitV1Facade.UpdateProductionUnitLogoRequestDtoWrapper GetDefaultDataForUpdateLogoInCompanyProductionUnitV1Facade();
+        CompanyProductionUnitV1Facade.SetProductionUnitLogoRequestDtoWrapper GetDefaultDataForSetLogoInCompanyProductionUnitV1Facade();
         CompanyProductionUnitV1Facade.UpdateProductionUnitRequestDtoWrapper GetDefaultDataForUpdateProductionUnitInCompanyProductionUnitV1Facade();
         JobAdApprovalV1Facade.CloseJobPostingRequestDtoWrapper GetDefaultDataForCloseJobPostingInJobAdApprovalV1Facade();
         JobAdApprovalV1Facade.FurtherProcessJobPostingRequestDtoWrapper GetDefaultDataForFurtherProcessJobPostingInJobAdApprovalV1Facade();

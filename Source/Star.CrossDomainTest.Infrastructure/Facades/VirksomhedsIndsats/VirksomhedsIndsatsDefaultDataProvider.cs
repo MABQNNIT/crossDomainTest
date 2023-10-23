@@ -7,7 +7,7 @@
             throw new NotImplementedException();
         }
 
-        public CompanyContactV1Facade.CreateCompanyContactRequestDtoWrapper GetDefaultDataForCreateCompanyContactInCompanyContactV1Facade()
+        public CompanyContactV1Facade.CreateContactRequestDtoWrapper GetDefaultDataForCreateContactInCompanyContactV1Facade()
         {
             throw new NotImplementedException();
         }
@@ -33,16 +33,6 @@
         }
 
         public JobordreV2Facade.CreateJobordreRequestDtoWrapper GetDefaultDataForCreateJobordreInJobordreV2Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public CompanyProductionUnitV1Facade.CreateProductionUnitLogoRequestDtoWrapper GetDefaultDataForCreateLogoInCompanyProductionUnitV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public CompanyV1Facade.CreateCompanyLogoRequestDtoWrapper GetDefaultDataForCreateLogoInCompanyV1Facade()
         {
             throw new NotImplementedException();
         }
@@ -92,6 +82,16 @@
             throw new NotImplementedException();
         }
 
+        public CompanyProductionUnitV1Facade.SetProductionUnitLogoRequestDtoWrapper GetDefaultDataForSetLogoInCompanyProductionUnitV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public CompanyV1Facade.SetCompanyLogoRequestDtoWrapper GetDefaultDataForSetLogoInCompanyV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public CompanyContactV1Facade.SetMainContactRequestDtoWrapper GetDefaultDataForSetMainContactInCompanyContactV1Facade()
         {
             throw new NotImplementedException();
@@ -107,12 +107,12 @@
             throw new NotImplementedException();
         }
 
-        public CompanyContactV1Facade.UpdateCompanyContactRequestDtoWrapper GetDefaultDataForUpdateCompanyContactInCompanyContactV1Facade()
+        public CompanyV1Facade.UpdateCompanyRequestDtoWrapper GetDefaultDataForUpdateCompanyInCompanyV1Facade()
         {
             throw new NotImplementedException();
         }
 
-        public CompanyV1Facade.UpdateCompanyRequestDtoWrapper GetDefaultDataForUpdateCompanyInCompanyV1Facade()
+        public CompanyContactV1Facade.UpdateContactRequestDtoWrapper GetDefaultDataForUpdateContactInCompanyContactV1Facade()
         {
             throw new NotImplementedException();
         }
@@ -163,16 +163,6 @@
         }
 
         public JobordreV2Facade.UpdateJobordreStatusRequestDtoWrapper GetDefaultDataForUpdateJobordreStatusInJobordreV2Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public CompanyProductionUnitV1Facade.UpdateProductionUnitLogoRequestDtoWrapper GetDefaultDataForUpdateLogoInCompanyProductionUnitV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public CompanyV1Facade.UpdateCompanyLogoRequestDtoWrapper GetDefaultDataForUpdateLogoInCompanyV1Facade()
         {
             throw new NotImplementedException();
         }

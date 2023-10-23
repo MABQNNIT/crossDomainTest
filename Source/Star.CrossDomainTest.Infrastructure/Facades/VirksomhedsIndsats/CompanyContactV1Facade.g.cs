@@ -25,67 +25,67 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task<Guid> CreateCompanyContact(CreateCompanyContactRequestDto body)
+        public async Task<Guid> CreateContact(CreateContactRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.CreateCompanyContactAsync(activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.CreateContactAsync(activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<Guid> CreateCompanyContact(Action<CreateCompanyContactRequestDtoWrapper>? action = null)
+        public async Task<Guid> CreateContact(Action<CreateContactRequestDtoWrapper>? action = null)
         {
-            CreateCompanyContactRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateCompanyContactInCompanyContactV1Facade();
+            CreateContactRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateContactInCompanyContactV1Facade();
             action?.Invoke(input);
-            CreateCompanyContactRequestDto body = input.Build();
+            CreateContactRequestDto body = input.Build();
 
-            return await CreateCompanyContact(body);
+            return await CreateContact(body);
         }
 
-        public class CreateCompanyContactRequestDtoWrapper
+        public class CreateContactRequestDtoWrapper
         {
              public string CvrNumber { get; set; }
              public string PNumber { get; set; }
-             public CreateCompanyContactDto Contact { get; set; }
+             public ContactCreateDto Contact { get; set; }
 
-             public CreateCompanyContactRequestDto Build()
+             public CreateContactRequestDto Build()
              {
-                 return new CreateCompanyContactRequestDto(Contact, CvrNumber, PNumber);
+                 return new CreateContactRequestDto(Contact, CvrNumber, PNumber);
              }
         }
 
-        public async Task DeleteCompanyContact(Guid id)
+        public async Task DeleteContact(Guid id)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.DeleteCompanyContactAsync(id, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.DeleteContactAsync(id, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task<GetCompanyContactResponseDto> GetCompanyContact(Guid id)
+        public async Task<GetContactResponseDto> GetContact(Guid id)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetCompanyContactAsync(id, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetContactAsync(id, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetCompanyContactByEmailResponseDto> GetCompanyContactByEmail(string email)
+        public async Task<GetContactByEmailResponseDto> GetContactByEmail(string email)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetCompanyContactByEmailAsync(email, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetContactByEmailAsync(email, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<SearchCompanyContactsResponseDto> SearchCompanyContacts(string email, string phoneNumber, Boolean? includeLockedCompanies)
+        public async Task<SearchContactsResponseDto> SearchContacts(string email, string phoneNumber, Boolean? includeLockedCompanies)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.SearchCompanyContactsAsync(email, phoneNumber, includeLockedCompanies, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.SearchContactsAsync(email, phoneNumber, includeLockedCompanies, activeOrganisation, requestUserMetadata));
         }
 
         public async Task SetMainContact(SetMainContactRequestDto body)
@@ -117,32 +117,32 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
              }
         }
 
-        public async Task UpdateCompanyContact(Guid id, UpdateCompanyContactRequestDto body)
+        public async Task UpdateContact(Guid id, UpdateContactRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.UpdateCompanyContactAsync(id, activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.UpdateContactAsync(id, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task UpdateCompanyContact(Guid id, Action<UpdateCompanyContactRequestDtoWrapper>? action = null)
+        public async Task UpdateContact(Guid id, Action<UpdateContactRequestDtoWrapper>? action = null)
         {
-            UpdateCompanyContactRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateCompanyContactInCompanyContactV1Facade();
+            UpdateContactRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateContactInCompanyContactV1Facade();
             action?.Invoke(input);
-            UpdateCompanyContactRequestDto body = input.Build();
+            UpdateContactRequestDto body = input.Build();
 
-            await UpdateCompanyContact(id, body);
+            await UpdateContact(id, body);
         }
 
-        public class UpdateCompanyContactRequestDtoWrapper
+        public class UpdateContactRequestDtoWrapper
         {
              public string PNumber { get; set; }
-             public UpdateCompanyContactDto Contact { get; set; }
+             public ContactUpdateDto Contact { get; set; }
 
-             public UpdateCompanyContactRequestDto Build()
+             public UpdateContactRequestDto Build()
              {
-                 return new UpdateCompanyContactRequestDto(Contact, PNumber);
+                 return new UpdateContactRequestDto(Contact, PNumber);
              }
         }
 

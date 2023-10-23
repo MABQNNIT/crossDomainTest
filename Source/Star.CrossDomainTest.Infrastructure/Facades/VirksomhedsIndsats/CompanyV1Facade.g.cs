@@ -34,34 +34,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             await Execute(x => x.CreateCompanyAsync(cvr, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task CreateLogo(string cvr, CreateCompanyLogoRequestDto body)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.CreateLogoAsync(cvr, activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task CreateLogo(string cvr, Action<CreateCompanyLogoRequestDtoWrapper>? action = null)
-        {
-            CreateCompanyLogoRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateLogoInCompanyV1Facade();
-            action?.Invoke(input);
-            CreateCompanyLogoRequestDto body = input.Build();
-
-            await CreateLogo(cvr, body);
-        }
-
-        public class CreateCompanyLogoRequestDtoWrapper
-        {
-             public CompanyLogoDto Logo { get; set; }
-
-             public CreateCompanyLogoRequestDto Build()
-             {
-                 return new CreateCompanyLogoRequestDto(Logo);
-             }
-        }
-
         public async Task DeleteCompany(string cvr)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -111,6 +83,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetCompanyStateAsync(cvr, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetGlobalStatisticsResponseDto> GetGlobalStatistics()
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetGlobalStatisticsAsync(activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetCompanyLogoResponseDto> GetLogo(string cvr)
@@ -165,6 +145,34 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.SearchCompaniesAsync(cvr, companyName, includeLockedCompanies, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task SetLogo(string cvr, SetCompanyLogoRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.SetLogoAsync(cvr, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task SetLogo(string cvr, Action<SetCompanyLogoRequestDtoWrapper>? action = null)
+        {
+            SetCompanyLogoRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForSetLogoInCompanyV1Facade();
+            action?.Invoke(input);
+            SetCompanyLogoRequestDto body = input.Build();
+
+            await SetLogo(cvr, body);
+        }
+
+        public class SetCompanyLogoRequestDtoWrapper
+        {
+             public CompanyLogoDto Logo { get; set; }
+
+             public SetCompanyLogoRequestDto Build()
+             {
+                 return new SetCompanyLogoRequestDto(Logo);
+             }
         }
 
         public async Task UnlockCompany(string cvr, UnlockCompanyRequestDto body)
@@ -250,34 +258,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
              public UpdateCompanyRequestDto Build()
              {
                  return new UpdateCompanyRequestDto(CompanyDetails);
-             }
-        }
-
-        public async Task UpdateLogo(string cvr, UpdateCompanyLogoRequestDto body)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.UpdateLogoAsync(cvr, activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task UpdateLogo(string cvr, Action<UpdateCompanyLogoRequestDtoWrapper>? action = null)
-        {
-            UpdateCompanyLogoRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateLogoInCompanyV1Facade();
-            action?.Invoke(input);
-            UpdateCompanyLogoRequestDto body = input.Build();
-
-            await UpdateLogo(cvr, body);
-        }
-
-        public class UpdateCompanyLogoRequestDtoWrapper
-        {
-             public CompanyLogoDto Logo { get; set; }
-
-             public UpdateCompanyLogoRequestDto Build()
-             {
-                 return new UpdateCompanyLogoRequestDto(Logo);
              }
         }
 

@@ -25,34 +25,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task CreateLogo(string pNumber, CreateProductionUnitLogoRequestDto body)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.CreateLogoAsync(pNumber, activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task CreateLogo(string pNumber, Action<CreateProductionUnitLogoRequestDtoWrapper>? action = null)
-        {
-            CreateProductionUnitLogoRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateLogoInCompanyProductionUnitV1Facade();
-            action?.Invoke(input);
-            CreateProductionUnitLogoRequestDto body = input.Build();
-
-            await CreateLogo(pNumber, body);
-        }
-
-        public class CreateProductionUnitLogoRequestDtoWrapper
-        {
-             public ProductionUnitLogoDto Logo { get; set; }
-
-             public CreateProductionUnitLogoRequestDto Build()
-             {
-                 return new CreateProductionUnitLogoRequestDto(Logo);
-             }
-        }
-
         public async Task CreateProductionUnit(string pNumber, CreateProductionUnitRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -100,13 +72,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             await Execute(x => x.DeleteLogoByIdAsync(id, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task DeleteProductionUnit(string pNumber)
+        public async Task DeleteProductionUnit(int id)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.DeleteProductionUnitAsync(pNumber, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.DeleteProductionUnitAsync(id, activeOrganisation, requestUserMetadata, requestId));
         }
 
         public async Task<GetProductionUnitLogoResponseDto> GetLogo(string pNumber)
@@ -133,6 +105,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             return await Execute(x => x.GetProductionUnitAsync(pNumber, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task<GetStatisticsResponseDto> GetStatistics(string pNumber, int numberOfDays)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetStatisticsAsync(pNumber, numberOfDays, activeOrganisation, requestUserMetadata));
+        }
+
         public async Task<SearchProductionUnitsResponseDto> SearchProductionUnits(string pNumber, string name, Boolean? includeLockedCompanies)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -141,31 +121,31 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             return await Execute(x => x.SearchProductionUnitsAsync(pNumber, name, includeLockedCompanies, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task UpdateLogo(string pNumber, UpdateProductionUnitLogoRequestDto body)
+        public async Task SetLogo(string pNumber, SetProductionUnitLogoRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.UpdateLogoAsync(pNumber, activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.SetLogoAsync(pNumber, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task UpdateLogo(string pNumber, Action<UpdateProductionUnitLogoRequestDtoWrapper>? action = null)
+        public async Task SetLogo(string pNumber, Action<SetProductionUnitLogoRequestDtoWrapper>? action = null)
         {
-            UpdateProductionUnitLogoRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateLogoInCompanyProductionUnitV1Facade();
+            SetProductionUnitLogoRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForSetLogoInCompanyProductionUnitV1Facade();
             action?.Invoke(input);
-            UpdateProductionUnitLogoRequestDto body = input.Build();
+            SetProductionUnitLogoRequestDto body = input.Build();
 
-            await UpdateLogo(pNumber, body);
+            await SetLogo(pNumber, body);
         }
 
-        public class UpdateProductionUnitLogoRequestDtoWrapper
+        public class SetProductionUnitLogoRequestDtoWrapper
         {
              public ProductionUnitLogoDto Logo { get; set; }
 
-             public UpdateProductionUnitLogoRequestDto Build()
+             public SetProductionUnitLogoRequestDto Build()
              {
-                 return new UpdateProductionUnitLogoRequestDto(Logo);
+                 return new SetProductionUnitLogoRequestDto(Logo);
              }
         }
 

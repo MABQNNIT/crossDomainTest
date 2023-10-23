@@ -1,5 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure;
-using Star.Foundation.Framework.CodeListEnums;
+﻿using Star.Foundation.Framework.CodeListEnums;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
@@ -23,7 +22,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 // Fælles opsætning
                 .WithJobCenter("10101")
                 .WithMunicipality("101")
-                .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+                .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 // Borgerkommunikation
                 .InBorgerkommunikation(x => x.WithBorgerstamdata())
                 .InBorgerkommunikation(x => x.WithCompanyCoreDataAndProductionUnit("12345678", "1234567890"))

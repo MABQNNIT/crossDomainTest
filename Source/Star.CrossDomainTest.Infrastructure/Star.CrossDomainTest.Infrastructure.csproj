@@ -19,6 +19,9 @@
 		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2023.4.0.73" />
 		<PackageReference Include="Star.Borgerkommunikation.ClientApi" Version="2023.4.0.41" />
 		<PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2023.4.0.41" />
+		<PackageReference Include="Star.EksterneData.ClientApi" Version="2023.4.0.39" />
+		<PackageReference Include="Star.EksterneData.CodeLists" Version="2023.4.0.39" />
+		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2023.4.0.39" />
 		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2023.4.0.74" />
 		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2023.4.0.74" />
 		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2023.4.0.64" />

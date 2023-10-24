@@ -114,6 +114,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<IBorgerindsatsDefaultDataProvider, BorgerindsatsDefaultDataProvider>();
         services.AddTransient<IBorgerkommunikationDefaultDataProvider, BorgerkommunikationDefaultDataProvider>();
         services.AddTransient<IEksternKommunikationDefaultDataProvider, EksternKommunikationDefaultDataProvider>();
+        services.AddTransient<IEksterneDataDefaultDataProvider, EksterneDataDefaultDataProvider>();
         services.AddTransient<IJobSearchDefaultDataProvider, JobSearchDefaultDataProvider>();
         services.AddTransient<IKontaktforloebDefaultDataProvider, KontaktforloebDefaultDataProvider>();
         services.AddTransient<IMatchDefaultDataProvider, MatchDefaultDataProvider>();
@@ -125,6 +126,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddSingleton<IBorgerindsatsEndpointProvider>(x => new BorgerindsatsEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IBorgerkommunikationEndpointProvider>(x => new BorgerkommunikationEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IEksternKommunikationEndpointProvider>(x => new EksternKommunikationEndpointProvider(_containerEnvironmentBuilder));
+        services.AddSingleton<IEksterneDataEndpointProvider>(x => new EksterneDataEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IKontaktforloebEndpointProvider>(x => new KontaktforloebEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IMatchEndpointProvider>(x => new MatchEndpointProvider(_containerEnvironmentBuilder));

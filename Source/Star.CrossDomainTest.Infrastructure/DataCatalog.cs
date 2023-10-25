@@ -49,7 +49,29 @@ namespace Star.CrossDomainTest.Infrastructure
                 .WithMunicipality(municipality)
                 .WithPersonName("Ulla", null, "UDdannelseshjælp")
                 .WithPersonAddress()
-                .WithContactGroup(ContactGroupTypeCodeList.ModtagerAfUddannelseshjaelp, DateTime.Today.AddDays(-30), null)
+                .WithContactGroup(ContactGroupTypeCodeList.ModtagerAfUddannelseshjaelp, DateTime.Today.AddDays(-30), null);
+        }
+
+        public TestPersonBuilder GetDagpengemodtagerTilmeldt(IContainerEnvironmentBuilder builder, string jobCenter = "10100", string municipality = "101") 
+        {
+            return TestPersonBuilder.Create(builder)
+                .WithJobCenter(jobCenter)
+                .WithMunicipality(municipality)
+                .WithPersonName("Torben", "Dagpengemodtager", "Tilmeldt")
+                .WithPersonAddress()
+                .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+                .WithUnemploymentFund("17");
+        }
+
+        public TestPersonBuilder GetJobParatKontakthjaelpsmodtager(IContainerEnvironmentBuilder builder, string jobCenter = "10100", string municipality = "101")
+        {
+            return TestPersonBuilder.Create(builder)
+                .WithJobCenter(jobCenter)
+                .WithMunicipality(municipality)
+                .WithPersonName("Jesper", null, "Jobparat")
+                .WithPersonAddress()
+                .WithContactGroup(ContactGroupTypeCodeList.Kontanthjaelpsmodtager, DateTime.Today.AddDays(-30), null)
+                .WithPersonCategory(PersonCategoryTypeCodeList.Jobparat);
         }
     }
 }

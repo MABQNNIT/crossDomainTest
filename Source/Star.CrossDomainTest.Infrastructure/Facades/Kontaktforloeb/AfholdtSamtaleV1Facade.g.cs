@@ -46,7 +46,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 
         public class CreateAfholdtSamtaleRequestDtoWrapper
         {
-             public Guid? AfholdtSamtaleIdentifier { get; set; }
              public SamtaleTypeCodeList SamtaleType { get; set; }
              public Guid? IndkaldelseId { get; set; }
              public AnsvarligMyndighedDto AfholdendeMyndighed { get; set; }
@@ -54,8 +53,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
              public SamtaleformTypeCodeList Samtaleform { get; set; }
              public Boolean GaestendeMyndighedIndkaldt { get; set; }
              public MoededeltagelseStatusTypeCodeList? MoededeltagelseStatus { get; set; }
-             public ICollection<MoededeltagerDto> Moededeltagere { get; set; }
              public string Aftalebeskrivelse { get; set; }
+             public Guid? AfholdtSamtaleIdentifier { get; set; }
+             public ICollection<MoededeltagerDto> Moededeltagere { get; set; }
 
              public CreateAfholdtSamtaleRequestDto Build()
              {

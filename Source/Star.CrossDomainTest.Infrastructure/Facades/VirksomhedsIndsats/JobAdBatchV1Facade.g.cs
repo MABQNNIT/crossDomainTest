@@ -25,22 +25,22 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task<ActionResult> ArchiveJobAdStatus(int jobAdId)
+        public async Task ArchiveJobAdStatus(int jobAdId)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.ArchiveJobAdStatusAsync(jobAdId, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.ArchiveJobAdStatusAsync(jobAdId, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task<ActionResult> ArchiveToJobAdDeleted(int jobAdId, Boolean isDeleteAutomatic)
+        public async Task ArchiveToJobAdDeleted(int jobAdId, Boolean isDeleteAutomatic)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.ArchiveToJobAdDeletedAsync(jobAdId, isDeleteAutomatic, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.ArchiveToJobAdDeletedAsync(jobAdId, isDeleteAutomatic, activeOrganisation, requestUserMetadata, requestId));
         }
 
         public async Task CleanUpArchive(int daysToKeepJobAds)
@@ -70,21 +70,32 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             await Execute(x => x.DeleteActiveBatchJobAsync(batchJobName, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task DeleteQueuedAnkiroEventsForJobAd(int jobAdId)
+        public async Task DeleteQueuedAnkiroEventsForJobAd(DeleteQueuedAnkiroEventsForJobAdRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.DeleteQueuedAnkiroEventsForJobAdAsync(jobAdId, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.DeleteQueuedAnkiroEventsForJobAdAsync(activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<GetJobAdIdsToUpdateStatusFromBatchResponseDto> GetJobAdIdsToUpdateStatusFromBatch()
+        public async Task DeleteQueuedAnkiroEventsForJobAd(Action<DeleteQueuedAnkiroEventsForJobAdRequestDtoWrapper>? action = null)
         {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            DeleteQueuedAnkiroEventsForJobAdRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForDeleteQueuedAnkiroEventsForJobAdInJobAdBatchV1Facade();
+            action?.Invoke(input);
+            DeleteQueuedAnkiroEventsForJobAdRequestDto body = input.Build();
 
-            return await Execute(x => x.GetJobAdIdsToUpdateStatusFromBatchAsync(activeOrganisation, requestUserMetadata));
+            await DeleteQueuedAnkiroEventsForJobAd(body);
+        }
+
+        public class DeleteQueuedAnkiroEventsForJobAdRequestDtoWrapper
+        {
+             public ICollection<int> JobAdIds { get; set; }
+
+             public DeleteQueuedAnkiroEventsForJobAdRequestDto Build()
+             {
+                 return new DeleteQueuedAnkiroEventsForJobAdRequestDto(JobAdIds);
+             }
         }
 
         public async Task<GetJobAdsReadyToArchiveResponseDto> GetJobAdsReadyToArchive(int daysToKeepJobAds)
@@ -103,22 +114,42 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             return await Execute(x => x.GetQueuedAnkiroEventsAsync(activeOrganisation, requestUserMetadata));
         }
 
-        public async Task RegisterActiveBatchJob(string batchJobName, int? staleThresholdSeconds)
+        public async Task RegisterActiveBatchJob(RegisterActiveBatchJobRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.RegisterActiveBatchJobAsync(batchJobName, staleThresholdSeconds, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.RegisterActiveBatchJobAsync(activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task UpdateJobAdStatusFromBatch()
+        public async Task RegisterActiveBatchJob(Action<RegisterActiveBatchJobRequestDtoWrapper>? action = null)
+        {
+            RegisterActiveBatchJobRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForRegisterActiveBatchJobInJobAdBatchV1Facade();
+            action?.Invoke(input);
+            RegisterActiveBatchJobRequestDto body = input.Build();
+
+            await RegisterActiveBatchJob(body);
+        }
+
+        public class RegisterActiveBatchJobRequestDtoWrapper
+        {
+             public string BatchJobName { get; set; }
+             public int? StaleThresholdSeconds { get; set; }
+
+             public RegisterActiveBatchJobRequestDto Build()
+             {
+                 return new RegisterActiveBatchJobRequestDto(BatchJobName, StaleThresholdSeconds);
+             }
+        }
+
+        public async Task<UpdateJobAdStatusFromBatchResponseDto> UpdateJobAdStatusFromBatch()
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.UpdateJobAdStatusFromBatchAsync(activeOrganisation, requestUserMetadata, requestId));
+            return await Execute(x => x.UpdateJobAdStatusFromBatchAsync(activeOrganisation, requestUserMetadata, requestId));
         }
 
         protected override JobAdBatchClient GetServiceClient(HttpClient httpClient) => new JobAdBatchClient(httpClient);

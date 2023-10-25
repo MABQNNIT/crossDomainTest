@@ -1,4 +1,5 @@
 ﻿using Star.Borgerkommunikation.DomainModel.CodeLists.Static;
+using Star.VisiteringOgStatus.CodeLists;
 
 namespace Star.CrossDomainTest.Infrastructure
 {
@@ -15,7 +16,7 @@ namespace Star.CrossDomainTest.Infrastructure
                 .WithMunicipality(municipality)
                 .WithPersonName()
                 .WithPersonAddress()
-                .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+                .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
                 .InBorgerkommunikation(x => x.WithBorgerstamdata(PersonCivilRegistrationStatusTypeCodeList.RegistreretMedBopaelIDanskFolkeregister));
         }
@@ -27,7 +28,7 @@ namespace Star.CrossDomainTest.Infrastructure
                 .WithMunicipality(municipality)
                 .WithPersonName()
                 .WithPersonAddress()
-                .WithContactGroup(ContactGroupCodeList.Kontanthjaelpsmodtager, DateTime.Today.AddDays(-30), null)
+                .WithContactGroup(ContactGroupTypeCodeList.Kontanthjaelpsmodtager, DateTime.Today.AddDays(-30), null)
                 .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null);
         }
     }

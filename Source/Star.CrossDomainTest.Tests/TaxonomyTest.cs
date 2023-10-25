@@ -1,9 +1,9 @@
 using Microsoft.Data.SqlClient;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
+using System.Net;
 using UpdateOccupationDto = Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar.UpdateOccupationDto;
 using UpdateOccupationRequestDto = Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar.UpdateOccupationRequestDto;
 using FluentAssertions;
-using static Star.CrossDomainTest.Infrastructure.Helpers.Container.LogEntry;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -75,7 +75,9 @@ public class TaxonomyTest
 
             try
             {
-                var result = await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations());
+                _ = await executor.InTaxonomy()
+                    .AsStar(StarApplication.Taxonomy)
+                    .Call(x => x.EscoStar.V2.GetOccupations());
             }
             catch (Exception)
             {
@@ -83,7 +85,7 @@ public class TaxonomyTest
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
 
-            var authAccessLogs = await environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<HttpLogEntry>();
+            var authAccessLogs = await environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<LogEntry<FieldsWithData>>();
             var hasDataField = authAccessLogs.Where(a => a.Fields.Data != null).ToList();
 
             var webRequestStart = hasDataField.SingleOrDefault(d => d.Fields.Data!.ProcessTypeName == "WebRequestStart");
@@ -115,7 +117,7 @@ public class TaxonomyTest
 
             try
             {
-                var result = await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations());
+                _ = await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations());
             }
             catch (Exception)
             {
@@ -123,7 +125,7 @@ public class TaxonomyTest
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
 
-            var idsLogs = await environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines();
+            var idsLogs = (await environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines()).ToList();
 
             idsLogs.Should().NotBeNull();
 
@@ -146,7 +148,9 @@ public class TaxonomyTest
 
             try
             {
-                var result = await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations());
+                _ = await executor.InTaxonomy()
+                    .AsStar(StarApplication.Taxonomy)
+                    .Call(x => x.EscoStar.V2.GetOccupations());
             }
             catch (Exception)
             {
@@ -155,7 +159,7 @@ public class TaxonomyTest
             }
 
 
-            var httpLogs = (await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<HttpLogEntry>()).ToList();
+            var httpLogs = (await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<LogEntry<FieldsWithData>>()).ToList();
             httpLogs.Should().NotBeNull();
 
             var webRequests = httpLogs.Where(l => l.Fields.Data != null).ToList();
@@ -175,7 +179,51 @@ public class TaxonomyTest
         }
     }
 
+    [Test]
+    [Ignore("Denne test er afventer implementering af TEK-1284 i IdentityServer")]
+    public async Task Taxonomy_should_log_userAccess_denied()
+    {
+        var environment = CreateTaxonomyEnvironment();
 
+        var builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        {
+            //await CreateIdentity(environment);
+
+            try
+            {
+                _ = await executor.InTaxonomy()
+                    .AsStar(StarApplication.Taxonomy)
+                    .Call(x => x.EscoStar.V2.GetOccupations());
+            }
+            catch (Exception)
+            {
+                // TODO: JDA: fjern try/catch, når taxo virker igen.
+                Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
+            }
+
+            var allLogs = (await environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines()).ToList();
+            var allLogsJSon = LogLinesToJSon(allLogs);
+
+            var logs = (await environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<LogEntry<FieldsWithUserAccessInfo>>()).ToList();
+            logs.Should().NotBeNull();
+
+            var uniqueEntriesWithCorrelationId = logs.DistinctBy(l => l.Fields.CorrelationId);
+
+            // JDA: Der burde kun være et enkelt CorrelationsId, men der er flere. Så testen fejler.
+            var correltationId = uniqueEntriesWithCorrelationId.SingleOrDefault()?.Fields.CorrelationId;
+            correltationId.Should().NotBeNull();
+
+            var logsWithUserAccessInfo = logs.Where(l => l.Fields.CorrelationId == correltationId && l.Fields.IsValid);
+            logsWithUserAccessInfo.Should().Contain(l => l.Fields.StatusCode == (int)HttpStatusCode.Unauthorized);
+        }
+    }
+
+    private static string LogLinesToJSon(IEnumerable<string> logLines)
+    {
+        return $$"""{ "logs": [ {{string.Join(Environment.NewLine, logLines)}} ] }""";
+    }
 
     private static IContainerEnvironmentBuilder CreateTaxonomyEnvironment()
     {
@@ -252,25 +300,5 @@ public class HttpLogEntry : LogEntry
     {
         Fields = fields;
     }
-}
-
-public class FieldsWithData : FieldsClass
-{
-    public string CorrelationId { get; set; }
-    public string RequestPath { get; set; }
-    public LogData? Data { get; set; }
-
-    public FieldsWithData(string sourceContext, string version, string applicationName, string environmentName, string machineName, string userName, string os, int processId, string processName, int threadId) : base(sourceContext, version, applicationName, environmentName, machineName, userName, os, processId, processName, threadId)
-    {
-    }
-}
-
-public class LogData
-{
-    public string HttpMethod { get; set; }
-    public string Endpoint { get; set; }
-    public string ProcessTypeName { get; set; }
-    public string QueryString { get; set; }
-    public string RequestBody { get; set; }
 }
 

@@ -7,6 +7,7 @@ using Star.JobSearch.CrossDomainTest;
 using Star.Kontaktforloeb.CrossDomainTest;
 using Star.Match.CrossDomainTest;
 using Star.VirksomhedsIndsats.CrossDomainTest;
+using Star.VisiteringOgStatus.CodeLists;
 using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.Ydelsesudstilling.CrossDomainTest;
 using System.ComponentModel;
@@ -36,43 +37,43 @@ public class TestPersonBuilder
     private TestPersonBuilder(IContainerEnvironmentBuilder? containerEnvironmentBuilder)
     {
         _brokerServicesTestPersonCreator = containerEnvironmentBuilder?.BrokerServicesDb is null
-           ? new NullBrokerServicesTestPersonCreator()
+           ? NullBuilderFactory.Create<IBrokerServicesTestPersonCreator>()
            : new BrokerServicesTestPersonCreator(containerEnvironmentBuilder.BrokerServicesDb.GetConnectionString(true));
 
         _jobSearchTestPersonCreator = containerEnvironmentBuilder?.JobSearch?.Database is null
-            ? new NullJobSearchTestPersonCreator()
+            ? NullBuilderFactory.Create<IJobSearchTestPersonCreator>()
             : new JobSearchTestPersonCreatorFactory().Create(containerEnvironmentBuilder.JobSearch!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _eksternKommunikationTestPersonCreator = containerEnvironmentBuilder?.EksternKommunikation?.Database is null
-            ? new NullEksternKommunikationTestPersonCreator()
+            ? NullBuilderFactory.Create<IEksternKommunikationTestPersonCreator>()
             : new EksternKommunikationTestPersonCreatorFactory().Create(containerEnvironmentBuilder.EksternKommunikation!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _borgerKommunikationTestPersonCreator = containerEnvironmentBuilder?.Borgerkommunikation?.Database is null
-           ? new NullBorgerkommunikationTestPersonCreator()
+           ? NullBuilderFactory.Create<IBorgerkommunikationTestPersonCreator>()
            : new BorgerkommunikationTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Borgerkommunikation!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _visiteringOgStatusTestPersonCreator = containerEnvironmentBuilder?.VisiteringOgStatus?.Database is null
-            ? new NullVisiteringOgStatusTestPersonCreator()
+            ? NullBuilderFactory.Create<IVisiteringOgStatusTestPersonCreator>()
             : new VisiteringOgStatusTestPersonCreatorFactory().Create(containerEnvironmentBuilder.VisiteringOgStatus!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _kontaktforloebTestPersonCreator = containerEnvironmentBuilder?.Kontaktforloeb?.Database is null
-            ? new NullKontaktforloebTestPersonCreator()
+            ? NullBuilderFactory.Create<IKontaktforloebTestPersonCreator>()
             : new KontaktforloebTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Kontaktforloeb!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _borgerindsatsTestPersonCreator = containerEnvironmentBuilder?.Borgerindsats?.Database is null
-            ? new NullBorgerindsatsTestPersonCreator()
+            ? NullBuilderFactory.Create<IBorgerindsatsTestPersonCreator>()
             : new BorgerindsatsTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Borgerindsats!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _virksomhedsIndsatsTestPersonCreator = containerEnvironmentBuilder?.VirksomhedsIndsats?.Database is null
-            ? new NullVirksomhedsIndsatsTestPersonCreator()
+            ? NullBuilderFactory.Create<IVirksomhedsIndsatsTestPersonCreator>()
             : new VirksomhedsIndsatsTestPersonCreatorFactory().Create(containerEnvironmentBuilder.VirksomhedsIndsats!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _matchTestPersonCreator = containerEnvironmentBuilder?.Match?.Database is null
-            ? new NullMatchTestPersonCreator()
+            ? NullBuilderFactory.Create<IMatchTestPersonCreator>()
             : new MatchTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Match!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _ydelsesudstillingTestPersonCreator = containerEnvironmentBuilder?.Ydelsesudstilling?.Database is null
-            ? new NullYdelsesudstillingTestPersonCreator()
+            ? NullBuilderFactory.Create<IYdelsesudstillingTestPersonCreator>()
             : new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Ydelsesudstilling!.Database!.GetConnectionString(true, x => x.DeployCredentials));
     }
 
@@ -270,12 +271,12 @@ public class TestPersonBuilder
     }
 
     [Description("Kontaktgruppe")]
-    public TestPersonBuilder WithContactGroup(ContactGroupCodeList contactGroup, DateTime startDate, DateTime? endDate)
+    public TestPersonBuilder WithContactGroup(ContactGroupTypeCodeList contactGroup, DateTime startDate, DateTime? endDate)
     {
         _jobSearchTestPersonCreator.WithContactGroup((JobSearch.Cv.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
         _eksternKommunikationTestPersonCreator.WithContactGroup((EksternKommunikation.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
         _borgerKommunikationTestPersonCreator.WithContactGroup((Borgerkommunikation.DomainModel.CodeLists.Static.KontaktgruppeTypeCodeList)contactGroup, startDate, endDate);
-        _visiteringOgStatusTestPersonCreator.WithContactGroup((VisiteringOgStatus.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
+        _visiteringOgStatusTestPersonCreator.WithContactGroup(contactGroup, startDate, endDate);
         _kontaktforloebTestPersonCreator.WithKontaktgruppe((Kontaktforloeb.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
         _borgerindsatsTestPersonCreator.WithContactGroup((Borgerindsats.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup);
         _virksomhedsIndsatsTestPersonCreator.InContactGroup((VirksomhedsIndsats.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate);
@@ -289,7 +290,7 @@ public class TestPersonBuilder
     {
         _kontaktforloebTestPersonCreator.WithPersonkategori((Kontaktforloeb.DomainModel.CodeLists.Static.PersonCategoryTypeCodeList)personCategory, incidentDate, externalIdentifier);
         _borgerindsatsTestPersonCreator.WithPersonkategori((Borgerindsats.DomainModel.CodeLists.Static.PersonCategoryTypeCodeList)personCategory, incidentDate, externalIdentifier);
-        _visiteringOgStatusTestPersonCreator.WithPersonCategory((VisiteringOgStatus.DomainModel.CodeLists.Static.CategoryTypeCodeList)personCategory, correctionComment, incidentDate);
+        _visiteringOgStatusTestPersonCreator.WithPersonCategory((VisiteringOgStatus.CodeLists.PersonCategoryTypeCodeList)personCategory, correctionComment, incidentDate);
 
         return this;
     }

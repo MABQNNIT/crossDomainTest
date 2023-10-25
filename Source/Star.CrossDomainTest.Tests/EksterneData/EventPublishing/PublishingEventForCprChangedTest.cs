@@ -1,5 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure;
-using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
+﻿using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {
@@ -14,7 +13,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             TestPersonBuilder builder = TestPersonBuilder.Create(environment)
                 .WithPersonName()
                 .WithPersonAddress()
-                .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+                .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .WithCv();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))

@@ -4,6 +4,7 @@ internal class ContainerExitedObserver : IDisposable
 {
     private bool _isRunning = false;
     private Task? _task = null;
+    public string? ContainerExitedErrorMessage { get; private set; }
 
     private ContainerExitedObserver()
     {
@@ -26,7 +27,8 @@ internal class ContainerExitedObserver : IDisposable
                 IContainer? exitedContainer = containers.FirstOrDefault(x => x.State == TestcontainersStates.Exited);
                 if (exitedContainer is not null)
                 {
-                    await Console.Error.WriteLineAsync("This container has exited unexpectedly: " + exitedContainer.Name);
+                    ContainerExitedErrorMessage = "Container has exited unexpectedly: " + exitedContainer.Name;
+                    await Console.Error.WriteLineAsync(ContainerExitedErrorMessage);
                     cancellationTokenSource.Cancel();
                 }
                 await Task.Delay(100);

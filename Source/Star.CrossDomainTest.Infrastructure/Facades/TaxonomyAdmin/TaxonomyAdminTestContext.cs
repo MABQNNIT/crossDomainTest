@@ -1,5 +1,4 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin.PageObjects;
-using Star.CrossDomainTest.Infrastructure.UiTest;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin;
 

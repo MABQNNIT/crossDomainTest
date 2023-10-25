@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.UiTest;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet.PageObjects;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet.PageObjects;
 
 public class JobnetPageObjectBase<T> : PageObjectBase<T> where T : PageObjectBase<T>
 {

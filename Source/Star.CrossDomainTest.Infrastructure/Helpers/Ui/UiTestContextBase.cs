@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.UiTest;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Ui;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Ui;
 
 public abstract class UiTestContextBase 
 {

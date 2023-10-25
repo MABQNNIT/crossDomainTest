@@ -63,7 +63,7 @@ public static class Extensions
         if (container is null)
         {
             string containerName = GetContainerName(expression);
-            throw new ArgumentException($"Cannot execute {callingMethod} as dependent container {containerName} is not initialized");
+            throw new ArgumentException($"Cannot execute '{callingMethod}' because the container '{containerName}' is not initialized");
         }
     }
 

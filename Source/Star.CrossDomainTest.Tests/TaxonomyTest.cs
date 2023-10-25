@@ -9,6 +9,24 @@ namespace Star.CrossDomainTest.Tests;
 
 public class TaxonomyTest
 {
+    [Test, Ignore("Waiting for a startup bug in auth access engine to be fixed")]
+    public async Task CallTaxonomyAdmin()
+    {
+        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
+            .WithIdentityServerDb().WithIdentityServer()
+            .WithAuthAccessDb().WithAuthAccess()
+            .WithApiGateway()
+            .WithTaxonomyDb().WithTaxonomyWebApi().WithTaxonomyAdmin()
+            .Build();
+
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        {
+            await CreateIdentity(environment);
+            var context = await executor.CreateTaxonomyAdminContext();
+        }
+    }
 
     [Test]
     [Ignore("Denne test er afventer at Taxonomy kommer ind i rammeværket - herefter bør den navngives korrekt")]
@@ -16,7 +34,7 @@ public class TaxonomyTest
     {
         IContainerEnvironmentBuilder environment = CreateEnvironment();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
@@ -61,7 +79,7 @@ public class TaxonomyTest
                     .AsStar(StarApplication.Taxonomy)
                     .Call(x => x.EscoStar.V2.GetOccupations());
             }
-            catch (Exception )
+            catch (Exception)
             {
                 // TODO: JDA: fjern try/catch, når taxo virker igen.
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
@@ -76,7 +94,7 @@ public class TaxonomyTest
             webRequestStart!.Fields.RequestPath
                 .Should()
                 .Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
-            
+
             var webRequestEnd = hasDataField.SingleOrDefault(d => d.Fields.Data!.ProcessTypeName == "WebRequestEnd");
 
             // TODO: JDA: vi skal assert på korrekt response.
@@ -112,13 +130,13 @@ public class TaxonomyTest
             idsLogs.Should().NotBeNull();
 
             // TODO: JDA this should be qualified, when the real http logging is imeplemented
-            idsLogs.Should().Contain(log => log.Contains("HttpMethod")); 
+            idsLogs.Should().Contain(log => log.Contains("HttpMethod"));
 
         }
     }
 
     [Test]
-    public async Task Taxonomy__should_log_HttpRequest()
+    public async Task Taxonomy_should_log_HttpRequest()
     {
         var environment = CreateTaxonomyEnvironment();
 
@@ -225,8 +243,8 @@ public class TaxonomyTest
     }
 
 
-    private async Task CreateIdentity(IContainerEnvironmentBuilder environment, 
-        string displayName = "Test-user-001", 
+    private async Task CreateIdentity(IContainerEnvironmentBuilder environment,
+        string displayName = "Test-user-001",
         string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5", // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
         int organisationId = 44)
     {
@@ -235,8 +253,7 @@ public class TaxonomyTest
         var connectionString = environment.AuthAccess.Database.GetConnectionString(true);
 
         await using var conn = new SqlConnection(connectionString);
-
-        var cmd = conn.CreateCommand();
+        await using var cmd = conn.CreateCommand();
         cmd.CommandText = @$"
                     DECLARE @IdentityId INT;
 
@@ -274,3 +291,14 @@ public class TaxonomyTest
             .Build();
     }
 }
+
+public class HttpLogEntry : LogEntry
+{
+    public new FieldsWithData Fields { get; set; }
+
+    public HttpLogEntry(DateTime timestamp, string level, string messageTemplate, string message, FieldsWithData fields) : base(timestamp, level, messageTemplate, message, fields)
+    {
+        Fields = fields;
+    }
+}
+

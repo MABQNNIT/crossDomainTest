@@ -13,6 +13,7 @@ public interface IContainerEnvironmentBuilder
     DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; }
     JobSearchEnvironment JobSearch { get; }
     TaxonomyEnvironment Taxonomy { get; }
+    TaxonomyAdminEnvironment TaxonomyAdmin { get; }
     EksterneDataEnvironment EksterneData { get; }
     EksternKommunikationEnvironment EksternKommunikation { get; }
     BorgerkommunikationEnvironment Borgerkommunikation { get; }
@@ -34,5 +35,5 @@ public interface IContainerEnvironmentBuilder
     Task StartAsync(Func<IContainerEnvironmentBuilder, Task> onAfterDatabaseStartup);
     string GetNameSeed(string containerName);
     IContainer WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId);
-    IEnumerable<IEnvironment> GetEnvironments();
+    IEnumerable<IBusinessDomainEnvironment> GetEnvironments();
 }

@@ -15,6 +15,11 @@ public class LssTest
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog
             .GetDagpengeModtager(environment)
+            //.GetFleksJobAnsat(environment)
+            //.GetJobParatKontakthjaelpsmodtager(environment)
+            //.GetRevalidering(environment)
+            //.GetUddannelseshjælpModtager(environment)
+            //.GetUdenYdelse(environment)
             .WithCv();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))

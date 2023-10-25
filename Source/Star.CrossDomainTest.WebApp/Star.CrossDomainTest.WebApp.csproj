@@ -29,6 +29,7 @@
     <PackageReference Include="System.ServiceModel.NetTcp" Version="4.10.2" />
     <PackageReference Include="System.ServiceModel.Security" Version="4.10.2" />
     <PackageReference Include="Star.JobSearch.ClientApi" Version="2023.4.0.30" />
+    <PackageReference Include="System.Text.RegularExpressions" Version="4.3.1" />
     <PackageReference Include="TestContainers" Version="3.3.0" />
   </ItemGroup>
   <ItemGroup>

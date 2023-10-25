@@ -20,7 +20,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public BorgerkommunikationEnvironment Borgerkommunikation { get; private set; } = new("latest-stable", null, null, null, null, null);
     public VisiteringOgStatusEnvironment VisiteringOgStatus { get; private set; } = new("latest-stable", null, null, null, null, null);
     public KontaktforloebEnvironment Kontaktforloeb { get; private set; } = new("latest-stable", null, null, null, null, null);
-    public BorgerindsatsEnvironment Borgerindsats { get; private set; } = new("latest-stable", null, null, null, null, null);
+    public BorgerindsatsEnvironment Borgerindsats { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public MatchEnvironment Match { get; private set; } = new("latest-stable", null, null);
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; private set; } = new("latest-stable", null, null, null, null, null, null);
@@ -200,6 +200,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         {
             { StarApplication.Borgerkommunikation, (cont) => Borgerindsats = Borgerindsats with { EventReceiverBorgerkomm = cont } },
             { StarApplication.EksterneData, (cont) => Borgerindsats = Borgerindsats with { EventReceiverEksterneData = cont } },
+            { StarApplication.Kontaktforloeb, (cont) => Borgerindsats = Borgerindsats with { EventReceiverKontaktforloeb = cont} },
             { StarApplication.VisiteringOgStatus, (cont) => Borgerindsats = Borgerindsats with { EventReceiverVisiteringOgStatus = cont } },
         };
 

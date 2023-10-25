@@ -9,5 +9,5 @@ public class TaxonomyEndpointProvider : ITaxonomyEndpointProvider
     {
         _containerEnvironmentBuilder = containerEnvironmentBuilder;
     }
-    public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.ApiGateway!.GetMappedPublicPort(443)}/api/taxonomy/";
+    public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/taxonomy/";
 }

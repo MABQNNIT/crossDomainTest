@@ -25,7 +25,7 @@ public interface IContainerEnvironmentBuilder
     YdelsesudstillingEnvironment Ydelsesudstilling { get; }
     WebAppContainer? Lss { get; }
     JobnetEnvironment? JobnetApp { get; }
-    WebApiContainer? ApiGateway { get; }
+    ApiGatewayEnvironment? ApiGateway { get; }
     IContainer? RabbitMqContainer { get; }
     DatabaseContext? ProfileDataDb { get; }
     DatabaseContext? BrokerServicesDb { get; }

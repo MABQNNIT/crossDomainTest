@@ -7,6 +7,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, IContainerEnvironmentBuilder, IAsyncDisposable
 {
+    private const string ReleaseString = "2023.4";
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
     public IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; } = new List<DockerMockedServer<WebHookMockServerEndpoint>>();
     public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; private set; }
@@ -25,12 +26,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public MatchEnvironment Match { get; private set; } = new("latest-stable", null, null);
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public WebAppContainer? Lss { get; private set; }
-    public JobnetEnvironment? JobnetApp { get; } = new("NOT_IMPLEMENTED", null, null);
+    public JobnetEnvironment? JobnetApp { get; } = new("latest-stable-" + ReleaseString, null, null);
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("latest-stable", null, null);
-    public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-2023.4", null, null);
-    public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable-2023.4", null, null);
-    public AuthAccessEnvironment AuthAccess { get; private set; } = new("latest-stable-2023.4", null, null);
-    public WebApiContainer? ApiGateway { get; private set; }
+    public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-" + ReleaseString, null, null);
+    public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable-" + ReleaseString, null, null);
+    public AuthAccessEnvironment AuthAccess { get; private set; } = new("latest-stable-" + ReleaseString, null, null);
+    public ApiGatewayEnvironment ApiGateway { get; private set; } = new("latest-stable-" + ReleaseString, null);
     public IContainer? RabbitMqContainer { get; private set; }
     public DatabaseContext? ProfileDataDb { get; private set; }
     public DatabaseContext? BrokerServicesDb { get; private set; }
@@ -696,7 +697,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => IdentityServer.WebApi)
             .DependsOnExpression(() => Taxonomy.WebApi)
-            .DependsOnExpression(() => ApiGateway)
+            .DependsOnExpression(() => ApiGateway.WebApi)
             .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui-bff:{TaxonomyAdmin.ImageVersion}")
             .WithName(GetNameSeed("taxonomyadminbff.star.localhost"))
             .WithCleanUp(DoCleanUp)
@@ -706,13 +707,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("USE_SSL", "true")
             .WithEnvironment("UI_URL_BROWSER", "https://taxonomy-admin-ui.star.localhost")
             .WithEnvironment("UI_URL_SERVER", "https://taxonomy-admin-ui.star.localhost:3000")
-            .WithEnvironment("OpenIdConnectSettings__Authority", $"{IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
-            .WithEnvironment("OpenIdConnectSettings__ValidIssuer", $"{IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
+            .WithEnvironment("OpenIdConnectSettings__Authority", $"{IdentityServer.WebApi!.ToDockerHttpsEndpoint()}/auth")
+            .WithEnvironment("OpenIdConnectSettings__ValidIssuer", $"{IdentityServer.WebApi!.ToDockerHttpsEndpoint()}/auth")
             .WithEnvironment("OpenIdConnectSettings__ClientId", "TaxonomyAdmin")
             .WithEnvironment("OpenIdConnectSettings__ClientSecret", "SecretFromAzureKeyvault")
             .WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
             .WithEnvironment("TaxonomyAdminBffOptions__SessionLifetime", "60")
-            .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{ApiGateway.ToDockerHttpsEndpoint()}")
+            .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{ApiGateway.WebApi!.ToDockerHttpsEndpoint()}")
             .WithEnvironment("TaxonomyAdminBffOptions__UmbracoServiceUrl", "https://umbracopoc.star.localhost") //TODO: fix me
             .WithEnvironment("TaxonomyAdminBffOptions__RedisHosts", "redis-1:6379,redis-2:6379,redis-3:6379")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisPassword", "bffpassword")
@@ -1149,8 +1150,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
 
-        var apiGateway = new WebApiBuilder()
-            .WithImage("starplatform.azurecr.io/apigateway:0.0.3-RC.C34d1957")
+        var container = new WebApiBuilder()
+            //.WithImage($"starplatform.azurecr.io/apigateway:{ApiGateway.ImageVersion}")
+            .WithImage($"apigateway:kasper")
             .WithName(GetNameSeed("apigateway.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -1169,7 +1171,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("FeatureManagement__DisableAllRevocationChecks", "true")
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithEnvironment("ProviderOptions__CertificateForwardingHeader", "X-Forwarded-Tls-Client-Cert")
-
+            .WithEnvironment("AppSettings__JwtTokenValidationDisabled", "true")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -1177,9 +1179,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .DependsOnExpression(() => IdentityServer.WebApi)
             .Build();
 
-        ApiGateway = apiGateway;
+        ApiGateway = ApiGateway with
+        {
+            WebApi = container
+        };
 
-        _containers.Add(apiGateway);
+        _containers.Add(container);
         return this;
     }
 

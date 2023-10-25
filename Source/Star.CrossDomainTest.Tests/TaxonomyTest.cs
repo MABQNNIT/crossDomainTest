@@ -86,7 +86,7 @@ public class TaxonomyTest
             }
 
             var authAccessLogs = await environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<LogEntry<FieldsWithData>>();
-            var hasDataField = authAccessLogs.Where(a => a.Fields.Data != null).ToList();
+            var hasDataField = authAccessLogs.Where(a => a.Fields?.Data != null).ToList();
 
             var webRequestStart = hasDataField.SingleOrDefault(d => d.Fields.Data!.ProcessTypeName == "WebRequestStart");
             webRequestStart.Should().NotBeNull();
@@ -131,7 +131,6 @@ public class TaxonomyTest
 
             // TODO: JDA this should be qualified, when the real http logging is imeplemented
             idsLogs.Should().Contain(log => log.Contains("HttpMethod"));
-
         }
     }
 

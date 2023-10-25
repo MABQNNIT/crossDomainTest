@@ -28,8 +28,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public JobnetEnvironment? JobnetApp { get; } = new("NOT_IMPLEMENTED", null, null);
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("latest-stable", null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-2023.4", null, null);
-    public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
-    public AuthAccessEnvironment AuthAccess { get; private set; } = new("latest-stable", null, null);
+    public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable-2023.4", null, null);
+    public AuthAccessEnvironment AuthAccess { get; private set; } = new("latest-stable-2023.4", null, null);
     public WebApiContainer? ApiGateway { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public DatabaseContext? ProfileDataDb { get; private set; }
@@ -1033,7 +1033,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/identityserver-db-crossdomaintest:11-RC", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/identityserver-db-crossdomaintest:{IdentityServer.ImageVersion}", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -1106,7 +1106,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/authaccess-db-thin:latest-stable-RC", databaseName, "AuthAccessEngineDb.mdf", "AuthAccessEngineDb_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/authaccess-db-thin:{AuthAccess.ImageVersion}", databaseName, "AuthAccessEngineDb.mdf", "AuthAccessEngineDb_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -1225,7 +1225,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("AppSettings__SamlTarget", "LssDocker")
             .WithEnvironment("AppSettings__WcfServiceAddress", Dfdg!.ToDockerHttpsEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__JobSearch.BaseUrl", JobSearch.WebApi!.ToDockerHttpsEndpoint())
-            .WithEnvironment("AppSettings__Ydelsesudstilling.BaseUrl", "http://" + Dfdg!.ToDockerHttpEndpoint(includeProtocol: false))
+            .WithEnvironment("AppSettings__Ydelsesudstilling.BaseUrl", "https://" + GetNameSeed("ydelsesudstilling-webapi.star.localhost"))
             .WithEnvironment("AppSettings__Taxonomy.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "https://" + GetNameSeed("kontaktforloeb-webapi.star.localhost"))
             .WithEnvironment("AppSettings__Borgerkommunikation.BaseUrl", "https://" + GetNameSeed("borgerkommunikation-webapi.star.localhost"))

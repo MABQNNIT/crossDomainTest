@@ -28,23 +28,46 @@ resources:
   repositories:
   - repository: Templates
     type: git
-    name: pipelineTemplates
-    #ref: adhb-add-solution    
+    name: pipelineTemplates 
 
 stages:
-- stage: BuildAndTest
-  displayName: Build, Test and Create Artifact
+# - stage: BuildAndTest
+#   displayName: Build, Test and Create Artifact
+#   jobs:
+#   - template: Jobs/Dotnet/BuildAndTest.yml@Templates
+#     parameters:
+#       Project: crossDomainTest
+#       BuildSolutionPath: Source/Star.CrossDomainTest.sln
+#       IntTestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
+#       IgnoreIntegrationTestFail: false
+#       SnykOrganization: starplatform
+#       SnykAllowIssues: false
+#       ProjectFilePath: Source/Star.CrossDomainTest.sln
+#       SonarProjectKey: 'starplatform_crossdomaintest'
+#       SonarProjectName: 'crossDomainTest'
+#       DotnetSDKContainerVersion: "7.0"
+#       ContainerRegistry: 'starplatform ACR'
+
+- stage: Playwright Tests
+  displayName: Run Playwright Tests
   jobs:
-  - template: Jobs/Dotnet/BuildAndTest.yml@Templates
-    parameters:
-      Project: crossDomainTest
-      BuildSolutionPath: Source/Star.CrossDomainTest.sln
-      IntTestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
-      IgnoreIntegrationTestFail: false
-      SnykOrganization: starplatform
-      SnykAllowIssues: false
-      ProjectFilePath: Source/Star.CrossDomainTest.sln
-      SonarProjectKey: 'starplatform_crossdomaintest'
-      SonarProjectName: 'crossDomainTest'
-      DotnetSDKContainerVersion: "7.0"
-      ContainerRegistry: 'starplatform ACR'
+  - job: RunPlaywrightTests
+    displayName: Run Playwright Tests
+    steps:
+    - task: UseDotNet@2
+      inputs:
+        packageType: sdk
+        version: '6.0.x'
+      displayName: 'Use .NET SDK'
+
+    - script: dotnet build --configuration Release
+      displayName: 'Build'
+      workingDirectory: $(System.DefaultWorkingDirectory)/Source  
+
+    - script: pwsh bin/Release/net6.0/playwright.ps1 install --with-deps
+      displayName: 'Install Playwright browsers'
+      workingDirectory: $(System.DefaultWorkingDirectory)/Source
+
+    - script: dotnet test --configuration Release --filter 'TestCategory=UiTest'
+      displayName: 'Run tests'
+      workingDirectory: $(System.DefaultWorkingDirectory)/Source

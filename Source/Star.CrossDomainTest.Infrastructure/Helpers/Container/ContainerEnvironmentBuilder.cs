@@ -28,8 +28,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public JobnetEnvironment? JobnetApp { get; } = new("NOT_IMPLEMENTED", null, null);
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("latest-stable", null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-2023.4", null, null);
-    public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
-    public AuthAccessEnvironment AuthAccess { get; private set; } = new("latest-stable", null, null);
+    public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable-2023.4", null, null);
+    public AuthAccessEnvironment AuthAccess { get; private set; } = new("latest-stable-2023.4", null, null);
     public WebApiContainer? ApiGateway { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public DatabaseContext? ProfileDataDb { get; private set; }
@@ -772,7 +772,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/taxonomy-db-thin:66", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/taxonomy-db-thin:latest-stable", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -786,7 +786,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithName(GetNameSeed("taxonomybackend.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
+            //.AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("ConnectionStrings__TaxonomyUserConnectionString", Taxonomy.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("AppSettings__ConceptUriNameSpace", "http://data.star.dk/esco-star/occupation/")
             //.WithEnvironment("IdentityServer__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
@@ -1034,7 +1034,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/identityserver-db-crossdomaintest:11-RC", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/identityserver-db-crossdomaintest:latest-stable-2023.4", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -1071,6 +1071,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithNetwork(_network)
             .WithEnvironment("ConnectionString", IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .AddLogConfiguration("identityserverbackend")
+            .WithEnvironment("IssuerUri", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
             .WithEnvironment("IdentityServerClientSettings__RedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signin-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
             .WithEnvironment("IdentityServerClientSettings__PostLogoutRedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signout-callback-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
             .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")

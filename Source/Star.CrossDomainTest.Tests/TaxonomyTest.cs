@@ -85,6 +85,12 @@ public class TaxonomyTest
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
 
+            var allLogs = (await environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines()).ToList();
+            
+            Console.WriteLine($"Number of log entries: {allLogs.Count}.");
+
+            var allLogsJson = LogLinesToJSon(allLogs);
+
             var authAccessLogs = await environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<LogEntry<FieldsWithData>>();
             var hasDataField = authAccessLogs.Where(a => a.Fields.Data != null).ToList();
 
@@ -232,7 +238,7 @@ public class TaxonomyTest
             .WithIdentityServerDb()
             .WithAuthAccessDb()
             //.WithRabbitMq()
-            .WithIdentityServerDbSeeder()
+            //.WithIdentityServerDbSeeder()
             .WithAuthAccess()
             .WithIdentityServer()
             .WithApiGateway()

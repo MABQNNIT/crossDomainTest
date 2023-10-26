@@ -23,6 +23,12 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
         return new EksterneDataImpersonatedTestContext(new EksterneDataFacades(testPerson, securityContext, serviceProvider), ContainerEnvironmentBuilder, eventMonitor, correlationIdCollector);
     }
 
+    public async Task ExecuteDbOperationInStagingAsync(Func<DbHelper, TestPerson, Task> func)
+    {
+        var dbHelper = new DbHelper(this.ContainerEnvironmentBuilder.EksterneData.StagingDatabase.GetConnectionString(true));
+        await func(dbHelper, TestPerson);
+    }
+
     public static async Task InsertCprChange(string oldCivilRegistrationIdentifier, string newCivilRegistrationIdentifier, DbHelper dbHelper)
     {
         await dbHelper.Insert("Event.BorgerstamdataOpdateretEvent_v2", new

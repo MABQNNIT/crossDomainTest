@@ -20,16 +20,16 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public BorgerkommunikationEnvironment Borgerkommunikation { get; private set; } = new("latest-stable", null, null, null, null, null);
     public VisiteringOgStatusEnvironment VisiteringOgStatus { get; private set; } = new("latest-stable", null, null, null, null, null);
     public KontaktforloebEnvironment Kontaktforloeb { get; private set; } = new("latest-stable", null, null, null, null, null);
-    public BorgerindsatsEnvironment Borgerindsats { get; private set; } = new("latest-stable", null, null, null, null, null);
+    public BorgerindsatsEnvironment Borgerindsats { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public MatchEnvironment Match { get; private set; } = new("latest-stable", null, null);
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public WebAppContainer? Lss { get; private set; }
     public JobnetEnvironment? JobnetApp { get; } = new("NOT_IMPLEMENTED", null, null);
-    public TaxonomyEnvironment Taxonomy { get; private set; } = new("198", null, null);
-    public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-2023.3", null, null);
-    public IdentityServerEnvironment IdentityServer { get; private set; } = new("12-RC", null, null);
-    public AuthAccessEnvironment AuthAccess { get; private set; } = new("13-RC", null, null);
+    public TaxonomyEnvironment Taxonomy { get; private set; } = new("latest-stable", null, null);
+    public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-2023.4", null, null);
+    public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
+    public AuthAccessEnvironment AuthAccess { get; private set; } = new("latest-stable", null, null);
     public WebApiContainer? ApiGateway { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public DatabaseContext? ProfileDataDb { get; private set; }
@@ -82,7 +82,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         _databaseServer = new DatabaseServer(sqlContainer, port, sqlServerContainerName);
     }
 
-    public IEnumerable<IEnvironment> GetEnvironments()
+    public IEnumerable<IBusinessDomainEnvironment> GetEnvironments()
     {
         yield return Borgerindsats;
         yield return Borgerkommunikation;
@@ -158,7 +158,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/borgerindsats-db:20", databaseName, "Borgerindsats.mdf", "Borgerindsats_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/borgerindsats-db:{Borgerindsats.ImageVersion}", databaseName, "Borgerindsats.mdf", "Borgerindsats_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -200,6 +200,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         {
             { StarApplication.Borgerkommunikation, (cont) => Borgerindsats = Borgerindsats with { EventReceiverBorgerkomm = cont } },
             { StarApplication.EksterneData, (cont) => Borgerindsats = Borgerindsats with { EventReceiverEksterneData = cont } },
+            { StarApplication.Kontaktforloeb, (cont) => Borgerindsats = Borgerindsats with { EventReceiverKontaktforloeb = cont} },
             { StarApplication.VisiteringOgStatus, (cont) => Borgerindsats = Borgerindsats with { EventReceiverVisiteringOgStatus = cont } },
         };
 
@@ -230,7 +231,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/borgerkommunikation-db:13", databaseName, "BorgerKommunikation.mdf", "BorgerKommunikation_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/borgerkommunikation-db:{Borgerkommunikation.ImageVersion}", databaseName, "BorgerKommunikation.mdf", "BorgerKommunikation_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -489,7 +490,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/eksternedata-db:7", databaseName, "EksterneData.mdf", "EksterneData_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/eksternedata-db:{EksterneData.ImageVersion}", databaseName, "EksterneData.mdf", "EksterneData_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -558,7 +559,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         {
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/staging_dwh-db:2", databaseName, "Staging_DWH.mdf", "Staging_DWH_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/staging_dwh-db:{EksterneData.ImageVersion}", databaseName, "Staging_DWH.mdf", "Staging_DWH_log.ldf", credentialSet);
 
         _dataFilesList.Add(databaseFiles);
         return this;
@@ -580,7 +581,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/kontaktforloeb-db:9", databaseName, "Kontaktforloeb.mdf", "Kontaktforloeb_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/kontaktforloeb-db:{Kontaktforloeb.ImageVersion}", databaseName, "Kontaktforloeb.mdf", "Kontaktforloeb_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -648,7 +649,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/match-db:3", databaseName, "Match.mdf", "Match_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/match-db:{Match.ImageVersion}", databaseName, "Match.mdf", "Match_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -689,35 +690,40 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     public IContainerEnvironmentBuilderStep WithTaxonomyAdmin()
     {
-        //if (ApiGateway is null)
-        //{
-        //    throw new InvalidOperationException("ApiGateway must be set before TaxonomyAdmin can be added");
-        //}
-        //if (IdentityServer.WebApi is null)
-        //{
-        //    throw new InvalidOperationException("IdentityServer must be set before TaxonomyAdmin can be added");
-        //}
-
         int apiPort = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
 
         var containerBff = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => IdentityServer.WebApi)
+            .DependsOnExpression(() => Taxonomy.WebApi)
+            .DependsOnExpression(() => ApiGateway)
             .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui-bff:{TaxonomyAdmin.ImageVersion}")
             .WithName(GetNameSeed("taxonomyadminbff.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("taxonomyadminbff")
-            //.WithEnvironment("OpenIdConnectSettings__Authority", $"{IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
-            //.WithEnvironment("OpenIdConnectSettings__ClientId", "TaxonomyAdmin")
-            //.WithEnvironment("OpenIdConnectSettings__ClientSecret", "SecretFromAzureKeyvault")
-            //.WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
-            //.WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{ApiGateway.ToDockerHttpsEndpoint()}")
-            .WithEnvironment("TaxonomyAdminBffOptions__SessionLifetime", "15")
+            //Environment variables are defined here: https://dev.azure.com/STARPLATFORM/STAR/_git/taxonomyAdmin?path=/development/docker/docker-compose.env.yml
+            .WithEnvironment("USE_SSL", "true")
+            .WithEnvironment("UI_URL_BROWSER", "https://taxonomy-admin-ui.star.localhost")
+            .WithEnvironment("UI_URL_SERVER", "https://taxonomy-admin-ui.star.localhost:3000")
+            .WithEnvironment("OpenIdConnectSettings__Authority", $"{IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
+            .WithEnvironment("OpenIdConnectSettings__ValidIssuer", $"{IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
+            .WithEnvironment("OpenIdConnectSettings__ClientId", "TaxonomyAdmin")
+            .WithEnvironment("OpenIdConnectSettings__ClientSecret", "SecretFromAzureKeyvault")
+            .WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
+            .WithEnvironment("TaxonomyAdminBffOptions__SessionLifetime", "60")
+            .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{ApiGateway.ToDockerHttpsEndpoint()}")
+            .WithEnvironment("TaxonomyAdminBffOptions__UmbracoServiceUrl", "https://umbracopoc.star.localhost") //TODO: fix me
+            .WithEnvironment("TaxonomyAdminBffOptions__RedisHosts", "redis-1:6379,redis-2:6379,redis-3:6379")
+            .WithEnvironment("TaxonomyAdminBffOptions__RedisPassword", "bffpassword")
+            .WithEnvironment("TaxonomyAdminBffOptions__RedisUserName", "taxonomyadminbff")
+            .WithEnvironment("TaxonomyAdminBffOptions__RedisPrefix", "taxonomyadminbff")
+            .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
+            .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithPortBinding(apiPort, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            //.DependsOnExpression(() => IdentityServer.WebApi)
             .Build();
 
         _containers.Add(containerBff);
@@ -733,13 +739,18 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithName(GetNameSeed("taxonomyadmin.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .WithEnvironment("NEXT_PUBLIC_API_URL", $"https://taxonomyadmin-t12.star.localhost/bff") //TODO: fix me
-            .WithEnvironment("NEXT_PUBLIC_LOGIN_URL", "https://taxonomyadmin-t12.star.localhost/bff/duendebff/login") //TODO: fix me
+            .WithEnvironment("NODE_EXTRA_CA_CERTS", "/etc/ssl/certs/local-ca.crt")
+            .WithEnvironment("NEXT_PUBLIC_API_URL", $"https://star.localhost:{appPort}/bff")
+            .WithEnvironment("NEXT_PUBLIC_LOGIN_URL", $"https://star.localhost:{appPort}/bff/duendebff/login")
+            .WithEnvironment("BFF_URL", $"{TaxonomyAdmin.BackendForFrontend.ToDockerHttpsEndpoint()}")
+            .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
+            .WithEnvironment("HTTPS_PFX_PASSPHRASE", Constants.LocalPfxPassword)
+            .WithEnvironment("WATCHPACK_POLLING", "true")
             .WithPortBinding(appPort, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
-            //.DependsOnExpression(() => IdentityServer.WebApi)
+            .DependsOnExpression(() => TaxonomyAdmin.BackendForFrontend)
             .Build();
 
         _containers.Add(containerUi);
@@ -813,7 +824,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/virksomhedsindsats-db:2", databaseName, "VirksomhedsIndsats.mdf", "VirksomhedsIndsats_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/virksomhedsindsats-db:{VirksomhedsIndsats.ImageVersion}", databaseName, "VirksomhedsIndsats.mdf", "VirksomhedsIndsats_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -886,7 +897,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/visiteringogstatus-db:7", databaseName, "VisiteringOgStatus.mdf", "VisiteringOgStatus_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/visiteringogstatus-db:{VisiteringOgStatus.ImageVersion}", databaseName, "VisiteringOgStatus.mdf", "VisiteringOgStatus_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -954,7 +965,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/ydelsesudstilling-db:4", databaseName, "Ydelsesudstilling.mdf", "Ydelsesudstilling_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/ydelsesudstilling-db:{Ydelsesudstilling.ImageVersion}", databaseName, "Ydelsesudstilling.mdf", "Ydelsesudstilling_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -1127,6 +1138,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         };
         return this;
     }
+
+    #endregion
+
+    #region Jobnet
 
     #endregion
 
@@ -1524,7 +1539,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             }
             catch (FileNotFoundException e)
             {
-                // We don't need this file.
+                // TODO: We do need this file but not all have implemented it.
             }
 
             string sql = item.GetCreateDatabaseScript(files[0], files[1]);

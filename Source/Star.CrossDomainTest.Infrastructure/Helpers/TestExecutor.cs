@@ -13,7 +13,6 @@ using Star.CrossDomainTest.Infrastructure.Facades.Lss;
 using Star.CrossDomainTest.Infrastructure.Facades.Match;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
-using Star.CrossDomainTest.Infrastructure.UiTest;
 using Star.Foundation.EventBroker.Publish.Extensions;
 using Star.Foundation.EventBroker.Shared.Notification;
 using Star.Foundation.Framework.CodeListEnums;
@@ -22,6 +21,7 @@ using Star.Foundation.Framework.DependencyInjection;
 using Star.Foundation.Framework.Logging;
 using Star.Foundation.Framework.Utilities.Correlation;
 using System.Net.Http;
+using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -114,6 +114,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<IBorgerindsatsDefaultDataProvider, BorgerindsatsDefaultDataProvider>();
         services.AddTransient<IBorgerkommunikationDefaultDataProvider, BorgerkommunikationDefaultDataProvider>();
         services.AddTransient<IEksternKommunikationDefaultDataProvider, EksternKommunikationDefaultDataProvider>();
+        services.AddTransient<IEksterneDataDefaultDataProvider, EksterneDataDefaultDataProvider>();
         services.AddTransient<IJobSearchDefaultDataProvider, JobSearchDefaultDataProvider>();
         services.AddTransient<IKontaktforloebDefaultDataProvider, KontaktforloebDefaultDataProvider>();
         services.AddTransient<IMatchDefaultDataProvider, MatchDefaultDataProvider>();
@@ -125,6 +126,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddSingleton<IBorgerindsatsEndpointProvider>(x => new BorgerindsatsEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IBorgerkommunikationEndpointProvider>(x => new BorgerkommunikationEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IEksternKommunikationEndpointProvider>(x => new EksternKommunikationEndpointProvider(_containerEnvironmentBuilder));
+        services.AddSingleton<IEksterneDataEndpointProvider>(x => new EksterneDataEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IKontaktforloebEndpointProvider>(x => new KontaktforloebEndpointProvider(_containerEnvironmentBuilder));
         services.AddSingleton<IMatchEndpointProvider>(x => new MatchEndpointProvider(_containerEnvironmentBuilder));
@@ -265,12 +267,24 @@ public class TestExecutor : IAsyncDisposable
     {
         if (_containerEnvironmentBuilder.Lss is null)
         {
-            throw new InvalidOperationException($"LSS is not added to {nameof(ContainerEnvironmentBuilder)}");
+            throw new InvalidOperationException($"{nameof(_containerEnvironmentBuilder.Lss)} is not added to {nameof(ContainerEnvironmentBuilder)}");
         }
 
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
-        return new LssTestContext(new UiTestArguments(this, page, new Uri(_containerEnvironmentBuilder.Lss.ToDockerExternalHttpsEndpoint())));
+        return new (new (this, page, new Uri(_containerEnvironmentBuilder.Lss.ToDockerExternalHttpsEndpoint())));
+    }
+
+    public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext()
+    {
+        if (_containerEnvironmentBuilder.TaxonomyAdmin?.Ui is null)
+        {
+            throw new InvalidOperationException($"{nameof(_containerEnvironmentBuilder.TaxonomyAdmin)} is not added to {nameof(ContainerEnvironmentBuilder)}");
+        }
+
+        var browserContext = await GetBrowserContext();
+        var page = await browserContext.NewPageAsync();
+        return new (new (this, page, new Uri(_containerEnvironmentBuilder.TaxonomyAdmin!.Ui!.ToDockerExternalHttpsEndpoint())));
     }
 
     public async Task<JobnetTestContext> CreateJobnetContext()

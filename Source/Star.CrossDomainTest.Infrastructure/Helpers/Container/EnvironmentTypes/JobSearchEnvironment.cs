@@ -1,6 +1,6 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-public record JobSearchEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database, EventReceiverContainer? BorgerIndsatsEventReceiver, EventReceiverContainer? BorgerKommunikationEventReceiver, EventReceiverContainer? TaxonomyEventReceiver, EventReceiverContainer? VisiteringOgStatusEventReceiver) : IEnvironment
+public record JobSearchEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database, EventReceiverContainer? BorgerIndsatsEventReceiver, EventReceiverContainer? BorgerKommunikationEventReceiver, EventReceiverContainer? TaxonomyEventReceiver, EventReceiverContainer? VisiteringOgStatusEventReceiver) : IBusinessDomainEnvironment, IWebApi
 {
     public IEnumerable<EventReceiverContainer?> GetEventReceiverContainers()
     {
@@ -10,5 +10,5 @@ public record JobSearchEnvironment(string ImageVersion, WebApiContainer? WebApi,
         yield return VisiteringOgStatusEventReceiver;
     }
 
-    public WebApiContainer? GetWebApi() => WebApi;
+    public IWebApi GetWebApi() => this;
 }

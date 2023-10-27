@@ -9,8 +9,8 @@ public class FrontPage : LssPageObjectBase<FrontPage>
 
     public FrontPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _searchCprInput = Arguments.Page.GetByRole(AriaRole.Textbox);
-        _searchButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Submit" });
+        _searchCprInput = Arguments.Page.GetByTestId("PersonSearchTextBox").First;
+        _searchButton = Arguments.Page.GetByTestId("PersonSearchButton").First;
     }
 
     public async Task<StatusPage> SearchPerson(string? cpr = null)

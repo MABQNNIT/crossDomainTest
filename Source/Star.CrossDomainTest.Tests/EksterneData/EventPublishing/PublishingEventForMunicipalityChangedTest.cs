@@ -75,7 +75,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 // Act
 
                 // Opdatér kommune i BI og afvikl EventPublisher
-                await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertMunicipalityChange(newMunicipality, db, testPerson));
+                await executor.InEksterneData().ExecuteDbOperationInStagingAsync((db, testPerson) => InsertMunicipalityChange(newMunicipality, db, testPerson));
                 var handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // Afvent at alle events er håndteret også de videresendte events fra Borgerkommunikation

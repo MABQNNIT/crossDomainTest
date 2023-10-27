@@ -16,7 +16,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
                 // 1. Publicér event for ukendt borger
-                await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
+                await executor.InEksterneData().ExecuteDbOperationInStagingAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
                 var handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // 2. Forvent fejl ved processering af event

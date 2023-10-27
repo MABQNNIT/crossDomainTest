@@ -8,7 +8,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     where TBatchJobFacade : IBatchJobFacade
 {
     protected IContainerEnvironmentBuilder ContainerEnvironmentBuilder { get; }
-    private TestPerson TestPerson { get; }
+    protected TestPerson TestPerson { get; }
     private readonly TBatchJobFacade _batchJobFacade;
     protected readonly IServiceProvider ServiceProvider;
 

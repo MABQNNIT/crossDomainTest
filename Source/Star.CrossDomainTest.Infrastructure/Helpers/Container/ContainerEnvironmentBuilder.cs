@@ -15,7 +15,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; private set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
     public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null, null, null, null);
-    public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null);
+    public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null, null);
     public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null, null, null, null, null, null);
     public BorgerkommunikationEnvironment Borgerkommunikation { get; private set; } = new("latest-stable", null, null, null, null, null);
     public VisiteringOgStatusEnvironment VisiteringOgStatus { get; private set; } = new("latest-stable", null, null, null, null, null);
@@ -317,6 +317,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{JobSearch.ImageVersion}")
+            //.WithImage($"jobsearch-webapi:latest")
             .WithName(GetNameSeed("jobsearch-webapi.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -535,11 +536,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("BiStaging", EksterneData.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__BiStaging", EksterneData.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("BiStaging", EksterneData.StagingDatabase!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__BiStaging", EksterneData.StagingDatabase!.GetConnectionString(IsLocalHost))
             .WithEnvironment("CorrelationId", correlationId.ToString()) //TODO: verify if this CorrelationId still is required
             .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJob.Name)
-            .DependsOnExpression(() => EksterneData.Database)
+            .DependsOnExpression(() => EksterneData.StagingDatabase)
             .DependsOnExpression(() => RabbitMqContainer)
             .Build();
 
@@ -553,11 +554,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     public IContainerEnvironmentBuilderStep WithStagingDwh()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials);
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
         const string databaseName = "Staging_DWH";
         EksterneData = EksterneData with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            StagingDatabase = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/staging_dwh-db:{EksterneData.ImageVersion}", databaseName, "Staging_DWH.mdf", "Staging_DWH_log.ldf", credentialSet);
 
@@ -945,8 +946,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         var args = publisherApplications.Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/visiteringogstatus-{x.GetValueForDockerImage()}-eventreceiver:{VisiteringOgStatus.ImageVersion}",
+            //ImageName: $"visiteringogstatus-borgerkomm-eventreceiver:latest",
             NameSeedPrefix: "visiteringogstatus",
-            ConnectionStringConfigurationName: "ConnectionStrings__UserConnectionString",
+            ConnectionStringConfigurationName: "ConnectionStrings__VisiteringOgStatusUserConnectionString",
             DatabaseContext: VisiteringOgStatus.Database,
             InitializationAction: map[x]
         ));

@@ -11,10 +11,10 @@ public class CvPage : LssPageObjectBase<CvPage>
         _arguments = arguments;
     }
 
-    public async Task<string> GetTextByHeading(string heading)
+    public async Task<string> GetTextByTestId(string testId)
     {
-        ILocator locator = _arguments.Page.Locator("strong", new PageLocatorOptions { HasText = heading }).Locator("..").First;
+        ILocator locator = _arguments.Page.GetByTestId(testId);
         string text = await locator.InnerTextAsync();
-        return text.Substring(heading.Length).Trim();
+        return text.Trim();
     }
 }

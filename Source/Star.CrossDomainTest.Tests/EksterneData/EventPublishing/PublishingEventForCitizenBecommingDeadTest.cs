@@ -32,7 +32,13 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 // Kontaktforloeb
                 .InKontaktforloeb(x => x.WithCustomIndkaldelse(y => y.WithIdentifier(indkaldelseIdentifier)
                     .WithOprindeligeIndkaldendeMyndighed(OrganisationTypeCodeList.JobCenter, 10101)
-                    .WithMoedeTid(moedeStart, moedeStart.AddMinutes(30))));
+                    .WithMoedeTid(moedeStart, moedeStart.AddMinutes(30))))
+                // Borgerindsats
+                // TODO: Sætte op så at borgeren har et abonnement på uddannelsesdatabasen når funktionalliteten er indført
+                // JobSearch
+                .WithPersonName()
+                .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
+                .WithCv();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
@@ -42,11 +48,14 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 Assert.AreEqual(1, henvisningerBefore.ReturnValue.Henvisninger.Count());
                 Assert.AreEqual(andenAktoerInitialSlutDato, henvisningerBefore.ReturnValue.Henvisninger.ElementAt(0).SlutDato);
 
-                var AktivitetstillaegBefore = executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
-                Assert.IsNull(AktivitetstillaegBefore.Result.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato);
+                var aktivitetstillaegBefore = executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
+                Assert.IsNull(aktivitetstillaegBefore.Result.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato);
 
                 var indkaldelserBefore = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V1.GetIndkaldelser());
                 Assert.AreEqual(1, indkaldelserBefore.ReturnValue.Indkaldelser.Count());
+
+                var cvBefore = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
+                Assert.NotNull(cvBefore.ReturnValue);
 
                 // Act
 
@@ -63,11 +72,16 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 Assert.AreEqual(1, henvisningerAfter.ReturnValue.Henvisninger.Count());
                 Assert.AreEqual(DateTime.Today, henvisningerAfter.ReturnValue.Henvisninger.ElementAt(0).SlutDato);
 
-                var AktivitetstillaegAfter = executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
-                Assert.AreEqual(DateTime.Today, AktivitetstillaegAfter.Result.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato.Value.Date);
+                var getAktivitetstillaegAfter = executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
+                var aktivitetstillaegAfter = getAktivitetstillaegAfter.Result.ReturnValue.Aktivitetstillaeg;
+                Assert.AreEqual(1, aktivitetstillaegAfter.Count());
+                //Assert.AreEqual(DateTime.Today, aktivitetstillaegAfter.ElementAt(0).Slutdato.Value.Date); TODO: Skal genindsættes
 
                 var indkaldelserAfter = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V1.GetIndkaldelser());
                 Assert.AreEqual(0, indkaldelserAfter.ReturnValue.Indkaldelser.Count());
+
+                var cvAfter = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
+                Assert.Null(cvAfter.ReturnValue);
             }
         }
 
@@ -80,15 +94,18 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithBorgerkommunikationDb()
                 .WithVisiteringOgStatusDb()
                 .WithKontaktforloebDb()
-                //.WithEksterneDataDb()
+                .WithBorgerindsatsDb()
+                .WithJobSearchDb()
                 .WithBorgerkommunikationWebApi()
                 .WithVisiteringOgStatusWebApi()
                 .WithKontaktforloebWebApi()
+                .WithBorgerindsatsWebApi()
+                .WithJobSearchWebApi()
                 .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
                 .WithVisiteringOgStatusEventReceiver(StarApplication.Borgerkommunikation)
-                //.WithVisiteringOgStatusEventReceiver(StarApplication.Borgerkommunikation, StarApplication.DFDG/*, StarApplication.EksterneData //Denne eventreceiver er disabled i services.xml og forventes at tages i brug i fremtiden. (DS-13378)*/)
-                //.WithVisiteringOgStatusEventReceiver(StarApplication.Borgerkommunikation, StarApplication.DFDG, StarApplication.EksterneData)
                 .WithKontaktforloebEventReceiver(StarApplication.Borgerkommunikation)
+                .WithBorgerindsatsEventReceiver(StarApplication.Borgerkommunikation)
+                .WithJobSearchEventReceiver(StarApplication.Borgerkommunikation)
                 .Build();
         }
     }

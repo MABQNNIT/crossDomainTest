@@ -7,7 +7,6 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
     public class PublishingEventForCitizenBecommingDeadTest
     {
         [Test]
-        [Ignore("Ignoreres indtil videre")]
         // [TestCaseNumber(11111)]
         public async Task PublishBorgerstamdataOpdateretEvent_WithCitizenBecommingDead_ExpectSeveralEffects()
         {

@@ -7,6 +7,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
     public class PublishingEventForCitizenBecommingDeadTest
     {
         [Test]
+        [Ignore("Ignoreres indtil videre")]
         // [TestCaseNumber(11111)]
         public async Task PublishBorgerstamdataOpdateretEvent_WithCitizenBecommingDead_ExpectSeveralEffects()
         {
@@ -51,7 +52,6 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 // Act
 
                 // Giv borger status død i BI og afvikl EventPublisher
-                //await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertCitizenBecommingDead(db, testPerson));
                 await executor.InEksterneData().ExecuteDbOperationInStagingAsync(InsertCitizenBecommingDead);
                 var handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 

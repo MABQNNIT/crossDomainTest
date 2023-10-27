@@ -27,7 +27,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 VerifyAddress(cvBeforeUpdate.ReturnValue, "Vermundsgade", "38", "2100", "København Ø");
 
                 // 2. Opdatér adresse i BI og afvikl EventPublisher
-                await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
+                await executor.InEksterneData().ExecuteDbOperationInStagingAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
                 var handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // 3. Afvent at JobsearchEventReceiver modtager event

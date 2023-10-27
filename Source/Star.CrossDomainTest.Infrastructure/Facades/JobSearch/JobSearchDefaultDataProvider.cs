@@ -11,7 +11,6 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
             Sidenummer = 1,
             ResultatPrSide = 3,
             GraenseForGrupper = 1,
-            CvSoegbarhedsstatusSamling = new Star.JobSearch.ClientApi.V1.CvSoege.CvSoegbarhedsstatusSamlingDto(new[] { CvAvailabilityTypeCodeList.TilgaengeligForSoegning })
         };
     }
 

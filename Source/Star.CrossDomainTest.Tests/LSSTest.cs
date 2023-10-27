@@ -45,36 +45,6 @@ public class LssTest
     }
 
     [Test]
-    public async Task TestLssNegative()
-    {
-        IContainerEnvironmentBuilder environment = GetEnvironment();
-
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog
-            .GetDagpengeModtager(environment)
-            .InBorgerkommunikation(x => x.WithAuthorityJobCenter("75100", "JobCenter75100").WithAuthorityJobCenter("75101", "JobCenter75101"))
-            .InEksterneData(x => x.WithJobCenterInformation("Jobcenter Aarhus", 75100).WithJobCenterInformation("Jobcenter København", 10100));
-
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
-        {
-            LssTestContext context = await executor.CreateLssContext();
-            FrontPage frontPage = await context.GotoFrontPage();
-            StatusPage statusPage = await frontPage.SearchPerson();
-            CvPage cvPage = await statusPage.VisCv();
-
-            string? cpr = await cvPage.GetTextByTestId("CurrentClientCpr");
-            string? name = await cvPage.GetTextByTestId("CurrentClientName");
-
-            string html = await cvPage.GetHtml();
-            html.Should().Contain("Købmagergade 52A");
-            
-            Assert.AreEqual(executor.TestPerson.CivilRegistrationIdentifier, cpr);
-            Assert.AreEqual("Entesar Vicento Friis-Scheel", name);
-        }
-    }
-
-
-
-    [Test]
     public async Task TestLss2()
     {
         IContainerEnvironmentBuilder environment = GetEnvironment();

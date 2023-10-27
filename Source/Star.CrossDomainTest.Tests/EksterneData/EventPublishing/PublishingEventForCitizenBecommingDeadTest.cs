@@ -1,4 +1,5 @@
-﻿using Star.Foundation.Framework.CodeListEnums;
+﻿using FluentAssertions;
+using Star.Foundation.Framework.CodeListEnums;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
@@ -81,7 +82,8 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 Assert.AreEqual(0, indkaldelserAfter.ReturnValue.Indkaldelser.Count());
 
                 var cvAfter = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
-                Assert.Null(cvAfter.ReturnValue);
+                cvAfter.ReturnValue.CvCoreInfo.IsActive.Should().BeFalse();
+                //Assert.Null(cvAfter.ReturnValue);
             }
         }
 

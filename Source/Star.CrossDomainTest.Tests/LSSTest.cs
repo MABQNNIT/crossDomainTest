@@ -1,4 +1,5 @@
 ﻿using FluentAssertions;
+using Microsoft.Data.SqlClient;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
 using Star.JobSearch.ClientApi.Shared;
@@ -45,7 +46,7 @@ public class LssTest
     }
 
     [Test]
-    public async Task TestLss2()
+    public async Task UpdateJobcentertilknytningViaLss()
     {
         IContainerEnvironmentBuilder environment = GetEnvironment();
 
@@ -70,7 +71,7 @@ public class LssTest
             html.Should().Contain($"Jobcentertilknytningen for borgeren med CPR-nr. {executor.TestPerson.CivilRegistrationIdentifier} blev redigeret.");
 
             // TODO: Vent på events
-            await Task.Delay(2000);
+            await Task.Delay(5000);
 
             var cvAfter = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
             cvAfter.ReturnValue.CvProfile.JobcenterInfo.JobcenterId.Should().Be(75100);

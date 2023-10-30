@@ -34,14 +34,14 @@ public class LssTest
             string? cpr = await cvPage.GetTextByTestId("CurrentClientCpr");
             string? name = await cvPage.GetTextByTestId("CurrentClientName");
             string? address = await cvPage.GetTextByTestId("Address");
-            string? driversLicence = await cvPage.GetTextByTestId("DriversLicenseType");
-            string? jobcenterCode = await cvPage.GetTextByTestId("JobcenterId");
+            string? driversLicense = await cvPage.GetTextByTestId("DriversLicenseType");
+            string? jobCenterCode = await cvPage.GetTextByTestId("JobcenterId");
 
             Assert.AreEqual(executor.TestPerson.CivilRegistrationIdentifier, cpr);
             Assert.AreEqual("Entesar Vicento Friis-Scheel", name);
             address.Should().Contain("Købmagergade 52A");
-            driversLicence.Should().Be("Stor knallert (AM)");
-            jobcenterCode.Should().Be("10100");
+            driversLicense.Should().Be("Stor knallert (AM)");
+            jobCenterCode.Should().Be("10100");
         }
     }
 

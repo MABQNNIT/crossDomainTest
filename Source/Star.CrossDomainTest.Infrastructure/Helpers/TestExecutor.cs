@@ -12,6 +12,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Jobnet;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss;
 using Star.CrossDomainTest.Infrastructure.Facades.Match;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
+using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.Foundation.EventBroker.Publish.Extensions;
 using Star.Foundation.EventBroker.Shared.Notification;
@@ -21,7 +22,6 @@ using Star.Foundation.Framework.DependencyInjection;
 using Star.Foundation.Framework.Logging;
 using Star.Foundation.Framework.Utilities.Correlation;
 using System.Net.Http;
-using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -98,6 +98,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
         services.AddSingleton<EventWaiter>();
         services.AddSingleton<IEventMonitor, EventMonitor>();
+        services.AddSingleton<IEventMonitor2, EventMonitor2>();
         services.AddTransient<BorgerindsatsBatchJobFacade>();
         services.AddTransient<BorgerkommunikationBatchJobFacade>();
         services.AddTransient<EksterneDataBatchJobFacade>();
@@ -272,7 +273,7 @@ public class TestExecutor : IAsyncDisposable
 
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
-        return new (new (this, page, new Uri(_containerEnvironmentBuilder.Lss.ToDockerExternalHttpsEndpoint())));
+        return new(new(this, page, new Uri(_containerEnvironmentBuilder.Lss.ToDockerExternalHttpsEndpoint())));
     }
 
     public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext()
@@ -284,7 +285,7 @@ public class TestExecutor : IAsyncDisposable
 
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
-        return new (new (this, page, new Uri(_containerEnvironmentBuilder.TaxonomyAdmin!.Ui!.ToDockerExternalHttpsEndpoint())));
+        return new(new(this, page, new Uri(_containerEnvironmentBuilder.TaxonomyAdmin!.Ui!.ToDockerExternalHttpsEndpoint())));
     }
 
     public async Task<JobnetTestContext> CreateJobnetContext()

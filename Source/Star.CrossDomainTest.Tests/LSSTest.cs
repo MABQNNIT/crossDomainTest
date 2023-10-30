@@ -1,4 +1,5 @@
 ﻿using FluentAssertions;
+using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
 using Star.JobSearch.ClientApi.Shared;
@@ -63,14 +64,14 @@ public class LssTest
             LssTestContext context = await executor.CreateLssContext();
             FrontPage frontPage = await context.GotoFrontPage();
             StatusPage statusPage = await frontPage.SearchPerson();
-            JobcenterTilknytningPage page = await statusPage.RedigerJobcentertilknytning();
 
+            JobcenterTilknytningPage page = await statusPage.RedigerJobcentertilknytning();
+            var scope = await executor.ServiceProvider.GetRequiredService<IEventMonitor2>().Start(environment);
             var statusPage2 = await page.SkiftJobcenter("75100");
+            await scope.WaitForAllEventsToComplete();
+
             string html = await statusPage2.GetHtml();
             html.Should().Contain($"Jobcentertilknytningen for borgeren med CPR-nr. {executor.TestPerson.CivilRegistrationIdentifier} blev redigeret.");
-
-            // TODO: Vent på events
-            await Task.Delay(2000);
 
             var cvAfter = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
             cvAfter.ReturnValue.CvProfile.JobcenterInfo.JobcenterId.Should().Be(75100);

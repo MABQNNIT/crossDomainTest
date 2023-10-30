@@ -13,10 +13,26 @@ public class JobcenterTilknytningPage : LssPageObjectBase<JobcenterTilknytningPa
 
     public async Task<StatusPage> SkiftJobcenter(string jobcenter)
     {
+        await PerformUiAction(async page =>
+        {
+            await page.GetById("JobCenter").SelectOptionAsync(jobcenter);
+            await page.GetByText("OK").ClickAsync();
+        });
+
         await _arguments.Page.GetById("JobCenter").SelectOptionAsync(jobcenter);
         await _arguments.Page.GetByText("OK").ClickAsync();
         return new StatusPage(Arguments);
     }
+
+    public async Task<StatusPage> Gem(string jobcenter)
+    {
+    }
+
+    public async Task<StatusPage> GotoPage(string jobcenter)
+    {
+    }
+
+
 }
 
 public static class PlaywrightExtensions

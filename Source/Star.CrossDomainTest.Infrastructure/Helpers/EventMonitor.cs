@@ -23,6 +23,15 @@ internal class EventMonitor : IEventMonitor
         }
     }
 
+    public async Task WaitForAllEventsToComplete(PublishedEvent publishedEvent, IContainerEnvironmentBuilder environment)
+    {
+        IEnumerable<IContainer> listeningContainers = await ResolveListeningContainers(environment, publishedEvent);
+        foreach (var listeningContainer in listeningContainers)
+        {
+            await WaitForPublishedEvent(listeningContainer, environment, publishedEvent);
+        }
+    }
+
     public async Task WaitForAllEventsToComplete(IContainer container, IContainerEnvironmentBuilder environment, Guid correlationId)
     {
         (string Stdout, string Stderr) logs = await container.GetLogsAsync();

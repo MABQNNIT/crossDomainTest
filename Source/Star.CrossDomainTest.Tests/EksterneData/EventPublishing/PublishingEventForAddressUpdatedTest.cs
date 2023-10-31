@@ -1,6 +1,5 @@
 ﻿using FluentAssertions;
 using Star.JobSearch.ClientApi.V3.Cv;
-using Star.VisiteringOgStatus.CodeLists;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
@@ -30,10 +29,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 await executor.InEksterneData().ExecuteDbOperationInStagingAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
                 var handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
-                // 3. Afvent at JobsearchEventReceiver modtager event
-                await handle.WaitForAllEventsToComplete();
-
-                // 4. Hent CV igen og verificér at adresse er opdateret
+                // 3. Hent CV igen og verificér at adresse er opdateret
                 var cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.GetCv());
                 VerifyAddress(cvAfterUpdate.ReturnValue, "Gærtorvet", "1", "1799", "København");
             }

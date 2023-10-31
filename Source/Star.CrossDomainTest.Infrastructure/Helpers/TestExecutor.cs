@@ -98,7 +98,6 @@ public class TestExecutor : IAsyncDisposable
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
         services.AddSingleton<EventWaiter>();
         services.AddSingleton<IEventMonitor, EventMonitor>();
-        services.AddSingleton<IEventMonitor2, EventMonitor2>();
         services.AddTransient<BorgerindsatsBatchJobFacade>();
         services.AddTransient<BorgerkommunikationBatchJobFacade>();
         services.AddTransient<EksterneDataBatchJobFacade>();

@@ -26,7 +26,7 @@ public abstract class BatchJobBase : IBatchJob
             ReturnCode returnCode = await container.Execute();
             (string Stdout, string Stderr) logs = await container.GetLogsAsync();
 
-            return new BatchJobExecutionResult(returnCode, logs.Stdout);
+            return new BatchJobExecutionResult(returnCode, logs.Stdout, CorrelationId);
         }
     }
 }

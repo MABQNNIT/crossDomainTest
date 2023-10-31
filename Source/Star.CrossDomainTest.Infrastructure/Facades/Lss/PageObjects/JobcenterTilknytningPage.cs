@@ -23,16 +23,6 @@ public class JobcenterTilknytningPage : LssPageObjectBase<JobcenterTilknytningPa
         await _arguments.Page.GetByText("OK").ClickAsync();
         return new StatusPage(Arguments);
     }
-
-    public async Task<StatusPage> Gem(string jobcenter)
-    {
-    }
-
-    public async Task<StatusPage> GotoPage(string jobcenter)
-    {
-    }
-
-
 }
 
 public static class PlaywrightExtensions

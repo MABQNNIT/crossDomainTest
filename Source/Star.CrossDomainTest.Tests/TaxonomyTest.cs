@@ -86,33 +86,27 @@ public class TaxonomyTest
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
 
-            var allLogs = (await environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines()).ToList();
-            
-            Console.WriteLine($"Number of log entries: {allLogs.Count}.");
-
-            var allLogsJson = LogLinesToJSon(allLogs);
-
-            var authAccessLogs = await environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>();
+            var authAccessLogs = (await environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>()).ToList();
             authAccessLogs.Should().NotBeNull();
 
-            Console.WriteLine($"Number of Ecs formatted log entries: {authAccessLogs.Count()}.");
-            Console.WriteLine($"Last entry: {Environment.NewLine}{JsonSerializer.Serialize(authAccessLogs.Last(), new JsonSerializerOptions { WriteIndented = true })}");
+            // TODO: JDA: use LogLevel filter in the ReadLogLines above, instead, when it is fixed.
+            var infoLogs = authAccessLogs.Where(log => log.LogLevel == "Information").ToList();
+
+            var requestLog = infoLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
+            requestLog.Should().NotBeNull();
+            requestLog.Url.Path.Should().Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
             
-            //var hasDataField = authAccessLogs.Where(a => a.Fields.Data != null).ToList();
-
-            //var webRequestStart = hasDataField.SingleOrDefault(d => d.Fields.Data!.ProcessTypeName == "WebRequestStart");
-            //webRequestStart.Should().NotBeNull();
-
-            //webRequestStart!.Fields.RequestPath
-            //    .Should()
-            //    .Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
-
-            //var webRequestEnd = hasDataField.SingleOrDefault(d => d.Fields.Data!.ProcessTypeName == "WebRequestEnd");
-
-            //// TODO: JDA: vi skal assert på korrekt response.
-
-            //webRequestEnd.Should().NotBeNull();
+            var responseLog = infoLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog");
+            responseLog.Should().NotBeNull();
+            responseLog.Url.Path.Should().Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
+            responseLog.Http.RequestId.Should().Be(requestLog.Http.RequestId);
+            responseLog.Labels.CorrelationId.Should().Be(requestLog.Labels.CorrelationId);
         }
+    }
+
+    private static string ToIndentedJSon<TEntity>(TEntity infoLogs)
+    {
+        return JsonSerializer.Serialize(infoLogs, new JsonSerializerOptions { WriteIndented = true });
     }
 
     [Test]

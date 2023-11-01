@@ -318,7 +318,7 @@ public class TestPersonBuilder
         ISecurityContext securityContext = new SecurityContextBuilder()
             .WithCallingAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
             .WithImpersonatedAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
-            .WithCaller("IntTest", "IntTest", null, RequestUserTypeCodeList.Caseworker)
+            .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
             .Build();
 
         IBuilderInput input = new BuilderInput(cpr);

@@ -22,6 +22,7 @@ using Star.Foundation.Framework.Logging;
 using Star.Foundation.Framework.Utilities.Correlation;
 using System.Net.Http;
 using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin;
+using Star.CrossDomainTest.Infrastructure.Facades.SqlServer;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -58,7 +59,7 @@ public class TestExecutor : IAsyncDisposable
 
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
-        await environmentBuilder.StartAsync(x => OnAfterDatabaseStartup(x));
+        await environmentBuilder.StartAsync(OnAfterDatabaseStartup);
         var testPerson = await builder.Build(environmentBuilder);
 
         TestExecutor executor = new TestExecutor(environmentBuilder, testPerson);
@@ -304,10 +305,20 @@ public class TestExecutor : IAsyncDisposable
     {
         return new EventBrokerTestContext(TestContextArgs<NoBatchJobFacade>.Create<NoBatchJobFacade>(TestPerson, ServiceProvider, _containerEnvironmentBuilder));
     }
+    public SqlServerTestContext InSqlServer()
+    {
+        return new SqlServerTestContext(_containerEnvironmentBuilder.GetSqlServer());
+    }
 
     public async ValueTask DisposeAsync()
     {
         await SaveContainerLogs(_containerEnvironmentBuilder);
+        await _containerEnvironmentBuilder.GetSqlServer().GetExtentedEventWrapper().StopExtentedEvents();
+        //lets ensure that Guid.Empty has not been used - eg. as MetaDataJson correlation id
+
+        //TODO: below code can be introduced when all silos used star.foundation >= 2023.4.0.73 (as this version introduces 
+        //var faultedItems = await _containerEnvironmentBuilder.GetSqlServer().GetExtentedEventWrapper().GetExtendedEvents(x=> x.SqlText is not null && x.SqlText.Contains(Guid.Empty.ToString()));
+        //Assert.AreEqual(0, faultedItems.Count, "Guid.Empty has been used in sql which seems suspicious");
 
         if (_browser is not null)
         {
@@ -334,8 +345,6 @@ public class TestExecutor : IAsyncDisposable
         {
             RecordVideoDir = outputFolder,
         });
-
-
 
         return _context;
     }

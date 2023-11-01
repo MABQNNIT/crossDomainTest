@@ -1533,24 +1533,18 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
                 await _databaseServer.Container.CopyFileAsync(destinationDataFilePath, sourceFileBytes);
             }
 
-            byte[]? addLoginScriptBytes = null;
+            string sql = item.GetCreateDatabaseScript(files[0], files[1]);
+            await _databaseServer.Container.ExecScriptAsync(sql, MsSqlBuilder.SaCredentials);
 
             try
             {
-                addLoginScriptBytes = await container.ReadFileAsync($"/app/AddLogins.sql");
+                byte[]? addLoginScriptBytes = await container.ReadFileAsync("/app/AddLogins.sql");
+                string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
+                await _databaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
             }
             catch (FileNotFoundException e)
             {
                 // TODO: We do need this file but not all have implemented it.
-            }
-
-            string sql = item.GetCreateDatabaseScript(files[0], files[1]);
-            await _databaseServer.Container.ExecScriptAsync(sql, MsSqlBuilder.SaCredentials);
-
-            if (addLoginScriptBytes != null)
-            {
-                string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
-                await _databaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
             }
 
             foreach (string user in item.Credentials.GetAllUserNames())
@@ -1561,6 +1555,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         });
 
         await Task.WhenAll(tasks);
+        await _databaseServer.Container.GetExtentedEventWrapper().StartExtentedEvents();
     }
 
     private static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);

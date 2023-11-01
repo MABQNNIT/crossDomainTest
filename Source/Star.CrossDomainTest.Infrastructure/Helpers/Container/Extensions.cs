@@ -134,6 +134,6 @@ public static class Extensions
         }
 
         string server = isLocalhost ? $".,{db.Access.ExternalPort}" : $"{db.Access.ContainerName},1433";
-        return $@"Server={server};Database={db.DatabaseName}; User Id={credentials.UserName}; Password={credentials.Password};Trusted_Connection=False;Pooling=true;TrustServerCertificate=true";
+        return $"Server={server};Database={db.DatabaseName}; User Id={credentials.UserName}; Password={credentials.Password};Trusted_Connection=False;Pooling=true;TrustServerCertificate=true;Application Name={MsSqlBuilder.ApplicationName}";
     }
 }

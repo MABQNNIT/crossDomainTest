@@ -11,6 +11,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker.Publisher;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss;
 using Star.CrossDomainTest.Infrastructure.Facades.Match;
+using Star.CrossDomainTest.Infrastructure.Facades.SqlServer;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
@@ -56,9 +57,12 @@ public class TestExecutor : IAsyncDisposable
         throw new Exception("Unable to generate new cpr number");
     }
 
+    /// <summary>
+    /// After this method has been called you have an ready-to-use environment with all the test data that you have requested by the builder.
+    /// </summary>
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
-        await environmentBuilder.StartAsync(x => OnAfterDatabaseStartup(x));
+        await environmentBuilder.StartAsync(OnAfterDatabaseStartup);
         var testPerson = await builder.Build(environmentBuilder);
 
         TestExecutor executor = new TestExecutor(environmentBuilder, testPerson);
@@ -304,10 +308,20 @@ public class TestExecutor : IAsyncDisposable
     {
         return new EventBrokerTestContext(TestContextArgs<NoBatchJobFacade>.Create<NoBatchJobFacade>(TestPerson, ServiceProvider, Environment));
     }
+    public SqlServerTestContext InSqlServer()
+    {
+        return new SqlServerTestContext(Environment.GetSqlServer());
+    }
 
     public async ValueTask DisposeAsync()
     {
         await SaveContainerLogs(Environment);
+        await Environment.GetSqlServer().GetExtentedEventWrapper().StopExtentedEvents();
+        //lets ensure that Guid.Empty has not been used - eg. as MetaDataJson correlation id
+
+        //TODO: below code can be introduced when all silos used star.foundation >= 2023.4.0.73 (as this version introduces 
+        //var faultedItems = await _containerEnvironmentBuilder.GetSqlServer().GetExtentedEventWrapper().GetExtendedEvents(x=> x.SqlText is not null && x.SqlText.Contains(Guid.Empty.ToString()));
+        //Assert.AreEqual(0, faultedItems.Count, "Guid.Empty has been used in sql which seems suspicious");
 
         if (_browser is not null)
         {
@@ -334,8 +348,6 @@ public class TestExecutor : IAsyncDisposable
         {
             RecordVideoDir = outputFolder,
         });
-
-
 
         return _context;
     }

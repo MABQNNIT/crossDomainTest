@@ -2,6 +2,10 @@
 
 namespace Star.CrossDomainTest.Infrastructure.UiTest;
 
+/// <summary>
+/// Implementation of PageObject design pattern: https://playwright.dev/dotnet/docs/pom and https://martinfowler.com/bliki/PageObject.html 
+/// </summary>
+/// <typeparam name="T"></typeparam>
 public abstract class PageObjectBase<T> where T : PageObjectBase<T>
 {
     protected UiTestArguments Arguments { get; }

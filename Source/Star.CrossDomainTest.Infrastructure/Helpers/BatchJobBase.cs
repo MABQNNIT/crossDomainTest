@@ -23,10 +23,27 @@ public abstract class BatchJobBase : IBatchJob
 
         await using (IContainer container = GetContainer(environment, CorrelationId))
         {
-            ReturnCode returnCode = await container.Execute();
+            ReturnCode returnCode = await ExecuteBatchJob(container);
             (string Stdout, string Stderr) logs = await container.GetLogsAsync();
 
             return new BatchJobExecutionResult(returnCode, logs.Stdout, CorrelationId);
         }
+    }
+
+    private static async Task<ReturnCode> ExecuteBatchJob(IContainer container)
+    {
+        await container.StartAsync();
+        long exitCode = await container.GetExitCodeAsync();
+        var logs = await container.GetLogsAsync();
+
+        var result = new ContainerExecutionResult(exitCode, logs.Stdout);
+        ReturnCode returnCode = (ReturnCode)result.ExitCode;
+
+        if (returnCode != ReturnCode.Success)
+        {
+            throw new BatchJobFailedException(result.Stdout);
+        }
+
+        return returnCode;
     }
 }

@@ -28,7 +28,7 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
 
         object? queryResult = null;
 
-        await dbHelper.QueryAsync(async cmd =>
+        await dbHelper.ExecuteSqlCommandAsync(async cmd =>
         {
             cmd.CommandText = $"SELECT [Id] FROM [Certificate] WHERE [SerialNumber] = '{certificateSerialNumber}'";
             queryResult = await cmd.ExecuteScalarAsync();

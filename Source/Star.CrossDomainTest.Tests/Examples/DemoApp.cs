@@ -35,12 +35,12 @@ public class DemoApp
             await RunBatchJob(executor);
             await LogFileInspection(environment);
             await ExecuteSql(executor);
-            await VerifyCustomMockServerResult(executor, environment);
+            await VerifyIndirectCallsToCustomMock(executor, environment);
         }
     }
 
     [Test, Ignore("Test does only show syntax for now")]
-    public async Task Example2_Gui()
+    public async Task Example2_GuiVerifyCprShownInLss()
     {
         IContainerEnvironmentBuilder environment = MyEnvironmentCreator();
         TestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true, environment);
@@ -51,13 +51,13 @@ public class DemoApp
         }
     }
 
-    private async Task VerifyCustomMockServerResult(TestExecutor executor, IContainerEnvironmentBuilder environment)
+    private async Task VerifyIndirectCallsToCustomMock(TestExecutor executor, IContainerEnvironmentBuilder environment)
     {
         await executor
             .InCustomMockServer(environment.Dawa!) // Specify which mock server you want to inspect (you might have many in your test)
             .Verify(apiResponse =>
             {
-                //Make your assertion. You have access to several details in the requests property
+                //Make your assertion. You have access to several details in the requests property. In this demo we never actually call the wiremock, but that is done in the real tests.
                 apiResponse.Requests.Count.Should().Be(0);
             });
     }
@@ -78,7 +78,7 @@ public class DemoApp
     private async Task RunBatchJob(TestExecutor executor)
     {
         //To start a batch job, you'll use this syntax.
-        //The framework will implicit ensure that a failing batchjob throws an exceltion.
+        //The framework will implicit ensure that a failing batchjob throws an exception.
         IBatchJobResult result = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
         //There might be events fires by the batch job to the event broker. Lets wait for them to be processed
@@ -137,7 +137,7 @@ public class DemoApp
         //Specify in which database you want to use SQL
         await executor.InJobSearch().ExecuteDbOperationAsync(async (helper, person) =>
         {
-            await helper.QueryAsync(async command =>
+            await helper.ExecuteSqlCommandAsync(async command =>
             {
                 //Execute a query against the database. You can read (eg. for verification) or insert data if you like.
                 //WARNING: Typically you only want to insert data via SQL in very rare and specific cases. Normally you want to use either predefined builders or web service interaction to insert data
@@ -166,14 +166,14 @@ public class DemoApp
             .ExpectErrorCode(2002, x => x.CvWorkflow.V1.UpdateCvStatus());
     }
 
-    public async Task VerifyCprShownInLssIsCorrect(TestExecutor executor)
+    private async Task VerifyCprShownInLssIsCorrect(TestExecutor executor)
     {
         LssTestContext context = await executor.CreateLssContext();
         FrontPage frontPage = await context.GotoFrontPage();
         StatusPage statusPage = await frontPage.SearchPerson();
         CvPage cvPage = await statusPage.VisCv();
 
-        string cpr = await cvPage.GetTextByTestId("CPR-nr.");
+        string cpr = await cvPage.ReadCprNumber();
         Assert.AreEqual(executor.TestPerson.CivilRegistrationIdentifier, cpr);
     }
 
@@ -194,7 +194,7 @@ public class DemoApp
             .WithProfileData()
             .WithRabbitMq()
             //.WithLss()
-            .WithMockServerDawa("Simple1") //.\crossDomainTest\Source\Star.CrossDomainTest.Tests\Mappings\Dawa\Simple1\.
+            .WithMockServerDawa(scriptSubFolder: "Simple1") //.\crossDomainTest\Source\Star.CrossDomainTest.Tests\Mappings\Dawa\Simple1\.
                                            // mapping.json points to request and response template (See schema documentation for wiremock here: https://wiremock.org/docs/)
                                            // response files are defined as exact content of the returning service. PREFER: making simple and generic wiremock files that can me reused across multiple tests
                                            // TODO: HOW TO RECORD

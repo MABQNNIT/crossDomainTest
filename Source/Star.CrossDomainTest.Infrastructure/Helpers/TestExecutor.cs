@@ -56,6 +56,9 @@ public class TestExecutor : IAsyncDisposable
         throw new Exception("Unable to generate new cpr number");
     }
 
+    /// <summary>
+    /// After this method has been called you have an ready-to-use environment with all the test data that you have requested by the builder.
+    /// </summary>
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
         await environmentBuilder.StartAsync(x => OnAfterDatabaseStartup(x));

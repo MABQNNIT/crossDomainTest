@@ -11,7 +11,7 @@ public class DbHelper
         _connectionString = connectionString;
     }
 
-    public async Task QueryAsync(Func<SqlCommand, Task> commandAction)
+    public async Task ExecuteSqlCommandAsync(Func<SqlCommand, Task> commandAction)
     {
         await using (SqlConnection connection = new SqlConnection(_connectionString))
         {

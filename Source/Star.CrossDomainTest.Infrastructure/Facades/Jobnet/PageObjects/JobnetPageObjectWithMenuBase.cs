@@ -7,8 +7,5 @@ public abstract class JobnetPageObjectWithMenuBase<T> : JobnetPageObjectBase<T> 
     protected JobnetPageObjectWithMenuBase(UiTestArguments args) : base(args)
     {
         Menu = new JobnetMenu(args);
-#if(DEBUG)
-        Thread.Sleep(2000); //making things go slow - only for DEMO purpose.
-#endif
     }
 }

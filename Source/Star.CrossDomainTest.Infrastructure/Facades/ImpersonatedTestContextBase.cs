@@ -4,31 +4,31 @@ public abstract class ImpersonatedTestContextBase<TFacades> : IImpersonatedTestC
 {
     private readonly TFacades _facades;
     private readonly IContainerEnvironmentBuilder _environment;
-    private readonly Func<IContainerEnvironmentBuilder, IBusinessDomainEnvironment> _selector;
     private readonly IEventMonitor _eventMonitor;
     private readonly ICorrelationIdCollector _correlationIdCollector;
 
-    protected ImpersonatedTestContextBase(TFacades facades, IContainerEnvironmentBuilder environment, Func<IContainerEnvironmentBuilder, IBusinessDomainEnvironment> selector, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
+    protected ImpersonatedTestContextBase(TFacades facades, IContainerEnvironmentBuilder environment, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
     {
         _facades = facades;
         _environment = environment;
-        _selector = selector;
         _eventMonitor = eventMonitor;
         _correlationIdCollector = correlationIdCollector;
     }
 
     public async Task<IServiceCallResult<T>> Call<T>(Func<TFacades, Task<T>> body)
     {
+        IEventMonitorScope eventMonitorScope = await _eventMonitor.StartScope(_environment);
         T returnValue = await body(_facades);
+        await eventMonitorScope.WaitForAllEventsToComplete();
         Guid correlationId = _correlationIdCollector.GetLatestCorrelationId();
-        return new ServiceCallResult<T>(returnValue, correlationId, _eventMonitor, _environment, _selector);
+        return new ServiceCallResult<T>(returnValue, correlationId);
     }
 
     public async Task<IServiceCallResult> Call(Func<TFacades, Task> body)
     {
         await body(_facades);
         Guid correlationId = _correlationIdCollector.GetLatestCorrelationId();
-        return new ServiceCallResult(correlationId, _eventMonitor, _environment, _selector);
+        return new ServiceCallResult(correlationId);
     }
 
     public async Task ExpectErrorCode(int expectedErrorCode, Func<TFacades, Task> body)

@@ -87,7 +87,9 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         BatchJobExecutionResult batchJobResult = await batchJob.Execute(ContainerEnvironmentBuilder);
 
         IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
-        return new BatchJobCompletedResult(eventMonitor, batchJobResult.ReturnCode, batchJob.CorrelationId, ContainerEnvironmentBuilder, batchJobResult.LogOutput);
+        await eventMonitor.WaitForAllEventsToComplete(batchJobResult.LogOutput, ContainerEnvironmentBuilder, batchJobResult.CorrelationId);
+
+        return new BatchJobCompletedResult(batchJobResult.ReturnCode, batchJob.CorrelationId);
     }
 
     protected abstract string GetConnectionString();

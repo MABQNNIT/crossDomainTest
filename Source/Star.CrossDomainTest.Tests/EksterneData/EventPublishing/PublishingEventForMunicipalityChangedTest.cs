@@ -55,9 +55,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 if (newJobcenterHasPulledCitizen)
                 {
                     UpdateJobcentertilknytningRequestDto request = new(newJobcenter);
-                    var handleUpdate = await executor.InBorgerkommunikation().AsJobCenter("53000").Call(x => x.Jobcentertilknytning.V1.UpdateJobcentertilknytning(request));
-
-                    await handleUpdate.WaitForAllEventsToComplete();
+                    await executor.InBorgerkommunikation().AsJobCenter("53000").Call(x => x.Jobcentertilknytning.V1.UpdateJobcentertilknytning(request));
 
                     // Assert
 
@@ -76,11 +74,9 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 
                 // Opdatér kommune i BI og afvikl EventPublisher
                 await executor.InEksterneData().ExecuteDbOperationInStagingAsync((db, testPerson) => InsertMunicipalityChange(newMunicipality, db, testPerson));
-                var handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
+                await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // Afvent at alle events er håndteret også de videresendte events fra Borgerkommunikation
-                await handle.WaitForAllEventsToComplete();
-
                 // Assert
 
                 var JobcentertilknytningAfter = await executor.InBorgerkommunikation().AsStar().Call(x => x.Jobcentertilknytning.V1.GetJobcentertilknytning());

@@ -55,9 +55,6 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 await executor.InEksterneData().ExecuteDbOperationInStagingAsync(InsertCitizenBecommingDead);
                 var handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
-                // Afvent at alle events er håndteret også de videresendte events fra Borgerkommunikation
-                await handle.WaitForAllEventsToComplete();
-
                 // Assert
 
                 var henvisningerAfter = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetAndenAktoerHenvisninger());

@@ -79,17 +79,8 @@ public class DemoApp
     {
         //To start a batch job, you'll use this syntax.
         //The framework will implicit ensure that a failing batchjob throws an exception.
+        //There might be events fired by the batch job to the event broker. The batchjob result will not be returned until all events have been processed
         IBatchJobResult result = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
-
-        //There might be events fires by the batch job to the event broker. Lets wait for them to be processed
-        await AwaitAllEventsRecursively(result);
-    }
-
-    private async Task AwaitAllEventsRecursively(IActionCompletedResult result)
-    {
-        //It is important to wait for all events (recursively) to be processed.
-        //If no one subscribes to the event an exception is thrown
-        await result.WaitForAllEventsToComplete();
     }
 
     private async Task ManualInsertEventsIntoEventBroker(TestExecutor executor)
@@ -101,13 +92,11 @@ public class DemoApp
             Key = "anything",
             Organisations = new List<Organisation>(0)
         };
+
         //Publish the event in the event broker.
         //Remember to ensure that an event subscriber that listens to the event is started.
         //Otherwise the event will be lost in RabbitMq.
-            IActionCompletedResult result = await executor.InEventBroker().PublishEvent(evt);
-
-            //Wait for the event to be processed by the consumer
-            await AwaitAllEventsRecursively(result);
+        IActionCompletedResult result = await executor.InEventBroker().PublishEvent(evt);
     }
 
     /// <param name="doReturnPerson">This argument is only to demonstrate that the TestPersonBuilder can also execute test cases with no persons involved</param>
@@ -157,7 +146,6 @@ public class DemoApp
                        .GetCodeLists()); //Select the exact web service method to call and verify return code indicates success
 
         Assert.AreNotEqual(0, result1.ReturnValue.Count);
-        await AwaitAllEventsRecursively(result1);
 
         // If you expect an error to occur you can use this syntax
         await executor
@@ -195,12 +183,12 @@ public class DemoApp
             .WithRabbitMq()
             //.WithLss()
             .WithMockServerDawa(scriptSubFolder: "Simple1") //.\crossDomainTest\Source\Star.CrossDomainTest.Tests\Mappings\Dawa\Simple1\.
-                                           // mapping.json points to request and response template (See schema documentation for wiremock here: https://wiremock.org/docs/)
-                                           // response files are defined as exact content of the returning service. PREFER: making simple and generic wiremock files that can me reused across multiple tests
-                                           // TODO: HOW TO RECORD
+                                                            // mapping.json points to request and response template (See schema documentation for wiremock here: https://wiremock.org/docs/)
+                                                            // response files are defined as exact content of the returning service. PREFER: making simple and generic wiremock files that can me reused across multiple tests
+                                                            // TODO: HOW TO RECORD
             .WithStagingDwh()
             .WithJobSearchDb().WithJobSearchWebApi().WithJobSearchEventReceiver(StarApplication.Borgerindsats) //One by one you build you desired
-                                                     //environment from the components in the builder. There are many components so to improve performance, only pick what you need - but don't be afraid to build what is required.
+                                                                                                               //environment from the components in the builder. There are many components so to improve performance, only pick what you need - but don't be afraid to build what is required.
             .Build();
     }
 }

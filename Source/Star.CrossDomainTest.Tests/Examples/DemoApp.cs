@@ -173,7 +173,7 @@ public class DemoApp
         StatusPage statusPage = await frontPage.SearchPerson();
         CvPage cvPage = await statusPage.VisCv();
 
-        string? cpr = await cvPage.GetTextByHeading("CPR-nr.");
+        string cpr = await cvPage.GetTextByTestId("CPR-nr.");
         Assert.AreEqual(executor.TestPerson.CivilRegistrationIdentifier, cpr);
     }
 

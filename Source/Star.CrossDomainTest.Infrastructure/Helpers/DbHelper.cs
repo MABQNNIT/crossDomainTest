@@ -85,7 +85,7 @@ public class DbHelper
 
     public Task ExecuteSqlAsync(string sql)
     {
-        return QueryAsync(async command =>
+        return ExecuteSqlCommandAsync(async command =>
         {
             command.CommandText = sql;
             await command.ExecuteNonQueryAsync();

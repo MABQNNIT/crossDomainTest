@@ -1,3 +1,3 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-public record CmsEnvironment(WebAppContainer WebApp, MsSqlContainer CmsDatabase) : IWebApp;
+public record CmsEnvironment(WebAppContainer WebApp, MsSqlContainer Database) : IWebApp;

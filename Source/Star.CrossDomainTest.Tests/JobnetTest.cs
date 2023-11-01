@@ -9,7 +9,6 @@ namespace Star.CrossDomainTest.Tests;
 public class JobnetTest
 {
     [Test]
-    [Ignore("WIP")]
     public async Task TestJobnet()
     {
         IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()

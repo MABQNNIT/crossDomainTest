@@ -1,16 +1,11 @@
-﻿using Star.CrossDomainTest.Infrastructure;
-
-namespace Star.CrossDomainTest.Tests
+﻿namespace Star.CrossDomainTest.Tests
 {
     public class BorgerindsatsTest
     {
         [Test]
         public async Task BorgerindsatsSimpleTest()
         {
-            IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory
-                .Create()
-                .WithBorgerindsatsDb().WithBorgerindsatsWebApi()
-                .Build(); 
+            IContainerEnvironmentBuilder environment = GetEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
 

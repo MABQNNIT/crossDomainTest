@@ -13,7 +13,7 @@ internal class ExtentedEventWrapper : IExtentedEventWrapper
     public ExtentedEventWrapper(MsSqlContainer container)
     {
         ushort port = container.GetMappedPublicPort(1433);
-        var conString = ConnectionStringBuilder.BuildConnectionString($"localhost,{port}", "master");
+        var conString = ConnectionStringBuilder.GetConnectionString($"localhost,{port}", "master");
         _dbHelper = new DbHelper(conString);
     }
 

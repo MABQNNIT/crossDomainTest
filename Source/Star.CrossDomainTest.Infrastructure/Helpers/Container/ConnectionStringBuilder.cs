@@ -2,15 +2,15 @@
 
 public static class ConnectionStringBuilder
 {
-    public static string BuildConnectionString(string serverNameAndPort, string database, UsernamePassword credentials)
+    public static string GetConnectionString(string serverNameAndPort, string database, UsernamePassword credentials)
     {
         string conString = $"Server={serverNameAndPort};Database={database}; User Id={credentials.UserName}; Password={credentials.Password};Trusted_Connection=False;TrustServerCertificate=true;Application Name={MsSqlBuilder.ApplicationName}";
         return conString;
     }
 
-    public static string BuildConnectionString(string serverNameAndPort, string database)
+    public static string GetConnectionString(string serverNameAndPort, string database)
     {
-        return BuildConnectionString(serverNameAndPort, database, MsSqlBuilder.SaCredentials);
+        return GetConnectionString(serverNameAndPort, database, MsSqlBuilder.SaCredentials);
     }
 
     public static string GetConnectionString(this DatabaseContext db, bool isLocalhost)
@@ -33,7 +33,7 @@ public static class ConnectionStringBuilder
     {
         string serverAndPort = isLocalhost ? $".,{server.ExternalPort}" : $"{server.ContainerName},1433";
 
-        var conString = BuildConnectionString(serverAndPort, databaseName, credentials);
+        var conString = GetConnectionString(serverAndPort, databaseName, credentials);
         return conString;
     }
 }

@@ -4,6 +4,9 @@ using System.Net;
 using UpdateOccupationDto = Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar.UpdateOccupationDto;
 using UpdateOccupationRequestDto = Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar.UpdateOccupationRequestDto;
 using FluentAssertions;
+using Star.AuthAccessEngine.CrossDomainTest;
+using Microsoft.VisualStudio.TestPlatform.ObjectModel;
+using Polly.Utilities;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -25,6 +28,32 @@ public class TaxonomyTest
         {
             await CreateIdentity(environment);
             var context = await executor.CreateTaxonomyAdminContext();
+        }
+    }
+
+    [Test]
+    [Ignore("Not Done")]
+    public async Task TaxonomySimple()
+    {
+        //TODO FIX ALL THIS
+        var environment = CreateTaxonomyEnvironment();
+
+        string subjectSerialNumber = TestHelper.GenerateSubjectSerialNumber();
+
+        TestIdentityBuilder builder = TestIdentityBuilder.CreateSystem2SystemIdentity()
+            .WithIdentityKey(subjectSerialNumber)
+            .WithAccessAsJobcenter(TestHelper.GetOrganisationCodeForJobcenterFrederiksberg(),
+                TestHelper.GetOrganisationCodeForJobcenterGentofte(),
+                TestHelper.GetOrganisationCodeForJobcenterBallerup());
+
+        await using (TestExecutor executor = TestExecutor.Create(builder, environment))
+        {
+            var handle = await executor.InTaxonomy()
+                .AsJobCenter(TestHelper.GetOrganisationCodeForJobcenterGentofte())
+                .Call(x => x.EscoStar.V2.GetOccupations());
+
+            Assert.Contains("some occupation", handle.ReturnValue.Occupations.ToArray().); //Some relevant assertion that we have data
+            //Figure out how you 
         }
     }
 

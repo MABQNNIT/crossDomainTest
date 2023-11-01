@@ -1,0 +1,52 @@
+namespace Star.CrossDomainTest.Tests.LogValidation.Ecs;
+
+public class EcsLabels
+{
+    public string CallerComponentName { get; set; }
+
+    public string HostOsFull { get; set; }
+
+    public string MessageTemplate { get; set; }
+
+    public string Address { get; set; }
+
+    public string EnvName { get; set; }
+
+    public string ContentRoot { get; set; }
+
+    public string Accept { get; set; }
+
+    public string Authorization { get; set; }
+
+    public string ConnectionId { get; set; }
+
+    public string HttpRequestLog { get; set; }
+
+    public string PathBase { get; set; }
+
+    public string Protocol { get; set; }
+
+    public string Traceparent { get; set; }
+
+    public string XActiveOrganisation { get; set; }
+
+    public string XRequestUserMetadata { get; set; }
+
+    public string Audience { get; set; }
+
+    public string Authority { get; set; }
+
+    public string CorrelationId { get; set; }
+
+    public string AuthorizationHeader { get; set; }
+
+    public string FirstEntityType { get; set; }
+
+    public string OtherIndexProperties { get; set; }
+
+    public string RedundantIndexProperties { get; set; }
+
+    public string EntityType { get; set; }
+
+    public string Property { get; set; }
+}

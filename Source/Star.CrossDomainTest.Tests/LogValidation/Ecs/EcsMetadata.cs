@@ -1,0 +1,12 @@
+namespace Star.CrossDomainTest.Tests.LogValidation.Ecs;
+
+public class EcsMetadata
+{
+    public EcsEventId EventId { get; set; }
+
+    public string KeyId { get; set; }
+
+    public List<object> ClientAgent { get; set; }
+
+    public List<string> AuthorizationHeader { get; set; }
+}

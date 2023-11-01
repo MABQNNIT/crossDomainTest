@@ -11,7 +11,7 @@ public class DbHelper
         _connectionString = connectionString;
     }
 
-    public async Task QueryAsync(Func<SqlCommand, Task> commandAction)
+    public async Task ExecuteSqlCommandAsync(Func<SqlCommand, Task> commandAction)
     {
         await using (SqlConnection connection = new SqlConnection(_connectionString))
         {
@@ -85,7 +85,7 @@ public class DbHelper
 
     public Task ExecuteSqlAsync(string sql)
     {
-        return QueryAsync(async command =>
+        return ExecuteSqlCommandAsync(async command =>
         {
             command.CommandText = sql;
             await command.ExecuteNonQueryAsync();

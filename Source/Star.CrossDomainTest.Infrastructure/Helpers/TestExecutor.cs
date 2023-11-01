@@ -59,7 +59,7 @@ public class TestExecutor : IAsyncDisposable
 
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
-        await environmentBuilder.StartAsync(x => OnAfterDatabaseStartup(x));
+        await environmentBuilder.StartAsync(OnAfterDatabaseStartup);
         var testPerson = await builder.Build(environmentBuilder);
 
         TestExecutor executor = new TestExecutor(environmentBuilder, testPerson);
@@ -315,8 +315,10 @@ public class TestExecutor : IAsyncDisposable
         await SaveContainerLogs(_containerEnvironmentBuilder);
         await _containerEnvironmentBuilder.GetSqlServer().GetExtentedEventWrapper().StopExtentedEvents();
         //lets ensure that Guid.Empty has not been used - eg. as MetaDataJson correlation id
-        var faultedItems = await _containerEnvironmentBuilder.GetSqlServer().GetExtentedEventWrapper().GetExtendedEvents(x=> x.SqlText is not null && x.SqlText.Contains(Guid.Empty.ToString()));
-        Assert.AreEqual(0, faultedItems.Count, "Guid.Empty has been used in sql which seems suspicious");
+
+        //TODO: below code can be introduced when all silos used star.foundation >= 2023.4.0.73 (as this version introduces 
+        //var faultedItems = await _containerEnvironmentBuilder.GetSqlServer().GetExtentedEventWrapper().GetExtendedEvents(x=> x.SqlText is not null && x.SqlText.Contains(Guid.Empty.ToString()));
+        //Assert.AreEqual(0, faultedItems.Count, "Guid.Empty has been used in sql which seems suspicious");
 
         if (_browser is not null)
         {

@@ -1,5 +1,4 @@
 ﻿using FluentAssertions;
-using Microsoft.Data.SqlClient;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
 using Star.JobSearch.ClientApi.Shared;
@@ -67,6 +66,12 @@ public class LssTest
             JobcenterTilknytningPage page = await statusPage.RedigerJobcentertilknytning();
 
             var statusPage2 = await page.SkiftJobcenter("75100");
+
+            await executor.InSqlServer().InspectExtendedEvents(items =>
+            {
+                var v = items.FirstOrDefault(y => y.SqlText is not null && y.SqlText.Contains("4e598eea"));
+            });
+
             string html = await statusPage2.GetHtml();
             html.Should().Contain($"Jobcentertilknytningen for borgeren med CPR-nr. {executor.TestPerson.CivilRegistrationIdentifier} blev redigeret.");
 

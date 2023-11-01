@@ -11,7 +11,7 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
 
     protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => ContainerEnvironmentBuilder.EksterneData.GetEventReceiverContainers();
 
-    public EksterneDataTestContext(TestContextArgs<EksterneDataBatchJobFacade> args) 
+    public EksterneDataTestContext(TestContextArgs<EksterneDataBatchJobFacade> args)
         : base(args)
     {
     }
@@ -21,6 +21,12 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
         IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
         ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
         return new EksterneDataImpersonatedTestContext(new EksterneDataFacades(testPerson, securityContext, serviceProvider), ContainerEnvironmentBuilder, eventMonitor, correlationIdCollector);
+    }
+
+    public async Task ExecuteDbOperationInStagingAsync(Func<DbHelper, TestPerson, Task> func)
+    {
+        var dbHelper = new DbHelper(this.ContainerEnvironmentBuilder.EksterneData.StagingDatabase.GetConnectionString(true));
+        await func(dbHelper, TestPerson);
     }
 
     public static async Task InsertCprChange(string oldCivilRegistrationIdentifier, string newCivilRegistrationIdentifier, DbHelper dbHelper)
@@ -117,6 +123,45 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
             NordiskBorger = 1,
             CivilstandstypeId = 1,
             Bopaelskommunekode = municipality,
+            Statsborgerskab = 5100,
+            Indrejsedato = new DateTime(2023, 1, 1),
+            //NavneOgAdressebeskyttelseStartdato = NULL,
+            //NavneOgAdressebeskyttelseSlutdato = NULL,
+            CONavn = "",
+            Vejnavn = "Gærtorvet",
+            Husnummer = "1",
+            Etage = "1",
+            SideDoer = "tv",
+            Bygningsnummer = "1",
+            Bynavn = "",
+            Postnummer = "1799",
+            Postdistrikt = "København",
+            DarAdresse = Guid.NewGuid(),
+            Breddegrad = 55.4276265,
+            Laengdegrad = 10.43398674,
+            Landekode = 5100,
+            //Geokoordinat = "0xE6100000010C94331477BCB64B4033658E8233DE2440",
+            Processed = 0,
+            CreatedDateTime = DateTime.Now
+        });
+    }
+
+    public static async Task InsertCitizenBecommingDead(DbHelper dbHelper, TestPerson person)
+    {
+        await dbHelper.Insert("Event.BorgerstamdataOpdateretEvent_v2", new
+        {
+            PersonNummer = person.CivilRegistrationIdentifier,
+            Personnummerhistorikstruktur = "[]",
+            Personstatus = 90, // Død
+            Personstatushaendelsesdato = new DateTime(1753, 01, 01),
+            Fornavne = "Ananthajothy",
+            Mellemnavn = "Cheikhou",
+            Efternavn = "Padeleimon",
+            Foedselsdato = new DateTime(1989, 02, 06),
+            KoenId = 1,
+            NordiskBorger = 1,
+            CivilstandstypeId = 1,
+            Bopaelskommunekode = int.Parse(person.JobCenter) / 100,
             Statsborgerskab = 5100,
             Indrejsedato = new DateTime(2023, 1, 1),
             //NavneOgAdressebeskyttelseStartdato = NULL,

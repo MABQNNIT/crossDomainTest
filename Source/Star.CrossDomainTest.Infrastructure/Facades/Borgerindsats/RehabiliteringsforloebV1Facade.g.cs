@@ -25,6 +25,38 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             _endpointProvider = serviceProvider.GetRequiredService<IBorgerindsatsEndpointProvider>();
         }
 
+        public async Task<Guid> CreateRehabiliteringsdokument(Guid rehabiliteringsforloebId, Guid? dokumentId, CreateRehabiliteringsdokumentRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.CreateRehabiliteringsdokumentAsync(civilRegistrationIdentifier, rehabiliteringsforloebId, dokumentId, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<Guid> CreateRehabiliteringsdokument(Guid rehabiliteringsforloebId, Guid? dokumentId, Action<CreateRehabiliteringsdokumentRequestDtoWrapper>? action = null)
+        {
+            CreateRehabiliteringsdokumentRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateRehabiliteringsdokumentInRehabiliteringsforloebV1Facade();
+            action?.Invoke(input);
+            CreateRehabiliteringsdokumentRequestDto body = input.Build();
+
+            return await CreateRehabiliteringsdokument(rehabiliteringsforloebId, dokumentId, body);
+        }
+
+        public class CreateRehabiliteringsdokumentRequestDtoWrapper
+        {
+             public string Titel { get; set; }
+             public RehabiliteringsdokumentTypeCodeList RehabiliteringsdokumentType { get; set; }
+             public DokumentTypeCodeList DokumentExtensionType { get; set; }
+             public Byte[] Dokumentdata { get; set; }
+
+             public CreateRehabiliteringsdokumentRequestDto Build()
+             {
+                 return new CreateRehabiliteringsdokumentRequestDto(Dokumentdata, DokumentExtensionType, RehabiliteringsdokumentType, Titel);
+             }
+        }
+
         public async Task<Guid> CreateRehabiliteringsforloeb(Guid? rehabiliteringsforloebId)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -35,6 +67,25 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             return await Execute(x => x.CreateRehabiliteringsforloebAsync(civilRegistrationIdentifier, rehabiliteringsforloebId, activeOrganisation, requestUserMetadata, requestId));
         }
 
+        public async Task DeleteRehabiliteringsdokument(Guid rehabiliteringsforloebId, Guid dokumentId, string berigtigelseskommentar)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.DeleteRehabiliteringsdokumentAsync(civilRegistrationIdentifier, rehabiliteringsforloebId, dokumentId, berigtigelseskommentar, activeOrganisation, requestUserMetadata, requestId));
+        }
+
+        public async Task<GetRehabiliteringsdokumentResponseDto> GetRehabiliteringsdokument(Guid rehabiliteringsforloebId, Guid dokumentId)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetRehabiliteringsdokumentAsync(civilRegistrationIdentifier, rehabiliteringsforloebId, dokumentId, activeOrganisation, requestUserMetadata));
+        }
+
         public async Task<GetRehabiliteringsforloebResponseDto> GetRehabiliteringsforloeb(Guid? rehabiliteringsforloebId)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -42,6 +93,39 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetRehabiliteringsforloebAsync(civilRegistrationIdentifier, rehabiliteringsforloebId, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task UpdateRehabiliteringsdokument(Guid rehabiliteringsforloebId, Guid dokumentId, UpdateRehabiliteringsdokumentRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateRehabiliteringsdokumentAsync(civilRegistrationIdentifier, rehabiliteringsforloebId, dokumentId, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateRehabiliteringsdokument(Guid rehabiliteringsforloebId, Guid dokumentId, Action<UpdateRehabiliteringsdokumentRequestDtoWrapper>? action = null)
+        {
+            UpdateRehabiliteringsdokumentRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateRehabiliteringsdokumentInRehabiliteringsforloebV1Facade();
+            action?.Invoke(input);
+            UpdateRehabiliteringsdokumentRequestDto body = input.Build();
+
+            await UpdateRehabiliteringsdokument(rehabiliteringsforloebId, dokumentId, body);
+        }
+
+        public class UpdateRehabiliteringsdokumentRequestDtoWrapper
+        {
+             public string Titel { get; set; }
+             public RehabiliteringsdokumentTypeCodeList RehabiliteringsdokumentType { get; set; }
+             public DokumentTypeCodeList DokumentExtensionType { get; set; }
+             public Byte[] Dokumentdata { get; set; }
+             public string Berigtigelseskommentar { get; set; }
+
+             public UpdateRehabiliteringsdokumentRequestDto Build()
+             {
+                 return new UpdateRehabiliteringsdokumentRequestDto(Berigtigelseskommentar, Dokumentdata, DokumentExtensionType, RehabiliteringsdokumentType, Titel);
+             }
         }
 
         public async Task UpdateRehabiliteringsforloeb(Guid rehabiliteringsforloebId, UpdateRehabiliteringsforloebRequestDto body)

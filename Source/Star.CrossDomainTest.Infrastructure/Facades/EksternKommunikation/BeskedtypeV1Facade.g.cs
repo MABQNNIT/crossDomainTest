@@ -257,12 +257,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
         {
              public string Navn { get; set; }
              public string Beskrivelse { get; set; }
-             public DateTime Startdato { get; set; }
-             public DateTime? Slutdato { get; set; }
 
              public UpdateBeskedtypeRequestDto Build()
              {
-                 return new UpdateBeskedtypeRequestDto(Beskrivelse, Navn, Slutdato, Startdato);
+                 return new UpdateBeskedtypeRequestDto(Beskrivelse, Navn);
              }
         }
 

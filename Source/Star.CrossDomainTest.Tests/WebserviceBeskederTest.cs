@@ -16,15 +16,15 @@ internal class WebserviceBeskederTest
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
 
-        const int entityType = (int)EntityTypeCodeList.Cv;
+        const EksternKommunikation.CodeLists.EntityTypeCodeList entityType = EksternKommunikation.CodeLists.EntityTypeCodeList.Cv;
         const string systemName = "System 1";
         const string unemploymentFundId = "15";
         string baseUrl = environment.Webhooks[0].ToDockerHttpEndpoint();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription(entityType, 2, unemploymentFundId, systemName, baseUrl);
-            await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription(entityType, 2, unemploymentFundId, systemName, "/webhook");
+            await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription(entityType, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, baseUrl);
+            await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription(entityType, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, "/webhook");
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
             IServiceCallResult<Guid> handle = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
             await handle.WaitForAllEventsToComplete();
@@ -123,7 +123,7 @@ internal class WebserviceBeskederTest
             .WithMunicipality("101")
             .WithJobCenter("10100")
             .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
-            .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Now.AddDays(-10), null);
+            .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Now.AddDays(-10), null);
 
         string baseUrl = environment.Webhooks[0].ToDockerHttpEndpoint();
 
@@ -243,12 +243,12 @@ internal class WebserviceBeskederTest
 
     private static async Task TriggerWebhookInvocation(TestExecutor executor, string baseUrl, string webhook)
     {
-        const int externalMessageTypeId = (int)EntityTypeCodeList.Cv;
+        const EksternKommunikation.CodeLists.EntityTypeCodeList externalMessageTypeId = EksternKommunikation.CodeLists.EntityTypeCodeList.Cv;
         const string systemName = "System 1";
         const string unemploymentFundId = "15";
 
-        await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription(externalMessageTypeId, 2, unemploymentFundId, systemName, baseUrl);
-        await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription(externalMessageTypeId, 2, unemploymentFundId, systemName, webhook);
+        await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription(externalMessageTypeId, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, baseUrl);
+        await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription(externalMessageTypeId, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, webhook);
 
         await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
         var handle = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());

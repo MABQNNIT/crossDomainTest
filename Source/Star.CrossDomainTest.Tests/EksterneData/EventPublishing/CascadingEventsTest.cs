@@ -1,6 +1,6 @@
 ﻿using FluentAssertions;
-using Star.CrossDomainTest.Infrastructure;
 using Star.JobSearch.ClientApi.V3.Cv;
+using Star.VisiteringOgStatus.CodeLists;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
@@ -17,13 +17,13 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithJobCenter()
                 .WithPersonName()
                 .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
-                .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+                .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .WithCv();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
                 // 2. Opdatér adresse i BI og afvikl EventPublisher
-                await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
+                await executor.InEksterneData().ExecuteDbOperationInStagingAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
                 IBatchJobResult handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
                 await handle.WaitForAllEventsToComplete();
 

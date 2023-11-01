@@ -58,14 +58,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
              public SamtaleTypeCodeList SamtaleType { get; set; }
              public Boolean PersonligtFremmoede { get; set; }
              public Boolean TelefoniskMoede { get; set; }
-             public Boolean DigitaltMoede { get; set; }
              public DateTime FoersteMoedetid { get; set; }
              public DateTime SidsteMoedetid { get; set; }
              public string Moedetitel { get; set; }
-             public int AntalSlots { get; set; }
-             public int AntalPladserPrSlot { get; set; }
              public int? Fejlkode { get; set; }
              public string FejlendeMetode { get; set; }
+             public Boolean DigitaltMoede { get; set; }
+             public int AntalSlots { get; set; }
+             public int AntalPladserPrSlot { get; set; }
 
              public CreateTestMoedeRequestDto Build()
              {

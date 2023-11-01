@@ -1,5 +1,4 @@
 ﻿using Star.Borgerkommunikation.ClientApi.V1.Jobcentertilknytning;
-using Star.CrossDomainTest.Infrastructure;
 using Star.Foundation.Framework.CodeListEnums;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
@@ -30,7 +29,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithJobCenter("10101")
                 .WithMunicipality("101")
                 .InBorgerkommunikation(x => x.WithBorgerstamdata())
-                .WithContactGroup(ContactGroupCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+                .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .InBorgerkommunikation(x => x.WithCompanyCoreDataAndProductionUnit("12345678", "1234567890"))
                 .WithExternalOperatorRun("12345678", "10101", andenAktoerInitialStartDato, andenAktoerInitialSlutDato)
                 .InKontaktforloeb(x => x.WithCustomIndkaldelse(y => y.WithIdentifier(indkaldelseIdentifier)
@@ -52,7 +51,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 Assert.AreEqual(1, indkaldelserBefore.ReturnValue.Indkaldelser.Count());
 
                 // Act
-                
+
                 if (newJobcenterHasPulledCitizen)
                 {
                     UpdateJobcentertilknytningRequestDto request = new(newJobcenter);
@@ -76,7 +75,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 // Act
 
                 // Opdatér kommune i BI og afvikl EventPublisher
-                await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertMunicipalityChange(newMunicipality, db, testPerson));
+                await executor.InEksterneData().ExecuteDbOperationInStagingAsync((db, testPerson) => InsertMunicipalityChange(newMunicipality, db, testPerson));
                 var handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // Afvent at alle events er håndteret også de videresendte events fra Borgerkommunikation

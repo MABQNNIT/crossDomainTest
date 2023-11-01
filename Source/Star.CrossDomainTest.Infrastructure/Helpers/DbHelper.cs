@@ -82,4 +82,13 @@ public class DbHelper
     {
         return string.Join(".", tableName.Split('.').Select(x => $"[{x}]"));
     }
+
+    public Task ExecuteSqlAsync(string sql)
+    {
+        return QueryAsync(async command =>
+        {
+            command.CommandText = sql;
+            await command.ExecuteNonQueryAsync();
+        });
+    }
 }

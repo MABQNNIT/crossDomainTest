@@ -104,7 +104,7 @@ public class TaxonomyTest
         }
     }
 
-    private static string ToIndentedJSon<TEntity>(TEntity infoLogs)
+    private static string ToIndenIdentityServertedJSon<TEntity>(TEntity infoLogs)
     {
         return JsonSerializer.Serialize(infoLogs, new JsonSerializerOptions { WriteIndented = true });
     }
@@ -131,13 +131,23 @@ public class TaxonomyTest
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
 
-            var idsLogs = (await environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines()).ToList();
 
+            var idsLogs = (await environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>()).ToList();
             idsLogs.Should().NotBeNull();
 
-            // TODO: JDA this should be qualified, when the real http logging is imeplemented
-            idsLogs.Should().Contain(log => log.Contains("HttpMethod"));
+            // TODO: JDA: use LogLevel filter in the ReadLogLines above, instead, when it is fixed.
+            var infoLogs = idsLogs.Where(log => log.LogLevel == "Information").ToList();
 
+            var requestLog = infoLogs.FirstOrDefault(req => req.Http?.RequestMethod == "GET"
+                    && req.Url?.Path == "/.well-known/openid-configuration");
+            
+            requestLog.Should().NotBeNull();
+            
+            var responseLog = infoLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog" 
+                                                              && req.Log.Logger == "Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware"
+                                                              && req.Http.RequestId == requestLog!.Http.RequestId);
+            responseLog.Should().NotBeNull();
+            responseLog.Labels.CorrelationId.Should().Be(requestLog.Labels.CorrelationId);
         }
     }
 

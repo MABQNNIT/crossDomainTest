@@ -1,9 +1,12 @@
+using System.Text.Json.Serialization;
+
 namespace Star.CrossDomainTest.Tests.LogValidation.Ecs;
 
 public class EcsLabels
 {
     public string CallerComponentName { get; set; }
 
+    [JsonPropertyName("host.os.full")]
     public string HostOsFull { get; set; }
 
     public string MessageTemplate { get; set; }
@@ -28,14 +31,17 @@ public class EcsLabels
 
     public string Traceparent { get; set; }
 
+    [JsonPropertyName("x-activeOrganisation")]
     public string XActiveOrganisation { get; set; }
 
+    [JsonPropertyName("x-requestUserMetadata")] 
     public string XRequestUserMetadata { get; set; }
 
     public string Audience { get; set; }
 
     public string Authority { get; set; }
 
+    [JsonPropertyName("correlation.id")] 
     public string CorrelationId { get; set; }
 
     public string AuthorizationHeader { get; set; }

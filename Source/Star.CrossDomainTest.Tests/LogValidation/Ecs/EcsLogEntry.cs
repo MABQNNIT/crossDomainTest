@@ -9,6 +9,7 @@ public class EcsLogEntry
 
     public EcsAgent Agent { get; set; }
 
+    [JsonPropertyName("ecs.version")] 
     public string EcsVersion { get; set; }
 
     public EcsEvent Event { get; set; }

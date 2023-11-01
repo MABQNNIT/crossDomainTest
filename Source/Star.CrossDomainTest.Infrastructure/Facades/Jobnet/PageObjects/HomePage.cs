@@ -17,9 +17,12 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
 
     public async Task<FindJobPage> FindYourNewJobSearch(string searchString)
     {
-        await _findYourNewJobSearchField.FillAsync(searchString);
-        await _searchButton.ClickAsync();
-        return new FindJobPage(Arguments);
+        return await Execute(async arguments =>
+        {
+            await _findYourNewJobSearchField.FillAsync(searchString);
+            await _searchButton.ClickAsync();
+            return new FindJobPage(Arguments);
+        });
     }
 
     public async Task AcceptCookies()

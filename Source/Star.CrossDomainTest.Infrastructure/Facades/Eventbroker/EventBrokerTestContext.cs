@@ -22,12 +22,16 @@ public class EventBrokerTestContext : TestContextBase<EventBrokerImpersonatedTes
         ICorrelationIdProvider correlationIdProvider = ServiceProvider.GetRequiredService<ICorrelationIdProvider>();
 
         PublishEventCommandRequest request = new PublishEventCommandRequest(@event, correlationIdProvider.GetCorrelationId(), new TestDataSecurityContext());
+
         await feature.Execute(request);
 
         INotificationReader notificationReader = ServiceProvider.GetRequiredService<INotificationReader>();
         string text = notificationReader.GetAllText();
 
-        return new EventPublishedResult(eventMonitor, correlationIdProvider.GetCorrelationId(), ContainerEnvironmentBuilder, text);
+        Guid correlationId = correlationIdProvider.GetCorrelationId();
+        await eventMonitor.WaitForAllEventsToComplete(text, ContainerEnvironmentBuilder, correlationId);
+
+        return new EventPublishedResult(correlationId);
     }
 
     protected override EventBrokerImpersonatedTestContext Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)

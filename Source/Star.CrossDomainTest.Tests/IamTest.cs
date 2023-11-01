@@ -31,8 +31,7 @@ internal class IamTest
                 }
             };
 
-            var result = await executor.InEventBroker().PublishEvent(@event);
-            await result.WaitForAllEventsToComplete();
+            await executor.InEventBroker().PublishEvent(@event);
         }
     }
 

@@ -16,21 +16,21 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; private set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
     public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null, null, null, null);
-    public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null);
+    public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null, null);
     public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null, null, null, null, null, null);
     public BorgerkommunikationEnvironment Borgerkommunikation { get; private set; } = new("latest-stable", null, null, null, null, null);
     public VisiteringOgStatusEnvironment VisiteringOgStatus { get; private set; } = new("latest-stable", null, null, null, null, null);
     public KontaktforloebEnvironment Kontaktforloeb { get; private set; } = new("latest-stable", null, null, null, null, null);
-    public BorgerindsatsEnvironment Borgerindsats { get; private set; } = new("latest-stable", null, null, null, null, null);
+    public BorgerindsatsEnvironment Borgerindsats { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public MatchEnvironment Match { get; private set; } = new("latest-stable", null, null);
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public WebAppContainer? Lss { get; private set; }
-    public JobnetEnvironment JobnetApp { get; } = new("latest-stable-2024.2", null, null, null);
-    public TaxonomyEnvironment Taxonomy { get; private set; } = new("latest-stable", null, null);
+    public JobnetEnvironment? JobnetApp { get; } = new("NOT_IMPLEMENTED", null, null);
+    public TaxonomyEnvironment Taxonomy { get; private set; } = new("212", null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-2023.4", null, null);
-    public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable", null, null);
-    public AuthAccessEnvironment AuthAccess { get; private set; } = new("latest-stable", null, null);
+    public IdentityServerEnvironment IdentityServer { get; private set; } = new("2023.4.8", null, null);
+    public AuthAccessEnvironment AuthAccess { get; private set; } = new("2023.4.20", null, null);
     public WebApiContainer? ApiGateway { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public DatabaseContext? ProfileDataDb { get; private set; }
@@ -201,6 +201,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         {
             { StarApplication.Borgerkommunikation, (cont) => Borgerindsats = Borgerindsats with { EventReceiverBorgerkomm = cont } },
             { StarApplication.EksterneData, (cont) => Borgerindsats = Borgerindsats with { EventReceiverEksterneData = cont } },
+            { StarApplication.Kontaktforloeb, (cont) => Borgerindsats = Borgerindsats with { EventReceiverKontaktforloeb = cont} },
             { StarApplication.VisiteringOgStatus, (cont) => Borgerindsats = Borgerindsats with { EventReceiverVisiteringOgStatus = cont } },
         };
 
@@ -317,6 +318,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{JobSearch.ImageVersion}")
+            //.WithImage($"jobsearch-webapi:latest")
             .WithName(GetNameSeed("jobsearch-webapi.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -535,11 +537,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("BiStaging", EksterneData.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__BiStaging", EksterneData.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("BiStaging", EksterneData.StagingDatabase!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__BiStaging", EksterneData.StagingDatabase!.GetConnectionString(IsLocalHost))
             .WithEnvironment("CorrelationId", correlationId.ToString()) //TODO: verify if this CorrelationId still is required
             .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJob.Name)
-            .DependsOnExpression(() => EksterneData.Database)
+            .DependsOnExpression(() => EksterneData.StagingDatabase)
             .DependsOnExpression(() => RabbitMqContainer)
             .Build();
 
@@ -553,11 +555,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     public IContainerEnvironmentBuilderStep WithStagingDwh()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials);
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
         const string databaseName = "Staging_DWH";
         EksterneData = EksterneData with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            StagingDatabase = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/staging_dwh-db:{EksterneData.ImageVersion}", databaseName, "Staging_DWH.mdf", "Staging_DWH_log.ldf", credentialSet);
 
@@ -772,7 +774,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/taxonomy-db-thin:66", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/taxonomy-db-thin:81", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -786,12 +788,15 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithName(GetNameSeed("taxonomybackend.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
+            //.AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("ConnectionStrings__TaxonomyUserConnectionString", Taxonomy.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("AppSettings__ConceptUriNameSpace", "http://data.star.dk/esco-star/occupation/")
-            //.WithEnvironment("IdentityServer__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
-            //.WithEnvironment("IdentityServer__ValidIssuer", "https://identityserverfrontend.star.localhost/auth")
+            .WithEnvironment("IdentityServerSettings__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
+            .WithEnvironment("IdentityServerSettings__ValidIssuer", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
             .WithEnvironment("IdentityServer__Audience", "taxonomy")
+            .WithEnvironment("UseNewSecurity", "true")
+            .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
+            .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .AddLogConfiguration("taxonomy")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
@@ -945,8 +950,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         var args = publisherApplications.Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/visiteringogstatus-{x.GetValueForDockerImage()}-eventreceiver:{VisiteringOgStatus.ImageVersion}",
+            //ImageName: $"visiteringogstatus-borgerkomm-eventreceiver:latest",
             NameSeedPrefix: "visiteringogstatus",
-            ConnectionStringConfigurationName: "ConnectionStrings__UserConnectionString",
+            ConnectionStringConfigurationName: "ConnectionStrings__VisiteringOgStatusUserConnectionString",
             DatabaseContext: VisiteringOgStatus.Database,
             InitializationAction: map[x]
         ));
@@ -1034,7 +1040,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/identityserver-db-crossdomaintest:11-RC", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/identityserver-db-crossdomaintest:2023.4.8", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -1071,15 +1077,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithNetwork(_network)
             .WithEnvironment("ConnectionString", IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .AddLogConfiguration("identityserverbackend")
-            .WithEnvironment("IdentityServerClientSettings__RedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signin-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
-            .WithEnvironment("IdentityServerClientSettings__PostLogoutRedirectUris", "https://taxonomyadmin-t12.star.localhost/bff/signout-callback-oidc") //TODO find ud af hvad dette er for os? Skal det overhovedet med?
-            .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
-            .WithEnvironment("AZURE_CLIENT_SECRET", ".lT8Q~OTWByg_kluhuoFm6l1cpaMyjAtcu6CYatc") //Will expire at some point
-            .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d75")
-            .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
+            .WithEnvironment("IssuerUri", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
             .WithEnvironment("UserAccessRestService__BaseUrl", AuthAccess.ToDockerHttpsWebServiceUserEndpoint(GetNameSeed(AuthAccess.BaseName())))
             .WithEnvironment("UserAccessRestService__GetAccessScopesPath", "/accessscopes/{subjectSerialNumber}/{organisationCode}/{organisationType}/{domainName}")
-            .WithEnvironment("Parameters__ActiveOrganisationParameterName", "activeOrganisation")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -1107,7 +1107,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/authaccess-db-thin:latest-stable-RC", databaseName, "AuthAccessEngineDb.mdf", "AuthAccessEngineDb_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/authaccess-db-thin:2023.4.20", databaseName, "AuthAccessEngineDb.mdf", "AuthAccessEngineDb_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -1123,11 +1123,18 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("ConnectionStrings__UserConnectionString", AuthAccess.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
+            .WithEnvironment("IdentityServer__Audience", "authaccessengine")
+            .WithEnvironment("IdentityServer__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
+            .WithEnvironment("IdentityServer__ValidIssuer", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
+            .WithEnvironment("STAR_UseNewIam", "true")
+            .WithEnvironment("AppSettings__JwtTokenValidationDisabled", "false")
             .AddLogConfiguration("authaccess")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => IdentityServer.WebApi)
             .DependsOnExpression(() => AuthAccess.Database)
             .Build();
 
@@ -1253,7 +1260,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         Increment(ref _webApiPortCounter);
 
         var apiGateway = new WebApiBuilder()
-            .WithImage("starplatform.azurecr.io/apigateway:0.0.3-RC.C34d1957")
+            .WithImage("starplatform.azurecr.io/apigateway:2023.4.10")
             .WithName(GetNameSeed("apigateway.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -1263,16 +1270,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("IdentityServerSettings__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
             .WithEnvironment("IdentityServerSettings__ValidIssuer", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
             .WithEnvironmentIfValueNotNull("YarpProxyAddressesSettings__TaxonomyBackend", Taxonomy.ToDockerHttpsEndpoint(GetNameSeed(Taxonomy.BaseName())))
-            .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
-            .WithEnvironment("AZURE_CLIENT_SECRET", ".lT8Q~OTWByg_kluhuoFm6l1cpaMyjAtcu6CYatc") //Will expire at some point
-            .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d75")
-            .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
 
             .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
             .WithEnvironment("FeatureManagement__DisableAllRevocationChecks", "true")
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithEnvironment("ProviderOptions__CertificateForwardingHeader", "X-Forwarded-Tls-Client-Cert")
-
+            .WithEnvironment("taxonomysecret", "FIG58wIi2zq2VD93")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -1633,24 +1636,18 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
                 await _databaseServer.Container.CopyFileAsync(destinationDataFilePath, sourceFileBytes);
             }
 
-            byte[]? addLoginScriptBytes = null;
+            string sql = item.GetCreateDatabaseScript(files[0], files[1]);
+            await _databaseServer.Container.ExecScriptAsync(sql, MsSqlBuilder.SaCredentials);
 
             try
             {
-                addLoginScriptBytes = await container.ReadFileAsync($"/app/AddLogins.sql");
+                byte[]? addLoginScriptBytes = await container.ReadFileAsync("/app/AddLogins.sql");
+                string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
+                await _databaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
             }
             catch (FileNotFoundException e)
             {
                 // TODO: We do need this file but not all have implemented it.
-            }
-
-            string sql = item.GetCreateDatabaseScript(files[0], files[1]);
-            await _databaseServer.Container.ExecScriptAsync(sql, MsSqlBuilder.SaCredentials);
-
-            if (addLoginScriptBytes != null)
-            {
-                string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
-                await _databaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
             }
 
             foreach (string user in item.Credentials.GetAllUserNames())
@@ -1661,6 +1658,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         });
 
         await Task.WhenAll(tasks);
+        await _databaseServer.Container.GetExtentedEventWrapper().StartExtentedEvents();
     }
 
     private static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);

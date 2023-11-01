@@ -9,11 +9,11 @@ namespace Star.CrossDomainTest.Tests
         {
             IContainerEnvironmentBuilder environment = GetEnvironment();
 
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment).InEksterneData(x => x.WithJobCenterInformation("Jobcenter København", 10100));
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
-                //await executor.InEksterneData().AsStar().Call(x => x.JobcenterOplysninger)
+                await executor.InEksterneData().AsStar().Call(x => x.Jobcenter.V1.GetJobcenterOplysninger(10100));
             }
         }
 

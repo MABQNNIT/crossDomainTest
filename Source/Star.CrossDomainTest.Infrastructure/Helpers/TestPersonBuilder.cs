@@ -1,5 +1,6 @@
 ﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CrossDomainTest;
+using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.CodeListEnums;
@@ -24,6 +25,7 @@ public class TestPersonBuilder
     private int? _maxAge = null;
     private readonly IJobSearchTestPersonCreator _jobSearchTestPersonCreator;
     private readonly IEksternKommunikationTestPersonCreator _eksternKommunikationTestPersonCreator;
+    private readonly IEksterneDataTestPersonCreator _eksterneDataTestPersonCreator;
     private readonly IBorgerkommunikationTestPersonCreator _borgerKommunikationTestPersonCreator;
     private readonly IVisiteringOgStatusTestPersonCreator _visiteringOgStatusTestPersonCreator;
     private readonly IKontaktforloebTestPersonCreator _kontaktforloebTestPersonCreator;
@@ -47,6 +49,10 @@ public class TestPersonBuilder
         _eksternKommunikationTestPersonCreator = containerEnvironmentBuilder?.EksternKommunikation?.Database is null
             ? NullBuilderFactory.Create<IEksternKommunikationTestPersonCreator>()
             : new EksternKommunikationTestPersonCreatorFactory().Create(containerEnvironmentBuilder.EksternKommunikation!.Database!.GetConnectionString(true, x => x.DeployCredentials));
+
+        _eksterneDataTestPersonCreator = containerEnvironmentBuilder?.EksterneData?.Database is null
+            ? NullBuilderFactory.Create<IEksterneDataTestPersonCreator>()
+            : new EksterneDataTestPersonCreatorFactory().Create(containerEnvironmentBuilder.EksterneData!.Database!.GetConnectionString(true, x => x.DeployCredentials));
 
         _borgerKommunikationTestPersonCreator = containerEnvironmentBuilder?.Borgerkommunikation?.Database is null
            ? NullBuilderFactory.Create<IBorgerkommunikationTestPersonCreator>()
@@ -144,6 +150,13 @@ public class TestPersonBuilder
         return this;
     }
 
+    [Description("I EksterneData")]
+    public TestPersonBuilder InEksterneData(Action<IEksterneDataTestPersonCreator> action)
+    {
+        action(_eksterneDataTestPersonCreator);
+        return this;
+    }
+
     [Description("I Borgerkommunikation")]
     public TestPersonBuilder InBorgerkommunikation(Action<IBorgerkommunikationTestPersonCreator> action)
     {
@@ -210,6 +223,7 @@ public class TestPersonBuilder
         _brokerServicesTestPersonCreator.WithJobCenter(jobCenter);
         _jobSearchTestPersonCreator.WithJobCenter(jobCenter);
         _eksternKommunikationTestPersonCreator.WithJobCenter(jobCenter);
+        _eksterneDataTestPersonCreator.WithJobCenter(jobCenter);
         _borgerKommunikationTestPersonCreator.WithJobCenter(jobCenter);
         _visiteringOgStatusTestPersonCreator.WithJobCenter(jobCenter);
         _kontaktforloebTestPersonCreator.WithJobCenter(jobCenter);
@@ -304,12 +318,13 @@ public class TestPersonBuilder
         ISecurityContext securityContext = new SecurityContextBuilder()
             .WithCallingAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
             .WithImpersonatedAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
-            .WithCaller("IntTest", "IntTest", null, RequestUserTypeCodeList.Caseworker)
+            .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
             .Build();
 
         IBuilderInput input = new BuilderInput(cpr);
         Task jobSearchTask = _jobSearchTestPersonCreator.Create(input, securityContext);
         Task eksternKommunikationTask = _eksternKommunikationTestPersonCreator.Create(input, securityContext);
+        Task eksterneDataTask = _eksterneDataTestPersonCreator.Create(input, securityContext);
         Task borgerKommunikationTask = _borgerKommunikationTestPersonCreator.Create(input, securityContext);
         Task visiteringOgStatusTask = _visiteringOgStatusTestPersonCreator.Create(input, securityContext);
         Task kontaktforloebTask = _kontaktforloebTestPersonCreator.Create(input, securityContext);
@@ -319,7 +334,7 @@ public class TestPersonBuilder
         Task ydelsesudstillingTask = _ydelsesudstillingTestPersonCreator.Create(input, securityContext);
         Task brokerServicesTask = _brokerServicesTestPersonCreator.Create(input, securityContext);
 
-        Task[] tasks = { jobSearchTask, eksternKommunikationTask, borgerKommunikationTask, visiteringOgStatusTask, kontaktforloebTask, borgerindsatsTask, virksomhedsIndsatsTask, matchTask, ydelsesudstillingTask, brokerServicesTask };
+        Task[] tasks = { jobSearchTask, eksternKommunikationTask, borgerKommunikationTask, visiteringOgStatusTask, kontaktforloebTask, borgerindsatsTask, eksterneDataTask, virksomhedsIndsatsTask, matchTask, ydelsesudstillingTask, brokerServicesTask };
 
         await Task.WhenAll(tasks);
 

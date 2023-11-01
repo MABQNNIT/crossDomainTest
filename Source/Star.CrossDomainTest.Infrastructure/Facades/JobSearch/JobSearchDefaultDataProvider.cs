@@ -11,7 +11,6 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
             Sidenummer = 1,
             ResultatPrSide = 3,
             GraenseForGrupper = 1,
-            CvSoegbarhedsstatusSamling = new Star.JobSearch.ClientApi.V1.CvSoege.CvSoegbarhedsstatusSamlingDto(new[] { CvAvailabilityTypeCodeList.TilgaengeligForSoegning })
         };
     }
 
@@ -35,7 +34,7 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
     }
     public CvV2Facade.CreateEducationRequestDtoWrapper GetDefaultDataForCreateEducationInCvV2Facade() => throw new NotImplementedException();
     public CvV3Facade.CreateEducationRequestDtoWrapper GetDefaultDataForCreateEducationInCvV3Facade() => throw new NotImplementedException();
-    public CvV2Facade.CreateEverydayLifeInfoRequestDtoWrapper GetDefaultDataForCreateEverydayLifeInfoInCvV2Facade() => throw new NotImplementedException();
+    public CvV2Facade.CreateEverydayLifeInfoRequestDtoWrapper GetDefaultDataForCreateEverydayLifeInfoInCvV2Facade() => new CvV2Facade.CreateEverydayLifeInfoRequestDtoWrapper { Description = "My everyday life" };
     public CvV3Facade.CreateEverydayLifeInfoRequestDtoWrapper GetDefaultDataForCreateEverydayLifeInfoInCvV3Facade() => throw new NotImplementedException();
     public CvV2Facade.CreateItExperienceRequestDtoWrapper GetDefaultDataForCreateItExperienceInCvV2Facade() => throw new NotImplementedException();
     public CvV3Facade.CreateItExperienceRequestDtoWrapper GetDefaultDataForCreateItExperienceInCvV3Facade() => throw new NotImplementedException();

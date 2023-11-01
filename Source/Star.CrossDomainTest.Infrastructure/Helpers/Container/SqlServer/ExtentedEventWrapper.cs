@@ -84,7 +84,7 @@ internal class ExtentedEventWrapper : IExtentedEventWrapper
                       """;
 
         List<ExtentedEventItem> items = new List<ExtentedEventItem>();
-        await _dbHelper.QueryAsync(async command =>
+        await _dbHelper.ExecuteSqlCommandAsync(async command =>
         {
             command.CommandText = sql;
             await using (SqlDataReader reader = await command.ExecuteReaderAsync())

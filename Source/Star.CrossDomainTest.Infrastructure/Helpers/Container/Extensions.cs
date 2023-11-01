@@ -1,4 +1,5 @@
-﻿using Star.Foundation.EventBroker.Shared.Configuration;
+﻿using Docker.DotNet.Models;
+using Star.Foundation.EventBroker.Shared.Configuration;
 using System.Linq.Expressions;
 using System.Runtime.CompilerServices;
 
@@ -133,7 +134,9 @@ public static class Extensions
             throw new ArgumentNullException("Cannot identify credentials", nameof(credentials));
         }
 
-        string server = isLocalhost ? $".,{db.Access.ExternalPort}" : $"{db.Access.ContainerName},1433";
-        return $"Server={server};Database={db.DatabaseName}; User Id={credentials.UserName}; Password={credentials.Password};Trusted_Connection=False;Pooling=true;TrustServerCertificate=true;Application Name={MsSqlBuilder.ApplicationName}";
+        string serverAndPort = isLocalhost ? $".,{db.Access.ExternalPort}" : $"{db.Access.ContainerName},1433";
+
+        var conString = ConnectionStringBuilder.BuildConnectionString(serverAndPort, db.DatabaseName, credentials);
+        return conString;
     }
 }

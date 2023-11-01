@@ -1,5 +1,4 @@
-﻿using Docker.DotNet.Models;
-using DotNet.Testcontainers.Networks;
+﻿using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
@@ -26,7 +25,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public MatchEnvironment Match { get; private set; } = new("latest-stable", null, null);
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; private set; } = new("latest-stable", null, null, null, null, null, null);
     public WebAppContainer? Lss { get; private set; }
-    public JobnetEnvironment? JobnetApp { get; } = new("NOT_IMPLEMENTED", null, null);
+    public JobnetEnvironment JobnetApp { get; private set; } = new("latest-stable-2024.2", null, null, null);
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("212", null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-2023.4", null, null);
     public IdentityServerEnvironment IdentityServer { get; private set; } = new("2023.4.8", null, null);
@@ -758,7 +757,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         _containers.Add(containerUi);
         TaxonomyAdmin = TaxonomyAdmin with
         {
-            Ui = containerUi
+            WebApp = containerUi
         };
 
         return this;
@@ -1151,32 +1150,30 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #region Jobnet
     public IContainerEnvironmentBuilderStep WithJobnet()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
-
-        const string databaseName = "umbracoDb";
+        var sqlServer = _containers.OfType<MsSqlContainer>().Single();
+        var port = sqlServer.GetMappedPublicPort(1433);
+        string conStr = ConnectionStringBuilder.BuildConnectionString($"{sqlServer.Name},{port}", "umbracoDb");
         
         int cmsPort = _webAppPortCounter;
         Increment(ref _webAppPortCounter);
-        var containerUi = new WebAppBuilder()
+        var containerCms = new WebAppBuilder()
             .WithImage($"starplatform.azurecr.io/borger-cms:{JobnetApp.ImageVersion}") //let's use the same image tag as the parent application
             .WithName(GetNameSeed("borger-cms.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("USE_SSL", true.ToString())
-            //.WithEnvironment("ConnectionStrings__umbracoDbDSN", JobnetApp.Database!.GetConnectionString(IsLocalHost))
-            //.WithEnvironment("ConnectionStrings__umbracoDbDSN_ProviderName", "")
+            .WithEnvironment("ConnectionStrings__umbracoDbDSN", conStr)
+            .WithEnvironment("ConnectionStrings__umbracoDbDSN_ProviderName", "Microsoft.Data.SqlClient")
             .WithPortBinding(cmsPort, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .DependsOnExpression(() => _initContainer)
-            .DependsOn()
-            //.DependsOnExpression(() => VisiteringOgStatus.Database)
             .Build();
 
-        _containers.Add(containerUi);
+        _containers.Add(containerCms);
         JobnetApp = JobnetApp with
         {
-            Cms = new CmsEnvironment()
+            Cms = new CmsEnvironment(containerCms, sqlServer)
         };
 
         //int apiPort = _webApiPortCounter;

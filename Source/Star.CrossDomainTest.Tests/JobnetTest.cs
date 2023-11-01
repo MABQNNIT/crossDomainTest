@@ -12,16 +12,18 @@ public class JobnetTest
     [Ignore("WIP")]
     public async Task TestJobnet()
     {
-        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create().Build();
+        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
+            .WithJobnet()
+            .Build();
 
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            JobnetTestContext context = await executor.CreateJobnetContext();
-            HomePage homePage = await context.GotoHomePage();
-            await homePage.AcceptCookies();
-            FindJobPage findJobPage = await homePage.FindYourNewJobSearch("elektriker");
+            //JobnetTestContext context = await executor.CreateJobnetContext();
+            //HomePage homePage = await context.GotoHomePage();
+            //await homePage.AcceptCookies();
+            //FindJobPage findJobPage = await homePage.FindYourNewJobSearch("elektriker");
         }
     }
 }

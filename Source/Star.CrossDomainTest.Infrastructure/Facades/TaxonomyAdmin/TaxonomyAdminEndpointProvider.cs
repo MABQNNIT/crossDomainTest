@@ -9,5 +9,5 @@ public class TaxonomyAdminEndpointProvider : ITaxonomyAdminEndpointProvider
         _containerEnvironmentBuilder = containerEnvironmentBuilder;
     }
 
-    public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.TaxonomyAdmin.Ui!.GetMappedPublicPort(443)}";
+    public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.TaxonomyAdmin.WebApp!.GetMappedPublicPort(443)}";
 }

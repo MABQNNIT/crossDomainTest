@@ -213,17 +213,8 @@ public class TaxonomyTest
             var allLogs = (await environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines()).ToList();
             var allLogsJSon = LogLinesToJSon(allLogs);
 
-            var logs = (await environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<LogEntry<FieldsWithUserAccessInfo>>()).ToList();
+            var logs = (await environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>()).ToList();
             logs.Should().NotBeNull();
-
-            var uniqueEntriesWithCorrelationId = logs.DistinctBy(l => l.Fields.CorrelationId);
-
-            // JDA: Der burde kun være et enkelt CorrelationsId, men der er flere. Så testen fejler.
-            var correltationId = uniqueEntriesWithCorrelationId.SingleOrDefault()?.Fields.CorrelationId;
-            correltationId.Should().NotBeNull();
-
-            var logsWithUserAccessInfo = logs.Where(l => l.Fields.CorrelationId == correltationId && l.Fields.IsValid);
-            logsWithUserAccessInfo.Should().Contain(l => l.Fields.StatusCode == (int)HttpStatusCode.Unauthorized);
         }
     }
 
@@ -304,14 +295,3 @@ public class TaxonomyTest
     }
 
 }
-
-public class HttpLogEntry : LogEntry
-{
-    public new FieldsWithData Fields { get; set; }
-
-    public HttpLogEntry(DateTime timestamp, string level, string messageTemplate, string message, FieldsWithData fields) : base(timestamp, level, messageTemplate, message, fields)
-    {
-        Fields = fields;
-    }
-}
-

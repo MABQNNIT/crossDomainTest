@@ -63,7 +63,6 @@ public class TaxonomyTest
     }
 
     [Test]
-    //[Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
     public async Task Taxonomy_AuthAccess_should_log_HttpRequest()
     {
         var environment = CreateTaxonomyEnvironment();
@@ -104,13 +103,8 @@ public class TaxonomyTest
         }
     }
 
-    private static string ToIndenIdentityServertedJSon<TEntity>(TEntity infoLogs)
-    {
-        return JsonSerializer.Serialize(infoLogs, new JsonSerializerOptions { WriteIndented = true });
-    }
 
     [Test]
-    //[Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
     public async Task Taxonomy_IdentityServer_should_log_HttpRequest()
     {
         var environment = CreateTaxonomyEnvironment();
@@ -174,24 +168,21 @@ public class TaxonomyTest
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
 
+            var taxonomyLogs = (await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>()).ToList();
+            taxonomyLogs.Should().NotBeNull();
 
-            var httpLogs = (await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<LogEntry<FieldsWithData>>()).ToList();
-            httpLogs.Should().NotBeNull();
+            // TODO: JDA: use LogLevel filter in the ReadLogLines above, instead, when it is fixed.
+            var infoLogs = taxonomyLogs.Where(log => log.LogLevel == "Information").ToList();
 
-            var webRequests = httpLogs.Where(l => l.Fields.Data != null).ToList();
-            webRequests.Should().NotBeNull();
+            var requestLog = infoLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
+            requestLog.Should().NotBeNull();
+            requestLog.Url.Path.Should().Be("/v2/EscoStar/occupations");
 
-            var webRequestStart = webRequests.SingleOrDefault(d => d.Fields.Data!.ProcessTypeName == "WebRequestStart");
-            webRequestStart.Should().NotBeNull();
-
-            webRequestStart!.Fields.RequestPath
-                .Should()
-                .Be("/v2/EscoStar/occupations");
-
-            var webRequestEnd = webRequests.SingleOrDefault(d => d.Fields.Data!.ProcessTypeName == "WebRequestEnd");
-
-            // TODO: JDA: vi skal assert på korrekt response.
-            webRequestEnd.Should().NotBeNull();
+            var responseLog = infoLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog");
+            responseLog.Should().NotBeNull();
+            responseLog.Url.Path.Should().Be("/v2/EscoStar/occupations");
+            responseLog.Http.RequestId.Should().Be(requestLog.Http.RequestId);
+            responseLog.Labels.CorrelationId.Should().Be(requestLog.Labels.CorrelationId);
         }
     }
 
@@ -306,6 +297,12 @@ public class TaxonomyTest
             .WithJobSearchEventReceiver()
             .Build();
     }
+    
+    private static string ToIndenIdentityServertedJSon<TEntity>(TEntity infoLogs)
+    {
+        return JsonSerializer.Serialize(infoLogs, new JsonSerializerOptions { WriteIndented = true });
+    }
+
 }
 
 public class HttpLogEntry : LogEntry

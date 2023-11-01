@@ -281,14 +281,14 @@ public class TestExecutor : IAsyncDisposable
 
     public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext()
     {
-        if (Environment.TaxonomyAdmin?.Ui is null)
+        if (Environment.TaxonomyAdmin?.WebApp is null)
         {
             throw new InvalidOperationException($"{nameof(Environment.TaxonomyAdmin)} is not added to {nameof(ContainerEnvironmentBuilder)}");
         }
 
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
-        return new(new(this, page, new Uri(Environment.TaxonomyAdmin!.Ui!.ToDockerExternalHttpsEndpoint())));
+        return new(new(this, page, new Uri(Environment.TaxonomyAdmin.WebApp!.ToDockerExternalHttpsEndpoint())));
     }
 
     public async Task<JobnetTestContext> CreateJobnetContext()

@@ -1161,7 +1161,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     {
         AddBorgerCms();
         AddJobnetBff();
+        AddJobnetUi();
+        return this;
+    }
 
+    private void AddJobnetUi()
+    {
         int appPort = _webAppPortCounter;
         Increment(ref _webAppPortCounter);
         var containerUi = new WebAppBuilder()
@@ -1187,8 +1192,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         {
             WebApp = containerUi
         };
-
-        return this;
     }
 
     private void AddJobnetBff()
@@ -1232,8 +1235,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         int cmsPort = _webAppPortCounter;
         Increment(ref _webAppPortCounter);
         var containerCms = new WebAppBuilder()
-            .WithImage(
-                $"starplatform.azurecr.io/borger-cms:{JobnetApp.ImageVersion}") //let's use the same image tag as jobnet even though borger-cms and jobnet are not in the same repository
+            .WithImage($"starplatform.azurecr.io/borger-cms:{JobnetApp.ImageVersion}") //let's use the same image tag as jobnet even though borger-cms and jobnet are not in the same repository
             .WithName(GetNameSeed("borger-cms.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -1249,9 +1251,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         _containers.Add(containerCms);
         JobnetApp = JobnetApp with
         {
-            Cms = new CmsEnvironment(containerCms,
-                _containers.OfType<MsSqlContainer>()
-                    .Single()) //this odd construction is caused by Umbraco which has a different setup than other STAR components
+            Cms = new CmsEnvironment(containerCms, _containers.OfType<MsSqlContainer>().Single()) //this odd construction is caused by Umbraco which has a different setup than other STAR components
         };
     }
 

@@ -1,32 +1,38 @@
-﻿using Microsoft.Playwright;
+﻿using Microsoft.Extensions.DependencyInjection;
 
 namespace Star.CrossDomainTest.Infrastructure.UiTest;
 
 public abstract class PageObjectBase<T> where T : PageObjectBase<T>
 {
-    private readonly IContainerEnvironmentBuilder _environment;
-    private readonly IEventMonitor _eventMonitor;
-
     protected UiTestArguments Arguments { get; }
 
-    //TODO: Fjern denne når tiden er inde
     protected PageObjectBase(UiTestArguments arguments)
     {
         Arguments = arguments;
     }
 
-    protected PageObjectBase(UiTestArguments arguments, IContainerEnvironmentBuilder environment, IEventMonitor eventMonitor)
+    protected async Task<TPage> Execute<TPage>(Func<UiTestArguments, Task<TPage>> pageAction, bool waitForEventsToComplete = true) where TPage : PageObjectBase<TPage>
     {
-        Arguments = arguments;
-        _environment = environment;
-        _eventMonitor = eventMonitor;
+        IEventMonitor eventMonitor = Arguments.TestExecutor.ServiceProvider.GetRequiredService<IEventMonitor>();
+        IEventMonitorScope scope = await eventMonitor.StartScope(Arguments.TestExecutor.Environment);
+        TPage page = await pageAction(Arguments);
+        if (waitForEventsToComplete)
+        {
+            await scope.WaitForAllEventsToComplete();
+        }
+
+        return page;
     }
 
-    protected async Task PerformUiAction(Func<IPage, Task> pageAction)
+    protected async Task Execute(Func<UiTestArguments, Task> pageAction, bool waitForEventsToComplete = true)
     {
-        var scope = await _eventMonitor.StartScope(_environment);
-        await pageAction(Arguments.Page);
-        await scope.WaitForAllEventsToComplete();
+        IEventMonitor eventMonitor = Arguments.TestExecutor.ServiceProvider.GetRequiredService<IEventMonitor>();
+        IEventMonitorScope scope = await eventMonitor.StartScope(Arguments.TestExecutor.Environment);
+        await pageAction(Arguments);
+        if (waitForEventsToComplete)
+        {
+            await scope.WaitForAllEventsToComplete();
+        }
     }
 
     protected abstract string ExpectedTitleFragment { get; }
@@ -34,10 +40,5 @@ public abstract class PageObjectBase<T> where T : PageObjectBase<T>
     public virtual async Task Goto()
     {
         await Arguments.Page.GotoAsync(Arguments.BaseUri.ToString());
-        //var title = await Arguments.Page.TitleAsync();
-        //if (!title.Contains(ExpectedTitleFragment))
-        //{
-        //    throw new Exception($"Expected title fragment '{ExpectedTitleFragment}' not found on current page. Actual: '{title}'");
-        //}
     }
 }

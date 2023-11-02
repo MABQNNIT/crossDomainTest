@@ -28,8 +28,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     public JobnetEnvironment JobnetApp { get; private set; } = new("latest-stable-2024.2", null, null, null);
     public TaxonomyEnvironment Taxonomy { get; private set; } = new("212", null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-2023.4", null, null);
-    public IdentityServerEnvironment IdentityServer { get; private set; } = new("2023.4.8", null, null);
-    public AuthAccessEnvironment AuthAccess { get; private set; } = new("2023.4.20", null, null);
+    public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable-2023.4", null, null);
+    public AuthAccessEnvironment AuthAccess { get; private set; } = new("latest-stable-2023.4", null, null);
     public WebApiContainer? ApiGateway { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
     public DatabaseContext? ProfileDataDb { get; private set; }
@@ -174,7 +174,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .DependsOnExpression(() => RabbitMqContainer)
             .DependsOnExpression(() => ProfileDataDb)
             .WithImage($"starplatform.azurecr.io/borgerindsats-webapi:{Borgerindsats.ImageVersion}")
-            .WithName(GetNameSeed("borgerindsats-webapi.star.localhost"))
+            .WithName(GetNameSeed("borgerindsats-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("borgerindsats")
@@ -245,7 +245,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/borgerkommunikation-webapi:{Borgerkommunikation.ImageVersion}")
             //.WithImage($"borgerkommunikation-webapi:latest") //til test lokalt
-            .WithName(GetNameSeed("borgerkommunikation-webapi.star.localhost"))
+            .WithName(GetNameSeed("borgerkommunikation-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("borgerkommunikation")
@@ -320,7 +320,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{JobSearch.ImageVersion}")
             //.WithImage($"jobsearch-webapi:latest")
-            .WithName(GetNameSeed("jobsearch-webapi.star.localhost"))
+            .WithName(GetNameSeed("jobsearch-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("jobsearch")
@@ -398,7 +398,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Increment(ref _webApiPortCounter);
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/eksternkommunikation-webapi:{EksternKommunikation.ImageVersion}")
-            .WithName(GetNameSeed("eksternkommunikation-webapi.star.localhost"))
+            .WithName(GetNameSeed("eksternkommunikation-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("eksternkommunikation")
@@ -425,7 +425,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     {
         var container = new ContainerBuilder()
             .WithImage($"starplatform.azurecr.io/eksternkommunikation-queued-message-dispatch-service:{EksternKommunikation.ImageVersion}")
-            .WithName(GetNameSeed("eksternkommunikation-queued-message-dispatch-service.star.localhost"))
+            .WithName(GetNameSeed("eksternkommunikation-queued-message-dispatch-service"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("AppSettings__CallerIdentifier", "CVR:55568510-FID:9200000000964")
@@ -508,7 +508,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/eksternedata-webapi:{EksterneData.ImageVersion}")
             //.WithImage($"eksternedata-webapi:latest") //til test lokalt
-            .WithName(GetNameSeed("eksternedata-webapi.star.localhost"))
+            .WithName(GetNameSeed("eksternedata-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
@@ -537,7 +537,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         BuildBatchJobContainerDelegate func = (batchJobName, correlationId) =>
         new ContainerBuilder()
             .WithImage($"starplatform.azurecr.io/eksternedata-eventpublisher:{EksterneData.ImageVersion}")
-            .WithName(GetNameSeed($"eksternedata-batchjobs-{batchJobName.ToLower()}.star.localhost"))
+            .WithName(GetNameSeed($"eksternedata-batchjobs-{batchJobName.ToLower()}"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
@@ -599,7 +599,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/kontaktforloeb-webapi:{Kontaktforloeb.ImageVersion}")
-            .WithName(GetNameSeed("kontaktforloeb-webapi.star.localhost"))
+            .WithName(GetNameSeed("kontaktforloeb-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("kontaktforloeb")
@@ -668,7 +668,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/match-webapi:{Match.ImageVersion}")
-            .WithName(GetNameSeed("match-webapi.star.localhost"))
+            .WithName(GetNameSeed("match-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("match")
@@ -707,7 +707,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .DependsOnExpression(() => Taxonomy.WebApi)
             .DependsOnExpression(() => ApiGateway)
             .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui-bff:{TaxonomyAdmin.ImageVersion}")
-            .WithName(GetNameSeed("taxonomyadminbff.star.localhost"))
+            .WithName(GetNameSeed("taxonomyadminbff"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("taxonomyadminbff")
@@ -744,7 +744,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Increment(ref _webAppPortCounter);
         var containerUi = new WebAppBuilder()
             .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui:{TaxonomyAdmin.ImageVersion}")
-            .WithName(GetNameSeed("taxonomyadmin.star.localhost"))
+            .WithName(GetNameSeed("taxonomyadmin"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("NODE_EXTRA_CA_CERTS", "/etc/ssl/certs/local-ca.crt")
@@ -791,7 +791,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/taxonomy:{Taxonomy.ImageVersion}")
-            .WithName(GetNameSeed("taxonomybackend.star.localhost"))
+            .WithName(GetNameSeed("taxonomybackend"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             //.AddEventBrokerConfiguration(GetNameSeed)
@@ -847,7 +847,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/virksomhedsindsats-webapi:{VirksomhedsIndsats.ImageVersion}")
-            .WithName(GetNameSeed("virksomhedsindsats-webapi.star.localhost"))
+            .WithName(GetNameSeed("virksomhedsindsats-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("virksomhedsindsats")
@@ -921,7 +921,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/visiteringogstatus-webapi:{VisiteringOgStatus.ImageVersion}")
-            .WithName(GetNameSeed("visiteringogstatus-webapi.star.localhost"))
+            .WithName(GetNameSeed("visiteringogstatus-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("visiteringogstatus")
@@ -991,7 +991,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
         var container = new WebApiBuilder()
             .WithImage($"starplatform.azurecr.io/ydelsesudstilling-webapi:{Ydelsesudstilling.ImageVersion}")
-            .WithName(GetNameSeed("ydelsesudstilling-webapi.star.localhost"))
+            .WithName(GetNameSeed("ydelsesudstilling-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("ydelsesudstilling")
@@ -1049,7 +1049,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/identityserver-db-crossdomaintest:2023.4.8", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/identityserver-db-crossdomaintest:{IdentityServer.ImageVersion}", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
+
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -1116,7 +1117,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/authaccess-db-thin:2023.4.20", databaseName, "AuthAccessEngineDb.mdf", "AuthAccessEngineDb_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/authaccess-db-thin:{AuthAccess.ImageVersion}", databaseName, "AuthAccessEngineDb.mdf", "AuthAccessEngineDb_log.ldf", credentialSet);
+
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -1172,7 +1174,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Increment(ref _webAppPortCounter);
         var containerUi = new WebAppBuilder()
             .WithImage($"starplatform.azurecr.io/jobnet-ui:{JobnetApp.ImageVersion}")
-            .WithName(GetNameSeed("jobnet-ui.star.localhost"))
+            .WithName(GetNameSeed("jobnet-ui"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             //.WithEnvironment("NODE_EXTRA_CA_CERTS", "/etc/ssl/certs/local-ca.crt")
@@ -1207,7 +1209,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .DependsOnExpression(() => JobnetApp.Cms.Database)
             //.DependsOnExpression(() => ApiGateway)
             .WithImage($"starplatform.azurecr.io/jobnet-bff:{JobnetApp.ImageVersion}")
-            .WithName(GetNameSeed("jobnet-bff.star.localhost"))
+            .WithName(GetNameSeed("jobnet-bff"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("jobnet-bff")
@@ -1238,7 +1240,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Increment(ref _webAppPortCounter);
         var containerCms = new WebAppBuilder()
             .WithImage($"starplatform.azurecr.io/borger-cms:{JobnetApp.ImageVersion}") //let's use the same image tag as jobnet even though borger-cms and jobnet are not in the same repository
-            .WithName(GetNameSeed("borger-cms.star.localhost"))
+            .WithName(GetNameSeed("borger-cms"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("borger-cms")
@@ -1267,7 +1269,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
         var apiGateway = new WebApiBuilder()
             .WithImage("starplatform.azurecr.io/apigateway:2023.4.10")
-            .WithName(GetNameSeed("apigateway.star.localhost"))
+            .WithName(GetNameSeed("apigateway"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("apigateway")
@@ -1303,7 +1305,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Increment(ref _rabbitMqGuiPortCounter);
 
         RabbitMqContainer = new ContainerBuilder()
-            .WithName(GetNameSeed("myrabbitMq.star.localhost"))
+            .WithName(GetNameSeed("myrabbitMq"))
             .WithNetwork(_network)
             .WithImage("starplatform.azurecr.io/rabbitmq:management")
             .WithPortBinding(portManagementUi, 15672)
@@ -1322,9 +1324,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Increment(ref _webApiPortCounter);
         var container = new WebAppBuilder()
             .WithImage("starplatform.azurecr.io/lss-webapp:latest-stable")
-            //.WithImage("lss-webapp:latest")
             .AddLogConfiguration("lss")
-            .WithName(GetNameSeed("lss-webapp.star.localhost"))
+            .WithName(GetNameSeed("lss-webapp"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("IgnoreClientCertificate", "true")
@@ -1334,18 +1335,17 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithEnvironment("LssFunctionCertificateSubjectName", Constants.LSSClientCertInfo.SubjectName)
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Path", Constants.LocalPfxPath)
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", Constants.LocalPfxPassword)
-            //.WithEnvironment("AppSettings__SamlHost", "amportalt13.startest.dk")
             .WithEnvironment("AppSettings__SamlTarget", "LssDocker")
             .WithEnvironment("AppSettings__WcfServiceAddress", Dfdg!.ToDockerHttpsEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__JobSearch.BaseUrl", JobSearch.WebApi!.ToDockerHttpsEndpoint())
-            .WithEnvironment("AppSettings__Ydelsesudstilling.BaseUrl", "http://" + Dfdg!.ToDockerHttpEndpoint(includeProtocol: false))
+            .WithEnvironment("AppSettings__Ydelsesudstilling.BaseUrl", "https://" + GetNameSeed("ydelsesudstilling-webapi"))
             .WithEnvironment("AppSettings__Taxonomy.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
-            .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "https://" + GetNameSeed("kontaktforloeb-webapi.star.localhost"))
-            .WithEnvironment("AppSettings__Borgerkommunikation.BaseUrl", "https://" + GetNameSeed("borgerkommunikation-webapi.star.localhost"))
-            .WithEnvironment("AppSettings__Virksomhedsindsats.BaseUrl", "https://" + GetNameSeed("virksomhedsindsats-webapi.star.localhost"))
-            .WithEnvironment("AppSettings__VisiteringOgStatus.BaseUrl", "https://" + GetNameSeed("visiteringogstatus-webapi.star.localhost"))
-            .WithEnvironment("AppSettings__Borgerindsats.BaseUrl", "https://" + GetNameSeed("borgerindsats-webapi.star.localhost"))
-            .WithEnvironment("AppSettings__EksterneData.BaseUrl", "https://" + GetNameSeed("eksternedata-webapi.star.localhost"))
+            .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "https://" + GetNameSeed("kontaktforloeb-webapi"))
+            .WithEnvironment("AppSettings__Borgerkommunikation.BaseUrl", "https://" + GetNameSeed("borgerkommunikation-webapi"))
+            .WithEnvironment("AppSettings__Virksomhedsindsats.BaseUrl", "https://" + GetNameSeed("virksomhedsindsats-webapi"))
+            .WithEnvironment("AppSettings__VisiteringOgStatus.BaseUrl", "https://" + GetNameSeed("visiteringogstatus-webapi"))
+            .WithEnvironment("AppSettings__Borgerindsats.BaseUrl", "https://" + GetNameSeed("borgerindsats-webapi"))
+            .WithEnvironment("AppSettings__EksterneData.BaseUrl", "https://" + GetNameSeed("eksternedata-webapi"))
             .WithEnvironment("AppSettings__ExternalSystemUrl.JobnetGodkendelsesModul", JobnetData!.ToDockerHttpsEndpoint(includeProtocol: false))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
@@ -1358,7 +1358,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .DependsOnExpression(() => Kontaktforloeb.WebApi)
             .DependsOnExpression(() => Borgerkommunikation.WebApi)
             .DependsOnExpression(() => VirksomhedsIndsats.WebApi)
-            .DependsOnExpression(() => EksterneData.WebApi) //TODO: wait for this to be included correctly in crossdomaintest (NOT "Legacy")
+            .DependsOnExpression(() => EksterneData.WebApi) 
             .DependsOnExpression(() => Borgerindsats.WebApi)
             .DependsOnExpression(() => _initContainer)
             .Build();
@@ -1473,7 +1473,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
             EventReceiverContainer container = new EventReceiverContainerBuilder()
                 .WithImage(arg.ImageName)
-                .WithName(GetNameSeed($"{arg.NameSeedPrefix}-{arg.Name}-eventreceiver.star.localhost"))
+                .WithName(GetNameSeed($"{arg.NameSeedPrefix}-{arg.Name}-eventreceiver"))
                 .WithCleanUp(DoCleanUp)
                 .AddLogConfiguration(arg.NameSeedPrefix + "-eventreceiver")
                 .WithNetwork(_network)

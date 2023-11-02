@@ -2,12 +2,12 @@
 
 public class TaxonomyAdminEndpointProvider : ITaxonomyAdminEndpointProvider
 {
-    private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
+    private readonly IContainerEnvironment _environment;
 
-    public TaxonomyAdminEndpointProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+    public TaxonomyAdminEndpointProvider(IContainerEnvironment environment)
     {
-        _containerEnvironmentBuilder = containerEnvironmentBuilder;
+        _environment = environment;
     }
 
-    public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.TaxonomyAdmin.Ui!.GetMappedPublicPort(443)}";
+    public string GetEndpoint() => $"https://localhost:{_environment!.TaxonomyAdmin.Ui!.GetMappedPublicPort(443)}";
 }

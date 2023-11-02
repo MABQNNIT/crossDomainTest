@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers;
 internal class BatchJobCompletedResult : IBatchJobResult
 {
     private readonly IEventMonitor _eventMonitor;
-    private readonly IContainerEnvironmentBuilder _environment;
+    private readonly IContainerEnvironment _environment;
     private readonly string _stdOut;
 
     public BatchJobCompletedResult(ReturnCode returnCode, Guid correlationId)

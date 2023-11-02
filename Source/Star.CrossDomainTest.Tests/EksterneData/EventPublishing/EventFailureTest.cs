@@ -9,7 +9,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         [Test]
         public async Task FailedEventTest()
         {
-            IContainerEnvironmentBuilder environment = CreateEnvironment();
+            IContainerEnvironment environment = CreateEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.Create(environment);
 
@@ -26,7 +26,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             }
         }
 
-        private static IContainerEnvironmentBuilder CreateEnvironment()
+        private static IContainerEnvironment CreateEnvironment()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()
@@ -34,6 +34,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithRabbitMq()
                 .WithBorgerkommunikationDb()
                 .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
+                .WithEksterneDataEventPublisher()
                 .Build();
         }
     }

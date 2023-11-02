@@ -9,12 +9,12 @@ internal class EventMonitor : EventMonitorBase, IEventMonitor
         _eventWaiter = eventWaiter;
     }
 
-    public Task<IEventMonitorScope> StartScope(IContainerEnvironmentBuilder environment)
+    public Task<IEventMonitorScope> StartScope(IContainerEnvironment environment)
     {
         return EventMonitorScope.Start(_eventWaiter, environment);
     }
 
-    public async Task WaitForAllEventsToComplete(string logOutput, IContainerEnvironmentBuilder environment, Guid correlationId)
+    public async Task WaitForAllEventsToComplete(string logOutput, IContainerEnvironment environment, Guid correlationId)
     {
         IEnumerable<PublishedEvent> publishedEvents = ExtractPublishedEvents(logOutput, correlationId).ToList();
 

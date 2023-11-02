@@ -5,7 +5,7 @@
         [Test]
         public async Task MatchSimpleTest()
         {
-            IContainerEnvironmentBuilder environment = GetEnvironment();
+            IContainerEnvironment environment = GetEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
 
@@ -15,7 +15,7 @@
             }
         }
 
-        private static IContainerEnvironmentBuilder GetEnvironment()
+        private static IContainerEnvironment GetEnvironment()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()

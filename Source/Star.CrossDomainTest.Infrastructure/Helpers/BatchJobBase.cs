@@ -15,13 +15,13 @@ public abstract class BatchJobBase : IBatchJob
 
     public Guid CorrelationId { get; } = Guid.NewGuid();
 
-    protected abstract IContainer GetContainer(IContainerEnvironmentBuilder environment, Guid correlationId);
+    protected abstract IContainer BuildContainer(IContainerEnvironment environment, Guid correlationId);
 
-    public async Task<BatchJobExecutionResult> Execute(IContainerEnvironmentBuilder environment)
+    public async Task<BatchJobExecutionResult> Execute(IContainerEnvironment environment)
     {
         _correlationIdCollector.AddCorrelationId(CorrelationId);
 
-        await using (IContainer container = GetContainer(environment, CorrelationId))
+        await using (IContainer container = BuildContainer(environment, CorrelationId))
         {
             ReturnCode returnCode = await ExecuteBatchJob(container);
             (string Stdout, string Stderr) logs = await container.GetLogsAsync();

@@ -2,12 +2,12 @@
 {
     public class EksternKommunikationEndpointProvider : IEksternKommunikationEndpointProvider
     {
-        private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
+        private readonly IContainerEnvironment _environment;
 
-        public EksternKommunikationEndpointProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+        public EksternKommunikationEndpointProvider(IContainerEnvironment environment)
         {
-            _containerEnvironmentBuilder = containerEnvironmentBuilder;
+            _environment = environment;
         }
-        public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.EksternKommunikation!.WebApi!.GetMappedPublicPort(443)}/";
+        public string GetEndpoint() => $"https://localhost:{_environment!.EksternKommunikation!.WebApi!.GetMappedPublicPort(443)}/";
     }
 }

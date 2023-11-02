@@ -13,7 +13,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         // [TestCaseNumber(69645)]
         public async Task PublishBorgerstamdataOpdateretEvent_WithMunicipalityChange_ExpectSeveralEffects(bool newJobcenterHasPulledCitizen)
         {
-            IContainerEnvironmentBuilder environment = CreateEnvironment();
+            IContainerEnvironment environment = CreateEnvironment();
 
             Guid indkaldelseIdentifier = Guid.NewGuid();
             DateTime moedeStart = DateTime.Now.AddDays(10);
@@ -91,7 +91,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             }
         }
 
-        private static IContainerEnvironmentBuilder CreateEnvironment()
+        private static IContainerEnvironment CreateEnvironment()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()
@@ -103,6 +103,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithKontaktforloebWebApi()
                 .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
                 .WithKontaktforloebEventReceiver(StarApplication.Borgerkommunikation)
+                .WithEksterneDataEventPublisher()
                 .Build();
         }
     }

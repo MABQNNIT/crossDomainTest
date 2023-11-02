@@ -9,7 +9,7 @@ internal class EventMonitorBase
         _eventWaiter = eventWaiter;
     }
 
-    protected async Task WaitForAllEventsToComplete(PublishedEvent publishedEvent, IContainerEnvironmentBuilder environment)
+    protected async Task WaitForAllEventsToComplete(PublishedEvent publishedEvent, IContainerEnvironment environment)
     {
         IEnumerable<IContainer> listeningContainers = await ResolveListeningContainers(environment, publishedEvent);
         foreach (var listeningContainer in listeningContainers)
@@ -18,7 +18,7 @@ internal class EventMonitorBase
         }
     }
 
-    protected async Task WaitForPublishedEvent(IContainer container, IContainerEnvironmentBuilder environment, PublishedEvent publishedEvent)
+    protected async Task WaitForPublishedEvent(IContainer container, IContainerEnvironment environment, PublishedEvent publishedEvent)
     {
         EventConsumedResult handle = await _eventWaiter.WaitForConsumedEventOfType(container, publishedEvent, 20000);
 
@@ -32,9 +32,9 @@ internal class EventMonitorBase
         }
     }
 
-    protected async Task<IEnumerable<IContainer>> ResolveListeningContainers(IContainerEnvironmentBuilder environment, PublishedEvent @event)
+    protected async Task<IEnumerable<IContainer>> ResolveListeningContainers(IContainerEnvironment environment, PublishedEvent @event)
     {
-        IEnumerable<EventReceiverContainer> eventReceivers = environment.GetEnvironments()
+        IEnumerable<EventReceiverContainer> eventReceivers = environment.GetBusinessDomains()
             .SelectMany(x => x.GetEventReceiverContainers())
             .Where(x => x is not null)
             .ToList()!;

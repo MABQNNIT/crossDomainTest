@@ -8,12 +8,12 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
 {
     public class BuilderInvoker
     {
-        public async Task<TestPerson> Invoke(IEnumerable<MethodCall> methodsCalls, IContainerEnvironmentBuilder environment)
+        public async Task<TestPerson> Invoke(IEnumerable<MethodCall> methodsCalls, IContainerEnvironment environment)
         {
             return await InvokeBuilder(methodsCalls.ToArray(), environment);
         }
 
-        private async Task<TestPerson> InvokeBuilder(IEnumerable<MethodCall> methodCalls, IContainerEnvironmentBuilder environment)
+        private async Task<TestPerson> InvokeBuilder(IEnumerable<MethodCall> methodCalls, IContainerEnvironment environment)
         {
             TestPersonBuilder builder = TestPersonBuilder.Create(environment);
             foreach (MethodCall methodCall in methodCalls)

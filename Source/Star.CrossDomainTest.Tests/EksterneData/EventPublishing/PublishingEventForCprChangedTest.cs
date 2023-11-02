@@ -8,7 +8,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         [Test] //Not running because of DS-13378
         public async Task PublishBorgerstamdataOpdateretEvent_WithCprChange_ExpectAccessToPersonsCvWithNewCpr()
         {
-            IContainerEnvironmentBuilder environment = CreateEnvironment();
+            IContainerEnvironment environment = CreateEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.Create(environment)
                 .WithPersonName()
@@ -35,7 +35,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             }
         }
 
-        private static IContainerEnvironmentBuilder CreateEnvironment()
+        private static IContainerEnvironment CreateEnvironment()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()
@@ -46,6 +46,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithBorgerkommunikationDb()
                 .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
                 .WithJobSearchEventReceiver(StarApplication.Borgerkommunikation)
+                .WithEksterneDataEventPublisher()
                 .Build();
         }
     }

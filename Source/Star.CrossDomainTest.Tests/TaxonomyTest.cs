@@ -13,7 +13,7 @@ public class TaxonomyTest
     [Test, Ignore("Waiting for a startup bug in auth access engine to be fixed")]
     public async Task CallTaxonomyAdmin()
     {
-        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironment environment = ContainerEnvironmentBuilderFactory.Create()
             .WithIdentityServerDb().WithIdentityServer()
             .WithAuthAccessDb().WithAuthAccess()
             .WithApiGateway()
@@ -33,7 +33,7 @@ public class TaxonomyTest
     [Ignore("Denne test er afventer at Taxonomy kommer ind i rammeværket - herefter bør den navngives korrekt")]
     public async Task TaxonomyAdvanced()
     {
-        IContainerEnvironmentBuilder environment = CreateEnvironment();
+        IContainerEnvironment environment = CreateEnvironment();
 
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
@@ -223,9 +223,9 @@ public class TaxonomyTest
         return $$"""{ "logs": [ {{string.Join(Environment.NewLine, logLines)}} ] }""";
     }
 
-    private static IContainerEnvironmentBuilder CreateTaxonomyEnvironment()
+    private static IContainerEnvironment CreateTaxonomyEnvironment()
     {
-        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironment environment = ContainerEnvironmentBuilderFactory.Create()
             .WithTaxonomyDb()
             .WithIdentityServerDb()
             .WithAuthAccessDb()
@@ -241,7 +241,7 @@ public class TaxonomyTest
     }
 
 
-    private async Task CreateIdentity(IContainerEnvironmentBuilder environment,
+    private async Task CreateIdentity(IContainerEnvironment environment,
         string displayName = "Test-user-001",
         string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5", // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
         int organisationId = 44)
@@ -277,7 +277,7 @@ public class TaxonomyTest
         cmd.ExecuteNonQuery();
     }
 
-    public static IContainerEnvironmentBuilder CreateEnvironment()
+    public static IContainerEnvironment CreateEnvironment()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithProfileData()

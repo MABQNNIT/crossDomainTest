@@ -28,16 +28,16 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 public class TestExecutor : IAsyncDisposable
 {
-    public IContainerEnvironmentBuilder Environment { get; }
+    public IContainerEnvironment Environment { get; }
     public TestPerson TestPerson { get; }
     public IServiceProvider ServiceProvider { get; }
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
 
-    private TestExecutor(IContainerEnvironmentBuilder containerEnvironmentBuilder, TestPerson testPerson)
+    private TestExecutor(IContainerEnvironment environment, TestPerson testPerson)
     {
-        Environment = containerEnvironmentBuilder;
+        Environment = environment;
         TestPerson = testPerson;
         ServiceProvider = BuildServiceProvider(Environment);
     }
@@ -60,12 +60,12 @@ public class TestExecutor : IAsyncDisposable
     /// <summary>
     /// After this method has been called you have an ready-to-use environment with all the test data that you have requested by the builder.
     /// </summary>
-    public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
+    public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironment environment)
     {
-        await environmentBuilder.StartAsync(OnAfterDatabaseStartup);
-        var testPerson = await builder.Build(environmentBuilder);
+        await environment.StartAsync(OnAfterDatabaseStartup);
+        var testPerson = await builder.Build(environment);
 
-        TestExecutor executor = new TestExecutor(environmentBuilder, testPerson);
+        TestExecutor executor = new TestExecutor(environment, testPerson);
         return executor;
     }
 
@@ -79,14 +79,14 @@ public class TestExecutor : IAsyncDisposable
         return guid.ToString();
     }
 
-    private static async Task OnAfterDatabaseStartup(IContainerEnvironmentBuilder builder)
+    private static async Task OnAfterDatabaseStartup(IContainerEnvironment environment)
     {
-        if (builder.ProfileDataDb is not null)
+        if (environment.ProfileDataDb is not null)
         {
             string functionCertificateUserName = ExtractGuid(Constants.ModerniseringFunktionscertifikatCertInfo.SubjectName);
             string lssUserName = Constants.LSSClientCertInfo.SubjectName;
 
-            await new ProfileDataBuilder(builder.ProfileDataDb.GetConnectionString(true))
+            await new ProfileDataBuilder(environment.ProfileDataDb.GetConnectionString(true))
                 .AddWebServiceUser(functionCertificateUserName, x => x
                     .WithStarApplication(StarApplication.DFDG, StarApplication.Jobnet)
                     .WithOrganisation(OrganisationTypeCodeList.JobCenter, "10100", "75100", "53000")
@@ -96,7 +96,7 @@ public class TestExecutor : IAsyncDisposable
         }
     }
 
-    private IServiceProvider BuildServiceProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+    private IServiceProvider BuildServiceProvider(IContainerEnvironment environment)
     {
         IServiceCollection services = new ServiceCollection();
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
@@ -141,10 +141,10 @@ public class TestExecutor : IAsyncDisposable
 
         services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
         services.AddTransient<ISecurityContextProvider, SecurityContextProvider>();
-        if (containerEnvironmentBuilder.RabbitMqContainer is not null)
+        if (environment.RabbitMqContainer is not null)
         {
             //add event publishing dependencies
-            var config = Container.Extensions.GetRabbitMqConfiguration($"localhost", containerEnvironmentBuilder.RabbitMqContainer.GetMappedPublicPort(5672));
+            var config = Container.Extensions.GetRabbitMqConfiguration($"localhost", environment.RabbitMqContainer.GetMappedPublicPort(5672));
             services.AddScoped<IIdentificationProvider, IdentificationProvider>();
             services.AddScoped<ICertificateSerialNumberResolver, CertificateSerialNumberResolver>();
             services.AddScoped<ICorrelationIdProvider, CorrelationIdProvider>();
@@ -173,7 +173,7 @@ public class TestExecutor : IAsyncDisposable
         return retryPolicy;
     }
 
-    private static async Task SaveContainerLogs(IContainerEnvironmentBuilder containerEnvironment)
+    private static async Task SaveContainerLogs(IContainerEnvironment containerEnvironment)
     {
         StringBuilder sb = new();
 

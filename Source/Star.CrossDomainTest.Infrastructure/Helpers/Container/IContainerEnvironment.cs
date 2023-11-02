@@ -2,7 +2,7 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-public interface IContainerEnvironmentBuilder
+public interface IContainerEnvironment
 {
     IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; }
     DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; }
@@ -32,8 +32,7 @@ public interface IContainerEnvironmentBuilder
     IReadOnlyCollection<IContainer> Containers { get; }
     AuthAccessEnvironment AuthAccess { get; }
     IdentityServerEnvironment IdentityServer { get; }
-    Task StartAsync(Func<IContainerEnvironmentBuilder, Task> onAfterDatabaseStartup);
+    Task StartAsync(Func<IContainerEnvironment, Task> onAfterDatabaseStartup);
     string GetNameSeed(string containerName);
-    IContainer WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId);
-    IEnumerable<IBusinessDomainEnvironment> GetEnvironments();
+    IEnumerable<IBusinessDomainEnvironment> GetBusinessDomains();
 }

@@ -4,9 +4,9 @@ internal class EventMonitorScope : EventMonitorBase, IEventMonitorScope
 {
     private readonly EventWaiter _eventWaiter;
     private readonly Dictionary<string, string> _logs;
-    private readonly IContainerEnvironmentBuilder _environment;
+    private readonly IContainerEnvironment _environment;
 
-    public static async Task<IEventMonitorScope> Start(EventWaiter eventWaiter, IContainerEnvironmentBuilder environment)
+    public static async Task<IEventMonitorScope> Start(EventWaiter eventWaiter, IContainerEnvironment environment)
     {
         var scope = new EventMonitorScope(eventWaiter, environment);
         await scope.Start();
@@ -22,7 +22,7 @@ internal class EventMonitorScope : EventMonitorBase, IEventMonitorScope
         }
     }
 
-    private EventMonitorScope(EventWaiter eventWaiter, IContainerEnvironmentBuilder environment) : base(eventWaiter)
+    private EventMonitorScope(EventWaiter eventWaiter, IContainerEnvironment environment) : base(eventWaiter)
     {
         _logs = new Dictionary<string, string>();
         _eventWaiter = eventWaiter;

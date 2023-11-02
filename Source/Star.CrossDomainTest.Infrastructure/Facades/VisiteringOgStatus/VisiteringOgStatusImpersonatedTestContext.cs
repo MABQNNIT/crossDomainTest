@@ -2,7 +2,7 @@
 {
     public class VisiteringOgStatusImpersonatedTestContext : ImpersonatedTestContextBase<VisiteringOgStatusFacades>
     {
-        public VisiteringOgStatusImpersonatedTestContext(VisiteringOgStatusFacades facades, IContainerEnvironmentBuilder environment, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
+        public VisiteringOgStatusImpersonatedTestContext(VisiteringOgStatusFacades facades, IContainerEnvironment environment, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
             : base(facades, environment, eventMonitor, correlationIdCollector)
         {
         }

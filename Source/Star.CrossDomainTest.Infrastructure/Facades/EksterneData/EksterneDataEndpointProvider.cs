@@ -1,19 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
 {
     public class EksterneDataEndpointProvider : IEksterneDataEndpointProvider
     {
-        private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
+        private readonly IContainerEnvironment _environment;
 
-        public EksterneDataEndpointProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+        public EksterneDataEndpointProvider(IContainerEnvironment environment)
         {
-            _containerEnvironmentBuilder = containerEnvironmentBuilder;
+            _environment = environment;
         }
-        public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.EksterneData!.WebApi!.GetMappedPublicPort(443)}/";
+        public string GetEndpoint() => $"https://localhost:{_environment!.EksterneData!.WebApi!.GetMappedPublicPort(443)}/";
     }
 }

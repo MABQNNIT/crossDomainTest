@@ -14,13 +14,13 @@ public class JobSearchTestContext : TestContextBase<JobSearchImpersonatedTestCon
     {
         IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
         ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
-        return new JobSearchImpersonatedTestContext(new JobSearchFacades(testPerson, securityContext, serviceProvider), ContainerEnvironmentBuilder, eventMonitor, correlationIdCollector);
+        return new JobSearchImpersonatedTestContext(new JobSearchFacades(testPerson, securityContext, serviceProvider), Environment, eventMonitor, correlationIdCollector);
     }
 
     protected override string GetConnectionString()
     {
-        return ContainerEnvironmentBuilder.JobSearch!.Database!.GetConnectionString(true);
+        return Environment.JobSearch!.Database!.GetConnectionString(true);
     }
 
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => ContainerEnvironmentBuilder.JobSearch.GetEventReceiverContainers();
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Environment.JobSearch.GetEventReceiverContainers();
 }

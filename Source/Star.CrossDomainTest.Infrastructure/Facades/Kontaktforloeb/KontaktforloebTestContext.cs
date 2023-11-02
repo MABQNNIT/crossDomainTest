@@ -13,13 +13,13 @@ public class KontaktforloebTestContext : TestContextBase<KontaktforloebImpersona
     {
         IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
         ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
-        return new KontaktforloebImpersonatedTestContext(new KontaktforloebFacades(testPerson, securityContext, serviceProvider), ContainerEnvironmentBuilder, eventMonitor, correlationIdCollector);
+        return new KontaktforloebImpersonatedTestContext(new KontaktforloebFacades(testPerson, securityContext, serviceProvider), Environment, eventMonitor, correlationIdCollector);
     }
 
     protected override string GetConnectionString()
     {
-        return ContainerEnvironmentBuilder.Kontaktforloeb!.Database!.GetConnectionString(true);
+        return Environment.Kontaktforloeb!.Database!.GetConnectionString(true);
     }
 
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => ContainerEnvironmentBuilder.Kontaktforloeb.GetEventReceiverContainers();
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Environment.Kontaktforloeb.GetEventReceiverContainers();
 }

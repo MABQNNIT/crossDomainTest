@@ -3,7 +3,7 @@
     public class BorgerkommunikationImpersonatedTestContext : ImpersonatedTestContextBase<BorgerkommunikationFacades>
     {
 
-        public BorgerkommunikationImpersonatedTestContext(BorgerkommunikationFacades facades, IContainerEnvironmentBuilder environment, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
+        public BorgerkommunikationImpersonatedTestContext(BorgerkommunikationFacades facades, IContainerEnvironment environment, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
             : base(facades, environment, eventMonitor, correlationIdCollector)
         {
         }

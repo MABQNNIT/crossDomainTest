@@ -2,11 +2,11 @@
 
 public class JobnetEndpointProvider : IJobnetEndpointProvider
 {
-    private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
+    private readonly IContainerEnvironment _environment;
 
-    public JobnetEndpointProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+    public JobnetEndpointProvider(IContainerEnvironment environment)
     {
-        _containerEnvironmentBuilder = containerEnvironmentBuilder;
+        _environment = environment;
     }
-    public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.Lss!.GetMappedPublicPort(443)}";
+    public string GetEndpoint() => $"https://localhost:{_environment!.Lss!.GetMappedPublicPort(443)}";
 }

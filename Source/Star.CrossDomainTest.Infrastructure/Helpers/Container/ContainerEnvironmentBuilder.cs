@@ -5,7 +5,9 @@ using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, IContainerEnvironmentBuilder, IAsyncDisposable
+public delegate IContainer OnBuildBatchJobContainer(string batchJobName, Guid correlationId);
+
+internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, IContainerEnvironment, IAsyncDisposable
 {
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
     public IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; } = new List<DockerMockedServer<WebHookMockServerEndpoint>>();
@@ -82,7 +84,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         _databaseServer = new DatabaseServer(sqlContainer, port, sqlServerContainerName);
     }
 
-    public IEnumerable<IBusinessDomainEnvironment> GetEnvironments()
+    public IEnumerable<IBusinessDomainEnvironment> GetBusinessDomains()
     {
         yield return Borgerindsats;
         yield return Borgerkommunikation;
@@ -209,7 +211,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/borgerindsats-{x.GetValueForDockerImage()}-eventreceiver:{Borgerindsats.ImageVersion}",
             NameSeedPrefix: "borgerindsats",
-            ConnectionStringConfigurationName: "ConnectionStrings__UserConnectionString",
+            ConnectionStringConfigurationName: "ConnectionStrings__BorgerindsatsUserConnectionString",
             DatabaseContext: Borgerindsats.Database,
             InitializationAction: map[x]
         ));
@@ -532,28 +534,29 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainer WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId)
+    public IContainerEnvironmentBuilderStep WithEksterneDataEventPublisher()
     {
-        var container = new ContainerBuilder()
+        OnBuildBatchJobContainer func = (batchJobName, correlationId) =>
+        new ContainerBuilder()
             .WithImage($"starplatform.azurecr.io/eksternedata-eventpublisher:{EksterneData.ImageVersion}")
-            .WithName(GetNameSeed($"{batchJob.Name}-eksternedata-eventpublisher.star.localhost"))
+            .WithName(GetNameSeed($"{batchJobName}-eksternedata-eventpublisher.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)
             .WithEnvironment("BiStaging", EksterneData.StagingDatabase!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__BiStaging", EksterneData.StagingDatabase!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("CorrelationId", correlationId.ToString()) //TODO: verify if this CorrelationId still is required
-            .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJob.Name)
+            .WithEnvironment("CorrelationId", correlationId.ToString())
+            .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJobName)
             .DependsOnExpression(() => EksterneData.StagingDatabase)
             .DependsOnExpression(() => RabbitMqContainer)
             .Build();
 
         EksterneData = EksterneData with
         {
-            EventPublisherBatchJob = container
+            EventPublisherBatchJob = func
         };
 
-        return container;
+        return this;
     }
 
     public IContainerEnvironmentBuilderStep WithStagingDwh()
@@ -1354,7 +1357,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return WithCustomMockServer(AnkiroManagement);
     }
 
-    public IContainerEnvironmentBuilder Build()
+    public IContainerEnvironment Build()
     {
         return this;
     }
@@ -1449,7 +1452,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    private void EnsureOnlyOneInstance<TEndpoint>(Func<IContainerEnvironmentBuilder, DockerMockedServer<TEndpoint>?> selector)
+    private void EnsureOnlyOneInstance<TEndpoint>(Func<IContainerEnvironment, DockerMockedServer<TEndpoint>?> selector)
         where TEndpoint : ICustomMockServerEndpoint
     {
         if (selector(this) is not null)
@@ -1465,7 +1468,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     public string GetNameSeed(string containerName) => _randomSeed + containerName;
 
-    public async Task StartAsync(Func<IContainerEnvironmentBuilder, Task> onAfterDatabaseStartup)
+    public async Task StartAsync(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
     {
         await _network.CreateAsync().ConfigureAwait(false);
         _networkCreated = true;
@@ -1481,7 +1484,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
         using ContainerExitedObserver containerExitedObserver = ContainerExitedObserver.Start(_containers, cancellationTokenSource);
 
-        List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync(cancellationTokenSource.Token)).ToList();
+        List<Task> containerStartTask = _containers.Where(x => !x.Image.Name.Contains("eventpublisher")).Select(obj => obj.StartAsync(cancellationTokenSource.Token)).ToList();
 
         try
         {

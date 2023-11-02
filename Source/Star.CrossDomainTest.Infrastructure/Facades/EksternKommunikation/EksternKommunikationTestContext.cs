@@ -10,10 +10,10 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
 
     protected sealed override string GetConnectionString()
     {
-        return ContainerEnvironmentBuilder.EksternKommunikation!.Database!.GetConnectionString(true);
+        return Environment.EksternKommunikation!.Database!.GetConnectionString(true);
     }
 
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => ContainerEnvironmentBuilder.EksternKommunikation.GetEventReceiverContainers();
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Environment.EksternKommunikation.GetEventReceiverContainers();
 
     public EksternKommunikationTestContext(TestContextArgs<EksternKommunikationBatchJobFacade> args)
         : base(args)
@@ -41,7 +41,7 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
     {
         IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
         ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
-        return new EksternKommunikationImpersonatedTestContext(new EksternKommunikationFacades(testPerson, securityContext, serviceProvider), ContainerEnvironmentBuilder, eventMonitor, correlationIdCollector);
+        return new EksternKommunikationImpersonatedTestContext(new EksternKommunikationFacades(testPerson, securityContext, serviceProvider), Environment, eventMonitor, correlationIdCollector);
     }
 
     public ISubscriptionBuilder GetSubscriptionBuilder() => _subscriptionBuilder;

@@ -8,8 +8,8 @@ public class BorgerstamdataOpdateretEventV2BatchJob : BatchJobBase
 
     public override string Name => "BorgerstamdataOpdateretEventV2";
 
-    protected override IContainer GetContainer(IContainerEnvironmentBuilder environment, Guid correlationId)
+    protected override IContainer BuildContainer(IContainerEnvironment builder, Guid correlationId)
     {
-        return environment.WithEksterneDataEventPublisher(this, correlationId);
+        return builder.EksterneData?.EventPublisherBatchJob?.Invoke(Name, correlationId) ?? throw new ArgumentException("Container not configured");
     }
 }

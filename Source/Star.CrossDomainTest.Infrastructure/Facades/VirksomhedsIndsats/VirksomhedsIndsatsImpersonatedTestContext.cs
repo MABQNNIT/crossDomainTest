@@ -2,7 +2,7 @@
 {
     public class VirksomhedsIndsatsImpersonatedTestContext : ImpersonatedTestContextBase<VirksomhedsIndsatsFacades>
     {
-        public VirksomhedsIndsatsImpersonatedTestContext(VirksomhedsIndsatsFacades facades, IContainerEnvironmentBuilder environment, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
+        public VirksomhedsIndsatsImpersonatedTestContext(VirksomhedsIndsatsFacades facades, IContainerEnvironment environment, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
             : base(facades, environment, eventMonitor, correlationIdCollector)
         {
         }

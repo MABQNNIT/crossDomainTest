@@ -26,7 +26,6 @@ public class JobnetTest
     }
 
     [Test]
-    [Ignore("WIP")]
     public async Task TestJobnetThroughContainers()
     {
         IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()

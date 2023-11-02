@@ -4,6 +4,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 internal static class Extensions
 {
+    internal static byte[] GetJobnetUiSecrets() => GetResource("Star.CrossDomainTest.Infrastructure.jobnet-ui-secrets.json");
     internal static byte[] GetLocalCertificate() => GetResource("Star.CrossDomainTest.Infrastructure.local.pfx");
     internal static byte[] GetClientCertificate() => GetResource("Star.CrossDomainTest.Infrastructure.Modernisering funktionscertifikat.pfx");
     internal static byte[] GetLSSClientCertificate() => GetResource("Star.CrossDomainTest.Infrastructure.Landsupport - Tx og PP.pfx");

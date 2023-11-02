@@ -4,9 +4,11 @@
 		<Nullable>enable</Nullable>
 	</PropertyGroup>
 	<ItemGroup>
+	  <None Remove="jobnet-ui-secrets.json" />
 	  <None Remove="Modernisering funktionscertifikat.pfx" />
 	</ItemGroup>
 	<ItemGroup>
+		<EmbeddedResource Include="jobnet-ui-secrets.json" />
 		<EmbeddedResource Include="Landsupport - Tx og PP.pfx" />
 		<EmbeddedResource Include="local.pfx" />
 		<EmbeddedResource Include="Modernisering funktionscertifikat.pfx" />

@@ -1,6 +1,6 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-public record AuthAccessEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database) : IWebApi
+public record AuthAccessEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database) : IWebApi, IDatabase
 {
     //public string ToDockerHttpsEndpoint(string name) => new($"https://{name}");
     public string ToDockerHttpsWebServiceUserEndpoint(string name) => new($"https://{name}/WebServiceUser");

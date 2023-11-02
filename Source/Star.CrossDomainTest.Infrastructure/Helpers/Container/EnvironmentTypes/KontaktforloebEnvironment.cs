@@ -1,6 +1,6 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes
 {
-    public record KontaktforloebEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database, EventReceiverContainer? EventReceiverBorgerkomm, EventReceiverContainer? EventReceiverVisiteringOgStatus, EventReceiverContainer? EventReceiverEksterneData) : IBusinessDomainEnvironment, IWebApi
+    public record KontaktforloebEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database, EventReceiverContainer? EventReceiverBorgerkomm, EventReceiverContainer? EventReceiverVisiteringOgStatus, EventReceiverContainer? EventReceiverEksterneData) : IBusinessDomainEnvironment, IWebApi, IDatabase
     {
         public IEnumerable<EventReceiverContainer?> GetEventReceiverContainers()
         {

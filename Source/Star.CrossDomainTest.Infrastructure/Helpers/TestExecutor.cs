@@ -281,27 +281,26 @@ public class TestExecutor : IAsyncDisposable
 
     public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext()
     {
-        if (Environment.TaxonomyAdmin?.Ui is null)
+        if (Environment.TaxonomyAdmin?.WebApp is null)
         {
             throw new InvalidOperationException($"{nameof(Environment.TaxonomyAdmin)} is not added to {nameof(ContainerEnvironmentBuilder)}");
         }
 
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
-        return new(new(this, page, new Uri(Environment.TaxonomyAdmin!.Ui!.ToDockerExternalHttpsEndpoint())));
+        return new(new(this, page, new Uri(Environment.TaxonomyAdmin.WebApp!.ToDockerExternalHttpsEndpoint())));
     }
 
     public async Task<JobnetTestContext> CreateJobnetContext()
     {
-        //if (_containerEnvironmentBuilder.JobnetApp.WebApp is null)
-        //{
-        //    throw new InvalidOperationException($"Jobnet is not added to {nameof(ContainerEnvironmentBuilder)}");
-        //}
+        if (Environment.JobnetApp?.WebApp is null)
+        {
+            throw new InvalidOperationException($"Jobnet is not added to {nameof(ContainerEnvironmentBuilder)}");
+        }
 
         IBrowserContext browserContext = await GetBrowserContext();
         IPage page = await browserContext.NewPageAsync();
-        //return new JobnetTestContext(new UiTestArguments(this, page, new Uri(_containerEnvironmentBuilder.JobnetApp.WebApp.ToDockerExternalHttpsEndpoint())));
-        return new JobnetTestContext(new UiTestArguments(this, page, new Uri("https://jobnet-ui.star.localhost/")));
+        return new JobnetTestContext(new UiTestArguments(this, page, new Uri(Environment.JobnetApp.WebApp.ToDockerExternalHttpsEndpoint())));
     }
 
     public EventBrokerTestContext InEventBroker()

@@ -13,7 +13,7 @@ internal class ExtentedEventWrapper : IExtentedEventWrapper
     public ExtentedEventWrapper(MsSqlContainer container)
     {
         ushort port = container.GetMappedPublicPort(1433);
-        string conString = $"Server=localhost,{port};Database=master; User Id={MsSqlBuilder.SaCredentials.UserName}; Password={MsSqlBuilder.SaCredentials.Password};Trusted_Connection=False;TrustServerCertificate=true;Application Name={MsSqlBuilder.ApplicationName}";
+        var conString = ConnectionStringBuilder.GetConnectionString($"localhost,{port}", "master");
         _dbHelper = new DbHelper(conString);
     }
 

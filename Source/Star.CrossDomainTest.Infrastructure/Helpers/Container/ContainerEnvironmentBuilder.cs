@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public delegate IContainer OnBuildBatchJobContainer(string batchJobName, Guid correlationId);
 
-internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, IContainerEnvironment, IAsyncDisposable
+internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IContainerEnvironment, IAsyncDisposable
 {
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
     public IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; } = new List<DockerMockedServer<WebHookMockServerEndpoint>>();
@@ -124,7 +124,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         _disposed = true;
     }
 
-    public IContainerEnvironmentBuilderStep WithProfileData()
+    public IContainerEnvironmentBuilder WithProfileData()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials);
         ProfileDataDb = new DatabaseContext(_databaseServer, "ProfileData", credentialSet);
@@ -150,7 +150,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     }
 
     #region Borgerindsats
-    public IContainerEnvironmentBuilderStep WithBorgerindsatsDb()
+    public IContainerEnvironmentBuilder WithBorgerindsatsDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -165,7 +165,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithBorgerindsatsWebApi()
+    public IContainerEnvironmentBuilder WithBorgerindsatsWebApi()
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
@@ -197,7 +197,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithBorgerindsatsEventReceiver(params StarApplication[] publisherApplications)
+    public IContainerEnvironmentBuilder WithBorgerindsatsEventReceiver(params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -220,7 +220,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #endregion
 
     #region Borgerkommunikation
-    public IContainerEnvironmentBuilderStep WithBorgerkommunikationDb()
+    public IContainerEnvironmentBuilder WithBorgerkommunikationDb()
     {
         //UsernamePasswordSet credentialSet = new(
         //    AppCredential: new("Borgerkommunikation_User", "Borgerkommunikation_User123@"),
@@ -239,7 +239,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithBorgerkommunikationWebApi()
+    public IContainerEnvironmentBuilder WithBorgerkommunikationWebApi()
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
@@ -273,7 +273,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     }
 
 
-    public IContainerEnvironmentBuilderStep WithBorgerkommunikationEventReceiver(params StarApplication[] publisherApplications)
+    public IContainerEnvironmentBuilder WithBorgerkommunikationEventReceiver(params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -296,7 +296,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #endregion
 
     #region JobSearch
-    public IContainerEnvironmentBuilderStep WithJobSearchDb()
+    public IContainerEnvironmentBuilder WithJobSearchDb()
     {
         //UsernamePasswordSet credentialSet = new(
         //    AppCredential: new("JobSearch_user", "JobSearch_user123@"),
@@ -314,7 +314,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithJobSearchWebApi()
+    public IContainerEnvironmentBuilder WithJobSearchWebApi()
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
@@ -350,7 +350,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithJobSearchEventReceiver(params StarApplication[] publisherApplications)
+    public IContainerEnvironmentBuilder WithJobSearchEventReceiver(params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -375,7 +375,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #endregion
 
     #region EksternKommunikation
-    public IContainerEnvironmentBuilderStep WithEksternkommunikationDb()
+    public IContainerEnvironmentBuilder WithEksternkommunikationDb()
     {
         //UsernamePasswordSet credentialSet = new(
         //    AppCredential: new("Eksternkommunikation_User", "Eksternkommunikation_User123@"),
@@ -394,7 +394,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithEksternkommunikationWebApi()
+    public IContainerEnvironmentBuilder WithEksternkommunikationWebApi()
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
@@ -423,7 +423,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithEksternkommunikationQueuedMessageDispatchService()
+    public IContainerEnvironmentBuilder WithEksternkommunikationQueuedMessageDispatchService()
     {
         var container = new ContainerBuilder()
             .WithImage($"starplatform.azurecr.io/eksternkommunikation-queued-message-dispatch-service:{EksternKommunikation.ImageVersion}")
@@ -450,7 +450,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     }
 
 
-    public IContainerEnvironmentBuilderStep WithEksternkommunikationEventReceiver(params StarApplication[] publisherApplications)
+    public IContainerEnvironmentBuilder WithEksternkommunikationEventReceiver(params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -471,7 +471,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return WithEventReceiver(args);
     }
 
-    public IContainerEnvironmentBuilderStep WithEksternkommunikationFromFoundationEventReceiver()
+    public IContainerEnvironmentBuilder WithEksternkommunikationFromFoundationEventReceiver()
     {
         var arg = new EventReceiverArgs(
             Name: "foundation",
@@ -487,7 +487,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     #region EksterneData
 
-    public IContainerEnvironmentBuilderStep WithEksterneDataDb()
+    public IContainerEnvironmentBuilder WithEksterneDataDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -502,7 +502,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithEksterneDataWebApi()
+    public IContainerEnvironmentBuilder WithEksterneDataWebApi()
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
@@ -534,7 +534,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithEksterneDataEventPublisher()
+    public IContainerEnvironmentBuilder WithEksterneDataEventPublisher()
     {
         OnBuildBatchJobContainer func = (batchJobName, correlationId) =>
         new ContainerBuilder()
@@ -559,7 +559,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithStagingDwh()
+    public IContainerEnvironmentBuilder WithStagingDwh()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
         const string databaseName = "Staging_DWH";
@@ -575,7 +575,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #endregion
 
     #region Kontaktforloeb
-    public IContainerEnvironmentBuilderStep WithKontaktforloebDb()
+    public IContainerEnvironmentBuilder WithKontaktforloebDb()
     {
         //UsernamePasswordSet credentialSet = new(
         //    AppCredential: new("Kontaktforleob_user", "Kontaktforleob_user123@"),
@@ -594,7 +594,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithKontaktforloebWebApi()
+    public IContainerEnvironmentBuilder WithKontaktforloebWebApi()
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
@@ -626,7 +626,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithKontaktforloebEventReceiver(params StarApplication[] publisherApplications)
+    public IContainerEnvironmentBuilder WithKontaktforloebEventReceiver(params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -648,7 +648,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #endregion
 
     #region Match
-    public IContainerEnvironmentBuilderStep WithMatchDb()
+    public IContainerEnvironmentBuilder WithMatchDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -663,7 +663,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithMatchWebApi()
+    public IContainerEnvironmentBuilder WithMatchWebApi()
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
@@ -698,7 +698,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     #region Taxonomy
 
-    public IContainerEnvironmentBuilderStep WithTaxonomyAdmin()
+    public IContainerEnvironmentBuilder WithTaxonomyAdmin()
     {
         int apiPort = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
@@ -772,7 +772,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithTaxonomyDb()
+    public IContainerEnvironmentBuilder WithTaxonomyDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -786,7 +786,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         _dataFilesList.Add(databaseFiles);
         return this;
     }
-    public IContainerEnvironmentBuilderStep WithTaxonomyWebApi()
+    public IContainerEnvironmentBuilder WithTaxonomyWebApi()
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
@@ -827,7 +827,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #endregion
 
     #region VirksomhedsIndsats
-    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsDb()
+    public IContainerEnvironmentBuilder WithVirksomhedsIndsatsDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -842,7 +842,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsWebApi()
+    public IContainerEnvironmentBuilder WithVirksomhedsIndsatsWebApi()
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
@@ -874,7 +874,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithVirksomhedsIndsatsEventReceiver(params StarApplication[] publisherApplications)
+    public IContainerEnvironmentBuilder WithVirksomhedsIndsatsEventReceiver(params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -897,7 +897,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #endregion
 
     #region VisiteringOgStatus
-    public IContainerEnvironmentBuilderStep WithVisiteringOgStatusDb()
+    public IContainerEnvironmentBuilder WithVisiteringOgStatusDb()
     {
         //UsernamePasswordSet credentialSet = new(
         //    AppCredential: new("VisiteringOgStatus_user", "VisiteringOgStatus_user123@"),
@@ -916,7 +916,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithVisiteringOgStatusWebApi()
+    public IContainerEnvironmentBuilder WithVisiteringOgStatusWebApi()
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
@@ -948,7 +948,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithVisiteringOgStatusEventReceiver(params StarApplication[] publisherApplications)
+    public IContainerEnvironmentBuilder WithVisiteringOgStatusEventReceiver(params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -971,7 +971,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #endregion
 
     #region Ydelsesudstilling
-    public IContainerEnvironmentBuilderStep WithYdelsesudstillingDb()
+    public IContainerEnvironmentBuilder WithYdelsesudstillingDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -986,7 +986,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithYdelsesudstillingWebApi()
+    public IContainerEnvironmentBuilder WithYdelsesudstillingWebApi()
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
@@ -1018,7 +1018,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithYdelsesudstillingEventReceiver(params StarApplication[] publisherApplications)
+    public IContainerEnvironmentBuilder WithYdelsesudstillingEventReceiver(params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -1041,7 +1041,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #endregion
 
     #region IdentityServer
-    public IContainerEnvironmentBuilderStep WithIdentityServerDb()
+    public IContainerEnvironmentBuilder WithIdentityServerDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -1056,7 +1056,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithIdentityServerDbSeeder()
+    public IContainerEnvironmentBuilder WithIdentityServerDbSeeder()
     {
         var container = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/identityserverseeder:8-RC")
@@ -1076,7 +1076,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithIdentityServer()
+    public IContainerEnvironmentBuilder WithIdentityServer()
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
@@ -1108,7 +1108,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     #endregion
 
     #region AuthAccess
-    public IContainerEnvironmentBuilderStep WithAuthAccessDb()
+    public IContainerEnvironmentBuilder WithAuthAccessDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -1123,7 +1123,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithAuthAccess()
+    public IContainerEnvironmentBuilder WithAuthAccess()
     {
         int port = _webApiPortCounter;
         Interlocked.Increment(ref _webApiPortCounter);
@@ -1163,7 +1163,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     #endregion
 
-    public IContainerEnvironmentBuilderStep WithApiGateway()
+    public IContainerEnvironmentBuilder WithApiGateway()
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
@@ -1198,7 +1198,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithRabbitMq()
+    public IContainerEnvironmentBuilder WithRabbitMq()
     {
         int portServer = _rabbitMqServerPortCounter;
         int portManagementUi = _rabbitMqGuiPortCounter;
@@ -1219,7 +1219,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithLss()
+    public IContainerEnvironmentBuilder WithLss()
     {
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
@@ -1271,7 +1271,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    public IContainerEnvironmentBuilderStep WithMockServerWebHook(string scriptSubFolder)
+    public IContainerEnvironmentBuilder WithMockServerWebHook(string scriptSubFolder)
     {
         int httpPort = _wireMockPortCounter;
         Increment(ref _wireMockPortCounter);
@@ -1285,7 +1285,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return WithCustomMockServer(webhook);
     }
 
-    public IContainerEnvironmentBuilderStep WithMockServerDawa(string scriptSubFolder)
+    public IContainerEnvironmentBuilder WithMockServerDawa(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Dawa);
         int httpPort = _wireMockPortCounter;
@@ -1297,7 +1297,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return WithCustomMockServer(Dawa);
     }
 
-    public IContainerEnvironmentBuilderStep WithMockServerDfdg(string scriptSubFolder)
+    public IContainerEnvironmentBuilder WithMockServerDfdg(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Dfdg);
         int httpPort = _wireMockPortCounter;
@@ -1309,7 +1309,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return WithCustomMockServer(Dfdg);
     }
 
-    public IContainerEnvironmentBuilderStep WithMockServerJobnet(string scriptSubFolder)
+    public IContainerEnvironmentBuilder WithMockServerJobnet(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.JobnetData);
         int httpPort = _wireMockPortCounter;
@@ -1321,7 +1321,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return WithCustomMockServer(JobnetData);
     }
 
-    public IContainerEnvironmentBuilderStep WithMockServerLegacy(string scriptSubFolder)
+    public IContainerEnvironmentBuilder WithMockServerLegacy(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Legacy);
         int httpPort = _wireMockPortCounter;
@@ -1333,7 +1333,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return WithCustomMockServer(Legacy);
     }
 
-    public IContainerEnvironmentBuilderStep WithMockServerAnkiroSearch(string scriptSubFolder)
+    public IContainerEnvironmentBuilder WithMockServerAnkiroSearch(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.AnkiroSearch);
         int httpPort = _wireMockPortCounter;
@@ -1345,7 +1345,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return WithCustomMockServer(AnkiroSearch);
     }
 
-    public IContainerEnvironmentBuilderStep WithMockServerAnkiroManagement(string scriptSubFolder)
+    public IContainerEnvironmentBuilder WithMockServerAnkiroManagement(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.AnkiroManagement);
         int httpPort = _wireMockPortCounter;
@@ -1362,7 +1362,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         return this;
     }
 
-    private IContainerEnvironmentBuilderStep WithEventReceiver(IEnumerable<EventReceiverArgs> args)
+    private IContainerEnvironmentBuilder WithEventReceiver(IEnumerable<EventReceiverArgs> args)
     {
         var list = args.ToList();
         if (!list.Any())
@@ -1417,7 +1417,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         }
     }
 
-    private IContainerEnvironmentBuilderStep WithCustomMockServer<T>(DockerMockedServer<T> component)
+    private IContainerEnvironmentBuilder WithCustomMockServer<T>(DockerMockedServer<T> component)
         where T : ICustomMockServerEndpoint
     {
         var configPath = Path.GetFullPath($"./Mappings/{component.Endpoint.ScriptFolder}/{component.Endpoint.ScriptSubFolder}");

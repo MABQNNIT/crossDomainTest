@@ -264,7 +264,7 @@ internal class WebserviceBeskederTest
             .Build();
     }
 
-    private static IContainerEnvironmentBuilderStep GetEnvironmentWithVisiteringOgStatus()
+    private static IContainerEnvironmentBuilder GetEnvironmentWithVisiteringOgStatus()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithProfileData()

@@ -1,0 +1,57 @@
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+
+public interface IContainerEnvironmentBuilder
+{
+    IContainerEnvironmentBuilder WithProfileData();
+    IContainerEnvironmentBuilder WithJobSearchDb();
+    IContainerEnvironmentBuilder WithJobSearchWebApi();
+    IContainerEnvironmentBuilder WithJobSearchEventReceiver(params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithEksternkommunikationDb();
+    IContainerEnvironmentBuilder WithEksternkommunikationWebApi();
+    IContainerEnvironmentBuilder WithEksternkommunikationQueuedMessageDispatchService();
+    IContainerEnvironmentBuilder WithEksternkommunikationEventReceiver(params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithEksternkommunikationFromFoundationEventReceiver();
+    IContainerEnvironmentBuilder WithBorgerkommunikationDb();
+    IContainerEnvironmentBuilder WithBorgerkommunikationWebApi();
+    IContainerEnvironmentBuilder WithBorgerkommunikationEventReceiver(params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithVisiteringOgStatusDb();
+    IContainerEnvironmentBuilder WithVisiteringOgStatusWebApi();
+    IContainerEnvironmentBuilder WithVisiteringOgStatusEventReceiver(params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithKontaktforloebDb();
+    IContainerEnvironmentBuilder WithKontaktforloebWebApi();
+    IContainerEnvironmentBuilder WithKontaktforloebEventReceiver(params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithBorgerindsatsDb();
+    IContainerEnvironmentBuilder WithBorgerindsatsWebApi();
+    IContainerEnvironmentBuilder WithEksterneDataDb();
+    IContainerEnvironmentBuilder WithEksterneDataWebApi();
+    IContainerEnvironmentBuilder WithBorgerindsatsEventReceiver(params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithVirksomhedsIndsatsDb();
+    IContainerEnvironmentBuilder WithVirksomhedsIndsatsWebApi();
+    IContainerEnvironmentBuilder WithVirksomhedsIndsatsEventReceiver(params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithMatchDb();
+    IContainerEnvironmentBuilder WithMatchWebApi();
+    IContainerEnvironmentBuilder WithYdelsesudstillingDb();
+    IContainerEnvironmentBuilder WithYdelsesudstillingWebApi();
+    IContainerEnvironmentBuilder WithYdelsesudstillingEventReceiver(params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithStagingDwh();
+    IContainerEnvironmentBuilder WithRabbitMq();
+    IContainerEnvironmentBuilder WithTaxonomyAdmin();
+    IContainerEnvironmentBuilder WithTaxonomyDb();
+    IContainerEnvironmentBuilder WithTaxonomyWebApi();
+    IContainerEnvironmentBuilder WithIdentityServer();
+    IContainerEnvironmentBuilder WithIdentityServerDb();
+    IContainerEnvironmentBuilder WithAuthAccessDb();
+    IContainerEnvironmentBuilder WithAuthAccess();
+    IContainerEnvironmentBuilder WithApiGateway();
+    IContainerEnvironmentBuilder WithLss();
+    IContainerEnvironmentBuilder WithMockServerWebHook(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerDawa(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerDfdg(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerJobnet(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerLegacy(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerAnkiroSearch(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerAnkiroManagement(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithIdentityServerDbSeeder();
+    IContainerEnvironmentBuilder WithEksterneDataEventPublisher();
+    IContainerEnvironment Build();
+}

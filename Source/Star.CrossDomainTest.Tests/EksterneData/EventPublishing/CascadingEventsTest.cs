@@ -10,7 +10,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         [Test]
         public async Task PublishBorgerstamdataOpdateretEvent_WithAddressChange_ExpectAdressUpdatedAtPersonsCV()
         {
-            IContainerEnvironmentBuilder environment = CreateEnvironment();
+            IContainerEnvironment environment = CreateEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.Create(environment)
                 .WithJobCenter()
@@ -39,7 +39,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             actual.DistrictName.Should().Be(districtName);
         }
 
-        private static IContainerEnvironmentBuilder CreateEnvironment()
+        private static IContainerEnvironment CreateEnvironment()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()
@@ -51,6 +51,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithBorgerkommunikationDb()
                 .WithBorgerkommunikationWebApi()
                 .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
+                .WithEksterneDataEventPublisher()
                 .Build();
         }
     }

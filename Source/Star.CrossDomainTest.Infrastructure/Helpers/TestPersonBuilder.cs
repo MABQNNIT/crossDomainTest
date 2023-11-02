@@ -36,7 +36,7 @@ public class TestPersonBuilder
     private readonly IBrokerServicesTestPersonCreator _brokerServicesTestPersonCreator;
     private readonly List<Action> _actions = new();
 
-    private TestPersonBuilder(IContainerEnvironmentBuilder? containerEnvironmentBuilder)
+    private TestPersonBuilder(IContainerEnvironment? containerEnvironmentBuilder)
     {
         _brokerServicesTestPersonCreator = containerEnvironmentBuilder?.BrokerServicesDb is null
            ? NullBuilderFactory.Create<IBrokerServicesTestPersonCreator>()
@@ -83,9 +83,9 @@ public class TestPersonBuilder
             : new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Ydelsesudstilling!.Database!.GetConnectionString(true, x => x.DeployCredentials));
     }
 
-    public static TestPersonBuilder Create(IContainerEnvironmentBuilder builder)
+    public static TestPersonBuilder Create(IContainerEnvironment environment)
     {
-        return new TestPersonBuilder(builder);
+        return new TestPersonBuilder(environment);
     }
 
     public static TestPersonBuilder NoTestPerson()
@@ -309,7 +309,7 @@ public class TestPersonBuilder
         return this;
     }
 
-    public async Task<TestPerson> Build(IContainerEnvironmentBuilder builder)
+    public async Task<TestPerson> Build(IContainerEnvironment environment)
     {
         ICprGenerator cprGenerator = new FakeCprGenerator();
 

@@ -12,7 +12,7 @@ internal class WebserviceBeskederTest
     [Test]
     public async Task ReceivedEvent_UnemploymentFundSubscription_ExpectMessages()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironmentWithJobSearch();
+        IContainerEnvironment environment = GetEnvironmentWithJobSearch();
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
 
@@ -40,7 +40,7 @@ internal class WebserviceBeskederTest
     [Test]
     public async Task ReceivedEvent_JobcenterSubscriptionSetupWithServices_ExpectMessages()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironmentWithJobSearch();
+        IContainerEnvironment environment = GetEnvironmentWithJobSearch();
 
         const string jobcenterId = "53000";
         const EntityTypeCodeList entityType = EntityTypeCodeList.Cv;
@@ -86,7 +86,7 @@ internal class WebserviceBeskederTest
     [Test]
     public async Task ReceivedEvent_WithKnownCertificate_ExpectWsmMetadataToContainSystemInfo()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironmentWithJobSearch();
+        IContainerEnvironment environment = GetEnvironmentWithJobSearch();
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
@@ -114,7 +114,7 @@ internal class WebserviceBeskederTest
     [Test]
     public async Task ReceivedEvent_WithUnknownCertificate_ExpectWsmMetadataToContainDefaultSystemInfo()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironmentWithJobSearch();
+        IContainerEnvironment environment = GetEnvironmentWithJobSearch();
 
         TestPersonBuilder builder = TestPersonBuilder
             .Create(environment)
@@ -143,7 +143,7 @@ internal class WebserviceBeskederTest
     // [TestCaseNumber(49557)]
     public async Task ReceivedWebServiceMessage_JobcenterSubscription_Expect_NuphUddybendeSpoergsmaal_And_NuphUddybendeSvar()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironmentWithVisiteringOgStatus()
+        IContainerEnvironment environment = GetEnvironmentWithVisiteringOgStatus()
             .WithMockServerWebHook("Success") //webhook index [0]
             .WithMockServerWebHook("Success") //webhook index [1]
             .Build();
@@ -249,7 +249,7 @@ internal class WebserviceBeskederTest
         await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
     }
 
-    private static IContainerEnvironmentBuilder GetEnvironmentWithJobSearch()
+    private static IContainerEnvironment GetEnvironmentWithJobSearch()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithProfileData()
@@ -264,7 +264,7 @@ internal class WebserviceBeskederTest
             .Build();
     }
 
-    private static IContainerEnvironmentBuilderStep GetEnvironmentWithVisiteringOgStatus()
+    private static IContainerEnvironmentBuilder GetEnvironmentWithVisiteringOgStatus()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithProfileData()

@@ -13,13 +13,13 @@ public class VirksomhedsIndsatsTestContext : TestContextBase<VirksomhedsIndsatsI
     {
         IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
         ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
-        return new VirksomhedsIndsatsImpersonatedTestContext(new VirksomhedsIndsatsFacades(testPerson, securityContext, serviceProvider), ContainerEnvironmentBuilder, eventMonitor, correlationIdCollector);
+        return new VirksomhedsIndsatsImpersonatedTestContext(new VirksomhedsIndsatsFacades(testPerson, securityContext, serviceProvider), Environment, eventMonitor, correlationIdCollector);
     }
 
     protected override string GetConnectionString()
     {
-        return ContainerEnvironmentBuilder.VirksomhedsIndsats!.Database!.GetConnectionString(true);
+        return Environment.VirksomhedsIndsats!.Database!.GetConnectionString(true);
     }
 
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => ContainerEnvironmentBuilder.VirksomhedsIndsats.GetEventReceiverContainers();
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Environment.VirksomhedsIndsats.GetEventReceiverContainers();
 }

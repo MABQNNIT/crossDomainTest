@@ -2,12 +2,12 @@
 {
     public class KontaktforloebEndpointProvider : IKontaktforloebEndpointProvider
     {
-        private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
+        private readonly IContainerEnvironment _environment;
 
-        public KontaktforloebEndpointProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+        public KontaktforloebEndpointProvider(IContainerEnvironment environment)
         {
-            _containerEnvironmentBuilder = containerEnvironmentBuilder;
+            _environment = environment;
         }
-        public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.Kontaktforloeb!.WebApi!.GetMappedPublicPort(443)}/";
+        public string GetEndpoint() => $"https://localhost:{_environment!.Kontaktforloeb!.WebApi!.GetMappedPublicPort(443)}/";
     }
 }

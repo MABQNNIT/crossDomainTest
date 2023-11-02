@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Tests
         [Test]
         public async Task EksterneDataSimpleTest()
         {
-            IContainerEnvironmentBuilder environment = GetEnvironment();
+            IContainerEnvironment environment = GetEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment).InEksterneData(x => x.WithJobCenterInformation("Jobcenter København", 10100));
 
@@ -17,7 +17,7 @@ namespace Star.CrossDomainTest.Tests
             }
         }
 
-        private static IContainerEnvironmentBuilder GetEnvironment()
+        private static IContainerEnvironment GetEnvironment()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()

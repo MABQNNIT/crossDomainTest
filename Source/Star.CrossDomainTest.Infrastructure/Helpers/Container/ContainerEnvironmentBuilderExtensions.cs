@@ -2,9 +2,9 @@
 
 public static class ContainerEnvironmentBuilderExtensions
 {
-    public static MsSqlContainer GetSqlServer(this IContainerEnvironmentBuilder builder)
+    public static MsSqlContainer GetSqlServer(this IContainerEnvironment environment)
     {
         //all cross domain tests will run on an sql server. Therefore no need to make return type nullable for now.
-        return builder.Containers.OfType<MsSqlContainer>().Single();
+        return environment.Containers.OfType<MsSqlContainer>().Single();
     }
 }

@@ -7,7 +7,7 @@ public class JobSearchTest
     [Test]
     public async Task CallFritekstsoegningInJobSearch_TriggersCallsToAnkiroAndDawa()
     {
-        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironment environment = ContainerEnvironmentBuilderFactory.Create()
             .WithMockServerDawa(scriptSubFolder: "Simple1")
             .WithMockServerAnkiroManagement(scriptSubFolder: "Simple1")
             .WithMockServerAnkiroSearch(scriptSubFolder: "Simple1")

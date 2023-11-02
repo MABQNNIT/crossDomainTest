@@ -2,12 +2,12 @@
 {
     public class BorgerindsatsEndpointProvider : IBorgerindsatsEndpointProvider
     {
-        private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
+        private readonly IContainerEnvironment _environment;
 
-        public BorgerindsatsEndpointProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+        public BorgerindsatsEndpointProvider(IContainerEnvironment environment)
         {
-            _containerEnvironmentBuilder = containerEnvironmentBuilder;
+            _environment = environment;
         }
-        public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.Borgerindsats!.WebApi!.GetMappedPublicPort(443)}/";
+        public string GetEndpoint() => $"https://localhost:{_environment!.Borgerindsats!.WebApi!.GetMappedPublicPort(443)}/";
     }
 }

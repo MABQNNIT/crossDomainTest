@@ -3,11 +3,11 @@
 public abstract class ImpersonatedTestContextBase<TFacades> : IImpersonatedTestContext where TFacades : IFacades
 {
     private readonly TFacades _facades;
-    private readonly IContainerEnvironmentBuilder _environment;
+    private readonly IContainerEnvironment _environment;
     private readonly IEventMonitor _eventMonitor;
     private readonly ICorrelationIdCollector _correlationIdCollector;
 
-    protected ImpersonatedTestContextBase(TFacades facades, IContainerEnvironmentBuilder environment, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
+    protected ImpersonatedTestContextBase(TFacades facades, IContainerEnvironment environment, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
     {
         _facades = facades;
         _environment = environment;

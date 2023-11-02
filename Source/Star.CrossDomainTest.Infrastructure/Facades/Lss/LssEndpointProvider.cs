@@ -2,12 +2,12 @@
 
 public class LssEndpointProvider : ILssEndpointProvider
 {
-    private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
+    private readonly IContainerEnvironment _environment;
 
-    public LssEndpointProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+    public LssEndpointProvider(IContainerEnvironment environment)
     {
-        _containerEnvironmentBuilder = containerEnvironmentBuilder;
+        _environment = environment;
     }
 
-    public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.Lss!.GetMappedPublicPort(443)}";
+    public string GetEndpoint() => $"https://localhost:{_environment!.Lss!.GetMappedPublicPort(443)}";
 }

@@ -57,7 +57,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
 
         public static async Task<TestPerson> Build(IEnumerable<BuilderActionModel> actions)
         {
-            IContainerEnvironmentBuilder environment = EnvironmentLoader.GetEnvironment();
+            IContainerEnvironment environment = EnvironmentLoader.GetEnvironment();
 
             IEnumerable<MethodCall> methodCalls = actions
                 .Select(x => new MethodCall(x.Method.MethodName, x.Method.MethodId, x.Method.Arguments.Select(y => new ParameterValue(y.Name, y.Value))));

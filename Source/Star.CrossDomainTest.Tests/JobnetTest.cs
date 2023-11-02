@@ -12,7 +12,7 @@ public class JobnetTest
     [Ignore("WIP")]
     public async Task TestJobnet()
     {
-        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create().Build();
+        IContainerEnvironment environment = ContainerEnvironmentBuilderFactory.Create().Build();
 
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
@@ -28,7 +28,7 @@ public class JobnetTest
     [Test]
     public async Task TestJobnetThroughContainers()
     {
-        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironment environment = ContainerEnvironmentBuilderFactory.Create()
             .WithJobnet()
             .Build();
 

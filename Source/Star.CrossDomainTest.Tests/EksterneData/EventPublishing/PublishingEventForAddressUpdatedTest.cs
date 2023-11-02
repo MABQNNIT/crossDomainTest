@@ -10,7 +10,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         [Test] //Not running because of DS-13378
         public async Task PublishBorgerstamdataOpdateretEvent_WithAddressChange_ExpectAdressUpdatedAtPersonsCV()
         {
-            IContainerEnvironmentBuilder environment = CreateEnvironment();
+            IContainerEnvironment environment = CreateEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.Create(environment)
                 .WithJobCenter("10100")
@@ -27,7 +27,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 
                 // 2. Opdatér adresse i BI og afvikl EventPublisher
                 await executor.InEksterneData().ExecuteDbOperationInStagingAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
-                var handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
+                await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // 3. Hent CV igen og verificér at adresse er opdateret
                 var cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.GetCv());
@@ -44,7 +44,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             actual.DistrictName.Should().Be(districtName);
         }
 
-        private static IContainerEnvironmentBuilder CreateEnvironment()
+        private static IContainerEnvironment CreateEnvironment()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()
@@ -55,6 +55,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithJobSearchWebApi()
                 .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
                 .WithJobSearchEventReceiver(StarApplication.Borgerkommunikation)
+                .WithEksterneDataEventPublisher()
                 .Build();
         }
     }

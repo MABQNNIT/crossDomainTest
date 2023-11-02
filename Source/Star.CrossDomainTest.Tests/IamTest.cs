@@ -8,7 +8,7 @@ internal class IamTest
     [Test]
     public async Task TestIam()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironment();
+        IContainerEnvironment environment = GetEnvironment();
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
 
@@ -35,7 +35,7 @@ internal class IamTest
         }
     }
 
-    private static IContainerEnvironmentBuilder GetEnvironment()
+    private static IContainerEnvironment GetEnvironment()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithRabbitMq()

@@ -29,7 +29,7 @@ public class EventBrokerTestContext : TestContextBase<EventBrokerImpersonatedTes
         string text = notificationReader.GetAllText();
 
         Guid correlationId = correlationIdProvider.GetCorrelationId();
-        await eventMonitor.WaitForAllEventsToComplete(text, ContainerEnvironmentBuilder, correlationId);
+        await eventMonitor.WaitForAllEventsToComplete(text, Environment, correlationId);
 
         return new EventPublishedResult(correlationId);
     }

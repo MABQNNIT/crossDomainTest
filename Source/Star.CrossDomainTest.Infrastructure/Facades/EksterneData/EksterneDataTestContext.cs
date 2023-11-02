@@ -6,10 +6,10 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
 {
     protected override string GetConnectionString()
     {
-        return ContainerEnvironmentBuilder.EksterneData!.Database!.GetConnectionString(true);
+        return Environment.EksterneData!.Database!.GetConnectionString(true);
     }
 
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => ContainerEnvironmentBuilder.EksterneData.GetEventReceiverContainers();
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Environment.EksterneData.GetEventReceiverContainers();
 
     public EksterneDataTestContext(TestContextArgs<EksterneDataBatchJobFacade> args)
         : base(args)
@@ -20,12 +20,12 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
     {
         IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
         ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
-        return new EksterneDataImpersonatedTestContext(new EksterneDataFacades(testPerson, securityContext, serviceProvider), ContainerEnvironmentBuilder, eventMonitor, correlationIdCollector);
+        return new EksterneDataImpersonatedTestContext(new EksterneDataFacades(testPerson, securityContext, serviceProvider), Environment, eventMonitor, correlationIdCollector);
     }
 
     public async Task ExecuteDbOperationInStagingAsync(Func<DbHelper, TestPerson, Task> func)
     {
-        var dbHelper = new DbHelper(this.ContainerEnvironmentBuilder.EksterneData.StagingDatabase.GetConnectionString(true));
+        var dbHelper = new DbHelper(this.Environment.EksterneData.StagingDatabase.GetConnectionString(true));
         await func(dbHelper, TestPerson);
     }
 

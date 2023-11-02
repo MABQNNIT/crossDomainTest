@@ -2,12 +2,12 @@
 {
     public class VirksomhedsIndsatsEndpointProvider : IVirksomhedsIndsatsEndpointProvider
     {
-        private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
+        private readonly IContainerEnvironment _environment;
 
-        public VirksomhedsIndsatsEndpointProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+        public VirksomhedsIndsatsEndpointProvider(IContainerEnvironment environment)
         {
-            _containerEnvironmentBuilder = containerEnvironmentBuilder;
+            _environment = environment;
         }
-        public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.VirksomhedsIndsats!.WebApi!.GetMappedPublicPort(443)}/";
+        public string GetEndpoint() => $"https://localhost:{_environment!.VirksomhedsIndsats!.WebApi!.GetMappedPublicPort(443)}/";
     }
 }

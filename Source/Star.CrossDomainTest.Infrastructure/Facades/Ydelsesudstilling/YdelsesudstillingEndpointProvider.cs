@@ -2,12 +2,12 @@
 {
     public class YdelsesudstillingEndpointProvider : IYdelsesudstillingEndpointProvider
     {
-        private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
+        private readonly IContainerEnvironment _environment;
 
-        public YdelsesudstillingEndpointProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+        public YdelsesudstillingEndpointProvider(IContainerEnvironment environment)
         {
-            _containerEnvironmentBuilder = containerEnvironmentBuilder;
+            _environment = environment;
         }
-        public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.Ydelsesudstilling!.WebApi!.GetMappedPublicPort(443)}/";
+        public string GetEndpoint() => $"https://localhost:{_environment!.Ydelsesudstilling!.WebApi!.GetMappedPublicPort(443)}/";
     }
 }

@@ -9,9 +9,9 @@ namespace Star.CrossDomainTest.Infrastructure
         // Below code-chunks contains a lot of redundant code.
         // When the data catalog is more mature is makes sense to look for refactor patterns
 
-        public TestPersonBuilder GetDagpengeModtager(IContainerEnvironmentBuilder builder, string jobCenter = "10100", string municipality = "101")
+        public TestPersonBuilder GetDagpengeModtager(IContainerEnvironment environment, string jobCenter = "10100", string municipality = "101")
         {
-            return TestPersonBuilder.Create(builder)
+            return TestPersonBuilder.Create(environment)
                 .WithJobCenter(jobCenter)
                 .WithMunicipality(municipality)
                 .WithPersonName()
@@ -21,9 +21,9 @@ namespace Star.CrossDomainTest.Infrastructure
                 .InBorgerkommunikation(x => x.WithBorgerstamdata(PersonCivilRegistrationStatusTypeCodeList.RegistreretMedBopaelIDanskFolkeregister));
         }
 
-        public TestPersonBuilder GetKontanthjaelpsmodtager(IContainerEnvironmentBuilder builder, string jobCenter = "10100", string municipality = "101")
+        public TestPersonBuilder GetKontanthjaelpsmodtager(IContainerEnvironment environment, string jobCenter = "10100", string municipality = "101")
         {
-            return TestPersonBuilder.Create(builder)
+            return TestPersonBuilder.Create(environment)
                 .WithJobCenter(jobCenter)
                 .WithMunicipality(municipality)
                 .WithPersonName()

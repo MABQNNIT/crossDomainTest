@@ -1,0 +1,38 @@
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+
+public interface IContainerEnvironment
+{
+    IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; }
+    DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; }
+    DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; }
+    DockerMockedServer<JobnetMockServerEndpoint>? JobnetData { get; }
+    DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; }
+    DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; }
+    DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; }
+    JobSearchEnvironment JobSearch { get; }
+    TaxonomyEnvironment Taxonomy { get; }
+    TaxonomyAdminEnvironment TaxonomyAdmin { get; }
+    EksterneDataEnvironment EksterneData { get; }
+    EksternKommunikationEnvironment EksternKommunikation { get; }
+    BorgerkommunikationEnvironment Borgerkommunikation { get; }
+    VisiteringOgStatusEnvironment VisiteringOgStatus { get; }
+    KontaktforloebEnvironment Kontaktforloeb { get; }
+    BorgerindsatsEnvironment Borgerindsats { get; }
+    VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; }
+    MatchEnvironment Match { get; }
+    YdelsesudstillingEnvironment Ydelsesudstilling { get; }
+    WebAppContainer? Lss { get; }
+    JobnetEnvironment? JobnetApp { get; }
+    WebApiContainer? ApiGateway { get; }
+    IContainer? RabbitMqContainer { get; }
+    DatabaseContext? ProfileDataDb { get; }
+    DatabaseContext? BrokerServicesDb { get; }
+    IReadOnlyCollection<IContainer> Containers { get; }
+    AuthAccessEnvironment AuthAccess { get; }
+    IdentityServerEnvironment IdentityServer { get; }
+    Task StartAsync(Func<IContainerEnvironment, Task> onAfterDatabaseStartup);
+    string GetNameSeed(string containerName);
+    IEnumerable<IBusinessDomainEnvironment> GetBusinessDomains();
+}

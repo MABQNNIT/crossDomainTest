@@ -13,7 +13,7 @@ public class LssTest
     [Test]
     public async Task TestLss()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironment();
+        IContainerEnvironment environment = GetEnvironment();
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog
             .GetDagpengeModtager(environment)
@@ -47,7 +47,7 @@ public class LssTest
     [Test]
     public async Task UpdateJobcentertilknytningViaLss()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironment();
+        IContainerEnvironment environment = GetEnvironment();
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog
             .GetDagpengeModtager(environment)
@@ -80,7 +80,7 @@ public class LssTest
         }
     }
 
-    private static IContainerEnvironmentBuilder GetEnvironment()
+    private static IContainerEnvironment GetEnvironment()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithRabbitMq()

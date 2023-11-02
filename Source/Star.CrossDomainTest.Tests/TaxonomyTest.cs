@@ -4,7 +4,8 @@ using System.Net;
 using UpdateOccupationDto = Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar.UpdateOccupationDto;
 using UpdateOccupationRequestDto = Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar.UpdateOccupationRequestDto;
 using FluentAssertions;
-using Star.CrossDomainTest.Tests.LogValidation.Ecs;
+using Microsoft.Extensions.Logging;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;
 
 namespace Star.CrossDomainTest.Tests;
 

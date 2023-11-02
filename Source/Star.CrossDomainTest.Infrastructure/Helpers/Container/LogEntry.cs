@@ -2,9 +2,9 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-public class LogEntry
+public class LogEntry_old
 {
-    public LogEntry(DateTime timestamp, string level, string messageTemplate, string message, FieldsClass fields)
+    public LogEntry_old(DateTime timestamp, string level, string messageTemplate, string message, FieldsClass fields)
     {
         Timestamp = timestamp;
         Level = level;

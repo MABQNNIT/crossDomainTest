@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 internal class LogFileReader : ILogFileReader
 {
@@ -26,8 +28,8 @@ internal class LogFileReader : ILogFileReader
         var logLines = content.Split(new[] { "\r\n", "\r", "\n" }, StringSplitOptions.RemoveEmptyEntries);
 
         var logEntries = from le in logLines
-                         let logEntry = JsonSerializer.Deserialize<LogEntry>(le, GetOptions())
-                         where levels.Length == 0 || levels.Contains(Enum.Parse<LogLevel>(logEntry.Level))
+                         let logEntry = JsonSerializer.Deserialize<EcsLogEntry>(le, GetOptions())
+                         where levels.Length == 0 || levels.Contains(Enum.Parse<LogLevel>(logEntry.LogLevel))
                          select le;
 
         return logEntries;

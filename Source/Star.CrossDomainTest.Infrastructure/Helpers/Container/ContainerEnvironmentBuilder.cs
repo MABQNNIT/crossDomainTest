@@ -32,6 +32,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     public AuthAccessEnvironment AuthAccess { get; private set; } = new("2023.4.20", null, null);
     public WebApiContainer? ApiGateway { get; private set; }
     public IContainer? RabbitMqContainer { get; private set; }
+    public IContainer? RedisContainer { get; private set; }
     public DatabaseContext? ProfileDataDb { get; private set; }
     public DatabaseContext? BrokerServicesDb { get; private set; }
     private readonly DatabaseServer _databaseServer;
@@ -43,6 +44,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     private bool _networkCreated;
     private readonly IVolume _sslTrustStore;
     private bool _sslTrustStoreCreated;
+    private readonly IVolume _startRedisScript;
+    private bool _startRedisScriptCreated;
+    private readonly IVolume _redisConf;
+    private bool _redisConfCreated;
     private readonly List<IContainer> _containers = new();
     public IReadOnlyCollection<IContainer> Containers => _containers;
     private readonly IList<DatabaseFiles> _dataFilesList = new List<DatabaseFiles>();
@@ -57,6 +62,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
     private static int _webAppPortCounter = 7000;
     private static int _rabbitMqGuiPortCounter = 15673;
     private static int _rabbitMqServerPortCounter = 5673;
+    private static int _redisPortCounter = 6379;
 
     internal ContainerEnvironmentBuilder()
     {
@@ -69,6 +75,15 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         _sslTrustStore = new VolumeBuilder()
             .WithName(_randomSeed + "cross-domain-test-ssl-trust-store")
             .Build();
+
+        _startRedisScript = new VolumeBuilder()
+            .WithName(_randomSeed + "start-redis-script")
+            .Build();
+
+        _redisConf = new VolumeBuilder()
+            .WithName(_randomSeed + "redisConf")
+            .Build();
+
 
         StarLogger.Instance.MinLogLevel = LogLevel.Warning;
         TestcontainersSettings.Logger = StarLogger.Instance;
@@ -1160,6 +1175,25 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
     #endregion
 
+    public IContainerEnvironmentBuilderStep WithRedis()
+    {
+        int port = _redisPortCounter;
+        Increment(ref _redisPortCounter);
+
+        var RedisContainer = new ContainerBuilder()
+            .WithName(GetNameSeed("redis"))
+            .WithNetwork(_network)
+            .WithImage("starplatform.azurecr.io/redis:7.2.2-alpine3.18")
+            .WithPortBinding(port, 6379)
+            .WithWaitStrategy(Wait.ForUnixContainer())
+            .WithVolumeMount(_startRedisScript, "/start_redis.sh") //Cluster or no cluster?
+            .WithVolumeMount(_redisConf, "/usr/local/etc/redis/redis.conf")
+            .Build();
+
+        _containers.Add(RedisContainer);
+        return this;
+    }
+
     public IContainerEnvironmentBuilderStep WithApiGateway()
     {
         int port = _webApiPortCounter;
@@ -1472,6 +1506,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
         await _sslTrustStore.CreateAsync().ConfigureAwait(false);
         _sslTrustStoreCreated = true;
+
+        if(!RedisContainer.)
 
         //Set a breakpoint here to get a complete manual docker pull statement list.
         string fullDockerPullDebugString = string.Join(Environment.NewLine, _containers.Select(x => "docker pull " + x.Image.FullName).Distinct());

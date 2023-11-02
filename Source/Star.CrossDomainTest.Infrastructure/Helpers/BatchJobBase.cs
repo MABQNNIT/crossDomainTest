@@ -13,15 +13,21 @@ public abstract class BatchJobBase : IBatchJob
 
     public abstract string Name { get; }
 
-    public Guid CorrelationId { get; } = Guid.NewGuid();
+    protected abstract BuildBatchJobContainerDelegate? GetBatchJobContainer(IContainerEnvironment environment);
 
-    protected abstract IContainer BuildContainer(IContainerEnvironment environment, Guid correlationId);
+    public Guid CorrelationId { get; } = Guid.NewGuid();
 
     public async Task<BatchJobExecutionResult> Execute(IContainerEnvironment environment)
     {
         _correlationIdCollector.AddCorrelationId(CorrelationId);
 
-        await using (IContainer container = BuildContainer(environment, CorrelationId))
+        BuildBatchJobContainerDelegate? buildContainer = GetBatchJobContainer(environment);
+        if (buildContainer is null)
+        {
+            throw new ArgumentException($"Container for batchjob '{Name}' not added to environmentbuilder");
+        }
+
+        await using (IContainer container = buildContainer(Name, CorrelationId))
         {
             ReturnCode returnCode = await ExecuteBatchJob(container);
             (string Stdout, string Stderr) logs = await container.GetLogsAsync();

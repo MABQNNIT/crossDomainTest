@@ -5,8 +5,6 @@ using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-public delegate IContainer OnBuildBatchJobContainer(string batchJobName, Guid correlationId);
-
 internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IContainerEnvironment, IAsyncDisposable
 {
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
@@ -536,7 +534,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithEksterneDataEventPublisher()
     {
-        OnBuildBatchJobContainer func = (batchJobName, correlationId) =>
+        BuildBatchJobContainerDelegate func = (batchJobName, correlationId) =>
         new ContainerBuilder()
             .WithImage($"starplatform.azurecr.io/eksternedata-eventpublisher:{EksterneData.ImageVersion}")
             .WithName(GetNameSeed($"{batchJobName}-eksternedata-eventpublisher.star.localhost"))

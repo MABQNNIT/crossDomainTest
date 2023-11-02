@@ -53,5 +53,6 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithMockServerAnkiroManagement(string scriptSubFolder);
     IContainerEnvironmentBuilder WithIdentityServerDbSeeder();
     IContainerEnvironmentBuilder WithEksterneDataEventPublisher();
+    IContainerEnvironmentBuilder WithJobnet();
     IContainerEnvironment Build();
 }

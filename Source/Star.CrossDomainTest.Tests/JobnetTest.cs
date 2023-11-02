@@ -24,4 +24,18 @@ public class JobnetTest
             FindJobPage findJobPage = await homePage.FindYourNewJobSearch("elektriker");
         }
     }
+
+    [Test]
+    public async Task TestJobnetThroughContainers()
+    {
+        IContainerEnvironment environment = ContainerEnvironmentBuilderFactory.Create()
+            .WithJobnet()
+            .Build();
+
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        {
+        }
+    }
 }

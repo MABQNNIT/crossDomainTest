@@ -5,12 +5,7 @@
         [Test]
         public async Task BorgerindsatsSimpleTest()
         {
-            IContainerEnvironment environment = ContainerEnvironmentBuilderFactory
-                .Create()
-                .WithRabbitMq()
-                .WithProfileData()
-                .WithBorgerindsatsDb().WithBorgerindsatsWebApi()
-                .Build();
+            IContainerEnvironment environment = GetEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
 

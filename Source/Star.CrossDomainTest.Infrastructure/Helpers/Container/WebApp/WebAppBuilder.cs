@@ -25,13 +25,13 @@ public sealed class WebAppBuilder : ContainerBuilder<WebAppBuilder, WebAppContai
     protected override WebAppBuilder Init()
     {
         return base.Init()
-            //.WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
-            //.WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
-            //.WithEnvironment("DOTNET_ENVIRONMENT", "Development")
-            //.WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Path", Constants.localpfxpath)
-            //.WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", Constants.localpfxpass)
-            //.WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
-            //.WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
+            .WithEnvironment("ErrorHandling:ShowDetailsForUnhandledExceptions", "True")
+            .WithEnvironment("ASPNETCORE_ENVIRONMENT", "Development")
+            .WithEnvironment("DOTNET_ENVIRONMENT", "Development")
+            .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Path", Constants.LocalPfxPath)
+            .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", Constants.LocalPfxPassword)
+            .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
+            .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithExposedPort(443)
             //.WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy())) //TODO: this ought to be in place, but causes timeout exception when starting LSS in webapp.
             ;

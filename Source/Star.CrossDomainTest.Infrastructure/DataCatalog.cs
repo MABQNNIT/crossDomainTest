@@ -14,7 +14,7 @@ namespace Star.CrossDomainTest.Infrastructure
             return TestPersonBuilder.Create(environment)
                 .WithJobCenter(jobCenter)
                 .WithMunicipality(municipality)
-                .WithPersonName()
+                .WithPersonName("Dennis", null, "Dagpenge")
                 .WithPersonAddress()
                 .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
@@ -26,10 +26,63 @@ namespace Star.CrossDomainTest.Infrastructure
             return TestPersonBuilder.Create(environment)
                 .WithJobCenter(jobCenter)
                 .WithMunicipality(municipality)
-                .WithPersonName()
+                .WithPersonName("Konnie", null, "Kontanthjælp")
                 .WithPersonAddress()
                 .WithContactGroup(ContactGroupTypeCodeList.Kontanthjaelpsmodtager, DateTime.Today.AddDays(-30), null)
                 .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null);
+        }
+
+        public TestPersonBuilder GetFleksJobAnsat(IContainerEnvironment environment, string jobCenter = "10100", string municipality = "101")
+        {
+            return TestPersonBuilder.Create(environment)
+                .WithJobCenter(jobCenter)
+                .WithMunicipality(municipality)
+                .WithPersonName("Flemming", null, "Fleksjob")
+                .WithPersonAddress()
+                .WithContactGroup(ContactGroupTypeCodeList.Fleksjobansat, DateTime.Today.AddDays(-30), null);
+        }
+
+        public TestPersonBuilder GetUddannelseshjælpModtager(IContainerEnvironment environment, string jobCenter = "10100", string municipality = "101")
+        {
+            return TestPersonBuilder.Create(environment)
+                .WithJobCenter(jobCenter)
+                .WithMunicipality(municipality)
+                .WithPersonName("Ulla", null, "Uddannelseshjælp")
+                .WithPersonAddress()
+                .WithContactGroup(ContactGroupTypeCodeList.ModtagerAfUddannelseshjaelp, DateTime.Today.AddDays(-30), null)
+                .WithPersonCategory(PersonCategoryTypeCodeList.Aktivitetsparat);
+        }
+
+        public TestPersonBuilder GetJobParatKontakthjaelpsmodtager(IContainerEnvironment environment, string jobCenter = "10100", string municipality = "101")
+        {
+            return TestPersonBuilder.Create(environment)
+                .WithJobCenter(jobCenter)
+                .WithMunicipality(municipality)
+                .WithPersonName("Jesper", null, "Jobparat")
+                .WithPersonAddress()
+                .WithContactGroup(ContactGroupTypeCodeList.Kontanthjaelpsmodtager, DateTime.Today.AddDays(-30), null)
+                .WithPersonCategory(PersonCategoryTypeCodeList.Jobparat);
+        }
+
+        public TestPersonBuilder GetUdenYdelse(IContainerEnvironment environment, string jobCenter = "10100", string municipality = "101")
+        {
+            return TestPersonBuilder.Create(environment)
+                .WithJobCenter(jobCenter)
+                .WithMunicipality(municipality)
+                .WithPersonName("Ulrik", null, "UdenYdelse")
+                .WithPersonAddress()
+                .WithContactGroup(ContactGroupTypeCodeList.UdenYdelse, DateTime.Today.AddDays(-30), null);
+        }
+
+        public TestPersonBuilder GetRevalidering(IContainerEnvironment environment, string jobCenter = "10100", string municipality = "101")
+        {
+            return TestPersonBuilder.Create(environment)
+                .WithJobCenter(jobCenter)
+                .WithMunicipality(municipality)
+                .WithPersonName("Rene", null, "Revalidering")
+                .WithPersonAddress()
+                .WithContactGroup(ContactGroupTypeCodeList.Revalidering, DateTime.Today.AddDays(-30), null)
+                .WithUnemploymentFund("14");
         }
     }
 }

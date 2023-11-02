@@ -537,7 +537,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         BuildBatchJobContainerDelegate func = (batchJobName, correlationId) =>
         new ContainerBuilder()
             .WithImage($"starplatform.azurecr.io/eksternedata-eventpublisher:{EksterneData.ImageVersion}")
-            .WithName(GetNameSeed($"{batchJobName}-eksternedata-eventpublisher.star.localhost"))
+            .WithName(GetNameSeed($"eksternedata-batchjobs-{batchJobName.ToLower()}.star.localhost"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetNameSeed)

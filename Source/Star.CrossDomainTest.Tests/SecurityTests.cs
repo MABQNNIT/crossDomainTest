@@ -5,7 +5,7 @@ public class SecurityTests
     [Test]
     public async Task CallWebService_AsVariousOrganisationsAssociatedWithCitizen_ExpectNoErrors()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironment();
+        IContainerEnvironment environment = GetEnvironment();
 
         TestPersonBuilder builder = TestPersonBuilder.Create(environment)
             .WithJobCenter()
@@ -25,7 +25,7 @@ public class SecurityTests
     [Test]
     public async Task CallWebService_AsVariousOrganisationsNotAssociatedWithCitizen_ExpectNotAuthorizedWithErrorCode4575()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironment();
+        IContainerEnvironment environment = GetEnvironment();
 
         TestPersonBuilder builder = TestPersonBuilder.Create(environment)
             .WithJobCenter()
@@ -44,7 +44,7 @@ public class SecurityTests
     [Test]
     public async Task CallWebService_AsVariousOrganisationsNotAssociatedWithCallingUser_ExpectPermissionDeniedWithErrorCode1100()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironment();
+        IContainerEnvironment environment = GetEnvironment();
 
         TestPersonBuilder builder = TestPersonBuilder.Create(environment)
             .WithJobCenter()
@@ -61,7 +61,7 @@ public class SecurityTests
         }
     }
 
-    private IContainerEnvironmentBuilder GetEnvironment()
+    private IContainerEnvironment GetEnvironment()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithRabbitMq()

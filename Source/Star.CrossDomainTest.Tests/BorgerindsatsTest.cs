@@ -1,13 +1,11 @@
-﻿using Star.CrossDomainTest.Infrastructure;
-
-namespace Star.CrossDomainTest.Tests
+﻿namespace Star.CrossDomainTest.Tests
 {
     public class BorgerindsatsTest
     {
         [Test]
         public async Task BorgerindsatsSimpleTest()
         {
-            IContainerEnvironmentBuilder environment = GetEnvironment();
+            IContainerEnvironment environment = GetEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
 
@@ -17,7 +15,7 @@ namespace Star.CrossDomainTest.Tests
             }
         }
 
-        private static IContainerEnvironmentBuilder GetEnvironment()
+        private static IContainerEnvironment GetEnvironment()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()

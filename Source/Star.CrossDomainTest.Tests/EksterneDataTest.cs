@@ -7,17 +7,17 @@ namespace Star.CrossDomainTest.Tests
         [Test]
         public async Task EksterneDataSimpleTest()
         {
-            IContainerEnvironmentBuilder environment = GetEnvironment();
+            IContainerEnvironment environment = GetEnvironment();
 
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment).InEksterneData(x => x.WithJobCenterInformation("Jobcenter København", 10100));
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
-                //await executor.InEksterneData().AsStar().Call(x => x.JobcenterOplysninger)
+                await executor.InEksterneData().AsStar().Call(x => x.Jobcenter.V1.GetJobcenterOplysninger(10100));
             }
         }
 
-        private static IContainerEnvironmentBuilder GetEnvironment()
+        private static IContainerEnvironment GetEnvironment()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()

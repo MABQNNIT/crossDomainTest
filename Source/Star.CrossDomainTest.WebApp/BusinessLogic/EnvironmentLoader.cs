@@ -9,7 +9,7 @@ public static class EnvironmentLoader
 {
     private static bool _isLoaded = false;
 
-    private static IContainerEnvironmentBuilder? _environment = null;
+    private static IContainerEnvironment? _environment = null;
 
     public static async Task Load()
     {
@@ -18,7 +18,7 @@ public static class EnvironmentLoader
             return;
         }
 
-        IContainerEnvironmentBuilder environment = CreateFullEnvironment();
+        IContainerEnvironment environment = CreateFullEnvironment();
 
         await environment.StartAsync(async builder =>
         {
@@ -35,15 +35,15 @@ public static class EnvironmentLoader
         _environment = environment;
     }
 
-    private static IContainerEnvironmentBuilder CreateFullEnvironment()
+    private static IContainerEnvironment CreateFullEnvironment()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithRabbitMq()
             .WithProfileData()
             .WithStagingDwh()
-            .WithMockServerDfdg("Simple1")
-            .WithMockServerJobnet("Simple1")
-            .WithMockServerLegacy("Simple1")
+            .WithMockServerDfdg(scriptSubFolder: "Simple1")
+            .WithMockServerJobnet(scriptSubFolder: "Simple1")
+            .WithMockServerLegacy(scriptSubFolder: "Simple1")
             .WithJobSearchDb().WithJobSearchWebApi()
             .WithBorgerkommunikationDb().WithBorgerkommunikationWebApi()
             .WithEksternkommunikationDb().WithEksternkommunikationWebApi()
@@ -56,7 +56,7 @@ public static class EnvironmentLoader
             .Build();
     }
 
-    public static IContainerEnvironmentBuilder GetEnvironment()
+    public static IContainerEnvironment GetEnvironment()
     {
         return _environment ?? throw new Exception("TODO");
     }

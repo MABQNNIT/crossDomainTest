@@ -13,13 +13,13 @@ public class YdelsesudstillingTestContext : TestContextBase<YdelsesudstillingImp
     {
         IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
         ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
-        return new YdelsesudstillingImpersonatedTestContext(new YdelsesudstillingFacades(testPerson, securityContext, serviceProvider), ContainerEnvironmentBuilder, eventMonitor, correlationIdCollector);
+        return new YdelsesudstillingImpersonatedTestContext(new YdelsesudstillingFacades(testPerson, securityContext, serviceProvider), Environment, eventMonitor, correlationIdCollector);
     }
 
     protected override string GetConnectionString()
     {
-        return ContainerEnvironmentBuilder.Ydelsesudstilling!.Database!.GetConnectionString(true);
+        return Environment.Ydelsesudstilling!.Database!.GetConnectionString(true);
     }
 
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => ContainerEnvironmentBuilder.Ydelsesudstilling.GetEventReceiverContainers();
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Environment.Ydelsesudstilling.GetEventReceiverContainers();
 }

@@ -1,7 +1,7 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-public interface IEnvironment
+public interface IBusinessDomainEnvironment
 {
     IEnumerable<EventReceiverContainer?> GetEventReceiverContainers();
-    WebApiContainer? GetWebApi();
+    IWebApi GetWebApi();
 }

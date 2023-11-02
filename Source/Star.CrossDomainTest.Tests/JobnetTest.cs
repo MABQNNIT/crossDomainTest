@@ -9,10 +9,10 @@ namespace Star.CrossDomainTest.Tests;
 public class JobnetTest
 {
     [Test]
-    [Ignore("Work in progress")]
+    [Ignore("WIP")]
     public async Task TestJobnet()
     {
-        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create().Build();
+        IContainerEnvironment environment = ContainerEnvironmentBuilderFactory.Create().Build();
 
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
@@ -20,12 +20,22 @@ public class JobnetTest
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             HomePage homePage = await context.GotoHomePage();
-            DitJobnetPage ditJobnetPage = await homePage.Menu.OpenDitJobnet();
-            JoblogPage joblogPage = await ditJobnetPage.Menu.OpenJoblog();
-            FindJobPage findJobPage = await joblogPage.Menu.OpenFindJob();
+            await homePage.AcceptCookies();
+            FindJobPage findJobPage = await homePage.FindYourNewJobSearch("elektriker");
+        }
+    }
 
-            //HomePage homePage2 = await context.GotoHomePage();
-            //await homePage2.ClickHello();
+    [Test]
+    public async Task TestJobnetThroughContainers()
+    {
+        IContainerEnvironment environment = ContainerEnvironmentBuilderFactory.Create()
+            .WithJobnet()
+            .Build();
+
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        {
         }
     }
 }

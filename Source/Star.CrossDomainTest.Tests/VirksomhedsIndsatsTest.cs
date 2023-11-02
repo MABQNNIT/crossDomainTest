@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Tests
         [Test]
         public async Task VirksomhedsIndsatsSimpleTest()
         {
-            IContainerEnvironmentBuilder environment = GetEnvironment();
+            IContainerEnvironment environment = GetEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
 
@@ -17,7 +17,7 @@ namespace Star.CrossDomainTest.Tests
             }
         }
 
-        private static IContainerEnvironmentBuilder GetEnvironment()
+        private static IContainerEnvironment GetEnvironment()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()

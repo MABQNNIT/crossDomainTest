@@ -2,12 +2,12 @@
 {
     public class MatchEndpointProvider : IMatchEndpointProvider
     {
-        private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
+        private readonly IContainerEnvironment _environment;
 
-        public MatchEndpointProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+        public MatchEndpointProvider(IContainerEnvironment environment)
         {
-            _containerEnvironmentBuilder = containerEnvironmentBuilder;
+            _environment = environment;
         }
-        public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.Match!.WebApi!.GetMappedPublicPort(443)}/";
+        public string GetEndpoint() => $"https://localhost:{_environment!.Match!.WebApi!.GetMappedPublicPort(443)}/";
     }
 }

@@ -1,6 +1,5 @@
 ﻿using FluentAssertions;
 using Star.JobSearch.ClientApi.V3.Cv;
-using Star.VisiteringOgStatus.CodeLists;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
@@ -11,10 +10,10 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         [Test]
         public async Task PublishBorgerstamdataOpdateretEvent_WithAddressChange_ExpectAdressUpdatedAtPersonsCV()
         {
-            IContainerEnvironmentBuilder environment = CreateEnvironment();
+            IContainerEnvironment environment = CreateEnvironment();
 
             TestPersonBuilder builder = TestPersonBuilder.Create(environment)
-                .WithJobCenter("10100")
+                .WithJobCenter()
                 .WithPersonName()
                 .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
                 .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
@@ -23,9 +22,8 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
             {
                 // 2. Opdatér adresse i BI og afvikl EventPublisher
-                await executor.InEksterneData().ExecuteDbOperationAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
+                await executor.InEksterneData().ExecuteDbOperationInStagingAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
                 IBatchJobResult handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
-                await handle.WaitForAllEventsToComplete();
 
                 var cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.GetCv());
                 VerifyAddress(cvAfterUpdate.ReturnValue, "Gærtorvet", "1", "1799", "København");
@@ -41,7 +39,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             actual.DistrictName.Should().Be(districtName);
         }
 
-        private static IContainerEnvironmentBuilder CreateEnvironment()
+        private static IContainerEnvironment CreateEnvironment()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()
@@ -53,6 +51,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithBorgerkommunikationDb()
                 .WithBorgerkommunikationWebApi()
                 .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
+                .WithEksterneDataEventPublisher()
                 .Build();
         }
     }

@@ -2,12 +2,12 @@
 {
     public class BorgerkommunikationEndpointProvider : IBorgerkommunikationEndpointProvider
     {
-        private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
+        private readonly IContainerEnvironment _environment;
 
-        public BorgerkommunikationEndpointProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+        public BorgerkommunikationEndpointProvider(IContainerEnvironment environment)
         {
-            _containerEnvironmentBuilder = containerEnvironmentBuilder;
+            _environment = environment;
         }
-        public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.Borgerkommunikation!.WebApi!.GetMappedPublicPort(443)}/";
+        public string GetEndpoint() => $"https://localhost:{_environment!.Borgerkommunikation!.WebApi!.GetMappedPublicPort(443)}/";
     }
 }

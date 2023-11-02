@@ -2,6 +2,5 @@
 
 public interface IActionCompletedResult
 {
-    Task WaitForAllEventsToComplete();
     Guid CorrelationId { get; }
 }

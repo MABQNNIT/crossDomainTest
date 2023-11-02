@@ -1,27 +1,32 @@
 ﻿using Microsoft.Playwright;
-using Star.CrossDomainTest.Infrastructure.UiTest;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet.PageObjects;
 
 public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
 {
-    private readonly ILocator _helloAndersButton, _okButton;
+    private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton;
     public HomePage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _helloAndersButton = uiTestArguments.Page.GetByRole(AriaRole.Button, new() { Name = "Hello Anders, klik her" });
-        _okButton = uiTestArguments.Page.GetByRole(AriaRole.Button, new() { Name = "Ok" });
-        uiTestArguments.Page.Dialog += page_Dialog_EventHandler;
+        //_findYourNewJobSearchField = uiTestArguments.Page.GetByRole(AriaRole.Button, new() { Name = "Hello Anders, klik her" });
+        //_searchButton = uiTestArguments.Page.GetByRole(AriaRole.Button, new() { Name = "Ok" });
+
+        _findYourNewJobSearchField = Arguments.Page.GetByPlaceholder("(Søg efter stilling eller virksomhed");
+        _searchButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Søg" });
+        _acceptRequiredCookiesButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Kun nødvendige cookies" });
     }
 
-    public async Task ClickHello()
+    public async Task<FindJobPage> FindYourNewJobSearch(string searchString)
     {
-        await _helloAndersButton.ClickAsync().WaitAsync(TimeSpan.FromSeconds(2));
-        await _okButton.ClickAsync();
+        return await Execute(async arguments =>
+        {
+            await _findYourNewJobSearchField.FillAsync(searchString);
+            await _searchButton.ClickAsync();
+            return new FindJobPage(Arguments);
+        });
     }
 
-    private void page_Dialog_EventHandler(object? sender, IDialog dialog)
+    public async Task AcceptCookies()
     {
-        dialog.DismissAsync();
-        Arguments.Page.Dialog -= page_Dialog_EventHandler;
+        //await _acceptRequiredCookiesButton.ClickAsync();
     }
 }

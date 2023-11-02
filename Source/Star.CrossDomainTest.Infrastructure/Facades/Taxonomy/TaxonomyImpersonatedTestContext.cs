@@ -2,8 +2,8 @@
 
 public class TaxonomyImpersonatedTestContext : ImpersonatedTestContextBase<TaxonomyFacades>
 {
-    public TaxonomyImpersonatedTestContext(TaxonomyFacades facades, IContainerEnvironmentBuilder environment, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
-        : base(facades, environment, x => x.Taxonomy, eventMonitor, correlationIdCollector)
+    public TaxonomyImpersonatedTestContext(TaxonomyFacades facades, IContainerEnvironment environment, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
+        : base(facades, environment, eventMonitor, correlationIdCollector)
     {
     }
 }

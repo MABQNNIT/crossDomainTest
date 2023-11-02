@@ -1,7 +1,7 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
 
-public record EksternKommunikationEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database, EventReceiverContainer? Foundation, EventReceiverContainer? BorgerkommunikationEventReceiver, EventReceiverContainer? VisiteringOgStatusEventReceiver, EventReceiverContainer? EksterneDataEventReceiver, EventReceiverContainer? DfdgEventReceiver, IContainer QueuedMessageDispatchService) : IEnvironment
+public record EksternKommunikationEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database, EventReceiverContainer? Foundation, EventReceiverContainer? BorgerkommunikationEventReceiver, EventReceiverContainer? VisiteringOgStatusEventReceiver, EventReceiverContainer? EksterneDataEventReceiver, EventReceiverContainer? DfdgEventReceiver, IContainer QueuedMessageDispatchService) : IBusinessDomainEnvironment, IWebApi, IDatabase
 {
     public IEnumerable<EventReceiverContainer?> GetEventReceiverContainers()
     {
@@ -12,5 +12,5 @@ public record EksternKommunikationEnvironment(string ImageVersion, WebApiContain
         yield return DfdgEventReceiver;
     }
 
-    public WebApiContainer? GetWebApi() => WebApi;
+    public IWebApi GetWebApi() => this;
 }

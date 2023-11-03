@@ -1,4 +1,5 @@
-﻿using DotNet.Testcontainers.Networks;
+﻿using System.Linq.Expressions;
+using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
@@ -50,14 +51,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     private const bool IsLocalHost = false;
     private const bool DoCleanUp = true;
 
-    //below fields are static to ensure that port numbers are calculated across all parallel running tests (==> expect no port collision)
-    private static int _wireMockPortCounter = 6000;
-    private static int _sqlPortCounter = 1434;
-    private static int _webApiPortCounter = 5000;
-    private static int _webAppPortCounter = 7000;
-    private static int _rabbitMqGuiPortCounter = 15673;
-    private static int _rabbitMqServerPortCounter = 5673;
-
     internal ContainerEnvironmentBuilder()
     {
         _randomSeed = GenerateRandomSeed() + "-";
@@ -75,8 +68,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
         WithInit();
 
-        int port = _sqlPortCounter;
-        Increment(ref _sqlPortCounter);
+        int port = PortManager.Instance.GetIncrementedSqlPort();
         string sqlServerContainerName = GetName("sql-server");
         MsSqlContainer sqlContainer = WithSqlServer(port, sqlServerContainerName);
         _databaseServer = new DatabaseServer(sqlContainer, port, sqlServerContainerName);
@@ -163,10 +155,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         return this;
     }
 
+
     public IContainerEnvironmentBuilder WithBorgerindsatsWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -239,8 +231,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithBorgerkommunikationWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -314,8 +305,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithJobSearchWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -394,8 +384,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithEksternkommunikationWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
+
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => RabbitMqContainer)
@@ -502,8 +492,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithEksterneDataWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -594,8 +583,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithKontaktforloebWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -663,8 +651,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithMatchWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -698,8 +685,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithTaxonomyAdmin()
     {
-        int apiPort = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int apiPort = PortManager.Instance.GetIncrementedWebApiPort();
 
         var containerBff = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -739,8 +725,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             BackendForFrontend = containerBff
         };
 
-        int appPort = _webAppPortCounter;
-        Increment(ref _webAppPortCounter);
+        int appPort = PortManager.Instance.GetIncrementedWebAppPort();
+
         var containerUi = new WebAppBuilder()
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => TaxonomyAdmin.BackendForFrontend)
@@ -785,8 +771,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     }
     public IContainerEnvironmentBuilder WithTaxonomyWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -841,8 +826,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithVirksomhedsIndsatsWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -915,8 +899,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithVisiteringOgStatusWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -985,8 +968,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithYdelsesudstillingWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -1075,8 +1057,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithIdentityServer()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -1124,8 +1105,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithAuthAccess()
     {
-        int port = _webApiPortCounter;
-        Interlocked.Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -1169,8 +1149,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     private void AddJobnetUi()
     {
-        int appPort = _webAppPortCounter;
-        Increment(ref _webAppPortCounter);
+        int appPort = PortManager.Instance.GetIncrementedWebAppPort();
         var containerUi = new WebAppBuilder()
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => JobnetApp.BackendForFrontend)
@@ -1199,8 +1178,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     private void AddJobnetBff()
     {
-        int apiPort = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int apiPort = PortManager.Instance.GetIncrementedWebApiPort();
 
         var containerBff = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -1235,8 +1213,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     {
         string conStr = _databaseServer.GetConnectionString("umbracoDb", IsLocalHost, MsSqlBuilder.SaCredentials);
 
-        int cmsPort = _webAppPortCounter;
-        Increment(ref _webAppPortCounter);
+        int cmsPort = PortManager.Instance.GetIncrementedWebAppPort();
         var containerCms = new WebAppBuilder()
             .DependsOnExpression(() => _initContainer)
             .WithImage($"starplatform.azurecr.io/borger-cms:{JobnetApp.ImageVersion}") //let's use the same image tag as jobnet even though borger-cms and jobnet are not in the same repository
@@ -1263,8 +1240,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithApiGateway()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var apiGateway = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -1297,10 +1273,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithRabbitMq()
     {
-        int portServer = _rabbitMqServerPortCounter;
-        int portManagementUi = _rabbitMqGuiPortCounter;
-        Increment(ref _rabbitMqServerPortCounter);
-        Increment(ref _rabbitMqGuiPortCounter);
+        int portServer = PortManager.Instance.GetIncrementedRabbitMqServerPort();
+        int portManagementUi = PortManager.Instance.GetIncrementedRabbitMqGuiPort();
 
         RabbitMqContainer = new ContainerBuilder()
             .WithName(GetName("myrabbitMq"))
@@ -1318,8 +1292,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithLss()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
         var container = new WebAppBuilder()
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => JobSearch.WebApi)
@@ -1368,10 +1341,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithMockServerWebHook(string scriptSubFolder)
     {
-        int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
-        int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
+        int httpPort = PortManager.Instance.GetIncrementedWireMockPort();
+        int httpsPort = PortManager.Instance.GetIncrementedWireMockPort();
 
         string webhookSeed = GenerateRandomSeed();
 
@@ -1383,10 +1354,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     public IContainerEnvironmentBuilder WithMockServerDawa(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Dawa);
-        int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
-        int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
+        int httpPort = PortManager.Instance.GetIncrementedWireMockPort();
+        int httpsPort = PortManager.Instance.GetIncrementedWireMockPort();
 
         Dawa = new DockerMockedServer<DawaMockServerEndpoint>(GetName("dawa"), httpPort, httpsPort, new DawaMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Dawa);
@@ -1395,10 +1364,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     public IContainerEnvironmentBuilder WithMockServerDfdg(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Dfdg);
-        int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
-        int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
+        int httpPort = PortManager.Instance.GetIncrementedWireMockPort();
+        int httpsPort = PortManager.Instance.GetIncrementedWireMockPort();
 
         Dfdg = new DockerMockedServer<DfdgMockServerEndpoint>(GetName("dfdg"), httpPort, httpsPort, new DfdgMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Dfdg);
@@ -1407,10 +1374,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     public IContainerEnvironmentBuilder WithMockServerJobnet(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.JobnetData);
-        int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
-        int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
+        int httpPort = PortManager.Instance.GetIncrementedWireMockPort();
+        int httpsPort = PortManager.Instance.GetIncrementedWireMockPort();
 
         JobnetData = new DockerMockedServer<JobnetMockServerEndpoint>(GetName("jobnet"), httpPort, httpsPort, new JobnetMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(JobnetData);
@@ -1419,10 +1384,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     public IContainerEnvironmentBuilder WithMockServerLegacy(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Legacy);
-        int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
-        int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
+        int httpPort = PortManager.Instance.GetIncrementedWireMockPort();
+        int httpsPort = PortManager.Instance.GetIncrementedWireMockPort();
 
         Legacy = new DockerMockedServer<LegacyMockServerEndpoint>(GetName("legacy"), httpPort, httpsPort, new LegacyMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(Legacy);
@@ -1431,10 +1394,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     public IContainerEnvironmentBuilder WithMockServerAnkiroSearch(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.AnkiroSearch);
-        int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
-        int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
+        int httpPort = PortManager.Instance.GetIncrementedWireMockPort();
+        int httpsPort = PortManager.Instance.GetIncrementedWireMockPort();
 
         AnkiroSearch = new DockerMockedServer<AnkiroSearchMockServerEndpoint>(GetName("ankiro-search"), httpPort, httpsPort, new AnkiroSearchMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(AnkiroSearch);
@@ -1443,10 +1404,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     public IContainerEnvironmentBuilder WithMockServerAnkiroManagement(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.AnkiroManagement);
-        int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
-        int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
+        int httpPort = PortManager.Instance.GetIncrementedWireMockPort();
+        int httpsPort = PortManager.Instance.GetIncrementedWireMockPort();
 
         AnkiroManagement = new DockerMockedServer<AnkiroManagementMockServerEndpoint>(GetName("ankiro-management"), httpPort, httpsPort, new AnkiroManagementMockServerEndpoint(scriptSubFolder));
         return WithCustomMockServer(AnkiroManagement);
@@ -1554,11 +1513,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         {
             throw new NotSupportedException("Only one instance of this mock can run");
         }
-    }
-
-    private static void Increment(ref int portCounter)
-    {
-        Interlocked.Increment(ref portCounter);
     }
 
     public string GetName(string containerName) => _randomSeed + containerName + ".star.localhost";

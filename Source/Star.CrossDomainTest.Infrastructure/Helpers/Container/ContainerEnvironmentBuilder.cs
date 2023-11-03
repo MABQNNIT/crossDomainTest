@@ -77,7 +77,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
         int port = _sqlPortCounter;
         Increment(ref _sqlPortCounter);
-        string sqlServerContainerName = GetNameSeed("sql-server.star.localhost");
+        string sqlServerContainerName = GetNameSeed("sql-server");
         MsSqlContainer sqlContainer = WithSqlServer(port, sqlServerContainerName);
         _databaseServer = new DatabaseServer(sqlContainer, port, sqlServerContainerName);
     }
@@ -722,7 +722,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
             .WithEnvironment("TaxonomyAdminBffOptions__SessionLifetime", "60")
             .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{ApiGateway.ToDockerHttpsEndpoint()}")
-            .WithEnvironment("TaxonomyAdminBffOptions__UmbracoServiceUrl", "https://umbracopoc.star.localhost") //TODO: fix me
             .WithEnvironment("TaxonomyAdminBffOptions__RedisHosts", "redis-1:6379,redis-2:6379,redis-3:6379")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisPassword", "bffpassword")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisUserName", "taxonomyadminbff")
@@ -1563,7 +1562,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Interlocked.Increment(ref portCounter);
     }
 
-    public string GetNameSeed(string containerName) => _randomSeed + containerName;
+    public string GetNameSeed(string containerName) => _randomSeed + containerName + ".star.localhost";
 
     public async Task StartAsync(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
     {
@@ -1666,7 +1665,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         });
 
         await Task.WhenAll(tasks);
-        await _databaseServer.Container.GetExtentedEventWrapper().StartExtentedEvents();
+        await _databaseServer.Container.GetExtendedEventWrapper().StartExtendedEvents();
     }
 
     private static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);

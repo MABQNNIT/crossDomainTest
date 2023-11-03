@@ -315,7 +315,7 @@ public class TestExecutor : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         await SaveContainerLogs(Environment);
-        await Environment.GetSqlServer().GetExtentedEventWrapper().StopExtentedEvents();
+        await Environment.GetSqlServer().GetExtendedEventWrapper().StopExtendedEvents();
         //lets ensure that Guid.Empty has not been used - eg. as MetaDataJson correlation id
 
         //TODO: below code can be introduced when all silos used star.foundation >= 2023.4.0.73 (as this version introduces 

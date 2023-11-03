@@ -22,8 +22,8 @@ public sealed class MsSqlContainer : DockerContainer
             }, CancellationToken.None).ConfigureAwait(false);
     }
 
-    public IExtentedEventWrapper GetExtentedEventWrapper()
+    public IExtendedEventWrapper GetExtendedEventWrapper()
     {
-        return new ExtentedEventWrapper(this);
+        return new ExtendedEventWrapper(this);
     }
 }

@@ -53,4 +53,5 @@ public interface IContainerEnvironmentBuilderStep
     IContainerEnvironmentBuilderStep WithMockServerAnkiroManagement(string scriptSubFolder);
     IContainerEnvironmentBuilder Build();
     IContainerEnvironmentBuilderStep WithIdentityServerDbSeeder();
+    IContainerEnvironmentBuilderStep WithRedis();
 }

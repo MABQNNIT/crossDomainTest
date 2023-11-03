@@ -720,6 +720,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .DependsOnExpression(() => IdentityServer.WebApi)
             .DependsOnExpression(() => Taxonomy.WebApi)
             .DependsOnExpression(() => ApiGateway)
+            .DependsOnExpression(() => RedisContainer)
             .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui-bff:{TaxonomyAdmin.ImageVersion}")
             .WithName(GetNameSeed("taxonomyadminbff.star.localhost"))
             .WithCleanUp(DoCleanUp)
@@ -737,7 +738,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithEnvironment("TaxonomyAdminBffOptions__SessionLifetime", "60")
             .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{ApiGateway.ToDockerHttpsEndpoint()}")
             .WithEnvironment("TaxonomyAdminBffOptions__UmbracoServiceUrl", "https://umbracopoc.star.localhost") //TODO: fix me
-            .WithEnvironment("TaxonomyAdminBffOptions__RedisHosts", "redis-1:6379,redis-2:6379,redis-3:6379")
+            .WithEnvironment("TaxonomyAdminBffOptions__RedisHosts", $"redis-1:6379,redis-2:6379,redis-3:6379,{RedisContainer.Hostname}:6379")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisPassword", "bffpassword")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisUserName", "taxonomyadminbff")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisPrefix", "taxonomyadminbff")
@@ -1180,7 +1181,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
         int port = _redisPortCounter;
         Increment(ref _redisPortCounter);
 
-        var RedisContainer = new ContainerBuilder()
+        var container = new ContainerBuilder()
             .WithName(GetNameSeed("redis"))
             .WithNetwork(_network)
             .WithImage("starplatform.azurecr.io/redis:7.2.2-alpine3.18")
@@ -1190,7 +1191,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             .WithVolumeMount(_redisConf, "/usr/local/etc/redis/redis.conf")
             .Build();
 
-        _containers.Add(RedisContainer);
+        _containers.Add(container);
+        RedisContainer = container;
         return this;
     }
 
@@ -1506,8 +1508,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
 
         await _sslTrustStore.CreateAsync().ConfigureAwait(false);
         _sslTrustStoreCreated = true;
-
-        if(!RedisContainer.)
 
         //Set a breakpoint here to get a complete manual docker pull statement list.
         string fullDockerPullDebugString = string.Join(Environment.NewLine, _containers.Select(x => "docker pull " + x.Image.FullName).Distinct());

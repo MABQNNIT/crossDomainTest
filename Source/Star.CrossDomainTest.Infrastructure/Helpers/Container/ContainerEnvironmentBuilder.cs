@@ -243,6 +243,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => Borgerkommunikation.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => ProfileDataDb)
             .WithImage($"starplatform.azurecr.io/borgerkommunikation-webapi:{Borgerkommunikation.ImageVersion}")
             //.WithImage($"borgerkommunikation-webapi:latest") //til test lokalt
             .WithName(GetName("borgerkommunikation-webapi"))
@@ -255,10 +259,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => Borgerkommunikation.Database)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
@@ -318,6 +318,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => JobSearch.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => ProfileDataDb)
             .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{JobSearch.ImageVersion}")
             //.WithImage($"jobsearch-webapi:latest")
             .WithName(GetName("jobsearch-webapi"))
@@ -333,10 +337,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => JobSearch.Database)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
@@ -397,6 +397,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
         var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => EksternKommunikation.Database)
             .WithImage($"starplatform.azurecr.io/eksternkommunikation-webapi:{EksternKommunikation.ImageVersion}")
             .WithName(GetName("eksternkommunikation-webapi"))
             .WithCleanUp(DoCleanUp)
@@ -407,9 +410,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => EksternKommunikation.Database)
             .Build();
         _containers.Add(container);
 
@@ -424,6 +424,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     public IContainerEnvironmentBuilder WithEksternkommunikationQueuedMessageDispatchService()
     {
         var container = new ContainerBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => EksternKommunikation.Database)
             .WithImage($"starplatform.azurecr.io/eksternkommunikation-queued-message-dispatch-service:{EksternKommunikation.ImageVersion}")
             .WithName(GetName("eksternkommunikation-queued-message-dispatch-service"))
             .WithCleanUp(DoCleanUp)
@@ -433,8 +435,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithEnvironment("AppSettings__MinimumDurationBetweenBackgroundTaskRunsInSeconds", "10")
             .WithEnvironment("AppSettings__MinimumDurationBetweenMessageDistributionRetriesInSeconds", "10")
             .WithEnvironment("ConnectionStrings__UserConnectionString", EksternKommunikation.Database!.GetConnectionString(IsLocalHost))
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => EksternKommunikation.Database)
             //.WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
             .Build();
         _containers.Add(container);
@@ -506,6 +506,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => EksterneData.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => ProfileDataDb)
             .WithImage($"starplatform.azurecr.io/eksternedata-webapi:{EksterneData.ImageVersion}")
             //.WithImage($"eksternedata-webapi:latest") //til test lokalt
             .WithName(GetName("eksternedata-webapi"))
@@ -517,10 +521,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => EksterneData.Database)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
@@ -536,6 +536,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     {
         BuildBatchJobContainerDelegate func = (batchJobName, correlationId) =>
         new ContainerBuilder()
+            .DependsOnExpression(() => EksterneData.StagingDatabase)
+            .DependsOnExpression(() => RabbitMqContainer)
             .WithImage($"starplatform.azurecr.io/eksternedata-eventpublisher:{EksterneData.ImageVersion}")
             .WithName(GetName($"eksternedata-batchjobs-{batchJobName.ToLower()}"))
             .WithCleanUp(DoCleanUp)
@@ -545,8 +547,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithEnvironment("ConnectionStrings__BiStaging", EksterneData.StagingDatabase!.GetConnectionString(IsLocalHost))
             .WithEnvironment("CorrelationId", correlationId.ToString())
             .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJobName)
-            .DependsOnExpression(() => EksterneData.StagingDatabase)
-            .DependsOnExpression(() => RabbitMqContainer)
             .Build();
 
         EksterneData = EksterneData with
@@ -598,6 +598,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => Kontaktforloeb.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => ProfileDataDb)
             .WithImage($"starplatform.azurecr.io/kontaktforloeb-webapi:{Kontaktforloeb.ImageVersion}")
             .WithName(GetName("kontaktforloeb-webapi"))
             .WithCleanUp(DoCleanUp)
@@ -609,10 +613,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => Kontaktforloeb.Database)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
@@ -667,6 +667,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => Match.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => ProfileDataDb)
             .WithImage($"starplatform.azurecr.io/match-webapi:{Match.ImageVersion}")
             .WithName(GetName("match-webapi"))
             .WithCleanUp(DoCleanUp)
@@ -678,10 +682,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => Match.Database)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
@@ -742,6 +742,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         int appPort = _webAppPortCounter;
         Increment(ref _webAppPortCounter);
         var containerUi = new WebAppBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => TaxonomyAdmin.BackendForFrontend)
             .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui:{TaxonomyAdmin.ImageVersion}")
             .WithName(GetName("taxonomyadmin"))
             .WithCleanUp(DoCleanUp)
@@ -756,8 +758,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(appPort, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => TaxonomyAdmin.BackendForFrontend)
             .Build();
 
         _containers.Add(containerUi);
@@ -789,11 +789,16 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => Taxonomy.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => IdentityServer.WebApi)
+            .DependsOnExpression(() => ApiGateway)
             .WithImage($"starplatform.azurecr.io/taxonomy:{Taxonomy.ImageVersion}")
             .WithName(GetName("taxonomybackend"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            //.AddEventBrokerConfiguration(GetNameSeed)
+            .AddEventBrokerConfiguration(GetName)
             .WithEnvironment("ConnectionStrings__TaxonomyUserConnectionString", Taxonomy.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("AppSettings__ConceptUriNameSpace", "http://data.star.dk/esco-star/occupation/")
             .WithEnvironment("IdentityServerSettings__Authority", IdentityServer.ToDockerHttpsEndpoint(GetName(IdentityServer.BaseName())))
@@ -806,11 +811,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => Taxonomy.Database)
-            //.DependsOnExpression(() => RabbitMqContainer)
-            //.DependsOnExpression(() => IdentityServer.WebApi)
-            //.DependsOnExpression(() => ApiGateway)
             .Build();
 
         _containers.Add(container);
@@ -845,6 +845,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => VirksomhedsIndsats.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => ProfileDataDb)
             .WithImage($"starplatform.azurecr.io/virksomhedsindsats-webapi:{VirksomhedsIndsats.ImageVersion}")
             .WithName(GetName("virksomhedsindsats-webapi"))
             .WithCleanUp(DoCleanUp)
@@ -856,10 +860,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => VirksomhedsIndsats.Database)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
@@ -919,6 +919,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => VisiteringOgStatus.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => ProfileDataDb)
             .WithImage($"starplatform.azurecr.io/visiteringogstatus-webapi:{VisiteringOgStatus.ImageVersion}")
             .WithName(GetName("visiteringogstatus-webapi"))
             .WithCleanUp(DoCleanUp)
@@ -930,10 +934,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => VisiteringOgStatus.Database)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
@@ -989,6 +989,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => Ydelsesudstilling.Database)
+            .DependsOnExpression(() => RabbitMqContainer)
+            .DependsOnExpression(() => ProfileDataDb)
             .WithImage($"starplatform.azurecr.io/ydelsesudstilling-webapi:{Ydelsesudstilling.ImageVersion}")
             .WithName(GetName("ydelsesudstilling-webapi"))
             .WithCleanUp(DoCleanUp)
@@ -1000,10 +1004,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => Ydelsesudstilling.Database)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
@@ -1057,15 +1057,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     public IContainerEnvironmentBuilder WithIdentityServerDbSeeder()
     {
         var container = new ContainerBuilder()
+            .DependsOnExpression(() => IdentityServer.Database)
             .WithImage("starplatform.azurecr.io/identityserverseeder:8-RC")
             .WithName(GetName($"{IdentityServer.BaseName()}-seeder"))
-
             .WithEnvironment("ConnectionString", IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
             .WithEnvironment("AZURE_CLIENT_SECRET", ".lT8Q~OTWByg_kluhuoFm6l1cpaMyjAtcu6CYatc") //Will expire at some point
             .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d75")
             .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
-            .DependsOnExpression(() => IdentityServer.Database)
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .Build();
@@ -1080,6 +1079,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => IdentityServer.Database)
             .WithImage($"starplatform.azurecr.io/identityserverbackend:{IdentityServer.ImageVersion}")
             .WithName(GetName(IdentityServer.BaseName()))
             .WithCleanUp(DoCleanUp)
@@ -1092,8 +1093,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => IdentityServer.Database)
+
             .Build();
 
         _containers.Add(container);
@@ -1128,6 +1128,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Interlocked.Increment(ref _webApiPortCounter);
 
         var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => IdentityServer.WebApi)
+            .DependsOnExpression(() => AuthAccess.Database)
             .WithImage($"starplatform.azurecr.io/authaccessengine:{AuthAccess.ImageVersion}")
             .WithName(GetName(AuthAccess.BaseName()))
             .WithCleanUp(DoCleanUp)
@@ -1143,9 +1146,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => IdentityServer.WebApi)
-            .DependsOnExpression(() => AuthAccess.Database)
             .Build();
 
         _containers.Add(container);
@@ -1172,6 +1172,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         int appPort = _webAppPortCounter;
         Increment(ref _webAppPortCounter);
         var containerUi = new WebAppBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => JobnetApp.BackendForFrontend)
             .WithImage($"starplatform.azurecr.io/jobnet-ui:{JobnetApp.ImageVersion}")
             .WithName(GetName("jobnet-ui"))
             .WithCleanUp(DoCleanUp)
@@ -1186,8 +1188,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithResourceMapping(GetJobnetUiSecrets(), "/usr/node/config/secrets.json")
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => JobnetApp.BackendForFrontend)
             .Build();
 
         _containers.Add(containerUi);
@@ -1204,8 +1204,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
         var containerBff = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => JobnetApp.Cms.WebApp)
-            .DependsOnExpression(() => JobnetApp.Cms.Database)
+            .DependsOnExpression(() => JobnetApp.Cms!.WebApp)
+            .DependsOnExpression(() => JobnetApp.Cms!.Database)
             //.DependsOnExpression(() => ApiGateway)
             .WithImage($"starplatform.azurecr.io/jobnet-bff:{JobnetApp.ImageVersion}")
             .WithName(GetName("jobnet-bff"))
@@ -1238,6 +1238,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         int cmsPort = _webAppPortCounter;
         Increment(ref _webAppPortCounter);
         var containerCms = new WebAppBuilder()
+            .DependsOnExpression(() => _initContainer)
             .WithImage($"starplatform.azurecr.io/borger-cms:{JobnetApp.ImageVersion}") //let's use the same image tag as jobnet even though borger-cms and jobnet are not in the same repository
             .WithName(GetName("borger-cms"))
             .WithCleanUp(DoCleanUp)
@@ -1249,7 +1250,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(cmsPort, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
             .Build();
 
         _containers.Add(containerCms);
@@ -1267,6 +1267,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         Increment(ref _webApiPortCounter);
 
         var apiGateway = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => IdentityServer.WebApi)
             .WithImage("starplatform.azurecr.io/apigateway:2023.4.10")
             .WithName(GetName("apigateway"))
             .WithCleanUp(DoCleanUp)
@@ -1277,7 +1279,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithEnvironment("IdentityServerSettings__Authority", IdentityServer.ToDockerHttpsEndpoint(GetName(IdentityServer.BaseName())))
             .WithEnvironment("IdentityServerSettings__ValidIssuer", IdentityServer.ToDockerHttpsEndpoint(GetName(IdentityServer.BaseName())))
             .WithEnvironmentIfValueNotNull("YarpProxyAddressesSettings__TaxonomyBackend", Taxonomy.ToDockerHttpsEndpoint(GetName(Taxonomy.BaseName())))
-
             .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
             .WithEnvironment("FeatureManagement__DisableAllRevocationChecks", "true")
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
@@ -1286,8 +1287,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => IdentityServer.WebApi)
             .Build();
 
         ApiGateway = apiGateway;
@@ -1322,6 +1321,16 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
         var container = new WebAppBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => JobSearch.WebApi)
+            .DependsOnExpression(() => Ydelsesudstilling.WebApi)
+            //.DependsOnExpression(() => Taxonomy.WebApi) //TODO: wait for this to be included correctly in crossdomaintest (NOT "Legacy")
+            .DependsOnExpression(() => Kontaktforloeb.WebApi)
+            .DependsOnExpression(() => Borgerkommunikation.WebApi)
+            .DependsOnExpression(() => VirksomhedsIndsats.WebApi)
+            .DependsOnExpression(() => EksterneData.WebApi)
+            .DependsOnExpression(() => Borgerindsats.WebApi)
+            .DependsOnExpression(() => _initContainer)
             .WithImage("starplatform.azurecr.io/lss-webapp:latest-stable")
             .AddLogConfiguration("lss")
             .WithName(GetName("lss-webapp"))
@@ -1350,16 +1359,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => JobSearch.WebApi)
-            .DependsOnExpression(() => Ydelsesudstilling.WebApi)
-            //.DependsOnExpression(() => Taxonomy.WebApi) //TODO: wait for this to be included correctly in crossdomaintest (NOT "Legacy")
-            .DependsOnExpression(() => Kontaktforloeb.WebApi)
-            .DependsOnExpression(() => Borgerkommunikation.WebApi)
-            .DependsOnExpression(() => VirksomhedsIndsats.WebApi)
-            .DependsOnExpression(() => EksterneData.WebApi) 
-            .DependsOnExpression(() => Borgerindsats.WebApi)
-            .DependsOnExpression(() => _initContainer)
             .Build();
         _containers.Add(container);
 
@@ -1471,6 +1470,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             BeforeEventReceiverStartValidation(arg);
 
             EventReceiverContainer container = new EventReceiverContainerBuilder()
+                .DependsOnExpression(() => _initContainer)
+                .DependsOnExpression(() => arg.DatabaseContext!.Server.Container)
+                .DependsOnExpression(() => RabbitMqContainer)
                 .WithImage(arg.ImageName)
                 .WithName(GetName($"{arg.NameSeedPrefix}-{arg.Name}-eventreceiver"))
                 .WithCleanUp(DoCleanUp)
@@ -1479,9 +1481,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
                 .AddEventBrokerConfiguration(GetName)
                 .WithEnvironment(arg.ConnectionStringConfigurationName, arg.DatabaseContext!.GetConnectionString(IsLocalHost))
                 .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-                .DependsOnExpression(() => _initContainer)
-                .DependsOnExpression(() => arg.DatabaseContext!.Server.Container)
-                .DependsOnExpression(() => RabbitMqContainer)
                 .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
                 .WithEnvironment("ClientCertPassword", Constants.ModerniseringFunktionscertifikatCertInfo.Password)
                 .WithResourceMapping(GetClientCertificate(), "/https/clientcert.pfx")

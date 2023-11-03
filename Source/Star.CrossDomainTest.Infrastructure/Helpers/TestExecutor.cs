@@ -191,7 +191,7 @@ public class TestExecutor : IAsyncDisposable
             sb.AppendLine(stdError);
         }
 
-        string path = Path.Combine(System.Environment.CurrentDirectory, containerEnvironment.GetNameSeed("log") + ".txt");
+        string path = Path.Combine(System.Environment.CurrentDirectory, containerEnvironment.GetName("log") + ".txt");
         await Console.Out.WriteLineAsync("Saving logs to file: " + path);
         await File.WriteAllTextAsync(path, sb.ToString());
     }

@@ -33,6 +33,6 @@ public interface IContainerEnvironment
     AuthAccessEnvironment AuthAccess { get; }
     IdentityServerEnvironment IdentityServer { get; }
     Task StartAsync(Func<IContainerEnvironment, Task> onAfterDatabaseStartup);
-    string GetNameSeed(string containerName);
+    string GetName(string containerName);
     IEnumerable<IBusinessDomainEnvironment> GetBusinessDomains();
 }

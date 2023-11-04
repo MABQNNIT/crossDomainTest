@@ -84,7 +84,7 @@ public class TaxonomyTest
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
 
-            var authAccessLogs = (await environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information)).ToList();
+            var authAccessLogs = (await executor.Environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information, LogLevel.Information)).ToList();
             authAccessLogs.Should().NotBeNull();
 
             var requestLog = authAccessLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
@@ -121,7 +121,7 @@ public class TaxonomyTest
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
             
-            var idsLogs = (await environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information)).ToList();
+            var idsLogs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information)).ToList();
             idsLogs.Should().NotBeNull();
 
             var requestLog = idsLogs.FirstOrDefault(req => req.Http?.RequestMethod == "GET"
@@ -160,7 +160,7 @@ public class TaxonomyTest
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
 
-            var taxonomyLogs = (await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information)).ToList();
+            var taxonomyLogs = (await executor.Environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information)).ToList();
             taxonomyLogs.Should().NotBeNull();
 
             var requestLog = taxonomyLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");

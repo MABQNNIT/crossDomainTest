@@ -189,6 +189,6 @@ public class DemoApp
             .WithJobSearchDb().WithJobSearchWebApi().WithJobSearchEventReceiver(StarApplication.Borgerindsats) //One by one you build you desired
                                                                                                                //environment from the components in the builder. There are many components so to improve performance, only pick what you need - but don't be afraid to build what is required.
             .WithEksterneDataEventPublisher();
-            
+
     }
 }

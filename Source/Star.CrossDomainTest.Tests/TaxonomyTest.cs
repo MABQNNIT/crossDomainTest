@@ -280,8 +280,7 @@ public class TaxonomyTest
             .WithStagingDwh()
             .WithRabbitMq()
             .WithJobSearchDb()
-            .WithJobSearchWebApi()
-            .WithJobSearchEventReceiver();
+            .WithJobSearchWebApi();
     }
     
     private static string ToIndenIdentityServertedJSon<TEntity>(TEntity infoLogs)

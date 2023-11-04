@@ -10,7 +10,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         {
             IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
 
-            TestPersonBuilder builder = TestPersonBuilder.Create(environmentBuilder)
+            TestPersonBuilder builder = TestPersonBuilder.Create()
                 .WithPersonName()
                 .WithPersonAddress()
                 .WithJobCenter()

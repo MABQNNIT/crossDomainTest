@@ -35,7 +35,7 @@ public class TaxonomyTest
 
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             // 1. Hent stillingsbetegnelsen 'Helikoptorpilot' fra Taxonomy
             var handle = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupation("http://data.star.dk/esco/occupation/713b3b6a-7f49-405c-adfd-52f761bd70d6"));
@@ -227,14 +227,12 @@ public class TaxonomyTest
             .WithTaxonomyDb()
             .WithIdentityServerDb()
             .WithAuthAccessDb()
-            //.WithRabbitMq()
+            .WithRabbitMq()
             //.WithIdentityServerDbSeeder()
             .WithIdentityServer()
             .WithAuthAccess()
             .WithApiGateway()
-            .WithTaxonomyWebApi()
-            //.WithTaxonomyAdmin()
-            ;
+            .WithTaxonomyWebApi();
         return environmentBuilder;
     }
 

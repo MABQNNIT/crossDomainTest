@@ -2,6 +2,7 @@
 
 public class PortManager
 {
+    //the PortManager must remain a singleton so we can ensure unique ports across concurrent running environments
     public static readonly PortManager Instance = new();
     private PortManager() { }
     private int _wireMockPortCounter = 6000;
@@ -18,37 +19,43 @@ public class PortManager
 
     public int GetIncrementedWireMockPort()
     {
+        int port = _wireMockPortCounter;
         Increment(ref _wireMockPortCounter);
-        return _wireMockPortCounter;
+        return port;
     }
 
     public int GetIncrementedSqlPort()
     {
+        int port = _sqlPortCounter;
         Increment(ref _sqlPortCounter);
-        return _sqlPortCounter;
+        return port;
     }
 
     public int GetIncrementedWebApiPort()
     {
+        int port = _webApiPortCounter;
         Increment(ref _webApiPortCounter);
-        return _webApiPortCounter;
+        return port;
     }
 
     public int GetIncrementedWebAppPort()
     {
+        int port = _webAppPortCounter;
         Increment(ref _webAppPortCounter);
-        return _webAppPortCounter;
+        return port;
     }
 
     public int GetIncrementedRabbitMqGuiPort()
     {
+        int port = _rabbitMqGuiPortCounter;
         Increment(ref _rabbitMqGuiPortCounter);
-        return _rabbitMqGuiPortCounter;
+        return port;
     }
 
     public int GetIncrementedRabbitMqServerPort()
     {
+        int port = _rabbitMqServerPortCounter;
         Increment(ref _rabbitMqServerPortCounter);
-        return _rabbitMqServerPortCounter;
+        return port;
     }
 }

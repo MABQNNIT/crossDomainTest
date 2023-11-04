@@ -19,26 +19,25 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             DateTime andenAktoerInitialStartDato = DateTime.Today.AddDays(-100);
             DateTime andenAktoerInitialSlutDato = DateTime.Today.AddDays(100);
 
-            TestPersonBuilder builder = TestPersonBuilder.Create(environmentBuilder)
+            TestPersonBuilder builder = TestPersonBuilder.Create()
                 // Fælles opsætning
                 .WithJobCenter("10101")
                 .WithMunicipality("101")
                 .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 // Borgerkommunikation
-                .InBorgerkommunikation(x => x.WithBorgerstamdata())
-                .InBorgerkommunikation(x => x.WithCompanyCoreDataAndProductionUnit("12345678", "1234567890"))
+                .InBorgerkommunikation(x => x?.WithBorgerstamdata())
+                .InBorgerkommunikation(x => x?.WithCompanyCoreDataAndProductionUnit("12345678", "1234567890"))
                 .WithExternalOperatorRun("12345678", "10101", andenAktoerInitialStartDato, andenAktoerInitialSlutDato)
                 // VisiteringOgStatus
-                .InVisiteringOgStatus(x => x.WithActivitySupplement(DateTime.Now.AddYears(-1)))
+                .InVisiteringOgStatus(x => x?.WithActivitySupplement(DateTime.Now.AddYears(-1)))
                 // Kontaktforloeb
-                .InKontaktforloeb(x => x.WithCustomIndkaldelse(y => y.WithIdentifier(indkaldelseIdentifier)
+                .InKontaktforloeb(x => x?.WithCustomIndkaldelse(y => y.WithIdentifier(indkaldelseIdentifier)
                     .WithOprindeligeIndkaldendeMyndighed(OrganisationTypeCodeList.JobCenter, 10101)
                     .WithMoedeTid(moedeStart, moedeStart.AddMinutes(30))));
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
                 // Check at alt er sat korrekt op
-
                 var henvisningerBefore = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetAndenAktoerHenvisninger());
                 Assert.AreEqual(1, henvisningerBefore.ReturnValue.Henvisninger.Count());
                 Assert.AreEqual(andenAktoerInitialSlutDato, henvisningerBefore.ReturnValue.Henvisninger.ElementAt(0).SlutDato);

@@ -16,9 +16,9 @@ public class LssTest
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog
-            .GetDagpengeModtager(environment)
-            .InBorgerkommunikation(x => x.WithAuthorityJobCenter("75100", "JobCenter75100").WithAuthorityJobCenter("75101", "JobCenter75101"))
-            .InEksterneData(x => x.WithJobCenterInformation("Jobcenter Aarhus", 75100).WithJobCenterInformation("Jobcenter København", 10100))
+            .GetDagpengeModtager()
+            .InBorgerkommunikation(x => x?.WithAuthorityJobCenter("75100", "JobCenter75100").WithAuthorityJobCenter("75101", "JobCenter75101"))
+            .InEksterneData(x => x?.WithJobCenterInformation("Jobcenter Aarhus", 75100).WithJobCenterInformation("Jobcenter København", 10100))
             .WithCv();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
@@ -50,9 +50,9 @@ public class LssTest
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog
-            .GetDagpengeModtager(environment)
-            .InBorgerkommunikation(x => x.WithAuthorityJobCenter("75100", "JobCenter75100").WithAuthorityJobCenter("75101", "JobCenter75101"))
-            .InEksterneData(x => x.WithJobCenterInformation("Jobcenter Aarhus", 75100).WithJobCenterInformation("Jobcenter København", 10100))
+            .GetDagpengeModtager()
+            .InBorgerkommunikation(x => x?.WithAuthorityJobCenter("75100", "JobCenter75100").WithAuthorityJobCenter("75101", "JobCenter75101"))
+            .InEksterneData(x => x?.WithJobCenterInformation("Jobcenter Aarhus", 75100).WithJobCenterInformation("Jobcenter København", 10100))
             .WithCv();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
@@ -65,13 +65,8 @@ public class LssTest
             StatusPage statusPage = await frontPage.SearchPerson();
 
             JobcenterTilknytningPage page = await statusPage.RedigerJobcentertilknytning();
-            var statusPage2 = await page.SkiftJobcenter("75100");
-
-            await executor.InSqlServer().InspectExtendedEvents(items =>
-            {
-                var v = items.FirstOrDefault(y => y.SqlText is not null && y.SqlText.Contains("4e598eea"));
-            });
-
+            StatusPage statusPage2 = await page.SkiftJobcenter("75100");
+           
             string html = await statusPage2.GetHtml();
             html.Should().Contain($"Jobcentertilknytningen for borgeren med CPR-nr. {executor.TestPerson.CivilRegistrationIdentifier} blev redigeret.");
 

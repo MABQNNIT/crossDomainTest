@@ -11,7 +11,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         {
             IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
 
-            TestPersonBuilder builder = TestPersonBuilder.Create(environmentBuilder);
+            TestPersonBuilder builder = TestPersonBuilder.Create();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {

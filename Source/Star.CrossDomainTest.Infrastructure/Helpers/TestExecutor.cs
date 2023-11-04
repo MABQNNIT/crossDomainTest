@@ -62,8 +62,8 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
-        var environment = await environmentBuilder.StartEnvironment(OnAfterDatabaseStartup);
-        var testPerson = await builder.Build(environment);
+        IContainerEnvironment environment = await environmentBuilder.StartEnvironment(OnAfterDatabaseStartup);
+        TestPerson testPerson = await builder.Build(environment);
 
         return new TestExecutor(environment, testPerson);
     }

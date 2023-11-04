@@ -7,7 +7,8 @@
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment).InEksterneData(x => x.WithJobCenterInformation("Jobcenter København", 10100));
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
+                .InEksterneData(x => x?.WithJobCenterInformation("Jobcenter København", 10100));
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {

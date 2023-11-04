@@ -16,7 +16,7 @@ public class JobSearchTest
             .WithJobSearchDb()
             .WithJobSearchWebApi();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environmentBuilder)
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
             .WithCv();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))

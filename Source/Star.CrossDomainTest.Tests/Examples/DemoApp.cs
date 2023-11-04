@@ -24,7 +24,7 @@ public class DemoApp
         // Second: define the test person you need.
         // The framework natively supports use of one person as 95% of all business is centric around single persons.
         // Other use cases might require adds of features
-        TestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true, environmentBuilder);
+        TestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true);
 
         // Create environment with above data and wait for it to be ready. The TestExecutor will manage the execution.
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
@@ -35,7 +35,7 @@ public class DemoApp
             await RunBatchJob(executor);
             await LogFileInspection(executor);
             await ExecuteSql(executor);
-            await VerifyIndirectCallsToCustomMock(executor, environmentBuilder);
+            await VerifyIndirectCallsToCustomMock(executor);
         }
     }
 
@@ -43,7 +43,7 @@ public class DemoApp
     public async Task Example2_GuiVerifyCprShownInLss()
     {
         IContainerEnvironmentBuilder environmentBuilder = MyEnvironmentBuilder();
-        TestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true, environmentBuilder);
+        TestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true);
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -51,10 +51,10 @@ public class DemoApp
         }
     }
 
-    private async Task VerifyIndirectCallsToCustomMock(TestExecutor executor, IContainerEnvironment environment)
+    private async Task VerifyIndirectCallsToCustomMock(TestExecutor executor)
     {
         await executor
-            .InCustomMockServer(environment.Dawa!) // Specify which mock server you want to inspect (you might have many in your test)
+            .InCustomMockServer(executor.Environment.Dawa!) // Specify which mock server you want to inspect (you might have many in your test)
             .Verify(apiResponse =>
             {
                 //Make your assertion. You have access to several details in the requests property. In this demo we never actually call the wiremock, but that is done in the real tests.
@@ -100,8 +100,7 @@ public class DemoApp
     }
 
     /// <param name="doReturnPerson">This argument is only to demonstrate that the TestPersonBuilder can also execute test cases with no persons involved</param>
-    /// <param name="environment">Environment builder</param>
-    private TestPersonBuilder MyTestPersonBuilder(bool doReturnPerson, IContainerEnvironment environment)
+    private TestPersonBuilder MyTestPersonBuilder(bool doReturnPerson)
     {
         if (doReturnPerson)
         {
@@ -109,7 +108,7 @@ public class DemoApp
                 //Here we take a starting point in one of the predefined persona. The framework will populate
                 //the person to all components in the environment and assign him a fictive cpr number. 
                 //That is typically sufficient for a test case...
-                TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment)
+                TestPersonBuilder.DataCatalog.GetDagpengeModtager()
                 //...but in case you need more specific setup you can optionally specify
                 //test person further. Let's give him a default CV
                 .WithCv();

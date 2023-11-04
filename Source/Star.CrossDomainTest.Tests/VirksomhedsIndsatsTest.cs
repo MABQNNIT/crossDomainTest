@@ -7,7 +7,7 @@
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {

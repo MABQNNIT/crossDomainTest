@@ -14,7 +14,7 @@ internal class WebserviceBeskederTest
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithJobSearch();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environmentBuilder);
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
         const EksternKommunikation.CodeLists.EntityTypeCodeList entityType = EksternKommunikation.CodeLists.EntityTypeCodeList.Cv;
         const string systemName = "System 1";
@@ -47,7 +47,7 @@ internal class WebserviceBeskederTest
         const string systemName = "System 1";
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager(environmentBuilder, jobcenterId, "530");
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager(jobCenter: jobcenterId, municipality: "530");
         
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -87,7 +87,7 @@ internal class WebserviceBeskederTest
     public async Task ReceivedEvent_WithKnownCertificate_ExpectWsmMetadataToContainSystemInfo()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithJobSearch();
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environmentBuilder);
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -117,7 +117,7 @@ internal class WebserviceBeskederTest
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithJobSearch();
 
         TestPersonBuilder builder = TestPersonBuilder
-            .Create(environmentBuilder)
+            .Create()
             .WithMunicipality("101")
             .WithJobCenter("10100")
             .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
@@ -156,7 +156,7 @@ internal class WebserviceBeskederTest
         const string systemName1 = "System 1";
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environmentBuilder, jobcenterId, "530");
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(jobCenter: jobcenterId, municipality: "530");
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {

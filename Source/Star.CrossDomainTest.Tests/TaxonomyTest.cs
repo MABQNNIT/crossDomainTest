@@ -3,7 +3,8 @@ using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using UpdateOccupationDto = Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar.UpdateOccupationDto;
 using UpdateOccupationRequestDto = Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar.UpdateOccupationRequestDto;
 using FluentAssertions;
-using Star.CrossDomainTest.Tests.LogValidation.Ecs;
+using Microsoft.Extensions.Logging;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -83,17 +84,14 @@ public class TaxonomyTest
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
 
-            var authAccessLogs = (await executor.Environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>()).ToList();
+            var authAccessLogs = (await environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information)).ToList();
             authAccessLogs.Should().NotBeNull();
 
-            // TODO: JDA: use LogLevel filter in the ReadLogLines above, instead, when it is fixed.
-            var infoLogs = authAccessLogs.Where(log => log.LogLevel == "Information").ToList();
-
-            var requestLog = infoLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
+            var requestLog = authAccessLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
             requestLog.Should().NotBeNull();
             requestLog.Url.Path.Should().Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
             
-            var responseLog = infoLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog");
+            var responseLog = authAccessLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog");
             responseLog.Should().NotBeNull();
             responseLog.Url.Path.Should().Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
             responseLog.Http.RequestId.Should().Be(requestLog.Http.RequestId);
@@ -122,22 +120,18 @@ public class TaxonomyTest
                 // TODO: JDA: fjern try/catch, når taxo virker igen.
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
-
-
-            var idsLogs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>()).ToList();
+            
+            var idsLogs = (await environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information)).ToList();
             idsLogs.Should().NotBeNull();
 
-            // TODO: JDA: use LogLevel filter in the ReadLogLines above, instead, when it is fixed.
-            var infoLogs = idsLogs.Where(log => log.LogLevel == "Information").ToList();
-
-            var requestLog = infoLogs.FirstOrDefault(req => req.Http?.RequestMethod == "GET"
-                    && req.Url?.Path == "/.well-known/openid-configuration");
+            var requestLog = idsLogs.FirstOrDefault(req => req.Http?.RequestMethod == "GET"
+                                                           && req.Url?.Path == "/.well-known/openid-configuration");
             
             requestLog.Should().NotBeNull();
             
-            var responseLog = infoLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog" 
-                                                              && req.Log.Logger == "Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware"
-                                                              && req.Http.RequestId == requestLog!.Http.RequestId);
+            var responseLog = idsLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog" 
+                                                             && req.Log.Logger == "Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware"
+                                                             && req.Http.RequestId == requestLog!.Http.RequestId);
             responseLog.Should().NotBeNull();
             responseLog.Labels.CorrelationId.Should().Be(requestLog.Labels.CorrelationId);
         }
@@ -166,17 +160,14 @@ public class TaxonomyTest
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
 
-            var taxonomyLogs = (await executor.Environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>()).ToList();
+            var taxonomyLogs = (await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information)).ToList();
             taxonomyLogs.Should().NotBeNull();
 
-            // TODO: JDA: use LogLevel filter in the ReadLogLines above, instead, when it is fixed.
-            var infoLogs = taxonomyLogs.Where(log => log.LogLevel == "Information").ToList();
-
-            var requestLog = infoLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
+            var requestLog = taxonomyLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
             requestLog.Should().NotBeNull();
             requestLog.Url.Path.Should().Be("/v2/EscoStar/occupations");
 
-            var responseLog = infoLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog");
+            var responseLog = taxonomyLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog");
             responseLog.Should().NotBeNull();
             responseLog.Url.Path.Should().Be("/v2/EscoStar/occupations");
             responseLog.Http.RequestId.Should().Be(requestLog.Http.RequestId);
@@ -194,8 +185,6 @@ public class TaxonomyTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            //await CreateIdentity(environment);
-
             try
             {
                 _ = await executor.InTaxonomy()

@@ -1,4 +1,4 @@
-namespace Star.CrossDomainTest.Tests.LogValidation.Ecs;
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;
 
 public class EcsUrl
 {

@@ -51,6 +51,6 @@ internal class ContainerEnvironment : IContainerEnvironment
     public IReadOnlyCollection<IContainer> Containers { get; internal set; } = new List<IContainer>(0);
 
     private readonly string _environmentCode = GenerateRandomSeed();
-    protected static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);
+    public static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);
     public string GetEnvironmentCode() => _environmentCode;
 }

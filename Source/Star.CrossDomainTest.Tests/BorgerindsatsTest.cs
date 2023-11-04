@@ -5,25 +5,24 @@
         [Test]
         public async Task BorgerindsatsSimpleTest()
         {
-            IContainerEnvironment environment = GetEnvironment();
+            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environmentBuilder);
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
                 await executor.InBorgerindsats().AsStar().Call(x => x.CodeLists.V1.GetCodeLists());
             }
         }
 
-        private static IContainerEnvironment GetEnvironment()
+        private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()
                 .WithRabbitMq()
                 .WithBorgerindsatsDb()
                 .WithBorgerindsatsWebApi()
-                .WithBorgerindsatsEventReceiver(StarApplication.Borgerkommunikation, StarApplication.VisiteringOgStatus)
-                .Build();
+                .WithBorgerindsatsEventReceiver(StarApplication.Borgerkommunikation, StarApplication.VisiteringOgStatus);
         }
     }
 }

@@ -1,6 +1,5 @@
 using Microsoft.Data.SqlClient;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
-using System.Net;
 using UpdateOccupationDto = Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar.UpdateOccupationDto;
 using UpdateOccupationRequestDto = Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar.UpdateOccupationRequestDto;
 using FluentAssertions;
@@ -13,18 +12,17 @@ public class TaxonomyTest
     [Test, Ignore("Waiting for a startup bug in auth access engine to be fixed")]
     public async Task CallTaxonomyAdmin()
     {
-        IContainerEnvironment environment = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
             .WithIdentityServerDb().WithIdentityServer()
             .WithAuthAccessDb().WithAuthAccess()
             .WithApiGateway()
-            .WithTaxonomyDb().WithTaxonomyWebApi().WithTaxonomyAdmin()
-            .Build();
+            .WithTaxonomyDb().WithTaxonomyWebApi().WithTaxonomyAdmin();
 
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            await CreateIdentity(environment);
+            await CreateIdentity(executor.Environment);
             var context = await executor.CreateTaxonomyAdminContext();
         }
     }
@@ -33,7 +31,7 @@ public class TaxonomyTest
     [Ignore("Denne test er afventer at Taxonomy kommer ind i rammeværket - herefter bør den navngives korrekt")]
     public async Task TaxonomyAdvanced()
     {
-        IContainerEnvironment environment = CreateEnvironment();
+        IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
 
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
@@ -65,13 +63,13 @@ public class TaxonomyTest
     [Test]
     public async Task Taxonomy_AuthAccess_should_log_HttpRequest()
     {
-        var environment = CreateTaxonomyEnvironment();
+        var environmentBuilder = CreateTaxonomyEnvironment();
 
         var builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            await CreateIdentity(environment);
+            await CreateIdentity(executor.Environment);
 
             try
             {
@@ -85,7 +83,7 @@ public class TaxonomyTest
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
 
-            var authAccessLogs = (await environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>()).ToList();
+            var authAccessLogs = (await executor.Environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>()).ToList();
             authAccessLogs.Should().NotBeNull();
 
             // TODO: JDA: use LogLevel filter in the ReadLogLines above, instead, when it is fixed.
@@ -107,13 +105,13 @@ public class TaxonomyTest
     [Test]
     public async Task Taxonomy_IdentityServer_should_log_HttpRequest()
     {
-        var environment = CreateTaxonomyEnvironment();
+        var environmentBuilder = CreateTaxonomyEnvironment();
 
         var builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            await CreateIdentity(environment);
+            await CreateIdentity(executor.Environment);
 
             try
             {
@@ -126,7 +124,7 @@ public class TaxonomyTest
             }
 
 
-            var idsLogs = (await environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>()).ToList();
+            var idsLogs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>()).ToList();
             idsLogs.Should().NotBeNull();
 
             // TODO: JDA: use LogLevel filter in the ReadLogLines above, instead, when it is fixed.
@@ -148,13 +146,13 @@ public class TaxonomyTest
     [Test]
     public async Task Taxonomy_should_log_HttpRequest()
     {
-        var environment = CreateTaxonomyEnvironment();
+        var environmentBuilder = CreateTaxonomyEnvironment();
 
         var builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            await CreateIdentity(environment);
+            await CreateIdentity(executor.Environment);
 
             try
             {
@@ -168,7 +166,7 @@ public class TaxonomyTest
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
 
-            var taxonomyLogs = (await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>()).ToList();
+            var taxonomyLogs = (await executor.Environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>()).ToList();
             taxonomyLogs.Should().NotBeNull();
 
             // TODO: JDA: use LogLevel filter in the ReadLogLines above, instead, when it is fixed.
@@ -190,11 +188,11 @@ public class TaxonomyTest
     [Ignore("Denne test er afventer implementering af TEK-1284 i IdentityServer")]
     public async Task Taxonomy_should_log_userAccess_denied()
     {
-        var environment = CreateTaxonomyEnvironment();
+        var environmentBuilder = CreateTaxonomyEnvironment();
 
         var builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             //await CreateIdentity(environment);
 
@@ -210,10 +208,10 @@ public class TaxonomyTest
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
 
-            var allLogs = (await environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines()).ToList();
+            var allLogs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines()).ToList();
             var allLogsJSon = LogLinesToJSon(allLogs);
 
-            var logs = (await environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>()).ToList();
+            var logs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>()).ToList();
             logs.Should().NotBeNull();
         }
     }
@@ -223,9 +221,9 @@ public class TaxonomyTest
         return $$"""{ "logs": [ {{string.Join(Environment.NewLine, logLines)}} ] }""";
     }
 
-    private static IContainerEnvironment CreateTaxonomyEnvironment()
+    private static IContainerEnvironmentBuilder CreateTaxonomyEnvironment()
     {
-        IContainerEnvironment environment = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
             .WithTaxonomyDb()
             .WithIdentityServerDb()
             .WithAuthAccessDb()
@@ -236,8 +234,8 @@ public class TaxonomyTest
             .WithApiGateway()
             .WithTaxonomyWebApi()
             //.WithTaxonomyAdmin()
-            .Build();
-        return environment;
+            ;
+        return environmentBuilder;
     }
 
 
@@ -277,7 +275,7 @@ public class TaxonomyTest
         cmd.ExecuteNonQuery();
     }
 
-    public static IContainerEnvironment CreateEnvironment()
+    public static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithProfileData()
@@ -285,8 +283,7 @@ public class TaxonomyTest
             .WithRabbitMq()
             .WithJobSearchDb()
             .WithJobSearchWebApi()
-            .WithJobSearchEventReceiver()
-            .Build();
+            .WithJobSearchEventReceiver();
     }
     
     private static string ToIndenIdentityServertedJSon<TEntity>(TEntity infoLogs)

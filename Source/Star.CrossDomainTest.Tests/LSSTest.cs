@@ -13,7 +13,7 @@ public class LssTest
     [Test]
     public async Task TestLss()
     {
-        IContainerEnvironment environment = GetEnvironment();
+        IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog
             .GetDagpengeModtager(environment)
@@ -21,7 +21,7 @@ public class LssTest
             .InEksterneData(x => x.WithJobCenterInformation("Jobcenter Aarhus", 75100).WithJobCenterInformation("Jobcenter København", 10100))
             .WithCv();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense(x => x.DriverLicenseType = DriverLicenseTypeCodeList.AM));
 
@@ -47,7 +47,7 @@ public class LssTest
     [Test]
     public async Task UpdateJobcentertilknytningViaLss()
     {
-        IContainerEnvironment environment = GetEnvironment();
+        IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog
             .GetDagpengeModtager(environment)
@@ -55,7 +55,7 @@ public class LssTest
             .InEksterneData(x => x.WithJobCenterInformation("Jobcenter Aarhus", 75100).WithJobCenterInformation("Jobcenter København", 10100))
             .WithCv();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             var cv = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
             cv.ReturnValue.CvProfile.JobcenterInfo.JobcenterId.Should().Be(10100);
@@ -80,7 +80,7 @@ public class LssTest
         }
     }
 
-    private static IContainerEnvironment GetEnvironment()
+    private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithRabbitMq()
@@ -98,7 +98,6 @@ public class LssTest
             .WithKontaktforloebDb().WithKontaktforloebWebApi()
             .WithVirksomhedsIndsatsDb().WithVirksomhedsIndsatsWebApi()
             .WithYdelsesudstillingDb().WithYdelsesudstillingWebApi()
-            .WithLss()
-            .Build();
+            .WithLss();
     }
 }

@@ -10,16 +10,16 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         [Test] //Not running because of DS-13378
         public async Task PublishBorgerstamdataOpdateretEvent_WithAddressChange_ExpectAdressUpdatedAtPersonsCV()
         {
-            IContainerEnvironment environment = CreateEnvironment();
+            IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
 
-            TestPersonBuilder builder = TestPersonBuilder.Create(environment)
+            TestPersonBuilder builder = TestPersonBuilder.Create(environmentBuilder)
                 .WithJobCenter("10100")
                 .WithPersonName()
                 .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
                 .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .WithCv();
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
                 // 1. Hent borgers CV og verificér korrekt adresse
                 var cvBeforeUpdate = await executor.InJobSearch().AsJobCenter().Call(x => x.Cv.V3.GetCv());
@@ -44,7 +44,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             actual.DistrictName.Should().Be(districtName);
         }
 
-        private static IContainerEnvironment CreateEnvironment()
+        private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()
@@ -55,8 +55,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithJobSearchWebApi()
                 .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
                 .WithJobSearchEventReceiver(StarApplication.Borgerkommunikation)
-                .WithEksterneDataEventPublisher()
-                .Build();
+                .WithEksterneDataEventPublisher();
         }
     }
 }

@@ -8,16 +8,16 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         [Test] //Not running because of DS-13378
         public async Task PublishBorgerstamdataOpdateretEvent_WithCprChange_ExpectAccessToPersonsCvWithNewCpr()
         {
-            IContainerEnvironment environment = CreateEnvironment();
+            IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
 
-            TestPersonBuilder builder = TestPersonBuilder.Create(environment)
+            TestPersonBuilder builder = TestPersonBuilder.Create(environmentBuilder)
                 .WithPersonName()
                 .WithPersonAddress()
                 .WithJobCenter()
                 .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .WithCv();
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
                 // 1. Hent borgers CV på nuværende CPR nummer.
                 var cvBeforeUpdate = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
@@ -35,7 +35,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             }
         }
 
-        private static IContainerEnvironment CreateEnvironment()
+        private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()
@@ -46,8 +46,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithBorgerkommunikationDb()
                 .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
                 .WithJobSearchEventReceiver(StarApplication.Borgerkommunikation)
-                .WithEksterneDataEventPublisher()
-                .Build();
+                .WithEksterneDataEventPublisher();
         }
     }
 }

@@ -12,11 +12,11 @@ public class JobnetTest
     [Ignore("WIP")]
     public async Task TestJobnet()
     {
-        IContainerEnvironment environment = ContainerEnvironmentBuilderFactory.Create().Build();
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
 
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             HomePage homePage = await context.GotoHomePage();
@@ -28,13 +28,12 @@ public class JobnetTest
     [Test]
     public async Task TestJobnetThroughContainers()
     {
-        IContainerEnvironment environment = ContainerEnvironmentBuilderFactory.Create()
-            .WithJobnet()
-            .Build();
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+            .WithJobnet();
 
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
         }
     }

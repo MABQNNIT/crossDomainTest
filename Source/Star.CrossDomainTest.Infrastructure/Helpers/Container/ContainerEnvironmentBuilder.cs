@@ -1,78 +1,40 @@
-﻿using System.Linq.Expressions;
-using DotNet.Testcontainers.Networks;
+﻿using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IContainerEnvironment, IAsyncDisposable
+internal class ContainerEnvironment : IContainerEnvironment
 {
-    public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
+    public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; internal set; }
     public IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; } = new List<DockerMockedServer<WebHookMockServerEndpoint>>();
-    public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; private set; }
-    public DockerMockedServer<JobnetMockServerEndpoint>? JobnetData { get; private set; }
-    public DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; private set; }
-    public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; private set; }
-    public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
-    public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null, null, null, null);
-    public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null, null);
-    public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null, null, null, null, null, null);
-    public BorgerkommunikationEnvironment Borgerkommunikation { get; private set; } = new("latest-stable", null, null, null, null, null);
-    public VisiteringOgStatusEnvironment VisiteringOgStatus { get; private set; } = new("latest-stable", null, null, null, null, null);
-    public KontaktforloebEnvironment Kontaktforloeb { get; private set; } = new("latest-stable", null, null, null, null, null);
-    public BorgerindsatsEnvironment Borgerindsats { get; private set; } = new("latest-stable", null, null, null, null, null, null);
-    public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; private set; } = new("latest-stable", null, null, null, null, null, null);
-    public MatchEnvironment Match { get; private set; } = new("latest-stable", null, null);
-    public YdelsesudstillingEnvironment Ydelsesudstilling { get; private set; } = new("latest-stable", null, null, null, null, null, null);
-    public WebAppContainer? Lss { get; private set; }
-    public JobnetEnvironment JobnetApp { get; private set; } = new("latest-stable-2024.2", null, null, null);
-    public TaxonomyEnvironment Taxonomy { get; private set; } = new("212", null, null);
-    public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-2023.4", null, null);
-    public IdentityServerEnvironment IdentityServer { get; private set; } = new("latest-stable-2023.4", null, null);
-    public AuthAccessEnvironment AuthAccess { get; private set; } = new("latest-stable-2023.4", null, null);
-    public WebApiContainer? ApiGateway { get; private set; }
-    public IContainer? RabbitMqContainer { get; private set; }
-    public DatabaseContext? ProfileDataDb { get; private set; }
-    public DatabaseContext? BrokerServicesDb { get; private set; }
-    private readonly DatabaseServer _databaseServer;
-
-    private bool _disposed;
-    private IContainer? _initContainer;
-    private readonly string _randomSeed;
-    private readonly INetwork _network;
-    private bool _networkCreated;
-    private readonly IVolume _sslTrustStore;
-    private bool _sslTrustStoreCreated;
-    private readonly List<IContainer> _containers = new();
-    public IReadOnlyCollection<IContainer> Containers => _containers;
-    private readonly IList<DatabaseFiles> _dataFilesList = new List<DatabaseFiles>();
-
-    private const bool IsLocalHost = false;
-    private const bool DoCleanUp = true;
-
-    internal ContainerEnvironmentBuilder()
-    {
-        _randomSeed = GenerateRandomSeed() + "-";
-        _network = new NetworkBuilder()
-            .WithDriver(NetworkDriver.Bridge)
-            .WithName(_randomSeed + "cross-domain-test-network")
-            .Build();
-
-        _sslTrustStore = new VolumeBuilder()
-            .WithName(_randomSeed + "cross-domain-test-ssl-trust-store")
-            .Build();
-
-        StarLogger.Instance.MinLogLevel = LogLevel.Warning;
-        TestcontainersSettings.Logger = StarLogger.Instance;
-
-        WithInit();
-
-        int port = PortManager.Instance.GetIncrementedSqlPort();
-        string sqlServerContainerName = GetName("sql-server");
-        MsSqlContainer sqlContainer = WithSqlServer(port, sqlServerContainerName);
-        _databaseServer = new DatabaseServer(sqlContainer, port, sqlServerContainerName);
-    }
+    public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; internal set; }
+    public DockerMockedServer<JobnetMockServerEndpoint>? JobnetData { get; internal set; }
+    public DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; internal set; }
+    public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; internal set; }
+    public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; internal set; }
+    public JobSearchEnvironment JobSearch { get; internal set; } = new("latest-stable", null, null, null, null, null, null);
+    public EksterneDataEnvironment EksterneData { get; internal set; } = new("latest-stable", null, null, null, null);
+    public EksternKommunikationEnvironment EksternKommunikation { get; internal set; } = new("latest-stable", null, null, null, null, null, null, null, null);
+    public BorgerkommunikationEnvironment Borgerkommunikation { get; internal set; } = new("latest-stable", null, null, null, null, null);
+    public VisiteringOgStatusEnvironment VisiteringOgStatus { get; internal set; } = new("latest-stable", null, null, null, null, null);
+    public KontaktforloebEnvironment Kontaktforloeb { get; internal set; } = new("latest-stable", null, null, null, null, null);
+    public BorgerindsatsEnvironment Borgerindsats { get; internal set; } = new("latest-stable", null, null, null, null, null, null);
+    public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; internal set; } = new("latest-stable", null, null, null, null, null, null);
+    public MatchEnvironment Match { get; internal set; } = new("latest-stable", null, null);
+    public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new("latest-stable", null, null, null, null, null, null);
+    public WebAppContainer? Lss { get; internal set; }
+    public JobnetEnvironment JobnetApp { get; internal set; } = new("latest-stable-2024.2", null, null, null);
+    public TaxonomyEnvironment Taxonomy { get; internal set; } = new("212", null, null);
+    public TaxonomyAdminEnvironment TaxonomyAdmin { get; internal set; } = new("latest-stable-2023.4", null, null);
+    public IdentityServerEnvironment IdentityServer { get; internal set; } = new("latest-stable-2023.4", null, null);
+    public DatabaseServer DatabaseServer { get; internal set; } = null;
+    public AuthAccessEnvironment AuthAccess { get; internal set; } = new("latest-stable-2023.4", null, null);
+    public WebApiContainer? ApiGateway { get; internal set; }
+    public IContainer? RabbitMqContainer { get; internal set; }
+    public DatabaseContext? ProfileDataDb { get; internal set; }
+    public DatabaseContext? BrokerServicesDb { get; internal set; }
 
     public IEnumerable<IBusinessDomainEnvironment> GetBusinessDomains()
     {
@@ -87,6 +49,51 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         yield return VisiteringOgStatus;
         yield return Ydelsesudstilling;
         yield return Match;
+    }
+
+    public IReadOnlyCollection<IContainer> Containers { get; internal set; } = new List<IContainer>(0);
+
+    private readonly string _environmentCode = GenerateRandomSeed();
+    protected static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);
+    public string GetEnvironmentCode() => _environmentCode;
+}
+
+internal class ContainerEnvironmentBuilder : ContainerEnvironment, IContainerEnvironmentBuilder, IAsyncDisposable
+{
+    private bool _disposed;
+    private IContainer? _initContainer;
+    private readonly INetwork _network;
+    private bool _networkCreated;
+    private readonly IVolume _sslTrustStore;
+    private bool _sslTrustStoreCreated;
+    private readonly List<IContainer> _containers = new();
+    public IReadOnlyCollection<IContainer> Containers => _containers;
+    private readonly IList<DatabaseFiles> _dataFilesList = new List<DatabaseFiles>();
+
+    private const bool IsLocalHost = false;
+    private const bool DoCleanUp = true;
+
+    internal ContainerEnvironmentBuilder()
+    {
+
+        _network = new NetworkBuilder()
+            .WithDriver(NetworkDriver.Bridge)
+            .WithName(GetName("cross-domain-test-network", addDomainSuffix: false))
+            .Build();
+
+        _sslTrustStore = new VolumeBuilder()
+            .WithName(GetName("cross-domain-test-ssl-trust-store", addDomainSuffix: false))
+            .Build();
+
+        StarLogger.Instance.MinLogLevel = LogLevel.Warning;
+        TestcontainersSettings.Logger = StarLogger.Instance;
+
+        WithInit();
+
+        int port = PortManager.Instance.GetIncrementedSqlPort();
+        string sqlServerContainerName = GetName("sql-server");
+        MsSqlContainer sqlContainer = WithSqlServer(port, sqlServerContainerName);
+        DatabaseServer = new DatabaseServer(sqlContainer, port, sqlServerContainerName);
     }
 
     public async ValueTask DisposeAsync()
@@ -117,8 +124,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     public IContainerEnvironmentBuilder WithProfileData()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials);
-        ProfileDataDb = new DatabaseContext(_databaseServer, "ProfileData", credentialSet);
-        BrokerServicesDb = new DatabaseContext(_databaseServer, "BrokerServices", credentialSet);
+        ProfileDataDb = new DatabaseContext(DatabaseServer, "ProfileData", credentialSet);
+        BrokerServicesDb = new DatabaseContext(DatabaseServer, "BrokerServices", credentialSet);
         DatabaseFiles databaseFiles1 = new DatabaseFiles("starplatform.azurecr.io/profiledata-db:latest-stable", "BrokerServices", "BrokerServices.mdf", "BrokerServices_log.ldf", credentialSet);
         DatabaseFiles databaseFiles2 = new DatabaseFiles("starplatform.azurecr.io/profiledata-db:latest-stable", "ProfileData", "ProfileData.mdf", "ProfileData_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles1);
@@ -147,7 +154,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         const string databaseName = "Borgerindsats";
         Borgerindsats = Borgerindsats with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(DatabaseServer, databaseName, credentialSet)
         };
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/borgerindsats-db:{Borgerindsats.ImageVersion}", databaseName, "Borgerindsats.mdf", "Borgerindsats_log.ldf", credentialSet);
@@ -221,7 +228,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         const string databaseName = "Borgerkommunikation";
         Borgerkommunikation = Borgerkommunikation with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(DatabaseServer, databaseName, credentialSet)
         };
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/borgerkommunikation-db:{Borgerkommunikation.ImageVersion}", databaseName, "BorgerKommunikation.mdf", "BorgerKommunikation_log.ldf", credentialSet);
@@ -296,7 +303,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         const string databaseName = "JobSearch";
         JobSearch = JobSearch with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(DatabaseServer, databaseName, credentialSet)
         };
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/jobsearch-db:{JobSearch.ImageVersion}", databaseName, "JobSearch.mdf", "JobSearch_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
@@ -374,7 +381,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
         EksternKommunikation = EksternKommunikation with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(DatabaseServer, databaseName, credentialSet)
         };
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/eksternkommunikation-db:{EksternKommunikation.ImageVersion}", databaseName, "Eksternkommunikation.mdf", "Eksternkommunikation_log.ldf", credentialSet);
@@ -482,7 +489,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         const string databaseName = "EksterneData";
         EksterneData = EksterneData with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(DatabaseServer, databaseName, credentialSet)
         };
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/eksternedata-db:{EksterneData.ImageVersion}", databaseName, "EksterneData.mdf", "EksterneData_log.ldf", credentialSet);
@@ -552,7 +559,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         const string databaseName = "Staging_DWH";
         EksterneData = EksterneData with
         {
-            StagingDatabase = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            StagingDatabase = new DatabaseContext(DatabaseServer, databaseName, credentialSet)
         };
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/staging_dwh-db:{EksterneData.ImageVersion}", databaseName, "Staging_DWH.mdf", "Staging_DWH_log.ldf", credentialSet);
 
@@ -573,7 +580,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         const string databaseName = "Kontaktforloeb";
         Kontaktforloeb = Kontaktforloeb with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(DatabaseServer, databaseName, credentialSet)
         };
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/kontaktforloeb-db:{Kontaktforloeb.ImageVersion}", databaseName, "Kontaktforloeb.mdf", "Kontaktforloeb_log.ldf", credentialSet);
@@ -641,7 +648,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         const string databaseName = "Match";
         Match = Match with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(DatabaseServer, databaseName, credentialSet)
         };
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/match-db:{Match.ImageVersion}", databaseName, "Match.mdf", "Match_log.ldf", credentialSet);
@@ -762,7 +769,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         const string databaseName = "Taxonomy";
         Taxonomy = Taxonomy with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(DatabaseServer, databaseName, credentialSet)
         };
 
         DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/taxonomy-db-thin:81", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
@@ -816,7 +823,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         const string databaseName = "VirksomhedsIndsats";
         VirksomhedsIndsats = VirksomhedsIndsats with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(DatabaseServer, databaseName, credentialSet)
         };
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/virksomhedsindsats-db:{VirksomhedsIndsats.ImageVersion}", databaseName, "VirksomhedsIndsats.mdf", "VirksomhedsIndsats_log.ldf", credentialSet);
@@ -889,7 +896,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         const string databaseName = "VisiteringOgStatus";
         VisiteringOgStatus = VisiteringOgStatus with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(DatabaseServer, databaseName, credentialSet)
         };
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/visiteringogstatus-db:{VisiteringOgStatus.ImageVersion}", databaseName, "VisiteringOgStatus.mdf", "VisiteringOgStatus_log.ldf", credentialSet);
@@ -958,7 +965,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         const string databaseName = "Ydelsesudstilling";
         Ydelsesudstilling = Ydelsesudstilling with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(DatabaseServer, databaseName, credentialSet)
         };
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/ydelsesudstilling-db:{Ydelsesudstilling.ImageVersion}", databaseName, "Ydelsesudstilling.mdf", "Ydelsesudstilling_log.ldf", credentialSet);
@@ -1027,7 +1034,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         const string databaseName = "IdentityServer";
         IdentityServer = IdentityServer with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(DatabaseServer, databaseName, credentialSet)
         };
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/identityserver-db-crossdomaintest:{IdentityServer.ImageVersion}", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
@@ -1094,7 +1101,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         const string databaseName = "AuthAccessEngineDb";
         AuthAccess = AuthAccess with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(DatabaseServer, databaseName, credentialSet)
         };
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/authaccess-db-thin:{AuthAccess.ImageVersion}", databaseName, "AuthAccessEngineDb.mdf", "AuthAccessEngineDb_log.ldf", credentialSet);
@@ -1211,7 +1218,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     private void AddBorgerCms()
     {
-        string conStr = _databaseServer.GetConnectionString("umbracoDb", IsLocalHost, MsSqlBuilder.SaCredentials);
+        string conStr = DatabaseServer.GetConnectionString("umbracoDb", IsLocalHost, MsSqlBuilder.SaCredentials);
 
         int cmsPort = PortManager.Instance.GetIncrementedWebAppPort();
         var containerCms = new WebAppBuilder()
@@ -1515,9 +1522,29 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         }
     }
 
-    public string GetName(string containerName) => _randomSeed + containerName + ".star.localhost";
+    internal MsSqlContainer WithSqlServer(int port, string sqlServerContainerName)
+    {
+        MsSqlContainer container = new MsSqlBuilder()
+            .WithNetwork(_network)
+            .WithImage("mcr.microsoft.com/mssql/server:2017-CU31-ubuntu-18.04")
+            .WithName(sqlServerContainerName)
+            .WithContainerName(sqlServerContainerName)
+            .WithExternalPort(port)
+            .WithExposedPort(port)
+            .WithEnvironment("ACCEPT_EULA", "Y")
+            .WithEnvironment("MSSQL_SA_PASSWORD", MsSqlBuilder.SaCredentials.Password)
+            .WithCleanUp(DoCleanUp)
+            .WithPortBinding(port, 1433)
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MsSqlBuilder.WaitUntil(MsSqlBuilder.SaCredentials)))
+            .DependsOnExpression(() => _initContainer)
+            .Build();
+        _containers.Add(container);
 
-    public async Task StartAsync(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
+        return container;
+    }
+
+    public async Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
     {
         await _network.CreateAsync().ConfigureAwait(false);
         _networkCreated = true;
@@ -1547,33 +1574,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             }
             throw;
         }
-    }
 
-    private MsSqlContainer WithSqlServer(int port, string sqlServerContainerName)
-    {
-        MsSqlContainer container = new MsSqlBuilder()
-            .WithNetwork(_network)
-            .WithImage("mcr.microsoft.com/mssql/server:2017-CU31-ubuntu-18.04")
-            .WithName(sqlServerContainerName)
-            .WithContainerName(sqlServerContainerName)
-            .WithExternalPort(port)
-            .WithExposedPort(port)
-            .WithEnvironment("ACCEPT_EULA", "Y")
-            .WithEnvironment("MSSQL_SA_PASSWORD", MsSqlBuilder.SaCredentials.Password)
-            .WithCleanUp(DoCleanUp)
-            .WithPortBinding(port, 1433)
-            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MsSqlBuilder.WaitUntil(MsSqlBuilder.SaCredentials)))
-            .DependsOnExpression(() => _initContainer)
-            .Build();
-        _containers.Add(container);
-
-        return container;
+        return this;
     }
 
     private async Task StartDatabaseServer(IEnumerable<DatabaseFiles> dataFilesList)
     {
-        await _databaseServer.Container.StartAsync();
+        await DatabaseServer.Container.StartAsync();
 
         IEnumerable<Task> tasks = dataFilesList.Select(async item =>
         {
@@ -1593,17 +1600,17 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             {
                 var sourceFileBytes = await container.ReadFileAsync($"/app/{file}");
                 string destinationDataFilePath = $"/var/opt/mssql/data/{file}";
-                await _databaseServer.Container.CopyFileAsync(destinationDataFilePath, sourceFileBytes);
+                await DatabaseServer.Container.CopyFileAsync(destinationDataFilePath, sourceFileBytes);
             }
 
             string sql = item.GetCreateDatabaseScript(files[0], files[1]);
-            await _databaseServer.Container.ExecScriptAsync(sql, MsSqlBuilder.SaCredentials);
+            await DatabaseServer.Container.ExecScriptAsync(sql, MsSqlBuilder.SaCredentials);
 
             try
             {
                 byte[]? addLoginScriptBytes = await container.ReadFileAsync("/app/AddLogins.sql");
                 string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
-                await _databaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
+                await DatabaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
             }
             catch (FileNotFoundException e)
             {
@@ -1613,16 +1620,25 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             foreach (string user in item.Credentials.GetAllUserNames())
             {
                 string sql3 = $"EXEC sp_change_users_login 'Auto_Fix', '{user}';";
-                await _databaseServer.Container.ExecScriptAsync(sql3, MsSqlBuilder.SaCredentials);
+                await DatabaseServer.Container.ExecScriptAsync(sql3, MsSqlBuilder.SaCredentials);
             }
         });
 
         await Task.WhenAll(tasks);
-        await _databaseServer.Container.GetExtendedEventWrapper().StartExtendedEvents();
+        await DatabaseServer.Container.GetExtendedEventWrapper().StartExtendedEvents();
     }
 
-    private static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);
+    public string GetName(string containerName, bool addDomainSuffix)
+    {
+        return GetEnvironmentCode() + "-" + containerName + (addDomainSuffix ? ".star.localhost" : string.Empty);
+    }
+
+    public string GetName(string containerName)
+    {
+        return GetName(containerName, addDomainSuffix: true);
+    }
 }
+
 public record EventReceiverArgs(string Name, string ImageName, string NameSeedPrefix, string ConnectionStringConfigurationName, DatabaseContext? DatabaseContext, Action<EventReceiverContainer>? InitializationAction);
 public record DatabaseContext(DatabaseServer Server, string DatabaseName, UsernamePasswordSet Credentials);
 public record DatabaseServer(MsSqlContainer Container, int ExternalPort, string ContainerName);

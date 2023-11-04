@@ -12,23 +12,23 @@ internal class WebserviceBeskederTest
     [Test]
     public async Task ReceivedEvent_UnemploymentFundSubscription_ExpectMessages()
     {
-        IContainerEnvironment environment = GetEnvironmentWithJobSearch();
+        IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithJobSearch();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environmentBuilder);
 
         const EksternKommunikation.CodeLists.EntityTypeCodeList entityType = EksternKommunikation.CodeLists.EntityTypeCodeList.Cv;
         const string systemName = "System 1";
         const string unemploymentFundId = "15";
-        string baseUrl = environment.Webhooks[0].ToDockerHttpEndpoint();
-
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
+            string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
             await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription(entityType, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, baseUrl);
             await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription(entityType, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, "/webhook");
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
 
-            await executor.InCustomMockServer(environment.Webhooks[0]).Verify(x =>
+            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
             {
                 x.Requests.Count.Should().Be(1);
                 x.Requests.Single().WasMatched.Should().BeTrue();
@@ -40,19 +40,19 @@ internal class WebserviceBeskederTest
     [Test]
     public async Task ReceivedEvent_JobcenterSubscriptionSetupWithServices_ExpectMessages()
     {
-        IContainerEnvironment environment = GetEnvironmentWithJobSearch();
+        IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithJobSearch();
 
         const string jobcenterId = "53000";
         const EntityTypeCodeList entityType = EntityTypeCodeList.Cv;
         const string systemName = "System 1";
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager(environment, jobcenterId, "530");
-        string baseUrl = environment.Webhooks[0].ToDockerHttpEndpoint();
-
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager(environmentBuilder, jobcenterId, "530");
+        
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             // Arrange
+            string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
             var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName);
             var handle = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
 
@@ -74,7 +74,7 @@ internal class WebserviceBeskederTest
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
 
             // Assert
-            await executor.InCustomMockServer(environment.Webhooks[0]).Verify(x =>
+            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
             {
                 x.Requests.Count.Should().Be(1);
                 x.Requests.Single().WasMatched.Should().BeTrue();
@@ -86,19 +86,19 @@ internal class WebserviceBeskederTest
     [Test]
     public async Task ReceivedEvent_WithKnownCertificate_ExpectWsmMetadataToContainSystemInfo()
     {
-        IContainerEnvironment environment = GetEnvironmentWithJobSearch();
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
+        IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithJobSearch();
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environmentBuilder);
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             // Assign the certifcate used in CrossDomainTests as belonging to the client system 'EdoraJobTech'
             var clientSystemType = Foundation.Framework.CodeListEnums.ClientSystemTypeCodeList.EdoraJobTech;
             await executor.InEksternKommunikation().StoreClientSystemCertificate(Constants.ModerniseringFunktionscertifikatCertInfo.SubjectName, clientSystemType);
 
-            string baseUrl = environment.Webhooks[0].ToDockerHttpEndpoint();
+            string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
             await TriggerWebhookInvocation(executor, baseUrl, "/webhook");
 
-            await executor.InCustomMockServer(environment.Webhooks[0]).Verify(x =>
+            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
             {
                 x.Requests.Count.Should().Be(1);
                 x.Requests.Single().WasMatched.Should().BeTrue();
@@ -114,22 +114,23 @@ internal class WebserviceBeskederTest
     [Test]
     public async Task ReceivedEvent_WithUnknownCertificate_ExpectWsmMetadataToContainDefaultSystemInfo()
     {
-        IContainerEnvironment environment = GetEnvironmentWithJobSearch();
+        IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithJobSearch();
 
         TestPersonBuilder builder = TestPersonBuilder
-            .Create(environment)
+            .Create(environmentBuilder)
             .WithMunicipality("101")
             .WithJobCenter("10100")
             .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
             .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Now.AddDays(-10), null);
 
-        string baseUrl = environment.Webhooks[0].ToDockerHttpEndpoint();
+        
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
+            string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
             await TriggerWebhookInvocation(executor, baseUrl, "/webhook");
 
-            await executor.InCustomMockServer(environment.Webhooks[0]).Verify(x =>
+            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
             {
                 var wsm = JsonSerializer.Deserialize<WebServiceMessageModel>(x.Requests.Single().Request.Body)!;
                 var defaultClientSystemType = Foundation.Framework.CodeListEnums.ClientSystemTypeCodeList.Andet;
@@ -143,10 +144,10 @@ internal class WebserviceBeskederTest
     // [TestCaseNumber(49557)]
     public async Task ReceivedWebServiceMessage_JobcenterSubscription_Expect_NuphUddybendeSpoergsmaal_And_NuphUddybendeSvar()
     {
-        IContainerEnvironment environment = GetEnvironmentWithVisiteringOgStatus()
+        IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithVisiteringOgStatus()
             .WithMockServerWebHook("Success") //webhook index [0]
-            .WithMockServerWebHook("Success") //webhook index [1]
-            .Build();
+            .WithMockServerWebHook("Success"); //webhook index [1]
+            
 
         const string jobcenterId = "53000";
         const EntityTypeCodeList entityType0 = EntityTypeCodeList.NuphUddybendeSpoergsmaal;
@@ -155,13 +156,13 @@ internal class WebserviceBeskederTest
         const string systemName1 = "System 1";
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment, jobcenterId, "530");
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environmentBuilder, jobcenterId, "530");
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             // Arrange
-            string baseUrl0 = environment.Webhooks[0].ToDockerHttpEndpoint();
-            string baseUrl1 = environment.Webhooks[1].ToDockerHttpEndpoint();
+            string baseUrl0 = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
+            string baseUrl1 = executor.Environment.Webhooks[1].ToDockerHttpEndpoint();
 
             var createRequestSystem0 = new CreateAbonnerendeSystemRequestDto(baseUrl0, clientSystem, systemName0);
             Guid systemIdentifier0 = (await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequestSystem0))).ReturnValue;
@@ -203,31 +204,31 @@ internal class WebserviceBeskederTest
             await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateForespoergselPaaYderligereOplysning(createForespoergselPaaYderligereOplysningRequestDto));
 
             // Assert
-            await executor.InCustomMockServer(environment.Webhooks[1]).Verify(x =>
+            await executor.InCustomMockServer(executor.Environment.Webhooks[1]).Verify(x =>
             {
                 x.Requests.Count.Should().Be(0);
             });
 
-            await executor.InCustomMockServer(environment.Webhooks[0]).Verify(x =>
+            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
             {
                 x.Requests.Count.Should().Be(1);
                 x.Requests.Single().WasMatched.Should().BeTrue();
                 x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
             });
 
-            await executor.InCustomMockServer(environment.Webhooks[0]).ClearRequestLog();
+            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).ClearRequestLog();
 
             // Act
             var createSvarPaaYderligereOplysningRequestDto = new CreateSvarPaaYderligereOplysningRequestDto("Svar på spørgsmål", handle.ReturnValue.UnderretningIdentifier, null);
             await executor.InVisiteringOgStatus().AsUnemploymentFund().Call(x => x.Underretning.V1.CreateSvarPaaYderligereOplysning(createSvarPaaYderligereOplysningRequestDto));
 
             // Assert            
-            await executor.InCustomMockServer(environment.Webhooks[0]).Verify(x =>
+            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
             {
                 x.Requests.Count.Should().Be(0);
             });
 
-            await executor.InCustomMockServer(environment.Webhooks[1]).Verify(x =>
+            await executor.InCustomMockServer(executor.Environment.Webhooks[1]).Verify(x =>
             {
                 x.Requests.Count.Should().Be(1);
                 x.Requests.Single().WasMatched.Should().BeTrue();
@@ -249,7 +250,7 @@ internal class WebserviceBeskederTest
         await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
     }
 
-    private static IContainerEnvironment GetEnvironmentWithJobSearch()
+    private static IContainerEnvironmentBuilder GetEnvironmentWithJobSearch()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithProfileData()
@@ -260,8 +261,7 @@ internal class WebserviceBeskederTest
             .WithEksternkommunikationFromFoundationEventReceiver()
             .WithEksternkommunikationWebApi()
             .WithEksternkommunikationQueuedMessageDispatchService()
-            .WithMockServerWebHook("Success")
-            .Build();
+            .WithMockServerWebHook("Success");
     }
 
     private static IContainerEnvironmentBuilder GetEnvironmentWithVisiteringOgStatus()

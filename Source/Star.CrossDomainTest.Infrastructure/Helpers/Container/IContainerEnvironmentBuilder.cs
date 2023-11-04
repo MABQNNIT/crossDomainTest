@@ -54,5 +54,6 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithIdentityServerDbSeeder();
     IContainerEnvironmentBuilder WithEksterneDataEventPublisher();
     IContainerEnvironmentBuilder WithJobnet();
-    IContainerEnvironment Build();
+    Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup);
+    //string GetName(string containerName);
 }

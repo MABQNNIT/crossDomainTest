@@ -13,7 +13,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         // [TestCaseNumber(69645)]
         public async Task PublishBorgerstamdataOpdateretEvent_WithMunicipalityChange_ExpectSeveralEffects(bool newJobcenterHasPulledCitizen)
         {
-            IContainerEnvironment environment = CreateEnvironment();
+            IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
 
             Guid indkaldelseIdentifier = Guid.NewGuid();
             DateTime moedeStart = DateTime.Now.AddDays(10);
@@ -24,7 +24,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             int newMunicipality = 530;
             int newJobcenter = newMunicipality * 100 + 1;
 
-            TestPersonBuilder builder = TestPersonBuilder.Create(environment)
+            TestPersonBuilder builder = TestPersonBuilder.Create(environmentBuilder)
                 .InBorgerkommunikation(x => x.WithAuthorityDirectMunicipalityJobCenterRelationTestData(newMunicipality))
                 .WithJobCenter("10101")
                 .WithMunicipality("101")
@@ -36,7 +36,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                     .WithOprindeligeIndkaldendeMyndighed(OrganisationTypeCodeList.JobCenter, 10101)
                     .WithMoedeTid(moedeStart, moedeStart.AddMinutes(30))));
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
                 // Check at alt er sat korrekt op
 
@@ -91,7 +91,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             }
         }
 
-        private static IContainerEnvironment CreateEnvironment()
+        private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()
@@ -103,8 +103,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithKontaktforloebWebApi()
                 .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
                 .WithKontaktforloebEventReceiver(StarApplication.Borgerkommunikation)
-                .WithEksterneDataEventPublisher()
-                .Build();
+                .WithEksterneDataEventPublisher();
         }
     }
 }

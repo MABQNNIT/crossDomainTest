@@ -11,7 +11,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         // [TestCaseNumber(11111)]
         public async Task PublishBorgerstamdataOpdateretEvent_WithCitizenBecommingDead_ExpectSeveralEffects()
         {
-            IContainerEnvironment environment = CreateEnvironment();
+            IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
 
             Guid indkaldelseIdentifier = Guid.NewGuid();
             DateTime moedeStart = DateTime.Now.AddDays(10);
@@ -19,7 +19,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             DateTime andenAktoerInitialStartDato = DateTime.Today.AddDays(-100);
             DateTime andenAktoerInitialSlutDato = DateTime.Today.AddDays(100);
 
-            TestPersonBuilder builder = TestPersonBuilder.Create(environment)
+            TestPersonBuilder builder = TestPersonBuilder.Create(environmentBuilder)
                 // Fælles opsætning
                 .WithJobCenter("10101")
                 .WithMunicipality("101")
@@ -35,7 +35,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                     .WithOprindeligeIndkaldendeMyndighed(OrganisationTypeCodeList.JobCenter, 10101)
                     .WithMoedeTid(moedeStart, moedeStart.AddMinutes(30))));
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
                 // Check at alt er sat korrekt op
 
@@ -69,7 +69,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             }
         }
 
-        private static IContainerEnvironment CreateEnvironment()
+        private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()
@@ -86,8 +86,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithVisiteringOgStatusEventReceiver(StarApplication.Borgerkommunikation)
                 //.WithVisiteringOgStatusEventReceiver(StarApplication.Borgerkommunikation, StarApplication.DFDG/*, StarApplication.EksterneData //Denne eventreceiver er disabled i services.xml og forventes at tages i brug i fremtiden. (DS-13378)*/)
                 //.WithVisiteringOgStatusEventReceiver(StarApplication.Borgerkommunikation, StarApplication.DFDG, StarApplication.EksterneData)
-                .WithKontaktforloebEventReceiver(StarApplication.Borgerkommunikation)
-                .Build();
+                .WithKontaktforloebEventReceiver(StarApplication.Borgerkommunikation);
         }
     }
 }

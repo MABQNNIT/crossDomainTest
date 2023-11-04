@@ -19,33 +19,33 @@ public class DemoApp
     public async Task Example1()
     {
         // First: specify domain(s) and components that the test need.
-        IContainerEnvironment environment = MyEnvironmentCreator();
+        IContainerEnvironmentBuilder environmentBuilder = MyEnvironmentBuilder();
 
         // Second: define the test person you need.
         // The framework natively supports use of one person as 95% of all business is centric around single persons.
         // Other use cases might require adds of features
-        TestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true, environment);
+        TestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true, environmentBuilder);
 
         // Create environment with above data and wait for it to be ready. The TestExecutor will manage the execution.
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             await CallDfdgWebService(executor);
 
             await ManualInsertEventsIntoEventBroker(executor);
             await RunBatchJob(executor);
-            await LogFileInspection(environment);
+            await LogFileInspection(executor);
             await ExecuteSql(executor);
-            await VerifyIndirectCallsToCustomMock(executor, environment);
+            await VerifyIndirectCallsToCustomMock(executor, environmentBuilder);
         }
     }
 
     [Test, Ignore("Test does only show syntax for now")]
     public async Task Example2_GuiVerifyCprShownInLss()
     {
-        IContainerEnvironment environment = MyEnvironmentCreator();
-        TestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true, environment);
+        IContainerEnvironmentBuilder environmentBuilder = MyEnvironmentBuilder();
+        TestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true, environmentBuilder);
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             await VerifyCprShownInLssIsCorrect(executor);
         }
@@ -62,7 +62,7 @@ public class DemoApp
             });
     }
 
-    private async Task LogFileInspection(IContainerEnvironment environment)
+    private async Task LogFileInspection(TestExecutor environment)
     {
         //NOTE: only modernized application which Serilog is support for log inspection for now.
 
@@ -165,7 +165,7 @@ public class DemoApp
         Assert.AreEqual(executor.TestPerson.CivilRegistrationIdentifier, cpr);
     }
 
-    private static IContainerEnvironment MyEnvironmentCreator()
+    private static IContainerEnvironmentBuilder MyEnvironmentBuilder()
     {
         /*WARNING: the order in which you add the builder components does matter.
          To ease the coding of the framework, the builder pattern does not "guide" the developer to a correct order :-(
@@ -189,7 +189,7 @@ public class DemoApp
             .WithStagingDwh()
             .WithJobSearchDb().WithJobSearchWebApi().WithJobSearchEventReceiver(StarApplication.Borgerindsats) //One by one you build you desired
                                                                                                                //environment from the components in the builder. There are many components so to improve performance, only pick what you need - but don't be afraid to build what is required.
-            .WithEksterneDataEventPublisher()
-            .Build();
+            .WithEksterneDataEventPublisher();
+            
     }
 }

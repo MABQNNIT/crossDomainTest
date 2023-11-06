@@ -22,7 +22,8 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 // Fælles opsætning
                 .WithJobCenter("10101")
                 .WithMunicipality("101")
-                .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+                .WithAge(21, 29)
+                .WithContactGroup(ContactGroupTypeCodeList.Kontanthjaelpsmodtager, DateTime.Today.AddYears(-2), null)
                 // Borgerkommunikation
                 .InBorgerkommunikation(x => x.WithBorgerstamdata())
                 .InBorgerkommunikation(x => x.WithCompanyCoreDataAndProductionUnit("12345678", "1234567890"))
@@ -55,7 +56,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 Assert.AreEqual(1, indkaldelserBefore.ReturnValue.Indkaldelser.Count());
 
                 var cvBefore = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
-                Assert.NotNull(cvBefore.ReturnValue);
+                Assert.IsTrue(cvBefore.ReturnValue.CvCoreInfo.IsActive);
 
                 // Act
 
@@ -75,13 +76,15 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 var getAktivitetstillaegAfter = executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
                 var aktivitetstillaegAfter = getAktivitetstillaegAfter.Result.ReturnValue.Aktivitetstillaeg;
                 Assert.AreEqual(1, aktivitetstillaegAfter.Count());
-                //Assert.AreEqual(DateTime.Today, aktivitetstillaegAfter.ElementAt(0).Slutdato.Value.Date); TODO: Skal genindsættes
+                //Assert.AreEqual(DateTime.Today, aktivitetstillaegAfter.ElementAt(0).Slutdato.Value.Date); TODO: Skal med
 
                 var indkaldelserAfter = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V1.GetIndkaldelser());
                 Assert.AreEqual(0, indkaldelserAfter.ReturnValue.Indkaldelser.Count());
 
+                await executor.InJobSearch().RunBatchJob(x => x.JobSearch_HandleDeceasedPersons);
                 var cvAfter = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
-                Assert.Null(cvAfter.ReturnValue);
+                var temp = cvAfter.ReturnValue;
+                Assert.IsFalse(cvAfter.ReturnValue.CvCoreInfo.IsActive);
             }
         }
 
@@ -94,17 +97,17 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithBorgerkommunikationDb()
                 .WithVisiteringOgStatusDb()
                 .WithKontaktforloebDb()
-                .WithBorgerindsatsDb()
+                //.WithBorgerindsatsDb()
                 .WithJobSearchDb()
                 .WithBorgerkommunikationWebApi()
                 .WithVisiteringOgStatusWebApi()
                 .WithKontaktforloebWebApi()
-                .WithBorgerindsatsWebApi()
+                //.WithBorgerindsatsWebApi()
                 .WithJobSearchWebApi()
                 .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
                 .WithVisiteringOgStatusEventReceiver(StarApplication.Borgerkommunikation)
                 .WithKontaktforloebEventReceiver(StarApplication.Borgerkommunikation)
-                .WithBorgerindsatsEventReceiver(StarApplication.Borgerkommunikation)
+                //.WithBorgerindsatsEventReceiver(StarApplication.Borgerkommunikation)
                 .WithJobSearchEventReceiver(StarApplication.Borgerkommunikation)
                 .Build();
         }

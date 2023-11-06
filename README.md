@@ -1,14 +1,19 @@
-# Introduction 
-Se vejledning i koden (class DemoApp) samt her https://starwiki.atlassian.net/wiki/spaces/MOI/pages/4031283747/Vejledning+i+teknisk+brug+af+Tv+rg+ende+Test+rammev+rk
+# Om rammeværket
+## Introduktion
+Her kan du læse en overordnet introduktion til projektet: https://starwiki.atlassian.net/wiki/spaces/MOI/pages/4092756037/Tv+rg+ende+tests+-+introduktion
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+# Opsætning
+Her er beskrevet hvordan du kommer i gang med Tværgående Tests: https://starwiki.atlassian.net/wiki/spaces/MOI/pages/4192829601/Tv+rg+ende+test+-+Udviklerguide#S%C3%A5dan-kommer-du-i-gang
 
-# Build and Test
+# CI
 
 
-# Contribute
+# Debugging tips
+Fejlsøgnings tips er samlet her: https://starwiki.atlassian.net/wiki/spaces/MOI/pages/4192829601/Tv+rg+ende+test+-+Udviklerguide#Fejls%C3%B8gning-/-Debugging-tips
+
+# Links til eksempler
+Se vejledning i koden (class DemoApp) 
+
+# Wiki
+- Løbende opdatering af teknisk vejledning og gennemgang af features: https://starwiki.atlassian.net/wiki/spaces/MOI/pages/4031283747
+- Oversigt over identificerede tværgående testcases https://starwiki.atlassian.net/wiki/spaces/ISB/pages/4072899119/

@@ -1,4 +1,5 @@
-﻿using Star.Foundation.Framework.CodeListEnums;
+﻿using FluentAssertions;
+using Star.Foundation.Framework.CodeListEnums;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing

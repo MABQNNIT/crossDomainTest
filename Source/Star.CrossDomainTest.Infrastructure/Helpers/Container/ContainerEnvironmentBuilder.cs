@@ -208,7 +208,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilderStep, I
             Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/borgerindsats-{x.GetValueForDockerImage()}-eventreceiver:{Borgerindsats.ImageVersion}",
             NameSeedPrefix: "borgerindsats",
-            ConnectionStringConfigurationName: "ConnectionStrings__UserConnectionString",
+            ConnectionStringConfigurationName: "ConnectionStrings__BorgerindsatsUserConnectionString",
             DatabaseContext: Borgerindsats.Database,
             InitializationAction: map[x]
         ));

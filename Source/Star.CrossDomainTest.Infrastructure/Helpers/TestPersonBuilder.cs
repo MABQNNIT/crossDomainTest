@@ -1,4 +1,6 @@
-﻿using Star.Borgerindsats.CrossDomainTest;
+﻿using Star.AuthAccessEngine.CodeLists;
+using Star.AuthAccessEngine.CrossDomainTest;
+using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CrossDomainTest;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
@@ -34,6 +36,7 @@ public class TestPersonBuilder
     private readonly IMatchTestPersonCreator _matchTestPersonCreator;
     private readonly IYdelsesudstillingTestPersonCreator _ydelsesudstillingTestPersonCreator;
     private readonly IBrokerServicesTestPersonCreator _brokerServicesTestPersonCreator;
+    private readonly ITestIdentityCreator _testIdentityCreator;
     private readonly List<Action> _actions = new();
 
     private TestPersonBuilder(IContainerEnvironmentBuilder? containerEnvironmentBuilder)
@@ -81,6 +84,10 @@ public class TestPersonBuilder
         _ydelsesudstillingTestPersonCreator = containerEnvironmentBuilder?.Ydelsesudstilling?.Database is null
             ? NullBuilderFactory.Create<IYdelsesudstillingTestPersonCreator>()
             : new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironmentBuilder.Ydelsesudstilling!.Database!.GetConnectionString(true, x => x.DeployCredentials));
+
+        _testIdentityCreator = containerEnvironmentBuilder?.AuthAccess?.Database is null
+            ? NullBuilderFactory.Create<ITestIdentityCreator>()
+            : new TestIdentityCreatorFactory().Create(containerEnvironmentBuilder.AuthAccess!.Database!.GetConnectionString(true, x => x.DeployCredentials));
     }
 
     public static TestPersonBuilder Create(IContainerEnvironmentBuilder builder)
@@ -309,6 +316,26 @@ public class TestPersonBuilder
         return this;
     }
 
+    [Description("System2System Identity")]
+    public TestPersonBuilder WithSystem2SystemIdentity(string subjectserialnumber = null)
+    {
+        _testIdentityCreator
+            .WithIdentityTypeId(IdentityTypeCodeList.System2System)
+            .WithIdentityKey(subjectserialnumber ?? Guid.NewGuid().ToString("D"))
+            .WithDisplayName("System to System Test Identity")
+            .AsActiveIdentity()
+            .WithLastLogon(DateTime.Today.AddMinutes(-30));
+
+        return this;
+    }
+
+    [Description("I AuthAccessEngine")]
+    public TestPersonBuilder InAuthAccessEngine(Action<ITestIdentityCreator> action)
+    {
+        action(_testIdentityCreator);
+        return this;
+    }
+
     public async Task<TestPerson> Build(IContainerEnvironmentBuilder builder)
     {
         ICprGenerator cprGenerator = new FakeCprGenerator();
@@ -333,8 +360,9 @@ public class TestPersonBuilder
         Task matchTask = _matchTestPersonCreator.Create(input, securityContext);
         Task ydelsesudstillingTask = _ydelsesudstillingTestPersonCreator.Create(input, securityContext);
         Task brokerServicesTask = _brokerServicesTestPersonCreator.Create(input, securityContext);
-
-        Task[] tasks = { jobSearchTask, eksternKommunikationTask, borgerKommunikationTask, visiteringOgStatusTask, kontaktforloebTask, borgerindsatsTask, eksterneDataTask, virksomhedsIndsatsTask, matchTask, ydelsesudstillingTask, brokerServicesTask };
+        Task testIdentityCreator = _testIdentityCreator.Create(input, securityContext);
+            
+        Task[] tasks = { jobSearchTask, eksternKommunikationTask, borgerKommunikationTask, visiteringOgStatusTask, kontaktforloebTask, borgerindsatsTask, eksterneDataTask, virksomhedsIndsatsTask, matchTask, ydelsesudstillingTask, brokerServicesTask, testIdentityCreator };
 
         await Task.WhenAll(tasks);
 

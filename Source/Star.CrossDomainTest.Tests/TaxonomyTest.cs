@@ -7,6 +7,7 @@ using FluentAssertions;
 using Star.AuthAccessEngine.CrossDomainTest;
 using Microsoft.VisualStudio.TestPlatform.ObjectModel;
 using Polly.Utilities;
+using Star.AuthAccessEngine.CodeLists;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -32,28 +33,24 @@ public class TaxonomyTest
     }
 
     [Test]
-    [Ignore("Not Done")]
-    public async Task TaxonomySimple()
+    //[Ignore("Not Done")]
+    public async Task TaxonomyJobCenterGetOccupations()
     {
-        //TODO FIX ALL THIS
-        var environment = CreateTaxonomyEnvironment();
+        IContainerEnvironmentBuilder environment = CreateTaxonomyEnvironment();
 
-        string subjectSerialNumber = TestHelper.GenerateSubjectSerialNumber();
+        string subjectSerialNumber = AuthAccessHelper.GenerateSubjectSerialNumber();
 
-        TestIdentityBuilder builder = TestIdentityBuilder.CreateSystem2SystemIdentity()
-            .WithIdentityKey(subjectSerialNumber)
-            .WithAccessAsJobcenter(TestHelper.GetOrganisationCodeForJobcenterFrederiksberg(),
-                TestHelper.GetOrganisationCodeForJobcenterGentofte(),
-                TestHelper.GetOrganisationCodeForJobcenterBallerup());
+        TestPersonBuilder builder = TestPersonBuilder.Create(environment)
+            .InAuthAccessEngine(x => x.CreateSystem2SystemIdentity(subjectSerialNumber)
+                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterFrederiksberg(),
+                    AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte(),
+                    AuthAccessHelper.GetOrganisationCodeForJobcenterBallerup()));
 
-        await using (TestExecutor executor = TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
         {
-            var handle = await executor.InTaxonomy()
-                .AsJobCenter(TestHelper.GetOrganisationCodeForJobcenterGentofte())
-                .Call(x => x.EscoStar.V2.GetOccupations());
+            var handle = await executor.InTaxonomy().AsJobCenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte()).Call(x => x.EscoStar.V2.GetOccupations());
 
-            Assert.Contains("some occupation", handle.ReturnValue.Occupations.ToArray().); //Some relevant assertion that we have data
-            //Figure out how you 
+            //Assert.Contains("some occupation", handle.ReturnValue.Occupations.ToArray()); //Some relevant assertion that we have data
         }
     }
 
@@ -334,6 +331,21 @@ public class HttpLogEntry : LogEntry
     public HttpLogEntry(DateTime timestamp, string level, string messageTemplate, string message, FieldsWithData fields) : base(timestamp, level, messageTemplate, message, fields)
     {
         Fields = fields;
+    }
+}
+
+public static class TestIdentityCreatorExtensions
+{
+    public static ITestIdentityCreator CreateSystem2SystemIdentity(this ITestIdentityCreator testIdentityCreator, string subjectserialnumber = null)
+    {
+        testIdentityCreator
+            .WithIdentityTypeId(IdentityTypeCodeList.System2System)
+            .WithIdentityKey(subjectserialnumber ?? Guid.NewGuid().ToString("D"))
+            .WithDisplayName("System to System Test Identity")
+            .AsActiveIdentity()
+            .WithLastLogon(DateTime.Today.AddMinutes(-30));
+
+        return testIdentityCreator;
     }
 }
 

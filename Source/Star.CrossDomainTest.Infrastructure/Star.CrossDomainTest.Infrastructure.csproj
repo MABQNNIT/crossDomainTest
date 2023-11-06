@@ -15,6 +15,7 @@
 		<PackageReference Include="Microsoft.Playwright.NUnit" Version="1.35.0" />
 		<PackageReference Include="Microsoft.Extensions.Http" Version="7.0.0" />
 		<PackageReference Include="Microsoft.Extensions.Http.Polly" Version="7.0.5" />
+		<PackageReference Include="Star.AuthAccessEngine.CodeLists" Version="2023.4.29" />
 		<PackageReference Include="Star.Borgerindsats.ClientApi" Version="2023.4.0.73" />
 		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2023.4.0.73" />
 		<PackageReference Include="Star.Borgerkommunikation.ClientApi" Version="2023.4.0.41" />
@@ -23,7 +24,8 @@
 		<PackageReference Include="Star.EksterneData.CodeLists" Version="2023.4.0.39" />
 		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2023.4.0.39" />
 		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2023.4.0.74" />
-		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2023.4.0.74" />
+    <PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="1.0.0-TEK-1376" />
+    <PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2023.4.0.74" />
 		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2023.4.0.64" />
 		<PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2023.4.0.64" />
 		<PackageReference Include="Star.Foundation.Framework" Version="2023.4.0.64" />

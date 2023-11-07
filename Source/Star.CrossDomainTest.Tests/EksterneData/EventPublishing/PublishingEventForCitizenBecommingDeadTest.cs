@@ -42,8 +42,8 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 Assert.AreEqual(1, henvisningerBefore.ReturnValue.Henvisninger.Count());
                 Assert.AreEqual(andenAktoerInitialSlutDato, henvisningerBefore.ReturnValue.Henvisninger.ElementAt(0).SlutDato);
 
-                var AktivitetstillaegBefore = executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
-                Assert.IsNull(AktivitetstillaegBefore.Result.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato);
+                var aktivitetstillaegBefore = executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
+                Assert.IsNull(aktivitetstillaegBefore.Result.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato);
 
                 var indkaldelserBefore = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V1.GetIndkaldelser());
                 Assert.AreEqual(1, indkaldelserBefore.ReturnValue.Indkaldelser.Count());
@@ -60,8 +60,8 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 Assert.AreEqual(1, henvisningerAfter.ReturnValue.Henvisninger.Count());
                 Assert.AreEqual(DateTime.Today, henvisningerAfter.ReturnValue.Henvisninger.ElementAt(0).SlutDato);
 
-                var AktivitetstillaegAfter = executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
-                Assert.AreEqual(DateTime.Today, AktivitetstillaegAfter.Result.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato.Value.Date);
+                var aktivitetstillaegAfter = executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
+                Assert.AreEqual(DateTime.Today, aktivitetstillaegAfter.Result.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato.Value.Date);
 
                 var indkaldelserAfter = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V1.GetIndkaldelser());
                 Assert.AreEqual(0, indkaldelserAfter.ReturnValue.Indkaldelser.Count());

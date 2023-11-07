@@ -1505,6 +1505,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             throw;
         }
 
+        _containerEnvironment.Containers = new List<IContainer>(_containers).AsReadOnly();
         return _containerEnvironment;
     }
 

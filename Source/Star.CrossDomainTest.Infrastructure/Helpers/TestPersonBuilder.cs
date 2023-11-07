@@ -37,7 +37,6 @@ public class TestPersonBuilder
 
     private TestPersonBuilder()
     {
-
     }
 
     public static TestPersonBuilder Create()
@@ -218,7 +217,7 @@ public class TestPersonBuilder
     }
 
     [Description("CV")]
-    public TestPersonBuilder WithCv()
+    public TestPersonBuilder WithDefaultCv()
     {
         _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithCv(cv => cv.WithEverydayLifeInfo()));
         return this;

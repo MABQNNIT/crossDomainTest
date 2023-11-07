@@ -15,7 +15,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithPersonAddress()
                 .WithJobCenter()
                 .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
-                .WithCv();
+                .WithDefaultCv();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {

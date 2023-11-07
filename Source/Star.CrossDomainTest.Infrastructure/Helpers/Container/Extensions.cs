@@ -86,7 +86,7 @@ public static class Extensions
             where T2 : IContainer
             where T3 : IContainerConfiguration
     {
-        var config = GetRabbitMqConfiguration(containerNameFunc("myrabbitMq.star.localhost"));
+        var config = GetRabbitMqConfiguration(containerNameFunc("myrabbitMq"));
         return container
             .WithEnvironment("RabbitMq__HostName", config.HostName)
             .WithEnvironment("RabbitMq__UserName", config.UserName)

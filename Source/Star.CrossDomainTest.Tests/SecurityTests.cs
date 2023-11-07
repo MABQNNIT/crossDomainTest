@@ -5,14 +5,14 @@ public class SecurityTests
     [Test]
     public async Task CallWebService_AsVariousOrganisationsAssociatedWithCitizen_ExpectNoErrors()
     {
-        IContainerEnvironment environment = GetEnvironment();
+        IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        TestPersonBuilder builder = TestPersonBuilder.Create(environment)
+        TestPersonBuilder builder = TestPersonBuilder.Create()
             .WithJobCenter()
             .WithUnemploymentFund()
             .WithExternalOperatorRun();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             await executor.InJobSearch().AsCitizen().Call(x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
             await executor.InJobSearch().AsStar().Call(x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
@@ -25,14 +25,14 @@ public class SecurityTests
     [Test]
     public async Task CallWebService_AsVariousOrganisationsNotAssociatedWithCitizen_ExpectNotAuthorizedWithErrorCode4575()
     {
-        IContainerEnvironment environment = GetEnvironment();
+        IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        TestPersonBuilder builder = TestPersonBuilder.Create(environment)
+        TestPersonBuilder builder = TestPersonBuilder.Create()
             .WithJobCenter()
             .WithUnemploymentFund()
             .WithExternalOperatorRun();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             const int expectedErrorCode = 4575;
             await executor.InJobSearch().AsJobCenter("75100").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
@@ -44,14 +44,14 @@ public class SecurityTests
     [Test]
     public async Task CallWebService_AsVariousOrganisationsNotAssociatedWithCallingUser_ExpectPermissionDeniedWithErrorCode1100()
     {
-        IContainerEnvironment environment = GetEnvironment();
+        IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        TestPersonBuilder builder = TestPersonBuilder.Create(environment)
+        TestPersonBuilder builder = TestPersonBuilder.Create()
             .WithJobCenter()
             .WithUnemploymentFund()
             .WithExternalOperatorRun();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             const int expectedErrorCode = 1100;
             await executor.InJobSearch().AsStar(StarApplication.EOeS).ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
@@ -61,12 +61,11 @@ public class SecurityTests
         }
     }
 
-    private IContainerEnvironment GetEnvironment()
+    private IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithRabbitMq()
             .WithProfileData()
-            .WithJobSearchDb().WithJobSearchWebApi()
-            .Build();
+            .WithJobSearchDb().WithJobSearchWebApi();
     }
 }

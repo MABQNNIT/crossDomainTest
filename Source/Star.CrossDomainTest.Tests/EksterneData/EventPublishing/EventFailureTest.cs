@@ -9,11 +9,11 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         [Test]
         public async Task FailedEventTest()
         {
-            IContainerEnvironment environment = CreateEnvironment();
+            IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
 
-            TestPersonBuilder builder = TestPersonBuilder.Create(environment);
+            TestPersonBuilder builder = TestPersonBuilder.Create();
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
                 // 1. Indsæt data i Staging DB
                 await executor.InEksterneData().ExecuteDbOperationInStagingAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
@@ -26,7 +26,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             }
         }
 
-        private static IContainerEnvironment CreateEnvironment()
+        private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()
@@ -34,8 +34,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithRabbitMq()
                 .WithBorgerkommunikationDb()
                 .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
-                .WithEksterneDataEventPublisher()
-                .Build();
+                .WithEksterneDataEventPublisher();
         }
     }
 }

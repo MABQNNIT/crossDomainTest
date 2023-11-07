@@ -18,9 +18,9 @@ public static class EnvironmentLoader
             return;
         }
 
-        IContainerEnvironment environment = CreateFullEnvironment();
+        IContainerEnvironmentBuilder environmentBuilder = CreateFullEnvironmentBuilder();
 
-        await environment.StartAsync(async builder =>
+        var environment = await environmentBuilder.StartEnvironment(async builder =>
         {
             if (builder.ProfileDataDb is not null)
             {
@@ -30,12 +30,11 @@ public static class EnvironmentLoader
             }
         });
 
-
         _isLoaded = true;
         _environment = environment;
     }
 
-    private static IContainerEnvironment CreateFullEnvironment()
+    private static IContainerEnvironmentBuilder CreateFullEnvironmentBuilder()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithRabbitMq()
@@ -52,8 +51,7 @@ public static class EnvironmentLoader
             .WithVirksomhedsIndsatsDb().WithVirksomhedsIndsatsWebApi()
             .WithVisiteringOgStatusDb().WithVisiteringOgStatusWebApi()
             .WithYdelsesudstillingDb().WithYdelsesudstillingWebApi()
-            .WithLss()
-            .Build();
+            .WithLss();
     }
 
     public static IContainerEnvironment GetEnvironment()

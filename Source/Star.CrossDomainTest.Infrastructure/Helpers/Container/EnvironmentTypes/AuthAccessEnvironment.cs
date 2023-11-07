@@ -4,5 +4,5 @@ public record AuthAccessEnvironment(string ImageVersion, WebApiContainer? WebApi
 {
     //public string ToDockerHttpsEndpoint(string name) => new($"https://{name}");
     public string ToDockerHttpsWebServiceUserEndpoint(string name) => new($"https://{name}/WebServiceUser");
-    public string BaseName() => new("authaccessengine.star.localhost");
+    public string BaseName() => new("authaccessengine");
 }

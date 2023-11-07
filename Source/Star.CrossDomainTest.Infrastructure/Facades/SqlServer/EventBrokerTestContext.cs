@@ -9,10 +9,10 @@ public class SqlServerTestContext
         _msSqlContainer = msSqlContainer;
     }
 
-    public async Task InspectExtendedEvents(Action<IReadOnlyCollection<ExtentedEventItem>> action)
+    public async Task InspectExtendedEvents(Action<IReadOnlyCollection<ExtendedEventItem>> action)
     {
-        IExtentedEventWrapper wrapper = _msSqlContainer.GetExtentedEventWrapper();
-        IReadOnlyCollection<ExtentedEventItem> events = await wrapper.GetExtendedEvents(_ => true);
+        IExtendedEventWrapper wrapper = _msSqlContainer.GetExtendedEventWrapper();
+        IReadOnlyCollection<ExtendedEventItem> events = await wrapper.GetExtendedEvents(_ => true);
         action(events);
     }
 }

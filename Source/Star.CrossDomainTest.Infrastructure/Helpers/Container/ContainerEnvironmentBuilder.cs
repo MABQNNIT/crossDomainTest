@@ -5,96 +5,41 @@ using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IContainerEnvironment, IAsyncDisposable
+internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyncDisposable
 {
-    public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; private set; }
-    public IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; } = new List<DockerMockedServer<WebHookMockServerEndpoint>>();
-    public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; private set; }
-    public DockerMockedServer<JobnetMockServerEndpoint>? JobnetData { get; private set; }
-    public DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; private set; }
-    public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; private set; }
-    public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; private set; }
-    public JobSearchEnvironment JobSearch { get; private set; } = new("latest-stable", null, null, null, null, null, null);
-    public EksterneDataEnvironment EksterneData { get; private set; } = new("latest-stable", null, null, null, null);
-    public EksternKommunikationEnvironment EksternKommunikation { get; private set; } = new("latest-stable", null, null, null, null, null, null, null, null);
-    public BorgerkommunikationEnvironment Borgerkommunikation { get; private set; } = new("latest-stable", null, null, null, null, null);
-    public VisiteringOgStatusEnvironment VisiteringOgStatus { get; private set; } = new("latest-stable", null, null, null, null, null);
-    public KontaktforloebEnvironment Kontaktforloeb { get; private set; } = new("latest-stable", null, null, null, null, null);
-    public BorgerindsatsEnvironment Borgerindsats { get; private set; } = new("latest-stable", null, null, null, null, null, null);
-    public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; private set; } = new("latest-stable", null, null, null, null, null, null);
-    public MatchEnvironment Match { get; private set; } = new("latest-stable", null, null);
-    public YdelsesudstillingEnvironment Ydelsesudstilling { get; private set; } = new("latest-stable", null, null, null, null, null, null);
-    public WebAppContainer? Lss { get; private set; }
-    public JobnetEnvironment JobnetApp { get; private set; } = new("latest-stable-2024.2", null, null, null);
-    public TaxonomyEnvironment Taxonomy { get; private set; } = new("212", null, null);
-    public TaxonomyAdminEnvironment TaxonomyAdmin { get; private set; } = new("latest-stable-2023.4", null, null);
-    public IdentityServerEnvironment IdentityServer { get; private set; } = new("2023.4.8", null, null);
-    public AuthAccessEnvironment AuthAccess { get; private set; } = new("2023.4.20", null, null);
-    public WebApiContainer? ApiGateway { get; private set; }
-    public IContainer? RabbitMqContainer { get; private set; }
-    public DatabaseContext? ProfileDataDb { get; private set; }
-    public DatabaseContext? BrokerServicesDb { get; private set; }
-    private readonly DatabaseServer _databaseServer;
-
     private bool _disposed;
     private IContainer? _initContainer;
-    private readonly string _randomSeed;
     private readonly INetwork _network;
     private bool _networkCreated;
     private readonly IVolume _sslTrustStore;
     private bool _sslTrustStoreCreated;
     private readonly List<IContainer> _containers = new();
-    public IReadOnlyCollection<IContainer> Containers => _containers;
     private readonly IList<DatabaseFiles> _dataFilesList = new List<DatabaseFiles>();
 
     private const bool IsLocalHost = false;
     private const bool DoCleanUp = true;
-
-    //below fields are static to ensure that port numbers are calculated across all parallel running tests (==> expect no port collision)
-    private static int _wireMockPortCounter = 6000;
-    private static int _sqlPortCounter = 1434;
-    private static int _webApiPortCounter = 5000;
-    private static int _webAppPortCounter = 7000;
-    private static int _rabbitMqGuiPortCounter = 15673;
-    private static int _rabbitMqServerPortCounter = 5673;
+    private readonly ContainerEnvironment _containerEnvironment = new();
 
     internal ContainerEnvironmentBuilder()
     {
-        _randomSeed = GenerateRandomSeed() + "-";
         _network = new NetworkBuilder()
             .WithDriver(NetworkDriver.Bridge)
-            .WithName(_randomSeed + "cross-domain-test-network")
+            .WithName(GetName("cross-domain-test-network", addDomainSuffix: false))
             .Build();
 
         _sslTrustStore = new VolumeBuilder()
-            .WithName(_randomSeed + "cross-domain-test-ssl-trust-store")
+            .WithName(GetName("cross-domain-test-ssl-trust-store", addDomainSuffix: false))
             .Build();
 
         StarLogger.Instance.MinLogLevel = LogLevel.Warning;
         TestcontainersSettings.Logger = StarLogger.Instance;
 
-        WithInit();
+        WithInitContainer();
 
-        int port = _sqlPortCounter;
-        Increment(ref _sqlPortCounter);
-        string sqlServerContainerName = GetNameSeed("sql-server.star.localhost");
+        int port = PortManager.Instance.GetIncrementedSqlPort();
+        string sqlServerContainerName = GetName("sql-server");
         MsSqlContainer sqlContainer = WithSqlServer(port, sqlServerContainerName);
-        _databaseServer = new DatabaseServer(sqlContainer, port, sqlServerContainerName);
-    }
-
-    public IEnumerable<IBusinessDomainEnvironment> GetBusinessDomains()
-    {
-        yield return Borgerindsats;
-        yield return Borgerkommunikation;
-        yield return EksterneData;
-        yield return EksternKommunikation;
-        yield return JobSearch;
-        yield return Kontaktforloeb;
-        yield return Taxonomy;
-        yield return VirksomhedsIndsats;
-        yield return VisiteringOgStatus;
-        yield return Ydelsesudstilling;
-        yield return Match;
+        _containerEnvironment.DatabaseServer = new DatabaseServer(sqlContainer, port, sqlServerContainerName);
     }
 
     public async ValueTask DisposeAsync()
@@ -125,8 +70,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     public IContainerEnvironmentBuilder WithProfileData()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials);
-        ProfileDataDb = new DatabaseContext(_databaseServer, "ProfileData", credentialSet);
-        BrokerServicesDb = new DatabaseContext(_databaseServer, "BrokerServices", credentialSet);
+        _containerEnvironment.ProfileDataDb = new DatabaseContext(_containerEnvironment.DatabaseServer, "ProfileData", credentialSet);
+        _containerEnvironment.BrokerServicesDb = new DatabaseContext(_containerEnvironment.DatabaseServer, "BrokerServices", credentialSet);
         DatabaseFiles databaseFiles1 = new DatabaseFiles("starplatform.azurecr.io/profiledata-db:latest-stable", "BrokerServices", "BrokerServices.mdf", "BrokerServices_log.ldf", credentialSet);
         DatabaseFiles databaseFiles2 = new DatabaseFiles("starplatform.azurecr.io/profiledata-db:latest-stable", "ProfileData", "ProfileData.mdf", "ProfileData_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles1);
@@ -134,11 +79,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         return this;
     }
 
-    private void WithInit()
+    private void WithInitContainer()
     {
         _initContainer = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/initcontainer:temp3")
-            .WithName(GetNameSeed("init-container"))
+            .WithName(GetName("init-container"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
@@ -153,41 +98,41 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "Borgerindsats";
-        Borgerindsats = Borgerindsats with
+        _containerEnvironment.Borgerindsats = _containerEnvironment.Borgerindsats with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/borgerindsats-db:{Borgerindsats.ImageVersion}", databaseName, "Borgerindsats.mdf", "Borgerindsats_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/borgerindsats-db:{_containerEnvironment.Borgerindsats.ImageVersion}", databaseName, "Borgerindsats.mdf", "Borgerindsats_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
 
+
     public IContainerEnvironmentBuilder WithBorgerindsatsWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => Borgerindsats.Database)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => ProfileDataDb)
-            .WithImage($"starplatform.azurecr.io/borgerindsats-webapi:{Borgerindsats.ImageVersion}")
-            .WithName(GetNameSeed("borgerindsats-webapi.star.localhost"))
+            .DependsOnExpression(() => _containerEnvironment.Borgerindsats.Database)
+            .DependsOnExpression(() => _containerEnvironment.RabbitMqContainer)
+            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
+            .WithImage($"starplatform.azurecr.io/borgerindsats-webapi:{_containerEnvironment.Borgerindsats.ImageVersion}")
+            .WithName(GetName("borgerindsats-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("borgerindsats")
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("UserConnectionString", Borgerindsats.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
+            .AddEventBrokerConfiguration(GetName)
+            .WithEnvironment("UserConnectionString", _containerEnvironment.Borgerindsats.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
 
         _containers.Add(container);
-        Borgerindsats = Borgerindsats with
+        _containerEnvironment.Borgerindsats = _containerEnvironment.Borgerindsats with
         {
             WebApi = container
         };
@@ -195,22 +140,22 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         return this;
     }
 
-    public IContainerEnvironmentBuilder WithBorgerindsatsEventReceiver(params StarApplication[] publisherApplications)
+    public IContainerEnvironmentBuilder WithBorgerindsatsEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            { StarApplication.Borgerkommunikation, (cont) => Borgerindsats = Borgerindsats with { EventReceiverBorgerkomm = cont } },
-            { StarApplication.EksterneData, (cont) => Borgerindsats = Borgerindsats with { EventReceiverEksterneData = cont } },
-            { StarApplication.Kontaktforloeb, (cont) => Borgerindsats = Borgerindsats with { EventReceiverKontaktforloeb = cont} },
-            { StarApplication.VisiteringOgStatus, (cont) => Borgerindsats = Borgerindsats with { EventReceiverVisiteringOgStatus = cont } },
+            { StarApplication.Borgerkommunikation, (cont) => _containerEnvironment.Borgerindsats = _containerEnvironment.Borgerindsats with { EventReceiverBorgerkomm = cont } },
+            { StarApplication.EksterneData, (cont) => _containerEnvironment.Borgerindsats = _containerEnvironment.Borgerindsats with { EventReceiverEksterneData = cont } },
+            { StarApplication.Kontaktforloeb, (cont) => _containerEnvironment.Borgerindsats = _containerEnvironment.Borgerindsats with { EventReceiverKontaktforloeb = cont } },
+            { StarApplication.VisiteringOgStatus, (cont) => _containerEnvironment.Borgerindsats = _containerEnvironment.Borgerindsats with { EventReceiverVisiteringOgStatus = cont } },
         };
 
-        var args = publisherApplications.Select(x => new EventReceiverArgs(
+        var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
-            ImageName: $"starplatform.azurecr.io/borgerindsats-{x.GetValueForDockerImage()}-eventreceiver:{Borgerindsats.ImageVersion}",
+            ImageName: $"starplatform.azurecr.io/borgerindsats-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.Borgerindsats.ImageVersion}",
             NameSeedPrefix: "borgerindsats",
             ConnectionStringConfigurationName: "ConnectionStrings__BorgerindsatsUserConnectionString",
-            DatabaseContext: Borgerindsats.Database,
+            DatabaseContext: _containerEnvironment.Borgerindsats.Database,
             InitializationAction: map[x]
         ));
         return WithEventReceiver(args);
@@ -227,42 +172,41 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "Borgerkommunikation";
-        Borgerkommunikation = Borgerkommunikation with
+        _containerEnvironment.Borgerkommunikation = _containerEnvironment.Borgerkommunikation with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/borgerkommunikation-db:{Borgerkommunikation.ImageVersion}", databaseName, "BorgerKommunikation.mdf", "BorgerKommunikation_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/borgerkommunikation-db:{_containerEnvironment.Borgerkommunikation.ImageVersion}", databaseName, "BorgerKommunikation.mdf", "BorgerKommunikation_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
 
     public IContainerEnvironmentBuilder WithBorgerkommunikationWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
-            .WithImage($"starplatform.azurecr.io/borgerkommunikation-webapi:{Borgerkommunikation.ImageVersion}")
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.Borgerkommunikation.Database)
+            .DependsOnExpression(() => _containerEnvironment.RabbitMqContainer)
+            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
+            .WithImage($"starplatform.azurecr.io/borgerkommunikation-webapi:{_containerEnvironment.Borgerkommunikation.ImageVersion}")
             //.WithImage($"borgerkommunikation-webapi:latest") //til test lokalt
-            .WithName(GetNameSeed("borgerkommunikation-webapi.star.localhost"))
+            .WithName(GetName("borgerkommunikation-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("borgerkommunikation")
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("BorgerkommunikationUserConnectionString", Borgerkommunikation.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
+            .AddEventBrokerConfiguration(GetName)
+            .WithEnvironment("BorgerkommunikationUserConnectionString", _containerEnvironment.Borgerkommunikation.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => Borgerkommunikation.Database)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
-        Borgerkommunikation = Borgerkommunikation with
+        _containerEnvironment.Borgerkommunikation = _containerEnvironment.Borgerkommunikation with
         {
             WebApi = container
         };
@@ -271,22 +215,22 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     }
 
 
-    public IContainerEnvironmentBuilder WithBorgerkommunikationEventReceiver(params StarApplication[] publisherApplications)
+    public IContainerEnvironmentBuilder WithBorgerkommunikationEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            { StarApplication.EksterneData, (cont) => Borgerkommunikation = Borgerkommunikation with { EventReceiverEksterneData = cont } },
-            { StarApplication.VisiteringOgStatus, (cont) => Borgerkommunikation = Borgerkommunikation with { EventReceiverVisiteringOgStatus = cont } },
-            { StarApplication.Borgerindsats, (cont) => Borgerkommunikation = Borgerkommunikation with { EventReceiverBorgerindsats = cont } },
+            { StarApplication.EksterneData, (cont) => _containerEnvironment.Borgerkommunikation = _containerEnvironment.Borgerkommunikation with { EventReceiverEksterneData = cont } },
+            { StarApplication.VisiteringOgStatus, (cont) => _containerEnvironment.Borgerkommunikation = _containerEnvironment.Borgerkommunikation with { EventReceiverVisiteringOgStatus = cont } },
+            { StarApplication.Borgerindsats, (cont) => _containerEnvironment.Borgerkommunikation = _containerEnvironment.Borgerkommunikation with { EventReceiverBorgerindsats = cont } },
         };
 
-        var args = publisherApplications.Select(x => new EventReceiverArgs(
+        var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
-            ImageName: $"starplatform.azurecr.io/borgerkomm-{x.GetValueForDockerImage()}-eventreceiver:{Borgerkommunikation.ImageVersion}",
+            ImageName: $"starplatform.azurecr.io/borgerkomm-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.Borgerkommunikation.ImageVersion}",
             //ImageName: $"borgerkomm-{x.GetValueForDockerImage()}-eventreceiver:latest",
             NameSeedPrefix: "borgerkomm",
             ConnectionStringConfigurationName: "ConnectionStrings__BorgerkommunikationUserConnectionString",
-            DatabaseContext: Borgerkommunikation.Database,
+            DatabaseContext: _containerEnvironment.Borgerkommunikation.Database,
             InitializationAction: map[x]
             ));
         return WithEventReceiver(args);
@@ -303,44 +247,43 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "JobSearch";
-        JobSearch = JobSearch with
+        _containerEnvironment.JobSearch = _containerEnvironment.JobSearch with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/jobsearch-db:{JobSearch.ImageVersion}", databaseName, "JobSearch.mdf", "JobSearch_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/jobsearch-db:{_containerEnvironment.JobSearch.ImageVersion}", databaseName, "JobSearch.mdf", "JobSearch_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
 
     public IContainerEnvironmentBuilder WithJobSearchWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
-            .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{JobSearch.ImageVersion}")
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.JobSearch.Database)
+            .DependsOnExpression(() => _containerEnvironment.RabbitMqContainer)
+            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
+            .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{_containerEnvironment.JobSearch.ImageVersion}")
             //.WithImage($"jobsearch-webapi:latest")
-            .WithName(GetNameSeed("jobsearch-webapi.star.localhost"))
+            .WithName(GetName("jobsearch-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("jobsearch")
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("JobSearchUserConnectionString", JobSearch.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
-            .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", Dawa?.Endpoint.GetEndpoint(Dawa.ToDockerHttpEndpoint()))
-            .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress", AnkiroManagement?.Endpoint.GetEndpoint(AnkiroManagement.ToDockerHttpEndpoint()))
-            .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress", AnkiroSearch?.Endpoint.GetEndpoint(AnkiroSearch.ToDockerHttpEndpoint()))
+            .AddEventBrokerConfiguration(GetName)
+            .WithEnvironment("JobSearchUserConnectionString", _containerEnvironment.JobSearch.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
+            .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", _containerEnvironment.Dawa?.Endpoint.GetEndpoint(_containerEnvironment.Dawa.ToDockerHttpEndpoint()))
+            .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress", _containerEnvironment.AnkiroManagement?.Endpoint.GetEndpoint(_containerEnvironment.AnkiroManagement.ToDockerHttpEndpoint()))
+            .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress", _containerEnvironment.AnkiroSearch?.Endpoint.GetEndpoint(_containerEnvironment.AnkiroSearch.ToDockerHttpEndpoint()))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => JobSearch.Database)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
-        JobSearch = JobSearch with
+        _containerEnvironment.JobSearch = _containerEnvironment.JobSearch with
         {
             WebApi = container
         };
@@ -348,24 +291,24 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         return this;
     }
 
-    public IContainerEnvironmentBuilder WithJobSearchEventReceiver(params StarApplication[] publisherApplications)
+    public IContainerEnvironmentBuilder WithJobSearchEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
             //StarApplication.EksterneData is temp unused qua DS-13378 { StarApplication.EksterneData, (cont) => JobSearch = JobSearch with { EksterneDataEventReceiver = cont } },
-            { StarApplication.Borgerindsats, (cont) => JobSearch = JobSearch with { BorgerIndsatsEventReceiver = cont } },
-            { StarApplication.Borgerkommunikation, (cont) => JobSearch = JobSearch with { BorgerKommunikationEventReceiver = cont } },
-            { StarApplication.Taxonomy, (cont) => JobSearch = JobSearch with { TaxonomyEventReceiver = cont } },
-            { StarApplication.VisiteringOgStatus, (cont) => JobSearch = JobSearch with { VisiteringOgStatusEventReceiver = cont } },
+            { StarApplication.Borgerindsats, (cont) => _containerEnvironment.JobSearch = _containerEnvironment.JobSearch with { BorgerIndsatsEventReceiver = cont } },
+            { StarApplication.Borgerkommunikation, (cont) => _containerEnvironment.JobSearch = _containerEnvironment.JobSearch with { BorgerKommunikationEventReceiver = cont } },
+            { StarApplication.Taxonomy, (cont) => _containerEnvironment.JobSearch = _containerEnvironment.JobSearch with { TaxonomyEventReceiver = cont } },
+            { StarApplication.VisiteringOgStatus, (cont) => _containerEnvironment.JobSearch = _containerEnvironment.JobSearch with { VisiteringOgStatusEventReceiver = cont } },
         };
 
-        var args = publisherApplications.Select(x => new EventReceiverArgs(
+        var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
-            ImageName: $"starplatform.azurecr.io/jobsearch-{x.GetValueForDockerImage()}-eventreceiver:{JobSearch.ImageVersion}",
+            ImageName: $"starplatform.azurecr.io/jobsearch-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.JobSearch.ImageVersion}",
             //ImageName: $"jobsearch-{x.GetValueForDockerImage()}-eventreceiver:latest",
             NameSeedPrefix: "jobsearch",
             ConnectionStringConfigurationName: "ConnectionStrings__JobSearchUserConnectionString",
-            DatabaseContext: JobSearch.Database,
+            DatabaseContext: _containerEnvironment.JobSearch.Database,
             InitializationAction: map[x]
         ));
         return WithEventReceiver(args);
@@ -382,38 +325,38 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
         const string databaseName = "Eksternkommunikation";
 
-        EksternKommunikation = EksternKommunikation with
+        _containerEnvironment.EksternKommunikation = _containerEnvironment.EksternKommunikation with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/eksternkommunikation-db:{EksternKommunikation.ImageVersion}", databaseName, "Eksternkommunikation.mdf", "Eksternkommunikation_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/eksternkommunikation-db:{_containerEnvironment.EksternKommunikation.ImageVersion}", databaseName, "Eksternkommunikation.mdf", "Eksternkommunikation_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
 
     public IContainerEnvironmentBuilder WithEksternkommunikationWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
+
         var container = new WebApiBuilder()
-            .WithImage($"starplatform.azurecr.io/eksternkommunikation-webapi:{EksternKommunikation.ImageVersion}")
-            .WithName(GetNameSeed("eksternkommunikation-webapi.star.localhost"))
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.RabbitMqContainer)
+            .DependsOnExpression(() => _containerEnvironment.EksternKommunikation.Database)
+            .WithImage($"starplatform.azurecr.io/eksternkommunikation-webapi:{_containerEnvironment.EksternKommunikation.ImageVersion}")
+            .WithName(GetName("eksternkommunikation-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("eksternkommunikation")
-            .WithEnvironment("UserConnectionString", EksternKommunikation.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("UserConnectionString", _containerEnvironment.EksternKommunikation.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => EksternKommunikation.Database)
             .Build();
         _containers.Add(container);
 
-        EksternKommunikation = EksternKommunikation with
+        _containerEnvironment.EksternKommunikation = _containerEnvironment.EksternKommunikation with
         {
             WebApi = container
         };
@@ -424,22 +367,22 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     public IContainerEnvironmentBuilder WithEksternkommunikationQueuedMessageDispatchService()
     {
         var container = new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/eksternkommunikation-queued-message-dispatch-service:{EksternKommunikation.ImageVersion}")
-            .WithName(GetNameSeed("eksternkommunikation-queued-message-dispatch-service.star.localhost"))
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.EksternKommunikation.Database)
+            .WithImage($"starplatform.azurecr.io/eksternkommunikation-queued-message-dispatch-service:{_containerEnvironment.EksternKommunikation.ImageVersion}")
+            .WithName(GetName("eksternkommunikation-queued-message-dispatch-service"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("AppSettings__CallerIdentifier", "CVR:55568510-FID:9200000000964")
             .WithEnvironment("AppSettings__EnvironmentName", "CROSSDOMAINTEST")
             .WithEnvironment("AppSettings__MinimumDurationBetweenBackgroundTaskRunsInSeconds", "10")
             .WithEnvironment("AppSettings__MinimumDurationBetweenMessageDistributionRetriesInSeconds", "10")
-            .WithEnvironment("ConnectionStrings__UserConnectionString", EksternKommunikation.Database!.GetConnectionString(IsLocalHost))
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => EksternKommunikation.Database)
+            .WithEnvironment("ConnectionStrings__UserConnectionString", _containerEnvironment.EksternKommunikation.Database!.GetConnectionString(IsLocalHost))
             //.WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
             .Build();
         _containers.Add(container);
 
-        EksternKommunikation = EksternKommunikation with
+        _containerEnvironment.EksternKommunikation = _containerEnvironment.EksternKommunikation with
         {
             QueuedMessageDispatchService = container
         };
@@ -448,22 +391,22 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     }
 
 
-    public IContainerEnvironmentBuilder WithEksternkommunikationEventReceiver(params StarApplication[] publisherApplications)
+    public IContainerEnvironmentBuilder WithEksternkommunikationEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            { StarApplication.Borgerkommunikation, (cont) => EksternKommunikation = EksternKommunikation with { BorgerkommunikationEventReceiver = cont } },
-            { StarApplication.EksterneData, (cont) => EksternKommunikation = EksternKommunikation with { EksterneDataEventReceiver = cont } },
-            { StarApplication.VisiteringOgStatus, (cont) => EksternKommunikation = EksternKommunikation with { VisiteringOgStatusEventReceiver = cont } },
-            { StarApplication.DFDG, (cont) => EksternKommunikation = EksternKommunikation with { DfdgEventReceiver = cont } },
+            { StarApplication.Borgerkommunikation, (cont) => _containerEnvironment.EksternKommunikation = _containerEnvironment.EksternKommunikation with { BorgerkommunikationEventReceiver = cont } },
+            { StarApplication.EksterneData, (cont) => _containerEnvironment.EksternKommunikation = _containerEnvironment.EksternKommunikation with { EksterneDataEventReceiver = cont } },
+            { StarApplication.VisiteringOgStatus, (cont) => _containerEnvironment.EksternKommunikation = _containerEnvironment.EksternKommunikation with { VisiteringOgStatusEventReceiver = cont } },
+            { StarApplication.DFDG, (cont) => _containerEnvironment.EksternKommunikation = _containerEnvironment.EksternKommunikation with { DfdgEventReceiver = cont } },
         };
 
-        var args = publisherApplications.Select(x => new EventReceiverArgs(
+        var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
-            ImageName: $"starplatform.azurecr.io/eksternkommunikation-{x.GetValueForDockerImage()}-eventreceiver:{EksternKommunikation.ImageVersion}",
+            ImageName: $"starplatform.azurecr.io/eksternkommunikation-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.EksternKommunikation.ImageVersion}",
             NameSeedPrefix: "eksternkommunikation",
             ConnectionStringConfigurationName: "ConnectionStrings__UserConnectionString",
-            DatabaseContext: EksternKommunikation.Database,
+            DatabaseContext: _containerEnvironment.EksternKommunikation.Database,
             InitializationAction: map[x]
         ));
         return WithEventReceiver(args);
@@ -473,11 +416,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     {
         var arg = new EventReceiverArgs(
             Name: "foundation",
-            ImageName: $"starplatform.azurecr.io/eksternkommunikation-foundation-eventreceiver:{EksternKommunikation.ImageVersion}",
+            ImageName: $"starplatform.azurecr.io/eksternkommunikation-foundation-eventreceiver:{_containerEnvironment.EksternKommunikation.ImageVersion}",
             NameSeedPrefix: "eksternkommunikation",
             ConnectionStringConfigurationName: "ConnectionStrings__UserConnectionString",
-            DatabaseContext: EksternKommunikation.Database,
-            InitializationAction: (cont) => EksternKommunikation = EksternKommunikation with { Foundation = cont }
+            DatabaseContext: _containerEnvironment.EksternKommunikation.Database,
+            InitializationAction: (cont) => _containerEnvironment.EksternKommunikation = _containerEnvironment.EksternKommunikation with { Foundation = cont }
         );
         return WithEventReceiver(new[] { arg });
     }
@@ -490,41 +433,40 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "EksterneData";
-        EksterneData = EksterneData with
+        _containerEnvironment.EksterneData = _containerEnvironment.EksterneData with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/eksternedata-db:{EksterneData.ImageVersion}", databaseName, "EksterneData.mdf", "EksterneData_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/eksternedata-db:{_containerEnvironment.EksterneData.ImageVersion}", databaseName, "EksterneData.mdf", "EksterneData_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
 
     public IContainerEnvironmentBuilder WithEksterneDataWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
-            .WithImage($"starplatform.azurecr.io/eksternedata-webapi:{EksterneData.ImageVersion}")
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.EksterneData.Database)
+            .DependsOnExpression(() => _containerEnvironment.RabbitMqContainer)
+            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
+            .WithImage($"starplatform.azurecr.io/eksternedata-webapi:{_containerEnvironment.EksterneData.ImageVersion}")
             //.WithImage($"eksternedata-webapi:latest") //til test lokalt
-            .WithName(GetNameSeed("eksternedata-webapi.star.localhost"))
+            .WithName(GetName("eksternedata-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("EksterneDataUserConnectionString", EksterneData.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
+            .AddEventBrokerConfiguration(GetName)
+            .WithEnvironment("EksterneDataUserConnectionString", _containerEnvironment.EksterneData.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => EksterneData.Database)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
-        EksterneData = EksterneData with
+        _containerEnvironment.EksterneData = _containerEnvironment.EksterneData with
         {
             WebApi = container
         };
@@ -536,20 +478,20 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     {
         BuildBatchJobContainerDelegate func = (batchJobName, correlationId) =>
         new ContainerBuilder()
-            .WithImage($"starplatform.azurecr.io/eksternedata-eventpublisher:{EksterneData.ImageVersion}")
-            .WithName(GetNameSeed($"eksternedata-batchjobs-{batchJobName.ToLower()}.star.localhost"))
+            .DependsOnExpression(() => _containerEnvironment.EksterneData.StagingDatabase)
+            .DependsOnExpression(() => _containerEnvironment.RabbitMqContainer)
+            .WithImage($"starplatform.azurecr.io/eksternedata-eventpublisher:{_containerEnvironment.EksterneData.ImageVersion}")
+            .WithName(GetName($"eksternedata-batchjobs-{batchJobName.ToLower()}"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("BiStaging", EksterneData.StagingDatabase!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__BiStaging", EksterneData.StagingDatabase!.GetConnectionString(IsLocalHost))
+            .AddEventBrokerConfiguration(GetName)
+            .WithEnvironment("BiStaging", _containerEnvironment.EksterneData.StagingDatabase!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__BiStaging", _containerEnvironment.EksterneData.StagingDatabase!.GetConnectionString(IsLocalHost))
             .WithEnvironment("CorrelationId", correlationId.ToString())
             .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJobName)
-            .DependsOnExpression(() => EksterneData.StagingDatabase)
-            .DependsOnExpression(() => RabbitMqContainer)
             .Build();
 
-        EksterneData = EksterneData with
+        _containerEnvironment.EksterneData = _containerEnvironment.EksterneData with
         {
             EventPublisherBatchJob = func
         };
@@ -561,11 +503,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
         const string databaseName = "Staging_DWH";
-        EksterneData = EksterneData with
+        _containerEnvironment.EksterneData = _containerEnvironment.EksterneData with
         {
-            StagingDatabase = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            StagingDatabase = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/staging_dwh-db:{EksterneData.ImageVersion}", databaseName, "Staging_DWH.mdf", "Staging_DWH_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/staging_dwh-db:{_containerEnvironment.EksterneData.ImageVersion}", databaseName, "Staging_DWH.mdf", "Staging_DWH_log.ldf", credentialSet);
 
         _dataFilesList.Add(databaseFiles);
         return this;
@@ -582,41 +524,40 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "Kontaktforloeb";
-        Kontaktforloeb = Kontaktforloeb with
+        _containerEnvironment.Kontaktforloeb = _containerEnvironment.Kontaktforloeb with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/kontaktforloeb-db:{Kontaktforloeb.ImageVersion}", databaseName, "Kontaktforloeb.mdf", "Kontaktforloeb_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/kontaktforloeb-db:{_containerEnvironment.Kontaktforloeb.ImageVersion}", databaseName, "Kontaktforloeb.mdf", "Kontaktforloeb_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
 
     public IContainerEnvironmentBuilder WithKontaktforloebWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
-            .WithImage($"starplatform.azurecr.io/kontaktforloeb-webapi:{Kontaktforloeb.ImageVersion}")
-            .WithName(GetNameSeed("kontaktforloeb-webapi.star.localhost"))
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.Kontaktforloeb.Database)
+            .DependsOnExpression(() => _containerEnvironment.RabbitMqContainer)
+            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
+            .WithImage($"starplatform.azurecr.io/kontaktforloeb-webapi:{_containerEnvironment.Kontaktforloeb.ImageVersion}")
+            .WithName(GetName("kontaktforloeb-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("kontaktforloeb")
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("KontaktforloebUserConnectionString", Kontaktforloeb.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
+            .AddEventBrokerConfiguration(GetName)
+            .WithEnvironment("KontaktforloebUserConnectionString", _containerEnvironment.Kontaktforloeb.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => Kontaktforloeb.Database)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
-        Kontaktforloeb = Kontaktforloeb with
+        _containerEnvironment.Kontaktforloeb = _containerEnvironment.Kontaktforloeb with
         {
             WebApi = container
         };
@@ -624,21 +565,21 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         return this;
     }
 
-    public IContainerEnvironmentBuilder WithKontaktforloebEventReceiver(params StarApplication[] publisherApplications)
+    public IContainerEnvironmentBuilder WithKontaktforloebEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            { StarApplication.VisiteringOgStatus, (cont) => Kontaktforloeb = Kontaktforloeb with { EventReceiverVisiteringOgStatus = cont } },
-            { StarApplication.Borgerkommunikation, (cont) => Kontaktforloeb = Kontaktforloeb with { EventReceiverBorgerkomm = cont } },
-            { StarApplication.EksterneData, (cont) => Kontaktforloeb = Kontaktforloeb with { EventReceiverEksterneData = cont } },
+            { StarApplication.VisiteringOgStatus, (cont) =>_containerEnvironment. Kontaktforloeb = _containerEnvironment.Kontaktforloeb with { EventReceiverVisiteringOgStatus = cont } },
+            { StarApplication.Borgerkommunikation, (cont) =>_containerEnvironment. Kontaktforloeb = _containerEnvironment.Kontaktforloeb with { EventReceiverBorgerkomm = cont } },
+            { StarApplication.EksterneData, (cont) => _containerEnvironment.Kontaktforloeb = _containerEnvironment.Kontaktforloeb with { EventReceiverEksterneData = cont } },
         };
 
-        var args = publisherApplications.Select(x => new EventReceiverArgs(
+        var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
-            ImageName: $"starplatform.azurecr.io/kontaktforloeb-{x.GetValueForDockerImage()}-eventreceiver:{Kontaktforloeb.ImageVersion}",
+            ImageName: $"starplatform.azurecr.io/kontaktforloeb-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.Kontaktforloeb.ImageVersion}",
             NameSeedPrefix: "kontaktforloeb",
             ConnectionStringConfigurationName: "ConnectionStrings__KontaktforloebUserConnectionString",
-            DatabaseContext: Kontaktforloeb.Database,
+            DatabaseContext: _containerEnvironment.Kontaktforloeb.Database,
             InitializationAction: map[x]
         ));
         return WithEventReceiver(args);
@@ -651,41 +592,40 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "Match";
-        Match = Match with
+        _containerEnvironment.Match = _containerEnvironment.Match with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/match-db:{Match.ImageVersion}", databaseName, "Match.mdf", "Match_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/match-db:{_containerEnvironment.Match.ImageVersion}", databaseName, "Match.mdf", "Match_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
 
     public IContainerEnvironmentBuilder WithMatchWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
-            .WithImage($"starplatform.azurecr.io/match-webapi:{Match.ImageVersion}")
-            .WithName(GetNameSeed("match-webapi.star.localhost"))
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.Match.Database)
+            .DependsOnExpression(() => _containerEnvironment.RabbitMqContainer)
+            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
+            .WithImage($"starplatform.azurecr.io/match-webapi:{_containerEnvironment.Match.ImageVersion}")
+            .WithName(GetName("match-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("match")
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("UserConnectionString", Match.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
+            .AddEventBrokerConfiguration(GetName)
+            .WithEnvironment("UserConnectionString", _containerEnvironment.Match.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => Match.Database)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
-        Match = Match with
+        _containerEnvironment.Match = _containerEnvironment.Match with
         {
             WebApi = container
         };
@@ -698,16 +638,15 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithTaxonomyAdmin()
     {
-        int apiPort = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int apiPort = PortManager.Instance.GetIncrementedWebApiPort();
 
         var containerBff = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => IdentityServer.WebApi)
-            .DependsOnExpression(() => Taxonomy.WebApi)
-            .DependsOnExpression(() => ApiGateway)
-            .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui-bff:{TaxonomyAdmin.ImageVersion}")
-            .WithName(GetNameSeed("taxonomyadminbff.star.localhost"))
+            .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
+            .DependsOnExpression(() => _containerEnvironment.Taxonomy.WebApi)
+            .DependsOnExpression(() => _containerEnvironment.ApiGateway)
+            .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui-bff:{_containerEnvironment.TaxonomyAdmin.ImageVersion}")
+            .WithName(GetName("taxonomyadminbff"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("taxonomyadminbff")
@@ -715,14 +654,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithEnvironment("USE_SSL", "true")
             .WithEnvironment("UI_URL_BROWSER", "https://taxonomy-admin-ui.star.localhost")
             .WithEnvironment("UI_URL_SERVER", "https://taxonomy-admin-ui.star.localhost:3000")
-            .WithEnvironment("OpenIdConnectSettings__Authority", $"{IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
-            .WithEnvironment("OpenIdConnectSettings__ValidIssuer", $"{IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
+            .WithEnvironment("OpenIdConnectSettings__Authority", $"{_containerEnvironment.IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
+            .WithEnvironment("OpenIdConnectSettings__ValidIssuer", $"{_containerEnvironment.IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
             .WithEnvironment("OpenIdConnectSettings__ClientId", "TaxonomyAdmin")
             .WithEnvironment("OpenIdConnectSettings__ClientSecret", "SecretFromAzureKeyvault")
             .WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
             .WithEnvironment("TaxonomyAdminBffOptions__SessionLifetime", "60")
-            .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{ApiGateway.ToDockerHttpsEndpoint()}")
-            .WithEnvironment("TaxonomyAdminBffOptions__UmbracoServiceUrl", "https://umbracopoc.star.localhost") //TODO: fix me
+            .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{_containerEnvironment.ApiGateway.ToDockerHttpsEndpoint()}")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisHosts", "redis-1:6379,redis-2:6379,redis-3:6379")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisPassword", "bffpassword")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisUserName", "taxonomyadminbff")
@@ -735,34 +673,34 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .Build();
 
         _containers.Add(containerBff);
-        TaxonomyAdmin = TaxonomyAdmin with
+        _containerEnvironment.TaxonomyAdmin = _containerEnvironment.TaxonomyAdmin with
         {
             BackendForFrontend = containerBff
         };
 
-        int appPort = _webAppPortCounter;
-        Increment(ref _webAppPortCounter);
+        int appPort = PortManager.Instance.GetIncrementedWebAppPort();
+
         var containerUi = new WebAppBuilder()
-            .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui:{TaxonomyAdmin.ImageVersion}")
-            .WithName(GetNameSeed("taxonomyadmin.star.localhost"))
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.TaxonomyAdmin.BackendForFrontend)
+            .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui:{_containerEnvironment.TaxonomyAdmin.ImageVersion}")
+            .WithName(GetName("taxonomyadmin"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("NODE_EXTRA_CA_CERTS", "/etc/ssl/certs/local-ca.crt")
             .WithEnvironment("NEXT_PUBLIC_API_URL", $"https://star.localhost:{appPort}/bff")
             .WithEnvironment("NEXT_PUBLIC_LOGIN_URL", $"https://star.localhost:{appPort}/bff/duendebff/login")
-            .WithEnvironment("BFF_URL", $"{TaxonomyAdmin.BackendForFrontend.ToDockerHttpsEndpoint()}")
+            .WithEnvironment("BFF_URL", $"{_containerEnvironment.TaxonomyAdmin.BackendForFrontend.ToDockerHttpsEndpoint()}")
             .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
             .WithEnvironment("HTTPS_PFX_PASSPHRASE", Constants.LocalPfxPassword)
             .WithEnvironment("WATCHPACK_POLLING", "true")
             .WithPortBinding(appPort, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => TaxonomyAdmin.BackendForFrontend)
             .Build();
 
         _containers.Add(containerUi);
-        TaxonomyAdmin = TaxonomyAdmin with
+        _containerEnvironment.TaxonomyAdmin = _containerEnvironment.TaxonomyAdmin with
         {
             WebApp = containerUi
         };
@@ -775,9 +713,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "Taxonomy";
-        Taxonomy = Taxonomy with
+        _containerEnvironment.Taxonomy = _containerEnvironment.Taxonomy with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
 
         DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/taxonomy-db-thin:81", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
@@ -786,19 +724,23 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     }
     public IContainerEnvironmentBuilder WithTaxonomyWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
-            .WithImage($"starplatform.azurecr.io/taxonomy:{Taxonomy.ImageVersion}")
-            .WithName(GetNameSeed("taxonomybackend.star.localhost"))
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.Taxonomy.Database)
+            .DependsOnExpression(() => _containerEnvironment.RabbitMqContainer)
+            .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
+            .DependsOnExpression(() => _containerEnvironment.ApiGateway)
+            .WithImage($"starplatform.azurecr.io/taxonomy:{_containerEnvironment.Taxonomy.ImageVersion}")
+            .WithName(GetName("taxonomybackend"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            //.AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("ConnectionStrings__TaxonomyUserConnectionString", Taxonomy.Database!.GetConnectionString(IsLocalHost))
+            .AddEventBrokerConfiguration(GetName)
+            .WithEnvironment("ConnectionStrings__TaxonomyUserConnectionString", _containerEnvironment.Taxonomy.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("AppSettings__ConceptUriNameSpace", "http://data.star.dk/esco-star/occupation/")
-            .WithEnvironment("IdentityServerSettings__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
-            .WithEnvironment("IdentityServerSettings__ValidIssuer", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
+            .WithEnvironment("IdentityServerSettings__Authority", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
+            .WithEnvironment("IdentityServerSettings__ValidIssuer", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
             .WithEnvironment("IdentityServer__Audience", "taxonomy")
             .WithEnvironment("UseNewSecurity", "true")
             .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
@@ -807,15 +749,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => Taxonomy.Database)
-            //.DependsOnExpression(() => RabbitMqContainer)
-            //.DependsOnExpression(() => IdentityServer.WebApi)
-            //.DependsOnExpression(() => ApiGateway)
             .Build();
 
         _containers.Add(container);
-        Taxonomy = Taxonomy with
+        _containerEnvironment.Taxonomy = _containerEnvironment.Taxonomy with
         {
             WebApi = container
         };
@@ -830,41 +767,40 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "VirksomhedsIndsats";
-        VirksomhedsIndsats = VirksomhedsIndsats with
+        _containerEnvironment.VirksomhedsIndsats = _containerEnvironment.VirksomhedsIndsats with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/virksomhedsindsats-db:{VirksomhedsIndsats.ImageVersion}", databaseName, "VirksomhedsIndsats.mdf", "VirksomhedsIndsats_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/virksomhedsindsats-db:{_containerEnvironment.VirksomhedsIndsats.ImageVersion}", databaseName, "VirksomhedsIndsats.mdf", "VirksomhedsIndsats_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
 
     public IContainerEnvironmentBuilder WithVirksomhedsIndsatsWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
-            .WithImage($"starplatform.azurecr.io/virksomhedsindsats-webapi:{VirksomhedsIndsats.ImageVersion}")
-            .WithName(GetNameSeed("virksomhedsindsats-webapi.star.localhost"))
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.VirksomhedsIndsats.Database)
+            .DependsOnExpression(() => _containerEnvironment.RabbitMqContainer)
+            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
+            .WithImage($"starplatform.azurecr.io/virksomhedsindsats-webapi:{_containerEnvironment.VirksomhedsIndsats.ImageVersion}")
+            .WithName(GetName("virksomhedsindsats-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("virksomhedsindsats")
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("VirksomhedsIndsatsUserConnectionString", VirksomhedsIndsats.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
+            .AddEventBrokerConfiguration(GetName)
+            .WithEnvironment("VirksomhedsIndsatsUserConnectionString", _containerEnvironment.VirksomhedsIndsats.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => VirksomhedsIndsats.Database)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
-        VirksomhedsIndsats = VirksomhedsIndsats with
+        _containerEnvironment.VirksomhedsIndsats = _containerEnvironment.VirksomhedsIndsats with
         {
             WebApi = container
         };
@@ -872,22 +808,22 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         return this;
     }
 
-    public IContainerEnvironmentBuilder WithVirksomhedsIndsatsEventReceiver(params StarApplication[] publisherApplications)
+    public IContainerEnvironmentBuilder WithVirksomhedsIndsatsEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            { StarApplication.Borgerkommunikation, (cont) => VirksomhedsIndsats = VirksomhedsIndsats with { EventReceiverBorgerkomm = cont } },
-            { StarApplication.VisiteringOgStatus, (cont) => VirksomhedsIndsats = VirksomhedsIndsats with { EventReceiverVisiteringOgStatus = cont } },
-            { StarApplication.EksterneData, (cont) => VirksomhedsIndsats = VirksomhedsIndsats with { EventReceiverEksterneData = cont } },
-            { StarApplication.Taxonomy, (cont) => VirksomhedsIndsats = VirksomhedsIndsats with { EventReceiverTaxonomy = cont } },
+            { StarApplication.Borgerkommunikation, (cont) => _containerEnvironment.VirksomhedsIndsats = _containerEnvironment.VirksomhedsIndsats with { EventReceiverBorgerkomm = cont } },
+            { StarApplication.VisiteringOgStatus, (cont) => _containerEnvironment.VirksomhedsIndsats =_containerEnvironment. VirksomhedsIndsats with { EventReceiverVisiteringOgStatus = cont } },
+            { StarApplication.EksterneData, (cont) => _containerEnvironment.VirksomhedsIndsats =_containerEnvironment. VirksomhedsIndsats with { EventReceiverEksterneData = cont } },
+            { StarApplication.Taxonomy, (cont) => _containerEnvironment.VirksomhedsIndsats =_containerEnvironment. VirksomhedsIndsats with { EventReceiverTaxonomy = cont } },
         };
 
-        var args = publisherApplications.Select(x => new EventReceiverArgs(
+        var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
-            ImageName: $"starplatform.azurecr.io/virksomhedsindsats-{x.GetValueForDockerImage()}-eventreceiver:{VirksomhedsIndsats.ImageVersion}",
+            ImageName: $"starplatform.azurecr.io/virksomhedsindsats-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.VirksomhedsIndsats.ImageVersion}",
             NameSeedPrefix: "virksomhedsindsats",
             ConnectionStringConfigurationName: "ConnectionStrings__VirksomhedsIndsatsUserConnectionString",
-            DatabaseContext: VirksomhedsIndsats.Database,
+            DatabaseContext: _containerEnvironment.VirksomhedsIndsats.Database,
             InitializationAction: map[x]
         ));
         return WithEventReceiver(args);
@@ -904,41 +840,40 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "VisiteringOgStatus";
-        VisiteringOgStatus = VisiteringOgStatus with
+        _containerEnvironment.VisiteringOgStatus = _containerEnvironment.VisiteringOgStatus with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/visiteringogstatus-db:{VisiteringOgStatus.ImageVersion}", databaseName, "VisiteringOgStatus.mdf", "VisiteringOgStatus_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/visiteringogstatus-db:{_containerEnvironment.VisiteringOgStatus.ImageVersion}", databaseName, "VisiteringOgStatus.mdf", "VisiteringOgStatus_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
 
     public IContainerEnvironmentBuilder WithVisiteringOgStatusWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
-            .WithImage($"starplatform.azurecr.io/visiteringogstatus-webapi:{VisiteringOgStatus.ImageVersion}")
-            .WithName(GetNameSeed("visiteringogstatus-webapi.star.localhost"))
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.VisiteringOgStatus.Database)
+            .DependsOnExpression(() => _containerEnvironment.RabbitMqContainer)
+            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
+            .WithImage($"starplatform.azurecr.io/visiteringogstatus-webapi:{_containerEnvironment.VisiteringOgStatus.ImageVersion}")
+            .WithName(GetName("visiteringogstatus-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("visiteringogstatus")
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("UserConnectionString", VisiteringOgStatus.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
+            .AddEventBrokerConfiguration(GetName)
+            .WithEnvironment("UserConnectionString", _containerEnvironment.VisiteringOgStatus.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => VisiteringOgStatus.Database)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
-        VisiteringOgStatus = VisiteringOgStatus with
+        _containerEnvironment.VisiteringOgStatus = _containerEnvironment.VisiteringOgStatus with
         {
             WebApi = container
         };
@@ -946,22 +881,22 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         return this;
     }
 
-    public IContainerEnvironmentBuilder WithVisiteringOgStatusEventReceiver(params StarApplication[] publisherApplications)
+    public IContainerEnvironmentBuilder WithVisiteringOgStatusEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            { StarApplication.EksterneData, (cont) => VisiteringOgStatus = VisiteringOgStatus with { EventReceiverEksterneData = cont } },
-            { StarApplication.Borgerkommunikation, (cont) => VisiteringOgStatus = VisiteringOgStatus with { EventReceiverBorgerkomm = cont } },
-            { StarApplication.DFDG, (cont) => VisiteringOgStatus = VisiteringOgStatus with { EventReceiverDFDG = cont } },
+            { StarApplication.EksterneData, (cont) => _containerEnvironment.VisiteringOgStatus = _containerEnvironment.VisiteringOgStatus with { EventReceiverEksterneData = cont } },
+            { StarApplication.Borgerkommunikation, (cont) => _containerEnvironment.VisiteringOgStatus = _containerEnvironment.VisiteringOgStatus with { EventReceiverBorgerkomm = cont } },
+            { StarApplication.DFDG, (cont) => _containerEnvironment.VisiteringOgStatus = _containerEnvironment.VisiteringOgStatus with { EventReceiverDFDG = cont } },
         };
 
-        var args = publisherApplications.Select(x => new EventReceiverArgs(
+        var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
-            ImageName: $"starplatform.azurecr.io/visiteringogstatus-{x.GetValueForDockerImage()}-eventreceiver:{VisiteringOgStatus.ImageVersion}",
+            ImageName: $"starplatform.azurecr.io/visiteringogstatus-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.VisiteringOgStatus.ImageVersion}",
             //ImageName: $"visiteringogstatus-borgerkomm-eventreceiver:latest",
             NameSeedPrefix: "visiteringogstatus",
             ConnectionStringConfigurationName: "ConnectionStrings__VisiteringOgStatusUserConnectionString",
-            DatabaseContext: VisiteringOgStatus.Database,
+            DatabaseContext: _containerEnvironment.VisiteringOgStatus.Database,
             InitializationAction: map[x]
         ));
         return WithEventReceiver(args);
@@ -974,41 +909,40 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "Ydelsesudstilling";
-        Ydelsesudstilling = Ydelsesudstilling with
+        _containerEnvironment.Ydelsesudstilling = _containerEnvironment.Ydelsesudstilling with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/ydelsesudstilling-db:{Ydelsesudstilling.ImageVersion}", databaseName, "Ydelsesudstilling.mdf", "Ydelsesudstilling_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/ydelsesudstilling-db:{_containerEnvironment.Ydelsesudstilling.ImageVersion}", databaseName, "Ydelsesudstilling.mdf", "Ydelsesudstilling_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
 
     public IContainerEnvironmentBuilder WithYdelsesudstillingWebApi()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
-            .WithImage($"starplatform.azurecr.io/ydelsesudstilling-webapi:{Ydelsesudstilling.ImageVersion}")
-            .WithName(GetNameSeed("ydelsesudstilling-webapi.star.localhost"))
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.Ydelsesudstilling.Database)
+            .DependsOnExpression(() => _containerEnvironment.RabbitMqContainer)
+            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
+            .WithImage($"starplatform.azurecr.io/ydelsesudstilling-webapi:{_containerEnvironment.Ydelsesudstilling.ImageVersion}")
+            .WithName(GetName("ydelsesudstilling-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("ydelsesudstilling")
-            .AddEventBrokerConfiguration(GetNameSeed)
-            .WithEnvironment("YdelsesudstillingUserConnectionString", Ydelsesudstilling.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData", ProfileDataDb!.GetConnectionString(IsLocalHost))
+            .AddEventBrokerConfiguration(GetName)
+            .WithEnvironment("YdelsesudstillingUserConnectionString", _containerEnvironment.Ydelsesudstilling.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => Ydelsesudstilling.Database)
-            .DependsOnExpression(() => RabbitMqContainer)
-            .DependsOnExpression(() => ProfileDataDb)
             .Build();
 
         _containers.Add(container);
-        Ydelsesudstilling = Ydelsesudstilling with
+        _containerEnvironment.Ydelsesudstilling = _containerEnvironment.Ydelsesudstilling with
         {
             WebApi = container
         };
@@ -1016,22 +950,22 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         return this;
     }
 
-    public IContainerEnvironmentBuilder WithYdelsesudstillingEventReceiver(params StarApplication[] publisherApplications)
+    public IContainerEnvironmentBuilder WithYdelsesudstillingEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            { StarApplication.VisiteringOgStatus, (cont) => Ydelsesudstilling = Ydelsesudstilling with { EventReceiverVisiteringOgStatus = cont } },
-            { StarApplication.Taxonomy, (cont) => Ydelsesudstilling = Ydelsesudstilling with { EventReceiverTaxonomy = cont } },
-            { StarApplication.EksterneData, (cont) => Ydelsesudstilling = Ydelsesudstilling with { EventReceiverEksterneData = cont } },
-            { StarApplication.Borgerkommunikation, (cont) => Ydelsesudstilling = Ydelsesudstilling with { EventReceiverBorgerkomm = cont } },
+            { StarApplication.VisiteringOgStatus, (cont) => _containerEnvironment.Ydelsesudstilling = _containerEnvironment.Ydelsesudstilling with { EventReceiverVisiteringOgStatus = cont } },
+            { StarApplication.Taxonomy, (cont) =>_containerEnvironment. Ydelsesudstilling =_containerEnvironment. Ydelsesudstilling with { EventReceiverTaxonomy = cont } },
+            { StarApplication.EksterneData, (cont) =>_containerEnvironment. Ydelsesudstilling = _containerEnvironment.Ydelsesudstilling with { EventReceiverEksterneData = cont } },
+            { StarApplication.Borgerkommunikation, (cont) => _containerEnvironment.Ydelsesudstilling =_containerEnvironment. Ydelsesudstilling with { EventReceiverBorgerkomm = cont } },
         };
 
-        var args = publisherApplications.Select(x => new EventReceiverArgs(
+        var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
-            ImageName: $"starplatform.azurecr.io/ydelsesudstilling-{x.GetValueForDockerImage()}-eventreceiver:{Ydelsesudstilling.ImageVersion}",
+            ImageName: $"starplatform.azurecr.io/ydelsesudstilling-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.Ydelsesudstilling.ImageVersion}",
             NameSeedPrefix: "ydelsesudstilling",
             ConnectionStringConfigurationName: "ConnectionStrings__YdelsesudstillingUserConnectionString",
-            DatabaseContext: Ydelsesudstilling.Database,
+            DatabaseContext: _containerEnvironment.Ydelsesudstilling.Database,
             InitializationAction: map[x]
         ));
         return WithEventReceiver(args);
@@ -1044,12 +978,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "IdentityServer";
-        IdentityServer = IdentityServer with
+        _containerEnvironment.IdentityServer = _containerEnvironment.IdentityServer with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/identityserver-db-crossdomaintest:2023.4.8", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/identityserver-db-crossdomaintest:{_containerEnvironment.IdentityServer.ImageVersion}", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
+
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -1057,15 +992,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     public IContainerEnvironmentBuilder WithIdentityServerDbSeeder()
     {
         var container = new ContainerBuilder()
+            .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
             .WithImage("starplatform.azurecr.io/identityserverseeder:8-RC")
-            .WithName(GetNameSeed($"{IdentityServer.BaseName()}-seeder"))
-
-            .WithEnvironment("ConnectionString", IdentityServer.Database!.GetConnectionString(IsLocalHost))
+            .WithName(GetName($"{_containerEnvironment.IdentityServer.BaseName()}-seeder"))
+            .WithEnvironment("ConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
             .WithEnvironment("AZURE_CLIENT_SECRET", ".lT8Q~OTWByg_kluhuoFm6l1cpaMyjAtcu6CYatc") //Will expire at some point
             .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d75")
             .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
-            .DependsOnExpression(() => IdentityServer.Database)
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .Build();
@@ -1076,28 +1010,28 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithIdentityServer()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
-            .WithImage($"starplatform.azurecr.io/identityserverbackend:{IdentityServer.ImageVersion}")
-            .WithName(GetNameSeed(IdentityServer.BaseName()))
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
+            .WithImage($"starplatform.azurecr.io/identityserverbackend:{_containerEnvironment.IdentityServer.ImageVersion}")
+            .WithName(GetName(_containerEnvironment.IdentityServer.BaseName()))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .WithEnvironment("ConnectionString", IdentityServer.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .AddLogConfiguration("identityserverbackend")
-            .WithEnvironment("IssuerUri", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
-            .WithEnvironment("UserAccessRestService__BaseUrl", AuthAccess.ToDockerHttpsWebServiceUserEndpoint(GetNameSeed(AuthAccess.BaseName())))
+            .WithEnvironment("IssuerUri", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
+            .WithEnvironment("UserAccessRestService__BaseUrl", _containerEnvironment.AuthAccess.ToDockerHttpsWebServiceUserEndpoint(GetName(_containerEnvironment.AuthAccess.BaseName())))
             .WithEnvironment("UserAccessRestService__GetAccessScopesPath", "/accessscopes/{subjectSerialNumber}/{organisationCode}/{organisationType}/{domainName}")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => IdentityServer.Database)
+
             .Build();
 
         _containers.Add(container);
-        IdentityServer = IdentityServer with
+        _containerEnvironment.IdentityServer = _containerEnvironment.IdentityServer with
         {
             WebApi = container
         };
@@ -1111,44 +1045,44 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "AuthAccessEngineDb";
-        AuthAccess = AuthAccess with
+        _containerEnvironment.AuthAccess = _containerEnvironment.AuthAccess with
         {
-            Database = new DatabaseContext(_databaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/authaccess-db-thin:2023.4.20", databaseName, "AuthAccessEngineDb.mdf", "AuthAccessEngineDb_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/authaccess-db-thin:{_containerEnvironment.AuthAccess.ImageVersion}", databaseName, "AuthAccessEngineDb.mdf", "AuthAccessEngineDb_log.ldf", credentialSet);
+
         _dataFilesList.Add(databaseFiles);
         return this;
     }
 
     public IContainerEnvironmentBuilder WithAuthAccess()
     {
-        int port = _webApiPortCounter;
-        Interlocked.Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
-            .WithImage($"starplatform.azurecr.io/authaccessengine:{AuthAccess.ImageVersion}")
-            .WithName(GetNameSeed(AuthAccess.BaseName()))
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
+            .DependsOnExpression(() => _containerEnvironment.AuthAccess.Database)
+            .WithImage($"starplatform.azurecr.io/authaccessengine:{_containerEnvironment.AuthAccess.ImageVersion}")
+            .WithName(GetName(_containerEnvironment.AuthAccess.BaseName()))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .WithEnvironment("ConnectionStrings__UserConnectionString", AuthAccess.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__UserConnectionString", _containerEnvironment.AuthAccess.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithEnvironment("IdentityServer__Audience", "authaccessengine")
-            .WithEnvironment("IdentityServer__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
-            .WithEnvironment("IdentityServer__ValidIssuer", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
+            .WithEnvironment("IdentityServer__Authority", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
+            .WithEnvironment("IdentityServer__ValidIssuer", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
             .WithEnvironment("STAR_UseNewIam", "true")
             .WithEnvironment("AppSettings__JwtTokenValidationDisabled", "false")
             .AddLogConfiguration("authaccess")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => IdentityServer.WebApi)
-            .DependsOnExpression(() => AuthAccess.Database)
             .Build();
 
         _containers.Add(container);
-        AuthAccess = AuthAccess with
+        _containerEnvironment.AuthAccess = _containerEnvironment.AuthAccess with
         {
             WebApi = container
         };
@@ -1160,71 +1094,68 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     #region Jobnet
     public IContainerEnvironmentBuilder WithJobnet()
     {
+        int appPort = PortManager.Instance.GetIncrementedWebAppPort();
+
         AddBorgerCms();
-        AddJobnetBff();
-        AddJobnetUi();
+        AddJobnetBff(appPort);
+        AddJobnetUi(appPort);
         return this;
     }
 
-    private void AddJobnetUi()
+    private void AddJobnetUi(int appPort)
     {
-        int appPort = _webAppPortCounter;
-        Increment(ref _webAppPortCounter);
         var containerUi = new WebAppBuilder()
-            .WithImage($"starplatform.azurecr.io/jobnet-ui:{JobnetApp.ImageVersion}")
-            .WithName(GetNameSeed("jobnet-ui.star.localhost"))
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.JobnetApp.BackendForFrontend)
+            .WithImage($"starplatform.azurecr.io/jobnet-ui:{_containerEnvironment.JobnetApp.ImageVersion}")
+            .WithName(GetName("jobnet-ui"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             //.WithEnvironment("NODE_EXTRA_CA_CERTS", "/etc/ssl/certs/local-ca.crt")
             .WithEnvironment("PUBLIC_BFF_URL", $"https://star.localhost:{appPort}/bff")
-            .WithEnvironment("BFF_URL", $"{JobnetApp.BackendForFrontend!.ToDockerHttpsEndpoint()}")
+            .WithEnvironment("BFF_URL", $"{_containerEnvironment.JobnetApp.BackendForFrontend!.ToDockerHttpsEndpoint()}")
             .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
             //.WithEnvironment("HTTPS_PFX_PASSPHRASE", Constants.LocalPfxPassword)
-            //.WithEnvironment("WATCHPACK_POLLING", "true")
             .WithPortBinding(appPort, 3000)
             .WithResourceMapping(GetJobnetUiSecrets(), "/usr/node/config/secrets.json")
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => JobnetApp.BackendForFrontend)
             .Build();
 
         _containers.Add(containerUi);
-        JobnetApp = JobnetApp with
+        _containerEnvironment.JobnetApp = _containerEnvironment.JobnetApp with
         {
             WebApp = containerUi
         };
     }
 
-    private void AddJobnetBff()
+    private void AddJobnetBff(int uiAppPort)
     {
-        int apiPort = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
-
+        int apiPort = PortManager.Instance.GetIncrementedWebApiPort();
         var containerBff = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => JobnetApp.Cms.WebApp)
-            .DependsOnExpression(() => JobnetApp.Cms.Database)
-            //.DependsOnExpression(() => ApiGateway)
-            .WithImage($"starplatform.azurecr.io/jobnet-bff:{JobnetApp.ImageVersion}")
-            .WithName(GetNameSeed("jobnet-bff.star.localhost"))
+            .DependsOnExpression(() => _containerEnvironment.JobnetApp.Cms!.WebApp)
+            .DependsOnExpression(() => _containerEnvironment.JobnetApp.Cms!.Database)
+            //.DependsOnExpression(() => ApiGateway)_containerEnvironment.
+            .WithImage($"starplatform.azurecr.io/jobnet-bff:{_containerEnvironment.JobnetApp.ImageVersion}")
+            .WithName(GetName("jobnet-bff"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("jobnet-bff")
             //Latest environment variables are defined here: https://dev.azure.com/STARPLATFORM/STAR/_git/jobnet?path=/development/docker/docker-compose.env.yml
             .WithEnvironment("USE_SSL", "true")
-            .WithEnvironment("UI_URL_BROWSER", "https://jobnet-ui.star.localhost")
-            .WithEnvironment("UI_URL_SERVER", "https://jobnet-ui.star.localhost:3000")
-            .WithEnvironment("CMS__URL", $"{JobnetApp.Cms.WebApp.ToDockerExternalHttpsEndpoint()}")
-            .WithEnvironment("Weather__URL", "https://api.weatherapi.com/v1/")
-            .WithEnvironment("Weather__ApiKey", "011613099049402394673156231107")
+            .WithEnvironment("UI_URL_BROWSER", $"{GetName("jobnet-ui")}")
+            .WithEnvironment("UI_URL_SERVER", $"https://{GetName("jobnet-ui")}:{uiAppPort}")
+            .WithEnvironment("CMS__URL", $"{_containerEnvironment.JobnetApp.Cms.WebApp.ToDockerExternalHttpsEndpoint()}")
+            //.WithEnvironment("Weather__URL", "https://api.weatherapi.com/v1/")
+            //.WithEnvironment("Weather__ApiKey", "011613099049402394673156231107")
             .WithPortBinding(apiPort, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
 
         _containers.Add(containerBff);
-        JobnetApp = JobnetApp with
+        _containerEnvironment.JobnetApp = _containerEnvironment.JobnetApp with
         {
             BackendForFrontend = containerBff
         };
@@ -1232,13 +1163,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     private void AddBorgerCms()
     {
-        string conStr = _databaseServer.GetConnectionString("umbracoDb", IsLocalHost, MsSqlBuilder.SaCredentials);
+        string conStr = _containerEnvironment.DatabaseServer.GetConnectionString("umbracoDb", IsLocalHost, MsSqlBuilder.SaCredentials);
 
-        int cmsPort = _webAppPortCounter;
-        Increment(ref _webAppPortCounter);
+        int cmsPort = PortManager.Instance.GetIncrementedWebAppPort();
         var containerCms = new WebAppBuilder()
-            .WithImage($"starplatform.azurecr.io/borger-cms:{JobnetApp.ImageVersion}") //let's use the same image tag as jobnet even though borger-cms and jobnet are not in the same repository
-            .WithName(GetNameSeed("borger-cms.star.localhost"))
+            .DependsOnExpression(() => _initContainer)
+            .WithImage($"starplatform.azurecr.io/borger-cms:{_containerEnvironment.JobnetApp.ImageVersion}") //let's use the same image tag as jobnet even though borger-cms and jobnet are not in the same repository
+            .WithName(GetName("borger-cms"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("borger-cms")
@@ -1248,11 +1179,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(cmsPort, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
             .Build();
 
         _containers.Add(containerCms);
-        JobnetApp = JobnetApp with
+        _containerEnvironment.JobnetApp = _containerEnvironment.JobnetApp with
         {
             Cms = new CmsEnvironment(containerCms, _containers.OfType<MsSqlContainer>().Single()) //this odd construction is caused by Umbraco which has a different setup than other STAR components
         };
@@ -1262,21 +1192,21 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithApiGateway()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var apiGateway = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
             .WithImage("starplatform.azurecr.io/apigateway:2023.4.10")
-            .WithName(GetNameSeed("apigateway.star.localhost"))
+            .WithName(GetName("apigateway"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("apigateway")
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
-            .WithEnvironment("IdentityServerSettings__DiscoveryUrl", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
-            .WithEnvironment("IdentityServerSettings__Authority", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
-            .WithEnvironment("IdentityServerSettings__ValidIssuer", IdentityServer.ToDockerHttpsEndpoint(GetNameSeed(IdentityServer.BaseName())))
-            .WithEnvironmentIfValueNotNull("YarpProxyAddressesSettings__TaxonomyBackend", Taxonomy.ToDockerHttpsEndpoint(GetNameSeed(Taxonomy.BaseName())))
-
+            .WithEnvironment("IdentityServerSettings__DiscoveryUrl", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
+            .WithEnvironment("IdentityServerSettings__Authority", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
+            .WithEnvironment("IdentityServerSettings__ValidIssuer", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
+            .WithEnvironmentIfValueNotNull("YarpProxyAddressesSettings__TaxonomyBackend", _containerEnvironment.Taxonomy.ToDockerHttpsEndpoint(GetName(_containerEnvironment.Taxonomy.BaseName())))
             .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
             .WithEnvironment("FeatureManagement__DisableAllRevocationChecks", "true")
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
@@ -1285,11 +1215,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => IdentityServer.WebApi)
             .Build();
 
-        ApiGateway = apiGateway;
+        _containerEnvironment.ApiGateway = apiGateway;
 
         _containers.Add(apiGateway);
         return this;
@@ -1297,13 +1225,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
 
     public IContainerEnvironmentBuilder WithRabbitMq()
     {
-        int portServer = _rabbitMqServerPortCounter;
-        int portManagementUi = _rabbitMqGuiPortCounter;
-        Increment(ref _rabbitMqServerPortCounter);
-        Increment(ref _rabbitMqGuiPortCounter);
+        int portServer = PortManager.Instance.GetIncrementedRabbitMqServerPort();
+        int portManagementUi = PortManager.Instance.GetIncrementedRabbitMqGuiPort();
 
-        RabbitMqContainer = new ContainerBuilder()
-            .WithName(GetNameSeed("myrabbitMq.star.localhost"))
+        _containerEnvironment.RabbitMqContainer = new ContainerBuilder()
+            .WithName(GetName("myrabbitMq"))
             .WithNetwork(_network)
             .WithImage("starplatform.azurecr.io/rabbitmq:management")
             .WithPortBinding(portManagementUi, 15672)
@@ -1312,19 +1238,27 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithCleanUp(DoCleanUp)
             .Build();
 
-        _containers.Add(RabbitMqContainer);
+        _containers.Add(_containerEnvironment.RabbitMqContainer);
         return this;
     }
 
     public IContainerEnvironmentBuilder WithLss()
     {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
         var container = new WebAppBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.JobSearch.WebApi)
+            .DependsOnExpression(() => _containerEnvironment.Ydelsesudstilling.WebApi)
+            //.DependsOnExpression(() => Taxonomy.WebApi) //TODO: wait for this to be included correctly in crossdomaintest (NOT "Legacy")
+            .DependsOnExpression(() => _containerEnvironment.Kontaktforloeb.WebApi)
+            .DependsOnExpression(() => _containerEnvironment.Borgerkommunikation.WebApi)
+            .DependsOnExpression(() => _containerEnvironment.VirksomhedsIndsats.WebApi)
+            .DependsOnExpression(() => _containerEnvironment.EksterneData.WebApi)
+            .DependsOnExpression(() => _containerEnvironment.Borgerindsats.WebApi)
+            .DependsOnExpression(() => _initContainer)
             .WithImage("starplatform.azurecr.io/lss-webapp:latest-stable")
-            //.WithImage("lss-webapp:latest")
             .AddLogConfiguration("lss")
-            .WithName(GetNameSeed("lss-webapp.star.localhost"))
+            .WithName(GetName("lss-webapp"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("IgnoreClientCertificate", "true")
@@ -1334,129 +1268,99 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             .WithEnvironment("LssFunctionCertificateSubjectName", Constants.LSSClientCertInfo.SubjectName)
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Path", Constants.LocalPfxPath)
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", Constants.LocalPfxPassword)
-            //.WithEnvironment("AppSettings__SamlHost", "amportalt13.startest.dk")
             .WithEnvironment("AppSettings__SamlTarget", "LssDocker")
-            .WithEnvironment("AppSettings__WcfServiceAddress", Dfdg!.ToDockerHttpsEndpoint(includeProtocol: false))
-            .WithEnvironment("AppSettings__JobSearch.BaseUrl", JobSearch.WebApi!.ToDockerHttpsEndpoint())
-            .WithEnvironment("AppSettings__Ydelsesudstilling.BaseUrl", "http://" + Dfdg!.ToDockerHttpEndpoint(includeProtocol: false))
-            .WithEnvironment("AppSettings__Taxonomy.BaseUrl", "http://" + Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
-            .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "https://" + GetNameSeed("kontaktforloeb-webapi.star.localhost"))
-            .WithEnvironment("AppSettings__Borgerkommunikation.BaseUrl", "https://" + GetNameSeed("borgerkommunikation-webapi.star.localhost"))
-            .WithEnvironment("AppSettings__Virksomhedsindsats.BaseUrl", "https://" + GetNameSeed("virksomhedsindsats-webapi.star.localhost"))
-            .WithEnvironment("AppSettings__VisiteringOgStatus.BaseUrl", "https://" + GetNameSeed("visiteringogstatus-webapi.star.localhost"))
-            .WithEnvironment("AppSettings__Borgerindsats.BaseUrl", "https://" + GetNameSeed("borgerindsats-webapi.star.localhost"))
-            .WithEnvironment("AppSettings__EksterneData.BaseUrl", "https://" + GetNameSeed("eksternedata-webapi.star.localhost"))
-            .WithEnvironment("AppSettings__ExternalSystemUrl.JobnetGodkendelsesModul", JobnetData!.ToDockerHttpsEndpoint(includeProtocol: false))
+            .WithEnvironment("AppSettings__WcfServiceAddress", _containerEnvironment.Dfdg!.ToDockerHttpsEndpoint(includeProtocol: false))
+            .WithEnvironment("AppSettings__JobSearch.BaseUrl", _containerEnvironment.JobSearch.WebApi!.ToDockerHttpsEndpoint())
+            .WithEnvironment("AppSettings__Ydelsesudstilling.BaseUrl", "https://" + GetName("ydelsesudstilling-webapi"))
+            .WithEnvironment("AppSettings__Taxonomy.BaseUrl", "http://" + _containerEnvironment.Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
+            .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "https://" + GetName("kontaktforloeb-webapi"))
+            .WithEnvironment("AppSettings__Borgerkommunikation.BaseUrl", "https://" + GetName("borgerkommunikation-webapi"))
+            .WithEnvironment("AppSettings__Virksomhedsindsats.BaseUrl", "https://" + GetName("virksomhedsindsats-webapi"))
+            .WithEnvironment("AppSettings__VisiteringOgStatus.BaseUrl", "https://" + GetName("visiteringogstatus-webapi"))
+            .WithEnvironment("AppSettings__Borgerindsats.BaseUrl", "https://" + GetName("borgerindsats-webapi"))
+            .WithEnvironment("AppSettings__EksterneData.BaseUrl", "https://" + GetName("eksternedata-webapi"))
+            .WithEnvironment("AppSettings__ExternalSystemUrl.JobnetGodkendelsesModul", _containerEnvironment.JobnetData!.ToDockerHttpsEndpoint(includeProtocol: false))
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => JobSearch.WebApi)
-            .DependsOnExpression(() => Ydelsesudstilling.WebApi)
-            //.DependsOnExpression(() => Taxonomy.WebApi) //TODO: wait for this to be included correctly in crossdomaintest (NOT "Legacy")
-            .DependsOnExpression(() => Kontaktforloeb.WebApi)
-            .DependsOnExpression(() => Borgerkommunikation.WebApi)
-            .DependsOnExpression(() => VirksomhedsIndsats.WebApi)
-            .DependsOnExpression(() => EksterneData.WebApi) //TODO: wait for this to be included correctly in crossdomaintest (NOT "Legacy")
-            .DependsOnExpression(() => Borgerindsats.WebApi)
-            .DependsOnExpression(() => _initContainer)
             .Build();
         _containers.Add(container);
 
-        Lss = container;
+        _containerEnvironment.Lss = container;
         return this;
     }
 
     public IContainerEnvironmentBuilder WithMockServerWebHook(string scriptSubFolder)
     {
-        int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
-        int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
+        int httpPort = PortManager.Instance.GetIncrementedWireMockPort();
+        int httpsPort = PortManager.Instance.GetIncrementedWireMockPort();
 
-        string webhookSeed = GenerateRandomSeed();
+        string webhookSeed = ContainerEnvironment.GenerateRandomSeed();
 
-        var webhook = new DockerMockedServer<WebHookMockServerEndpoint>(GetNameSeed($"webhook{webhookSeed}"), httpPort, httpsPort, new WebHookMockServerEndpoint(scriptSubFolder));
-        Webhooks.Add(webhook);
+        var webhook = new DockerMockedServer<WebHookMockServerEndpoint>(GetName($"webhook{webhookSeed}"), httpPort, httpsPort, new WebHookMockServerEndpoint(scriptSubFolder));
+        _containerEnvironment.Webhooks.Add(webhook);
         return WithCustomMockServer(webhook);
     }
 
     public IContainerEnvironmentBuilder WithMockServerDawa(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Dawa);
-        int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
-        int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
+        int httpPort = PortManager.Instance.GetIncrementedWireMockPort();
+        int httpsPort = PortManager.Instance.GetIncrementedWireMockPort();
 
-        Dawa = new DockerMockedServer<DawaMockServerEndpoint>(GetNameSeed("dawa"), httpPort, httpsPort, new DawaMockServerEndpoint(scriptSubFolder));
-        return WithCustomMockServer(Dawa);
+        _containerEnvironment.Dawa = new DockerMockedServer<DawaMockServerEndpoint>(GetName("dawa"), httpPort, httpsPort, new DawaMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(_containerEnvironment.Dawa);
     }
 
     public IContainerEnvironmentBuilder WithMockServerDfdg(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Dfdg);
-        int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
-        int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
+        int httpPort = PortManager.Instance.GetIncrementedWireMockPort();
+        int httpsPort = PortManager.Instance.GetIncrementedWireMockPort();
 
-        Dfdg = new DockerMockedServer<DfdgMockServerEndpoint>(GetNameSeed("dfdg"), httpPort, httpsPort, new DfdgMockServerEndpoint(scriptSubFolder));
-        return WithCustomMockServer(Dfdg);
+        _containerEnvironment.Dfdg = new DockerMockedServer<DfdgMockServerEndpoint>(GetName("dfdg"), httpPort, httpsPort, new DfdgMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(_containerEnvironment.Dfdg);
     }
 
     public IContainerEnvironmentBuilder WithMockServerJobnet(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.JobnetData);
-        int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
-        int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
+        int httpPort = PortManager.Instance.GetIncrementedWireMockPort();
+        int httpsPort = PortManager.Instance.GetIncrementedWireMockPort();
 
-        JobnetData = new DockerMockedServer<JobnetMockServerEndpoint>(GetNameSeed("jobnet"), httpPort, httpsPort, new JobnetMockServerEndpoint(scriptSubFolder));
-        return WithCustomMockServer(JobnetData);
+        _containerEnvironment.JobnetData = new DockerMockedServer<JobnetMockServerEndpoint>(GetName("jobnet"), httpPort, httpsPort, new JobnetMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(_containerEnvironment.JobnetData);
     }
 
     public IContainerEnvironmentBuilder WithMockServerLegacy(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Legacy);
-        int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
-        int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
+        int httpPort = PortManager.Instance.GetIncrementedWireMockPort();
+        int httpsPort = PortManager.Instance.GetIncrementedWireMockPort();
 
-        Legacy = new DockerMockedServer<LegacyMockServerEndpoint>(GetNameSeed("legacy"), httpPort, httpsPort, new LegacyMockServerEndpoint(scriptSubFolder));
-        return WithCustomMockServer(Legacy);
+        _containerEnvironment.Legacy = new DockerMockedServer<LegacyMockServerEndpoint>(GetName("legacy"), httpPort, httpsPort, new LegacyMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(_containerEnvironment.Legacy);
     }
 
     public IContainerEnvironmentBuilder WithMockServerAnkiroSearch(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.AnkiroSearch);
-        int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
-        int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
+        int httpPort = PortManager.Instance.GetIncrementedWireMockPort();
+        int httpsPort = PortManager.Instance.GetIncrementedWireMockPort();
 
-        AnkiroSearch = new DockerMockedServer<AnkiroSearchMockServerEndpoint>(GetNameSeed("ankiro-search"), httpPort, httpsPort, new AnkiroSearchMockServerEndpoint(scriptSubFolder));
-        return WithCustomMockServer(AnkiroSearch);
+        _containerEnvironment.AnkiroSearch = new DockerMockedServer<AnkiroSearchMockServerEndpoint>(GetName("ankiro-search"), httpPort, httpsPort, new AnkiroSearchMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(_containerEnvironment.AnkiroSearch);
     }
 
     public IContainerEnvironmentBuilder WithMockServerAnkiroManagement(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.AnkiroManagement);
-        int httpPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
-        int httpsPort = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
+        int httpPort = PortManager.Instance.GetIncrementedWireMockPort();
+        int httpsPort = PortManager.Instance.GetIncrementedWireMockPort();
 
-        AnkiroManagement = new DockerMockedServer<AnkiroManagementMockServerEndpoint>(GetNameSeed("ankiro-management"), httpPort, httpsPort, new AnkiroManagementMockServerEndpoint(scriptSubFolder));
-        return WithCustomMockServer(AnkiroManagement);
-    }
-
-    public IContainerEnvironment Build()
-    {
-        return this;
+        _containerEnvironment.AnkiroManagement = new DockerMockedServer<AnkiroManagementMockServerEndpoint>(GetName("ankiro-management"), httpPort, httpsPort, new AnkiroManagementMockServerEndpoint(scriptSubFolder));
+        return WithCustomMockServer(_containerEnvironment.AnkiroManagement);
     }
 
     private IContainerEnvironmentBuilder WithEventReceiver(IEnumerable<EventReceiverArgs> args)
@@ -1472,17 +1376,17 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             BeforeEventReceiverStartValidation(arg);
 
             EventReceiverContainer container = new EventReceiverContainerBuilder()
+                .DependsOnExpression(() => _initContainer)
+                .DependsOnExpression(() => _containerEnvironment.DatabaseServer.Container)
+                .DependsOnExpression(() => _containerEnvironment.RabbitMqContainer)
                 .WithImage(arg.ImageName)
-                .WithName(GetNameSeed($"{arg.NameSeedPrefix}-{arg.Name}-eventreceiver.star.localhost"))
+                .WithName(GetName($"{arg.NameSeedPrefix}-{arg.Name}-eventreceiver"))
                 .WithCleanUp(DoCleanUp)
                 .AddLogConfiguration(arg.NameSeedPrefix + "-eventreceiver")
                 .WithNetwork(_network)
-                .AddEventBrokerConfiguration(GetNameSeed)
+                .AddEventBrokerConfiguration(GetName)
                 .WithEnvironment(arg.ConnectionStringConfigurationName, arg.DatabaseContext!.GetConnectionString(IsLocalHost))
                 .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
-                .DependsOnExpression(() => _initContainer)
-                .DependsOnExpression(() => arg.DatabaseContext!.Server.Container)
-                .DependsOnExpression(() => RabbitMqContainer)
                 .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
                 .WithEnvironment("ClientCertPassword", Constants.ModerniseringFunktionscertifikatCertInfo.Password)
                 .WithResourceMapping(GetClientCertificate(), "/https/clientcert.pfx")
@@ -1501,16 +1405,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         {
             throw new ArgumentException(
                 $"Cannot connect EventReceiver from image {arg.ImageName} to publisher application");
-        }
-
-        if (arg.DatabaseContext is null)
-        {
-            throw new ArgumentException($"Cannot connect EventReceiver '{arg.ImageName}' without a database context");
-        }
-
-        if (RabbitMqContainer is null)
-        {
-            throw new ArgumentException($"Cannot connect EventReceiver '{arg.ImageName}' without a rabbit mq container");
         }
     }
 
@@ -1552,52 +1446,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
     private void EnsureOnlyOneInstance<TEndpoint>(Func<IContainerEnvironment, DockerMockedServer<TEndpoint>?> selector)
         where TEndpoint : ICustomMockServerEndpoint
     {
-        if (selector(this) is not null)
+        if (selector(_containerEnvironment) is not null)
         {
             throw new NotSupportedException("Only one instance of this mock can run");
         }
     }
 
-    private static void Increment(ref int portCounter)
-    {
-        Interlocked.Increment(ref portCounter);
-    }
-
-    public string GetNameSeed(string containerName) => _randomSeed + containerName;
-
-    public async Task StartAsync(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
-    {
-        await _network.CreateAsync().ConfigureAwait(false);
-        _networkCreated = true;
-
-        await _sslTrustStore.CreateAsync().ConfigureAwait(false);
-        _sslTrustStoreCreated = true;
-
-        //Set a breakpoint here to get a complete manual docker pull statement list.
-        string fullDockerPullDebugString = string.Join(Environment.NewLine, _containers.Select(x => "docker pull " + x.Image.FullName).Distinct());
-
-        await StartDatabaseServer(_dataFilesList);
-        await onAfterDatabaseStartup(this);
-        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
-        using ContainerExitedObserver containerExitedObserver = ContainerExitedObserver.Start(_containers, cancellationTokenSource);
-
-        List<Task> containerStartTask = _containers.Where(x => !x.Image.Name.Contains("eventpublisher")).Select(obj => obj.StartAsync(cancellationTokenSource.Token)).ToList();
-
-        try
-        {
-            await Task.WhenAll(containerStartTask);
-        }
-        catch (TimeoutException)
-        {
-            if (containerExitedObserver.ContainerExitedErrorMessage is not null)
-            {
-                throw new ContainerExitedException(containerExitedObserver.ContainerExitedErrorMessage);
-            }
-            throw;
-        }
-    }
-
-    private MsSqlContainer WithSqlServer(int port, string sqlServerContainerName)
+    internal MsSqlContainer WithSqlServer(int port, string sqlServerContainerName)
     {
         MsSqlContainer container = new MsSqlBuilder()
             .WithNetwork(_network)
@@ -1619,13 +1474,48 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
         return container;
     }
 
+    public async Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
+    {
+        await _network.CreateAsync().ConfigureAwait(false);
+        _networkCreated = true;
+
+        await _sslTrustStore.CreateAsync().ConfigureAwait(false);
+        _sslTrustStoreCreated = true;
+
+        //Set a breakpoint here to get a complete manual docker pull statement list.
+        string fullDockerPullDebugString = string.Join(Environment.NewLine, _containers.Select(x => "docker pull " + x.Image.FullName).Distinct());
+
+        await StartDatabaseServer(_dataFilesList);
+        await onAfterDatabaseStartup(_containerEnvironment);
+        CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
+        using ContainerExitedObserver containerExitedObserver = ContainerExitedObserver.Start(_containers, cancellationTokenSource);
+
+        List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync(cancellationTokenSource.Token)).ToList();
+
+        try
+        {
+            await Task.WhenAll(containerStartTask);
+        }
+        catch (TimeoutException)
+        {
+            if (containerExitedObserver.ContainerExitedErrorMessage is not null)
+            {
+                throw new ContainerExitedException(containerExitedObserver.ContainerExitedErrorMessage);
+            }
+            throw;
+        }
+
+        _containerEnvironment.Containers = new List<IContainer>(_containers).AsReadOnly();
+        return _containerEnvironment;
+    }
+
     private async Task StartDatabaseServer(IEnumerable<DatabaseFiles> dataFilesList)
     {
-        await _databaseServer.Container.StartAsync();
+        await _containerEnvironment.DatabaseServer.Container.StartAsync();
 
         IEnumerable<Task> tasks = dataFilesList.Select(async item =>
         {
-            string name = GetNameSeed($"{item.DatabaseName}_dbfiles");
+            string name = GetName($"{item.DatabaseName}_dbfiles");
             await using var container = new ContainerBuilder()
                 .WithName(name)
                 .WithImage(item.ImageName)
@@ -1641,17 +1531,17 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             {
                 var sourceFileBytes = await container.ReadFileAsync($"/app/{file}");
                 string destinationDataFilePath = $"/var/opt/mssql/data/{file}";
-                await _databaseServer.Container.CopyFileAsync(destinationDataFilePath, sourceFileBytes);
+                await _containerEnvironment.DatabaseServer.Container.CopyFileAsync(destinationDataFilePath, sourceFileBytes);
             }
 
             string sql = item.GetCreateDatabaseScript(files[0], files[1]);
-            await _databaseServer.Container.ExecScriptAsync(sql, MsSqlBuilder.SaCredentials);
+            await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql, MsSqlBuilder.SaCredentials);
 
             try
             {
                 byte[]? addLoginScriptBytes = await container.ReadFileAsync("/app/AddLogins.sql");
                 string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
-                await _databaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
+                await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
             }
             catch (FileNotFoundException e)
             {
@@ -1661,16 +1551,33 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, ICont
             foreach (string user in item.Credentials.GetAllUserNames())
             {
                 string sql3 = $"EXEC sp_change_users_login 'Auto_Fix', '{user}';";
-                await _databaseServer.Container.ExecScriptAsync(sql3, MsSqlBuilder.SaCredentials);
+                await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql3, MsSqlBuilder.SaCredentials);
             }
         });
 
         await Task.WhenAll(tasks);
-        await _databaseServer.Container.GetExtentedEventWrapper().StartExtentedEvents();
+        await _containerEnvironment.DatabaseServer.Container.GetExtendedEventWrapper().StartExtendedEvents();
     }
 
-    private static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);
+    private string GetName(string containerName, bool addDomainSuffix)
+    {
+        return _containerEnvironment.GetEnvironmentCode() + "-" + containerName + (addDomainSuffix ? ".star.localhost" : string.Empty);
+    }
+
+    private string GetName(string containerName)
+    {
+        return GetName(containerName, addDomainSuffix: true);
+    }
+    private IEnumerable<StarApplication> Concat(StarApplication publisherApplication, StarApplication[] publisherApplications)
+    {
+        yield return publisherApplication;
+        foreach (StarApplication starApplication in publisherApplications)
+        {
+            yield return starApplication;
+        }
+    }
 }
+
 public record EventReceiverArgs(string Name, string ImageName, string NameSeedPrefix, string ConnectionStringConfigurationName, DatabaseContext? DatabaseContext, Action<EventReceiverContainer>? InitializationAction);
 public record DatabaseContext(DatabaseServer Server, string DatabaseName, UsernamePasswordSet Credentials);
 public record DatabaseServer(MsSqlContainer Container, int ExternalPort, string ContainerName);

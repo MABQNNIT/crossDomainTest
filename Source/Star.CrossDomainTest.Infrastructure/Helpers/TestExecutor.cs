@@ -60,13 +60,12 @@ public class TestExecutor : IAsyncDisposable
     /// <summary>
     /// After this method has been called you have an ready-to-use environment with all the test data that you have requested by the builder.
     /// </summary>
-    public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironment environment)
+    public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
-        await environment.StartAsync(OnAfterDatabaseStartup);
-        var testPerson = await builder.Build(environment);
+        IContainerEnvironment environment = await environmentBuilder.StartEnvironment(OnAfterDatabaseStartup);
+        TestPerson testPerson = await builder.Build(environment);
 
-        TestExecutor executor = new TestExecutor(environment, testPerson);
-        return executor;
+        return new TestExecutor(environment, testPerson);
     }
 
     private static string ExtractGuid(string inputString)
@@ -191,7 +190,7 @@ public class TestExecutor : IAsyncDisposable
             sb.AppendLine(stdError);
         }
 
-        string path = Path.Combine(System.Environment.CurrentDirectory, containerEnvironment.GetNameSeed("log") + ".txt");
+        string path = Path.Combine(System.Environment.CurrentDirectory, $"log_{containerEnvironment.GetEnvironmentCode()}.txt");
         await Console.Out.WriteLineAsync("Saving logs to file: " + path);
         await File.WriteAllTextAsync(path, sb.ToString());
     }
@@ -309,13 +308,13 @@ public class TestExecutor : IAsyncDisposable
     }
     public SqlServerTestContext InSqlServer()
     {
-        return new SqlServerTestContext(Environment.GetSqlServer());
+        return new SqlServerTestContext(Environment.DatabaseServer.Container);
     }
 
     public async ValueTask DisposeAsync()
     {
         await SaveContainerLogs(Environment);
-        await Environment.GetSqlServer().GetExtentedEventWrapper().StopExtentedEvents();
+        await Environment.DatabaseServer.Container.GetExtendedEventWrapper().StopExtendedEvents();
         //lets ensure that Guid.Empty has not been used - eg. as MetaDataJson correlation id
 
         //TODO: below code can be introduced when all silos used star.foundation >= 2023.4.0.73 (as this version introduces 

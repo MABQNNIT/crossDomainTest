@@ -6,18 +6,18 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 /// This class wraps sql server extented events which can record all sql calls for further inspection. There are many configuration options.
 /// https://learn.microsoft.com/en-us/sql/relational-databases/extended-events/extended-events?view=sql-server-ver16
 /// </summary>
-internal class ExtentedEventWrapper : IExtentedEventWrapper
+internal class ExtendedEventWrapper : IExtendedEventWrapper
 {
     private readonly DbHelper _dbHelper;
 
-    public ExtentedEventWrapper(MsSqlContainer container)
+    public ExtendedEventWrapper(MsSqlContainer container)
     {
         ushort port = container.GetMappedPublicPort(1433);
         var conString = ConnectionStringBuilder.GetConnectionString($"localhost,{port}", "master");
         _dbHelper = new DbHelper(conString);
     }
 
-    public async Task StartExtentedEvents()
+    public async Task StartExtendedEvents()
     {
         string sql = """
                      CREATE EVENT SESSION [CrossDomainTest_Session] ON SERVER
@@ -51,14 +51,14 @@ internal class ExtentedEventWrapper : IExtentedEventWrapper
 
     }
 
-    public async Task StopExtentedEvents()
+    public async Task StopExtendedEvents()
     {
         string sql = "ALTER EVENT SESSION[CrossDomainTest_Session] ON SERVER STATE = STOP;";
 
         await _dbHelper.ExecuteSqlAsync(sql);
     }
 
-    public async Task<IReadOnlyCollection<ExtentedEventItem>> GetExtendedEvents(Func<ExtentedEventItem, bool> filter)
+    public async Task<IReadOnlyCollection<ExtendedEventItem>> GetExtendedEvents(Func<ExtendedEventItem, bool> filter)
     {
         string sql = $"""
                       WITH EventDataCTE AS 
@@ -83,7 +83,7 @@ internal class ExtentedEventWrapper : IExtentedEventWrapper
                       FROM EventDataCTE
                       """;
 
-        List<ExtentedEventItem> items = new List<ExtentedEventItem>();
+        List<ExtendedEventItem> items = new List<ExtendedEventItem>();
         await _dbHelper.ExecuteSqlCommandAsync(async command =>
         {
             command.CommandText = sql;
@@ -99,7 +99,7 @@ internal class ExtentedEventWrapper : IExtentedEventWrapper
                         : reader.GetString(reader.GetOrdinal("parameter_values_and_sql"));
                     var databaseName = reader.GetString(reader.GetOrdinal("database_name"));
 
-                    var item = new ExtentedEventItem(eventName, timestamp, durationInMs, sqlText, databaseName);
+                    var item = new ExtendedEventItem(eventName, timestamp, durationInMs, sqlText, databaseName);
                     if (filter(item))
                     {
                         items.Add(item);

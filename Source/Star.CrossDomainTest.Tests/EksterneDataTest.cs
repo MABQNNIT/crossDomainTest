@@ -1,30 +1,28 @@
-﻿using Star.CrossDomainTest.Infrastructure;
-
-namespace Star.CrossDomainTest.Tests
+﻿namespace Star.CrossDomainTest.Tests
 {
     public class EksterneDataTest
     {
         [Test]
         public async Task EksterneDataSimpleTest()
         {
-            IContainerEnvironment environment = GetEnvironment();
+            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment).InEksterneData(x => x.WithJobCenterInformation("Jobcenter København", 10100));
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
+                .InEksterneData(x => x.WithJobCenterInformation("Jobcenter København", 10100));
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
                 await executor.InEksterneData().AsStar().Call(x => x.Jobcenter.V1.GetJobcenterOplysninger(10100));
             }
         }
 
-        private static IContainerEnvironment GetEnvironment()
+        private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()
                 .WithRabbitMq()
                 .WithEksterneDataDb()
-                .WithEksterneDataWebApi()
-                .Build();
+                .WithEksterneDataWebApi();
         }
     }
 }

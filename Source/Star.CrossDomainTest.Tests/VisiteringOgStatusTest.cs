@@ -1,23 +1,21 @@
-﻿using Star.CrossDomainTest.Infrastructure;
-
-namespace Star.CrossDomainTest.Tests
+﻿namespace Star.CrossDomainTest.Tests
 {
     public class VisiteringOgStatusTest
     {
         [Test]
         public async Task VisiteringOgStatusSimpleTest()
         {
-            IContainerEnvironment environment = GetEnvironment();
+            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
                 await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
             }
         }
 
-        private static IContainerEnvironment GetEnvironment()
+        private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()
@@ -25,7 +23,7 @@ namespace Star.CrossDomainTest.Tests
                 .WithVisiteringOgStatusDb()
                 .WithVisiteringOgStatusWebApi()
                 .WithVisiteringOgStatusEventReceiver(StarApplication.Borgerkommunikation, StarApplication.DFDG/*, StarApplication.EksterneData //Denne eventreceiver er disabled i services.xml og forventes at tages i brug i fremtiden. (DS-13378)*/)
-                .Build();
+                ;
         }
     }
 }

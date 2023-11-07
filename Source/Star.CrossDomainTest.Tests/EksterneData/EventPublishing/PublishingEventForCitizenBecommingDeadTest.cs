@@ -25,13 +25,13 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithMunicipality("101")
                 .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 // Borgerkommunikation
-                .InBorgerkommunikation(x => x.WithBorgerstamdata())
-                .InBorgerkommunikation(x => x.WithCompanyCoreDataAndProductionUnit("12345678", "1234567890"))
+                .InBorgerkommunikation(x => x?.WithBorgerstamdata())
+                .InBorgerkommunikation(x => x?.WithCompanyCoreDataAndProductionUnit("12345678", "1234567890"))
                 .WithExternalOperatorRun("12345678", "10101", andenAktoerInitialStartDato, andenAktoerInitialSlutDato)
                 // VisiteringOgStatus
-                .InVisiteringOgStatus(x => x.WithActivitySupplement(DateTime.Now.AddYears(-1)))
+                .InVisiteringOgStatus(x => x?.WithActivitySupplement(DateTime.Now.AddYears(-1)))
                 // Kontaktforloeb
-                .InKontaktforloeb(x => x.WithCustomIndkaldelse(y => y.WithIdentifier(indkaldelseIdentifier)
+                .InKontaktforloeb(x => x?.WithCustomIndkaldelse(y => y.WithIdentifier(indkaldelseIdentifier)
                     .WithOprindeligeIndkaldendeMyndighed(OrganisationTypeCodeList.JobCenter, 10101)
                     .WithMoedeTid(moedeStart, moedeStart.AddMinutes(30))));
 

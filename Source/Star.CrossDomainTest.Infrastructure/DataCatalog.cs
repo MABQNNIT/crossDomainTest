@@ -18,7 +18,7 @@ namespace Star.CrossDomainTest.Infrastructure
                 .WithPersonAddress()
                 .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
-                .InBorgerkommunikation(x => x?.WithBorgerstamdata(PersonCivilRegistrationStatusTypeCodeList.RegistreretMedBopaelIDanskFolkeregister));
+                .InBorgerkommunikation(x => x.WithBorgerstamdata(PersonCivilRegistrationStatusTypeCodeList.RegistreretMedBopaelIDanskFolkeregister));
         }
 
         public TestPersonBuilder GetKontanthjaelpsmodtager(string jobCenter = "10100", string municipality = "101")

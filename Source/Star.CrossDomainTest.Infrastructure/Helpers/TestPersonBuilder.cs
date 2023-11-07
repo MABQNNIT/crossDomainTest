@@ -45,9 +45,10 @@ public class TestPersonBuilder
         return new TestPersonBuilder();
     }
 
+    //This factory is only made to improve readability in the test.
     public static TestPersonBuilder NoTestPerson()
     {
-        return new TestPersonBuilder();
+        return Create();
     }
 
     [Description("Cpr")]
@@ -97,70 +98,70 @@ public class TestPersonBuilder
     [Description("I JobSearch")]
     public TestPersonBuilder InJobSearch(Action<IJobSearchTestPersonCreator> action)
     {
-        _jobSearchTestPersonCreatorActions.Add(x => action(x!));
+        _jobSearchTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I EksternKommunikation")]
     public TestPersonBuilder InEksternKommunikation(Action<IEksternKommunikationTestPersonCreator> action)
     {
-        _eksternKommunikationTestPersonCreatorActions.Add(x => action(x!));
+        _eksternKommunikationTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I EksterneData")]
     public TestPersonBuilder InEksterneData(Action<IEksterneDataTestPersonCreator> action)
     {
-        _eksterneDataTestPersonCreatorActions.Add(x => action(x!));
+        _eksterneDataTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I Borgerkommunikation")]
     public TestPersonBuilder InBorgerkommunikation(Action<IBorgerkommunikationTestPersonCreator> action)
     {
-        _borgerKommunikationTestPersonCreatorActions.Add(x => action(x!));
+        _borgerKommunikationTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I VisiteringOgStatus")]
     public TestPersonBuilder InVisiteringOgStatus(Action<IVisiteringOgStatusTestPersonCreator> action)
     {
-        _visiteringOgStatusTestPersonCreatorActions.Add(x => action(x!));
+        _visiteringOgStatusTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I Kontaktforloeb")]
     public TestPersonBuilder InKontaktforloeb(Action<IKontaktforloebTestPersonCreator> action)
     {
-        _kontaktforloebTestPersonCreatorActions.Add(x => action(x!));
+        _kontaktforloebTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I Borgerindsats")]
     public TestPersonBuilder InBorgerindsats(Action<IBorgerindsatsTestPersonCreator> action)
     {
-        _borgerindsatsTestPersonCreatorActions.Add(x => action(x!));
+        _borgerindsatsTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I Virksomhedsindsats")]
     public TestPersonBuilder InVirksomhedsIndsats(Action<IVirksomhedsIndsatsTestPersonCreator> action)
     {
-        _virksomhedsIndsatsTestPersonCreatorActions.Add(x => action(x!));
+        _virksomhedsIndsatsTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I Match")]
     public TestPersonBuilder InMatch(Action<IMatchTestPersonCreator> action)
     {
-        _matchTestPersonCreatorActions.Add(x => action(x!));
+        _matchTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I Ydelsesudstilling")]
     public TestPersonBuilder InYdelsesudstilling(Action<IYdelsesudstillingTestPersonCreator> action)
     {
-        _ydelsesudstillingTestPersonCreatorActions.Add(x => action(x!));
+        _ydelsesudstillingTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 

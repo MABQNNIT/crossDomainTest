@@ -30,11 +30,11 @@ public class LssTest
             StatusPage statusPage = await frontPage.SearchPerson();
             CvPage cvPage = await statusPage.VisCv();
 
-            string? cpr = await cvPage.ReadCprNumber();
-            string? name = await cvPage.ReadName();
-            string? address = await cvPage.ReadAddress();
-            string? driversLicense = await cvPage.ReadDriversLicenseType();
-            string? jobCenterCode = await cvPage.ReadJobcenterId();
+            string cpr = await cvPage.ReadCprNumber();
+            string name = await cvPage.ReadName();
+            string address = await cvPage.ReadAddress();
+            string driversLicense = await cvPage.ReadDriversLicenseType();
+            string jobCenterCode = await cvPage.ReadJobcenterId();
 
             Assert.AreEqual(executor.TestPerson.CivilRegistrationIdentifier, cpr);
             Assert.AreEqual("Entesar Vicento Friis-Scheel", name);

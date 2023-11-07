@@ -95,72 +95,72 @@ public class TestPersonBuilder
     }
 
     [Description("I JobSearch")]
-    public TestPersonBuilder InJobSearch(Action<IJobSearchTestPersonCreator?> action)
+    public TestPersonBuilder InJobSearch(Action<IJobSearchTestPersonCreator> action)
     {
-        _jobSearchTestPersonCreatorActions.Add(action);
+        _jobSearchTestPersonCreatorActions.Add(x => action(x!));
         return this;
     }
 
     [Description("I EksternKommunikation")]
-    public TestPersonBuilder InEksternKommunikation(Action<IEksternKommunikationTestPersonCreator?> action)
+    public TestPersonBuilder InEksternKommunikation(Action<IEksternKommunikationTestPersonCreator> action)
     {
-        _eksternKommunikationTestPersonCreatorActions.Add(action);
+        _eksternKommunikationTestPersonCreatorActions.Add(x => action(x!));
         return this;
     }
 
     [Description("I EksterneData")]
-    public TestPersonBuilder InEksterneData(Action<IEksterneDataTestPersonCreator?> action)
+    public TestPersonBuilder InEksterneData(Action<IEksterneDataTestPersonCreator> action)
     {
-        _eksterneDataTestPersonCreatorActions.Add(action);
+        _eksterneDataTestPersonCreatorActions.Add(x => action(x!));
         return this;
     }
 
     [Description("I Borgerkommunikation")]
-    public TestPersonBuilder InBorgerkommunikation(Action<IBorgerkommunikationTestPersonCreator?> action)
+    public TestPersonBuilder InBorgerkommunikation(Action<IBorgerkommunikationTestPersonCreator> action)
     {
-        _borgerKommunikationTestPersonCreatorActions.Add(action);
+        _borgerKommunikationTestPersonCreatorActions.Add(x => action(x!));
         return this;
     }
 
     [Description("I VisiteringOgStatus")]
-    public TestPersonBuilder InVisiteringOgStatus(Action<IVisiteringOgStatusTestPersonCreator?> action)
+    public TestPersonBuilder InVisiteringOgStatus(Action<IVisiteringOgStatusTestPersonCreator> action)
     {
-        _visiteringOgStatusTestPersonCreatorActions.Add(action);
+        _visiteringOgStatusTestPersonCreatorActions.Add(x => action(x!));
         return this;
     }
 
     [Description("I Kontaktforloeb")]
-    public TestPersonBuilder InKontaktforloeb(Action<IKontaktforloebTestPersonCreator?> action)
+    public TestPersonBuilder InKontaktforloeb(Action<IKontaktforloebTestPersonCreator> action)
     {
-        _kontaktforloebTestPersonCreatorActions.Add(action);
+        _kontaktforloebTestPersonCreatorActions.Add(x => action(x!));
         return this;
     }
 
     [Description("I Borgerindsats")]
-    public TestPersonBuilder InBorgerindsats(Action<IBorgerindsatsTestPersonCreator?> action)
+    public TestPersonBuilder InBorgerindsats(Action<IBorgerindsatsTestPersonCreator> action)
     {
-        _borgerindsatsTestPersonCreatorActions.Add(action);
+        _borgerindsatsTestPersonCreatorActions.Add(x => action(x!));
         return this;
     }
 
     [Description("I Virksomhedsindsats")]
-    public TestPersonBuilder InVirksomhedsIndsats(Action<IVirksomhedsIndsatsTestPersonCreator?> action)
+    public TestPersonBuilder InVirksomhedsIndsats(Action<IVirksomhedsIndsatsTestPersonCreator> action)
     {
-        _virksomhedsIndsatsTestPersonCreatorActions.Add(action);
+        _virksomhedsIndsatsTestPersonCreatorActions.Add(x => action(x!));
         return this;
     }
 
     [Description("I Match")]
-    public TestPersonBuilder InMatch(Action<IMatchTestPersonCreator?> action)
+    public TestPersonBuilder InMatch(Action<IMatchTestPersonCreator> action)
     {
-        _matchTestPersonCreatorActions.Add(action);
+        _matchTestPersonCreatorActions.Add(x => action(x!));
         return this;
     }
 
     [Description("I Ydelsesudstilling")]
-    public TestPersonBuilder InYdelsesudstilling(Action<IYdelsesudstillingTestPersonCreator?> action)
+    public TestPersonBuilder InYdelsesudstilling(Action<IYdelsesudstillingTestPersonCreator> action)
     {
-        _ydelsesudstillingTestPersonCreatorActions.Add(action);
+        _ydelsesudstillingTestPersonCreatorActions.Add(x => action(x!));
         return this;
     }
 

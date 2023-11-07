@@ -17,8 +17,8 @@ public class LssTest
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog
             .GetDagpengeModtager()
-            .InBorgerkommunikation(x => x?.WithAuthorityJobCenter("75100", "JobCenter75100").WithAuthorityJobCenter("75101", "JobCenter75101"))
-            .InEksterneData(x => x?.WithJobCenterInformation("Jobcenter Aarhus", 75100).WithJobCenterInformation("Jobcenter København", 10100))
+            .InBorgerkommunikation(x => x.WithAuthorityJobCenter("75100", "JobCenter75100").WithAuthorityJobCenter("75101", "JobCenter75101"))
+            .InEksterneData(x => x.WithJobCenterInformation("Jobcenter Aarhus", 75100).WithJobCenterInformation("Jobcenter København", 10100))
             .WithCv();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
@@ -51,8 +51,8 @@ public class LssTest
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog
             .GetDagpengeModtager()
-            .InBorgerkommunikation(x => x?.WithAuthorityJobCenter("75100", "JobCenter75100").WithAuthorityJobCenter("75101", "JobCenter75101"))
-            .InEksterneData(x => x?.WithJobCenterInformation("Jobcenter Aarhus", 75100).WithJobCenterInformation("Jobcenter København", 10100))
+            .InBorgerkommunikation(x => x.WithAuthorityJobCenter("75100", "JobCenter75100").WithAuthorityJobCenter("75101", "JobCenter75101"))
+            .InEksterneData(x => x.WithJobCenterInformation("Jobcenter Aarhus", 75100).WithJobCenterInformation("Jobcenter København", 10100))
             .WithCv();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
@@ -66,7 +66,7 @@ public class LssTest
 
             JobcenterTilknytningPage page = await statusPage.RedigerJobcentertilknytning();
             StatusPage statusPage2 = await page.SkiftJobcenter("75100");
-           
+
             string html = await statusPage2.GetHtml();
             html.Should().Contain($"Jobcentertilknytningen for borgeren med CPR-nr. {executor.TestPerson.CivilRegistrationIdentifier} blev redigeret.");
 

@@ -1490,7 +1490,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
         using ContainerExitedObserver containerExitedObserver = ContainerExitedObserver.Start(_containers, cancellationTokenSource);
 
-        List<Task> containerStartTask = _containers.Where(x => !x.Image.Name.Contains("eventpublisher")).Select(obj => obj.StartAsync(cancellationTokenSource.Token)).ToList();
+        List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync(cancellationTokenSource.Token)).ToList();
 
         try
         {

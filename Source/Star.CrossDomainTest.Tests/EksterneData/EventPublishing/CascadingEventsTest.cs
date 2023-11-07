@@ -17,7 +17,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithPersonName()
                 .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
                 .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
-                .WithCv();
+                .WithDefaultCv();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {

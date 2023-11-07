@@ -1,4 +1,5 @@
 ﻿using FluentAssertions;
+using Star.Borgerkommunikation.DomainModel.CodeLists.Static;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
 using Star.EksternKommunikation.Events.Security.V1;
@@ -109,9 +110,10 @@ public class DemoApp
                 //the person to all components in the environment and assign him a fictive cpr number. 
                 //That is typically sufficient for a test case...
                 TestPersonBuilder.DataCatalog.GetDagpengeModtager()
+                    .InBorgerkommunikation(x=> x.WithBorgerstamdata(PersonCivilRegistrationStatusTypeCodeList.AendretPersonnummer))
                 //...but in case you need more specific setup you can optionally specify
                 //test person further. Let's give him a default CV
-                .WithCv();
+                .WithDefaultCv();
         }
         else
         {

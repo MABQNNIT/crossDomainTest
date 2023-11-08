@@ -29,7 +29,6 @@ public class TaxonomyTest
     }
 
     [Test]
-    //[Ignore("Not Done")]
     public async Task TaxonomyJobCenterGetOccupations()
     {
         IContainerEnvironmentBuilder environmentBuilder = CreateTaxonomyEnvironment();
@@ -239,7 +238,7 @@ public class TaxonomyTest
             .WithIdentityServerDb()
             .WithAuthAccessDb()
             .WithRabbitMq()
-            //.WithIdentityServerDbSeeder()
+            .WithIdentityServerDbSeeder()
             .WithIdentityServer()
             .WithAuthAccess()
             .WithApiGateway()

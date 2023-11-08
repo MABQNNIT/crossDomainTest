@@ -23,7 +23,7 @@ internal class ContainerEnvironment : IContainerEnvironment
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new("latest-stable", null, null, null, null, null, null);
     public WebAppContainer? Lss { get; internal set; }
     public JobnetEnvironment JobnetApp { get; internal set; } = new("latest-stable-2024.2", null, null, null);
-    public TaxonomyEnvironment Taxonomy { get; internal set; } = new("212", null, null);
+    public TaxonomyEnvironment Taxonomy { get; internal set; } = new("latest-stable", null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; internal set; } = new("latest-stable-2023.4", null, null);
     public IdentityServerEnvironment IdentityServer { get; internal set; } = new("latest-stable-2023.4", null, null);
     public DatabaseServer DatabaseServer { get; internal set; }

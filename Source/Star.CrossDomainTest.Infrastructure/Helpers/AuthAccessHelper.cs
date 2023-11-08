@@ -1,11 +1,6 @@
 ﻿using Star.AuthAccessEngine.CodeLists;
 using Star.Foundation.Framework.Codelists;
-using System;
-using System.Collections.Generic;
 using System.Globalization;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers
 {

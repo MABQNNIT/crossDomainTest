@@ -4,9 +4,11 @@
 		<Nullable>enable</Nullable>
 	</PropertyGroup>
 	<ItemGroup>
-	  <None Remove="Modernisering funktionscertifikat.pfx" />
+		<None Remove="jobnet-ui-secrets.json" />
+		<None Remove="Modernisering funktionscertifikat.pfx" />
 	</ItemGroup>
 	<ItemGroup>
+		<EmbeddedResource Include="jobnet-ui-secrets.json" />
 		<EmbeddedResource Include="Landsupport - Tx og PP.pfx" />
 		<EmbeddedResource Include="local.pfx" />
 		<EmbeddedResource Include="Modernisering funktionscertifikat.pfx" />
@@ -32,25 +34,24 @@
 		<PackageReference Include="Star.Foundation.Security" Version="2023.4.0.64" />
 		<PackageReference Include="Star.Foundation.DataAccess" Version="2023.4.0.64" />
 		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2023.4.0.30" />
-		<PackageReference Include="Star.Kontaktforloeb.ClientApi" Version="2023.4.0.63" />
-		<PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2023.4.0.63" />
-		<PackageReference Include="Star.Match.ClientApi" Version="2023.4.0.20" />
-		<PackageReference Include="Star.Match.CrossDomainTest" Version="2023.4.0.20" />
-		<PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2023.4.0.23" />
+		<PackageReference Include="Star.Kontaktforloeb.ClientApi" Version="2023.4.0.66" />
+		<PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2023.4.0.66" />
+		<PackageReference Include="Star.Match.ClientApi" Version="2023.4.0.21" />
+		<PackageReference Include="Star.Match.CrossDomainTest" Version="2023.4.0.21" />
+		<PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2023.4.0.25" />
 		<PackageReference Include="Star.JobSearch.ClientApi" Version="2023.4.0.30" />
-    <PackageReference Include="Star.VirksomhedsIndsats.ClientApi" Version="2023.4.0.96" />
-    <PackageReference Include="Star.VirksomhedsIndsats.CodeLists" Version="2023.4.0.96" />
-    <PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2023.4.0.96" />
-    <PackageReference Include="Star.VisiteringOgStatus.ClientApi" Version="2023.4.0.63" />
-		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2023.4.0.63" />
-		<PackageReference Include="Star.Ydelsesudstilling.ClientApi" Version="2023.4.0.25" />
-		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2023.4.0.25" />
+		<PackageReference Include="Star.VirksomhedsIndsats.ClientApi" Version="2023.4.0.102" />
+		<PackageReference Include="Star.VirksomhedsIndsats.CodeLists" Version="2023.4.0.102" />
+		<PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2023.4.0.102" />
+		<PackageReference Include="Star.VisiteringOgStatus.ClientApi" Version="2023.4.0.65" />
+		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2023.4.0.65" />
+		<PackageReference Include="Star.Ydelsesudstilling.ClientApi" Version="2023.4.0.27" />
+		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2023.4.0.27" />
 		<PackageReference Include="TestContainers" Version="3.3.0" />
-    <PackageReference Include="Castle.Core" Version="5.1.1" />
 	</ItemGroup>
-  <ItemGroup>
-    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
-      <_Parameter1>DynamicProxyGenAssembly2</_Parameter1>
-    </AssemblyAttribute>
-  </ItemGroup>
+	<ItemGroup>
+		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+			<_Parameter1>DynamicProxyGenAssembly2</_Parameter1>
+		</AssemblyAttribute>
+	</ItemGroup>
 </Project>

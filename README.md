@@ -1,20 +1,24 @@
-# Introduction 
-TODO: Give a short introduction of your project. Let this section explain the objectives or the motivation behind this project. 
+# Om rammeværket
+## Introduktion
+Her kan du læse en overordnet introduktion til projektet: 
+- https://starwiki.atlassian.net/wiki/spaces/MOI/pages/4092756037/Tv+rg+ende+tests+-+introduktion
 
-# Getting Started
-TODO: Guide users through getting your code up and running on their own system. In this section you can talk about:
-1.	Installation process
-2.	Software dependencies
-3.	Latest releases
-4.	API references
+# Opsætning
+Her er beskrevet hvordan du kommer i gang med Tværgående Tests: 
+- https://starwiki.atlassian.net/wiki/spaces/MOI/pages/4192829601/Tv+rg+ende+test+-+Udviklerguide#S%C3%A5dan-kommer-du-i-gang
 
-# Build and Test
-TODO: Describe and show how to build your code and run the tests. 
+# Debugging tips
+Fejlsøgnings tips er samlet her: 
+- https://starwiki.atlassian.net/wiki/spaces/MOI/pages/4192829601/Tv+rg+ende+test+-+Udviklerguide#Fejls%C3%B8gning-/-Debugging-tips
 
-# Contribute
-TODO: Explain how other users and developers can contribute to make your code better. 
+# Links til eksempler
+- Se eksempler i koden https://dev.azure.com/STARPLATFORM/STAR/_git/crossDomainTest?path=%2FSource%2FStar.CrossDomainTest.Tests%2FExamples%2FDemoApp.cs&_a=contents
+- Se eksisterende testcases for mere forretningsnære eksempler
 
-If you want to learn more about creating good readme files then refer the following [guidelines](https://docs.microsoft.com/en-us/azure/devops/repos/git/create-a-readme?view=azure-devops). You can also seek inspiration from the below readme files:
-- [ASP.NET Core](https://github.com/aspnet/Home)
-- [Visual Studio Code](https://github.com/Microsoft/vscode)
-- [Chakra Core](https://github.com/Microsoft/ChakraCore)
+# Wiki
+- Løbende opdatering af teknisk vejledning og gennemgang af features: https://starwiki.atlassian.net/wiki/spaces/MOI/pages/4031283747
+- Oversigt over identificerede tværgående testcases https://starwiki.atlassian.net/wiki/spaces/ISB/pages/4072899119/
+
+# CI
+I skrivende stund kan alle tests afvikles lokalt, men ikke i CI. Dette bliver adresseret i 2024-1
+- https://dev.azure.com/STARPLATFORM/STAR/_build?definitionId=32 (Azure Devops pipeline)

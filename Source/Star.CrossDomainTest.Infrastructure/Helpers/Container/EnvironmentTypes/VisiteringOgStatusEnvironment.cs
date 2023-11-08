@@ -1,6 +1,6 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes
 {
-    public record VisiteringOgStatusEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database, EventReceiverContainer? EventReceiverDFDG, EventReceiverContainer? EventReceiverBorgerkomm, EventReceiverContainer? EventReceiverEksterneData) : IBusinessDomainEnvironment, IWebApi
+    public record VisiteringOgStatusEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database, EventReceiverContainer? EventReceiverDFDG, EventReceiverContainer? EventReceiverBorgerkomm, EventReceiverContainer? EventReceiverEksterneData) : IBusinessDomainEnvironment, IWebApi, IDatabase
     {
         public IEnumerable<EventReceiverContainer?> GetEventReceiverContainers()
         {

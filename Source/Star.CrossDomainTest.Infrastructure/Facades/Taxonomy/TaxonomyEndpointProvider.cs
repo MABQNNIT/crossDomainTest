@@ -3,11 +3,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 
 public class TaxonomyEndpointProvider : ITaxonomyEndpointProvider
 {
-    private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
+    private readonly IContainerEnvironment _environment;
 
-    public TaxonomyEndpointProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+    public TaxonomyEndpointProvider(IContainerEnvironment environment)
     {
-        _containerEnvironmentBuilder = containerEnvironmentBuilder;
+        _environment = environment;
     }
-    public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.ApiGateway!.GetMappedPublicPort(443)}/api/taxonomy/";
+    public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.GetMappedPublicPort(443)}/api/taxonomy/";
 }

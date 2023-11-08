@@ -13,13 +13,13 @@ public class BorgerkommunikationTestContext : TestContextBase<Borgerkommunikatio
     {
         IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
         ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
-        return new BorgerkommunikationImpersonatedTestContext(new BorgerkommunikationFacades(testPerson, securityContext, serviceProvider), ContainerEnvironmentBuilder, eventMonitor, correlationIdCollector);
+        return new BorgerkommunikationImpersonatedTestContext(new BorgerkommunikationFacades(testPerson, securityContext, serviceProvider), Environment, eventMonitor, correlationIdCollector);
     }
 
     protected override string GetConnectionString()
     {
-        return ContainerEnvironmentBuilder.Borgerkommunikation!.Database!.GetConnectionString(true);
+        return Environment.Borgerkommunikation!.Database!.GetConnectionString(true);
     }
 
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => ContainerEnvironmentBuilder.Borgerkommunikation.GetEventReceiverContainers();
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Environment.Borgerkommunikation.GetEventReceiverContainers();
 }

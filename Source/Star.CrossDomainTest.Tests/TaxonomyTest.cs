@@ -1,9 +1,10 @@
 using Microsoft.Data.SqlClient;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
-using System.Net;
 using UpdateOccupationDto = Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar.UpdateOccupationDto;
 using UpdateOccupationRequestDto = Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar.UpdateOccupationRequestDto;
 using FluentAssertions;
+using Microsoft.Extensions.Logging;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;
 using Star.AuthAccessEngine.CrossDomainTest;
 using Microsoft.VisualStudio.TestPlatform.ObjectModel;
 using Polly.Utilities;
@@ -16,18 +17,17 @@ public class TaxonomyTest
     [Test, Ignore("Waiting for a startup bug in auth access engine to be fixed")]
     public async Task CallTaxonomyAdmin()
     {
-        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
             .WithIdentityServerDb().WithIdentityServer()
             .WithAuthAccessDb().WithAuthAccess()
             .WithApiGateway()
-            .WithTaxonomyDb().WithTaxonomyWebApi().WithTaxonomyAdmin()
-            .Build();
+            .WithTaxonomyDb().WithTaxonomyWebApi().WithTaxonomyAdmin();
 
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            await CreateIdentity(environment);
+            await CreateIdentity(executor.Environment);
             var context = await executor.CreateTaxonomyAdminContext();
         }
     }
@@ -58,11 +58,11 @@ public class TaxonomyTest
     [Ignore("Denne test er afventer at Taxonomy kommer ind i rammeværket - herefter bør den navngives korrekt")]
     public async Task TaxonomyAdvanced()
     {
-        IContainerEnvironmentBuilder environment = CreateEnvironment();
+        IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
 
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             // 1. Hent stillingsbetegnelsen 'Helikoptorpilot' fra Taxonomy
             var handle = await executor.InTaxonomy().AsStar().Call(x => x.EscoStar.V2.GetOccupation("http://data.star.dk/esco/occupation/713b3b6a-7f49-405c-adfd-52f761bd70d6"));
@@ -88,16 +88,15 @@ public class TaxonomyTest
     }
 
     [Test]
-    //[Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
     public async Task Taxonomy_AuthAccess_should_log_HttpRequest()
     {
-        var environment = CreateTaxonomyEnvironment();
+        var environmentBuilder = CreateTaxonomyEnvironment();
 
         var builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            await CreateIdentity(environment);
+            await CreateIdentity(executor.Environment);
 
             try
             {
@@ -111,41 +110,32 @@ public class TaxonomyTest
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
 
-            var allLogs = (await environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines()).ToList();
+            var authAccessLogs = (await executor.Environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information, LogLevel.Information)).ToList();
+            authAccessLogs.Should().NotBeNull();
+
+            var requestLog = authAccessLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
+            requestLog.Should().NotBeNull();
+            requestLog.Url.Path.Should().Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
             
-            Console.WriteLine($"Number of log entries: {allLogs.Count}.");
-
-            var allLogsJson = LogLinesToJSon(allLogs);
-
-            var authAccessLogs = await environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<LogEntry<FieldsWithData>>();
-            var hasDataField = authAccessLogs.Where(a => a.Fields.Data != null).ToList();
-
-            var webRequestStart = hasDataField.SingleOrDefault(d => d.Fields.Data!.ProcessTypeName == "WebRequestStart");
-            webRequestStart.Should().NotBeNull();
-
-            webRequestStart!.Fields.RequestPath
-                .Should()
-                .Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
-
-            var webRequestEnd = hasDataField.SingleOrDefault(d => d.Fields.Data!.ProcessTypeName == "WebRequestEnd");
-
-            // TODO: JDA: vi skal assert på korrekt response.
-
-            webRequestEnd.Should().NotBeNull();
+            var responseLog = authAccessLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog");
+            responseLog.Should().NotBeNull();
+            responseLog.Url.Path.Should().Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
+            responseLog.Http.RequestId.Should().Be(requestLog.Http.RequestId);
+            responseLog.Labels.CorrelationId.Should().Be(requestLog.Labels.CorrelationId);
         }
     }
 
+
     [Test]
-    //[Ignore("Denne test er afventer at IDS database seeding virker ordentligt")]
     public async Task Taxonomy_IdentityServer_should_log_HttpRequest()
     {
-        var environment = CreateTaxonomyEnvironment();
+        var environmentBuilder = CreateTaxonomyEnvironment();
 
         var builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            await CreateIdentity(environment);
+            await CreateIdentity(executor.Environment);
 
             try
             {
@@ -156,27 +146,33 @@ public class TaxonomyTest
                 // TODO: JDA: fjern try/catch, når taxo virker igen.
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
-
-            var idsLogs = (await environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines()).ToList();
-
+            
+            var idsLogs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information)).ToList();
             idsLogs.Should().NotBeNull();
 
-            // TODO: JDA this should be qualified, when the real http logging is imeplemented
-            idsLogs.Should().Contain(log => log.Contains("HttpMethod"));
-
+            var requestLog = idsLogs.FirstOrDefault(req => req.Http?.RequestMethod == "GET"
+                                                           && req.Url?.Path == "/.well-known/openid-configuration");
+            
+            requestLog.Should().NotBeNull();
+            
+            var responseLog = idsLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog" 
+                                                             && req.Log.Logger == "Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware"
+                                                             && req.Http.RequestId == requestLog!.Http.RequestId);
+            responseLog.Should().NotBeNull();
+            responseLog.Labels.CorrelationId.Should().Be(requestLog.Labels.CorrelationId);
         }
     }
 
     [Test]
     public async Task Taxonomy_should_log_HttpRequest()
     {
-        var environment = CreateTaxonomyEnvironment();
+        var environmentBuilder = CreateTaxonomyEnvironment();
 
         var builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            await CreateIdentity(environment);
+            await CreateIdentity(executor.Environment);
 
             try
             {
@@ -190,24 +186,18 @@ public class TaxonomyTest
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
 
+            var taxonomyLogs = (await executor.Environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information)).ToList();
+            taxonomyLogs.Should().NotBeNull();
 
-            var httpLogs = (await environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<LogEntry<FieldsWithData>>()).ToList();
-            httpLogs.Should().NotBeNull();
+            var requestLog = taxonomyLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
+            requestLog.Should().NotBeNull();
+            requestLog.Url.Path.Should().Be("/v2/EscoStar/occupations");
 
-            var webRequests = httpLogs.Where(l => l.Fields.Data != null).ToList();
-            webRequests.Should().NotBeNull();
-
-            var webRequestStart = webRequests.SingleOrDefault(d => d.Fields.Data!.ProcessTypeName == "WebRequestStart");
-            webRequestStart.Should().NotBeNull();
-
-            webRequestStart!.Fields.RequestPath
-                .Should()
-                .Be("/v2/EscoStar/occupations");
-
-            var webRequestEnd = webRequests.SingleOrDefault(d => d.Fields.Data!.ProcessTypeName == "WebRequestEnd");
-
-            // TODO: JDA: vi skal assert på korrekt response.
-            webRequestEnd.Should().NotBeNull();
+            var responseLog = taxonomyLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog");
+            responseLog.Should().NotBeNull();
+            responseLog.Url.Path.Should().Be("/v2/EscoStar/occupations");
+            responseLog.Http.RequestId.Should().Be(requestLog.Http.RequestId);
+            responseLog.Labels.CorrelationId.Should().Be(requestLog.Labels.CorrelationId);
         }
     }
 
@@ -215,14 +205,12 @@ public class TaxonomyTest
     [Ignore("Denne test er afventer implementering af TEK-1284 i IdentityServer")]
     public async Task Taxonomy_should_log_userAccess_denied()
     {
-        var environment = CreateTaxonomyEnvironment();
+        var environmentBuilder = CreateTaxonomyEnvironment();
 
         var builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            //await CreateIdentity(environment);
-
             try
             {
                 _ = await executor.InTaxonomy()
@@ -235,20 +223,11 @@ public class TaxonomyTest
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
 
-            var allLogs = (await environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines()).ToList();
+            var allLogs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines()).ToList();
             var allLogsJSon = LogLinesToJSon(allLogs);
 
-            var logs = (await environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<LogEntry<FieldsWithUserAccessInfo>>()).ToList();
+            var logs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>()).ToList();
             logs.Should().NotBeNull();
-
-            var uniqueEntriesWithCorrelationId = logs.DistinctBy(l => l.Fields.CorrelationId);
-
-            // JDA: Der burde kun være et enkelt CorrelationsId, men der er flere. Så testen fejler.
-            var correltationId = uniqueEntriesWithCorrelationId.SingleOrDefault()?.Fields.CorrelationId;
-            correltationId.Should().NotBeNull();
-
-            var logsWithUserAccessInfo = logs.Where(l => l.Fields.CorrelationId == correltationId && l.Fields.IsValid);
-            logsWithUserAccessInfo.Should().Contain(l => l.Fields.StatusCode == (int)HttpStatusCode.Unauthorized);
         }
     }
 
@@ -259,23 +238,21 @@ public class TaxonomyTest
 
     private static IContainerEnvironmentBuilder CreateTaxonomyEnvironment()
     {
-        IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
             .WithTaxonomyDb()
             .WithIdentityServerDb()
             .WithAuthAccessDb()
-            //.WithRabbitMq()
+            .WithRabbitMq()
             //.WithIdentityServerDbSeeder()
             .WithIdentityServer()
             .WithAuthAccess()
             .WithApiGateway()
-            .WithTaxonomyWebApi()
-            //.WithTaxonomyAdmin()
-            .Build();
-        return environment;
+            .WithTaxonomyWebApi();
+        return environmentBuilder;
     }
 
 
-    private async Task CreateIdentity(IContainerEnvironmentBuilder environment,
+    private async Task CreateIdentity(IContainerEnvironment environment,
         string displayName = "Test-user-001",
         string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5", // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
         int organisationId = 44)
@@ -311,28 +288,20 @@ public class TaxonomyTest
         cmd.ExecuteNonQuery();
     }
 
-    public static IContainerEnvironmentBuilder CreateEnvironment()
+    public static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithProfileData()
             .WithStagingDwh()
             .WithRabbitMq()
             .WithJobSearchDb()
-            .WithJobSearchWebApi()
-            .WithJobSearchEventReceiver()
-            .Build();
+            .WithJobSearchWebApi();
     }
-}
-
-public class HttpLogEntry : LogEntry
-{
-    public new FieldsWithData Fields { get; set; }
-
-    public HttpLogEntry(DateTime timestamp, string level, string messageTemplate, string message, FieldsWithData fields) : base(timestamp, level, messageTemplate, message, fields)
+    
+    private static string ToIndenIdentityServertedJSon<TEntity>(TEntity infoLogs)
     {
-        Fields = fields;
+        return JsonSerializer.Serialize(infoLogs, new JsonSerializerOptions { WriteIndented = true });
     }
-}
 
 public static class TestIdentityCreatorExtensions
 {

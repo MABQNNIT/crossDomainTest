@@ -1,39 +1,58 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public interface IContainerEnvironmentBuilder
 {
-    IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; }
-    DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; }
-    DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; }
-    DockerMockedServer<JobnetMockServerEndpoint>? JobnetData { get; }
-    DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; }
-    DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; }
-    DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; }
-    JobSearchEnvironment JobSearch { get; }
-    TaxonomyEnvironment Taxonomy { get; }
-    TaxonomyAdminEnvironment TaxonomyAdmin { get; }
-    EksterneDataEnvironment EksterneData { get; }
-    EksternKommunikationEnvironment EksternKommunikation { get; }
-    BorgerkommunikationEnvironment Borgerkommunikation { get; }
-    VisiteringOgStatusEnvironment VisiteringOgStatus { get; }
-    KontaktforloebEnvironment Kontaktforloeb { get; }
-    BorgerindsatsEnvironment Borgerindsats { get; }
-    VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; }
-    MatchEnvironment Match { get; }
-    YdelsesudstillingEnvironment Ydelsesudstilling { get; }
-    WebAppContainer? Lss { get; }
-    JobnetEnvironment? JobnetApp { get; }
-    WebApiContainer? ApiGateway { get; }
-    IContainer? RabbitMqContainer { get; }
-    DatabaseContext? ProfileDataDb { get; }
-    DatabaseContext? BrokerServicesDb { get; }
-    IReadOnlyCollection<IContainer> Containers { get; }
-    AuthAccessEnvironment AuthAccess { get; }
-    IdentityServerEnvironment IdentityServer { get; }
-    Task StartAsync(Func<IContainerEnvironmentBuilder, Task> onAfterDatabaseStartup);
-    string GetNameSeed(string containerName);
-    IContainer WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId);
-    IEnumerable<IBusinessDomainEnvironment> GetEnvironments();
+    IContainerEnvironmentBuilder WithProfileData();
+    IContainerEnvironmentBuilder WithJobSearchDb();
+    IContainerEnvironmentBuilder WithJobSearchWebApi();
+    IContainerEnvironmentBuilder WithJobSearchEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithEksternkommunikationDb();
+    IContainerEnvironmentBuilder WithEksternkommunikationWebApi();
+    IContainerEnvironmentBuilder WithEksternkommunikationQueuedMessageDispatchService();
+    IContainerEnvironmentBuilder WithEksternkommunikationEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithEksternkommunikationFromFoundationEventReceiver();
+    IContainerEnvironmentBuilder WithBorgerkommunikationDb();
+    IContainerEnvironmentBuilder WithBorgerkommunikationWebApi();
+    IContainerEnvironmentBuilder WithBorgerkommunikationEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithVisiteringOgStatusDb();
+    IContainerEnvironmentBuilder WithVisiteringOgStatusWebApi();
+    IContainerEnvironmentBuilder WithVisiteringOgStatusEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithKontaktforloebDb();
+    IContainerEnvironmentBuilder WithKontaktforloebWebApi();
+    IContainerEnvironmentBuilder WithKontaktforloebEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithBorgerindsatsDb();
+    IContainerEnvironmentBuilder WithBorgerindsatsWebApi();
+    IContainerEnvironmentBuilder WithEksterneDataDb();
+    IContainerEnvironmentBuilder WithEksterneDataWebApi();
+    IContainerEnvironmentBuilder WithBorgerindsatsEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithVirksomhedsIndsatsDb();
+    IContainerEnvironmentBuilder WithVirksomhedsIndsatsWebApi();
+    IContainerEnvironmentBuilder WithVirksomhedsIndsatsEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithMatchDb();
+    IContainerEnvironmentBuilder WithMatchWebApi();
+    IContainerEnvironmentBuilder WithYdelsesudstillingDb();
+    IContainerEnvironmentBuilder WithYdelsesudstillingWebApi();
+    IContainerEnvironmentBuilder WithYdelsesudstillingEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithStagingDwh();
+    IContainerEnvironmentBuilder WithRabbitMq();
+    IContainerEnvironmentBuilder WithTaxonomyAdmin();
+    IContainerEnvironmentBuilder WithTaxonomyDb();
+    IContainerEnvironmentBuilder WithTaxonomyWebApi();
+    IContainerEnvironmentBuilder WithIdentityServer();
+    IContainerEnvironmentBuilder WithIdentityServerDb();
+    IContainerEnvironmentBuilder WithAuthAccessDb();
+    IContainerEnvironmentBuilder WithAuthAccess();
+    IContainerEnvironmentBuilder WithApiGateway();
+    IContainerEnvironmentBuilder WithLss();
+    IContainerEnvironmentBuilder WithMockServerWebHook(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerDawa(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerDfdg(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerJobnet(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerLegacy(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerAnkiroSearch(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerAnkiroManagement(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithIdentityServerDbSeeder();
+    IContainerEnvironmentBuilder WithEksterneDataEventPublisher();
+    IContainerEnvironmentBuilder WithJobnet();
+    Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup);
 }

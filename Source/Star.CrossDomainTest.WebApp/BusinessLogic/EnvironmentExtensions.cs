@@ -7,11 +7,11 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
 {
     public static class EnvironmentExtensions
     {
-        public static IEnumerable<WebApiEndpoint> GetWebApiEndpoints(this IContainerEnvironmentBuilder environmentBuilder)
+        public static IEnumerable<WebApiEndpoint> GetWebApiEndpoints(this IContainerEnvironment environment)
         {
-            foreach (PropertyInfo property in environmentBuilder.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly))
+            foreach (PropertyInfo property in environment.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly))
             {
-                object? value = property.GetValue(environmentBuilder);
+                object? value = property.GetValue(environment);
 
                 if (value == null)
                 {

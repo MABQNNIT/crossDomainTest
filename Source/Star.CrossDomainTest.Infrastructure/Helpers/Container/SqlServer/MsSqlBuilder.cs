@@ -2,6 +2,7 @@
 
 public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer, MsSqlConfiguration>
 {
+    public static readonly string ApplicationName = "CrossDomainTest";
     public static readonly UsernamePassword SaCredentials = new("sa", "Start123");
 
     public MsSqlBuilder()

@@ -5,10 +5,6 @@ using UpdateOccupationRequestDto = Star.Taxonomy.Esco.Services.ClientApi.V2.Esco
 using FluentAssertions;
 using Microsoft.Extensions.Logging;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;
-using Star.AuthAccessEngine.CrossDomainTest;
-using Microsoft.VisualStudio.TestPlatform.ObjectModel;
-using Polly.Utilities;
-using Star.AuthAccessEngine.CodeLists;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -36,17 +32,17 @@ public class TaxonomyTest
     //[Ignore("Not Done")]
     public async Task TaxonomyJobCenterGetOccupations()
     {
-        IContainerEnvironmentBuilder environment = CreateTaxonomyEnvironment();
+        IContainerEnvironmentBuilder environmentBuilder = CreateTaxonomyEnvironment();
 
         string subjectSerialNumber = AuthAccessHelper.GenerateSubjectSerialNumber();
 
-        TestPersonBuilder builder = TestPersonBuilder.Create(environment)
+        TestPersonBuilder builder = TestPersonBuilder.Create()
             .InAuthAccessEngine(x => x.CreateSystem2SystemIdentity(subjectSerialNumber)
                 .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterFrederiksberg(),
                     AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte(),
                     AuthAccessHelper.GetOrganisationCodeForJobcenterBallerup()));
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             var handle = await executor.InTaxonomy().AsJobCenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte()).Call(x => x.EscoStar.V2.GetOccupations());
 
@@ -302,19 +298,4 @@ public class TaxonomyTest
     {
         return JsonSerializer.Serialize(infoLogs, new JsonSerializerOptions { WriteIndented = true });
     }
-
-public static class TestIdentityCreatorExtensions
-{
-    public static ITestIdentityCreator CreateSystem2SystemIdentity(this ITestIdentityCreator testIdentityCreator, string subjectserialnumber = null)
-    {
-        testIdentityCreator
-            .WithIdentityTypeId(IdentityTypeCodeList.System2System)
-            .WithIdentityKey(subjectserialnumber ?? Guid.NewGuid().ToString("D"))
-            .WithDisplayName("System to System Test Identity")
-            .AsActiveIdentity()
-            .WithLastLogon(DateTime.Today.AddMinutes(-30));
-
-        return testIdentityCreator;
     }
-}
-

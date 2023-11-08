@@ -36,6 +36,7 @@ public class TestPersonBuilder
     private readonly List<Action<IMatchTestPersonCreator?>> _matchTestPersonCreatorActions = new();
     private readonly List<Action<IYdelsesudstillingTestPersonCreator?>> _ydelsesudstillingTestPersonCreatorActions = new();
     private readonly List<Action<IBrokerServicesTestPersonCreator?>> _brokerServicesTestPersonCreatorActions = new();
+    private readonly List<Action<ITestIdentityCreator?>> _testIdentityCreatorActions = new();
 
     private TestPersonBuilder()
     {
@@ -166,6 +167,13 @@ public class TestPersonBuilder
         return this;
     }
 
+    [Description("I AuthAccessEngine")]
+    public TestPersonBuilder InAuthAccessEngine(Action<ITestIdentityCreator> action)
+    {
+        _testIdentityCreatorActions.Add(x => { if (x is not null) { action(x); } });
+        return this;
+    }
+
     [Description("Anden aktør-henvisning")]
     public TestPersonBuilder WithExternalOperatorRun(string cvr = "12345678", string jobCenterCode = "10100", DateTime? startDate = null, DateTime? endDate = null)
     {
@@ -273,24 +281,17 @@ public class TestPersonBuilder
     [Description("System2System Identity")]
     public TestPersonBuilder WithSystem2SystemIdentity(string subjectserialnumber = null)
     {
-        _testIdentityCreator
+        _testIdentityCreatorActions.Add(creator => creator?
             .WithIdentityTypeId(IdentityTypeCodeList.System2System)
             .WithIdentityKey(subjectserialnumber ?? Guid.NewGuid().ToString("D"))
             .WithDisplayName("System to System Test Identity")
             .AsActiveIdentity()
-            .WithLastLogon(DateTime.Today.AddMinutes(-30));
+            .WithLastLogon(DateTime.Today.AddMinutes(-30)));
 
         return this;
     }
 
-    [Description("I AuthAccessEngine")]
-    public TestPersonBuilder InAuthAccessEngine(Action<ITestIdentityCreator> action)
-    {
-        action(_testIdentityCreator);
-        return this;
-    }
-
-    public async Task<TestPerson> Build(IContainerEnvironmentBuilder builder)
+    public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment)
     {
         ICprGenerator cprGenerator = new FakeCprGenerator();
 
@@ -314,6 +315,7 @@ public class TestPersonBuilder
         var virksomhedsIndsatsTestPersonCreator = containerEnvironment.VirksomhedsIndsats.Database is null ? null : new VirksomhedsIndsatsTestPersonCreatorFactory().Create(containerEnvironment.VirksomhedsIndsats.Database.GetConnectionString(true, x => x.DeployCredentials));
         var matchTestPersonCreator = containerEnvironment.Match?.Database is null ? null : new MatchTestPersonCreatorFactory().Create(containerEnvironment.Match.Database.GetConnectionString(true, x => x.DeployCredentials));
         var ydelsesudstillingTestPersonCreator = containerEnvironment.Ydelsesudstilling.Database is null ? null : new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironment.Ydelsesudstilling.Database.GetConnectionString(true, x => x.DeployCredentials));
+        var testIdentityCreator = containerEnvironment.AuthAccess.Database is null ? null : new TestIdentityCreatorFactory().Create(containerEnvironment.AuthAccess.Database.GetConnectionString(true, x => x.DeployCredentials));
 
         _brokerServicesTestPersonCreatorActions.ForEach(action => action(brokerServicesTestPersonCreator));
         _jobSearchTestPersonCreatorActions.ForEach(action => action(jobSearchTestPersonCreator));
@@ -326,6 +328,7 @@ public class TestPersonBuilder
         _virksomhedsIndsatsTestPersonCreatorActions.ForEach(action => action(virksomhedsIndsatsTestPersonCreator));
         _matchTestPersonCreatorActions.ForEach(action => action(matchTestPersonCreator));
         _ydelsesudstillingTestPersonCreatorActions.ForEach(action => action(ydelsesudstillingTestPersonCreator));
+        _testIdentityCreatorActions.ForEach(action => action(testIdentityCreator));
 
         Task? jobSearchTask = jobSearchTestPersonCreator?.Create(input, securityContext);
         Task? eksternKommunikationTask = eksternKommunikationTestPersonCreator?.Create(input, securityContext);
@@ -338,8 +341,9 @@ public class TestPersonBuilder
         Task? matchTask = matchTestPersonCreator?.Create(input, securityContext);
         Task? ydelsesudstillingTask = ydelsesudstillingTestPersonCreator?.Create(input, securityContext);
         Task? brokerServicesTask = brokerServicesTestPersonCreator?.Create(input, securityContext);
+        Task? authAccessEngineTask = testIdentityCreator?.Create(input, securityContext);
 
-        Task?[] tasks = { jobSearchTask, eksternKommunikationTask, borgerKommunikationTask, visiteringOgStatusTask, kontaktforloebTask, borgerindsatsTask, eksterneDataTask, virksomhedsIndsatsTask, matchTask, ydelsesudstillingTask, brokerServicesTask };
+        Task?[] tasks = { jobSearchTask, eksternKommunikationTask, borgerKommunikationTask, visiteringOgStatusTask, kontaktforloebTask, borgerindsatsTask, eksterneDataTask, virksomhedsIndsatsTask, matchTask, ydelsesudstillingTask, brokerServicesTask, authAccessEngineTask };
         await Task.WhenAll(tasks.Where(x => x is not null).Select(x => x!));
 
         return new TestPerson(cpr, _jobCenterCode, _unemploymentFundCode);

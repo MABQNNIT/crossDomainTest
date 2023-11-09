@@ -11,7 +11,7 @@ internal class ContainerEnvironment : IContainerEnvironment
     public DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; internal set; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; internal set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; internal set; }
-    public JobSearchEnvironment JobSearch { get; internal set; } = new("latest-stable", null, null, null, null, null, null);
+    public JobSearchEnvironment JobSearch { get; internal set; } = new("latest-stable", null, null, null, null, null, null, null);
     public EksterneDataEnvironment EksterneData { get; internal set; } = new("latest-stable", null, null, null, null);
     public EksternKommunikationEnvironment EksternKommunikation { get; internal set; } = new("latest-stable", null, null, null, null, null, null, null, null);
     public BorgerkommunikationEnvironment Borgerkommunikation { get; internal set; } = new("latest-stable", null, null, null, null, null);

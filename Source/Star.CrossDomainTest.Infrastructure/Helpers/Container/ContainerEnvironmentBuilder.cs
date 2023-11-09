@@ -313,6 +313,31 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         ));
         return WithEventReceiver(args);
     }
+
+    public IContainerEnvironmentBuilder WithJobSearchBatchJobRunner()
+    {
+        BuildBatchJobContainerDelegate func = (batchJobName, correlationId) =>
+        new ContainerBuilder()
+            .DependsOnExpression(() => _containerEnvironment.JobSearch.Database)
+            .DependsOnExpression(() => _containerEnvironment.RabbitMqContainer)
+            .WithImage($"starplatform.azurecr.io/jobsearch-batchjobrunner:{_containerEnvironment.EksterneData.ImageVersion}")
+            .WithName(GetName($"jobsearch-batchjobs-{batchJobName.ToLower()}"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetName)
+            .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", _containerEnvironment.JobSearch.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("CorrelationId", correlationId.ToString())
+            .WithEntrypoint("dotnet", "Star.JobSearch.Cv.BatchJobRunner.dll", "/name", batchJobName)
+            .Build();
+
+        _containerEnvironment.JobSearch = _containerEnvironment.JobSearch with
+        {
+            BatchJobRunner = func
+        };
+
+        return this;
+    }
+
     #endregion
 
     #region EksternKommunikation

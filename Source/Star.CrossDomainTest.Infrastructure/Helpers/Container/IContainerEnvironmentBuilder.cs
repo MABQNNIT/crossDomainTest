@@ -6,6 +6,7 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithJobSearchDb();
     IContainerEnvironmentBuilder WithJobSearchWebApi();
     IContainerEnvironmentBuilder WithJobSearchEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithJobSearchBatchJobRunner();
     IContainerEnvironmentBuilder WithEksternkommunikationDb();
     IContainerEnvironmentBuilder WithEksternkommunikationWebApi();
     IContainerEnvironmentBuilder WithEksternkommunikationQueuedMessageDispatchService();

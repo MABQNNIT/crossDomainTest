@@ -12,7 +12,7 @@ public sealed class MsSqlContainer : DockerContainer
         var scriptFilePath =
             string.Join("/", string.Empty, "tmp", Guid.NewGuid().ToString("D"), Path.GetRandomFileName());
 
-        await CopyFileAsync(scriptFilePath, Encoding.Default.GetBytes(scriptContent), 493).ConfigureAwait(false);
+        await CopyAsync(Encoding.Default.GetBytes(scriptContent), scriptFilePath).ConfigureAwait(false);
 
         return await ExecAsync(
             new[]

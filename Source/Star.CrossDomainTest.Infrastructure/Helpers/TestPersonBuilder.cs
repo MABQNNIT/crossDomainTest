@@ -248,7 +248,7 @@ public class TestPersonBuilder
     public TestPersonBuilder WithContactGroup(ContactGroupTypeCodeList contactGroup, DateTime startDate, DateTime? endDate)
     {
         _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithContactGroup((JobSearch.Cv.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate));
-        _eksternKommunikationTestPersonCreatorActions.Add(creator => creator?.WithContactGroup((EksternKommunikation.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate));
+        _eksternKommunikationTestPersonCreatorActions.Add(creator => creator?.WithContactGroup(contactGroup, startDate, endDate));
         _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithContactGroup((Borgerkommunikation.DomainModel.CodeLists.Static.KontaktgruppeTypeCodeList)contactGroup, startDate, endDate));
         _visiteringOgStatusTestPersonCreatorActions.Add(creator => creator?.WithContactGroup(contactGroup, startDate, endDate));
         _kontaktforloebTestPersonCreatorActions.Add(creator => creator?.WithKontaktgruppe((Kontaktforloeb.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate));

@@ -5,6 +5,7 @@ using UpdateOccupationRequestDto = Star.Taxonomy.Esco.Services.ClientApi.V2.Esco
 using FluentAssertions;
 using Microsoft.Extensions.Logging;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;
+using FluentAssertions.Execution;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -31,10 +32,9 @@ public class TaxonomyTest
     [Test]
     public async Task TaxonomyJobCenterGetOccupations()
     {
+        string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
+
         IContainerEnvironmentBuilder environmentBuilder = CreateTaxonomyEnvironment();
-
-        string subjectSerialNumber = AuthAccessHelper.GenerateSubjectSerialNumber();
-
         TestPersonBuilder builder = TestPersonBuilder.Create()
             .InAuthAccessEngine(x => x.CreateSystem2SystemIdentity(subjectSerialNumber)
                 .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterFrederiksberg(),
@@ -43,6 +43,7 @@ public class TaxonomyTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
+            //await CreateIdentity(executor.Environment);
             var handle = await executor.InTaxonomy().AsJobCenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte()).Call(x => x.EscoStar.V2.GetOccupations());
 
             //Assert.Contains("some occupation", handle.ReturnValue.Occupations.ToArray()); //Some relevant assertion that we have data

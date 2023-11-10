@@ -18,7 +18,7 @@
 		<PackageReference Include="Microsoft.Extensions.Http" Version="7.0.0" />
 		<PackageReference Include="Microsoft.Extensions.Http.Polly" Version="7.0.5" />
 		<PackageReference Include="Star.AuthAccessEngine.CodeLists" Version="2023.4.29" />
-		<PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="3.0.0-kasper" />
+		<PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="7.0.0-TEK-1376" />
 		<PackageReference Include="Star.Borgerindsats.ClientApi" Version="2023.4.0.73" />
 		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2023.4.0.73" />
 		<PackageReference Include="Star.Borgerkommunikation.ClientApi" Version="2023.4.0.41" />

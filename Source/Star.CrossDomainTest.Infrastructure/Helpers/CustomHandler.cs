@@ -21,6 +21,7 @@ internal class CustomHandler : DelegatingHandler
 
             try
             {
+                //TODO: sometimes the content is empty (eg. on not authorized. Should that be handled? 
                 ErrorDetails errorDetails = JsonSerializer.Deserialize<ErrorDetails>(content, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
                 throw new ServiceCallFailedException(endpoint, errorDetails.ErrorCode, errorDetails.ErrorMessage, errorDetails.Details);
             }
@@ -31,6 +32,7 @@ internal class CustomHandler : DelegatingHandler
             }
         }
 
+        //TODO: get header value from Star.Foundation
         if (response.Headers.TryGetValues("X-CorrelationId", out IEnumerable<string>? values))
         {
             string? correlationIdString = values?.FirstOrDefault();

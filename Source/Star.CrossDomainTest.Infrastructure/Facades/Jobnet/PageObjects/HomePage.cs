@@ -7,11 +7,8 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
     private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton;
     public HomePage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        //_findYourNewJobSearchField = uiTestArguments.Page.GetByRole(AriaRole.Button, new() { Name = "Hello Anders, klik her" });
-        //_searchButton = uiTestArguments.Page.GetByRole(AriaRole.Button, new() { Name = "Ok" });
-
-        _findYourNewJobSearchField = Arguments.Page.GetByPlaceholder("(Søg efter stilling eller virksomhed");
-        _searchButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Søg" });
+        _findYourNewJobSearchField = Arguments.Page.GetByTestId("searchcardfield");
+        _searchButton = Arguments.Page.GetByTestId("searchbutton");
         _acceptRequiredCookiesButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Kun nødvendige cookies" });
     }
 
@@ -27,6 +24,6 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
 
     public async Task AcceptCookies()
     {
-        //await _acceptRequiredCookiesButton.ClickAsync();
+        await _acceptRequiredCookiesButton.ClickAsync();
     }
 }

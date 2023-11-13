@@ -116,7 +116,7 @@ public static class Extensions
         return container
             .WithEnvironment("LOG_FILE_PATH", $"starlogs/{servicename}.log")
             .WithEnvironment("LOG_ENVIRONMENT_NAME", "Development")
-            .WithEnvironment("LOG_MINIMUM_LEVEL", "Information")
+            .WithEnvironment("LOG_MINIMUM_LEVEL", "Debug")
             .WithEnvironment("LOG_SILENT_FAIL", "true")
             .WithEnvironment("LOG_BLOCK_ASYNC_WHEN_FULL", "true");
     }

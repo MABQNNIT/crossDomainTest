@@ -32,7 +32,8 @@ public class TaxonomyTest
     [Test]
     public async Task TaxonomyJobCenterGetOccupations()
     {
-        string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
+        //string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
+        var subjectSerialNumber = Guid.NewGuid().ToString();
 
         IContainerEnvironmentBuilder environmentBuilder = CreateTaxonomyEnvironment();
         TestPersonBuilder builder = TestPersonBuilder.Create()
@@ -43,7 +44,7 @@ public class TaxonomyTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            //await CreateIdentity(executor.Environment);
+            await CreateIdentity(executor.Environment, organisationId: 261 /*jobcenter gentofte*/);
             var handle = await executor.InTaxonomy().AsJobCenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte()).Call(x => x.EscoStar.V2.GetOccupations());
 
             //Assert.Contains("some occupation", handle.ReturnValue.Occupations.ToArray()); //Some relevant assertion that we have data

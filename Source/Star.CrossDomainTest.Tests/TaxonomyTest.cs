@@ -46,7 +46,7 @@ public class TaxonomyTest
         {
             await CreateIdentity(executor.Environment, organisationId: 261 /*jobcenter gentofte*/);
             var handle = await executor.InTaxonomy().AsJobCenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte()).Call(x => x.EscoStar.V2.GetOccupations());
-            var x = 1;
+            Assert.NotNull(handle);
             //Assert.Contains("some occupation", handle.ReturnValue.Occupations.ToArray()); //Some relevant assertion that we have data
         }
     }

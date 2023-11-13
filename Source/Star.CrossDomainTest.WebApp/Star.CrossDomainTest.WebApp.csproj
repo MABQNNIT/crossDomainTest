@@ -7,9 +7,6 @@
   <ItemGroup>
     <Content Remove="Mappings\Dfdg\Simple1\mappings.json" />
     <Content Remove="Mappings\Jobnet\Simple1\mappings.json" />
-    <Content Remove="Mappings\Legacy\Simple1\GetAktivitetstillaeg.json" />
-    <Content Remove="Mappings\Legacy\Simple1\GetAllVirksomhedsindsatsCodeLists.json" />
-    <Content Remove="Mappings\Legacy\Simple1\GetIndkaldelsesHistorik.json" />
     <Content Remove="Mappings\Legacy\Simple1\mappings.json" />
     <Content Remove="Mappings\Legacy\Simple1\occupations.json" />
   </ItemGroup>
@@ -38,15 +35,6 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Mappings\Jobnet\Simple1\mappings.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="Mappings\Legacy\Simple1\GetAllVirksomhedsindsatsCodeLists.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="Mappings\Legacy\Simple1\GetAktivitetstillaeg.json">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </None>
-    <None Include="Mappings\Legacy\Simple1\GetIndkaldelsesHistorik.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
     <None Include="Mappings\Legacy\Simple1\mappings.json">

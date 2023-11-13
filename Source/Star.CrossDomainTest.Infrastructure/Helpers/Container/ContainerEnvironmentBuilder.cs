@@ -1531,7 +1531,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             {
                 var sourceFileBytes = await container.ReadFileAsync($"/app/{file}");
                 string destinationDataFilePath = $"/var/opt/mssql/data/{file}";
-                await _containerEnvironment.DatabaseServer.Container.CopyFileAsync(destinationDataFilePath, sourceFileBytes);
+                await _containerEnvironment.DatabaseServer.Container.CopyAsync(sourceFileBytes, destinationDataFilePath);
             }
 
             string sql = item.GetCreateDatabaseScript(files[0], files[1]);

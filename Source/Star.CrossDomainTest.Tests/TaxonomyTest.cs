@@ -36,11 +36,12 @@ public class TaxonomyTest
         var subjectSerialNumber = Guid.NewGuid().ToString();
 
         IContainerEnvironmentBuilder environmentBuilder = CreateTaxonomyEnvironment();
-        TestPersonBuilder builder = TestPersonBuilder.Create()
-            .InAuthAccessEngine(x => x.CreateSystem2SystemIdentity(subjectSerialNumber)
-                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterFrederiksberg(),
-                    AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte(),
-                    AuthAccessHelper.GetOrganisationCodeForJobcenterBallerup()));
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+            //.Create()
+            //.InAuthAccessEngine(x => x.CreateSystem2SystemIdentity(subjectSerialNumber)
+            //    .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterFrederiksberg(),
+            //        AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte(),
+            //        AuthAccessHelper.GetOrganisationCodeForJobcenterBallerup()));
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {

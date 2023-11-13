@@ -56,18 +56,15 @@ internal class WebserviceBeskederTest
             var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName);
             var handle = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
 
-            var createRequest2 = new CreateTilladtAbonnementRequestDto(entityType, OrganisationTypeCodeList.JobCenter);
-            await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtAbonnement(createRequest2));
-
             var createRequest3 = new CreateTilladtSystemAbonnementRequestDto(entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, handle.ReturnValue);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequest3));
 
-            List<CreateAbonnementDto> subscriptions = new List<CreateAbonnementDto>
+            List<SyncAbonnementDto> subscriptions = new List<SyncAbonnementDto>
             {
                 new (entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
             };
-            var createRequest4 = new CreateAbonnementRequestDto(subscriptions, handle.ReturnValue);
-            await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnement(createRequest4));
+            var createRequest4 = new SyncAbonnementRequestDto(subscriptions, handle.ReturnValue);
+            await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.SyncAbonnementer(createRequest4));
 
             // Act
             await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
@@ -170,31 +167,25 @@ internal class WebserviceBeskederTest
             var createRequestSystem1 = new CreateAbonnerendeSystemRequestDto(baseUrl1, clientSystem, systemName1);
             Guid systemIdentifier1 = (await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequestSystem1))).ReturnValue;
 
-            var createRequestTilladtAbonnement0 = new CreateTilladtAbonnementRequestDto(entityType0, OrganisationTypeCodeList.JobCenter);
-            await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtAbonnement(createRequestTilladtAbonnement0));
-
-            var createRequestTilladtAbonnement1 = new CreateTilladtAbonnementRequestDto(entityType1, OrganisationTypeCodeList.JobCenter);
-            await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtAbonnement(createRequestTilladtAbonnement1));
-
             var createRequestTilladtSystemAbonnement0 = new CreateTilladtSystemAbonnementRequestDto(entityType0, jobcenterId, OrganisationTypeCodeList.JobCenter, systemIdentifier0);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequestTilladtSystemAbonnement0));
 
             var createRequestTilladtSystemAbonnement1 = new CreateTilladtSystemAbonnementRequestDto(entityType1, jobcenterId, OrganisationTypeCodeList.JobCenter, systemIdentifier1);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequestTilladtSystemAbonnement1));
 
-            List<CreateAbonnementDto> subscriptions0 = new List<CreateAbonnementDto>
+            List<SyncAbonnementDto> subscriptions0 = new List<SyncAbonnementDto>
             {
-                new CreateAbonnementDto(entityType0, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
+                new SyncAbonnementDto(entityType0, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
             };
-            var createRequestAbonnement0 = new CreateAbonnementRequestDto(subscriptions0, systemIdentifier0);
-            await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnement(createRequestAbonnement0));
+            var createRequestAbonnement0 = new SyncAbonnementRequestDto(subscriptions0, systemIdentifier0);
+            await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.SyncAbonnementer(createRequestAbonnement0));
 
-            List<CreateAbonnementDto> subscriptions1 = new List<CreateAbonnementDto>
+            List<SyncAbonnementDto> subscriptions1 = new List<SyncAbonnementDto>
             {
-                new CreateAbonnementDto(entityType1, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
+                new SyncAbonnementDto(entityType1, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
             };
-            var createRequestAbonnement1 = new CreateAbonnementRequestDto(subscriptions1, systemIdentifier1);
-            await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnement(createRequestAbonnement1));
+            var createRequestAbonnement1 = new SyncAbonnementRequestDto(subscriptions1, systemIdentifier1);
+            await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.SyncAbonnementer(createRequestAbonnement1));
 
             var createUnderretningRequestDto = new CreateUnderretningRequestDto(null, DateTime.Today, null, "Underretning i Tværgående test", null, VisiteringOgStatus.ClientApi.Shared.NUPHTypeCodeList.AfslagEllerOphoerPaaHenvistJob);
             var handle = await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateUnderretning(createUnderretningRequestDto));

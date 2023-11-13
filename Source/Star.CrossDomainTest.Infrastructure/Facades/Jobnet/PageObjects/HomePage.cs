@@ -8,8 +8,8 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
     public HomePage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         _findYourNewJobSearchField = Arguments.Page.GetByTestId("searchcardfield");
-        _searchButton = Arguments.Page.GetByTestId("searchbutton");
-        _acceptRequiredCookiesButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Kun nødvendige cookies" });
+        _searchButton = Arguments.Page.GetByTestId("searchcardfield-btn-desktop");
+        //_acceptRequiredCookiesButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Kun nødvendige cookies" });
     }
 
     public async Task<FindJobPage> FindYourNewJobSearch(string searchString)
@@ -24,6 +24,6 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
 
     public async Task AcceptCookies()
     {
-        await _acceptRequiredCookiesButton.ClickAsync();
+        //await _acceptRequiredCookiesButton.ClickAsync();
     }
 }

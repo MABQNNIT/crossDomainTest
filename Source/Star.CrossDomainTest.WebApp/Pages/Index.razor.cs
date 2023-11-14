@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.JSInterop;
 using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.WebApp.BusinessLogic;
 using Star.CrossDomainTest.WebApp.DomainModel;
 using Star.Foundation.Framework.Utilities;
@@ -12,13 +13,13 @@ namespace Star.CrossDomainTest.WebApp.Pages
 {
     public partial class Index : ComponentBase
     {
-        private List<MethodDefinitionModel> _methods = new();
+        private List<MethodDefinitionModel> _methods = new(0);
         private MethodModel _currentModel = GetNullMethod();
-        private List<BuilderActionModel> _actions = new();
-        private List<PersonaModel> _personas = new();
+        private List<BuilderActionModel> _actions = new(0);
+        private List<PersonaModel> _personas = new(0);
         private readonly List<PersonaModel> _history = new();
         private bool _loading = true;
-        private List<WebApiEndpoint> _webApiEndpoints = new();
+        private readonly List<DockerEndpoint> _endpoints = new();
 
         [Inject]
         public IJSRuntime? JavaScriptExecutor { get; set; }
@@ -35,11 +36,15 @@ namespace Star.CrossDomainTest.WebApp.Pages
             if (firstRender)
             {
                 await Task.Run(EnvironmentLoader.Load);
-                var environment = EnvironmentLoader.GetEnvironment();
-                _webApiEndpoints = environment.GetWebApiEndpoints().ToList();
+                IContainerEnvironment environment = EnvironmentLoader.GetEnvironment();
+                IOrderedEnumerable<DockerEndpoint> endpoints = environment
+                    .GetWebApiEndpoints()
+                    .OrderBy(x => !x.IsWebApp)
+                    .ThenBy(x => x.Endpoint);
+
+                _endpoints.AddRange(endpoints);
 
                 _loading = false;
-
                 StateHasChanged();
             }
         }

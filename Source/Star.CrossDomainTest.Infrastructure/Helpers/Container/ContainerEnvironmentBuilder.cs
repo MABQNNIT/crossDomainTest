@@ -7,6 +7,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyncDisposable
 {
+    public const string InitContainer = "init-container";
     private bool _disposed;
     private IContainer? _initContainer;
     private readonly INetwork _network;
@@ -83,7 +84,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         _initContainer = new ContainerBuilder()
             .WithImage("starplatform.azurecr.io/initcontainer:temp3")
-            .WithName(GetName("init-container"))
+            .WithName(GetName(InitContainer))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
@@ -507,7 +508,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             StagingDatabase = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/staging_dwh-db:{_containerEnvironment.EksterneData.ImageVersion}", databaseName, "Staging_DWH.mdf", "Staging_DWH_log.ldf", credentialSet);
+        //TODO: fix image version
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/staging_dwh-db:latest-stable", databaseName, "Staging_DWH.mdf", "Staging_DWH_log.ldf", credentialSet);
 
         _dataFilesList.Add(databaseFiles);
         return this;
@@ -1248,6 +1250,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var container = new WebAppBuilder()
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.JobSearch.WebApi)
+            .DependsOnExpression(() => _containerEnvironment.EksternKommunikation.WebApi)
             .DependsOnExpression(() => _containerEnvironment.Ydelsesudstilling.WebApi)
             //.DependsOnExpression(() => Taxonomy.WebApi) //TODO: wait for this to be included correctly in crossdomaintest (NOT "Legacy")
             .DependsOnExpression(() => _containerEnvironment.Kontaktforloeb.WebApi)
@@ -1274,6 +1277,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("AppSettings__Ydelsesudstilling.BaseUrl", "https://" + GetName("ydelsesudstilling-webapi"))
             .WithEnvironment("AppSettings__Taxonomy.BaseUrl", "http://" + _containerEnvironment.Legacy!.ToDockerHttpEndpoint(includeProtocol: false))
             .WithEnvironment("AppSettings__Kontaktforloeb.BaseUrl", "https://" + GetName("kontaktforloeb-webapi"))
+            .WithEnvironment("AppSettings__Eksternkommunikation.BaseUrl", "https://" + GetName("eksternkommunikation-webapi"))
             .WithEnvironment("AppSettings__Borgerkommunikation.BaseUrl", "https://" + GetName("borgerkommunikation-webapi"))
             .WithEnvironment("AppSettings__Virksomhedsindsats.BaseUrl", "https://" + GetName("virksomhedsindsats-webapi"))
             .WithEnvironment("AppSettings__VisiteringOgStatus.BaseUrl", "https://" + GetName("visiteringogstatus-webapi"))

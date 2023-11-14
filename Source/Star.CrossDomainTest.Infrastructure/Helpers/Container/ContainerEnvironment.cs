@@ -4,6 +4,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 internal class ContainerEnvironment : IContainerEnvironment
 {
+    private const string ImageVersion = "latest-stable-2024-1";
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; internal set; }
     public IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; } = new List<DockerMockedServer<WebHookMockServerEndpoint>>();
     public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; internal set; }
@@ -11,19 +12,19 @@ internal class ContainerEnvironment : IContainerEnvironment
     public DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; internal set; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; internal set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; internal set; }
-    public JobSearchEnvironment JobSearch { get; internal set; } = new("latest-stable", null, null, null, null, null, null);
-    public EksterneDataEnvironment EksterneData { get; internal set; } = new("latest-stable", null, null, null, null);
-    public EksternKommunikationEnvironment EksternKommunikation { get; internal set; } = new("latest-stable", null, null, null, null, null, null, null, null);
-    public BorgerkommunikationEnvironment Borgerkommunikation { get; internal set; } = new("latest-stable", null, null, null, null, null);
-    public VisiteringOgStatusEnvironment VisiteringOgStatus { get; internal set; } = new("latest-stable", null, null, null, null, null);
-    public KontaktforloebEnvironment Kontaktforloeb { get; internal set; } = new("latest-stable", null, null, null, null, null);
-    public BorgerindsatsEnvironment Borgerindsats { get; internal set; } = new("latest-stable", null, null, null, null, null, null);
-    public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; internal set; } = new("latest-stable", null, null, null, null, null, null);
-    public MatchEnvironment Match { get; internal set; } = new("latest-stable", null, null);
+    public JobSearchEnvironment JobSearch { get; internal set; } = new(ImageVersion, null, null, null, null, null, null);
+    public EksterneDataEnvironment EksterneData { get; internal set; } = new(ImageVersion, null, null, null, null);
+    public EksternKommunikationEnvironment EksternKommunikation { get; internal set; } = new(ImageVersion, null, null, null, null, null, null, null, null);
+    public BorgerkommunikationEnvironment Borgerkommunikation { get; internal set; } = new(ImageVersion, null, null, null, null, null);
+    public VisiteringOgStatusEnvironment VisiteringOgStatus { get; internal set; } = new(ImageVersion, null, null, null, null, null);
+    public KontaktforloebEnvironment Kontaktforloeb { get; internal set; } = new(ImageVersion, null, null, null, null, null);
+    public BorgerindsatsEnvironment Borgerindsats { get; internal set; } = new(ImageVersion, null, null, null, null, null, null);
+    public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; internal set; } = new(ImageVersion, null, null, null, null, null, null);
+    public MatchEnvironment Match { get; internal set; } = new(ImageVersion, null, null);
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new("latest-stable", null, null, null, null, null, null);
     public WebAppContainer? Lss { get; internal set; }
     public JobnetEnvironment JobnetApp { get; internal set; } = new("latest-stable-2024.2", null, null, null);
-    public TaxonomyEnvironment Taxonomy { get; internal set; } = new("212", null, null);
+    public TaxonomyEnvironment Taxonomy { get; internal set; } = new("latest-stable", null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; internal set; } = new("latest-stable-2023.4", null, null);
     public IdentityServerEnvironment IdentityServer { get; internal set; } = new("latest-stable-2023.4", null, null);
     public DatabaseServer DatabaseServer { get; internal set; }

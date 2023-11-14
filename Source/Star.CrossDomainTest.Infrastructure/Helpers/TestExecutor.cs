@@ -140,10 +140,10 @@ public class TestExecutor : IAsyncDisposable
 
         services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
         services.AddTransient<ISecurityContextProvider, SecurityContextProvider>();
-        if (environment.RabbitMqContainer is not null)
+        if (environment.EventBroker.RabbitMq is not null)
         {
             //add event publishing dependencies
-            var config = Container.Extensions.GetRabbitMqConfiguration($"localhost", environment.RabbitMqContainer.GetMappedPublicPort(5672));
+            var config = Container.Extensions.GetRabbitMqConfiguration($"localhost", environment.EventBroker.RabbitMq.GetMappedPublicPort(5672));
             services.AddScoped<IIdentificationProvider, IdentificationProvider>();
             services.AddScoped<ICertificateSerialNumberResolver, CertificateSerialNumberResolver>();
             services.AddScoped<ICorrelationIdProvider, CorrelationIdProvider>();
@@ -268,19 +268,19 @@ public class TestExecutor : IAsyncDisposable
 
     public async Task<LssTestContext> CreateLssContext()
     {
-        if (Environment.Lss is null)
+        if (Environment.Lss.WebApp is null)
         {
             throw new InvalidOperationException($"{nameof(Environment.Lss)} is not added to {nameof(ContainerEnvironmentBuilder)}");
         }
 
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
-        return new(new(this, page, new Uri(Environment.Lss.ToDockerExternalHttpsEndpoint())));
+        return new(new(this, page, new Uri(Environment.Lss.WebApp!.ToDockerExternalHttpsEndpoint())));
     }
 
     public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext()
     {
-        if (Environment.TaxonomyAdmin?.WebApp is null)
+        if (Environment.TaxonomyAdmin.WebApp is null)
         {
             throw new InvalidOperationException($"{nameof(Environment.TaxonomyAdmin)} is not added to {nameof(ContainerEnvironmentBuilder)}");
         }

@@ -9,5 +9,5 @@ public class TaxonomyEndpointProvider : ITaxonomyEndpointProvider
     {
         _environment = environment;
     }
-    public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.GetMappedPublicPort(443)}/api/taxonomy/";
+    public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/taxonomy/";
 }

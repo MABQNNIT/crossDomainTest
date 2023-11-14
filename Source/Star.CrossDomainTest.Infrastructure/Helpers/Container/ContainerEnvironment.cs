@@ -21,16 +21,16 @@ internal class ContainerEnvironment : IContainerEnvironment
     public BorgerindsatsEnvironment Borgerindsats { get; internal set; } = new(ImageVersion, null, null, null, null, null, null);
     public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; internal set; } = new(ImageVersion, null, null, null, null, null, null);
     public MatchEnvironment Match { get; internal set; } = new(ImageVersion, null, null);
-    public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new("latest-stable", null, null, null, null, null, null);
-    public WebAppContainer? Lss { get; internal set; }
+    public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new(ImageVersion, null, null, null, null, null, null);
+    public LssEnvironment Lss { get; internal set; } = new(ImageVersion, null);
     public JobnetEnvironment JobnetApp { get; internal set; } = new("latest-stable-2024.2", null, null, null);
     public TaxonomyEnvironment Taxonomy { get; internal set; } = new("latest-stable", null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; internal set; } = new("latest-stable-2023.4", null, null);
     public IdentityServerEnvironment IdentityServer { get; internal set; } = new("latest-stable-2023.4", null, null);
     public DatabaseServer DatabaseServer { get; internal set; }
     public AuthAccessEnvironment AuthAccess { get; internal set; } = new("latest-stable-2023.4", null, null);
-    public WebApiContainer? ApiGateway { get; internal set; }
-    public IContainer? RabbitMqContainer { get; internal set; }
+    public ApiGatewayEnvironment ApiGateway { get; internal set; } = new(ImageVersion, null);
+    public EventBrokerEnvironment EventBroker { get; internal set; } = new(ImageVersion, null);
     public DatabaseContext? ProfileDataDb { get; internal set; }
     public DatabaseContext? BrokerServicesDb { get; internal set; }
 

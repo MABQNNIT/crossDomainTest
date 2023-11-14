@@ -16,9 +16,9 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                     yield return CreateEndpoint(api, isWebApp: false);
                 }
             }
-            if (environment.Lss is not null)
+            if (environment.Lss.WebApp is not null)
             {
-                yield return CreateEndpoint(environment.Lss, isWebApp: true);
+                yield return CreateEndpoint(environment.Lss.WebApp, isWebApp: true);
             }
         }
 

@@ -718,7 +718,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/taxonomy-db-thin:81", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/taxonomy-db-thin:{_containerEnvironment.Taxonomy.ImageVersion}", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }

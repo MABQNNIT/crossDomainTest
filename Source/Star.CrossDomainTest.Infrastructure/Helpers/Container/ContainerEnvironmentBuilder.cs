@@ -974,6 +974,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #endregion
 
     #region IdentityServer
+
+    
+
     public IContainerEnvironmentBuilder WithIdentityServerDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
@@ -1053,6 +1056,40 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             WebApi = container
         };
         return this;
+    }
+    #endregion
+
+    #region StarLoginCertificateOIDC
+    public IContainerEnvironmentBuilder WithStarLoginCertificateOidc()
+    {
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
+
+        var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
+            .WithImage($"starplatform.azurecr.io/starlogin-certificate-oidc:{_containerEnvironment.StarLoginCertifcateOidc.ImageVersion}")
+            .WithName(_containerEnvironment.StarLoginCertifcateOidc.BaseName())
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .WithLabel("traefik.enable", "true")
+            .WithLabel("traefik.http.routers.certificatelogin.entrypoints", "websecure")
+            .WithLabel("traefik.http.routers.certificatelogin.rule", "Host(`certificatelogin.star.localhost`)")
+            .WithLabel("traefik.http.routers.certificatelogin.tls.options", "require-mtls@file")
+            .WithLabel("traefik.http.routers.certificatelogin.middlewares", "certificatelogin")
+            .WithLabel("traefik.http.middlewares.certificatelogin.passtlsclientcert.pem", "true")
+            .WithLabel("traefik.http.services.certificatelogin.loadbalancer.server.port", "443")
+            .WithLabel("traefik.http.services.certificatelogin.loadbalancer.server.scheme", "https")
+            .Build();
+
+
+        _containers.Add(container);
+        _containerEnvironment.StarLoginCertifcateOidc = _containerEnvironment.StarLoginCertifcateOidc with
+        {
+            WebApi = container
+        };
+
+        return this;
+
     }
     #endregion
 

@@ -5,14 +5,17 @@
 	</PropertyGroup>
 	<ItemGroup>
 		<None Remove="jobnet-ui-secrets.json" />
-		<None Remove="Modernisering funktionscertifikat.pfx" />
+		<None Remove="MOD-TvaergaaendeTest-AKasse.pfx" />
+		<None Remove="MOD-TvaergaaendeTest-Jobcenter.pfx" />
+		<None Remove="MOD-TvaergaaendeTest-STAR.pfx" />
 	</ItemGroup>
 	<ItemGroup>
 		<EmbeddedResource Include="jobnet-ui-secrets.json" />
 		<EmbeddedResource Include="Landsupport - Tx og PP.pfx" />
 		<EmbeddedResource Include="local.pfx" />
-		<EmbeddedResource Include="Modernisering funktionscertifikat.pfx" />
-	</ItemGroup>
+		<EmbeddedResource Include="MOD-TvaergaaendeTest-AKasse.pfx" />
+		<EmbeddedResource Include="MOD-TvaergaaendeTest-Jobcenter.pfx" />
+		<EmbeddedResource Include="MOD-TvaergaaendeTest-STAR.pfx" />	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Playwright.NUnit" Version="1.39.0" />
 		<PackageReference Include="Microsoft.Extensions.Http" Version="7.0.0" />

@@ -6,7 +6,9 @@ internal static class Extensions
 {
     internal static byte[] GetJobnetUiSecrets() => GetResource("Star.CrossDomainTest.Infrastructure.jobnet-ui-secrets.json");
     internal static byte[] GetLocalCertificate() => GetResource("Star.CrossDomainTest.Infrastructure.local.pfx");
-    internal static byte[] GetClientCertificate() => GetResource("Star.CrossDomainTest.Infrastructure.Modernisering funktionscertifikat.pfx");
+    internal static byte[] GetAKasseCertificate() => GetResource("Star.CrossDomainTest.Infrastructure.MOD-TvaergaaendeTest-AKasse.pfx");
+    internal static byte[] GetJobCenterCertificate() => GetResource("Star.CrossDomainTest.Infrastructure.MOD-TvaergaaendeTest-Jobcenter.pfx");
+    internal static byte[] GetStarCertificate() => GetResource("Star.CrossDomainTest.Infrastructure.MOD-TvaergaaendeTest-STAR.pfx");
     internal static byte[] GetLSSClientCertificate() => GetResource("Star.CrossDomainTest.Infrastructure.Landsupport - Tx og PP.pfx");
 
     private static byte[] GetResource(string name)

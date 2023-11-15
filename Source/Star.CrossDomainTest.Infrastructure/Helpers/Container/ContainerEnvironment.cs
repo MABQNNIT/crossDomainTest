@@ -54,7 +54,7 @@ internal class ContainerEnvironment : IContainerEnvironment
         yield return Match;
     }
 
-    public IReadOnlyCollection<IContainer> Containers { get; internal set; } = new List<IContainer>(0);
+    public IReadOnlyCollection<IContainer> Containers { get; internal set; }
 
     private readonly string _environmentCode = GenerateRandomSeed();
     public static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);

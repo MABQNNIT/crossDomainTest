@@ -9,5 +9,5 @@ public class LssEndpointProvider : ILssEndpointProvider
         _environment = environment;
     }
 
-    public string GetEndpoint() => $"https://localhost:{_environment!.Lss!.GetMappedPublicPort(443)}";
+    public string GetEndpoint() => $"https://localhost:{_environment!.Lss.WebApp!.GetMappedPublicPort(443)}";
 }

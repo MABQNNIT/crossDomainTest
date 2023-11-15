@@ -16,10 +16,11 @@ public class JobnetTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            //JobnetTestContext context = await executor.CreateJobnetContext();
-            //HomePage homePage = await context.GotoHomePage();
+            JobnetTestContext context = await executor.CreateJobnetContext();
+            HomePage homePage = await context.GotoHomePage();
             //await homePage.AcceptCookies();
             //FindJobPage findJobPage = await homePage.FindYourNewJobSearch("elektriker");
+            //Assert.IsNotNull(findJobPage);
         }
     }
 }

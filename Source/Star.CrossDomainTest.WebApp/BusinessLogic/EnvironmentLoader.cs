@@ -46,6 +46,7 @@ public static class EnvironmentLoader
             .WithJobSearchDb().WithJobSearchWebApi()
             .WithBorgerkommunikationDb().WithBorgerkommunikationWebApi()
             .WithEksternkommunikationDb().WithEksternkommunikationWebApi()
+            .WithEksterneDataDb().WithEksterneDataWebApi()
             .WithKontaktforloebDb().WithKontaktforloebWebApi()
             .WithBorgerindsatsDb().WithBorgerindsatsWebApi()
             .WithVirksomhedsIndsatsDb().WithVirksomhedsIndsatsWebApi()

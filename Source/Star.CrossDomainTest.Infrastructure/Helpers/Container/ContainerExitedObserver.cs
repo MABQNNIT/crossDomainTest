@@ -25,7 +25,9 @@ internal class ContainerExitedObserver : IDisposable
             while (_isRunning)
             {
                 IContainer? exitedContainer = containers.FirstOrDefault(x => x.State == TestcontainersStates.Exited);
-                if (exitedContainer is not null)
+
+                //only the init container is allowed to exit before time (consider if other are also allowed)
+                if (exitedContainer is not null && !exitedContainer.Name.Contains(ContainerEnvironmentBuilder.InitContainer)) 
                 {
                     ContainerExitedErrorMessage = "Container has exited unexpectedly: " + exitedContainer.Name;
                     await Console.Error.WriteLineAsync(ContainerExitedErrorMessage);

@@ -23,10 +23,10 @@ public interface IContainerEnvironment
     VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; }
     MatchEnvironment Match { get; }
     YdelsesudstillingEnvironment Ydelsesudstilling { get; }
-    WebAppContainer? Lss { get; }
+    LssEnvironment Lss { get; }
     JobnetEnvironment? JobnetApp { get; }
-    WebApiContainer? ApiGateway { get; }
-    IContainer? RabbitMqContainer { get; }
+    ApiGatewayEnvironment ApiGateway { get; }
+    EventBrokerEnvironment EventBroker { get; }
     DatabaseContext? ProfileDataDb { get; }
     DatabaseContext? BrokerServicesDb { get; }
     AuthAccessEnvironment AuthAccess { get; }

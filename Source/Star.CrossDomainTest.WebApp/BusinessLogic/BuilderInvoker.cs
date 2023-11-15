@@ -15,7 +15,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
 
         private async Task<TestPerson> InvokeBuilder(IEnumerable<MethodCall> methodCalls, IContainerEnvironment environment)
         {
-            TestPersonBuilder builder = TestPersonBuilder.Create();
+            TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
             foreach (MethodCall methodCall in methodCalls)
             {
                 MethodInfo method = builder.GetType().GetMethods().Single(x => x.ToString()!.Hash() == methodCall.MethodId);

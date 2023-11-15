@@ -73,17 +73,17 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials);
         _containerEnvironment.ProfileDataDb = new DatabaseContext(_containerEnvironment.DatabaseServer, "ProfileData", credentialSet);
         _containerEnvironment.BrokerServicesDb = new DatabaseContext(_containerEnvironment.DatabaseServer, "BrokerServices", credentialSet);
-        DatabaseFiles databaseFiles1 = new DatabaseFiles($"starplatform.azurecr.io/profiledata-db:latest-stable", "BrokerServices", "BrokerServices.mdf", "BrokerServices_log.ldf", credentialSet);
-        DatabaseFiles databaseFiles2 = new DatabaseFiles($"starplatform.azurecr.io/profiledata-db:latest-stable", "ProfileData", "ProfileData.mdf", "ProfileData_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles1 = new DatabaseFiles($"starplatform.azurecr.io/profiledata-db:{ContainerEnvironment.ImageVersionGithub}", "BrokerServices", "BrokerServices.mdf", "BrokerServices_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles2 = new DatabaseFiles($"starplatform.azurecr.io/profiledata-db:{ContainerEnvironment.ImageVersionGithub}", "ProfileData", "ProfileData.mdf", "ProfileData_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles1);
-        _dataFilesList.Add(databaseFiles2); //{ContainerEnvironment.ImageVersion}
+        _dataFilesList.Add(databaseFiles2);
         return this;                          
     }
 
     private void AddInitContainer()
     {
         _initContainer = new ContainerBuilder()
-            .WithImage("starplatform.azurecr.io/initcontainer:temp5")
+            .WithImage("starplatform.azurecr.io/initcontainer:temp3")
             .WithName(GetName(InitContainer))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)

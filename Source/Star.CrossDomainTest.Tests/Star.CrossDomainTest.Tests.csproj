@@ -20,6 +20,12 @@
     <ProjectReference Include="..\Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <None Update="Mappings\Dfdg\Simple1\BatchLogService_2_ReportBatchJobStatus.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Mappings\Dfdg\Simple1\BatchLogService_2_ReportBatchJobStartup.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Mappings\Dfdg\Simple1\CodeListService_5_ActivityStatusTypeIdentifierCodeList.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

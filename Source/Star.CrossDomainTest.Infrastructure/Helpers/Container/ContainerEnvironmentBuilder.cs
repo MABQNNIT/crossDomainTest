@@ -1,6 +1,7 @@
 ﻿using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
+using System.Security.Cryptography.X509Certificates;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
@@ -314,6 +315,38 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         ));
         return WithEventReceiver(args);
     }
+
+    public IContainerEnvironmentBuilder WithJobSearchBatchJobRunner()
+    {
+        BuildBatchJobContainerDelegate func = (batchJobName, correlationId) =>
+        new ContainerBuilder()
+            .DependsOnExpression(() => _containerEnvironment.JobSearch.Database)
+            .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
+            .WithImage($"starplatform.azurecr.io/jobsearch-batchjobrunner:{_containerEnvironment.EksterneData.ImageVersion}")
+            //.WithImage($"jobsearch-batchjobrunner:latest")
+            .WithName(GetName($"jobsearch-batchjobs-{batchJobName.ToLower()}"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetName)
+            .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", _containerEnvironment.JobSearch.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("CorrelationId", correlationId.ToString())
+            .WithEntrypoint("dotnet", "Star.JobSearch.Cv.BatchJobRunner.dll", "/name", batchJobName)
+            .WithEnvironment("BatchLogServiceGateway__CertificateFileName", "/https/clientcert.pfx")
+            .WithEnvironment("BatchLogServiceGateway__CertificatePassword", Constants.ModerniseringFunktionscertifikatCertInfo.Password)
+            .WithResourceMapping(GetClientCertificate(), "/https/clientcert.pfx")
+            .WithEnvironment("BatchLogServiceGateway__EndpointAddress", _containerEnvironment.Dfdg?.ToDockerHttpsEndpoint() + "/BatchLogWCFtService/2/BatchLogService.svc")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .Build();
+
+        _containerEnvironment.JobSearch = _containerEnvironment.JobSearch with
+        {
+            BatchJobRunner = func
+        };
+
+        return this;
+    }
+
     #endregion
 
     #region EksternKommunikation
@@ -1439,6 +1472,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             throw new FileNotFoundException("Cannot find any response files");
         }
 
+        byte[] keyStore = BuildKeyStore(GetLocalCertificate(), Constants.LocalPfxPassword, "password");
+
         //https://hub.docker.com/r/wiremock/wiremock
         var container = new ContainerBuilder()
             .WithNetwork(_network)
@@ -1452,10 +1487,23 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithExposedPort(8443)
             .WithPortBinding(component.ExternalHttpsPort, Constants.WireMockDefaultHttpsPort)
             .WithCommand("--https-port", Constants.WireMockDefaultHttpsPort.ToString())
-            //.WithCommand("--verbose")
+            .WithCommand("--verbose")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
+            .WithResourceMapping(keyStore, "/home/wiremock/keystore.jks")
+            .WithCommand("--https-keystore", "/home/wiremock/keystore.jks")
+            .WithCommand("--keystore-password", "password")
             .Build();
         _containers.Add(container);
         return this;
+    }
+
+    private static byte[] BuildKeyStore(byte[] certificateBytes, string certificatePassword, string keyStorePassword)
+    {
+        X509Certificate2Collection certs = new X509Certificate2Collection
+        {
+            new X509Certificate2(certificateBytes, certificatePassword, X509KeyStorageFlags.Exportable)
+        };
+        return certs.Export(X509ContentType.Pkcs12, keyStorePassword)!;
     }
 
     private void EnsureOnlyOneInstance<TEndpoint>(Func<IContainerEnvironment, DockerMockedServer<TEndpoint>?> selector)

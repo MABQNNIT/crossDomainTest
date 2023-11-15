@@ -48,7 +48,7 @@ public abstract class BatchJobBase : IBatchJob
         if (returnCode != ReturnCode.Success)
         {
             throw new BatchJobFailedException(result.Stdout);
-        }
+        }   
 
         return returnCode;
     }

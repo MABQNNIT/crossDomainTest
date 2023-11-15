@@ -4,7 +4,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 internal class ContainerEnvironment : IContainerEnvironment
 {
-    private const string ImageVersion = "latest-stable-2024-1";
+    internal const string ImageVersion = "latest-stable-2024-1";
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; internal set; }
     public IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; } = new List<DockerMockedServer<WebHookMockServerEndpoint>>();
     public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; internal set; }

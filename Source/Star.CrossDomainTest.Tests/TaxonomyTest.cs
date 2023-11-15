@@ -6,6 +6,7 @@ using FluentAssertions;
 using Microsoft.Extensions.Logging;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;
 using FluentAssertions.Execution;
+using Star.AuthAccessEngine.CodeLists;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -30,24 +31,59 @@ public class TaxonomyTest
     }
 
     [Test]
-    public async Task TaxonomyJobCenterGetOccupations()
+    public async Task Taxonomy_OccupationsAsJobcenter_ShouldAllowReadNotWrite()
     {
-        //string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
-        var subjectSerialNumber = Guid.NewGuid().ToString();
+        var subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
 
         IContainerEnvironmentBuilder environmentBuilder = CreateTaxonomyEnvironment();
-        TestPersonBuilder builder = TestPersonBuilder.Create()
-            .InAuthAccessEngine(x => x.CreateSystem2SystemIdentity(subjectSerialNumber)
-                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterFrederiksberg(),
-                    AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte(),
-                    AuthAccessHelper.GetOrganisationCodeForJobcenterBallerup()));
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        TestPersonBuilder testPerson = TestPersonBuilder.Create()
+            .InAuthAccessEngine(x => x.CreateSystem2SystemIdentity(subjectSerialNumber)
+                .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Taxonomy))
+                    .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte()));
+
+        await using (TestExecutor executor = await TestExecutor.Create(testPerson, environmentBuilder))
         {
-            await CreateIdentity(executor.Environment, organisationId: 261 /*jobcenter gentofte*/);
-            var handle = await executor.InTaxonomy().AsJobCenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte()).Call(x => x.EscoStar.V2.GetOccupations());
-            Assert.NotNull(handle);
-            //Assert.Contains("some occupation", handle.ReturnValue.Occupations.ToArray()); //Some relevant assertion that we have data
+            await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V1.CreateOccupation());
+
+            var gentofte = AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte();
+
+            var exception = Assert.ThrowsAsync<ServiceCallFailedException>(async () => await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V1.CreateOccupation()));
+            Assert.NotNull(exception);
+            Assert.AreEqual(4575, exception?.ErrorCode);
+
+            var getRequest = await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V2.GetOccupations());
+
+            // TODO: Assert occupation
+            Assert.NotNull(getRequest);
+        }
+    }
+
+    [Test]
+    public async Task Taxonomy_OccupationsAsUnknownOrganisation_ShouldNotAllowAccess()
+    {
+        var subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
+
+        IContainerEnvironmentBuilder environmentBuilder = CreateTaxonomyEnvironment();
+
+        TestPersonBuilder testPerson = TestPersonBuilder.Create()
+            .InAuthAccessEngine(x => x.CreateSystem2SystemIdentity(subjectSerialNumber)
+                .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Taxonomy))
+                    .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte()));
+
+        await using (TestExecutor executor = await TestExecutor.Create(testPerson, environmentBuilder))
+        {
+            await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V1.CreateOccupation());
+
+            var unknownCaller = "12345"; // Organisation code that does not exist
+
+            var exceptionWrite = Assert.ThrowsAsync<ServiceCallFailedException>(async () => await executor.InTaxonomy().AsJobCenter(unknownCaller).Call(x => x.EscoStar.V1.CreateOccupation()));
+            Assert.NotNull(exceptionWrite);
+            Assert.AreEqual(4575, exceptionWrite?.ErrorCode);
+
+            var exceptionRead = Assert.ThrowsAsync<ServiceCallFailedException>(async () => await executor.InTaxonomy().AsJobCenter(unknownCaller).Call(x => x.EscoStar.V2.GetOccupations()));
+            Assert.NotNull(exceptionRead);
+            Assert.AreEqual(4575, exceptionRead?.ErrorCode);
         }
     }
 
@@ -113,7 +149,7 @@ public class TaxonomyTest
             var requestLog = authAccessLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
             requestLog.Should().NotBeNull();
             requestLog.Url.Path.Should().Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
-            
+
             var responseLog = authAccessLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog");
             responseLog.Should().NotBeNull();
             responseLog.Url.Path.Should().Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
@@ -143,16 +179,16 @@ public class TaxonomyTest
                 // TODO: JDA: fjern try/catch, når taxo virker igen.
                 Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
             }
-            
+
             var idsLogs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information)).ToList();
             idsLogs.Should().NotBeNull();
 
             var requestLog = idsLogs.FirstOrDefault(req => req.Http?.RequestMethod == "GET"
                                                            && req.Url?.Path == "/.well-known/openid-configuration");
-            
+
             requestLog.Should().NotBeNull();
-            
-            var responseLog = idsLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog" 
+
+            var responseLog = idsLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog"
                                                              && req.Log.Logger == "Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware"
                                                              && req.Http.RequestId == requestLog!.Http.RequestId);
             responseLog.Should().NotBeNull();
@@ -294,9 +330,9 @@ public class TaxonomyTest
             .WithJobSearchDb()
             .WithJobSearchWebApi();
     }
-    
+
     private static string ToIndenIdentityServertedJSon<TEntity>(TEntity infoLogs)
     {
         return JsonSerializer.Serialize(infoLogs, new JsonSerializerOptions { WriteIndented = true });
     }
-    }
+}

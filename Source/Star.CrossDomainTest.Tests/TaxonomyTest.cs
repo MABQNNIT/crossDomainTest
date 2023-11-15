@@ -25,7 +25,7 @@ public class TaxonomyTest
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             await CreateIdentity(executor.Environment);
-            var context = await executor.CreateTaxonomyAdminContext();
+            var x ="breakpoint mig";
         }
     }
 

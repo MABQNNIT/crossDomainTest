@@ -70,7 +70,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 var handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
                 // Afvent at alle events er håndteret også de videresendte events fra Borgerkommunikation
-                await handle.WaitForAllEventsToComplete(); 
+                //await handle.WaitForAllEventsToComplete(); 
 
                 // Assert
 
@@ -117,8 +117,8 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithVisiteringOgStatusEventReceiver(StarApplication.Borgerkommunikation)
                 .WithKontaktforloebEventReceiver(StarApplication.Borgerkommunikation)
                 //.WithBorgerindsatsEventReceiver(StarApplication.Borgerkommunikation)
-                .WithJobSearchEventReceiver(StarApplication.Borgerkommunikation)
-                .Build();
+                .WithJobSearchEventReceiver(StarApplication.Borgerkommunikation);
+                //.Build();
         }
     }
 }

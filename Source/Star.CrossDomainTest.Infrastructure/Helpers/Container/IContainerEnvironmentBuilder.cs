@@ -41,7 +41,7 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithIdentityServer();
     IContainerEnvironmentBuilder WithStarLoginCertificateOidc();
     IContainerEnvironmentBuilder WithStarLoginUI();
-    IContainerEnvironmentBuilder WithStarLoginCertificateOidcDatabase();
+    IContainerEnvironmentBuilder WithStarLoginCertificateOidcDb();
     IContainerEnvironmentBuilder WithIdentityServerDb();
     IContainerEnvironmentBuilder WithAuthAccessDb();
     IContainerEnvironmentBuilder WithAuthAccess();

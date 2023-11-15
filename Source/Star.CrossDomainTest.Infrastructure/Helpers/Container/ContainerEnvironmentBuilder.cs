@@ -1095,7 +1095,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     }
 
 
-    public IContainerEnvironmentBuilder WithStarLoginCertificateOidcDatabase()
+    public IContainerEnvironmentBuilder WithStarLoginCertificateOidcDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 

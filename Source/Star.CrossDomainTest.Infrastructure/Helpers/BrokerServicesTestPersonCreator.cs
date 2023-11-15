@@ -6,7 +6,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers;
 internal class BrokerServicesTestPersonCreator : IBrokerServicesTestPersonCreator
 {
     private readonly string _connectionString;
-    private readonly List<Func<DbHelper, IBuilderInput, Task>> _actions = new List<Func<DbHelper, IBuilderInput, Task>>();
+    private readonly List<Func<DbHelper, IBuilderInput, Task>> _actions = new();
 
     public BrokerServicesTestPersonCreator(string connectionString)
     {

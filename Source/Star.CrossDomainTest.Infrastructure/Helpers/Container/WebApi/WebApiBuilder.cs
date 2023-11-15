@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
+﻿using DotNet.Testcontainers.Images;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 
 public sealed class WebApiBuilder : ContainerBuilder<WebApiBuilder, WebApiContainer, WebApiConfiguration>
 {
@@ -34,6 +36,7 @@ public sealed class WebApiBuilder : ContainerBuilder<WebApiBuilder, WebApiContai
             //.WithEnvironment("Logging__LogLevel__Microsoft.EntityFrameworkCore.Database.Command", "Debug") //ensure that sql if only logged on debug level
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithExposedPort(443)
+            .WithImagePullPolicy(imagePullPolicy: PullPolicy.Always)
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()));
     }
 

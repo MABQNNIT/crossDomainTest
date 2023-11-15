@@ -12,12 +12,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         {
             IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
 
-            TestPersonBuilder builder = TestPersonBuilder.Create()
-                .WithJobCenter()
-                .WithPersonName()
-                .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
-                .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
-                .WithDefaultCv();
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager().WithDefaultCv();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {

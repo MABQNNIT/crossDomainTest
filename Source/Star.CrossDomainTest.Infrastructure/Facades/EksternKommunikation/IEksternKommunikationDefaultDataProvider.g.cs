@@ -6,8 +6,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
     public interface IEksternKommunikationDefaultDataProvider
     {
-        AbonnementV1Facade.CreateAbonnementRequestDtoWrapper GetDefaultDataForCreateAbonnementInAbonnementV1Facade();
         AbonnementV1Facade.CreateAbonnerendeSystemRequestDtoWrapper GetDefaultDataForCreateAbonnerendeSystemInAbonnementV1Facade();
+        AbonnementV1Facade.SyncAbonnementRequestDtoWrapper GetDefaultDataForSyncAbonnementerInAbonnementV1Facade();
         AbonnementV1Facade.UpdateAbonnerendeSystemRequestDtoWrapper GetDefaultDataForUpdateAbonnerendeSystemInAbonnementV1Facade();
         BeskedV1Facade.GenafsendWebservicebeskederRequestDtoWrapper GetDefaultDataForGenafsendWebservicebeskederInBeskedV1Facade();
         BeskedtypeV1Facade.CreateDistributionsstrategiRequestDtoWrapper GetDefaultDataForCreateDistributionsstrategiInBeskedtypeV1Facade();

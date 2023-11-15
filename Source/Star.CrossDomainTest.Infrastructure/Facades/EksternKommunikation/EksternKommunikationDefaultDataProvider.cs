@@ -2,7 +2,7 @@
 {
     internal class EksternKommunikationDefaultDataProvider : IEksternKommunikationDefaultDataProvider
     {
-        public AbonnementV1Facade.CreateAbonnementRequestDtoWrapper GetDefaultDataForCreateAbonnementInAbonnementV1Facade()
+        public AbonnementV1Facade.SyncAbonnementRequestDtoWrapper GetDefaultDataForSyncAbonnementerInAbonnementV1Facade()
         {
             throw new NotImplementedException();
         }

@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApp;
+﻿using DotNet.Testcontainers.Images;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApp;
 
 public sealed class WebAppBuilder : ContainerBuilder<WebAppBuilder, WebAppContainer, WebAppConfiguration>
 {
@@ -32,9 +34,9 @@ public sealed class WebAppBuilder : ContainerBuilder<WebAppBuilder, WebAppContai
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", Constants.LocalPfxPassword)
             .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
+            .WithImagePullPolicy(imagePullPolicy: PullPolicy.Always)
             .WithExposedPort(443)
-            //.WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy())) //TODO: this ought to be in place, but causes timeout exception when starting LSS in webapp.
-            ;
+            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()));
     }
 
     protected override WebAppBuilder Clone(IResourceConfiguration<CreateContainerParameters> resourceConfiguration)

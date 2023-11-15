@@ -14,6 +14,7 @@ using Star.VisiteringOgStatus.CodeLists;
 using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.Ydelsesudstilling.CrossDomainTest;
 using System.ComponentModel;
+using System.Security;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -258,7 +259,7 @@ public class TestPersonBuilder
     public TestPersonBuilder WithContactGroup(ContactGroupTypeCodeList contactGroup, DateTime startDate, DateTime? endDate)
     {
         _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithContactGroup((JobSearch.Cv.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate));
-        _eksternKommunikationTestPersonCreatorActions.Add(creator => creator?.WithContactGroup((EksternKommunikation.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate));
+        _eksternKommunikationTestPersonCreatorActions.Add(creator => creator?.WithContactGroup(contactGroup, startDate, endDate));
         _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithContactGroup((Borgerkommunikation.DomainModel.CodeLists.Static.KontaktgruppeTypeCodeList)contactGroup, startDate, endDate));
         _visiteringOgStatusTestPersonCreatorActions.Add(creator => creator?.WithContactGroup(contactGroup, startDate, endDate));
         _kontaktforloebTestPersonCreatorActions.Add(creator => creator?.WithKontaktgruppe((Kontaktforloeb.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate));
@@ -294,58 +295,54 @@ public class TestPersonBuilder
     public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment)
     {
         ICprGenerator cprGenerator = new FakeCprGenerator();
-
         string cpr = _cpr ?? cprGenerator.Generate(_minAge ?? 15, _maxAge ?? 150, _ => false);
+        ISecurityContext securityContext = GetSecurityContext();
 
-        ISecurityContext securityContext = new SecurityContextBuilder()
+        //initialize all test person creators. If eg. the ''JobSearch domain is not initialized during this test the 'IJobSearchTestPersonCreator' will be null and will ignored during data creation
+        IJobSearchTestPersonCreator? jobSearchTestPersonCreator = containerEnvironment.JobSearch.Database is null ? null : new JobSearchTestPersonCreatorFactory().Create(containerEnvironment.JobSearch.Database.GetConnectionString(true, x => x.DeployCredentials));
+        IEksternKommunikationTestPersonCreator? eksternKommunikationTestPersonCreator = containerEnvironment.EksternKommunikation.Database is null ? null : new EksternKommunikationTestPersonCreatorFactory().Create(containerEnvironment.EksternKommunikation.Database.GetConnectionString(true, x => x.DeployCredentials));
+        IEksterneDataTestPersonCreator? eksterneDataTestPersonCreator = containerEnvironment.EksterneData.Database is null ? null : new EksterneDataTestPersonCreatorFactory().Create(containerEnvironment.EksterneData.Database.GetConnectionString(true, x => x.DeployCredentials));
+        IBorgerkommunikationTestPersonCreator? borgerKommunikationTestPersonCreator = containerEnvironment.Borgerkommunikation.Database is null ? null : new BorgerkommunikationTestPersonCreatorFactory().Create(containerEnvironment.Borgerkommunikation.Database.GetConnectionString(true, x => x.DeployCredentials));
+        IVisiteringOgStatusTestPersonCreator? visiteringOgStatusTestPersonCreator = containerEnvironment.VisiteringOgStatus.Database is null ? null : new VisiteringOgStatusTestPersonCreatorFactory().Create(containerEnvironment.VisiteringOgStatus.Database.GetConnectionString(true, x => x.DeployCredentials));
+        IKontaktforloebTestPersonCreator? kontaktforloebTestPersonCreator = containerEnvironment.Kontaktforloeb?.Database is null ? null : new KontaktforloebTestPersonCreatorFactory().Create(containerEnvironment.Kontaktforloeb.Database.GetConnectionString(true, x => x.DeployCredentials));
+        IBorgerindsatsTestPersonCreator? borgerindsatsTestPersonCreator = containerEnvironment.Borgerindsats?.Database is null ? null : new BorgerindsatsTestPersonCreatorFactory().Create(containerEnvironment.Borgerindsats.Database.GetConnectionString(true, x => x.DeployCredentials));
+        IVirksomhedsIndsatsTestPersonCreator? virksomhedsIndsatsTestPersonCreator = containerEnvironment.VirksomhedsIndsats.Database is null ? null : new VirksomhedsIndsatsTestPersonCreatorFactory().Create(containerEnvironment.VirksomhedsIndsats.Database.GetConnectionString(true, x => x.DeployCredentials));
+        IMatchTestPersonCreator? matchTestPersonCreator = containerEnvironment.Match?.Database is null ? null : new MatchTestPersonCreatorFactory().Create(containerEnvironment.Match.Database.GetConnectionString(true, x => x.DeployCredentials));
+        IYdelsesudstillingTestPersonCreator? ydelsesudstillingTestPersonCreator = containerEnvironment.Ydelsesudstilling.Database is null ? null : new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironment.Ydelsesudstilling.Database.GetConnectionString(true, x => x.DeployCredentials));
+        IBrokerServicesTestPersonCreator? brokerServicesTestPersonCreator = containerEnvironment.BrokerServicesDb is null ? null : new BrokerServicesTestPersonCreator(containerEnvironment.BrokerServicesDb.GetConnectionString(true));
+
+        Task? CreateTask<T>(T? creator, List<Action<T?>> actions)
+            where T : ITestPersonCreator
+        {
+            actions.ForEach(action => action(creator));
+            return creator?.Create(new BuilderInput(cpr), securityContext);
+        }
+
+        Task?[] tasks = 
+        {
+            CreateTask(jobSearchTestPersonCreator, _jobSearchTestPersonCreatorActions),
+            CreateTask(eksternKommunikationTestPersonCreator, _eksternKommunikationTestPersonCreatorActions),
+            CreateTask(eksterneDataTestPersonCreator, _eksterneDataTestPersonCreatorActions),
+            CreateTask(borgerKommunikationTestPersonCreator, _borgerKommunikationTestPersonCreatorActions),
+            CreateTask(visiteringOgStatusTestPersonCreator, _visiteringOgStatusTestPersonCreatorActions),
+            CreateTask(kontaktforloebTestPersonCreator, _kontaktforloebTestPersonCreatorActions),
+            CreateTask(borgerindsatsTestPersonCreator, _borgerindsatsTestPersonCreatorActions),
+            CreateTask(virksomhedsIndsatsTestPersonCreator, _virksomhedsIndsatsTestPersonCreatorActions),
+            CreateTask(matchTestPersonCreator, _matchTestPersonCreatorActions),
+            CreateTask(ydelsesudstillingTestPersonCreator, _ydelsesudstillingTestPersonCreatorActions),
+            CreateTask(brokerServicesTestPersonCreator, _brokerServicesTestPersonCreatorActions)
+        };
+
+        await Task.WhenAll(tasks.Where(x => x is not null).Select(x => x!));
+        return new TestPerson(cpr, _jobCenterCode, _unemploymentFundCode);
+    }
+
+    private static ISecurityContext GetSecurityContext()
+    {
+        return new SecurityContextBuilder()
             .WithCallingAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
             .WithImpersonatedAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
             .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
             .Build();
-
-        IBuilderInput input = new BuilderInput(cpr);
-        var brokerServicesTestPersonCreator = containerEnvironment.BrokerServicesDb is null ? null : new BrokerServicesTestPersonCreator(containerEnvironment.BrokerServicesDb.GetConnectionString(true));
-        var jobSearchTestPersonCreator = containerEnvironment.JobSearch.Database is null ? null : new JobSearchTestPersonCreatorFactory().Create(containerEnvironment.JobSearch.Database.GetConnectionString(true, x => x.DeployCredentials));
-        var eksternKommunikationTestPersonCreator = containerEnvironment.EksternKommunikation.Database is null ? null : new EksternKommunikationTestPersonCreatorFactory().Create(containerEnvironment.EksternKommunikation.Database.GetConnectionString(true, x => x.DeployCredentials));
-        var eksterneDataTestPersonCreator = containerEnvironment.EksterneData.Database is null ? null : new EksterneDataTestPersonCreatorFactory().Create(containerEnvironment.EksterneData.Database.GetConnectionString(true, x => x.DeployCredentials));
-        var borgerKommunikationTestPersonCreator = containerEnvironment.Borgerkommunikation.Database is null ? null : new BorgerkommunikationTestPersonCreatorFactory().Create(containerEnvironment.Borgerkommunikation.Database.GetConnectionString(true, x => x.DeployCredentials));
-        var visiteringOgStatusTestPersonCreator = containerEnvironment.VisiteringOgStatus.Database is null ? null : new VisiteringOgStatusTestPersonCreatorFactory().Create(containerEnvironment.VisiteringOgStatus.Database.GetConnectionString(true, x => x.DeployCredentials));
-        var kontaktforloebTestPersonCreator = containerEnvironment.Kontaktforloeb?.Database is null ? null : new KontaktforloebTestPersonCreatorFactory().Create(containerEnvironment.Kontaktforloeb.Database.GetConnectionString(true, x => x.DeployCredentials));
-        var borgerindsatsTestPersonCreator = containerEnvironment.Borgerindsats?.Database is null ? null : new BorgerindsatsTestPersonCreatorFactory().Create(containerEnvironment.Borgerindsats.Database.GetConnectionString(true, x => x.DeployCredentials));
-        var virksomhedsIndsatsTestPersonCreator = containerEnvironment.VirksomhedsIndsats.Database is null ? null : new VirksomhedsIndsatsTestPersonCreatorFactory().Create(containerEnvironment.VirksomhedsIndsats.Database.GetConnectionString(true, x => x.DeployCredentials));
-        var matchTestPersonCreator = containerEnvironment.Match?.Database is null ? null : new MatchTestPersonCreatorFactory().Create(containerEnvironment.Match.Database.GetConnectionString(true, x => x.DeployCredentials));
-        var ydelsesudstillingTestPersonCreator = containerEnvironment.Ydelsesudstilling.Database is null ? null : new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironment.Ydelsesudstilling.Database.GetConnectionString(true, x => x.DeployCredentials));
-        var testIdentityCreator = containerEnvironment.AuthAccess.Database is null ? null : new TestIdentityCreatorFactory().Create(containerEnvironment.AuthAccess.Database.GetConnectionString(true, x => x.DeployCredentials));
-
-        _brokerServicesTestPersonCreatorActions.ForEach(action => action(brokerServicesTestPersonCreator));
-        _jobSearchTestPersonCreatorActions.ForEach(action => action(jobSearchTestPersonCreator));
-        _eksternKommunikationTestPersonCreatorActions.ForEach(action => action(eksternKommunikationTestPersonCreator));
-        _eksterneDataTestPersonCreatorActions.ForEach(action => action(eksterneDataTestPersonCreator));
-        _borgerKommunikationTestPersonCreatorActions.ForEach(action => action(borgerKommunikationTestPersonCreator));
-        _visiteringOgStatusTestPersonCreatorActions.ForEach(action => action(visiteringOgStatusTestPersonCreator));
-        _kontaktforloebTestPersonCreatorActions.ForEach(action => action(kontaktforloebTestPersonCreator));
-        _borgerindsatsTestPersonCreatorActions.ForEach(action => action(borgerindsatsTestPersonCreator));
-        _virksomhedsIndsatsTestPersonCreatorActions.ForEach(action => action(virksomhedsIndsatsTestPersonCreator));
-        _matchTestPersonCreatorActions.ForEach(action => action(matchTestPersonCreator));
-        _ydelsesudstillingTestPersonCreatorActions.ForEach(action => action(ydelsesudstillingTestPersonCreator));
-        _testIdentityCreatorActions.ForEach(action => action(testIdentityCreator));
-
-        Task? jobSearchTask = jobSearchTestPersonCreator?.Create(input, securityContext);
-        Task? eksternKommunikationTask = eksternKommunikationTestPersonCreator?.Create(input, securityContext);
-        Task? eksterneDataTask = eksterneDataTestPersonCreator?.Create(input, securityContext);
-        Task? borgerKommunikationTask = borgerKommunikationTestPersonCreator?.Create(input, securityContext);
-        Task? visiteringOgStatusTask = visiteringOgStatusTestPersonCreator?.Create(input, securityContext);
-        Task? kontaktforloebTask = kontaktforloebTestPersonCreator?.Create(input, securityContext);
-        Task? borgerindsatsTask = borgerindsatsTestPersonCreator?.Create(input, securityContext);
-        Task? virksomhedsIndsatsTask = virksomhedsIndsatsTestPersonCreator?.Create(input, securityContext);
-        Task? matchTask = matchTestPersonCreator?.Create(input, securityContext);
-        Task? ydelsesudstillingTask = ydelsesudstillingTestPersonCreator?.Create(input, securityContext);
-        Task? brokerServicesTask = brokerServicesTestPersonCreator?.Create(input, securityContext);
-        Task? authAccessEngineTask = testIdentityCreator?.Create(input, securityContext);
-
-        Task?[] tasks = { jobSearchTask, eksternKommunikationTask, borgerKommunikationTask, visiteringOgStatusTask, kontaktforloebTask, borgerindsatsTask, eksterneDataTask, virksomhedsIndsatsTask, matchTask, ydelsesudstillingTask, brokerServicesTask, authAccessEngineTask };
-        await Task.WhenAll(tasks.Where(x => x is not null).Select(x => x!));
-
-        return new TestPerson(cpr, _jobCenterCode, _unemploymentFundCode);
     }
 }

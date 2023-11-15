@@ -1033,8 +1033,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("Idps__CertificateLogin__Enable", "true")
             .WithEnvironment("Idps__CertificateLogin__Scheme", "certificate")
             .WithEnvironment("Idps__CertificateLogin__Name", "Certificate Login")
-            .WithEnvironment("Idps__CertificateLogin__Authority", _containerEnvironment.StarLoginCertifcateOidc.BaseName())
-            .WithEnvironment("Idps__CertificateLogin__ValidIssuer", _containerEnvironment.StarLoginCertifcateOidc.BaseName())
+            .WithEnvironment("Idps__CertificateLogin__Authority", _containerEnvironment.StarLoginCertificateOidc.BaseName())
+            .WithEnvironment("Idps__CertificateLogin__ValidIssuer", _containerEnvironment.StarLoginCertificateOidc.BaseName())
             .WithEnvironment("Idps__CertificateLogin__ClientId", "IdentityServer")
             .WithEnvironment("Idps__CertificateLogin__Secret", Secret)
             .WithEnvironment("Idps__NemloginLogin__Enable", "true")
@@ -1061,12 +1061,46 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     #region StarLoginCertificateOIDC
 
+    public IContainerEnvironmentBuilder WithStarLoginUI()
+    {
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
+
+
+        var starloginUiContainer = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .WithImage($"starplatform.azurecr.io/starlogin-ui:{_containerEnvironment.StarLoginUi.ImageVersion}")
+            .WithName("login-ui.star.localhost")
+            .WithEnvironment("NODE_ENV", "production")
+            .WithEnvironment("PUBLIC_CMS_URL", "https://cms.star.localhost")
+            .WithEnvironment("CMS_URL", "https://cms:443")
+            .WithEnvironment("PUBLIC_BFF_API_URL", "https://login.star.localhost")
+            .WithEnvironment("BFF_URL", "https://login.star.localhost:443")
+            .WithEnvironment("PUBLIC_IDS_API_URL", "https://login.star.localhost/auth")
+            .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
+            .WithLabel("traefik.enable", "true")
+            .WithLabel("traefik.http.routers.starloginui.priority", "10")
+            .WithLabel("traefik.http.routers.starloginui.rule", "Host(`login.star.localhost`)")
+            .WithLabel("traefik.http.routers.starloginui.entrypoints", "websecure")
+            .WithLabel("traefik.http.routers.starloginui.tls", "true")
+            .WithLabel("traefik.http.services.starloginui.loadbalancer.server.scheme", "https")
+            .WithLabel("traefik.http.services.starloginui.loadbalancer.server.port", "3000")
+            .WithPortBinding(port, 443) 
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .Build();
+
+        return this;
+    }
+
+
     public IContainerEnvironmentBuilder WithStarLoginCertificateOidcDatabase()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "StarloginCertificate";
-        _containerEnvironment.StarLoginCertifcateOidc = _containerEnvironment.StarLoginCertifcateOidc with
+        _containerEnvironment.StarLoginCertificateOidc = _containerEnvironment.StarLoginCertificateOidc with
         {
             Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
 
@@ -1084,21 +1118,21 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => _containerEnvironment.StarLoginCertifcateOidc.Database)
+            .DependsOnExpression(() => _containerEnvironment.StarLoginCertificateOidc.Database)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
-            .WithImage($"starplatform.azurecr.io/starlogin-certificate-oidc:{_containerEnvironment.StarLoginCertifcateOidc.ImageVersion}")
-            .WithName(_containerEnvironment.StarLoginCertifcateOidc.BaseName())
+            .WithImage($"starplatform.azurecr.io/starlogin-certificate-oidc:{_containerEnvironment.StarLoginCertificateOidc.ImageVersion}")
+            .WithName(_containerEnvironment.StarLoginCertificateOidc.BaseName())
             .AddLogConfiguration("starlogincertificate")
             .WithEnvironment("USE_SSL", "true")
-            .WithEnvironment("ProviderOptions__ConnectionString", _containerEnvironment.StarLoginCertifcateOidc.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ProviderOptions__IssuerUri", _containerEnvironment.StarLoginCertifcateOidc.BaseName())
+            .WithEnvironment("ProviderOptions__ConnectionString", _containerEnvironment.StarLoginCertificateOidc.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ProviderOptions__IssuerUri", _containerEnvironment.StarLoginCertificateOidc.BaseName())
             .WithEnvironment("ProviderOptions__KeysDirectory", "/app/keys")
             .WithEnvironment("ProviderOptions__CertificateForwardingHeader", "X-Forwarded-Tls-Client-Cert")
             .WithEnvironment("ProviderOptions__AllowedCertificateAuthorities", "DC=int, CN=STARDFDG-CA, DC=startest, DC=dk;C=DK, O=Den Danske Stat, OU=Test - cti, CN=Den Danske Stat OCES rod-CA;C=DK, O=Den Danske Stat, OU=Test - cti, CN=Den Danske Stat OCES udstedende-CA 1")
             .WithEnvironment("ProviderOptions__IdentityServerClientId", "IdentityServer")
             .WithEnvironment("ProviderOptions__IdentityServerSecret", Secret)
-            .WithEnvironment("ProviderOptions__IdentityServerRedirectUri", _containerEnvironment.StarLoginCertifcateOidc.BaseName() + "/auth/certificate/signin-oidc")
-            .WithEnvironment("ProviderOptions__IdentityServerPostLogoutRedirectUri", _containerEnvironment.StarLoginCertifcateOidc.BaseName() + "/auth/certificate/signout-callback-oidc")
+            .WithEnvironment("ProviderOptions__IdentityServerRedirectUri", "https://login.star.localhost/auth/certificate/signin-oidc")
+            .WithEnvironment("ProviderOptions__IdentityServerPostLogoutRedirectUri", "https://login.star.localhost/auth/certificate/signout-callback-oidc")
             .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithEnvironment("FeatureManagement__DisableAllRevocationChecks", "false")
@@ -1112,11 +1146,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithLabel("traefik.http.middlewares.certificatelogin.passtlsclientcert.pem", "true")
             .WithLabel("traefik.http.services.certificatelogin.loadbalancer.server.port", "443")
             .WithLabel("traefik.http.services.certificatelogin.loadbalancer.server.scheme", "https")
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
 
 
         _containers.Add(container);
-        _containerEnvironment.StarLoginCertifcateOidc = _containerEnvironment.StarLoginCertifcateOidc with
+        _containerEnvironment.StarLoginCertificateOidc = _containerEnvironment.StarLoginCertificateOidc with
         {
             WebApi = container
         };

@@ -26,7 +26,8 @@ internal class ContainerEnvironment : IContainerEnvironment
     public TaxonomyEnvironment Taxonomy { get; internal set; } = new("latest-stable", null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; internal set; } = new("latest-stable-2023.4", null, null);
     public IdentityServerEnvironment IdentityServer { get; internal set; } = new("latest-stable-2023.4", null, null);
-    public StarLoginCertificateOidcEnvironment StarLoginCertifcateOidc { get; internal set; } = new("latest-stable-2023.4", null, null);
+    public StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; internal set; } = new("latest-stable-2023.4", null, null);
+    public StarLoginUiEnvironment StarLoginUi { get; internal set; } = new("latest-stable-2023.4", null, null);
     public DatabaseServer DatabaseServer { get; internal set; }
     public AuthAccessEnvironment AuthAccess { get; internal set; } = new("latest-stable-2023.4", null, null);
     public WebApiContainer? ApiGateway { get; internal set; }

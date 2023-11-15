@@ -31,7 +31,8 @@ public interface IContainerEnvironment
     DatabaseContext? BrokerServicesDb { get; }
     AuthAccessEnvironment AuthAccess { get; }
     IdentityServerEnvironment IdentityServer { get; }
-    StarLoginCertificateOidcEnvironment StarLoginCertifcateOidc { get; }
+    StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; }
+    StarLoginUiEnvironment StarLoginUi { get; }
     DatabaseServer DatabaseServer { get; }
     IEnumerable<IBusinessDomainEnvironment> GetBusinessDomains();
     IReadOnlyCollection<IContainer> Containers { get; }

@@ -5,6 +5,26 @@ namespace Star.CrossDomainTest.Tests;
 public class JobSearchTest
 {
     [Test]
+    public async Task Test()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+            .WithMockServerDfdg(scriptSubFolder: "Simple1")
+            .WithProfileData()
+            .WithRabbitMq()
+            .WithJobSearchDb()
+            .WithJobSearchWebApi()
+            .WithJobSearchBatchJobRunner();
+
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
+            .WithDefaultCv();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            await executor.InJobSearch().RunBatchJob(x => x.GdprDeleteCv);
+        }
+    }
+
+    [Test]
     public async Task CallFritekstsoegningInJobSearch_TriggersCallsToAnkiroAndDawa()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()

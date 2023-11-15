@@ -1,0 +1,9 @@
+<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
+  <s:Header>
+  </s:Header>
+  <s:Body xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <BatchJobStartupReportResponse xmlns="http://service.bm.dk/BatchLogService/2/BatchLogService">
+      <BatchJobReportSequenceGuid xmlns="">ab0c961f-3e61-4a5f-98ca-4c3b7d84421e</BatchJobReportSequenceGuid>
+    </BatchJobStartupReportResponse>
+  </s:Body>
+</s:Envelope>

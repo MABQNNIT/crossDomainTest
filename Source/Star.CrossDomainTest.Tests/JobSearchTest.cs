@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Tests;
 public class JobSearchTest
 {
     [Test]
-    public async Task Test()
+    public async Task JobSearch_ExecuteBatchJob_AssertBatchLogServiceIsCalledTwice()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
             .WithMockServerDfdg(scriptSubFolder: "Simple1")
@@ -21,6 +21,8 @@ public class JobSearchTest
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             await executor.InJobSearch().RunBatchJob(x => x.GdprDeleteCv);
+
+            await executor.InCustomMockServer(executor.Environment.Dfdg!).Verify(apiResponse => apiResponse.Requests.Count.Should().Be(2));
         }
     }
 

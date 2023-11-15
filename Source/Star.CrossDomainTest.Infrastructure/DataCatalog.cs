@@ -9,27 +9,80 @@ namespace Star.CrossDomainTest.Infrastructure
         // Below code-chunks contains a lot of redundant code.
         // When the data catalog is more mature is makes sense to look for refactor patterns
 
-        public TestPersonBuilder GetDagpengeModtager(IContainerEnvironmentBuilder builder, string jobCenter = "10100", string municipality = "101")
+        public TestPersonBuilder GetDagpengeModtager(string jobCenter = "10100", string municipality = "101")
         {
-            return TestPersonBuilder.Create(builder)
+            return TestPersonBuilder.Create()
                 .WithJobCenter(jobCenter)
                 .WithMunicipality(municipality)
-                .WithPersonName()
+                .WithPersonName("Dennis", null, "Dagpenge")
                 .WithPersonAddress()
                 .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
                 .InBorgerkommunikation(x => x.WithBorgerstamdata(PersonCivilRegistrationStatusTypeCodeList.RegistreretMedBopaelIDanskFolkeregister));
         }
 
-        public TestPersonBuilder GetKontanthjaelpsmodtager(IContainerEnvironmentBuilder builder, string jobCenter = "10100", string municipality = "101")
+        public TestPersonBuilder GetKontanthjaelpsmodtager(string jobCenter = "10100", string municipality = "101")
         {
-            return TestPersonBuilder.Create(builder)
+            return TestPersonBuilder.Create()
                 .WithJobCenter(jobCenter)
                 .WithMunicipality(municipality)
-                .WithPersonName()
+                .WithPersonName("Konnie", null, "Kontanthjælp")
                 .WithPersonAddress()
                 .WithContactGroup(ContactGroupTypeCodeList.Kontanthjaelpsmodtager, DateTime.Today.AddDays(-30), null)
                 .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null);
+        }
+
+        public TestPersonBuilder GetFleksJobAnsat(string jobCenter = "10100", string municipality = "101")
+        {
+            return TestPersonBuilder.Create()
+                .WithJobCenter(jobCenter)
+                .WithMunicipality(municipality)
+                .WithPersonName("Flemming", null, "Fleksjob")
+                .WithPersonAddress()
+                .WithContactGroup(ContactGroupTypeCodeList.Fleksjobansat, DateTime.Today.AddDays(-30), null);
+        }
+
+        public TestPersonBuilder GetUddannelseshjælpModtager(string jobCenter = "10100", string municipality = "101")
+        {
+            return TestPersonBuilder.Create()
+                .WithJobCenter(jobCenter)
+                .WithMunicipality(municipality)
+                .WithPersonName("Ulla", null, "Uddannelseshjælp")
+                .WithPersonAddress()
+                .WithContactGroup(ContactGroupTypeCodeList.ModtagerAfUddannelseshjaelp, DateTime.Today.AddDays(-30), null)
+                .WithPersonCategory(PersonCategoryTypeCodeList.Aktivitetsparat);
+        }
+
+        public TestPersonBuilder GetJobParatKontakthjaelpsmodtager(string jobCenter = "10100", string municipality = "101")
+        {
+            return TestPersonBuilder.Create()
+                .WithJobCenter(jobCenter)
+                .WithMunicipality(municipality)
+                .WithPersonName("Jesper", null, "Jobparat")
+                .WithPersonAddress()
+                .WithContactGroup(ContactGroupTypeCodeList.Kontanthjaelpsmodtager, DateTime.Today.AddDays(-30), null)
+                .WithPersonCategory(PersonCategoryTypeCodeList.Jobparat);
+        }
+
+        public TestPersonBuilder GetUdenYdelse(string jobCenter = "10100", string municipality = "101")
+        {
+            return TestPersonBuilder.Create()
+                .WithJobCenter(jobCenter)
+                .WithMunicipality(municipality)
+                .WithPersonName("Ulrik", null, "UdenYdelse")
+                .WithPersonAddress()
+                .WithContactGroup(ContactGroupTypeCodeList.UdenYdelse, DateTime.Today.AddDays(-30), null);
+        }
+
+        public TestPersonBuilder GetRevalidering(string jobCenter = "10100", string municipality = "101")
+        {
+            return TestPersonBuilder.Create()
+                .WithJobCenter(jobCenter)
+                .WithMunicipality(municipality)
+                .WithPersonName("Rene", null, "Revalidering")
+                .WithPersonAddress()
+                .WithContactGroup(ContactGroupTypeCodeList.Revalidering, DateTime.Today.AddDays(-30), null)
+                .WithUnemploymentFund("14");
         }
     }
 }

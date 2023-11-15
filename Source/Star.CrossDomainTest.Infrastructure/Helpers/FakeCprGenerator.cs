@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
 {
     public class FakeCprGenerator : ICprGenerator
     {
-        private static CprDataItem[] _cprDataItems = GetCprData();
+        private static readonly CprDataItem[] CprDataItems = GetCprData();
 
         public string Generate(int age, Func<string, bool> checkIfPersonAlreadyExists, int maxRetries = 10)
         {
@@ -14,7 +14,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
 
         public string Generate(int minAge, int maxAge, Func<string, bool> checkIfPersonAlreadyExists, int maxRetries = 10)
         {
-            IEnumerable<string> matchingCprs = GetCprsWithAge(minAge, maxAge);
+            ICollection<string> matchingCprs = GetCprsWithAge(minAge, maxAge);
 
             if (!matchingCprs.Any())
             {
@@ -30,9 +30,9 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             return unusedCpr;
         }
 
-        private static IEnumerable<string> GetCprsWithAge(int minAge, int maxAge)
+        private static ICollection<string> GetCprsWithAge(int minAge, int maxAge)
         {
-            return _cprDataItems.Where(x => x.Age >= minAge && x.Age <= maxAge).Select(x => x.Cpr).ToList();
+            return CprDataItems.Where(x => x.Age >= minAge && x.Age <= maxAge).Select(x => x.Cpr).ToList();
         }
 
         private static CprDataItem[] GetCprData()

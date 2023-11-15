@@ -5,24 +5,23 @@
         [Test]
         public async Task MatchSimpleTest()
         {
-            IContainerEnvironmentBuilder environment = GetEnvironment();
+            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
                 await executor.InMatch().AsStar().Call(x => x.CodeLists.V1.GetCodeLists());
             }
         }
 
-        private static IContainerEnvironmentBuilder GetEnvironment()
+        private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()
                 .WithRabbitMq()
                 .WithMatchDb()
-                .WithMatchWebApi()
-                .Build();
+                .WithMatchWebApi();
         }
     }
 }

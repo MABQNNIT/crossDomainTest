@@ -1,40 +1,30 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿using DotNet.Testcontainers.Containers;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
-using Star.Foundation.Framework.Extensions;
-using System.Reflection;
 
 namespace Star.CrossDomainTest.WebApp.BusinessLogic
 {
     public static class EnvironmentExtensions
     {
-        public static IEnumerable<WebApiEndpoint> GetWebApiEndpoints(this IContainerEnvironmentBuilder environmentBuilder)
+        public static IEnumerable<DockerEndpoint> GetWebApiEndpoints(this IContainerEnvironment environment)
         {
-            foreach (PropertyInfo property in environmentBuilder.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly))
+            foreach (var businessDomain in environment.GetBusinessDomains())
             {
-                object? value = property.GetValue(environmentBuilder);
-
-                if (value == null)
+                WebApiContainer? api = businessDomain.GetWebApi().WebApi;
+                if (api != null)
                 {
-                    continue;
-                }
-
-                if (value is WebApiContainer webApiContainer)
-                {
-                    yield return new WebApiEndpoint(webApiContainer.Image.Name, $"https://star.localhost:{webApiContainer.GetMappedPublicPort(443)}");
-                }
-
-                foreach (var subProperty in value.GetType().GetProperties(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly))
-                {
-                    if (subProperty.PropertyType.DescendsFrom<WebApiContainer>())
-                    {
-                        WebApiContainer? webApiContainer2 = subProperty.GetValue(value) as WebApiContainer;
-                        if (webApiContainer2 is not null)
-                        {
-                            yield return new WebApiEndpoint(webApiContainer2.Image.Name, $"https://star.localhost:{webApiContainer2.GetMappedPublicPort(443)}");
-                        }
-                    }
+                    yield return CreateEndpoint(api, isWebApp: false);
                 }
             }
+            if (environment.Lss.WebApp is not null)
+            {
+                yield return CreateEndpoint(environment.Lss.WebApp, isWebApp: true);
+            }
+        }
+
+        private static DockerEndpoint CreateEndpoint(IContainer container, bool isWebApp)
+        {
+            return new DockerEndpoint(container.Image.Name, $"https://star.localhost:{container.GetMappedPublicPort(443)}", isWebApp);
         }
     }
 }

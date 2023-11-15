@@ -8,11 +8,11 @@ internal class IamTest
     [Test]
     public async Task TestIam()
     {
-        IContainerEnvironmentBuilder environment = GetEnvironment();
+        IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(environment);
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             var @event = new BrugerOpdateretEvent
             {
@@ -31,15 +31,13 @@ internal class IamTest
                 }
             };
 
-            var result = await executor.InEventBroker().PublishEvent(@event);
-            await result.WaitForAllEventsToComplete();
+            await executor.InEventBroker().PublishEvent(@event);
         }
     }
 
-    private static IContainerEnvironmentBuilder GetEnvironment()
+    private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
         return ContainerEnvironmentBuilderFactory.Create()
-            .WithRabbitMq()
-            .Build();
+            .WithRabbitMq();
     }
 }

@@ -15,13 +15,19 @@ public class StatusPage : LssPageObjectBase<StatusPage>
 
     public async Task<CvPage> VisCv()
     {
-        await _visCvLink.ClickAsync();
-        return new CvPage(Arguments);
+        return await Execute(async arguments =>
+        {
+            await _visCvLink.ClickAsync();
+            return new CvPage(arguments);
+        });
     }
 
     public async Task<JobcenterTilknytningPage> RedigerJobcentertilknytning()
     {
-        await _jobcenterTilknytningLink.ClickAsync();
-        return new JobcenterTilknytningPage(Arguments);
+        return await Execute(async arguments =>
+        {
+            await _jobcenterTilknytningLink.ClickAsync();
+            return new JobcenterTilknytningPage(arguments);
+        });
     }
 }

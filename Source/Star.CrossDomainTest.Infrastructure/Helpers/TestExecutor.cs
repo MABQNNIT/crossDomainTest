@@ -11,7 +11,9 @@ using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker.Publisher;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss;
 using Star.CrossDomainTest.Infrastructure.Facades.Match;
+using Star.CrossDomainTest.Infrastructure.Facades.SqlServer;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
+using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock;
 using Star.Foundation.EventBroker.Publish.Extensions;
 using Star.Foundation.EventBroker.Shared.Notification;
@@ -21,24 +23,23 @@ using Star.Foundation.Framework.DependencyInjection;
 using Star.Foundation.Framework.Logging;
 using Star.Foundation.Framework.Utilities.Correlation;
 using System.Net.Http;
-using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 public class TestExecutor : IAsyncDisposable
 {
-    private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
+    public IContainerEnvironment Environment { get; }
     public TestPerson TestPerson { get; }
     public IServiceProvider ServiceProvider { get; }
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
 
-    private TestExecutor(IContainerEnvironmentBuilder containerEnvironmentBuilder, TestPerson testPerson)
+    private TestExecutor(IContainerEnvironment environment, TestPerson testPerson)
     {
-        _containerEnvironmentBuilder = containerEnvironmentBuilder;
+        Environment = environment;
         TestPerson = testPerson;
-        ServiceProvider = BuildServiceProvider(_containerEnvironmentBuilder);
+        ServiceProvider = BuildServiceProvider(Environment);
     }
 
     public string SwitchCpr()
@@ -56,13 +57,15 @@ public class TestExecutor : IAsyncDisposable
         throw new Exception("Unable to generate new cpr number");
     }
 
+    /// <summary>
+    /// After this method has been called you have an ready-to-use environment with all the test data that you have requested by the builder.
+    /// </summary>
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
-        await environmentBuilder.StartAsync(x => OnAfterDatabaseStartup(x));
-        var testPerson = await builder.Build(environmentBuilder);
+        IContainerEnvironment environment = await environmentBuilder.StartEnvironment(OnAfterDatabaseStartup);
+        TestPerson testPerson = await builder.Build(environment);
 
-        TestExecutor executor = new TestExecutor(environmentBuilder, testPerson);
-        return executor;
+        return new TestExecutor(environment, testPerson);
     }
 
     private static string ExtractGuid(string inputString)
@@ -75,14 +78,14 @@ public class TestExecutor : IAsyncDisposable
         return guid.ToString();
     }
 
-    private static async Task OnAfterDatabaseStartup(IContainerEnvironmentBuilder builder)
+    private static async Task OnAfterDatabaseStartup(IContainerEnvironment environment)
     {
-        if (builder.ProfileDataDb is not null)
+        if (environment.ProfileDataDb is not null)
         {
             string functionCertificateUserName = ExtractGuid(Constants.ModerniseringFunktionscertifikatCertInfo.SubjectName);
             string lssUserName = Constants.LSSClientCertInfo.SubjectName;
 
-            await new ProfileDataBuilder(builder.ProfileDataDb.GetConnectionString(true))
+            await new ProfileDataBuilder(environment.ProfileDataDb.GetConnectionString(true))
                 .AddWebServiceUser(functionCertificateUserName, x => x
                     .WithStarApplication(StarApplication.DFDG, StarApplication.Jobnet)
                     .WithOrganisation(OrganisationTypeCodeList.JobCenter, "10100", "75100", "53000")
@@ -92,7 +95,7 @@ public class TestExecutor : IAsyncDisposable
         }
     }
 
-    private IServiceProvider BuildServiceProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+    private IServiceProvider BuildServiceProvider(IContainerEnvironment environment)
     {
         IServiceCollection services = new ServiceCollection();
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
@@ -123,24 +126,24 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<IVisiteringOgStatusDefaultDataProvider, VisiteringOgStatusDefaultDataProvider>();
         services.AddTransient<IYdelsesudstillingDefaultDataProvider, YdelsesudstillingDefaultDataProvider>();
 
-        services.AddSingleton<IBorgerindsatsEndpointProvider>(x => new BorgerindsatsEndpointProvider(_containerEnvironmentBuilder));
-        services.AddSingleton<IBorgerkommunikationEndpointProvider>(x => new BorgerkommunikationEndpointProvider(_containerEnvironmentBuilder));
-        services.AddSingleton<IEksternKommunikationEndpointProvider>(x => new EksternKommunikationEndpointProvider(_containerEnvironmentBuilder));
-        services.AddSingleton<IEksterneDataEndpointProvider>(x => new EksterneDataEndpointProvider(_containerEnvironmentBuilder));
-        services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(_containerEnvironmentBuilder));
-        services.AddSingleton<IKontaktforloebEndpointProvider>(x => new KontaktforloebEndpointProvider(_containerEnvironmentBuilder));
-        services.AddSingleton<IMatchEndpointProvider>(x => new MatchEndpointProvider(_containerEnvironmentBuilder));
-        services.AddSingleton<ITaxonomyEndpointProvider>(x => new TaxonomyEndpointProvider(_containerEnvironmentBuilder));
-        services.AddSingleton<IVirksomhedsIndsatsEndpointProvider>(x => new VirksomhedsIndsatsEndpointProvider(_containerEnvironmentBuilder));
-        services.AddSingleton<IVisiteringOgStatusEndpointProvider>(x => new VisiteringOgStatusEndpointProvider(_containerEnvironmentBuilder));
-        services.AddSingleton<IYdelsesudstillingEndpointProvider>(x => new YdelsesudstillingEndpointProvider(_containerEnvironmentBuilder));
+        services.AddSingleton<IBorgerindsatsEndpointProvider>(x => new BorgerindsatsEndpointProvider(Environment));
+        services.AddSingleton<IBorgerkommunikationEndpointProvider>(x => new BorgerkommunikationEndpointProvider(Environment));
+        services.AddSingleton<IEksternKommunikationEndpointProvider>(x => new EksternKommunikationEndpointProvider(Environment));
+        services.AddSingleton<IEksterneDataEndpointProvider>(x => new EksterneDataEndpointProvider(Environment));
+        services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(Environment));
+        services.AddSingleton<IKontaktforloebEndpointProvider>(x => new KontaktforloebEndpointProvider(Environment));
+        services.AddSingleton<IMatchEndpointProvider>(x => new MatchEndpointProvider(Environment));
+        services.AddSingleton<ITaxonomyEndpointProvider>(x => new TaxonomyEndpointProvider(Environment));
+        services.AddSingleton<IVirksomhedsIndsatsEndpointProvider>(x => new VirksomhedsIndsatsEndpointProvider(Environment));
+        services.AddSingleton<IVisiteringOgStatusEndpointProvider>(x => new VisiteringOgStatusEndpointProvider(Environment));
+        services.AddSingleton<IYdelsesudstillingEndpointProvider>(x => new YdelsesudstillingEndpointProvider(Environment));
 
         services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
         services.AddTransient<ISecurityContextProvider, SecurityContextProvider>();
-        if (containerEnvironmentBuilder.RabbitMqContainer is not null)
+        if (environment.EventBroker.RabbitMq is not null)
         {
             //add event publishing dependencies
-            var config = Container.Extensions.GetRabbitMqConfiguration($"localhost", containerEnvironmentBuilder.RabbitMqContainer.GetMappedPublicPort(5672));
+            var config = Container.Extensions.GetRabbitMqConfiguration($"localhost", environment.EventBroker.RabbitMq.GetMappedPublicPort(5672));
             services.AddScoped<IIdentificationProvider, IdentificationProvider>();
             services.AddScoped<ICertificateSerialNumberResolver, CertificateSerialNumberResolver>();
             services.AddScoped<ICorrelationIdProvider, CorrelationIdProvider>();
@@ -169,7 +172,7 @@ public class TestExecutor : IAsyncDisposable
         return retryPolicy;
     }
 
-    private static async Task SaveContainerLogs(IContainerEnvironmentBuilder containerEnvironment)
+    private static async Task SaveContainerLogs(IContainerEnvironment containerEnvironment)
     {
         StringBuilder sb = new();
 
@@ -187,74 +190,74 @@ public class TestExecutor : IAsyncDisposable
             sb.AppendLine(stdError);
         }
 
-        string path = Path.Combine(Environment.CurrentDirectory, containerEnvironment.GetNameSeed("log") + ".txt");
+        string path = Path.Combine(System.Environment.CurrentDirectory, $"log_{containerEnvironment.GetEnvironmentCode()}.txt");
         await Console.Out.WriteLineAsync("Saving logs to file: " + path);
         await File.WriteAllTextAsync(path, sb.ToString());
     }
 
     public JobSearchTestContext InJobSearch()
     {
-        var args = TestContextArgs<JobSearchBatchJobFacade>.Create<JobSearchBatchJobFacade>(TestPerson, ServiceProvider, _containerEnvironmentBuilder);
+        var args = TestContextArgs<JobSearchBatchJobFacade>.Create<JobSearchBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new JobSearchTestContext(args);
     }
 
     public EksternKommunikationTestContext InEksternKommunikation()
     {
-        var args = TestContextArgs<BorgerkommunikationBatchJobFacade>.Create<EksternKommunikationBatchJobFacade>(TestPerson, ServiceProvider, _containerEnvironmentBuilder);
+        var args = TestContextArgs<BorgerkommunikationBatchJobFacade>.Create<EksternKommunikationBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new EksternKommunikationTestContext(args);
     }
 
     public BorgerkommunikationTestContext InBorgerkommunikation()
     {
-        var args = TestContextArgs<BorgerkommunikationBatchJobFacade>.Create<BorgerkommunikationBatchJobFacade>(TestPerson, ServiceProvider, _containerEnvironmentBuilder);
+        var args = TestContextArgs<BorgerkommunikationBatchJobFacade>.Create<BorgerkommunikationBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new BorgerkommunikationTestContext(args);
     }
 
     public VisiteringOgStatusTestContext InVisiteringOgStatus()
     {
-        var args = TestContextArgs<VisiteringOgStatusBatchJobFacade>.Create<VisiteringOgStatusBatchJobFacade>(TestPerson, ServiceProvider, _containerEnvironmentBuilder);
+        var args = TestContextArgs<VisiteringOgStatusBatchJobFacade>.Create<VisiteringOgStatusBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new VisiteringOgStatusTestContext(args);
     }
 
     public KontaktforloebTestContext InKontaktforloeb()
     {
-        var args = TestContextArgs<KontaktforloebBatchJobFacade>.Create<KontaktforloebBatchJobFacade>(TestPerson, ServiceProvider, _containerEnvironmentBuilder);
+        var args = TestContextArgs<KontaktforloebBatchJobFacade>.Create<KontaktforloebBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new KontaktforloebTestContext(args);
     }
 
     public BorgerinsdatsTestContext InBorgerindsats()
     {
-        var args = TestContextArgs<BorgerindsatsBatchJobFacade>.Create<BorgerindsatsBatchJobFacade>(TestPerson, ServiceProvider, _containerEnvironmentBuilder);
+        var args = TestContextArgs<BorgerindsatsBatchJobFacade>.Create<BorgerindsatsBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new BorgerinsdatsTestContext(args);
     }
 
     public VirksomhedsIndsatsTestContext InVirksomhedsIndsats()
     {
-        var args = TestContextArgs<VirksomhedsIndsatsBatchJobFacade>.Create<VirksomhedsIndsatsBatchJobFacade>(TestPerson, ServiceProvider, _containerEnvironmentBuilder);
+        var args = TestContextArgs<VirksomhedsIndsatsBatchJobFacade>.Create<VirksomhedsIndsatsBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new VirksomhedsIndsatsTestContext(args);
     }
 
     public MatchTestContext InMatch()
     {
-        var args = TestContextArgs<MatchBatchJobFacade>.Create<MatchBatchJobFacade>(TestPerson, ServiceProvider, _containerEnvironmentBuilder);
+        var args = TestContextArgs<MatchBatchJobFacade>.Create<MatchBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new MatchTestContext(args);
     }
 
     public YdelsesudstillingTestContext InYdelsesudstilling()
     {
-        var args = TestContextArgs<YdelsesudstillingBatchJobFacade>.Create<YdelsesudstillingBatchJobFacade>(TestPerson, ServiceProvider, _containerEnvironmentBuilder);
+        var args = TestContextArgs<YdelsesudstillingBatchJobFacade>.Create<YdelsesudstillingBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new YdelsesudstillingTestContext(args);
     }
 
     public TaxonomyTestContext InTaxonomy()
     {
-        var args = TestContextArgs<TaxonomyBatchJobFacade>.Create<TaxonomyBatchJobFacade>(TestPerson, ServiceProvider, _containerEnvironmentBuilder);
+        var args = TestContextArgs<TaxonomyBatchJobFacade>.Create<TaxonomyBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new TaxonomyTestContext(args);
     }
 
     public EksterneDataTestContext InEksterneData()
     {
-        var args = TestContextArgs<EksterneDataBatchJobFacade>.Create<EksterneDataBatchJobFacade>(TestPerson, ServiceProvider, _containerEnvironmentBuilder);
+        var args = TestContextArgs<EksterneDataBatchJobFacade>.Create<EksterneDataBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new EksterneDataTestContext(args);
     }
 
@@ -265,49 +268,58 @@ public class TestExecutor : IAsyncDisposable
 
     public async Task<LssTestContext> CreateLssContext()
     {
-        if (_containerEnvironmentBuilder.Lss is null)
+        if (Environment.Lss.WebApp is null)
         {
-            throw new InvalidOperationException($"{nameof(_containerEnvironmentBuilder.Lss)} is not added to {nameof(ContainerEnvironmentBuilder)}");
+            throw new InvalidOperationException($"{nameof(Environment.Lss)} is not added to {nameof(ContainerEnvironmentBuilder)}");
         }
 
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
-        return new (new (this, page, new Uri(_containerEnvironmentBuilder.Lss.ToDockerExternalHttpsEndpoint())));
+        return new(new(this, page, new Uri(Environment.Lss.WebApp!.ToDockerExternalHttpsEndpoint())));
     }
 
     public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext()
     {
-        if (_containerEnvironmentBuilder.TaxonomyAdmin?.Ui is null)
+        if (Environment.TaxonomyAdmin.WebApp is null)
         {
-            throw new InvalidOperationException($"{nameof(_containerEnvironmentBuilder.TaxonomyAdmin)} is not added to {nameof(ContainerEnvironmentBuilder)}");
+            throw new InvalidOperationException($"{nameof(Environment.TaxonomyAdmin)} is not added to {nameof(ContainerEnvironmentBuilder)}");
         }
 
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
-        return new (new (this, page, new Uri(_containerEnvironmentBuilder.TaxonomyAdmin!.Ui!.ToDockerExternalHttpsEndpoint())));
+        return new(new(this, page, new Uri(Environment.TaxonomyAdmin.WebApp!.ToDockerExternalHttpsEndpoint())));
     }
 
     public async Task<JobnetTestContext> CreateJobnetContext()
     {
-        //if (_containerEnvironmentBuilder.JobnetApp.WebApp is null)
-        //{
-        //    throw new InvalidOperationException($"Jobnet is not added to {nameof(ContainerEnvironmentBuilder)}");
-        //}
+        if (Environment.JobnetApp?.WebApp is null)
+        {
+            throw new InvalidOperationException($"Jobnet is not added to {nameof(ContainerEnvironmentBuilder)}");
+        }
 
         IBrowserContext browserContext = await GetBrowserContext();
         IPage page = await browserContext.NewPageAsync();
-        //return new JobnetTestContext(new UiTestArguments(this, page, new Uri(_containerEnvironmentBuilder.JobnetApp.WebApp.ToDockerExternalHttpsEndpoint())));
-        return new JobnetTestContext(new UiTestArguments(this, page, new Uri("https://jobnet-ui.star.localhost/")));
+        return new JobnetTestContext(new UiTestArguments(this, page, new Uri(Environment.JobnetApp.WebApp.ToDockerExternalHttpsEndpoint())));
     }
 
     public EventBrokerTestContext InEventBroker()
     {
-        return new EventBrokerTestContext(TestContextArgs<NoBatchJobFacade>.Create<NoBatchJobFacade>(TestPerson, ServiceProvider, _containerEnvironmentBuilder));
+        return new EventBrokerTestContext(TestContextArgs<NoBatchJobFacade>.Create<NoBatchJobFacade>(TestPerson, ServiceProvider, Environment));
+    }
+    public SqlServerTestContext InSqlServer()
+    {
+        return new SqlServerTestContext(Environment.DatabaseServer.Container);
     }
 
     public async ValueTask DisposeAsync()
     {
-        await SaveContainerLogs(_containerEnvironmentBuilder);
+        await SaveContainerLogs(Environment);
+        await Environment.DatabaseServer.Container.GetExtendedEventWrapper().StopExtendedEvents();
+        //lets ensure that Guid.Empty has not been used - eg. as MetaDataJson correlation id
+
+        //TODO: below code can be introduced when all silos used star.foundation >= 2023.4.0.73 (as this version introduces 
+        //var faultedItems = await _containerEnvironmentBuilder.GetSqlServer().GetExtentedEventWrapper().GetExtendedEvents(x=> x.SqlText is not null && x.SqlText.Contains(Guid.Empty.ToString()));
+        //Assert.AreEqual(0, faultedItems.Count, "Guid.Empty has been used in sql which seems suspicious");
 
         if (_browser is not null)
         {
@@ -315,7 +327,7 @@ public class TestExecutor : IAsyncDisposable
         }
         _playwright?.Dispose();
 
-        if (_containerEnvironmentBuilder is IAsyncDisposable disposable)
+        if (Environment is IAsyncDisposable disposable)
         {
             await disposable.DisposeAsync();
         }
@@ -334,8 +346,6 @@ public class TestExecutor : IAsyncDisposable
         {
             RecordVideoDir = outputFolder,
         });
-
-
 
         return _context;
     }

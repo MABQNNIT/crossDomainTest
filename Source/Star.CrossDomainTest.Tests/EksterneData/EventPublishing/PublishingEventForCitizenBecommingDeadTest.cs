@@ -10,7 +10,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         // [TestCaseNumber(11111)]
         public async Task PublishBorgerstamdataOpdateretEvent_WithCitizenBecommingDead_ExpectSeveralEffects()
         {
-            IContainerEnvironmentBuilder environment = CreateEnvironment();
+            IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
 
             Guid indkaldelseIdentifier = Guid.NewGuid();
             DateTime moedeStart = DateTime.Now.AddDays(10);
@@ -18,20 +18,20 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             DateTime andenAktoerInitialStartDato = DateTime.Today.AddDays(-100);
             DateTime andenAktoerInitialSlutDato = DateTime.Today.AddDays(100);
 
-            TestPersonBuilder builder = TestPersonBuilder.Create(environment)
+            TestPersonBuilder builder = TestPersonBuilder.Create()
                 // Fælles opsætning
                 .WithJobCenter("10101")
                 .WithMunicipality("101")
                 .WithAge(21, 29)
                 .WithContactGroup(ContactGroupTypeCodeList.Kontanthjaelpsmodtager, DateTime.Today.AddYears(-2), null)
                 // Borgerkommunikation
-                .InBorgerkommunikation(x => x.WithBorgerstamdata())
-                .InBorgerkommunikation(x => x.WithCompanyCoreDataAndProductionUnit("12345678", "1234567890"))
+                .InBorgerkommunikation(x => x?.WithBorgerstamdata())
+                .InBorgerkommunikation(x => x?.WithCompanyCoreDataAndProductionUnit("12345678", "1234567890"))
                 .WithExternalOperatorRun("12345678", "10101", andenAktoerInitialStartDato, andenAktoerInitialSlutDato)
                 // VisiteringOgStatus
-                .InVisiteringOgStatus(x => x.WithActivitySupplement(DateTime.Now.AddYears(-1)))
+                .InVisiteringOgStatus(x => x?.WithActivitySupplement(DateTime.Now.AddYears(-1)))
                 // Kontaktforloeb
-                .InKontaktforloeb(x => x.WithCustomIndkaldelse(y => y.WithIdentifier(indkaldelseIdentifier)
+                .InKontaktforloeb(x => x?.WithCustomIndkaldelse(y => y.WithIdentifier(indkaldelseIdentifier)
                     .WithOprindeligeIndkaldendeMyndighed(OrganisationTypeCodeList.JobCenter, 10101)
                     .WithMoedeTid(moedeStart, moedeStart.AddMinutes(30))))
                 .InKontaktforloeb(x => x.WithFrist())
@@ -42,12 +42,11 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø");
                 //.InJobSearch(x => x.WithCv(y => { })); - Virker ikke: IsActive sættes til false
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
                 await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.CreateCv());
 
                 // Check at alt er sat korrekt op
-
                 var henvisningerBefore = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetAndenAktoerHenvisninger());
                 Assert.AreEqual(1, henvisningerBefore.ReturnValue.Henvisninger.Count());
                 Assert.AreEqual(andenAktoerInitialSlutDato, henvisningerBefore.ReturnValue.Henvisninger.ElementAt(0).SlutDato);
@@ -98,7 +97,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             }
         }
 
-        private static IContainerEnvironmentBuilder CreateEnvironment()
+        private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithProfileData()

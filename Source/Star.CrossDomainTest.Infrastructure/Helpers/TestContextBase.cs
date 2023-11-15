@@ -7,22 +7,22 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     where T : IImpersonatedTestContext
     where TBatchJobFacade : IBatchJobFacade
 {
-    protected IContainerEnvironmentBuilder ContainerEnvironmentBuilder { get; }
+    protected IContainerEnvironment Environment { get; }
     protected TestPerson TestPerson { get; }
     private readonly TBatchJobFacade _batchJobFacade;
     protected readonly IServiceProvider ServiceProvider;
 
     protected abstract T Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider);
 
-    private TestContextBase(TestPerson testPerson, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
+    private TestContextBase(TestPerson testPerson, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironment environment)
     {
-        ContainerEnvironmentBuilder = containerEnvironmentBuilder;
+        Environment = environment;
         TestPerson = testPerson;
         _batchJobFacade = batchJobFacade;
         ServiceProvider = serviceProvider;
     }
 
-    protected TestContextBase(TestContextArgs<TBatchJobFacade> args) : this(args.TestPerson, args.BatchJobFacade, args.ServiceProvider, args.ContainerEnvironmentBuilder)
+    protected TestContextBase(TestContextArgs<TBatchJobFacade> args) : this(args.TestPerson, args.BatchJobFacade, args.ServiceProvider, args.Environment)
     {
     }
 
@@ -84,10 +84,12 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     public async Task<IBatchJobResult> RunBatchJob(Func<TBatchJobFacade, IBatchJob> body)
     {
         IBatchJob batchJob = body(_batchJobFacade);
-        BatchJobExecutionResult batchJobResult = await batchJob.Execute(ContainerEnvironmentBuilder);
+        BatchJobExecutionResult batchJobResult = await batchJob.Execute(Environment);
 
         IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
-        return new BatchJobCompletedResult(eventMonitor, batchJobResult.ReturnCode, batchJob.CorrelationId, ContainerEnvironmentBuilder, batchJobResult.LogOutput);
+        await eventMonitor.WaitForAllEventsToComplete(batchJobResult.LogOutput, Environment, batchJobResult.CorrelationId);
+
+        return new BatchJobCompletedResult(batchJobResult.ReturnCode, batchJob.CorrelationId);
     }
 
     protected abstract string GetConnectionString();

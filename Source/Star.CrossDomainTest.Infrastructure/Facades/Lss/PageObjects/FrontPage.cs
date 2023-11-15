@@ -15,8 +15,11 @@ public class FrontPage : LssPageObjectBase<FrontPage>
 
     public async Task<StatusPage> SearchPerson(string? cpr = null)
     {
-        await _searchCprInput.FillAsync(cpr ?? Arguments.TestExecutor.TestPerson.CivilRegistrationIdentifier);
-        await _searchButton.ClickAsync();
-        return new StatusPage(Arguments);
+        return await Execute(async arguments =>
+        {
+            await _searchCprInput.FillAsync(cpr ?? Arguments.TestExecutor.TestPerson.CivilRegistrationIdentifier);
+            await _searchButton.ClickAsync();
+            return new StatusPage(arguments);
+        });
     }
 }

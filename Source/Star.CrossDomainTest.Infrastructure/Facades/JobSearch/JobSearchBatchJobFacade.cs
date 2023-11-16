@@ -10,4 +10,6 @@ public class JobSearchBatchJobFacade : IBatchJobFacade
     }
 
     public GdprDeleteCvBatchJob GdprDeleteCv => new(_correlationIdCollector);
+
+    public HandleDeceasedPersonsBatchJob HandleDeceasedPersons => new(_correlationIdCollector);
 }

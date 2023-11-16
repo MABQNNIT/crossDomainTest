@@ -49,8 +49,8 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 Assert.AreEqual(1, henvisningerBefore.ReturnValue.Henvisninger.Count());
                 Assert.AreEqual(andenAktoerInitialSlutDato, henvisningerBefore.ReturnValue.Henvisninger.ElementAt(0).SlutDato);
 
-                var aktivitetstillaegBefore = executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
-                Assert.IsNull(aktivitetstillaegBefore.Result.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato);
+                var aktivitetstillaegBefore = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
+                Assert.IsNull(aktivitetstillaegBefore.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato);
 
                 var indkaldelserBefore = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V1.GetIndkaldelser());
                 Assert.AreEqual(1, indkaldelserBefore.ReturnValue.Indkaldelser.Count());
@@ -73,8 +73,8 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 Assert.AreEqual(1, henvisningerAfter.ReturnValue.Henvisninger.Count());
                 Assert.AreEqual(DateTime.Today, henvisningerAfter.ReturnValue.Henvisninger.ElementAt(0).SlutDato);
 
-                var getAktivitetstillaegAfter = executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
-                var aktivitetstillaegAfter = getAktivitetstillaegAfter.Result.ReturnValue.Aktivitetstillaeg;
+                var getAktivitetstillaegAfter = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
+                var aktivitetstillaegAfter = getAktivitetstillaegAfter.ReturnValue.Aktivitetstillaeg;
                 Assert.AreEqual(1, aktivitetstillaegAfter.Count());
                 DateTime? slutdato = aktivitetstillaegAfter.ElementAt(0).Slutdato;
                 //Assert.IsNotNull(slutdato); //TODO: Skal med når FB402923 er rettet

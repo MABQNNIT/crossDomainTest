@@ -1106,7 +1106,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/starlogincertificate-db-crossdomaintest:{_containerEnvironment.StarLoginCertificateOidc.ImageVersion}", databaseName, "StarloginCertificate.mdf","StarloginCertificate_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/certificatelogin-db:{_containerEnvironment.StarLoginCertificateOidc.ImageVersion}", databaseName, "StarloginCertificate.mdf","StarloginCertificate_log.ldf", credentialSet);
 
         _dataFilesList.Add(databaseFiles);
         return this;

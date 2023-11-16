@@ -8,7 +8,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes
 {
     public record StarLoginCertificateOidcEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database) : IWebApi, IDatabase
     {
-        public string BaseName() => new("certificatelogin.star.localhost"); 
+        public string ToDockerHttpsEndpoint(string name) => new($"https://{name}");
+        public string BaseName() => new("certificatelogin"); 
 
     }
 }

@@ -1,4 +1,5 @@
-﻿using System.Net.Http;
+﻿using Star.Foundation.WebApiCore.Helpers;
+using System.Net.Http;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -32,8 +33,7 @@ internal class CustomHandler : DelegatingHandler
             }
         }
 
-        //TODO: get header value from Star.Foundation
-        if (response.Headers.TryGetValues("X-CorrelationId", out IEnumerable<string>? values))
+        if (response.Headers.TryGetValues(CommonHttpHeaders.CorrelationIdHeader, out IEnumerable<string>? values))
         {
             string? correlationIdString = values?.FirstOrDefault();
             if (Guid.TryParse(correlationIdString, out Guid correlationId))

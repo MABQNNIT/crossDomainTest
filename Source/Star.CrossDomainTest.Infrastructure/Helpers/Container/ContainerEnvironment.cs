@@ -34,7 +34,7 @@ internal class ContainerEnvironment : IContainerEnvironment
     public IdentityServerEnvironment IdentityServer { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public DatabaseServer DatabaseServer { get; internal set; }
     public AuthAccessEnvironment AuthAccess { get; internal set; } = new(ImageVersionAzureDevops, null, null);
-    public ApiGatewayEnvironment ApiGateway { get; internal set; } = new(ImageVersionGithub, null);
+    public ApiGatewayEnvironment ApiGateway { get; internal set; } = new(ImageVersionAzureDevops, null);
     public EventBrokerEnvironment EventBroker { get; internal set; } = new(ImageVersionGithub, null);
     public DatabaseContext? ProfileDataDb { get; internal set; }
     public DatabaseContext? BrokerServicesDb { get; internal set; }

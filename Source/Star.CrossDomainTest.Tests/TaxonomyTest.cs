@@ -52,10 +52,10 @@ public class TaxonomyTest
             Assert.NotNull(exception);
             Assert.AreEqual(4575, exception?.ErrorCode);
 
-            var getRequest = await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V2.GetOccupations());
+            var request = await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V2.GetOccupations());
 
             // TODO: Assert occupation
-            Assert.NotNull(getRequest);
+            Assert.NotNull(request);
         }
     }
 
@@ -73,8 +73,6 @@ public class TaxonomyTest
 
         await using (TestExecutor executor = await TestExecutor.Create(testPerson, environmentBuilder))
         {
-            await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V1.CreateOccupation());
-
             var unknownCaller = "12345"; // Organisation code that does not exist
 
             var exceptionWrite = Assert.ThrowsAsync<ServiceCallFailedException>(async () => await executor.InTaxonomy().AsJobCenter(unknownCaller).Call(x => x.EscoStar.V1.CreateOccupation()));

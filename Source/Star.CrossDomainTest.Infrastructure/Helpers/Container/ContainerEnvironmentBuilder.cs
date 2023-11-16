@@ -1215,7 +1215,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
-            .WithImage("starplatform.azurecr.io/apigateway:latest-stable-2023.4")
+            .WithImage($"starplatform.azurecr.io/apigateway:{_containerEnvironment.ApiGateway.ImageVersion}")
             .WithName(GetName("apigateway"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)

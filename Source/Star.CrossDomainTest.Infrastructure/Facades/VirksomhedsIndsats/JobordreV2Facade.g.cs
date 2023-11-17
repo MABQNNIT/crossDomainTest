@@ -116,6 +116,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
              }
         }
 
+        public async Task<GetCompanyJobcenterAffiliationResponseDto> GetCompanyJobcenterAffiliation(string cvr, string pNummer)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetCompanyJobcenterAffiliationAsync(cvr, pNummer, activeOrganisation, requestUserMetadata));
+        }
+
         public async Task<GetJobordreResponseDto> GetJobordre(Guid jobordreIdentifier)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);

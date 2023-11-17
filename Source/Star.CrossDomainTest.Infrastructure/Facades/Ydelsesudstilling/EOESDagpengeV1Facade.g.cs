@@ -47,7 +47,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
         public class CreateEOESDagpengeperiodeRequestDtoWrapper
         {
              public Guid? EoesDagpengeperiodeId { get; set; }
-             public LandekodeTypeCodeList UdbetalingslandType { get; set; }
+             public LandeIdentifikationsTypeCodeList UdbetalingslandType { get; set; }
              public DateTime Startdato { get; set; }
              public DateTime Slutdato { get; set; }
 

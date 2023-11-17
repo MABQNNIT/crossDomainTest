@@ -1,0 +1,102 @@
+﻿#nullable enable
+#pragma warning disable CS8618 //Non-nullable property
+using Microsoft.Extensions.DependencyInjection;
+using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.Foundation.Framework.Security;
+using Star.JobSearch.ClientApi.Shared;
+using Star.JobSearch.ClientApi.V2.Joboenske;
+using System;
+using System.Collections.Generic;
+using System.Net.Http;
+using System.Threading.Tasks;
+using System.CodeDom.Compiler;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
+{
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
+    public partial class JoboenskeV2Facade : ServiceFacadeBase<JoboenskeClient>
+    {
+        private readonly IJobSearchDefaultDataProvider _defaultDataProvider;
+        private readonly IJobSearchEndpointProvider _endpointProvider;
+
+        public JoboenskeV2Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        {
+            _defaultDataProvider = serviceProvider.GetRequiredService<IJobSearchDefaultDataProvider>();
+            _endpointProvider = serviceProvider.GetRequiredService<IJobSearchEndpointProvider>();
+        }
+
+        public async Task<Guid> CreateJoboenske(JoboenskeDtoBase body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.CreateJoboenskeAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task CreateJoboensker(JoboenskerDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.CreateJoboenskerAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task CreateJoboensker(Action<JoboenskerDtoWrapper>? action = null)
+        {
+            JoboenskerDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateJoboenskerInJoboenskeV2Facade();
+            action?.Invoke(input);
+            JoboenskerDto body = input.Build();
+
+            await CreateJoboensker(body);
+        }
+
+        public class JoboenskerDtoWrapper
+        {
+             public ICollection<JoboenskeDto> Joboensker { get; set; }
+
+             public JoboenskerDto Build()
+             {
+                 return new JoboenskerDto(Joboensker);
+             }
+        }
+
+        public async Task<JoboenskehistorikResponseDto> Getjoboenskehistorik()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetjoboenskehistorikAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<JoboenskerDto> GetJoboensker()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetJoboenskerAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        protected override JoboenskeClient GetServiceClient(HttpClient httpClient) => new JoboenskeClient(httpClient);
+
+        protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
+
+        private static ActiveOrganisationDto CreateActiveOrganisation(ISecurityContext securityContext)
+        {
+            return new ActiveOrganisationDto(securityContext.ImpersonatedAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.ImpersonatedAuthority.OrganisationType);
+        }
+
+        private static RequestUserMetadataDto CreateRequestUserMetadata(ISecurityContext securityContext)
+        {
+            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.CallingAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.CallingAuthority.OrganisationType);
+            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Caller.CallerType, securityContext.Caller.Email, securityContext.Caller.Identifier, securityContext.Caller.FullName);
+            return new RequestUserMetadataDto(DateTime.Now, requestOrganisationStructure, requestUserStructure);
+        }
+    }
+}
+#pragma warning restore CS8618 //Non-nullable property

@@ -17,7 +17,10 @@ public class TaxonomyTestContext : TestContextBase<TaxonomyImpersonatedTestConte
         return new TaxonomyImpersonatedTestContext(new TaxonomyFacades(testPerson, securityContext, serviceProvider), Environment, eventMonitor, correlationIdCollector);
     }
 
-    protected override string GetConnectionString() => throw new NotImplementedException();
+    protected override string GetConnectionString()
+    {
+        return Environment.Taxonomy!.Database!.GetConnectionString(true);
+    }
 
     protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Enumerable.Empty<EventReceiverContainer?>();
 }

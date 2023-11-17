@@ -16,7 +16,9 @@
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Playwright.NUnit" Version="1.39.0" />
 		<PackageReference Include="Microsoft.Extensions.Http" Version="7.0.0" />
+        <PackageReference Include="Star.AuthAccessEngine.CodeLists" Version="2024.1.1" />
 		<PackageReference Include="Microsoft.Extensions.Http.Polly" Version="7.0.13" />
+		<PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="2023.4.34" />
 		<PackageReference Include="Star.Borgerindsats.ClientApi" Version="2023.4.0.82" />
 		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2023.4.0.82" />
 		<PackageReference Include="Star.Borgerkommunikation.ClientApi" Version="2023.4.0.44" />
@@ -26,11 +28,12 @@
 		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2023.4.0.41" />
 		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2023.4.0.89" />
 		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2023.4.0.89" />
-		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2023.4.0.77" />
-		<PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2023.4.0.77" />
-		<PackageReference Include="Star.Foundation.Framework" Version="2023.4.0.77" />
-		<PackageReference Include="Star.Foundation.Security" Version="2023.4.0.77" />
-		<PackageReference Include="Star.Foundation.DataAccess" Version="2023.4.0.77" />
+		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2024.1.0.17" />
+		<PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2024.1.0.17" />
+		<PackageReference Include="Star.Foundation.Framework" Version="2024.1.0.17" />
+		<PackageReference Include="Star.Foundation.Security" Version="2024.1.0.17" />
+		<PackageReference Include="Star.Foundation.DataAccess" Version="2024.1.0.17" />
+        <PackageReference Include="Star.Foundation.WebApiCore" Version="2024.1.0.17" />
 		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2023.4.0.30" />
 		<PackageReference Include="Star.Kontaktforloeb.ClientApi" Version="2023.4.0.66" />
 		<PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2023.4.0.66" />

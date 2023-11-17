@@ -1,4 +1,5 @@
 ﻿using Star.Borgerindsats.CrossDomainTest;
+using Star.Borgerkommunikation.CodeLists;
 using Star.Borgerkommunikation.CrossDomainTest;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
@@ -82,15 +83,15 @@ public class TestPersonBuilder
     }
 
     [Description("Person statuskode")]
-    public TestPersonBuilder WithPersonCivilRegistrationStatus(PersonCivilRegistrationStatusType personCivilRegistrationStatus)
+    public TestPersonBuilder WithPersonCivilRegistrationStatus(PersonCivilRegistrationStatusTypeCodeList personCivilRegistrationStatus)
     {
-        _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonCivilRegistrationStatusType((JobSearch.Cv.DomainModel.CodeLists.Static.PersonCivilRegistrationStatusTypeCodeList)personCivilRegistrationStatus));
-        _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithPersonCivilRegistrationStatusType((Borgerkommunikation.DomainModel.CodeLists.Static.PersonCivilRegistrationStatusTypeCodeList)personCivilRegistrationStatus));
-        _visiteringOgStatusTestPersonCreatorActions.Add(creator => creator?.WithPersonCivilRegistrationStatusType((VisiteringOgStatus.DomainModel.CodeLists.Static.PersonCivilRegistrationStatusTypeCodeList)personCivilRegistrationStatus));
-        _kontaktforloebTestPersonCreatorActions.Add(creator => creator?.WithPersonCivilRegistrationStatusType((Kontaktforloeb.DomainModel.CodeLists.Static.PersonCivilRegistrationStatusTypeCodeList)personCivilRegistrationStatus));
-        _borgerindsatsTestPersonCreatorActions.Add(creator => creator?.WithPersonCivilRegistrationStatusType((Borgerindsats.DomainModel.CodeLists.Static.PersonCivilRegistrationStatusTypeCodeList)personCivilRegistrationStatus));
-        _virksomhedsIndsatsTestPersonCreatorActions.Add(creator => creator?.WithPersonCivilRegistrationStatusType((VirksomhedsIndsats.DomainModel.CodeLists.Static.PersonCivilRegistrationStatusTypeCodeList)personCivilRegistrationStatus));
-        _matchTestPersonCreatorActions.Add(creator => creator?.WithPersonCivilRegistrationStatusType((Match.DomainModel.CodeLists.Static.PersonCivilRegistrationStatusTypeCodeList)personCivilRegistrationStatus));
+        _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonCivilRegistrationStatusType(personCivilRegistrationStatus));
+        _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithPersonCivilRegistrationStatusType(personCivilRegistrationStatus));
+        _visiteringOgStatusTestPersonCreatorActions.Add(creator => creator?.WithPersonCivilRegistrationStatusType(personCivilRegistrationStatus));
+        _kontaktforloebTestPersonCreatorActions.Add(creator => creator?.WithPersonCivilRegistrationStatusType(personCivilRegistrationStatus));
+        _borgerindsatsTestPersonCreatorActions.Add(creator => creator?.WithPersonCivilRegistrationStatusType(personCivilRegistrationStatus));
+        _virksomhedsIndsatsTestPersonCreatorActions.Add(creator => creator?.WithPersonCivilRegistrationStatusType(personCivilRegistrationStatus));
+        _matchTestPersonCreatorActions.Add(creator => creator?.WithPersonCivilRegistrationStatusType(personCivilRegistrationStatus));
 
         return this;
     }
@@ -248,14 +249,14 @@ public class TestPersonBuilder
     [Description("Kontaktgruppe")]
     public TestPersonBuilder WithContactGroup(ContactGroupTypeCodeList contactGroup, DateTime startDate, DateTime? endDate)
     {
-        _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithContactGroup((JobSearch.Cv.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate));
+        _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithContactGroup(contactGroup, startDate, endDate));
         _eksternKommunikationTestPersonCreatorActions.Add(creator => creator?.WithContactGroup(contactGroup, startDate, endDate));
-        _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithContactGroup((Borgerkommunikation.DomainModel.CodeLists.Static.KontaktgruppeTypeCodeList)contactGroup, startDate, endDate));
+        _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithContactGroup(contactGroup, startDate, endDate));
         _visiteringOgStatusTestPersonCreatorActions.Add(creator => creator?.WithContactGroup(contactGroup, startDate, endDate));
-        _kontaktforloebTestPersonCreatorActions.Add(creator => creator?.WithKontaktgruppe((Kontaktforloeb.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate));
-        _borgerindsatsTestPersonCreatorActions.Add(creator => creator?.WithContactGroup((Borgerindsats.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup));
-        _virksomhedsIndsatsTestPersonCreatorActions.Add(creator => creator?.InContactGroup((VirksomhedsIndsats.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate));
-        _ydelsesudstillingTestPersonCreatorActions.Add(creator => creator?.WithContactGroup((Ydelsesudstilling.DomainModel.CodeLists.Static.ContactGroupTypeCodeList)contactGroup, startDate, endDate));
+        _kontaktforloebTestPersonCreatorActions.Add(creator => creator?.WithKontaktgruppe(contactGroup, startDate, endDate));
+        _borgerindsatsTestPersonCreatorActions.Add(creator => creator?.WithContactGroup(contactGroup));
+        _virksomhedsIndsatsTestPersonCreatorActions.Add(creator => creator?.InContactGroup(contactGroup, startDate, endDate));
+        _ydelsesudstillingTestPersonCreatorActions.Add(creator => creator?.WithContactGroup(contactGroup, startDate, endDate));
 
         return this;
     }
@@ -263,8 +264,8 @@ public class TestPersonBuilder
     [Description("Personkategori")]
     public TestPersonBuilder WithPersonCategory(PersonCategoryTypeCodeList personCategory, DateTime? incidentDate = null, Guid? externalIdentifier = null, string correctionComment = "Personkategori rettet")
     {
-        _kontaktforloebTestPersonCreatorActions.Add(creator => creator?.WithPersonkategori((Kontaktforloeb.DomainModel.CodeLists.Static.PersonCategoryTypeCodeList)personCategory, incidentDate, externalIdentifier));
-        _borgerindsatsTestPersonCreatorActions.Add(creator => creator?.WithPersonkategori((Borgerindsats.DomainModel.CodeLists.Static.PersonCategoryTypeCodeList)personCategory, incidentDate, externalIdentifier));
+        _kontaktforloebTestPersonCreatorActions.Add(creator => creator?.WithPersonkategori(personCategory, incidentDate, externalIdentifier));
+        _borgerindsatsTestPersonCreatorActions.Add(creator => creator?.WithPersonkategori(personCategory, incidentDate, externalIdentifier));
         _visiteringOgStatusTestPersonCreatorActions.Add(creator => creator?.WithPersonCategory((VisiteringOgStatus.CodeLists.PersonCategoryTypeCodeList)personCategory, correctionComment, incidentDate));
         return this;
     }

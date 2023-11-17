@@ -101,4 +101,9 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
     public CvV3Facade.UpdateSpokenLanguageRequestDtoWrapper GetDefaultDataForUpdateSpokenLanguageInCvV3Facade() => throw new NotImplementedException();
     public CvV2Facade.UpdateVolunteeringExperienceRequestDtoWrapper GetDefaultDataForUpdateVolunteeringExperienceInCvV2Facade() => throw new NotImplementedException();
     public CvV3Facade.UpdateVolunteeringExperienceRequestDtoWrapper GetDefaultDataForUpdateVolunteeringExperienceInCvV3Facade() => throw new NotImplementedException();
+
+    public JoboenskeV2Facade.JoboenskerDtoWrapper GetDefaultDataForCreateJoboenskerInJoboenskeV2Facade()
+    {
+        throw new NotImplementedException();
+    }
 }

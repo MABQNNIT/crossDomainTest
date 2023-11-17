@@ -1,4 +1,4 @@
-﻿using Star.Borgerkommunikation.DomainModel.CodeLists.Static;
+﻿using Star.Borgerkommunikation.CodeLists;
 using Star.VisiteringOgStatus.CodeLists;
 
 namespace Star.CrossDomainTest.Infrastructure

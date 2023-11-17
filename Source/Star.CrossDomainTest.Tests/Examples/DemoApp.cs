@@ -1,5 +1,5 @@
 ﻿using FluentAssertions;
-using Star.Borgerkommunikation.DomainModel.CodeLists.Static;
+using Star.Borgerkommunikation.CodeLists;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
 using Star.EksternKommunikation.Events.Security.V1;

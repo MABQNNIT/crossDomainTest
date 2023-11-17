@@ -11,8 +11,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
         public JoboenskeFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             V1 = new JoboenskeV1Facade(testPerson, securityContext, serviceProvider);
+            V2 = new JoboenskeV2Facade(testPerson, securityContext, serviceProvider);
         }
 
         public JoboenskeV1Facade V1 { get; }
+        public JoboenskeV2Facade V2 { get; }
     }
 }

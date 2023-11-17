@@ -5,6 +5,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
 using Star.EksternKommunikation.Events.Security.V1;
 using Star.Foundation.EventCore;
 using Star.JobSearch.ClientApi.V1.CodeLists;
+using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.Examples;
 
@@ -17,6 +18,9 @@ public class DemoApp
     // - This demo all is not covering all features.
     // - See wiki for more: https://starwiki.atlassian.net/wiki/spaces/MOI/pages/4031283747/Vejledning+i+teknisk+brug+af+Tv+rg+ende+Test+rammev+rk
     [Test]
+    [Epic("123.4")]
+    [TestCaseNumber(12345)]
+    [Bug(12345)]
     public async Task Example1()
     {
         // First: specify domain(s) and components that the test need.

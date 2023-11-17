@@ -5,7 +5,4 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
-  <ItemGroup>
-    <PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="7.0.0-TEK-1376" />
-  </ItemGroup>
 </Project>

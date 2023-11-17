@@ -33,6 +33,7 @@ public class TaxonomyTest
     [Test]
     public async Task Taxonomy_OccupationsAsJobcenter_ShouldAllowReadNotWrite()
     {
+        // Arrange
         var subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
 
         IContainerEnvironmentBuilder environmentBuilder = CreateTaxonomyEnvironment();
@@ -44,6 +45,7 @@ public class TaxonomyTest
 
         await using (TestExecutor executor = await TestExecutor.Create(testPerson, environmentBuilder))
         {
+            // Act
             await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V1.CreateOccupation());
 
             var gentofte = AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte();
@@ -54,14 +56,15 @@ public class TaxonomyTest
 
             var request = await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V2.GetOccupations());
 
-            // TODO: Assert occupation
-            Assert.NotNull(request);
+            // Assert
+            Assert.Greater(request.ReturnValue.Occupations.Count, 0);
         }
     }
 
     [Test]
     public async Task Taxonomy_OccupationsAsUnknownOrganisation_ShouldNotAllowAccess()
     {
+        // Arrange
         var subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
 
         IContainerEnvironmentBuilder environmentBuilder = CreateTaxonomyEnvironment();
@@ -75,11 +78,14 @@ public class TaxonomyTest
         {
             var unknownCaller = "12345"; // Organisation code that does not exist
 
+            // Act
             var exceptionWrite = Assert.ThrowsAsync<ServiceCallFailedException>(async () => await executor.InTaxonomy().AsJobCenter(unknownCaller).Call(x => x.EscoStar.V1.CreateOccupation()));
+            var exceptionRead = Assert.ThrowsAsync<ServiceCallFailedException>(async () => await executor.InTaxonomy().AsJobCenter(unknownCaller).Call(x => x.EscoStar.V2.GetOccupations()));
+
+            // Assert
             Assert.NotNull(exceptionWrite);
             Assert.AreEqual(4575, exceptionWrite?.ErrorCode);
 
-            var exceptionRead = Assert.ThrowsAsync<ServiceCallFailedException>(async () => await executor.InTaxonomy().AsJobCenter(unknownCaller).Call(x => x.EscoStar.V2.GetOccupations()));
             Assert.NotNull(exceptionRead);
             Assert.AreEqual(4575, exceptionRead?.ErrorCode);
         }

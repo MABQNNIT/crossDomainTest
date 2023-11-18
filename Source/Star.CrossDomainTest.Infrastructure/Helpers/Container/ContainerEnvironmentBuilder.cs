@@ -1,4 +1,5 @@
-﻿using DotNet.Testcontainers.Networks;
+﻿using System.Diagnostics;
+using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using System.Security.Cryptography.X509Certificates;

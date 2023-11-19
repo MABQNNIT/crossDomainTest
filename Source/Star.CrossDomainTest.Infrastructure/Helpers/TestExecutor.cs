@@ -175,15 +175,12 @@ public class TestExecutor : IAsyncDisposable
     private static async Task SaveContainerLogs(IContainerEnvironment containerEnvironment)
     {
         StringBuilder sb = new();
-
-        foreach (var c in containerEnvironment.Containers
-                     .OrderBy(x => x.Name)
-                     .Where(x => x is not MsSqlContainer)) //we do not save logs from sql server as they are usually not interesting in troubleshooting
+        foreach (var c in containerEnvironment.Containers.OrderBy(x => x.GetType().Name).ThenBy(x=> x.Name))
         {
             var (stdout, stdError) = await c.GetLogsAsync(timestampsEnabled: true).ConfigureAwait(false);
-
+            string sha = await DockerUtil.GetImageShaAsync(c.Name);
             sb.AppendLine($"============================{c.Name}============================");
-            sb.AppendLine($"{c.Image.FullName}");
+            sb.AppendLine($"Container: {c.Name}, Image: {c.Image.FullName} {sha}");
             sb.AppendLine("----------------------------stdout----------------------------");
             sb.AppendLine(stdout);
             sb.AppendLine("----------------------------stderr----------------------------");

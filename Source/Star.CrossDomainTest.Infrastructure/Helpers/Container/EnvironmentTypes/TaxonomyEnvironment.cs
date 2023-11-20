@@ -8,6 +8,6 @@ public record TaxonomyEnvironment(string ImageVersion, WebApiContainer? WebApi, 
     }
 
     public string ToDockerHttpsEndpoint(string name) => new($"https://{name}:443/");
-    public string BaseName() => new("taxonomybackend");
+    public string BaseName() => new("taxonomy-webapi");
     public IWebApi GetWebApi() => this;
 }

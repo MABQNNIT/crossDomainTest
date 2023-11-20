@@ -29,7 +29,7 @@
         [Test]
         public async Task PersonaTest_GetSygedagpengemodtager_ExpectNoError()
         {
-            await BuildPerson(TestPersonBuilder.DataCatalog.GetSygedagpengemodtager());
+            await BuildPerson(TestPersonBuilder.DataCatalog.GetSygedagpengemodtagerFraLedighed());
         }
 
         [Test]
@@ -128,7 +128,6 @@
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
-                //.WithRabbitMq()
                 .WithProfileData()
                 .WithStagingDwh()
                 .WithJobSearchDb()

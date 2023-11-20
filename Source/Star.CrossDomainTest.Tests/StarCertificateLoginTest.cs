@@ -17,7 +17,6 @@ namespace Star.CrossDomainTest.Tests
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
-                var x = "breakpoint mig";
                 executor.Environment.StarLoginCertificateOidc.ImageVersion.Should().Be("latest-stable-2023.4");
             }
         }

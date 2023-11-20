@@ -12,5 +12,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
 
             return await Execute(x => x.GetCvAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
+
+        public async Task<Guid> CreateCvReference(string civilRegistrationIdentifier, CreateCvReferenceRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.CreateCvReferenceAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
     }
 }

@@ -42,11 +42,6 @@ public class TestExecutor : IAsyncDisposable
         ServiceProvider = BuildServiceProvider(Environment);
     }
 
-    public void SetCpr(string cpr)
-    {
-        TestPerson.CivilRegistrationIdentifier = cpr;
-    }
-
     public string SwitchCpr()
     {
         CivilRegistrationIdentifier cpr = new(TestPerson.CivilRegistrationIdentifier);

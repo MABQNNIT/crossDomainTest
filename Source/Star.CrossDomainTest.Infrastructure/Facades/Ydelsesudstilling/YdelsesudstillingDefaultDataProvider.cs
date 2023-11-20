@@ -1,4 +1,7 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
+﻿using Star.Foundation.Framework.Cqs.BatchJob;
+using Star.Ydelsesudstilling.ClientApi.V1.Feriedagpenge;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
 {
     internal class YdelsesudstillingDefaultDataProvider : IYdelsesudstillingDefaultDataProvider
     {
@@ -34,7 +37,16 @@
 
         public FeriedagpengeV1Facade.CreateFeriedagpengeperiodeRequestDtoWrapper GetDefaultDataForCreateFeriedagpengeperiodeInFeriedagpengeV1Facade()
         {
-            throw new NotImplementedException();
+            FeriedagpengeV1Facade.CreateFeriedagpengeperiodeRequestDtoWrapper wrapper = new();
+
+            wrapper.Ferieafholdelsesaar = DateTime.Today.Year;
+            wrapper.Feriedagpengesats = 100.12;
+            wrapper.Startdato = DateTime.Today.AddDays(10);
+            wrapper.Slutdato = DateTime.Today.AddDays(15);
+            wrapper.FeriedagpengeId = Guid.NewGuid();
+            wrapper.Feriedagpengedage = 5.0;
+
+            return wrapper;
         }
     }
 }

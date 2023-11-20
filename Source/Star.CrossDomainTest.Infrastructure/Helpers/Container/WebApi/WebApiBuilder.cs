@@ -33,6 +33,7 @@ public sealed class WebApiBuilder : ContainerBuilder<WebApiBuilder, WebApiContai
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Path", Constants.LocalPfxPath)
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", Constants.LocalPfxPassword)
             .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
+            //.WithEnvironment("Logging__LogLevel__Microsoft.EntityFrameworkCore.Database.Command", "Debug") //ensure that sql if only logged on debug level
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithExposedPort(443)
             .WithImagePullPolicy(imagePullPolicy: PullPolicy.Always)

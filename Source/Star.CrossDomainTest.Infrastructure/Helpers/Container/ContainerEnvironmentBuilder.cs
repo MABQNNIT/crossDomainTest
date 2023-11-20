@@ -17,10 +17,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private bool _sslTrustStoreCreated;
     private readonly List<IContainer> _containers = new();
     private readonly IList<DatabaseFiles> _dataFilesList = new List<DatabaseFiles>();
-
     private const bool IsLocalHost = false;
     private const bool DoCleanUp = true;
     private readonly ContainerEnvironment _containerEnvironment = new();
+    private const string Secret = "CrossDomainSecret123";
 
     internal ContainerEnvironmentBuilder()
     {
@@ -752,7 +752,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/taxonomy-db-thin:81", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/taxonomy-db-thin:{_containerEnvironment.Taxonomy.ImageVersion}", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -767,15 +767,16 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
             .DependsOnExpression(() => _containerEnvironment.ApiGateway.WebApi)
             .WithImage($"starplatform.azurecr.io/taxonomy:{_containerEnvironment.Taxonomy.ImageVersion}")
-            .WithName(GetName("taxonomybackend"))
+            .WithName(GetName("taxonomy-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetName)
             .WithEnvironment("ConnectionStrings__TaxonomyUserConnectionString", _containerEnvironment.Taxonomy.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("AppSettings__ConceptUriNameSpace", "http://data.star.dk/esco-star/occupation/")
-            .WithEnvironment("IdentityServerSettings__Authority", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
-            .WithEnvironment("IdentityServerSettings__ValidIssuer", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
+            .WithEnvironment("IdentityServer__Authority", _containerEnvironment.IdentityServer!.WebApi!.ToDockerHttpsEndpoint())
+            .WithEnvironment("IdentityServer__ValidIssuer", $"{_containerEnvironment.IdentityServer!.WebApi!.ToDockerHttpsEndpoint()}")
             .WithEnvironment("IdentityServer__Audience", "taxonomy")
+            .WithEnvironment("STAR_UseNewIam", "true")
             .WithEnvironment("UseNewSecurity", "true")
             .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
@@ -1027,13 +1028,15 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var container = new ContainerBuilder()
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
-            .WithImage("starplatform.azurecr.io/identityserverseeder:8-RC")
+            .WithImage("starplatform.azurecr.io/identityserverseeder:latest-stable-2023.4")
             .WithName(GetName($"{_containerEnvironment.IdentityServer.BaseName()}-seeder"))
-            .WithEnvironment("ConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
-            .WithEnvironment("AZURE_CLIENT_SECRET", ".lT8Q~OTWByg_kluhuoFm6l1cpaMyjAtcu6CYatc") //Will expire at some point
-            .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d75")
-            .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
+            .WithEnvironment("IdentityStoreOptions__ConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("DomainSecrets__taxonomysecret", Secret)
+            .WithEnvironment("IdentityStoreOptions__UpdateIdentityServerConfiguration", "true")
+            //TODO: Fix taxonomiAdmin paths - but only if taxonomy admin is running
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__RedirectUri", "https://taxonomyadmin-t12.star.localhost/bff/signin-oidc")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__PostLogoutRedirectUri", "https://taxonomyadmin-t12.star.localhost/bff/signout-callback-oidc")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__BackChannelLogoutUri", "https://taxonomyadmin-t12.star.localhost/bff/duendebff/backchannel")
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .Build();
@@ -1055,13 +1058,27 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .WithEnvironment("ConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .AddLogConfiguration("identityserverbackend")
-            .WithEnvironment("IssuerUri", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
+            .WithEnvironment("IssuerUri", $"https://{_containerEnvironment.GetEnvironmentCode()}-identityserverbackend.star.localhost/")
             .WithEnvironment("UserAccessRestService__BaseUrl", _containerEnvironment.AuthAccess.ToDockerHttpsWebServiceUserEndpoint(GetName(_containerEnvironment.AuthAccess.BaseName())))
             .WithEnvironment("UserAccessRestService__GetAccessScopesPath", "/accessscopes/{subjectSerialNumber}/{organisationCode}/{organisationType}/{domainName}")
+            .WithEnvironment("Idps__CertificateLogin__Enable", "true")
+            .WithEnvironment("Idps__CertificateLogin__Scheme", "certificate")
+            .WithEnvironment("Idps__CertificateLogin__Name", "Certificate Login")
+            .WithEnvironment("Idps__CertificateLogin__Authority", "https://certificatelogin.star.localhost")
+            .WithEnvironment("Idps__CertificateLogin__ValidIssuer", "https://certificatelogin.star.localhost")
+            .WithEnvironment("Idps__CertificateLogin__ClientId", "IdentityServer")
+            .WithEnvironment("Idps__CertificateLogin__Secret", "0e159dc2-c774-4888-925f-86e7761e54ac")
+            .WithEnvironment("Idps__NemloginLogin__Enable", "true")
+            .WithEnvironment("Idps__NemloginLogin__Scheme", "nemlogin")
+            .WithEnvironment("Idps__NemloginLogin__Name", "NemLog-in Login")
+            .WithEnvironment("Idps__NemloginLogin__SubIdps__0", "preproduktion")
+            .WithEnvironment("Idps__NemloginLogin__Authority", "https://nemlogin.star.localhost")
+            .WithEnvironment("Idps__NemloginLogin__ValidIssuer", "https://nemlogin.star.localhost")
+            .WithEnvironment("Idps__NemloginLogin__ClientId", "IdentityServer")
+            .WithEnvironment("Idps__NemloginLogin__Secret", "0e159dc2-c774-4888-925f-86e7761e54ac")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-
             .Build();
 
         _containers.Add(container);
@@ -1231,7 +1248,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
-            .WithImage("starplatform.azurecr.io/apigateway:2023.4.10")
+            .WithImage($"starplatform.azurecr.io/apigateway:{_containerEnvironment.ApiGateway.ImageVersion}")
             .WithName(GetName("apigateway"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -1245,7 +1262,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("FeatureManagement__DisableAllRevocationChecks", "true")
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithEnvironment("ProviderOptions__CertificateForwardingHeader", "X-Forwarded-Tls-Client-Cert")
-            .WithEnvironment("taxonomysecret", "FIG58wIi2zq2VD93")
+            .WithEnvironment("taxonomysecret", Secret)
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)

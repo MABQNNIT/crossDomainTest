@@ -82,7 +82,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private void WithInitContainer()
     {
         _initContainer = new ContainerBuilder()
-            .WithImage("starplatform.azurecr.io/initcontainer:temp3")
+            .WithImage("starplatform.azurecr.io/initcontainer:temp6")
             .WithName(GetName("init-container"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -1084,7 +1084,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             //.WithLabel("traefik.http.routers.starloginui.tls", "true")
             //.WithLabel("traefik.http.services.starloginui.loadbalancer.server.scheme", "https")
             //.WithLabel("traefik.http.services.starloginui.loadbalancer.server.port", "3000")
-            .WithPortBinding(port, 443) 
+            .WithPortBinding(port, 3000) 
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .WithCleanUp(DoCleanUp)

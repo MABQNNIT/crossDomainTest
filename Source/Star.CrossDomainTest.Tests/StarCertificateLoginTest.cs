@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Tests
 
 
         [Test]
-        [Ignore("Lav database til certificateloginoidc først...!")]
+        //INDFØR TEST HER.
         public async Task GetCertificateLoginSetup()
         {
 
@@ -18,10 +18,8 @@ namespace Star.CrossDomainTest.Tests
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
                 var x = "breakpoint mig";
-                executor.Environment.StarLoginCertificateOidc.ImageVersion.Should().Be("latest-stable-2024");
+                executor.Environment.StarLoginCertificateOidc.ImageVersion.Should().Be("latest-stable-2023.4");
             }
-
-
         }
 
 

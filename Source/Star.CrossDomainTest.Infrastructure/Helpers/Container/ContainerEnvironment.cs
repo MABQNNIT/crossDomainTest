@@ -17,6 +17,7 @@ internal class ContainerEnvironment : IContainerEnvironment
     public DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; internal set; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; internal set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; internal set; }
+
     public JobSearchEnvironment JobSearch { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null, null);
     public EksterneDataEnvironment EksterneData { get; internal set; } = new(ImageVersionGithub, null, null, null, null);
     public EksternKommunikationEnvironment EksternKommunikation { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null, null, null);
@@ -36,6 +37,29 @@ internal class ContainerEnvironment : IContainerEnvironment
     public AuthAccessEnvironment AuthAccess { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public ApiGatewayEnvironment ApiGateway { get; internal set; } = new(ImageVersionAzureDevops, null);
     public EventBrokerEnvironment EventBroker { get; internal set; } = new(ImageVersionGithub, null);
+
+    public JobSearchEnvironment JobSearch { get; internal set; } = new("latest-stable", null, null, null, null, null, null);
+    public EksterneDataEnvironment EksterneData { get; internal set; } = new("latest-stable", null, null, null, null);
+    public EksternKommunikationEnvironment EksternKommunikation { get; internal set; } = new("latest-stable", null, null, null, null, null, null, null, null);
+    public BorgerkommunikationEnvironment Borgerkommunikation { get; internal set; } = new("latest-stable", null, null, null, null, null);
+    public VisiteringOgStatusEnvironment VisiteringOgStatus { get; internal set; } = new("latest-stable", null, null, null, null, null);
+    public KontaktforloebEnvironment Kontaktforloeb { get; internal set; } = new("latest-stable", null, null, null, null, null);
+    public BorgerindsatsEnvironment Borgerindsats { get; internal set; } = new("latest-stable", null, null, null, null, null, null);
+    public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; internal set; } = new("latest-stable", null, null, null, null, null, null);
+    public MatchEnvironment Match { get; internal set; } = new("latest-stable", null, null);
+    public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new("latest-stable", null, null, null, null, null, null);
+    public WebAppContainer? Lss { get; internal set; }
+    public JobnetEnvironment JobnetApp { get; internal set; } = new("latest-stable-2024.2", null, null, null);
+    public TaxonomyEnvironment Taxonomy { get; internal set; } = new("latest-stable", null, null);
+    public TaxonomyAdminEnvironment TaxonomyAdmin { get; internal set; } = new("latest-stable-2023.4", null, null);
+    public IdentityServerEnvironment IdentityServer { get; internal set; } = new("latest-stable-2023.4", null, null);
+    public StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; internal set; } = new("latest-stable-2023.4", null, null);
+    public StarLoginUiEnvironment StarLoginUi { get; internal set; } = new("latest-stable-2023.4", null, null);
+    public DatabaseServer DatabaseServer { get; internal set; }
+    public AuthAccessEnvironment AuthAccess { get; internal set; } = new("latest-stable-2023.4", null, null);
+    public WebApiContainer? ApiGateway { get; internal set; }
+    public IContainer? RabbitMqContainer { get; internal set; }
+
     public DatabaseContext? ProfileDataDb { get; internal set; }
     public DatabaseContext? BrokerServicesDb { get; internal set; }
 

@@ -89,6 +89,7 @@ public class LssTest
             .WithBorgerkommunikationDb().WithBorgerkommunikationWebApi()
             .WithBorgerindsatsDb().WithBorgerindsatsWebApi()
             .WithEksterneDataDb().WithEksterneDataWebApi()
+            .WithEksternkommunikationDb().WithEksternkommunikationWebApi()
             .WithVisiteringOgStatusDb().WithVisiteringOgStatusWebApi()
             .WithKontaktforloebDb().WithKontaktforloebWebApi()
             .WithVirksomhedsIndsatsDb().WithVirksomhedsIndsatsWebApi()

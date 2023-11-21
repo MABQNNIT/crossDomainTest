@@ -36,7 +36,9 @@ public sealed class WebAppBuilder : ContainerBuilder<WebAppBuilder, WebAppContai
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithImagePullPolicy(imagePullPolicy: PullPolicy.Always)
             .WithExposedPort(443)
-            .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()));
+            //Consider a wait strategy for react application
+            //.WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
+            ;
     }
 
     protected override WebAppBuilder Clone(IResourceConfiguration<CreateContainerParameters> resourceConfiguration)

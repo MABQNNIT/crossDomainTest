@@ -2,60 +2,57 @@
 
 public class PortManager
 {
-    //the PortManager must remain a singleton so we can ensure unique ports across concurrent running environments
-    public static readonly PortManager Instance = new();
-    private PortManager() { }
-    private int _wireMockPortCounter = 6000;
-    private int _sqlPortCounter = 1434;
-    private int _webApiPortCounter = 5000;
-    private int _webAppPortCounter = 7000;
-    private int _rabbitMqGuiPortCounter = 15673;
-    private int _rabbitMqServerPortCounter = 5673;
+    public static readonly PortManager Instance = InitializeAsync().GetAwaiter().GetResult();
+    private readonly Dictionary<string, int> _portCounters;
 
-    private static void Increment(ref int portCounter)
+    private PortManager(Dictionary<string, int> initialPorts)
     {
-        Interlocked.Increment(ref portCounter);
+        _portCounters = initialPorts;
     }
 
-    public int GetIncrementedWireMockPort()
+    private static async Task<PortManager> InitializeAsync()
     {
-        int port = _wireMockPortCounter;
-        Increment(ref _wireMockPortCounter);
-        return port;
+        Dictionary<string, int> portSeries = new()
+        {
+            { "WireMock", 6000 },
+            { "Sql", 1434 },
+            { "WebApi", 5000 },
+            { "WebApp", 7000 },
+            { "RabbitMqGui", 15673 },
+            { "RabbitMqServer", 5673 }
+        };
+
+        var usedPorts = await DockerUtil.GetExposedPortNumbers();
+
+        foreach (var key in portSeries.Keys.ToList())
+        {
+            int nextPort = portSeries[key];
+            while (usedPorts.Contains(nextPort))
+            {
+                nextPort++;
+            }
+
+            portSeries[key] = nextPort;
+        }
+
+        return new PortManager(portSeries);
     }
 
-    public int GetIncrementedSqlPort()
+    private int GetNextPort(string key)
     {
-        int port = _sqlPortCounter;
-        Increment(ref _sqlPortCounter);
-        return port;
+        if (_portCounters.TryGetValue(key, out int currentPort))
+        {
+            int newPort = Interlocked.Increment(ref currentPort);
+            _portCounters[key] = newPort;
+            return newPort - 1;
+        }
+        throw new ArgumentException($"Unknown key: {key}");
     }
 
-    public int GetIncrementedWebApiPort()
-    {
-        int port = _webApiPortCounter;
-        Increment(ref _webApiPortCounter);
-        return port;
-    }
-
-    public int GetIncrementedWebAppPort()
-    {
-        int port = _webAppPortCounter;
-        Increment(ref _webAppPortCounter);
-        return port;
-    }
-
-    public int GetIncrementedRabbitMqGuiPort()
-    {
-        int port = _rabbitMqGuiPortCounter;
-        Increment(ref _rabbitMqGuiPortCounter);
-        return port;
-    }
-
-    public int GetIncrementedRabbitMqServerPort()
-    {
-        int port = _rabbitMqServerPortCounter;
-        Increment(ref _rabbitMqServerPortCounter);
-        return port;
-    }
+    public int GetIncrementedWireMockPort() => GetNextPort("WireMock");
+    public int GetIncrementedSqlPort() => GetNextPort("Sql");
+    public int GetIncrementedWebApiPort() => GetNextPort("WebApi");
+    public int GetIncrementedWebAppPort() => GetNextPort("WebApp");
+    public int GetIncrementedRabbitMqGuiPort() => GetNextPort("RabbitMqGui");
+    public int GetIncrementedRabbitMqServerPort() => GetNextPort("RabbitMqServer");
 }

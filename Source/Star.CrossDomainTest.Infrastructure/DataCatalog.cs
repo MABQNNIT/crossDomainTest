@@ -29,7 +29,7 @@ namespace Star.CrossDomainTest.Infrastructure
                 .WithPersonCategory(PersonCategoryTypeCodeList.Aktivitetsparat);
         }
 
-        public TestPersonBuilder GetSygedagpengemodtager(string jobCenter = "10100", string municipality = "101")
+        public TestPersonBuilder GetSygedagpengemodtagerFraLedighed(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Sanne", "Sygedagpengemodtager", ContactGroupTypeCodeList.SygedagpengemodtagerFraLedighed, jobCenter, municipality);
         }

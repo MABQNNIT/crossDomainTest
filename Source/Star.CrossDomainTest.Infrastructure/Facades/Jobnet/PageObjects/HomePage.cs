@@ -7,7 +7,7 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
     private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton;
     public HomePage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _findYourNewJobSearchField = Arguments.Page.GetByTestId("searchfielddesktop");
+        _findYourNewJobSearchField = Arguments.Page.GetByTestId("searchcardfield");
         _searchButton = Arguments.Page.GetByTestId("searchcardfield-btn-desktop");
         //_acceptRequiredCookiesButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Kun nødvendige cookies" });
     }

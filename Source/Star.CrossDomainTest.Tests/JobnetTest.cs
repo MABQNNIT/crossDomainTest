@@ -18,9 +18,9 @@ public class JobnetTest
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             HomePage homePage = await context.GotoHomePage();
-            //await homePage.AcceptCookies();
-            //FindJobPage findJobPage = await homePage.FindYourNewJobSearch("elektriker");
-            //Assert.IsNotNull(findJobPage);
+            await homePage.AcceptCookies();
+            FindJobPage findJobPage = await homePage.FindYourNewJobSearch("elektriker");
+            Assert.IsNotNull(findJobPage);
         }
     }
 }

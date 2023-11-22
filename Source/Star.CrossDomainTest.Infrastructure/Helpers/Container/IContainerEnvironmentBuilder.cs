@@ -54,5 +54,6 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithIdentityServerDbSeeder();
     IContainerEnvironmentBuilder WithEksterneDataEventPublisher();
     IContainerEnvironmentBuilder WithJobnet();
+    IContainerEnvironmentBuilder WithTraefik();
     Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup);
 }

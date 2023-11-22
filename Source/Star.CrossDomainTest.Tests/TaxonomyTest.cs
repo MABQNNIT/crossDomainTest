@@ -276,6 +276,7 @@ public class TaxonomyTest
     private static IContainerEnvironmentBuilder CreateTaxonomyEnvironment()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+            .WithTraefik()
             .WithTaxonomyDb()
             .WithIdentityServerDb()
             .WithAuthAccessDb()

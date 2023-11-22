@@ -38,6 +38,7 @@ internal class ContainerEnvironment : IContainerEnvironment
     public EventBrokerEnvironment EventBroker { get; internal set; } = new(ImageVersionGithub, null);
     public DatabaseContext? ProfileDataDb { get; internal set; }
     public DatabaseContext? BrokerServicesDb { get; internal set; }
+    public TraefikEnvironment Traefik { get; internal set; } = new("v2.10.5", null);
 
     public IEnumerable<IBusinessDomainEnvironment> GetBusinessDomains()
     {

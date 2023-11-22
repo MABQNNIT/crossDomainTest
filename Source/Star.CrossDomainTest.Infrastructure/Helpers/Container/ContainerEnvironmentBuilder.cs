@@ -1,6 +1,8 @@
 ﻿using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
+using Microsoft.IdentityModel.Tokens;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
+using System.Collections.ObjectModel;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
@@ -14,6 +16,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private bool _networkCreated;
     private readonly IVolume _sslTrustStore;
     private bool _sslTrustStoreCreated;
+
+    private readonly Collection<IVolume> _nonGenericVolumes;
+    private bool _nonGenericVolumesCreated;
+
     private readonly List<IContainer> _containers = new();
     private readonly IList<DatabaseFiles> _dataFilesList = new List<DatabaseFiles>();
     private const bool IsLocalHost = false;
@@ -65,6 +71,18 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         }
         await _sslTrustStore.DisposeAsync();
 
+        if (_nonGenericVolumesCreated)
+        {
+            foreach(var nonGenericVolume in _nonGenericVolumes)
+            {
+                await nonGenericVolume.DeleteAsync();
+            }
+        }
+        foreach( var nonGenericVolume in _nonGenericVolumes)
+        {
+            await nonGenericVolume.DisposeAsync().ConfigureAwait(false);
+        }
+
         _disposed = true;
     }
 
@@ -92,6 +110,73 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         _containers.Add(_initContainer);
     }
+
+    #region traefik
+    public IContainerEnvironmentBuilder WithTraefik()
+    {
+        //.WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath) //don't need this but we could use the constants to store our volume stuff
+
+
+        var traefikConfigVolume = new VolumeBuilder()
+            .WithName(GetName("traefik-config", addDomainSuffix: false))
+            .Build();
+
+        var traefikCertsVolume = new VolumeBuilder()
+            .WithName(GetName("traefik-localcert-certs", addDomainSuffix: false))
+            .Build();
+
+        var traefikSslConfigVolume = new VolumeBuilder()
+            .WithName(GetName("traefik-ssl-config", addDomainSuffix: false))
+            .Build();
+
+        var dockerSocketVolume = new VolumeBuilder()
+            .WithName(GetName("docker-socket", addDomainSuffix: false))
+            .Build();
+
+        _nonGenericVolumes.Add(traefikSslConfigVolume);
+        _nonGenericVolumes.Add(traefikCertsVolume);
+        _nonGenericVolumes.Add(traefikSslConfigVolume);
+        _nonGenericVolumes.Add(dockerSocketVolume);
+
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
+
+        var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .WithImage($"starplatform.azurecr.io/traefik:{_containerEnvironment.Traefik.ImageVersion}")
+            .WithName(GetName("traefik"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .WithPortBinding(port, 8080) //Frontend UI for traefik
+            .WithPortBinding(443, 443) //Maybe we can't do this but it's kinda the point.
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly) //ca-certs:/etc/ssl/certs:rw
+            .WithVolumeMount(traefikConfigVolume, "/etc/traefik", AccessMode.ReadOnly) //./traefik_config:/etc/traefik:ro
+            .WithVolumeMount(traefikSslConfigVolume, "/usr/local/share/ca-certificates", AccessMode.ReadOnly) //./ssl_config/ca:/usr/local/share/ca-certificates:ro
+            .WithVolumeMount(traefikCertsVolume, "/etc/certs", AccessMode.ReadOnly) //./traefik_config/certs:/etc/certs:ro
+            .WithVolumeMount(dockerSocketVolume, "/var/run/docker.sock", AccessMode.ReadOnly) // /var/run/docker.sock:/var/run/docker.sock:ro
+            .WithCommand(
+                "--accessLog",
+                "--api",
+                "--api.dashboard",
+                "--api.insecure",
+                "--entrypoints.websecure.address=:443",
+                "--entrypoints.websecure.http.tls",
+                "--log",
+                "--log.level=DEBUG",
+                "--providers.docker",
+                "--providers.docker.exposedByDefault=false",
+                "--providers.file.filename=/etc/traefik/config.yml",
+                "--serverstransport.insecureskipverify")
+            .Build();
+
+        _containerEnvironment.Traefik = _containerEnvironment.Traefik with
+        {
+            WebApi = container
+        };
+
+        _containers.Add(container);
+        return this;
+    }
+    #endregion
 
     #region Borgerindsats
     public IContainerEnvironmentBuilder WithBorgerindsatsDb()
@@ -1513,6 +1598,15 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         await _sslTrustStore.CreateAsync().ConfigureAwait(false);
         _sslTrustStoreCreated = true;
+
+        if (_nonGenericVolumes != null && _nonGenericVolumes.Any())
+        {
+            foreach (var nonGenericVolume in _nonGenericVolumes)
+            {
+                await nonGenericVolume.CreateAsync().ConfigureAwait(false);
+            }
+            _nonGenericVolumesCreated = true;
+        }
 
         //Set a breakpoint here to get a complete manual docker pull statement list.
         string fullDockerPullDebugString = string.Join(Environment.NewLine, _containers.Select(x => "docker pull " + x.Image.FullName).Distinct());

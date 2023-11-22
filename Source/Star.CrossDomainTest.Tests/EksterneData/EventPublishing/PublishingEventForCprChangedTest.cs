@@ -12,7 +12,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
     public class PublishingEventForCprChangedTest
     {
         [Test]
-        // [TestCaseNumber(11111)]
+        // [TestCaseNumber(70109)]
         public async Task PublishBorgerstamdataOpdateretEvent_WithCprChange_ExpectAccessToPersonsCvWithNewCpr()
         {
             IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
@@ -99,13 +99,13 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 // Check kald til Ydelsesudstilling
                 var feriedagpengeperiode = await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.GetFeriedagpengeperiode(oldCivilRegistrationIdentifier, DateTime.Today.Year));
                 Assert.NotNull(feriedagpengeperiode.ReturnValue);
-                // TODO: Her forventes nedenstående Exception kastet - koden skal genindsættes
+                // TODO: Nedenstående Exception kastes ikke hvilket den skulle - koden skal genindsættes når FB405442 er rettet
                 //Assert.ThrowsAsync<ServiceCallFailedException>(async () =>
                 //{
                 //    await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.DeleteFeriedagpengeperiode(oldCivilRegistrationIdentifier, feriedagpengeId));
                 //});
 
-                // TODO: Følgende kald med det nye CPR fejler med: "Unknown cpr" - koden skal genindsættes
+                // TODO: Følgende kald med det nye CPR fejler med: "Unknown cpr" - koden skal genindsættes når FB405442 er rettet
                 //feriedagpengeperiode = await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.GetFeriedagpengeperiode(newCivilRegistrationIdentifier, DateTime.Today.Year));
                 //Assert.NotNull(feriedagpengeperiode.ReturnValue);
                 //await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.DeleteFeriedagpengeperiode(newCivilRegistrationIdentifier, feriedagpengeId));

@@ -2,27 +2,39 @@
 
 public class PortManager
 {
+    //Runs as a singleton to make sure that all tests are given unique and continuously increasing port numbers.
     public static readonly PortManager Instance = InitializeAsync().GetAwaiter().GetResult();
-    private readonly Dictionary<string, int> _portCounters;
-
-    private PortManager(Dictionary<string, int> initialPorts)
+    private readonly IDictionary<string, int> _portCounters;
+    private PortManager(IDictionary<string, int> initialPorts)
     {
         _portCounters = initialPorts;
     }
 
+    public int GetIncrementedWireMockPort() => GetNextPort("WireMock");
+    public int GetIncrementedSqlPort() => GetNextPort("Sql");
+    public int GetIncrementedWebApiPort() => GetNextPort("WebApi");
+    public int GetIncrementedWebAppPort() => GetNextPort("WebApp");
+    public int GetIncrementedRabbitMqGuiPort() => GetNextPort("RabbitMqGui");
+    public int GetIncrementedRabbitMqServerPort() => GetNextPort("RabbitMqServer");
+
+    private record KeyPortMap(string Key, int Port);
     private static async Task<PortManager> InitializeAsync()
     {
+        //Let's define several port series which makes all our types of
+        //container run in curtain "port-namespace". The numbers randomly chosen.
+        //Event receivers/batch jobs are not included as they do not expose any port
         Dictionary<string, int> portSeries = new()
         {
-            { "WireMock", 6000 },
-            { "Sql", 1434 },
             { "WebApi", 5000 },
-            { "WebApp", 7000 },
-            { "RabbitMqGui", 15673 },
-            { "RabbitMqServer", 5673 }
+            { "WebApp", 6000 },
+            { "WireMock", 7000 },
+            { "Sql", 1434 },            //don't occupy the default sql server port on 1433
+            { "RabbitMqGui", 15673 },   //don't occupy the default rabbit UI port on 15672
+            { "RabbitMqServer", 5673 }  //don't occupy the default rabbit port on 5672
         };
 
-        var usedPorts = await DockerUtil.GetExposedPortNumbers();
+        //get all ports that are currently exposed (=occupied) in Docker
+        ICollection<int> usedPorts = await DockerUtil.GetExposedPortNumbers();
 
         foreach (var key in portSeries.Keys.ToList())
         {
@@ -49,10 +61,4 @@ public class PortManager
         throw new ArgumentException($"Unknown key: {key}");
     }
 
-    public int GetIncrementedWireMockPort() => GetNextPort("WireMock");
-    public int GetIncrementedSqlPort() => GetNextPort("Sql");
-    public int GetIncrementedWebApiPort() => GetNextPort("WebApi");
-    public int GetIncrementedWebAppPort() => GetNextPort("WebApp");
-    public int GetIncrementedRabbitMqGuiPort() => GetNextPort("RabbitMqGui");
-    public int GetIncrementedRabbitMqServerPort() => GetNextPort("RabbitMqServer");
 }

@@ -17,7 +17,6 @@ public class PortManager
     public int GetIncrementedRabbitMqGuiPort() => GetNextPort("RabbitMqGui");
     public int GetIncrementedRabbitMqServerPort() => GetNextPort("RabbitMqServer");
 
-    private record KeyPortMap(string Key, int Port);
     private static async Task<PortManager> InitializeAsync()
     {
         //Let's define several port series which makes all our types of
@@ -60,5 +59,4 @@ public class PortManager
         }
         throw new ArgumentException($"Unknown key: {key}");
     }
-
 }

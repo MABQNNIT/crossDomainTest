@@ -1,4 +1,5 @@
-﻿using DotNet.Testcontainers.Networks;
+﻿using DotNet.Testcontainers.Builders;
+using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Elastic.CommonSchema;
 using Microsoft.IdentityModel.Tokens;
@@ -108,12 +109,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithPortBinding(port, 8080) //Frontend UI for traefik
-            .WithPortBinding(443, 443) //Maybe we can't do this but it's kinda the point.
+            .WithPortBinding(443, 443)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly) //ca-certs:/etc/ssl/certs:rw
-            .WithResourceMapping("/var/run/docker.sock", "/var/run/docker.sock") // /var/run/docker.sock:/var/run/docker.sock:ro
-            .WithResourceMapping("Star.CrossDomainTest.Infrastructure/VolumeContents/traefik_config", "/etc/traefik") //./traefik_config:/etc/traefik:ro
-            .WithResourceMapping("Star.CrossDomainTest.Infrastructure/VolumeContents/ssl_config/ca", "/usr/local/share/ca-certificates") //./ssl_config/ca:/usr/local/share/ca-certificates:ro
-            .WithResourceMapping("Star.CrossDomainTest.Infrastructure/VolumeContents/traefik_config/certs", "/etc/certs") //./traefik_config/certs:/etc/certs:ro
+            //.WithResourceMapping(GetDockerSocketPath(), "/var/run/docker.sock") // /var/run/docker.sock:/var/run/docker.sock:ro
+            .WithResourceMapping(GetTraefikConfig(), "/etc/traefik") //./traefik_config:/etc/traefik:ro
+            .WithResourceMapping(GetTraefikSSLConfig(), "/usr/local/share/ca-certificates") //./ssl_config/ca:/usr/local/share/ca-certificates:ro
+            .WithResourceMapping(GetTraefikCerts(), "/etc/certs") //./traefik_config/certs:/etc/certs:ro
             .WithCommand(
                 "--accessLog",
                 "--api",

@@ -55,7 +55,9 @@
 			<_Parameter1>DynamicProxyGenAssembly2</_Parameter1>
 		</AssemblyAttribute>
 	</ItemGroup>
-	<ItemGroup>
-	  <Folder Include="VolumeContents\" />
-	</ItemGroup>
+  <ItemGroup>
+    <None Update="Star.CrossDomainTest.Infrastructure\VolumeContents\traefik_config\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
 </Project>

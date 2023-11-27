@@ -37,6 +37,7 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public StarLoginUiEnvironment StarLoginUi { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public DatabaseServer DatabaseServer { get; internal set; }
     public AuthAccessEnvironment AuthAccess { get; internal set; } = new(ImageVersionAzureDevops, null, null);
+    public RedisEnvironment Redis { get; internal set; } = new(ImageVersionAzureDevops, null);
     public ApiGatewayEnvironment ApiGateway { get; internal set; } = new(ImageVersionAzureDevops, null);
     public EventBrokerEnvironment EventBroker { get; internal set; } = new(ImageVersionGithub, null);
     public DatabaseContext? ProfileDataDb { get; internal set; }
@@ -57,8 +58,8 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
         yield return Match;
     }
 
-    public IReadOnlyCollection<IContainer> Containers { get; internal set; }
-
+    public IReadOnlyCollection<IContainer> Containers { get; internal set; } = new List<IContainer>(0);
+    
     private readonly string _environmentCode = GenerateRandomSeed();
     public static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);
     public string GetEnvironmentCode() => _environmentCode;

@@ -21,6 +21,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private const bool IsLocalHost = false;
     private const bool DoCleanUp = true;
     private readonly ContainerEnvironment _containerEnvironment = new();
+    private readonly IVolume _startRedisScript;
+    private readonly IVolume _redisConf;
     private const string Secret = "FIG58wIi2zq2VD93";
 
     internal ContainerEnvironmentBuilder()
@@ -32,6 +34,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         _sslTrustStore = new VolumeBuilder()
             .WithName(GetName("cross-domain-test-ssl-trust-store", addDomainSuffix: false))
+            .Build();
+
+        _startRedisScript = new VolumeBuilder()
+            .WithName(GetName("start-redis-script", addDomainSuffix: false))
+            .Build();
+
+        _redisConf = new VolumeBuilder()
+            .WithName(GetName("redisConf", addDomainSuffix: false))
             .Build();
 
         StarLogger.Instance.MinLogLevel = LogLevel.Warning;
@@ -682,6 +692,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
             .DependsOnExpression(() => _containerEnvironment.Taxonomy.WebApi)
             .DependsOnExpression(() => _containerEnvironment.ApiGateway.WebApi)
+            .DependsOnExpression(() => _containerEnvironment.Redis.Redis)
             .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui-bff:{_containerEnvironment.TaxonomyAdmin.ImageVersion}")
             .WithName(GetName("taxonomyadminbff"))
             .WithCleanUp(DoCleanUp)
@@ -1351,6 +1362,28 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     }
 
     #endregion
+
+    public IContainerEnvironmentBuilder WithRedis()
+    {
+        int redisPort = PortManager.Instance.GetIncrementedRedisPort();
+
+        var container = new ContainerBuilder()
+            .WithName(GetName("redis"))
+            .WithNetwork(_network)
+            .WithImage("starplatform.azurecr.io/redis:7.2.2-alpine3.18")
+            .WithPortBinding(redisPort, 6379)
+            .WithWaitStrategy(Wait.ForUnixContainer())
+            .WithVolumeMount(_startRedisScript, "/start_redis.sh") //Cluster or no cluster?
+            .WithVolumeMount(_redisConf, "/usr/local/etc/redis/redis.conf")
+            .Build();
+
+        _containers.Add(container);
+        _containerEnvironment.Redis = _containerEnvironment.Redis with
+        {
+            Redis = container
+        };
+        return this;
+    }
 
     public IContainerEnvironmentBuilder WithApiGateway()
     {

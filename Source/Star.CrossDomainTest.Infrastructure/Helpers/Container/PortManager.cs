@@ -24,9 +24,9 @@ public class PortManager
         //Event receivers/batch jobs are not included as they do not expose any port
         Dictionary<string, int> portSeries = new()
         {
-            { "WebApi", 5000 },
-            { "WebApp", 6000 },
-            { "WireMock", 7000 },
+            { "WireMock", 5000 },
+            { "WebApi", 6000 },
+            { "WebApp", 7000 },
             { "Sql", 1434 },            //don't occupy the default sql server port on 1433
             { "RabbitMqGui", 15673 },   //don't occupy the default rabbit UI port on 15672
             { "RabbitMqServer", 5673 }  //don't occupy the default rabbit port on 5672

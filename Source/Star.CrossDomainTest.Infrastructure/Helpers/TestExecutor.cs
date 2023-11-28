@@ -332,13 +332,21 @@ public class TestExecutor : IAsyncDisposable
     }
     private UiTestArguments CreateArguments(IPage page, string baseUri)
     {
+        if (_playwright is null)
+        {
+            throw new InvalidOperationException(nameof(_playwright) +" cannot be null");
+        }
+        if (_browser is null)
+        {
+            throw new InvalidOperationException(nameof(_browser) + " cannot be null");
+        }
+
         return new(this, _playwright, _browser, page, new Uri(baseUri), _isHeadLess);
     }
 
     private async Task<IBrowserContext> GetBrowserContext()
     {
         //consider to handle more browser types: _playwright.Chromium (IBrowserType)
-
         TestContext testContext = TestContext.CurrentContext;
         string outputFolder = $"videos/{testContext.Test.ClassName}/{testContext.Test.Name}/";
 

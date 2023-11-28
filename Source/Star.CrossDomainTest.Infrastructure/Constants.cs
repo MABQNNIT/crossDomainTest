@@ -1,25 +1,19 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-
-namespace Star.CrossDomainTest.Infrastructure;
+﻿namespace Star.CrossDomainTest.Infrastructure;
 
 public class Constants
 {
     public const int WireMockDefaultHttpPort = 8080;
     public const int WireMockDefaultHttpsPort = 8443;
 
-    public const string
-        LSSClientCertPassword = "BxP3n!7D",
-        LSSCertSubjectName = "CVR:29973334-FID:9100000000506",
-        ModerniseringFunktionscertifikatFid = "CVR:14814833-FID:9200000001043",
-        CertificatePassword = "xuuqxk9791GUWC", //password in source code is by exception accepted as the pw is only used for this cert.
-        RabbitMqSubscriberUser = "RabbitSubUser",
-        RabbitMqSubscriberPassword = "WVU[Hv9Q8)", //this password is generated for this purpose only. Should be moves out of source code later.
-        RabbitMqPublisherUser = "RabbitPubUser",
-        RabbitMqPublisherPassword = "!!!-Hv9Q8["; //this password is generated for this purpose only. Should be moves out of source code later.
+    public const string 
+        LocalPfxPath = "/https/local.pfx",
+        LocalPfxPassword = "1234";
 
-    public static string GetConnectionString(bool isLocalhost, MsSqlContainer dBContainer)
-    {
-        string server = isLocalhost ? $".,{dBContainer.ExternalPort}" : $"{dBContainer.ContainerName},1433";
-        return $@"Server={server};Database={dBContainer.DatabaseName}; User Id={MsSqlBuilder.DefaultUsername}; Password={MsSqlBuilder.DefaultPassword};Trusted_Connection=False;Pooling=true;TrustServerCertificate=true";
-    }
+
+    //password in source code is by exception accepted as the pw is only used for this cert.
+    public static readonly CertificateInfo
+        LSSClientCertInfo = new("CVR:29973334-FID:9100000000506", "BxP3n!7D"),
+        ModerniseringFunktionscertifikatCertInfo = new("UI:DK-O:G:cfd06518-68a0-4f9f-8129-fca8064ad2e5", "snwbby8131GYCZ");
 }
+
+public record CertificateInfo(string SubjectName, string Password);

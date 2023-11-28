@@ -1,0 +1,18 @@
+﻿using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.Foundation.Framework.Security;
+using System;
+using System.CodeDom.Compiler;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
+{
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
+    public partial class AndenAktoerHenvisningFacades
+    {
+        public AndenAktoerHenvisningFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        {
+            V1 = new AndenAktoerHenvisningV1Facade(testPerson, securityContext, serviceProvider);
+        }
+
+        public AndenAktoerHenvisningV1Facade V1 { get; }
+    }
+}

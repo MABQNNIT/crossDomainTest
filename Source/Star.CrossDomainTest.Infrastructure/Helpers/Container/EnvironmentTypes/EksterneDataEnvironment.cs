@@ -1,7 +1,11 @@
-﻿using DotNet.Testcontainers.Containers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+public record EksterneDataEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database, DatabaseContext? StagingDatabase, BuildBatchJobContainerDelegate? EventPublisherBatchJob) : IBusinessDomainEnvironment, IWebApi, IDatabase
+{
+    public IEnumerable<EventReceiverContainer?> GetEventReceiverContainers()
+    {
+        yield break;
+    }
 
-public record EksterneDataEnvironment(string ImageVersion, WebApiContainer? WebApi, MsSqlContainer? Database, IContainer? EventPublisherBatchJob);
+    public IWebApi GetWebApi() => this;
+}

@@ -1,47 +1,99 @@
-﻿using NUnit.Framework;
-using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using System.Threading.Tasks;
+﻿using FluentAssertions;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
+using Star.JobSearch.ClientApi.Shared;
 
 namespace Star.CrossDomainTest.Tests;
 
+[Parallelizable(ParallelScope.Self)]
+[TestFixture]
+[Category("UiTest")]
 public class LssTest
 {
     [Test]
     public async Task TestLss()
     {
-	    IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
-            .WithRabbitMq()
-            .WithProfileData()
-            .WithStagingDwh()
-            .WithMockServerDfdg("Simple1")
-            .WithMockServerJobnet("Simple1")
-            .WithMockServerLegacy("Simple1")
-            .WithJobSearchDb()
-            .WithJobSearchWebApi()
-            .WithLss()
-            .Build();
+        IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        TestPersonBuilder builder = TestPersonBuilder.Empty();
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog
+            .GetDagpengeModtager()
+            .InBorgerkommunikation(x => x.WithAuthorityJobCenter("75100", "JobCenter75100").WithAuthorityJobCenter("75101", "JobCenter75101"))
+            .InEksterneData(x => x.WithJobCenterInformation("Jobcenter Aarhus", 75100).WithJobCenterInformation("Jobcenter København", 10100))
+            .WithDefaultCv();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
+            await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense(x => x.DriverLicenseType = DriverLicenseTypeCodeList.AM));
+
+            LssTestContext context = await executor.CreateLssContext();
+            FrontPage frontPage = await context.GotoFrontPage();
+            StatusPage statusPage = await frontPage.SearchPerson();
+            CvPage cvPage = await statusPage.VisCv();
+
+            string cpr = await cvPage.ReadCprNumber();
+            string name = await cvPage.ReadName();
+            string address = await cvPage.ReadAddress();
+            string driversLicense = await cvPage.ReadDriversLicenseType();
+            string jobCenterCode = await cvPage.ReadJobcenterId();
+
+            Assert.AreEqual(executor.TestPerson.CivilRegistrationIdentifier, cpr);
+            Assert.AreEqual("Entesar Vicento Friis-Scheel", name);
+            address.Should().Contain("Købmagergade 52A");
+            driversLicense.Should().Be("Stor knallert (AM)");
+            jobCenterCode.Should().Be("10100");
         }
     }
 
-    [Test, Ignore("This is only a temp setup test")]
-    public async Task TestLssForSit()
+    [Test]
+    public async Task UpdateJobcentertilknytningViaLss()
     {
-	    IContainerEnvironmentBuilder environment = ContainerEnvironmentBuilderFactory.Create()
-            //.WithMockServerAmportal("Simple1")
-            //.WithMockServerSsoService("Simple1")
-            .WithLssForSit()
-            .Build();
+        IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        TestPersonBuilder builder = TestPersonBuilder.Empty();
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog
+            .GetDagpengeModtager()
+            .InBorgerkommunikation(x => x.WithAuthorityJobCenter("75100", "JobCenter75100").WithAuthorityJobCenter("75101", "JobCenter75101"))
+            .InEksterneData(x => x.WithJobCenterInformation("Jobcenter Aarhus", 75100).WithJobCenterInformation("Jobcenter København", 10100))
+            .WithDefaultCv();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environment))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
+            var cv = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
+            cv.ReturnValue.CvProfile.JobcenterInfo.JobcenterId.Should().Be(10100);
+
+            LssTestContext context = await executor.CreateLssContext();
+            FrontPage frontPage = await context.GotoFrontPage();
+            StatusPage statusPage = await frontPage.SearchPerson();
+
+            JobcenterTilknytningPage page = await statusPage.RedigerJobcentertilknytning();
+            StatusPage statusPage2 = await page.SkiftJobcenter("75100");
+
+            string html = await statusPage2.GetHtml();
+            html.Should().Contain($"Jobcentertilknytningen for borgeren med CPR-nr. {executor.TestPerson.CivilRegistrationIdentifier} blev redigeret.");
+
+            var cvAfter = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
+            cvAfter.ReturnValue.CvProfile.JobcenterInfo.JobcenterId.Should().Be(75100);
         }
+    }
+
+    private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
+    {
+        return ContainerEnvironmentBuilderFactory.Create()
+            .WithRabbitMq()
+            .WithProfileData()
+            .WithStagingDwh()
+            .WithMockServerDfdg(scriptSubFolder: "Simple1")
+            .WithMockServerJobnet(scriptSubFolder: "Simple1")
+            .WithMockServerLegacy(scriptSubFolder: "Simple1")
+            .WithJobSearchDb().WithJobSearchWebApi()
+            .WithJobSearchEventReceiver(StarApplication.Borgerkommunikation)
+            .WithBorgerkommunikationDb().WithBorgerkommunikationWebApi()
+            .WithBorgerindsatsDb().WithBorgerindsatsWebApi()
+            .WithEksterneDataDb().WithEksterneDataWebApi()
+            .WithEksternkommunikationDb().WithEksternkommunikationWebApi()
+            .WithVisiteringOgStatusDb().WithVisiteringOgStatusWebApi()
+            .WithKontaktforloebDb().WithKontaktforloebWebApi()
+            .WithVirksomhedsIndsatsDb().WithVirksomhedsIndsatsWebApi()
+            .WithYdelsesudstillingDb().WithYdelsesudstillingWebApi()
+            .WithLss();
     }
 }

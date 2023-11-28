@@ -1,8 +1,6 @@
-﻿using System;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers;
-
-public class RandomCprGenerator
+public class RandomCprGenerator : ICprGenerator
 {
     public string Generate(int age, Func<string, bool> checkIfPersonAlreadyExists, int maxRetries = 10)
     {
@@ -31,7 +29,7 @@ public class RandomCprGenerator
         throw new Exception("Unable to generate random cpr");
     }
 
-    public string GenerateCprWithAge(int age)
+    private string GenerateCprWithAge(int age)
     {
         DateTime birthDate = DateTime.Today.AddYears(-age).AddDays(-Random.Shared.Next(264));
         int seventhDigit = birthDate.Year < 2000 ? Random.Shared.Next(4) : Random.Shared.Next(5, 9);

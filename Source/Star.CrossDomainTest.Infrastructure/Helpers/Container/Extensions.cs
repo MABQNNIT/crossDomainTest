@@ -1,14 +1,20 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using DotNet.Testcontainers.Builders;
-using DotNet.Testcontainers.Configurations;
-using DotNet.Testcontainers.Containers;
+﻿using Star.Foundation.EventBroker.Shared.Configuration;
+using System.Linq.Expressions;
+using System.Runtime.CompilerServices;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public static class Extensions
 {
+    public static string GetValueForDockerImage(this StarApplication application)
+    {
+        return application switch
+        {
+            StarApplication.Borgerkommunikation => "borgerkomm", //caused by char-limitations in windows borgerkomunikation has been shortened to borgerkomm,
+            _ => application.ToString().ToLower()
+        };
+    }
+
     public static ContainerBuilder<T, T2, T3> WithEnvironmentIfValueNotNull<T, T2, T3>(this ContainerBuilder<T, T2, T3> builder, string name, string? value)
         where T : ContainerBuilder<T, T2, T3>
         where T2 : IContainer
@@ -29,34 +35,77 @@ public static class Extensions
         return builder;
     }
 
-    public static ContainerBuilder<T, T2, T3> AddEventBrokerPublisherConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, Func<string, string> containerNameFunc)
+    public static ContainerBuilder<T, T2, T3> DependsOnExpression<T, T2, T3>(this ContainerBuilder<T, T2, T3> builder, Expression<Func<DatabaseContext?>> expression, [CallerMemberName] string callingMethod = "")
         where T : ContainerBuilder<T, T2, T3>
         where T2 : IContainer
         where T3 : IContainerConfiguration
     {
-        return container.AddEventBrokerConfiguration(containerNameFunc, Constants.RabbitMqPublisherUser, Constants.RabbitMqPublisherPassword);
+        DatabaseContext? context = expression.Compile()();
+        CheckContainer(context, expression, callingMethod);
+        builder = builder.DependsOn(context?.Server.Container);
+        return builder;
     }
 
-    public static ContainerBuilder<T, T2, T3> AddEventBrokerSubscriberConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, Func<string, string> containerNameFunc)
+    public static ContainerBuilder<T, T2, T3> DependsOnExpression<T, T2, T3>(this ContainerBuilder<T, T2, T3> builder, Expression<Func<IContainer?>> expression, [CallerMemberName] string callingMethod = "")
         where T : ContainerBuilder<T, T2, T3>
         where T2 : IContainer
         where T3 : IContainerConfiguration
     {
-        return container.AddEventBrokerConfiguration(containerNameFunc, Constants.RabbitMqSubscriberUser, Constants.RabbitMqSubscriberPassword);
+        IContainer? container = expression.Compile()();
+        CheckContainer(container, expression, callingMethod);
+        builder = builder.DependsOn(container);
+        return builder;
     }
 
-    private static ContainerBuilder<T, T2, T3> AddEventBrokerConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, Func<string, string> containerNameFunc, string user, string pass)
+    private static void CheckContainer<T>(T? container, Expression<Func<T?>> expression, string callingMethod)
+        where T : class
+    {
+        if (container is null)
+        {
+            string containerName = GetContainerName(expression);
+            throw new ArgumentException($"Cannot execute '{callingMethod}' because the container '{containerName}' is not initialized");
+        }
+    }
+
+    private static string GetContainerName<T>(Expression<Func<T?>> expression)
+        where T : class
+    {
+        if (expression.Body is MemberExpression memberExp)
+        {
+            var className = memberExp.Member.DeclaringType?.Name;
+            var propertyName = memberExp.Member.Name;
+            return $"{className}.{propertyName}";
+        }
+
+        throw new ArgumentException("Expression should represent a member access.");
+
+    }
+
+    public static ContainerBuilder<T, T2, T3> AddEventBrokerConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, Func<string, string> containerNameFunc)
             where T : ContainerBuilder<T, T2, T3>
             where T2 : IContainer
             where T3 : IContainerConfiguration
     {
+        var config = GetRabbitMqConfiguration(containerNameFunc("myrabbitMq"));
         return container
-            .WithEnvironment("RabbitMq__HostName", containerNameFunc("myrabbitMq.star.localhost"))
-            .WithEnvironment("RabbitMq__UserName", user)
-            .WithEnvironment("RabbitMq__Password", pass)
-            .WithEnvironment("RabbitMq__VirtualHost", "/")
+            .WithEnvironment("RabbitMq__HostName", config.HostName)
+            .WithEnvironment("RabbitMq__UserName", config.UserName)
+            .WithEnvironment("RabbitMq__Password", config.Password)
+            .WithEnvironment("RabbitMq__VirtualHost", config.VirtualHost)
             .WithEnvironment("RabbitMq__ConcurrentMessageLimit", "1")
             .WithEnvironment("RabbitMq__PrefetchCount", "1");
+    }
+
+    public static RabbitMqConfiguration GetRabbitMqConfiguration(string host, ushort? port = null)
+    {
+        return new RabbitMqConfiguration
+        {
+            PortNumber = port,
+            UserName = "guest",
+            Password = "guest",
+            VirtualHost = "/",
+            HostName = host
+        };
     }
 
     public static ContainerBuilder<T, T2, T3> AddLogConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, string servicename)
@@ -68,6 +117,7 @@ public static class Extensions
             .WithEnvironment("LOG_FILE_PATH", $"starlogs/{servicename}.log")
             .WithEnvironment("LOG_ENVIRONMENT_NAME", "Development")
             .WithEnvironment("LOG_MINIMUM_LEVEL", "Debug")
-            .WithEnvironment("LOG_SILENT_FAIL", "false");
+            .WithEnvironment("LOG_SILENT_FAIL", "false")
+            .WithEnvironment("LOG_BLOCK_ASYNC_WHEN_FULL", "true");
     }
 }

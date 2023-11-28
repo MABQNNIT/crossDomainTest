@@ -1,14 +1,12 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 
 public class JobSearchEndpointProvider : IJobSearchEndpointProvider
 {
-    private readonly IContainerEnvironmentBuilder _containerEnvironmentBuilder;
+    private readonly IContainerEnvironment _environment;
 
-    public JobSearchEndpointProvider(IContainerEnvironmentBuilder containerEnvironmentBuilder)
+    public JobSearchEndpointProvider(IContainerEnvironment environment)
     {
-        _containerEnvironmentBuilder = containerEnvironmentBuilder;
+        _environment = environment;
     }
-    public string GetEndpoint() => $"https://localhost:{_containerEnvironmentBuilder!.JobSearch!.WebApi!.GetMappedPublicPort(443)}/";
+    public string GetEndpoint() => $"https://localhost:{_environment!.JobSearch!.WebApi!.GetMappedPublicPort(443)}/";
 }

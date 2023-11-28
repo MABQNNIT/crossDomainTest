@@ -1,0 +1,10 @@
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
+{
+    public class VirksomhedsIndsatsImpersonatedTestContext : ImpersonatedTestContextBase<VirksomhedsIndsatsFacades>
+    {
+        public VirksomhedsIndsatsImpersonatedTestContext(VirksomhedsIndsatsFacades facades, IContainerEnvironment environment, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
+            : base(facades, environment, eventMonitor, correlationIdCollector)
+        {
+        }
+    }
+}

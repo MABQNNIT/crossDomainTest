@@ -1,25 +1,26 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.Foundation.Framework.Security;
-using System;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using DotNet.Testcontainers.Containers;
+﻿using Microsoft.Extensions.DependencyInjection;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 
 public class TaxonomyTestContext : TestContextBase<TaxonomyImpersonatedTestContext, TaxonomyBatchJobFacade>
 {
 
-    public TaxonomyTestContext(TestPerson testPerson, TaxonomyBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder) 
-        : base(testPerson, StarApplication.Taxonomy, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+    public TaxonomyTestContext(TestContextArgs<TaxonomyBatchJobFacade> args) 
+        : base(args)
     {
     }
 
     protected override TaxonomyImpersonatedTestContext Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
     {
-        return new TaxonomyImpersonatedTestContext(new TaxonomyFacades(testPerson, securityContext, serviceProvider));
+        IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
+        ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
+        return new TaxonomyImpersonatedTestContext(new TaxonomyFacades(testPerson, securityContext, serviceProvider), Environment, eventMonitor, correlationIdCollector);
     }
 
-    protected override string GetConnectionString() => throw new NotImplementedException();
+    protected override string GetConnectionString()
+    {
+        return Environment.Taxonomy!.Database!.GetConnectionString(true);
+    }
 
-    protected override IContainer? EventReceiverContainer => null;
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Enumerable.Empty<EventReceiverContainer?>();
 }

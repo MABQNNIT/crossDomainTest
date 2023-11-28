@@ -8,9 +8,9 @@
           <CodeListItemIdentifier xmlns="http://service.bm.dk/pjaktass/2013/06/07/CodeListBase/">1</CodeListItemIdentifier>
         </PersonCivilRegistrationStatusCode>
         <PersonNameStructure>
-          <PersonGivenName xmlns="http://rep.oio.dk/ebxml/xml/schemas/dkcc/2003/02/13/">Entesar</PersonGivenName>
-          <PersonMiddleName xmlns="http://rep.oio.dk/ebxml/xml/schemas/dkcc/2003/02/13/">Vicento</PersonMiddleName>
-          <PersonSurnameName xmlns="http://rep.oio.dk/ebxml/xml/schemas/dkcc/2003/02/13/">Friis-Scheel</PersonSurnameName>
+          <PersonGivenName xmlns="http://rep.oio.dk/ebxml/xml/schemas/dkcc/2003/02/13/">John</PersonGivenName>
+          <PersonMiddleName xmlns="http://rep.oio.dk/ebxml/xml/schemas/dkcc/2003/02/13/"></PersonMiddleName>
+          <PersonSurnameName xmlns="http://rep.oio.dk/ebxml/xml/schemas/dkcc/2003/02/13/">Doe</PersonSurnameName>
         </PersonNameStructure>
         <PersonGenderCode>female</PersonGenderCode>
         <PersonOriginCode i:nil="true" />

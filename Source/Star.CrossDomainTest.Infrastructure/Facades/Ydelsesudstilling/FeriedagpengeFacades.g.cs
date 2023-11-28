@@ -1,0 +1,18 @@
+﻿using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.Foundation.Framework.Security;
+using System;
+using System.CodeDom.Compiler;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
+{
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
+    public partial class FeriedagpengeFacades
+    {
+        public FeriedagpengeFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        {
+            V1 = new FeriedagpengeV1Facade(testPerson, securityContext, serviceProvider);
+        }
+
+        public FeriedagpengeV1Facade V1 { get; }
+    }
+}

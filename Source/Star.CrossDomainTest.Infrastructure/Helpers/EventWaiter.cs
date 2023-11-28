@@ -1,28 +1,23 @@
-﻿using DotNet.Testcontainers.Containers;
-using Star.Foundation.Framework.Security;
-using System;
-using System.Linq;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
-using Microsoft.Extensions.Logging;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 internal class EventWaiter
 {
-    public EventWaiter(ICorrelationIdCollector correlationIdCollector, ILogger<EventWaiter> logger)
+    public EventWaiter(ILogger<EventWaiter> logger)
     {
-        _correlationIdCollector = correlationIdCollector;
         _logger = logger;
     }
 
-    private readonly Regex _eventFinishPattern = new(@"Finish consuming (\S+)@(\S+) from (\S+)", RegexOptions.Compiled);
-    private readonly ICorrelationIdCollector _correlationIdCollector;
+    private static readonly Regex EventConsumeStartedRegex = new(@"Event consume started: (\{.+\})", RegexOptions.Compiled);
+    private static readonly Regex EventConsumeIgnoredRegex = new(@"Event of type (\S+) with messageId (\S+) ignored due to no listening event handlers", RegexOptions.Compiled);
+    private static readonly Regex EventConsumeEndedRegex = new(@"Event consume completed: (\{.+\})", RegexOptions.Compiled);
+    private static readonly Regex EventConsumeFailedPattern = new(@"Event consume failed: (\{.+\}), (.+)$", RegexOptions.Compiled);
     private readonly ILogger<EventWaiter> _logger;
 
-    public async Task WaitForConsumedEvent(IContainer container, StarApplication publisherApplication, int timeoutInMilliseconds)
+    public async Task<EventConsumedResult> WaitForConsumedEventOfType(IContainer container, PublishedEvent publishedEvent, int timeoutInMilliseconds)
     {
         DateTime expiryTime = DateTime.Now.AddMilliseconds(timeoutInMilliseconds);
+        List<PublishedEvent> publishedEvents = new List<PublishedEvent>();
+        bool inProgress = false;
 
         while (true)
         {
@@ -35,21 +30,134 @@ internal class EventWaiter
             await Task.Delay(100);
             var (stdout, _) = await container.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
 
-            MatchCollection matches = _eventFinishPattern.Matches(stdout);
-            _logger.LogInformation("Searching for match in {container} from {publisher}. {contentlength}", container.Name, publisherApplication.ToString(), stdout.Length);
+            string[] lines = stdout.GetLines();
+            List<LogEntry> logEntries = LogParser.Parse(stdout).ToList();
 
-            foreach (Match match in matches)
+            _logger.LogInformation("Searching for consumed event of type {} in {container} from {publisher}. {contentLength}", publishedEvent.FullName, container.Name, publishedEvent.PublisherApplication.ToString(), stdout.Length);
+
+            foreach (var logEntry in logEntries)
             {
-                if (match.Groups[3].Value == publisherApplication.ToString())
+                if (HasMessageBeenIgnored(logEntry, publishedEvent.MessageId))
                 {
-                    Guid correlationId = Guid.Parse(match.Groups[2].Value);
+                    return new EventConsumedResult(Enumerable.Empty<PublishedEvent>());
+                }
 
-                    if (_correlationIdCollector.GetCollectedCorrelationIds().Contains(correlationId))
+                if (HasMessageConsumptionStarted(logEntry, publishedEvent.MessageId))
+                {
+                    inProgress = true;
+                }
+
+                if (inProgress)
+                {
+                    if (HasMessageConsumptionCompletedSuccessfully(logEntry, publishedEvent.MessageId))
                     {
-                        return;
+                        return new EventConsumedResult(publishedEvents);
+                    }
+
+                    if (HasNewEventBeenPublished(logEntry, out PublishedEvent? newPublishedEvent))
+                    {
+                        publishedEvents.Add(newPublishedEvent!);
+                    }
+
+                    if (HasMessageConsumptionFailed(logEntry, publishedEvent.MessageId, out string? errorMessage))
+                    {
+                        throw new EventConsumeFailedException(publishedEvent, errorMessage, container.Name);
                     }
                 }
             }
         }
+    }
+
+    private bool HasMessageBeenIgnored(LogEntry logEntry, Guid messageId)
+    {
+        foreach (var line in logEntry.Message.GetLines())
+        {
+            var match = EventConsumeIgnoredRegex.Match(line);
+            if (match.Success)
+            {
+                return match.Groups[2].Value.Equals(messageId.ToString(), StringComparison.InvariantCultureIgnoreCase);
+            }
+        }
+
+        return false;
+    }
+
+    private static bool HasNewEventBeenPublished(LogEntry logEntry, out PublishedEvent? publishedEvent)
+    {
+        publishedEvent = null;
+        string[] lines = logEntry.Message.GetLines();
+
+        if (lines.Length < 2)
+        {
+            return false;
+        }
+
+        return PublishedEventParser.TryParse(lines[1], out publishedEvent);
+    }
+
+    private bool HasMessageConsumptionStarted(LogEntry logEntry, Guid messageId)
+    {
+        string[] lines = logEntry.Message.GetLines();
+
+        if (lines.Length < 2)
+        {
+            return false;
+        }
+
+        var match = EventConsumeStartedRegex.Match(lines[1]);
+        if (match.Success)
+        {
+            string json = match.Groups[1].Value;
+            EventMetadata metadata = JsonSerializer.Deserialize<EventMetadata>(json) ?? throw new Exception("Unable to deserialize");
+            return metadata.MessageId == messageId;
+        }
+
+        return false;
+    }
+
+    private bool HasMessageConsumptionCompletedSuccessfully(LogEntry logEntry, Guid messageId)
+    {
+        string[] lines = logEntry.Message.GetLines();
+
+        if (lines.Length < 2)
+        {
+            return false;
+        }
+
+        System.Text.RegularExpressions.Match match = EventConsumeEndedRegex.Match(lines[1]);
+        if (!match.Success)
+        {
+            return false;
+        }
+
+        string json = match.Groups[1].Value;
+        EventMetadata metadata = JsonSerializer.Deserialize<EventMetadata>(json) ?? throw new Exception("Unable to deserialize");
+        return metadata.MessageId == messageId;
+    }
+
+    private bool HasMessageConsumptionFailed(LogEntry logEntry, Guid messageId, out string errorMessage)
+    {
+        errorMessage = string.Empty;
+        string[] lines = logEntry.Message.GetLines();
+
+        if (lines.Length < 2)
+        {
+            return false;
+        }
+
+        System.Text.RegularExpressions.Match match = EventConsumeFailedPattern.Match(lines[1]);
+        if (match.Success)
+        {
+            string json = match.Groups[1].Value;
+            EventMetadata metadata = JsonSerializer.Deserialize<EventMetadata>(json) ?? throw new Exception("Unable to deserialize");
+
+            if (metadata.MessageId == messageId)
+            {
+                errorMessage = match.Groups[2].Value + Environment.NewLine + string.Join(Environment.NewLine, lines.Skip(2));
+                return true;
+            }
+        }
+
+        return false;
     }
 }

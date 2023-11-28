@@ -1,10 +1,13 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
-
-public record TaxonomyEnvironment(string ImageVersion, WebApiContainer? WebApi, MsSqlContainer? Database)
+public record TaxonomyEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database) : IBusinessDomainEnvironment, IWebApi, IDatabase
 {
+    public IEnumerable<EventReceiverContainer?> GetEventReceiverContainers()
+    {
+        yield break;
+    }
+
     public string ToDockerHttpsEndpoint(string name) => new($"https://{name}:443/");
-    public string BaseName() => new("taxonomybackend.star.localhost");
+    public string BaseName() => new("taxonomy-webapi");
+    public IWebApi GetWebApi() => this;
 }

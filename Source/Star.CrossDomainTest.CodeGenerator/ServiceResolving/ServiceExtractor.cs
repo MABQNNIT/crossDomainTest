@@ -9,7 +9,7 @@ namespace Star.CrossDomainTest.CodeGenerator.ServiceResolving
         public static IEnumerable<Service> ExtractServices(Assembly assembly)
         {
             var clientTypes = assembly.GetExportedTypes().Where(x => x.Name.EndsWith("Client"))
-                .Where(x => !x.Namespace.Contains(".VV"))
+                .Where(x => !x.Namespace!.Contains(".VV"))
                 .Where(x => x.IsClass)
                 .ToArray();
 
@@ -54,7 +54,7 @@ namespace Star.CrossDomainTest.CodeGenerator.ServiceResolving
 
         private static int ExtractVersionNumber(Type clientType)
         {
-            Match match = Regex.Match(clientType.Namespace, @"\.V(\d+)\.");
+            Match match = Regex.Match(clientType.Namespace!, @"\.V(\d+)\.");
             if (!match.Success)
             {
                 throw new Exception($"Unable to resolve version number for {clientType.FullName}");

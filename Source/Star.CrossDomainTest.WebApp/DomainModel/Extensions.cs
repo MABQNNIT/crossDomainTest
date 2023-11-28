@@ -5,6 +5,11 @@ namespace Star.CrossDomainTest.WebApp.DomainModel
 {
     public static class Extensions
     {
+        public static string StringJoin<T>(this IEnumerable<T> values, string separator)
+        {
+            return string.Join(separator, values);
+        }
+
         public static bool In<T>(this T item, params T[] collection)
         {
             return collection.Contains(item);
@@ -16,7 +21,7 @@ namespace Star.CrossDomainTest.WebApp.DomainModel
             {
                 foreach (object item in Enum.GetValues(enumType))
                 {
-                    yield return new CodeListItem(item.ToString(), (int)item);
+                    yield return new CodeListItem(item.ToString()!, (int)item);
                 }
             }
         }

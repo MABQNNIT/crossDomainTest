@@ -25,38 +25,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
             _endpointProvider = serviceProvider.GetRequiredService<IEksternKommunikationEndpointProvider>();
         }
 
-        public async Task<int> CreateBeskedtype(CreateBeskedtypeRequestDto body)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            return await Execute(x => x.CreateBeskedtypeAsync(activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task<int> CreateBeskedtype(Action<CreateBeskedtypeRequestDtoWrapper>? action = null)
-        {
-            CreateBeskedtypeRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateBeskedtypeInBeskedtypeV1Facade();
-            action?.Invoke(input);
-            CreateBeskedtypeRequestDto body = input.Build();
-
-            return await CreateBeskedtype(body);
-        }
-
-        public class CreateBeskedtypeRequestDtoWrapper
-        {
-             public string Navn { get; set; }
-             public string Beskrivelse { get; set; }
-             public DateTime Startdato { get; set; }
-             public DateTime? Slutdato { get; set; }
-             public int BeskedtypeId { get; set; }
-
-             public CreateBeskedtypeRequestDto Build()
-             {
-                 return new CreateBeskedtypeRequestDto(BeskedtypeId, Beskrivelse, Navn, Slutdato, Startdato);
-             }
-        }
-
         public async Task CreateDistributionsstrategi(CreateDistributionsstrategiRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -77,12 +45,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
 
         public class CreateDistributionsstrategiRequestDtoWrapper
         {
-             public int BeskedtypeId { get; set; }
+             public EntityTypeCodeList EntitetType { get; set; }
              public StrategyTypeCodeList Strategitype { get; set; }
 
              public CreateDistributionsstrategiRequestDto Build()
              {
-                 return new CreateDistributionsstrategiRequestDto(BeskedtypeId, Strategitype);
+                 return new CreateDistributionsstrategiRequestDto(EntitetType, Strategitype);
              }
         }
 
@@ -106,12 +74,43 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
 
         public class CreateTilladtAbonnementRequestDtoWrapper
         {
-             public int BeskedtypeId { get; set; }
+             public EntityTypeCodeList EntitetType { get; set; }
              public OrganisationTypeCodeList OrganisationType { get; set; }
 
              public CreateTilladtAbonnementRequestDto Build()
              {
-                 return new CreateTilladtAbonnementRequestDto(BeskedtypeId, OrganisationType);
+                 return new CreateTilladtAbonnementRequestDto(EntitetType, OrganisationType);
+             }
+        }
+
+        public async Task CreateTilladtSystemAbonnement(CreateTilladtSystemAbonnementRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.CreateTilladtSystemAbonnementAsync(activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task CreateTilladtSystemAbonnement(Action<CreateTilladtSystemAbonnementRequestDtoWrapper>? action = null)
+        {
+            CreateTilladtSystemAbonnementRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateTilladtSystemAbonnementInBeskedtypeV1Facade();
+            action?.Invoke(input);
+            CreateTilladtSystemAbonnementRequestDto body = input.Build();
+
+            await CreateTilladtSystemAbonnement(body);
+        }
+
+        public class CreateTilladtSystemAbonnementRequestDtoWrapper
+        {
+             public EntityTypeCodeList EntitetType { get; set; }
+             public OrganisationTypeCodeList OrganisationType { get; set; }
+             public string OrganisationKode { get; set; }
+             public Guid SystemIdentifier { get; set; }
+
+             public CreateTilladtSystemAbonnementRequestDto Build()
+             {
+                 return new CreateTilladtSystemAbonnementRequestDto(EntitetType, OrganisationKode, OrganisationType, SystemIdentifier);
              }
         }
 
@@ -135,12 +134,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
 
         public class DeleteDistributionsstrategiRequestDtoWrapper
         {
-             public int BeskedtypeId { get; set; }
+             public EntityTypeCodeList EntitetType { get; set; }
              public StrategyTypeCodeList Strategitype { get; set; }
 
              public DeleteDistributionsstrategiRequestDto Build()
              {
-                 return new DeleteDistributionsstrategiRequestDto(BeskedtypeId, Strategitype);
+                 return new DeleteDistributionsstrategiRequestDto(EntitetType, Strategitype);
              }
         }
 
@@ -164,12 +163,43 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
 
         public class DeleteTilladtAbonnementRequestDtoWrapper
         {
-             public int BeskedtypeId { get; set; }
+             public EntityTypeCodeList EntitetType { get; set; }
              public OrganisationTypeCodeList OrganisationType { get; set; }
 
              public DeleteTilladtAbonnementRequestDto Build()
              {
-                 return new DeleteTilladtAbonnementRequestDto(BeskedtypeId, OrganisationType);
+                 return new DeleteTilladtAbonnementRequestDto(EntitetType, OrganisationType);
+             }
+        }
+
+        public async Task DeleteTilladtSystemAbonnement(DeleteTilladtSystemAbonnementRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.DeleteTilladtSystemAbonnementAsync(activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task DeleteTilladtSystemAbonnement(Action<DeleteTilladtSystemAbonnementRequestDtoWrapper>? action = null)
+        {
+            DeleteTilladtSystemAbonnementRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForDeleteTilladtSystemAbonnementInBeskedtypeV1Facade();
+            action?.Invoke(input);
+            DeleteTilladtSystemAbonnementRequestDto body = input.Build();
+
+            await DeleteTilladtSystemAbonnement(body);
+        }
+
+        public class DeleteTilladtSystemAbonnementRequestDtoWrapper
+        {
+             public EntityTypeCodeList EntitetType { get; set; }
+             public OrganisationTypeCodeList OrganisationType { get; set; }
+             public string OrganisationKode { get; set; }
+             public Guid SystemIdentifier { get; set; }
+
+             public DeleteTilladtSystemAbonnementRequestDto Build()
+             {
+                 return new DeleteTilladtSystemAbonnementRequestDto(EntitetType, OrganisationKode, OrganisationType, SystemIdentifier);
              }
         }
 
@@ -197,34 +227,40 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
             return await Execute(x => x.GetTilladteAbonnementerAsync(activeOrganisation, requestUserMetadata));
         }
 
-        public async Task UpdateBeskedtype(int beskedtypeId, UpdateBeskedtypeRequestDto body)
+        public async Task<GetTilladtSystemAbonnementResponseDto> GetTilladteSystemAbonnementer()
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetTilladteSystemAbonnementerAsync(activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task UpdateBeskedtype(EntityTypeCodeList entitetType, UpdateBeskedtypeRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.UpdateBeskedtypeAsync(beskedtypeId, activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.UpdateBeskedtypeAsync(entitetType, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task UpdateBeskedtype(int beskedtypeId, Action<UpdateBeskedtypeRequestDtoWrapper>? action = null)
+        public async Task UpdateBeskedtype(EntityTypeCodeList entitetType, Action<UpdateBeskedtypeRequestDtoWrapper>? action = null)
         {
             UpdateBeskedtypeRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateBeskedtypeInBeskedtypeV1Facade();
             action?.Invoke(input);
             UpdateBeskedtypeRequestDto body = input.Build();
 
-            await UpdateBeskedtype(beskedtypeId, body);
+            await UpdateBeskedtype(entitetType, body);
         }
 
         public class UpdateBeskedtypeRequestDtoWrapper
         {
              public string Navn { get; set; }
              public string Beskrivelse { get; set; }
-             public DateTime Startdato { get; set; }
-             public DateTime? Slutdato { get; set; }
 
              public UpdateBeskedtypeRequestDto Build()
              {
-                 return new UpdateBeskedtypeRequestDto(Beskrivelse, Navn, Slutdato, Startdato);
+                 return new UpdateBeskedtypeRequestDto(Beskrivelse, Navn);
              }
         }
 

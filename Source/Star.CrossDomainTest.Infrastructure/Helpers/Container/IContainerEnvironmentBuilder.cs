@@ -1,33 +1,62 @@
-﻿using DotNet.Testcontainers.Containers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public interface IContainerEnvironmentBuilder
 {
-    public DockerMockedServer<WebHookMockServerEndpoint>? Webhook { get; }
-    public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; }
-    public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; }
-    DockerMockedServer<JobnetMockServerEndpoint>? Jobnet { get; }
-    public DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; }
-    public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; }
-    public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; }
-    public JobSearchEnvironment JobSearch { get; }
-    public TaxonomyEnvironment Taxonomy { get; }
-    public EksterneDataEnvironment EksterneData { get; }
-    public EksternKommunikationEnvironment EksternKommunikation { get; }
-    public WebApiContainer? Lss { get; }
-    public IContainer? RabbitMqContainer { get; }
-    public MsSqlContainer? ProfileDataDbContainer { get; }
-    IReadOnlyCollection<IContainer> Containers { get; }
-
-    Task StartAsync();
-    string GetNameSeed(string containerName);
-    IContainer WithEksterneDataEventPublisher(IBatchJob batchJob, Guid correlationId);
+    IContainerEnvironmentBuilder WithProfileData();
+    IContainerEnvironmentBuilder WithJobSearchDb();
+    IContainerEnvironmentBuilder WithJobSearchWebApi();
+    IContainerEnvironmentBuilder WithJobSearchEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithJobSearchBatchJobRunner();
+    IContainerEnvironmentBuilder WithEksternkommunikationDb();
+    IContainerEnvironmentBuilder WithEksternkommunikationWebApi();
+    IContainerEnvironmentBuilder WithEksternkommunikationQueuedMessageDispatchService();
+    IContainerEnvironmentBuilder WithEksternkommunikationEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithEksternkommunikationFromFoundationEventReceiver();
+    IContainerEnvironmentBuilder WithBorgerkommunikationDb();
+    IContainerEnvironmentBuilder WithBorgerkommunikationWebApi();
+    IContainerEnvironmentBuilder WithBorgerkommunikationEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithVisiteringOgStatusDb();
+    IContainerEnvironmentBuilder WithVisiteringOgStatusWebApi();
+    IContainerEnvironmentBuilder WithVisiteringOgStatusEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithKontaktforloebDb();
+    IContainerEnvironmentBuilder WithKontaktforloebWebApi();
+    IContainerEnvironmentBuilder WithKontaktforloebEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithBorgerindsatsDb();
+    IContainerEnvironmentBuilder WithBorgerindsatsWebApi();
+    IContainerEnvironmentBuilder WithEksterneDataDb();
+    IContainerEnvironmentBuilder WithEksterneDataWebApi();
+    IContainerEnvironmentBuilder WithBorgerindsatsEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithVirksomhedsIndsatsDb();
+    IContainerEnvironmentBuilder WithVirksomhedsIndsatsWebApi();
+    IContainerEnvironmentBuilder WithVirksomhedsIndsatsEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithMatchDb();
+    IContainerEnvironmentBuilder WithMatchWebApi();
+    IContainerEnvironmentBuilder WithYdelsesudstillingDb();
+    IContainerEnvironmentBuilder WithYdelsesudstillingWebApi();
+    IContainerEnvironmentBuilder WithYdelsesudstillingEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithStagingDwh();
+    IContainerEnvironmentBuilder WithRabbitMq();
+    IContainerEnvironmentBuilder WithTaxonomyAdmin();
+    IContainerEnvironmentBuilder WithTaxonomyDb();
+    IContainerEnvironmentBuilder WithTaxonomyWebApi();
+    IContainerEnvironmentBuilder WithIdentityServer();
+    IContainerEnvironmentBuilder WithStarLoginCertificateOidc();
+    IContainerEnvironmentBuilder WithStarLoginUI();
+    IContainerEnvironmentBuilder WithStarLoginCertificateOidcDb();
+    IContainerEnvironmentBuilder WithIdentityServerDb();
+    IContainerEnvironmentBuilder WithAuthAccessDb();
+    IContainerEnvironmentBuilder WithAuthAccess();
+    IContainerEnvironmentBuilder WithApiGateway();
+    IContainerEnvironmentBuilder WithLss();
+    IContainerEnvironmentBuilder WithMockServerWebHook(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerDawa(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerDfdg(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerJobnet(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerLegacy(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerAnkiroSearch(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithMockServerAnkiroManagement(string scriptSubFolder);
+    IContainerEnvironmentBuilder WithIdentityServerDbSeeder();
+    IContainerEnvironmentBuilder WithEksterneDataEventPublisher();
+    IContainerEnvironmentBuilder WithJobnet();
+    Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup);
 }

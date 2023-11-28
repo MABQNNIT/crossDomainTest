@@ -14,15 +14,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
             Besked = new BeskedFacades(testPerson, securityContext, serviceProvider);
             Beskedtype = new BeskedtypeFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
-            Message = new MessageFacades(testPerson, securityContext, serviceProvider);
-            Webhook = new WebhookFacades(testPerson, securityContext, serviceProvider);
+            Genafsendelse = new GenafsendelseFacades(testPerson, securityContext, serviceProvider);
         }
 
         public AbonnementFacades Abonnement { get; }
         public BeskedFacades Besked { get; }
         public BeskedtypeFacades Beskedtype { get; }
         public CodeListsFacades CodeLists { get; }
-        public MessageFacades Message { get; }
-        public WebhookFacades Webhook { get; }
+        public GenafsendelseFacades Genafsendelse { get; }
     }
 }

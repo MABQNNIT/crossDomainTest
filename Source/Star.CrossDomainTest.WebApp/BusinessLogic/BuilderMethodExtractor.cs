@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+﻿using System.ComponentModel;
+using System.Reflection;
 
 namespace Star.CrossDomainTest.WebApp.BusinessLogic
 {
@@ -8,13 +9,21 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
         {
             MethodInfo[] methods = GetMethods(builderType);
 
-            foreach (var method in methods)
+            foreach (MethodInfo method in methods)
             {
                 var parameters = method.GetParameters()
                     .Select(MapParameter).ToArray();
 
-                yield return new Method(method.Name, method.ToString(), parameters);
+                string comment = ResolveComment(method);
+
+                yield return new Method(method.Name, method.ToString()!, comment, parameters);
             }
+        }
+
+        private static string ResolveComment(MethodInfo method)
+        {
+            string? comment = method.GetCustomAttribute<DescriptionAttribute>()?.Description;
+            return comment is null ? string.Empty : $"({comment})";
         }
 
         private static MethodInfo[] GetMethods(Type builderType)
@@ -27,7 +36,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
 
         private static Parameter MapParameter(ParameterInfo x)
         {
-            return new Parameter(x.Name, x.ParameterType, x.DefaultValue);
+            return new Parameter(x.Name!, x.ParameterType, x.DefaultValue);
         }
     }
 }

@@ -1,9 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using Star.Foundation.WebApiCore.Helpers;
 using System.Net.Http;
-using System.Threading;
-using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -19,15 +15,25 @@ internal class CustomHandler : DelegatingHandler
     {
         HttpResponseMessage? response = await base.SendAsync(request, cancellationToken);
 
-        //TODO: Skal fjernes, når serialisering til ErrorDetails fungerer
         if (response.StatusCode != System.Net.HttpStatusCode.OK)
         {
             string content = await response.Content.ReadAsStringAsync(cancellationToken);
-            string? reqString = request.RequestUri?.ToString();
-            throw new Exception(reqString + ":" + content);
+            string endpoint = request.RequestUri!.ToString();
+
+            try
+            {
+                //TODO: sometimes the content is empty (eg. on not authorized. Should that be handled? 
+                ErrorDetails errorDetails = JsonSerializer.Deserialize<ErrorDetails>(content, new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
+                throw new ServiceCallFailedException(endpoint, errorDetails.ErrorCode, errorDetails.ErrorMessage, errorDetails.Details);
+            }
+            catch (Exception ex)
+            {
+                await Console.Out.WriteLineAsync(ex.ToString());
+                throw;
+            }
         }
 
-        if (response.Headers.TryGetValues("X-CorrelationId", out IEnumerable<string>? values))
+        if (response.Headers.TryGetValues(CommonHttpHeaders.CorrelationIdHeader, out IEnumerable<string>? values))
         {
             string? correlationIdString = values?.FirstOrDefault();
             if (Guid.TryParse(correlationIdString, out Guid correlationId))
@@ -38,4 +44,19 @@ internal class CustomHandler : DelegatingHandler
 
         return response;
     }
+
+    private class ErrorDetails
+    {
+        public ErrorDetails(int errorCode, string errorMessage, string details)
+        {
+            ErrorCode = errorCode;
+            ErrorMessage = errorMessage;
+            Details = details;
+        }
+
+        public int ErrorCode { get; }
+        public string ErrorMessage { get; }
+        public string Details { get; }
+    }
 }
+

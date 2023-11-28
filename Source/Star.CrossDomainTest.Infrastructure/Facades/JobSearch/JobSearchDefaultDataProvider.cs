@@ -1,5 +1,4 @@
-﻿using System;
-using Star.JobSearch.ClientApi.Shared;
+﻿using Star.JobSearch.ClientApi.Shared;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
@@ -11,7 +10,7 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
             Soegeid = Guid.NewGuid(),
             Sidenummer = 1,
             ResultatPrSide = 3,
-            GraenseForGrupper = 1
+            GraenseForGrupper = 1,
         };
     }
 
@@ -35,7 +34,7 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
     }
     public CvV2Facade.CreateEducationRequestDtoWrapper GetDefaultDataForCreateEducationInCvV2Facade() => throw new NotImplementedException();
     public CvV3Facade.CreateEducationRequestDtoWrapper GetDefaultDataForCreateEducationInCvV3Facade() => throw new NotImplementedException();
-    public CvV2Facade.CreateEverydayLifeInfoRequestDtoWrapper GetDefaultDataForCreateEverydayLifeInfoInCvV2Facade() => throw new NotImplementedException();
+    public CvV2Facade.CreateEverydayLifeInfoRequestDtoWrapper GetDefaultDataForCreateEverydayLifeInfoInCvV2Facade() => new CvV2Facade.CreateEverydayLifeInfoRequestDtoWrapper { Description = "My everyday life" };
     public CvV3Facade.CreateEverydayLifeInfoRequestDtoWrapper GetDefaultDataForCreateEverydayLifeInfoInCvV3Facade() => throw new NotImplementedException();
     public CvV2Facade.CreateItExperienceRequestDtoWrapper GetDefaultDataForCreateItExperienceInCvV2Facade() => throw new NotImplementedException();
     public CvV3Facade.CreateItExperienceRequestDtoWrapper GetDefaultDataForCreateItExperienceInCvV3Facade() => throw new NotImplementedException();
@@ -74,7 +73,7 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
     public CvV3Facade.UpdateCvAvailabilityRequestDtoWrapper GetDefaultDataForUpdateCvAvailabilityInCvV3Facade() => throw new NotImplementedException();
     public CvV2Facade.UpdateCvReferenceRequestDtoWrapper GetDefaultDataForUpdateCvReferenceInCvV2Facade() => throw new NotImplementedException();
     public CvV3Facade.UpdateCvReferenceRequestDtoWrapper GetDefaultDataForUpdateCvReferenceInCvV3Facade() => throw new NotImplementedException();
-    public CvWorkflowV1Facade.UpdateCvStatusRequestDtoWrapper GetDefaultDataForUpdateCvStatusInCvWorkflowV1Facade() => throw new NotImplementedException();
+    public CvWorkflowV1Facade.UpdateCvStatusRequestDtoWrapper GetDefaultDataForUpdateCvStatusInCvWorkflowV1Facade() => new();
     public CvWorkflowV2Facade.UpdateCvStatusRequestDtoWrapper GetDefaultDataForUpdateCvStatusInCvWorkflowV2Facade() => throw new NotImplementedException();
     public CvV2Facade.UpdateEducationRequestDtoWrapper GetDefaultDataForUpdateEducationInCvV2Facade() => throw new NotImplementedException();
     public CvV3Facade.UpdateEducationRequestDtoWrapper GetDefaultDataForUpdateEducationInCvV3Facade() => throw new NotImplementedException();
@@ -102,4 +101,9 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
     public CvV3Facade.UpdateSpokenLanguageRequestDtoWrapper GetDefaultDataForUpdateSpokenLanguageInCvV3Facade() => throw new NotImplementedException();
     public CvV2Facade.UpdateVolunteeringExperienceRequestDtoWrapper GetDefaultDataForUpdateVolunteeringExperienceInCvV2Facade() => throw new NotImplementedException();
     public CvV3Facade.UpdateVolunteeringExperienceRequestDtoWrapper GetDefaultDataForUpdateVolunteeringExperienceInCvV3Facade() => throw new NotImplementedException();
+
+    public JoboenskeV2Facade.JoboenskerDtoWrapper GetDefaultDataForCreateJoboenskerInJoboenskeV2Facade()
+    {
+        throw new NotImplementedException();
+    }
 }

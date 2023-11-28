@@ -2,8 +2,8 @@
 
 public static class ContainerEnvironmentBuilderFactory
 {
-    public static IContainerEnvironmentBuilderStep Create(bool includeInit = true)
+    public static IContainerEnvironmentBuilder Create()
     {
-        return includeInit ? new ContainerEnvironmentBuilder().WithInit() : new ContainerEnvironmentBuilder();
+        return new ContainerEnvironmentBuilder();
     }
 }

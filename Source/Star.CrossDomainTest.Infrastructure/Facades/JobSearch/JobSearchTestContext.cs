@@ -1,27 +1,26 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.Foundation.Framework.Security;
-using System;
-using DotNet.Testcontainers.Containers;
+﻿using static Star.CrossDomainTest.Infrastructure.Helpers.TestExecutor;
+
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 
 public class JobSearchTestContext : TestContextBase<JobSearchImpersonatedTestContext, JobSearchBatchJobFacade>
 {
-    public JobSearchTestContext(TestPerson testPerson, JobSearchBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder) 
-        : base(testPerson, StarApplication.JobSearch, batchJobFacade, serviceProvider, containerEnvironmentBuilder)
+    public JobSearchTestContext(TestContextArgs<JobSearchBatchJobFacade> args) : base(args)
     {
     }
 
     protected override JobSearchImpersonatedTestContext Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
     {
-        return new JobSearchImpersonatedTestContext(new JobSearchFacades(testPerson, securityContext, serviceProvider));
+        IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
+        ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
+        return new JobSearchImpersonatedTestContext(new JobSearchFacades(testPerson, securityContext, serviceProvider), Environment, eventMonitor, correlationIdCollector);
     }
 
     protected override string GetConnectionString()
     {
-        return Constants.GetConnectionString(true, ContainerEnvironmentBuilder.JobSearch!.Database!);
+        return Environment.JobSearch!.Database!.GetConnectionString(true);
     }
 
-    protected override IContainer? EventReceiverContainer => ContainerEnvironmentBuilder?.JobSearch?.EventReceiver;
+    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Environment.JobSearch.GetEventReceiverContainers();
 }

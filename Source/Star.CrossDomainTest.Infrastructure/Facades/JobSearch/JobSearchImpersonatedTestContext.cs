@@ -2,7 +2,8 @@
 
 public class JobSearchImpersonatedTestContext : ImpersonatedTestContextBase<JobSearchFacades>
 {
-    public JobSearchImpersonatedTestContext(JobSearchFacades facades) : base(facades)
+    public JobSearchImpersonatedTestContext(JobSearchFacades facades, IContainerEnvironment environment, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
+        : base(facades, environment, eventMonitor, correlationIdCollector)
     {
     }
 }

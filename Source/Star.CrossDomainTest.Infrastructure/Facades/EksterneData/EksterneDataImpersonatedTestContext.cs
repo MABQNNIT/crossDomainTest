@@ -2,7 +2,8 @@
 
 public class EksterneDataImpersonatedTestContext : ImpersonatedTestContextBase<EksterneDataFacades>
 {
-    public EksterneDataImpersonatedTestContext(EksterneDataFacades facades) : base(facades)
+    public EksterneDataImpersonatedTestContext(EksterneDataFacades facades, IContainerEnvironment environment, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
+        : base(facades, environment, eventMonitor, correlationIdCollector)
     {
     }
 }

@@ -1,13 +1,5 @@
-﻿using DotNet.Testcontainers.Containers;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿using Microsoft.Extensions.DependencyInjection;
 using Star.Foundation.Framework.CodeListEnums;
-using Star.Foundation.Framework.Cqs.BatchJob;
-using Star.Foundation.Framework.Security;
-using System;
-using System.Linq;
-using System.Threading.Tasks;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -15,32 +7,56 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     where T : IImpersonatedTestContext
     where TBatchJobFacade : IBatchJobFacade
 {
-    protected IContainerEnvironmentBuilder ContainerEnvironmentBuilder { get; }
-    private readonly TestPerson _testPerson;
-    private readonly StarApplication _application;
+    protected IContainerEnvironment Environment { get; }
+    protected TestPerson TestPerson { get; }
     private readonly TBatchJobFacade _batchJobFacade;
-    private readonly IServiceProvider _serviceProvider;
+    protected readonly IServiceProvider ServiceProvider;
 
     protected abstract T Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider);
 
-    protected TestContextBase(TestPerson testPerson, StarApplication application, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironmentBuilder containerEnvironmentBuilder)
+    private TestContextBase(TestPerson testPerson, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironment environment)
     {
-        ContainerEnvironmentBuilder = containerEnvironmentBuilder;
-        _testPerson = testPerson;
-        _application = application;
+        Environment = environment;
+        TestPerson = testPerson;
         _batchJobFacade = batchJobFacade;
-        _serviceProvider = serviceProvider;
+        ServiceProvider = serviceProvider;
+    }
+
+    protected TestContextBase(TestContextArgs<TBatchJobFacade> args) : this(args.TestPerson, args.BatchJobFacade, args.ServiceProvider, args.Environment)
+    {
     }
 
     public T AsJobCenter(string? organisationCode = null)
     {
         ISecurityContext securityContext = new SecurityContextBuilder()
-            .WithCallingAuthority(OrganisationTypeCodeList.JobCenter, organisationCode ?? _testPerson.JobCenter)
-            .WithImpersonatedAuthority(OrganisationTypeCodeList.JobCenter, organisationCode ?? _testPerson.JobCenter)
+            .WithCallingAuthority(OrganisationTypeCodeList.JobCenter, organisationCode ?? TestPerson.JobCenter)
+            .WithImpersonatedAuthority(OrganisationTypeCodeList.JobCenter, organisationCode ?? TestPerson.JobCenter)
             .WithCaller("fullname", "identifier", null, RequestUserTypeCodeList.Caseworker)
             .Build();
 
-        return Create(_testPerson, securityContext, _serviceProvider);
+        return Create(TestPerson, securityContext, ServiceProvider);
+    }
+
+    public T AsExtermalOperator(string cvr = "12345678", string? jobCenterCode = null)
+    {
+        ISecurityContext securityContext = new SecurityContextBuilder()
+            .WithCallingAuthority(OrganisationTypeCodeList.AndenAktoer, cvr)
+            .WithImpersonatedAuthority(OrganisationTypeCodeList.JobCenter, jobCenterCode ?? TestPerson.JobCenter)
+            .WithCaller("fullname", "identifier", null, RequestUserTypeCodeList.Caseworker)
+            .Build();
+
+        return Create(TestPerson, securityContext, ServiceProvider);
+    }
+
+    public T AsUnemploymentFund(string? organisationCode = null)
+    {
+        ISecurityContext securityContext = new SecurityContextBuilder()
+            .WithCallingAuthority(OrganisationTypeCodeList.AKasse, organisationCode ?? TestPerson.UnemploymentFund)
+            .WithImpersonatedAuthority(OrganisationTypeCodeList.AKasse, organisationCode ?? TestPerson.UnemploymentFund)
+            .WithCaller("fullname", "identifier", null, RequestUserTypeCodeList.Caseworker)
+            .Build();
+
+        return Create(TestPerson, securityContext, ServiceProvider);
     }
 
     public T AsStar(StarApplication starApplication = StarApplication.DFDG)
@@ -51,10 +67,10 @@ public abstract class TestContextBase<T, TBatchJobFacade>
             .WithCaller("fullname", "identifier", null, RequestUserTypeCodeList.Caseworker)
             .Build();
 
-        return Create(_testPerson, securityContext, _serviceProvider);
+        return Create(TestPerson, securityContext, ServiceProvider);
     }
 
-    public T AsCitizen(StarApplication starApplication = StarApplication.DFDG)
+    public T AsCitizen(StarApplication starApplication = StarApplication.Jobnet)
     {
         ISecurityContext securityContext = new SecurityContextBuilder()
             .WithCallingAuthority(OrganisationTypeCodeList.STAR, ((int)starApplication).ToString())
@@ -62,39 +78,27 @@ public abstract class TestContextBase<T, TBatchJobFacade>
             .WithCaller("fullname", "identifier", null, RequestUserTypeCodeList.Caseworker)
             .Build();
 
-        return Create(_testPerson, securityContext, _serviceProvider);
+        return Create(TestPerson, securityContext, ServiceProvider);
     }
 
-    public void OnEventHandledFrom(StarApplication publisher, Func<Task> eventHandlerExecuted)
-    {
-        _serviceProvider.GetRequiredService<EventHandlerManager>().AddEventHandler(publisher, _application, eventHandlerExecuted);
-    }
-
-    public async Task<ReturnCode> RunBatchJob(Func<TBatchJobFacade, IBatchJob> body)
+    public async Task<IBatchJobResult> RunBatchJob(Func<TBatchJobFacade, IBatchJob> body)
     {
         IBatchJob batchJob = body(_batchJobFacade);
-        ReturnCode returnCode = await batchJob.Execute(ContainerEnvironmentBuilder);
-        return returnCode;
+        BatchJobExecutionResult batchJobResult = await batchJob.Execute(Environment);
+
+        IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
+        await eventMonitor.WaitForAllEventsToComplete(batchJobResult.LogOutput, Environment, batchJobResult.CorrelationId);
+
+        return new BatchJobCompletedResult(batchJobResult.ReturnCode, batchJob.CorrelationId);
     }
 
     protected abstract string GetConnectionString();
+
     public async Task ExecuteDbOperationAsync(Func<DbHelper, TestPerson, Task> func)
     {
         var dbHelper = new DbHelper(GetConnectionString());
-        await func(dbHelper, _testPerson);
+        await func(dbHelper, TestPerson);
     }
 
-    protected abstract IContainer? EventReceiverContainer { get; }
-
-    public async Task WaitForConsumedEvent(StarApplication publisherApplication, int timeoutInMilliseconds = 20_000)
-    {
-        if (EventReceiverContainer is null)
-        {
-            throw new NotSupportedException("EventReceiver is not defined for this component");
-        }
-
-        IContainer container = ContainerEnvironmentBuilder!.Containers.Single(x => x.Name == EventReceiverContainer.Name);
-        var waiter = new EventWaiter(_serviceProvider.GetRequiredService<ICorrelationIdCollector>(), _serviceProvider.GetRequiredService<ILogger<EventWaiter>>());
-        await waiter.WaitForConsumedEvent(container, publisherApplication, timeoutInMilliseconds);
-    }
+    protected abstract IEnumerable<EventReceiverContainer?> EventReceiverContainers { get; }
 }

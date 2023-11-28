@@ -1,7 +1,14 @@
-﻿using DotNet.Testcontainers.Containers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+public record JobSearchEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database, EventReceiverContainer? BorgerIndsatsEventReceiver, EventReceiverContainer? BorgerKommunikationEventReceiver, EventReceiverContainer? TaxonomyEventReceiver, EventReceiverContainer? VisiteringOgStatusEventReceiver, BuildBatchJobContainerDelegate? BatchJobRunner) : IBusinessDomainEnvironment, IWebApi, IDatabase
+{
+    public IEnumerable<EventReceiverContainer?> GetEventReceiverContainers()
+    {
+        yield return BorgerIndsatsEventReceiver;
+        yield return BorgerKommunikationEventReceiver;
+        yield return TaxonomyEventReceiver;
+        yield return VisiteringOgStatusEventReceiver;
+    }
 
-public record JobSearchEnvironment(string ImageVersion, WebApiContainer? WebApi, MsSqlContainer? Database, IContainer? EventReceiver);
+    public IWebApi GetWebApi() => this;
+}

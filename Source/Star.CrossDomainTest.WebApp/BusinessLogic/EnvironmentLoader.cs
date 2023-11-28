@@ -1,63 +1,62 @@
 ﻿using Star.CrossDomainTest.Infrastructure;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.Foundation.Framework.Security;
 
-namespace Star.CrossDomainTest.WebApp.BusinessLogic
+namespace Star.CrossDomainTest.WebApp.BusinessLogic;
+
+public static class EnvironmentLoader
 {
-    public static class EnvironmentLoader
+    private static bool _isLoaded = false;
+
+    private static IContainerEnvironment? _environment = null;
+
+    public static async Task Load()
     {
-        private static bool _isLoaded = false;
-
-        private static IContainerEnvironmentBuilder? _environment = null;
-
-        public static async Task Load()
+        if (_isLoaded)
         {
-            if (_isLoaded)
+            return;
+        }
+
+        IContainerEnvironmentBuilder environmentBuilder = CreateFullEnvironmentBuilder();
+
+        var environment = await environmentBuilder.StartEnvironment(async builder =>
+        {
+            if (builder.ProfileDataDb is not null)
             {
-                return;
+                await new ProfileDataBuilder(builder.ProfileDataDb.GetConnectionString(true))
+                    .AddWebServiceUser(Constants.LSSClientCertInfo.SubjectName, x => x.WithStarApplication(StarApplication.LSS))
+                    .Build();
             }
+        });
 
-            IContainerEnvironmentBuilder environment = CreateFullEnvironment();
+        _isLoaded = true;
+        _environment = environment;
+    }
 
-            await environment.StartAsync();
+    private static IContainerEnvironmentBuilder CreateFullEnvironmentBuilder()
+    {
+        return ContainerEnvironmentBuilderFactory.Create()
+            .WithRabbitMq()
+            .WithProfileData()
+            .WithStagingDwh()
+            .WithMockServerDfdg(scriptSubFolder: "Simple1")
+            .WithMockServerJobnet(scriptSubFolder: "Simple1")
+            .WithMockServerLegacy(scriptSubFolder: "Simple1")
+            .WithJobSearchDb().WithJobSearchWebApi()
+            .WithBorgerkommunikationDb().WithBorgerkommunikationWebApi()
+            .WithEksternkommunikationDb().WithEksternkommunikationWebApi()
+            .WithEksterneDataDb().WithEksterneDataWebApi()
+            .WithKontaktforloebDb().WithKontaktforloebWebApi()
+            .WithBorgerindsatsDb().WithBorgerindsatsWebApi()
+            .WithVirksomhedsIndsatsDb().WithVirksomhedsIndsatsWebApi()
+            .WithVisiteringOgStatusDb().WithVisiteringOgStatusWebApi()
+            .WithYdelsesudstillingDb().WithYdelsesudstillingWebApi()
+            .WithLss();
+    }
 
-            var profileDataBuilder = new ProfileDataBuilder(Constants.GetConnectionString(true, environment.ProfileDataDbContainer));
-            //await profileDataBuilder.Build(Constants.ModerniseringFunktionscertifikatFid);
-            await profileDataBuilder.Build(Constants.LSSCertSubjectName);
-
-            _isLoaded = true;
-            _environment = environment;
-        }
-
-        private static IContainerEnvironmentBuilder CreateFullEnvironment()
-        {
-            return ContainerEnvironmentBuilderFactory.Create(true)
-                .WithRabbitMq()
-                .WithProfileData()
-                .WithStagingDwh()
-                .WithMockServerDfdg("Simple1")
-                .WithMockServerJobnet("Simple1")
-                .WithMockServerLegacy("Simple1")
-                .WithJobSearchDb()
-                .WithJobSearchWebApi()
-                .WithLss()
-                .Build();
-
-            //return ContainerEnvironmentBuilderFactory.Create()
-            //    .WithProfileData()
-            //    .WithStagingDwh()
-            //    .WithRabbitMq()
-            //    .WithJobSearchDb()
-            //    .WithJobSearchWebApi()
-            //    .WithJobSearchEventReceiver()
-            //    .WithMockServerDfdg("Simple1")
-            //    .WithLss()
-            //    .Build();
-        }
-
-        public static IContainerEnvironmentBuilder GetEnvironment()
-        {
-            return _environment ?? throw new Exception("TODO");
-        }
+    public static IContainerEnvironment GetEnvironment()
+    {
+        return _environment ?? throw new Exception("TODO");
     }
 }

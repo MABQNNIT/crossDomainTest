@@ -25,37 +25,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
             _endpointProvider = serviceProvider.GetRequiredService<IEksternKommunikationEndpointProvider>();
         }
 
-        public async Task<Guid> CreateAbonnement(CreateAbonnementRequestDto body)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            return await Execute(x => x.CreateAbonnementAsync(activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task<Guid> CreateAbonnement(Action<CreateAbonnementRequestDtoWrapper>? action = null)
-        {
-            CreateAbonnementRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateAbonnementInAbonnementV1Facade();
-            action?.Invoke(input);
-            CreateAbonnementRequestDto body = input.Build();
-
-            return await CreateAbonnement(body);
-        }
-
-        public class CreateAbonnementRequestDtoWrapper
-        {
-             public string WebhookUrl { get; set; }
-             public DateTime StartDato { get; set; }
-             public DateTime? SlutDato { get; set; }
-             public int BeskedTypeId { get; set; }
-
-             public CreateAbonnementRequestDto Build()
-             {
-                 return new CreateAbonnementRequestDto(BeskedTypeId, SlutDato, StartDato, WebhookUrl);
-             }
-        }
-
         public async Task<Guid> CreateAbonnerendeSystem(CreateAbonnerendeSystemRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -78,19 +47,29 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
         {
              public string Navn { get; set; }
              public string BaseUrl { get; set; }
+             public ClientSystemTypeCodeList EjersystemType { get; set; }
 
              public CreateAbonnerendeSystemRequestDto Build()
              {
-                 return new CreateAbonnerendeSystemRequestDto(BaseUrl, Navn);
+                 return new CreateAbonnerendeSystemRequestDto(BaseUrl, EjersystemType, Navn);
              }
         }
 
-        public async Task<GetAbonnementResponseDto> GetAbonnementer()
+        public async Task DeleteAbonnerendeSystem(Guid systemIdentifier)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.DeleteAbonnerendeSystemAsync(systemIdentifier, activeOrganisation, requestUserMetadata, requestId));
+        }
+
+        public async Task<GetAbonnementResponseDto> GetAbonnementer(Guid? subscriberSystemIdentifier)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetAbonnementerAsync(activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetAbonnementerAsync(subscriberSystemIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<AbonnerendeSystemDto> GetAbonnerendeSystem(Guid systemIdentifier)
@@ -109,33 +88,32 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
             return await Execute(x => x.GetAbonnerendeSystemerAsync(activeOrganisation, requestUserMetadata));
         }
 
-        public async Task UpdateAbonnement(Guid abonnementIdentifier, UpdateAbonnementRequestDto body)
+        public async Task SyncAbonnementer(SyncAbonnementRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.UpdateAbonnementAsync(abonnementIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.SyncAbonnementerAsync(activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task UpdateAbonnement(Guid abonnementIdentifier, Action<UpdateAbonnementRequestDtoWrapper>? action = null)
+        public async Task SyncAbonnementer(Action<SyncAbonnementRequestDtoWrapper>? action = null)
         {
-            UpdateAbonnementRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateAbonnementInAbonnementV1Facade();
+            SyncAbonnementRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForSyncAbonnementerInAbonnementV1Facade();
             action?.Invoke(input);
-            UpdateAbonnementRequestDto body = input.Build();
+            SyncAbonnementRequestDto body = input.Build();
 
-            await UpdateAbonnement(abonnementIdentifier, body);
+            await SyncAbonnementer(body);
         }
 
-        public class UpdateAbonnementRequestDtoWrapper
+        public class SyncAbonnementRequestDtoWrapper
         {
-             public string WebhookUrl { get; set; }
-             public DateTime StartDato { get; set; }
-             public DateTime? SlutDato { get; set; }
+             public Guid SystemIdentifier { get; set; }
+             public ICollection<SyncAbonnementDto> Abonnementer { get; set; }
 
-             public UpdateAbonnementRequestDto Build()
+             public SyncAbonnementRequestDto Build()
              {
-                 return new UpdateAbonnementRequestDto(SlutDato, StartDato, WebhookUrl);
+                 return new SyncAbonnementRequestDto(Abonnementer, SystemIdentifier);
              }
         }
 

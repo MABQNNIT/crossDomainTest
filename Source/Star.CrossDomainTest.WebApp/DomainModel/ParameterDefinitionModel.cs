@@ -2,10 +2,10 @@
 {
     public class ParameterDefinitionModel
     {
-        public string Name { get; set; }
-        public string ParameterType { get; set; }
-        public object? DefaultValue { get; set; }
-        public bool IsCodeList { get; set; }
-        public CodeListItem[] CodeListItems { get; set; }
+        public required string Name { get; set; }
+        public required string ParameterType { get; set; }
+        public required object? DefaultValue { get; set; }
+        public required bool IsCodeList { get; set; }
+        public required CodeListItem[] CodeListItems { get; set; }
     }
 }

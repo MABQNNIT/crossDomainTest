@@ -2,7 +2,8 @@
 
 public class EksternKommunikationImpersonatedTestContext : ImpersonatedTestContextBase<EksternKommunikationFacades>
 {
-    public EksternKommunikationImpersonatedTestContext(EksternKommunikationFacades facades) : base(facades)
+    public EksternKommunikationImpersonatedTestContext(EksternKommunikationFacades facades, IContainerEnvironment environment, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
+        : base(facades, environment, eventMonitor, correlationIdCollector)
     {
     }
 }

@@ -1,215 +1,229 @@
 <s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">
-  <s:Header />
-  <s:Body>
-    <AuthenticationQueryResponse xmlns="http://service.bm.dk/samlsso/2/samlssoservice" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
-      <Identity>
-        <IsAuthenticated>true</IsAuthenticated>
-        <Claims>
-          <ClaimType>
-            <Type>http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier</Type>
-            <Value>CVR:29973334-RID:9100000000492</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name</Type>
-            <Value>TværgåendeTest - Demo</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress</Type>
-            <Value>noreply@star.com</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>urn:star:dfdg:claims:rid</Type>
-            <Value>CVR:29973334-RID:9100000000492</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>urn:star:dfdg:claims:cvr</Type>
-            <Value>29973334</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>urn:star:dfdg:claims:activeorganization:organizationtype</Type>
-            <Value>5</Value>
-            <ValueType>integer</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>urn:star:dfdg:claims:activeorganization:organizationcode</Type>
-            <Value>-1</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>CBA</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>Jobnet kvitteringstekstredigering</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>Jobnet Ret systemdata</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>Jobnet Send søgelister</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>Jobnet Søg jobs</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>Nyhedsredaktør</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>Tass opfølgning</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>Webservices</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>Interne værktøjer</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>Skatteoplysninger fra GUL</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>Skatteoplysninger fra eIndkomst: Lufthavnstilsyn</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>WSRM og WSRM køopsætning</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>Skatteoplysninger fra eIndkomst: Sagsbehandling</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>PerformanceMonitor</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>Revi</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>ReviAdmin</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>LSS</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>ESCO-STAR Administrator</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>RabbitMqAdmin</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>BorgerBookingTestAdmin</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
-            <Value>Jobannonce</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-          <ClaimType>
-            <Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod</Type>
-            <Value>SamlSSO</Value>
-            <ValueType>string</ValueType>
-            <Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
-            <OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
-          </ClaimType>
-        </Claims>
-      </Identity>
-    </AuthenticationQueryResponse>
-  </s:Body>
+	<s:Header />
+	<s:Body>
+		<AuthenticationQueryResponse xmlns="http://service.bm.dk/samlsso/2/samlssoservice" xmlns:i="http://www.w3.org/2001/XMLSchema-instance">
+			<Identity>
+				<IsAuthenticated>true</IsAuthenticated>
+				<Claims>
+					<ClaimType>
+						<Type>http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier</Type>
+						<Value>CVR:29973334-RID:9100000000492</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name</Type>
+						<Value>TværgåendeTest - Demo</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress</Type>
+						<Value>noreply@star.com</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>urn:star:dfdg:claims:rid</Type>
+						<Value>CVR:29973334-RID:9100000000492</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>urn:star:dfdg:claims:cvr</Type>
+						<Value>29973334</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>urn:star:dfdg:claims:activeorganization:organizationtype</Type>
+						<Value>5</Value>
+						<ValueType>integer</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>urn:star:dfdg:claims:activeorganization:organizationcode</Type>
+						<Value>-1</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>CBA</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>Jobnet kvitteringstekstredigering</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>Jobnet Ret systemdata</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>Jobnet Send søgelister</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>Jobnet Søg jobs</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>Nyhedsredaktør</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>Tass opfølgning</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>Webservices</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>Interne værktøjer</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>Skatteoplysninger fra GUL</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>Skatteoplysninger fra eIndkomst: Lufthavnstilsyn</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>WSRM og WSRM køopsætning</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>WebServiceBeskedAdmin</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>WebServiceBeskedBruger</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>Skatteoplysninger fra eIndkomst: Sagsbehandling</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>PerformanceMonitor</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>Revi</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>ReviAdmin</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>LSS</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>ESCO-STAR Administrator</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>RabbitMqAdmin</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>BorgerBookingTestAdmin</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/role</Type>
+						<Value>Jobannonce</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+					<ClaimType>
+						<Type>http://schemas.microsoft.com/ws/2008/06/identity/claims/authenticationmethod</Type>
+						<Value>SamlSSO</Value>
+						<ValueType>string</ValueType>
+						<Issuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</Issuer>
+						<OriginalIssuer>CN=STARDFDG-CA, DC=int, DC=startest, DC=dk</OriginalIssuer>
+					</ClaimType>
+				</Claims>
+			</Identity>
+		</AuthenticationQueryResponse>
+	</s:Body>
 </s:Envelope>

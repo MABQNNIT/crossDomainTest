@@ -19,6 +19,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.WireMock.ApiClient
         // Omitted for brevity; add properties for other fields if needed.
         public string Url { get; set; }
         public string Method { get; set; }
+        public string Body { get; set; }
     }
 
     public class ResponseDefinition

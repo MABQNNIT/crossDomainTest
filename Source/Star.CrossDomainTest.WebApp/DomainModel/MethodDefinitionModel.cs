@@ -2,9 +2,10 @@
 {
     public class MethodDefinitionModel
     {
-        public string Name { get; set; }
-        public IEnumerable<ParameterDefinitionModel> Parameters { get; set; }
-        public string FullName { get; set; }
-        public string Id { get; set; }
+        public required string Name { get; init; }
+        public required IEnumerable<ParameterDefinitionModel> Parameters { get; init; }
+        public required string FullName { get; init; }
+        public required string Id { get; init; }
+        public required string? Description { get; init; }
     }
 }

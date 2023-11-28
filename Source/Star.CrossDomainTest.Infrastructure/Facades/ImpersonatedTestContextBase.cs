@@ -1,26 +1,34 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers;
-using System;
-using System.Threading.Tasks;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades;
 
 public abstract class ImpersonatedTestContextBase<TFacades> : IImpersonatedTestContext where TFacades : IFacades
 {
     private readonly TFacades _facades;
+    private readonly IContainerEnvironment _environment;
+    private readonly IEventMonitor _eventMonitor;
+    private readonly ICorrelationIdCollector _correlationIdCollector;
 
-    protected ImpersonatedTestContextBase(TFacades facades)
+    protected ImpersonatedTestContextBase(TFacades facades, IContainerEnvironment environment, IEventMonitor eventMonitor, ICorrelationIdCollector correlationIdCollector)
     {
         _facades = facades;
+        _environment = environment;
+        _eventMonitor = eventMonitor;
+        _correlationIdCollector = correlationIdCollector;
     }
 
-    public async Task<T> Call<T>(Func<TFacades, Task<T>> body)
+    public async Task<IServiceCallResult<T>> Call<T>(Func<TFacades, Task<T>> body)
     {
-        return await body(_facades);
+        IEventMonitorScope eventMonitorScope = await _eventMonitor.StartScope(_environment);
+        T returnValue = await body(_facades);
+        await eventMonitorScope.WaitForAllEventsToComplete();
+        Guid correlationId = _correlationIdCollector.GetLatestCorrelationId();
+        return new ServiceCallResult<T>(returnValue, correlationId);
     }
 
-    public async Task Call(Func<TFacades, Task> body)
+    public async Task<IServiceCallResult> Call(Func<TFacades, Task> body)
     {
         await body(_facades);
+        Guid correlationId = _correlationIdCollector.GetLatestCorrelationId();
+        return new ServiceCallResult(correlationId);
     }
 
     public async Task ExpectErrorCode(int expectedErrorCode, Func<TFacades, Task> body)
@@ -31,16 +39,16 @@ public abstract class ImpersonatedTestContextBase<TFacades> : IImpersonatedTestC
             AssertFail($"Expected ErrorCode {expectedErrorCode} but no exception was thrown");
             return;
         }
-        catch (Star.JobSearch.ClientApi.V1.Joboenske.StarWebApiException<Star.JobSearch.ClientApi.V1.Joboenske.ErrorDetails> ex)
+        catch (ServiceCallFailedException ex)
         {
-            if (ex.Result.ErrorCode != expectedErrorCode)
+            if (ex.ErrorCode != expectedErrorCode)
             {
-                AssertFail($"Expected ErrorCode {expectedErrorCode} but caught {ex.StatusCode} instead");
+                AssertFail($"Expected ErrorCode {expectedErrorCode} but caught {ex.ErrorCode} instead");
             }
         }
         catch (Exception ex)
         {
-            AssertFail($"Expected ErrorCode {expectedErrorCode} but caught the following exception instead: {ex.ToString()}");
+            AssertFail($"Expected ErrorCode {expectedErrorCode} but caught the following exception instead: {ex}");
         }
     }
 

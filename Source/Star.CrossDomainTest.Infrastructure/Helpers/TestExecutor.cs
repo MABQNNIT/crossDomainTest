@@ -138,9 +138,14 @@ public class TestExecutor : IAsyncDisposable
         services.AddSingleton<IVirksomhedsIndsatsEndpointProvider>(x => new VirksomhedsIndsatsEndpointProvider(Environment));
         services.AddSingleton<IVisiteringOgStatusEndpointProvider>(x => new VisiteringOgStatusEndpointProvider(Environment));
         services.AddSingleton<IYdelsesudstillingEndpointProvider>(x => new YdelsesudstillingEndpointProvider(Environment));
-
         services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
         services.AddTransient<ISecurityContextProvider, SecurityContextProvider>();
+        SetupDependenciesForLocalEventPublish(environment, services);
+        return services.BuildServiceProvider();
+    }
+
+    private void SetupDependenciesForLocalEventPublish(IContainerEnvironment environment, IServiceCollection services)
+    {
         if (environment.EventBroker.RabbitMq is not null)
         {
             //add event publishing dependencies
@@ -149,20 +154,11 @@ public class TestExecutor : IAsyncDisposable
             services.AddScoped<ICertificateSerialNumberResolver, CertificateSerialNumberResolver>();
             services.AddScoped<ICorrelationIdProvider, CorrelationIdProvider>();
             services.AddScoped<IEventMessageLogger, StarStructuredEventMessageLogger>();
-            services.AddFeatures(options =>
-            {
-                options.AddPipelineExtension(new EventBrokerPublisherPipelineExtension());
-            }, new[] { GetType().Assembly });
-            services.AddEventPublisher(eventPublisherOptions =>
-                {
-                    eventPublisherOptions.LogOutgoingEventMessages = true;
-                },
-                options => options.Application = StarApplication.Uspecificeret, config);
-
+            services.AddFeatures(options => { options.AddPipelineExtension(new EventBrokerPublisherPipelineExtension()); }, new[] { GetType().Assembly });
+            services.AddEventPublisher(eventPublisherOptions => { eventPublisherOptions.LogOutgoingEventMessages = true; }, options => options.Application = StarApplication.Uspecificeret, config);
             services.AddScoped<INotificationWriter, NotificationWriterAndReader>();
             services.AddTransient(x => (INotificationReader)x.GetRequiredService<INotificationWriter>());
         }
-        return services.BuildServiceProvider();
     }
 
     private static AsyncRetryPolicy<HttpResponseMessage> GetRetryPolicy()

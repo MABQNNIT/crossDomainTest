@@ -1,4 +1,7 @@
-﻿using DotNet.Testcontainers.Networks;
+﻿using System.Collections;
+using System.Net.Http;
+using System.Net.Mime;
+using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using System.Security.Cryptography.X509Certificates;
@@ -78,7 +81,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         DatabaseFiles databaseFiles2 = new DatabaseFiles($"starplatform.azurecr.io/profiledata-db:{ContainerEnvironment.ImageVersionGithub}", "ProfileData", "ProfileData.mdf", "ProfileData_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles1);
         _dataFilesList.Add(databaseFiles2);
-        return this;                          
+        return this;
     }
 
     private void AddInitContainer()
@@ -125,7 +128,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("borgerindsats")
-            .AddEventBrokerConfiguration(GetName)
+            .AddEventBrokerPublisherConfiguration(GetName)
             .WithEnvironment("UserConnectionString", _containerEnvironment.Borgerindsats.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
@@ -199,7 +202,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("borgerkommunikation")
-            .AddEventBrokerConfiguration(GetName)
+            .AddEventBrokerPublisherConfiguration(GetName)
             .WithEnvironment("BorgerkommunikationUserConnectionString", _containerEnvironment.Borgerkommunikation.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
@@ -273,7 +276,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("jobsearch")
-            .AddEventBrokerConfiguration(GetName)
+            .AddEventBrokerPublisherConfiguration(GetName)
             .WithEnvironment("JobSearchUserConnectionString", _containerEnvironment.JobSearch.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint", _containerEnvironment.Dawa?.Endpoint.GetEndpoint(_containerEnvironment.Dawa.ToDockerHttpEndpoint()))
@@ -327,7 +330,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithName(GetName($"jobsearch-batchjobs-{batchJobName.ToLower()}"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetName)
+            .AddEventBrokerPublisherConfiguration(GetName)
             .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", _containerEnvironment.JobSearch.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("CorrelationId", correlationId.ToString())
             .WithEntrypoint("dotnet", "Star.JobSearch.Cv.BatchJobRunner.dll", "/name", batchJobName)
@@ -491,7 +494,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithName(GetName("eksternedata-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetName)
+            .AddEventBrokerPublisherConfiguration(GetName)
             .WithEnvironment("EksterneDataUserConnectionString", _containerEnvironment.EksterneData.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
@@ -518,7 +521,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithName(GetName($"eksternedata-batchjobs-{batchJobName.ToLower()}"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetName)
+            .AddEventBrokerPublisherConfiguration(GetName)
             .WithEnvironment("BiStaging", _containerEnvironment.EksterneData.StagingDatabase!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__BiStaging", _containerEnvironment.EksterneData.StagingDatabase!.GetConnectionString(IsLocalHost))
             .WithEnvironment("CorrelationId", correlationId.ToString())
@@ -582,7 +585,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("kontaktforloeb")
-            .AddEventBrokerConfiguration(GetName)
+            .AddEventBrokerPublisherConfiguration(GetName)
             .WithEnvironment("KontaktforloebUserConnectionString", _containerEnvironment.Kontaktforloeb.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
@@ -650,7 +653,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("match")
-            .AddEventBrokerConfiguration(GetName)
+            .AddEventBrokerPublisherConfiguration(GetName)
             .WithEnvironment("UserConnectionString", _containerEnvironment.Match.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
@@ -770,7 +773,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithName(GetName("taxonomy-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .AddEventBrokerConfiguration(GetName)
+            .AddEventBrokerPublisherConfiguration(GetName)
             .WithEnvironment("ConnectionStrings__TaxonomyUserConnectionString", _containerEnvironment.Taxonomy.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("AppSettings__ConceptUriNameSpace", "http://data.star.dk/esco-star/occupation/")
             .WithEnvironment("IdentityServer__Authority", _containerEnvironment.IdentityServer!.WebApi!.ToDockerHttpsEndpoint())
@@ -826,7 +829,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("virksomhedsindsats")
-            .AddEventBrokerConfiguration(GetName)
+            .AddEventBrokerPublisherConfiguration(GetName)
             .WithEnvironment("VirksomhedsIndsatsUserConnectionString", _containerEnvironment.VirksomhedsIndsats.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
@@ -899,7 +902,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("visiteringogstatus")
-            .AddEventBrokerConfiguration(GetName)
+            .AddEventBrokerPublisherConfiguration(GetName)
             .WithEnvironment("UserConnectionString", _containerEnvironment.VisiteringOgStatus.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
@@ -968,7 +971,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("ydelsesudstilling")
-            .AddEventBrokerConfiguration(GetName)
+            .AddEventBrokerPublisherConfiguration(GetName)
             .WithEnvironment("YdelsesudstillingUserConnectionString", _containerEnvironment.Ydelsesudstilling.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithPortBinding(port, 443)
@@ -1009,7 +1012,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     #region IdentityServer
 
-    
+
 
     public IContainerEnvironmentBuilder WithIdentityServerDb()
     {
@@ -1118,7 +1121,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             //.WithLabel("traefik.http.routers.starloginui.tls", "true")
             //.WithLabel("traefik.http.services.starloginui.loadbalancer.server.scheme", "https")
             //.WithLabel("traefik.http.services.starloginui.loadbalancer.server.port", "3000")
-            .WithPortBinding(port, 3000) 
+            .WithPortBinding(port, 3000)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .WithCleanUp(DoCleanUp)
@@ -1140,7 +1143,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/certificatelogin-db:{_containerEnvironment.StarLoginCertificateOidc.ImageVersion}", databaseName, "StarloginCertificate.mdf","StarloginCertificate_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/certificatelogin-db:{_containerEnvironment.StarLoginCertificateOidc.ImageVersion}", databaseName, "StarloginCertificate.mdf", "StarloginCertificate_log.ldf", credentialSet);
 
         _dataFilesList.Add(databaseFiles);
         return this;
@@ -1394,7 +1397,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithImage("starplatform.azurecr.io/rabbitmq:management")
             .WithPortBinding(portManagementUi, 15672)
             .WithPortBinding(portServer, 5672)
-            .WithWaitStrategy(Wait.ForUnixContainer().UntilMessageIsLogged("Server startup complete"))
+            .WithWaitStrategy(Wait.ForUnixContainer()
+                .UntilMessageIsLogged("Server startup complete")
+                .UntilOperationIsSucceeded(() =>
+                {
+                    CreateRabbitMqUsers(portManagementUi).GetAwaiter().GetResult();
+                    return true;
+                }, maxCallCount: 10))
             .WithCleanUp(DoCleanUp)
             .Build();
 
@@ -1555,7 +1564,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 .WithCleanUp(DoCleanUp)
                 .AddLogConfiguration(arg.NameSeedPrefix + "-eventreceiver")
                 .WithNetwork(_network)
-                .AddEventBrokerConfiguration(GetName)
+                .AddEventBrokerSubscriberConfiguration(GetName)
                 .WithEnvironment(arg.ConnectionStringConfigurationName, arg.DatabaseContext!.GetConnectionString(IsLocalHost))
                 .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
                 .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
@@ -1671,29 +1680,24 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         using var httpClient = new HttpClient();
         var rabbitMqManagementApiUrl = $"http://localhost:{port}";
-
-        httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue(
-            "Basic",
-            Convert.ToBase64String(Encoding.ASCII.GetBytes("guest:guest"))
-        );
+        httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Basic", Convert.ToBase64String("guest:guest"u8.ToArray()));
 
         foreach (var tuple in data)
         {
             //Create user
+            TestcontainersSettings.Logger.LogInformation($"Create user: '{tuple.User}' on '{rabbitMqManagementApiUrl}'");
             var userCreationPayload = new { password = tuple.Password, tags = tuple.Tags };
             var content = new StringContent(JsonSerializer.Serialize(userCreationPayload), Encoding.UTF8, MediaTypeNames.Application.Json);
             (await httpClient.PutAsync($"{rabbitMqManagementApiUrl}/api/users/{tuple.User}", content)).EnsureSuccessStatusCode();
 
             //Grant access to vhost
+            TestcontainersSettings.Logger.LogInformation($"Grant vhost for '{tuple.User}' on '{rabbitMqManagementApiUrl}'");
             var permissionPayload = new { configure = tuple.Configure, write = tuple.Write, read = tuple.Read };
             var content2 = new StringContent(JsonSerializer.Serialize(permissionPayload), Encoding.UTF8, MediaTypeNames.Application.Json);
             (await httpClient.PutAsync($"{rabbitMqManagementApiUrl}/api/permissions/%2F/{tuple.User}", content2)).EnsureSuccessStatusCode();
         }
     }
 
-    public string GetNameSeed(string containerName) => _randomSeed + containerName;
-
-    public async Task StartAsync()
     public async Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
     {
         await _network.CreateAsync().ConfigureAwait(false);
@@ -1798,6 +1802,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     }
 }
 
+public record RabbutUser(string User, string Password, string Tags, string Configure, string Read, string Write);
 public record EventReceiverArgs(string Name, string ImageName, string NameSeedPrefix, string ConnectionStringConfigurationName, DatabaseContext? DatabaseContext, Action<EventReceiverContainer>? InitializationAction);
 public record DatabaseContext(DatabaseServer Server, string DatabaseName, UsernamePasswordSet Credentials);
 public record DatabaseServer(MsSqlContainer Container, int ExternalPort, string ContainerName);

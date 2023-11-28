@@ -1,5 +1,5 @@
-﻿using System.Security;
-using Star.Foundation.Framework.CodeListEnums;
+﻿using Star.Foundation.Framework.CodeListEnums;
+using System.Security;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
@@ -32,42 +32,24 @@ internal static class ClientCertificateFactory
     private class JobCenterClientCertificate : IClientCertificate
     {
         public static readonly JobCenterClientCertificate Instance = new();
-        private const string Password = Constants.JobCenterCertPassword;
-
-        private JobCenterClientCertificate()
-        {
-        }
 
         public byte[] RawData { get; } = GetJobCenterCertificate();
-        public string PasswordClearText => Password;
-        public SecureString PasswordSecure { get; } = ConvertToSecureString(Password);
+        public string PasswordClearText => Constants.JobCenterClientCert.Password;
     }
 
     private class AKasseClientCertificate : IClientCertificate
     {
         public static readonly AKasseClientCertificate Instance = new();
-        private const string Password = Constants.AKasseCertPassword;
-
-        private AKasseClientCertificate()
-        {
-        }
 
         public byte[] RawData { get; } = GetAKasseCertificate();
-        public string PasswordClearText => Password;
-        public SecureString PasswordSecure { get; } = ConvertToSecureString(Password);
+        public string PasswordClearText => Constants.UnemploymentFundClientCert.Password;
     }
 
     private class StarClientCertificate : IClientCertificate
     {
         public static readonly StarClientCertificate Instance = new();
-        private const string Password = Constants.StarCertPassword;
-
-        private StarClientCertificate()
-        {
-        }
 
         public byte[] RawData { get; } = GetStarCertificate();
-        public string PasswordClearText => Password;
-        public SecureString PasswordSecure { get; } = ConvertToSecureString(Password);
+        public string PasswordClearText => Constants.StarClientCert.Password;
     }
 }

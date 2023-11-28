@@ -78,7 +78,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         DatabaseFiles databaseFiles2 = new DatabaseFiles($"starplatform.azurecr.io/profiledata-db:{ContainerEnvironment.ImageVersionGithub}", "ProfileData", "ProfileData.mdf", "ProfileData_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles1);
         _dataFilesList.Add(databaseFiles2);
-        return this;                          
+        return this;
     }
 
     private void AddInitContainer()

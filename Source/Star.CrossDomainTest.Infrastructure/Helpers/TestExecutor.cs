@@ -82,15 +82,16 @@ public class TestExecutor : IAsyncDisposable
     {
         if (environment.ProfileDataDb is not null)
         {
-            string functionCertificateUserName = ExtractGuid(Constants.ModerniseringFunktionscertifikatCertInfo.SubjectName);
+            string starClientCertificateUserName = ExtractGuid(Constants.StarClientCert.SubjectName);
+            string jobCenterClientCertificateUserName = ExtractGuid(Constants.JobCenterClientCert.SubjectName);
+            string unemploymentFundClientCertificateUserName = ExtractGuid(Constants.UnemploymentFundClientCert.SubjectName);
             string lssUserName = Constants.LSSClientCertInfo.SubjectName;
 
             await new ProfileDataBuilder(environment.ProfileDataDb.GetConnectionString(true))
-                .AddWebServiceUser(functionCertificateUserName, x => x
-                    .WithStarApplication(StarApplication.DFDG, StarApplication.Jobnet)
-                    .WithOrganisation(OrganisationTypeCodeList.JobCenter, "10100", "75100", "53000")
-                    .WithOrganisation(OrganisationTypeCodeList.AKasse, "15", "17", "42"))
+                .AddWebServiceUser(starClientCertificateUserName, x => x.WithStarApplication(StarApplication.DFDG, StarApplication.Jobnet))
                 .AddWebServiceUser(lssUserName, x => x.WithStarApplication(StarApplication.LSS))
+                .AddWebServiceUser(jobCenterClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.JobCenter, "10100", "75100", "53000"))
+                .AddWebServiceUser(unemploymentFundClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.AKasse, "15", "17", "42"))
                 .Build();
         }
     }

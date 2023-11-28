@@ -2,6 +2,42 @@
   "mappings": [
     {
       "request": {
+        "url": "/BatchLogWCFtService/2/BatchLogService.svc",
+        "method": "POST",
+        "bodyPatterns": [
+          {
+            "contains": "BatchJobStartupReportRequest"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/xml;charset=utf-8"
+        },
+        "bodyFileName": "BatchLogService_2_ReportBatchJobStartup.xml"
+      }
+    },
+    {
+      "request": {
+        "url": "/BatchLogWCFtService/2/BatchLogService.svc",
+        "method": "POST",
+        "bodyPatterns": [
+          {
+            "contains": "BatchJobStatusReportRequest"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/xml;charset=utf-8"
+        },
+        "bodyFileName": "BatchLogService_2_ReportBatchJobStatus.xml"
+      }
+    },
+    {
+      "request": {
         "url": "/PjakTassWCFtService/5/CodeListService.svc",
         "method": "POST",
         "bodyPatterns": [

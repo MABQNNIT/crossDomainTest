@@ -1,6 +1,7 @@
 ﻿using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
+using System.Security.Cryptography.X509Certificates;
 using Star.Foundation.Framework.CodeListEnums;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
@@ -17,10 +18,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private bool _sslTrustStoreCreated;
     private readonly List<IContainer> _containers = new();
     private readonly IList<DatabaseFiles> _dataFilesList = new List<DatabaseFiles>();
-
     private const bool IsLocalHost = false;
     private const bool DoCleanUp = true;
     private readonly ContainerEnvironment _containerEnvironment = new();
+    private const string Secret = "CrossDomainSecret123";
 
     internal ContainerEnvironmentBuilder()
     {
@@ -84,8 +85,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private void AddInitContainer()
     {
         _initContainer = new ContainerBuilder()
-            .WithImage("starplatform.azurecr.io/initcontainer:temp3")
-            .WithName(GetName(InitContainer))
+            .WithImage("starplatform.azurecr.io/initcontainer:temp6")
+            .WithName(GetName("init-container"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
@@ -315,6 +316,40 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         ));
         return WithEventReceiver(args);
     }
+
+    public IContainerEnvironmentBuilder WithJobSearchBatchJobRunner()
+    {
+        IClientCertificate cert = ClientCertificateFactory.Create(OrganisationTypeCodeList.STAR);
+
+        BuildBatchJobContainerDelegate func = (batchJobName, correlationId) =>
+        new ContainerBuilder()
+            .DependsOnExpression(() => _containerEnvironment.JobSearch.Database)
+            .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
+            .WithImage($"starplatform.azurecr.io/jobsearch-batchjobrunner:{_containerEnvironment.EksterneData.ImageVersion}")
+            //.WithImage($"jobsearch-batchjobrunner:latest")
+            .WithName(GetName($"jobsearch-batchjobs-{batchJobName.ToLower()}"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddEventBrokerConfiguration(GetName)
+            .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString", _containerEnvironment.JobSearch.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("CorrelationId", correlationId.ToString())
+            .WithEntrypoint("dotnet", "Star.JobSearch.Cv.BatchJobRunner.dll", "/name", batchJobName)
+            .WithEnvironment("BatchLogServiceGateway__CertificateFileName", "/https/clientcert.pfx")
+            .WithEnvironment("BatchLogServiceGateway__CertificatePassword", Constants.StarClientCert.Password)
+            .WithResourceMapping(cert.RawData, "/https/clientcert.pfx")
+            .WithEnvironment("BatchLogServiceGateway__EndpointAddress", _containerEnvironment.Dfdg?.ToDockerHttpsEndpoint() + "/BatchLogWCFtService/2/BatchLogService.svc")
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .Build();
+
+        _containerEnvironment.JobSearch = _containerEnvironment.JobSearch with
+        {
+            BatchJobRunner = func
+        };
+
+        return this;
+    }
+
     #endregion
 
     #region EksternKommunikation
@@ -720,7 +755,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles("starplatform.azurecr.io/taxonomy-db-thin:81", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/taxonomy-db-thin:{_containerEnvironment.Taxonomy.ImageVersion}", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
         return this;
     }
@@ -735,15 +770,16 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
             .DependsOnExpression(() => _containerEnvironment.ApiGateway.WebApi)
             .WithImage($"starplatform.azurecr.io/taxonomy:{_containerEnvironment.Taxonomy.ImageVersion}")
-            .WithName(GetName("taxonomybackend"))
+            .WithName(GetName("taxonomy-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerConfiguration(GetName)
             .WithEnvironment("ConnectionStrings__TaxonomyUserConnectionString", _containerEnvironment.Taxonomy.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("AppSettings__ConceptUriNameSpace", "http://data.star.dk/esco-star/occupation/")
-            .WithEnvironment("IdentityServerSettings__Authority", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
-            .WithEnvironment("IdentityServerSettings__ValidIssuer", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
+            .WithEnvironment("IdentityServer__Authority", _containerEnvironment.IdentityServer!.WebApi!.ToDockerHttpsEndpoint())
+            .WithEnvironment("IdentityServer__ValidIssuer", $"{_containerEnvironment.IdentityServer!.WebApi!.ToDockerHttpsEndpoint()}")
             .WithEnvironment("IdentityServer__Audience", "taxonomy")
+            .WithEnvironment("STAR_UseNewIam", "true")
             .WithEnvironment("UseNewSecurity", "true")
             .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
@@ -975,6 +1011,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #endregion
 
     #region IdentityServer
+
+    
+
     public IContainerEnvironmentBuilder WithIdentityServerDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
@@ -995,13 +1034,15 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var container = new ContainerBuilder()
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
-            .WithImage("starplatform.azurecr.io/identityserverseeder:8-RC")
+            .WithImage("starplatform.azurecr.io/identityserverseeder:latest-stable-2023.4")
             .WithName(GetName($"{_containerEnvironment.IdentityServer.BaseName()}-seeder"))
-            .WithEnvironment("ConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("AZURE_CLIENT_ID", "f00980cc-3892-4dd4-9668-93d300d33830")
-            .WithEnvironment("AZURE_CLIENT_SECRET", ".lT8Q~OTWByg_kluhuoFm6l1cpaMyjAtcu6CYatc") //Will expire at some point
-            .WithEnvironment("AZURE_TENANT_ID", "d27e77b3-7f2d-4911-a163-d08478a39d75")
-            .WithEnvironment("AZURE_KEYVAULT_URL", "https://starplatformtest.vault.azure.net/")
+            .WithEnvironment("IdentityStoreOptions__ConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("DomainSecrets__taxonomysecret", Secret)
+            .WithEnvironment("IdentityStoreOptions__UpdateIdentityServerConfiguration", "true")
+            //TODO: Fix taxonomiAdmin paths - but only if taxonomy admin is running
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__RedirectUri", "https://taxonomyadmin-t12.star.localhost/bff/signin-oidc")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__PostLogoutRedirectUri", "https://taxonomyadmin-t12.star.localhost/bff/signout-callback-oidc")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__BackChannelLogoutUri", "https://taxonomyadmin-t12.star.localhost/bff/duendebff/backchannel")
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .Build();
@@ -1023,13 +1064,27 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .WithEnvironment("ConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .AddLogConfiguration("identityserverbackend")
-            .WithEnvironment("IssuerUri", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
+            .WithEnvironment("IssuerUri", $"https://{_containerEnvironment.GetEnvironmentCode()}-identityserverbackend.star.localhost/")
             .WithEnvironment("UserAccessRestService__BaseUrl", _containerEnvironment.AuthAccess.ToDockerHttpsWebServiceUserEndpoint(GetName(_containerEnvironment.AuthAccess.BaseName())))
             .WithEnvironment("UserAccessRestService__GetAccessScopesPath", "/accessscopes/{subjectSerialNumber}/{organisationCode}/{organisationType}/{domainName}")
+            .WithEnvironment("Idps__CertificateLogin__Enable", "true")
+            .WithEnvironment("Idps__CertificateLogin__Scheme", "certificate")
+            .WithEnvironment("Idps__CertificateLogin__Name", "Certificate Login")
+            .WithEnvironment("Idps__CertificateLogin__Authority", _containerEnvironment.StarLoginCertificateOidc.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
+            .WithEnvironment("Idps__CertificateLogin__ValidIssuer", _containerEnvironment.StarLoginCertificateOidc.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
+            .WithEnvironment("Idps__CertificateLogin__ClientId", "IdentityServer")
+            .WithEnvironment("Idps__CertificateLogin__Secret", Secret)
+            .WithEnvironment("Idps__NemloginLogin__Enable", "true")
+            .WithEnvironment("Idps__NemloginLogin__Scheme", "nemlogin")
+            .WithEnvironment("Idps__NemloginLogin__Name", "NemLog-in Login")
+            .WithEnvironment("Idps__NemloginLogin__SubIdps__0", "preproduktion")
+            .WithEnvironment("Idps__NemloginLogin__Authority", "https://nemlogin.star.localhost")
+            .WithEnvironment("Idps__NemloginLogin__ValidIssuer", "https://nemlogin.star.localhost")
+            .WithEnvironment("Idps__NemloginLogin__ClientId", "IdentityServer")
+            .WithEnvironment("Idps__NemloginLogin__Secret", "0e159dc2-c774-4888-925f-86e7761e54ac")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-
             .Build();
 
         _containers.Add(container);
@@ -1040,6 +1095,109 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
     #endregion
+
+    #region StarLoginCertificateOIDC
+
+    public IContainerEnvironmentBuilder WithStarLoginUI()
+    {
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
+
+
+        var starloginUiContainer = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .WithImage($"starplatform.azurecr.io/starlogin-ui:{_containerEnvironment.StarLoginUi.ImageVersion}")
+            .WithName(GetName("star-login-ui"))
+            .WithEnvironment("NODE_ENV", "production")
+            .WithEnvironment("PUBLIC_CMS_URL", "https://cms.star.localhost")
+            .WithEnvironment("CMS_URL", "https://cms:443")
+            .WithEnvironment("PUBLIC_BFF_API_URL", "https://login.star.localhost")
+            .WithEnvironment("BFF_URL", "https://login.star.localhost:443")
+            .WithEnvironment("PUBLIC_IDS_API_URL", "https://login.star.localhost/auth")
+            .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
+            //.WithLabel("traefik.enable", "true")
+            //.WithLabel("traefik.http.routers.starloginui.priority", "10")
+            //.WithLabel("traefik.http.routers.starloginui.rule", "Host(`login.star.localhost`)")
+            //.WithLabel("traefik.http.routers.starloginui.entrypoints", "websecure")
+            //.WithLabel("traefik.http.routers.starloginui.tls", "true")
+            //.WithLabel("traefik.http.services.starloginui.loadbalancer.server.scheme", "https")
+            //.WithLabel("traefik.http.services.starloginui.loadbalancer.server.port", "3000")
+            .WithPortBinding(port, 3000) 
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .Build();
+        _containers.Add(starloginUiContainer);
+        return this;
+    }
+
+
+    public IContainerEnvironmentBuilder WithStarLoginCertificateOidcDb()
+    {
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+
+        const string databaseName = "StarloginCertificate";
+        _containerEnvironment.StarLoginCertificateOidc = _containerEnvironment.StarLoginCertificateOidc with
+        {
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+
+        };
+
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/certificatelogin-db:{_containerEnvironment.StarLoginCertificateOidc.ImageVersion}", databaseName, "StarloginCertificate.mdf","StarloginCertificate_log.ldf", credentialSet);
+
+        _dataFilesList.Add(databaseFiles);
+        return this;
+    }
+
+    public IContainerEnvironmentBuilder WithStarLoginCertificateOidc()
+    {
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
+
+        var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.StarLoginCertificateOidc.Database)
+            .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
+            .WithImage($"starplatform.azurecr.io/starlogincertificate:{_containerEnvironment.StarLoginCertificateOidc.ImageVersion}")
+            .WithName(GetName(_containerEnvironment.StarLoginCertificateOidc.BaseName()))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddLogConfiguration("starlogincertificate")
+            .WithEnvironment("USE_SSL", "true")
+            .WithEnvironment("ProviderOptions__ConnectionString", _containerEnvironment.StarLoginCertificateOidc.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ProviderOptions__IssuerUri", $"https://{_containerEnvironment.GetEnvironmentCode()}-certificate.star.localhost/")
+            .WithEnvironment("ProviderOptions__KeysDirectory", "/app/keys")
+            .WithEnvironment("ProviderOptions__CertificateForwardingHeader", "X-Forwarded-Tls-Client-Cert")
+            .WithEnvironment("ProviderOptions__AllowedCertificateAuthorities", "DC=int, CN=STARDFDG-CA, DC=startest, DC=dk;C=DK, O=Den Danske Stat, OU=Test - cti, CN=Den Danske Stat OCES rod-CA;C=DK, O=Den Danske Stat, OU=Test - cti, CN=Den Danske Stat OCES udstedende-CA 1")
+            .WithEnvironment("ProviderOptions__IdentityServerClientId", "IdentityServer")
+            .WithEnvironment("ProviderOptions__IdentityServerSecret", Secret)
+            .WithEnvironment("ProviderOptions__IdentityServerRedirectUri", "https://login.star.localhost/auth/certificate/signin-oidc")
+            .WithEnvironment("ProviderOptions__IdentityServerPostLogoutRedirectUri", "https://login.star.localhost/auth/certificate/signout-callback-oidc")
+            .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
+            .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
+            .WithEnvironment("FeatureManagement__DisableAllRevocationChecks", "false")
+            //.WithLabel("traefik.enable", "true")
+            //.WithLabel("traefik.http.routers.certificatelogin.entrypoints", "websecure")
+            //.WithLabel("traefik.http.routers.certificatelogin.rule", "Host(`certificatelogin.star.localhost`)")
+            //.WithLabel("traefik.http.routers.certificatelogin.tls.options", "require-mtls@file")
+            //.WithLabel("traefik.http.routers.certificatelogin.middlewares", "certificatelogin")
+            //.WithLabel("traefik.http.middlewares.certificatelogin.passtlsclientcert.pem", "true")
+            //.WithLabel("traefik.http.services.certificatelogin.loadbalancer.server.port", "443")
+            //.WithLabel("traefik.http.services.certificatelogin.loadbalancer.server.scheme", "https")
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
+            .Build();
+        _containers.Add(container);
+        _containerEnvironment.StarLoginCertificateOidc = _containerEnvironment.StarLoginCertificateOidc with
+        {
+            WebApi = container
+        };
+
+        return this;
+
+    }
+    #endregion
+
 
     #region AuthAccess
     public IContainerEnvironmentBuilder WithAuthAccessDb()
@@ -1199,7 +1357,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
-            .WithImage("starplatform.azurecr.io/apigateway:2023.4.10")
+            .WithImage($"starplatform.azurecr.io/apigateway:{_containerEnvironment.ApiGateway.ImageVersion}")
             .WithName(GetName("apigateway"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -1213,7 +1371,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("FeatureManagement__DisableAllRevocationChecks", "true")
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithEnvironment("ProviderOptions__CertificateForwardingHeader", "X-Forwarded-Tls-Client-Cert")
-            .WithEnvironment("taxonomysecret", "FIG58wIi2zq2VD93")
+            .WithEnvironment("taxonomysecret", Secret)
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -1440,6 +1598,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             throw new FileNotFoundException("Cannot find any response files");
         }
 
+        byte[] keyStore = BuildKeyStore(GetLocalCertificate(), Constants.LocalPfxPassword, "password");
+
         //https://hub.docker.com/r/wiremock/wiremock
         var container = new ContainerBuilder()
             .WithNetwork(_network)
@@ -1453,10 +1613,23 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithExposedPort(8443)
             .WithPortBinding(component.ExternalHttpsPort, Constants.WireMockDefaultHttpsPort)
             .WithCommand("--https-port", Constants.WireMockDefaultHttpsPort.ToString())
-            //.WithCommand("--verbose")
+            .WithCommand("--verbose")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
+            .WithResourceMapping(keyStore, "/home/wiremock/keystore.jks")
+            .WithCommand("--https-keystore", "/home/wiremock/keystore.jks")
+            .WithCommand("--keystore-password", "password")
             .Build();
         _containers.Add(container);
         return this;
+    }
+
+    private static byte[] BuildKeyStore(byte[] certificateBytes, string certificatePassword, string keyStorePassword)
+    {
+        X509Certificate2Collection certs = new X509Certificate2Collection
+        {
+            new X509Certificate2(certificateBytes, certificatePassword, X509KeyStorageFlags.Exportable)
+        };
+        return certs.Export(X509ContentType.Pkcs12, keyStorePassword)!;
     }
 
     private void EnsureOnlyOneInstance<TEndpoint>(Func<IContainerEnvironment, DockerMockedServer<TEndpoint>?> selector)

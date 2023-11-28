@@ -34,6 +34,7 @@ public class TestExecutor : IAsyncDisposable
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
+    private readonly bool _isHeadLess = true;
 
     private TestExecutor(IContainerEnvironment environment, TestPerson testPerson)
     {
@@ -176,15 +177,12 @@ public class TestExecutor : IAsyncDisposable
     private static async Task SaveContainerLogs(IContainerEnvironment containerEnvironment)
     {
         StringBuilder sb = new();
-
-        foreach (var c in containerEnvironment.Containers
-                     .OrderBy(x => x.Name)
-                     .Where(x => x is not MsSqlContainer)) //we do not save logs from sql server as they are usually not interesting in troubleshooting
+        foreach (var c in containerEnvironment.Containers.OrderBy(x => x.GetType().Name).ThenBy(x=> x.Name))
         {
             var (stdout, stdError) = await c.GetLogsAsync(timestampsEnabled: true).ConfigureAwait(false);
-
+            string sha = await DockerUtil.GetImageShaAsync(c.Name);
             sb.AppendLine($"============================{c.Name}============================");
-            sb.AppendLine($"{c.Image.FullName}");
+            sb.AppendLine($"Container: {c.Name}, Image: {c.Image.FullName} {sha}");
             sb.AppendLine("----------------------------stdout----------------------------");
             sb.AppendLine(stdout);
             sb.AppendLine("----------------------------stderr----------------------------");
@@ -276,7 +274,7 @@ public class TestExecutor : IAsyncDisposable
 
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
-        return new(new(this, page, new Uri(Environment.Lss.WebApp!.ToDockerExternalHttpsEndpoint())));
+        return new(CreateArguments(page, Environment.Lss.WebApp!.ToDockerExternalHttpsEndpoint()));
     }
 
     public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext()
@@ -288,7 +286,7 @@ public class TestExecutor : IAsyncDisposable
 
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
-        return new(new(this, page, new Uri(Environment.TaxonomyAdmin.WebApp!.ToDockerExternalHttpsEndpoint())));
+        return new(CreateArguments(page, Environment.TaxonomyAdmin.WebApp!.ToDockerExternalHttpsEndpoint()));
     }
 
     public async Task<JobnetTestContext> CreateJobnetContext()
@@ -300,7 +298,7 @@ public class TestExecutor : IAsyncDisposable
 
         IBrowserContext browserContext = await GetBrowserContext();
         IPage page = await browserContext.NewPageAsync();
-        return new JobnetTestContext(new UiTestArguments(this, page, new Uri(Environment.JobnetApp.WebApp.ToDockerExternalHttpsEndpoint())));
+        return new JobnetTestContext(CreateArguments(page, Environment.JobnetApp.WebApp.ToDockerExternalHttpsEndpoint()));
     }
 
     public EventBrokerTestContext InEventBroker()
@@ -333,16 +331,28 @@ public class TestExecutor : IAsyncDisposable
             await disposable.DisposeAsync();
         }
     }
+    private UiTestArguments CreateArguments(IPage page, string baseUri)
+    {
+        if (_playwright is null)
+        {
+            throw new InvalidOperationException(nameof(_playwright) +" cannot be null");
+        }
+        if (_browser is null)
+        {
+            throw new InvalidOperationException(nameof(_browser) + " cannot be null");
+        }
+
+        return new(this, _playwright, _browser, page, new Uri(baseUri), _isHeadLess);
+    }
 
     private async Task<IBrowserContext> GetBrowserContext()
     {
         //consider to handle more browser types: _playwright.Chromium (IBrowserType)
-
         TestContext testContext = TestContext.CurrentContext;
         string outputFolder = $"videos/{testContext.Test.ClassName}/{testContext.Test.Name}/";
 
         _playwright ??= await Playwright.CreateAsync();
-        _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions() { Headless = true });
+        _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions() { Headless = _isHeadLess});
         _context ??= await _browser.NewContextAsync(new BrowserNewContextOptions()
         {
             RecordVideoDir = outputFolder,

@@ -6,6 +6,7 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithJobSearchDb();
     IContainerEnvironmentBuilder WithJobSearchWebApi();
     IContainerEnvironmentBuilder WithJobSearchEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
+    IContainerEnvironmentBuilder WithJobSearchBatchJobRunner();
     IContainerEnvironmentBuilder WithEksternkommunikationDb();
     IContainerEnvironmentBuilder WithEksternkommunikationWebApi();
     IContainerEnvironmentBuilder WithEksternkommunikationQueuedMessageDispatchService();
@@ -39,6 +40,9 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithTaxonomyDb();
     IContainerEnvironmentBuilder WithTaxonomyWebApi();
     IContainerEnvironmentBuilder WithIdentityServer();
+    IContainerEnvironmentBuilder WithStarLoginCertificateOidc();
+    IContainerEnvironmentBuilder WithStarLoginUI();
+    IContainerEnvironmentBuilder WithStarLoginCertificateOidcDb();
     IContainerEnvironmentBuilder WithIdentityServerDb();
     IContainerEnvironmentBuilder WithAuthAccessDb();
     IContainerEnvironmentBuilder WithAuthAccess();

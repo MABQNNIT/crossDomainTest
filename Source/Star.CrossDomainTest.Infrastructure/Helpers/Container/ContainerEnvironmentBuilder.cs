@@ -2,6 +2,7 @@
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using System.Security.Cryptography.X509Certificates;
+using Star.Foundation.Framework.CodeListEnums;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
@@ -78,7 +79,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         DatabaseFiles databaseFiles2 = new DatabaseFiles($"starplatform.azurecr.io/profiledata-db:{ContainerEnvironment.ImageVersionGithub}", "ProfileData", "ProfileData.mdf", "ProfileData_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles1);
         _dataFilesList.Add(databaseFiles2);
-        return this;                          
+        return this;
     }
 
     private void AddInitContainer()
@@ -318,6 +319,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     public IContainerEnvironmentBuilder WithJobSearchBatchJobRunner()
     {
+        IClientCertificate cert = ClientCertificateFactory.Create(OrganisationTypeCodeList.STAR);
+
         BuildBatchJobContainerDelegate func = (batchJobName, correlationId) =>
         new ContainerBuilder()
             .DependsOnExpression(() => _containerEnvironment.JobSearch.Database)
@@ -332,8 +335,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("CorrelationId", correlationId.ToString())
             .WithEntrypoint("dotnet", "Star.JobSearch.Cv.BatchJobRunner.dll", "/name", batchJobName)
             .WithEnvironment("BatchLogServiceGateway__CertificateFileName", "/https/clientcert.pfx")
-            .WithEnvironment("BatchLogServiceGateway__CertificatePassword", Constants.ModerniseringFunktionscertifikatCertInfo.Password)
-            .WithResourceMapping(GetClientCertificate(), "/https/clientcert.pfx")
+            .WithEnvironment("BatchLogServiceGateway__CertificatePassword", Constants.StarClientCert.Password)
+            .WithResourceMapping(cert.RawData, "/https/clientcert.pfx")
             .WithEnvironment("BatchLogServiceGateway__EndpointAddress", _containerEnvironment.Dfdg?.ToDockerHttpsEndpoint() + "/BatchLogWCFtService/2/BatchLogService.svc")
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -1545,7 +1548,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         foreach (EventReceiverArgs arg in list)
         {
             BeforeEventReceiverStartValidation(arg);
-
+            IClientCertificate cert = ClientCertificateFactory.Create(OrganisationTypeCodeList.STAR);
             EventReceiverContainer container = new EventReceiverContainerBuilder()
                 .DependsOnExpression(() => _initContainer)
                 .DependsOnExpression(() => _containerEnvironment.DatabaseServer.Container)
@@ -1559,8 +1562,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 .WithEnvironment(arg.ConnectionStringConfigurationName, arg.DatabaseContext!.GetConnectionString(IsLocalHost))
                 .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
                 .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
-                .WithEnvironment("ClientCertPassword", Constants.ModerniseringFunktionscertifikatCertInfo.Password)
-                .WithResourceMapping(GetClientCertificate(), "/https/clientcert.pfx")
+                .WithEnvironment("ClientCertPassword", cert.PasswordClearText)
+                .WithResourceMapping(cert.RawData, "/https/clientcert.pfx")
                 .Build();
             _containers.Add(container);
 

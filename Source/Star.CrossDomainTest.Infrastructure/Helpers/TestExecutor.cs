@@ -35,11 +35,13 @@ public class TestExecutor : IAsyncDisposable
     private IBrowser? _browser;
     private IBrowserContext? _context;
     private readonly bool _isHeadLess = true;
+    private readonly bool _doDisposeEnvironment;
 
-    private TestExecutor(IContainerEnvironment environment, TestPerson testPerson)
+    private TestExecutor(IContainerEnvironment environment, TestPerson testPerson, bool doDisposeEnvironment = true)
     {
         Environment = environment;
         TestPerson = testPerson;
+        _doDisposeEnvironment = doDisposeEnvironment;
         ServiceProvider = BuildServiceProvider(Environment);
     }
 
@@ -69,6 +71,13 @@ public class TestExecutor : IAsyncDisposable
         return new TestExecutor(environment, testPerson);
     }
 
+    public static async Task<TestExecutor> Create(TestPersonBuilder builder, Func<Func<IContainerEnvironment, Task>, Task<IContainerEnvironment>> getEnvironment)
+    {
+        IContainerEnvironment environment = await getEnvironment(OnAfterDatabaseStartup);
+        TestPerson testPerson = await builder.Build(environment);
+        return new TestExecutor(environment, testPerson, false);
+    }
+
     private static string ExtractGuid(string inputString)
     {
         string guidPattern = @"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}";
@@ -79,7 +88,7 @@ public class TestExecutor : IAsyncDisposable
         return guid.ToString();
     }
 
-    private static async Task OnAfterDatabaseStartup(IContainerEnvironment environment)
+    public static async Task OnAfterDatabaseStartup(IContainerEnvironment environment)
     {
         if (environment.ProfileDataDb is not null)
         {
@@ -177,7 +186,7 @@ public class TestExecutor : IAsyncDisposable
     private static async Task SaveContainerLogs(IContainerEnvironment containerEnvironment)
     {
         StringBuilder sb = new();
-        foreach (var c in containerEnvironment.Containers.OrderBy(x => x.GetType().Name).ThenBy(x=> x.Name))
+        foreach (var c in containerEnvironment.Containers.OrderBy(x => x.GetType().Name).ThenBy(x => x.Name))
         {
             var (stdout, stdError) = await c.GetLogsAsync(timestampsEnabled: true).ConfigureAwait(false);
             string sha = await DockerUtil.GetImageShaAsync(c.Name);
@@ -313,7 +322,7 @@ public class TestExecutor : IAsyncDisposable
     public async ValueTask DisposeAsync()
     {
         await SaveContainerLogs(Environment);
-        await Environment.DatabaseServer.Container.GetExtendedEventWrapper().StopExtendedEvents();
+
         //lets ensure that Guid.Empty has not been used - eg. as MetaDataJson correlation id
 
         //TODO: below code can be introduced when all silos used star.foundation >= 2023.4.0.73 (as this version introduces 
@@ -326,9 +335,13 @@ public class TestExecutor : IAsyncDisposable
         }
         _playwright?.Dispose();
 
-        if (Environment is IAsyncDisposable disposable)
+        if (_doDisposeEnvironment)
         {
-            await disposable.DisposeAsync();
+            await Environment.DatabaseServer.Container.GetExtendedEventWrapper().StopExtendedEvents();
+            if (Environment is IAsyncDisposable d)
+            {
+                await d.DisposeAsync();
+            }
         }
     }
     private UiTestArguments CreateArguments(IPage page, string baseUri)

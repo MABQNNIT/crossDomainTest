@@ -15,7 +15,6 @@ using Star.VisiteringOgStatus.CodeLists;
 using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.Ydelsesudstilling.CrossDomainTest;
 using System.ComponentModel;
-using System.Security;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -295,7 +294,8 @@ public class TestPersonBuilder
 
     public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment)
     {
-        ICprGenerator cprGenerator = new FakeCprGenerator();
+        //ICprGenerator cprGenerator = new FakeCprGenerator();
+        ICprGenerator cprGenerator = new RandomCprGenerator();
         string cpr = _cpr ?? cprGenerator.Generate(_minAge ?? 15, _maxAge ?? 150, _ => false);
         ISecurityContext securityContext = GetSecurityContext();
 
@@ -320,7 +320,7 @@ public class TestPersonBuilder
             return creator?.Create(new BuilderInput(cpr), securityContext);
         }
 
-        Task?[] tasks = 
+        Task?[] tasks =
         {
             CreateTask(jobSearchTestPersonCreator, _jobSearchTestPersonCreatorActions),
             CreateTask(eksternKommunikationTestPersonCreator, _eksternKommunikationTestPersonCreatorActions),

@@ -2,7 +2,6 @@
 {
     public class PersonaTest
     {
-        private static int _organisationCounter = 100;
         private static IContainerEnvironment? _environment = null;
 
         [Test]
@@ -147,15 +146,13 @@
             }
         }
 
-        private async Task BuildPerson(Func<string, string, TestPersonBuilder> personBuilder)
+        private async Task BuildPerson(Func<string, string, TestPersonBuilder> getPersonBuilder)
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-            string jobCenter = (_organisationCounter * 100).ToString();
-            string municipality = _organisationCounter.ToString();
-            _organisationCounter++;
-
-            var builder = personBuilder(jobCenter, municipality);
+            string jobCenter = "10100";
+            string municipality = "101";
+            TestPersonBuilder builder = getPersonBuilder(jobCenter, municipality);
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
             {
@@ -179,7 +176,7 @@
                 .WithEksterneDataDb()
                 .WithMatchDb()
                 .WithKontaktforloebDb()
-                //.WithVirksomhedsIndsatsDb()
+                .WithVirksomhedsIndsatsDb()
                 .WithVisiteringOgStatusDb()
                 .WithYdelsesudstillingDb();
         }

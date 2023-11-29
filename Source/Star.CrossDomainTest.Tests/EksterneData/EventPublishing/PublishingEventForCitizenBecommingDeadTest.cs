@@ -73,12 +73,9 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 Assert.AreEqual(1, henvisningerAfter.ReturnValue.Henvisninger.Count());
                 Assert.AreEqual(DateTime.Today, henvisningerAfter.ReturnValue.Henvisninger.ElementAt(0).SlutDato);
 
-                var getAktivitetstillaegAfter = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
-                var aktivitetstillaegAfter = getAktivitetstillaegAfter.ReturnValue.Aktivitetstillaeg;
-                Assert.AreEqual(1, aktivitetstillaegAfter.Count());
-                DateTime? slutdato = aktivitetstillaegAfter.ElementAt(0).Slutdato;
-                //Assert.IsNotNull(slutdato); //TODO: Skal med når FB402923 er rettet
-                //Assert.AreEqual(DateTime.Today, slutdato.Value.Date); //TODO: Skal med når FB402923 er rettet
+                var aktivitetstillaegAfter = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
+                Assert.AreEqual(1, aktivitetstillaegAfter.ReturnValue.Aktivitetstillaeg.Count());
+                Assert.AreEqual(DateTime.Today, aktivitetstillaegAfter.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato.Value.Date);
 
                 var indkaldelserAfter = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V1.GetIndkaldelser());
                 Assert.AreEqual(0, indkaldelserAfter.ReturnValue.Indkaldelser.Count());

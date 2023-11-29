@@ -1671,6 +1671,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     private static async Task CreateRabbitMqUsers(int port)
     {
+        await Task.Delay(300);
         RabbutUser[] data =
         { 
             //Tags: "administrator", "management", "policymaker", "monitoring", "impersonator"

@@ -13,13 +13,16 @@ namespace Star.CrossDomainTest.Tests;
 
 public class TaxonomyTest
 {
-    [Test, Ignore("Waiting for a startup bug in auth access engine to be fixed")]
+    [Test]
+    //[Ignore("Waiting for a startup bug in auth access engine to be fixed")]
     public async Task CallTaxonomyAdmin()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
             .WithIdentityServerDb().WithIdentityServer()
             .WithAuthAccessDb().WithAuthAccess()
             .WithApiGateway()
+            .WithRabbitMq()
+            .WithRedis()
             .WithTaxonomyDb().WithTaxonomyWebApi().WithTaxonomyAdmin();
 
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
@@ -27,7 +30,9 @@ public class TaxonomyTest
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             await CreateIdentity(executor.Environment);
-            var x ="breakpoint mig";
+            
+            var context = await executor.CreateTaxonomyAdminContext();
+            await context.GotoFrontPage();
         }
     }
 

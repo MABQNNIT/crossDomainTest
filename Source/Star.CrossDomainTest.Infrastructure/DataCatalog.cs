@@ -11,7 +11,7 @@ namespace Star.CrossDomainTest.Infrastructure
                 .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null);
         }
 
-        public TestPersonBuilder GetKontanthjaelpsmodtager(string jobCenter = "10100", string municipality = "101")
+        public TestPersonBuilder GetKontanthjaelpsmodtager(string jobCenter = "20100", string municipality = "201")
         {
             return CreateDefaultPersonaBuilder("Konnie", "Kontanthjælp", ContactGroupTypeCodeList.Kontanthjaelpsmodtager, jobCenter, municipality)
                 .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null); //TODO: Skal denne property være med?
@@ -31,7 +31,16 @@ namespace Star.CrossDomainTest.Infrastructure
 
         public TestPersonBuilder GetSygedagpengemodtagerFraLedighed(string jobCenter = "10100", string municipality = "101")
         {
-            return CreateDefaultPersonaBuilder("Sanne", "Sygedagpengemodtager", ContactGroupTypeCodeList.SygedagpengemodtagerFraLedighed, jobCenter, municipality);
+            return CreateDefaultPersonaBuilder("Sanne", "Sygedagpengemodtager", ContactGroupTypeCodeList.SygedagpengemodtagerFraLedighed, jobCenter, municipality)
+                .InVisiteringOgStatus(x => x.WithAbsence(DateTime.Today.AddDays(-30), DateTime.Today.AddDays(10), Guid.NewGuid(), AbsenceTypeCodeList.SygdomSygemelding));
+            //TODO: Der mangler NemRefusionIdentifier - dette findes ikke i builderen endnu
+        }
+
+        public TestPersonBuilder GetSygedagpengemodtagerFraBeskaeftigelse(string jobCenter = "10100", string municipality = "101")
+        {
+            return CreateDefaultPersonaBuilder("Søren", "Sygedagpengemodtager", ContactGroupTypeCodeList.SygedagpengemodtagerFraBeskaeftigelse, jobCenter, municipality)
+                .InVisiteringOgStatus(x => x.WithAbsence(DateTime.Today.AddDays(-30), DateTime.Today.AddDays(10), Guid.NewGuid(), AbsenceTypeCodeList.SygdomSygemelding));
+            //TODO: Der mangler NemRefusionIdentifier - dette findes ikke i builderen endnu
         }
 
         public TestPersonBuilder GetRehabilitent(string jobCenter = "10100", string municipality = "101")
@@ -51,12 +60,7 @@ namespace Star.CrossDomainTest.Infrastructure
             //TODO: Hvilken Guid skal anvendes i WithAbsence
             return CreateDefaultPersonaBuilder("Dina", "DagpengemodtagerMedForsoeg", ContactGroupTypeCodeList.Dagpengemodtager, jobCenter, municipality)
                 .WithUnemploymentFund()
-                .InVisiteringOgStatus(x => x.WithAbsence(DateTime.Today.AddDays(-30), DateTime.Today.AddDays(30), Guid.Empty, AbsenceTypeCodeList.KontaktforloebErHosAKassen));
-        }
-
-        public TestPersonBuilder GetSygedagpengemodtagerFraBeskaeftigelse(string jobCenter = "10100", string municipality = "101")
-        {
-            return CreateDefaultPersonaBuilder("Søren", "Sygedagpengemodtager", ContactGroupTypeCodeList.SygedagpengemodtagerFraBeskaeftigelse, jobCenter, municipality);
+                .InVisiteringOgStatus(x => x.WithAbsence(DateTime.Today.AddDays(-30), DateTime.Today.AddDays(30), Guid.NewGuid(), AbsenceTypeCodeList.KontaktforloebErHosAKassen));
         }
 
         public TestPersonBuilder GetSelvforsoergende(string jobCenter = "10100", string municipality = "101")
@@ -68,7 +72,6 @@ namespace Star.CrossDomainTest.Infrastructure
         {
             return CreateDefaultPersonaBuilder("Ida", "Introduktionsforløb", ContactGroupTypeCodeList.IndvandrereOmfattetAfIntroduktionsforloebet, jobCenter, municipality);
         }
-
 
         public TestPersonBuilder GetBeskaeftigede(string jobCenter = "10100", string municipality = "101")
         {

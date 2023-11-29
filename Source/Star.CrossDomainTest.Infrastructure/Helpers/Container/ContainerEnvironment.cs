@@ -17,6 +17,7 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; internal set; }
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; internal set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; internal set; }
+
     public JobSearchEnvironment JobSearch { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null, null);
     public EksterneDataEnvironment EksterneData { get; internal set; } = new(ImageVersionGithub, null, null, null, null);
     public EksternKommunikationEnvironment EksternKommunikation { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null, null, null);
@@ -32,6 +33,8 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public TaxonomyEnvironment Taxonomy { get; internal set; } = new(ImageVersionTaxonomy, null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public IdentityServerEnvironment IdentityServer { get; internal set; } = new(ImageVersionAzureDevops, null, null);
+    public StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; internal set; } = new(ImageVersionAzureDevops, null, null);
+    public StarLoginUiEnvironment StarLoginUi { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public DatabaseServer DatabaseServer { get; internal set; }
     public AuthAccessEnvironment AuthAccess { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public ApiGatewayEnvironment ApiGateway { get; internal set; } = new(ImageVersionAzureDevops, null);

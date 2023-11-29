@@ -40,6 +40,9 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithTaxonomyDb();
     IContainerEnvironmentBuilder WithTaxonomyWebApi();
     IContainerEnvironmentBuilder WithIdentityServer();
+    IContainerEnvironmentBuilder WithStarLoginCertificateOidc();
+    IContainerEnvironmentBuilder WithStarLoginUI();
+    IContainerEnvironmentBuilder WithStarLoginCertificateOidcDb();
     IContainerEnvironmentBuilder WithIdentityServerDb();
     IContainerEnvironmentBuilder WithAuthAccessDb();
     IContainerEnvironmentBuilder WithAuthAccess();

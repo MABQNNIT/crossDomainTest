@@ -11,10 +11,24 @@ internal static class DockerUtil
         return ExecDockerCommandAsync(arguments);
     }
 
+    public static async Task<ICollection<int>> GetExposedPortNumbers()
+    {
+        string arguments = "ps --format \"{{.Ports}}\"";
+
+        List<int> ports = new ();
+        string result = await ExecDockerCommandAsync(arguments);
+        Regex portRegex = new Regex(@"0.0.0.0:(\d+)->");
+        foreach (System.Text.RegularExpressions.Match match in portRegex.Matches(result))
+        {
+            ports.Add(int.Parse(match.Groups[1].Value));
+        }
+        return ports;
+    }
+
     private static async Task<string> ExecDockerCommandAsync(string arguments)
     {
         string dockerCommand = "docker";
-  
+
         Process process = new Process();
         process.StartInfo.FileName = dockerCommand;
         process.StartInfo.Arguments = arguments;

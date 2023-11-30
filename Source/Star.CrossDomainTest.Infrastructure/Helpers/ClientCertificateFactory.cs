@@ -17,18 +17,6 @@ internal static class ClientCertificateFactory
         };
     }
 
-    private static SecureString ConvertToSecureString(string password)
-    {
-        SecureString securePassword = new();
-
-        foreach (char c in password)
-        {
-            securePassword.AppendChar(c);
-        }
-        securePassword.MakeReadOnly();
-        return securePassword;
-    }
-
     private class JobCenterClientCertificate : IClientCertificate
     {
         public static readonly JobCenterClientCertificate Instance = new();

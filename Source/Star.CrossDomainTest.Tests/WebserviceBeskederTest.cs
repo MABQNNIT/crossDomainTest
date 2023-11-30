@@ -19,7 +19,7 @@ internal class WebserviceBeskederTest
         const EksternKommunikation.CodeLists.EntityTypeCodeList entityType = EksternKommunikation.CodeLists.EntityTypeCodeList.Cv;
         const string systemName = "System 1";
         const string unemploymentFundId = "15";
-        
+
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
@@ -48,7 +48,7 @@ internal class WebserviceBeskederTest
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager(jobCenter: jobcenterId, municipality: "530");
-        
+
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             // Arrange
@@ -90,7 +90,7 @@ internal class WebserviceBeskederTest
         {
             // Assign the certifcate used in CrossDomainTests as belonging to the client system 'EdoraJobTech'
             var clientSystemType = Foundation.Framework.CodeListEnums.ClientSystemTypeCodeList.EdoraJobTech;
-            await executor.InEksternKommunikation().StoreClientSystemCertificate(Constants.ModerniseringFunktionscertifikatCertInfo.SubjectName, clientSystemType);
+            await executor.InEksternKommunikation().StoreClientSystemCertificate(Constants.StarClientCert.SubjectName, clientSystemType);
 
             string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
             await TriggerWebhookInvocation(executor, baseUrl, "/webhook");
@@ -120,7 +120,7 @@ internal class WebserviceBeskederTest
             .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
             .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Now.AddDays(-10), null);
 
-        
+
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -144,7 +144,7 @@ internal class WebserviceBeskederTest
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithVisiteringOgStatus()
             .WithMockServerWebHook("Success") //webhook index [0]
             .WithMockServerWebHook("Success"); //webhook index [1]
-            
+
 
         const string jobcenterId = "53000";
         const EntityTypeCodeList entityType0 = EntityTypeCodeList.NuphUddybendeSpoergsmaal;

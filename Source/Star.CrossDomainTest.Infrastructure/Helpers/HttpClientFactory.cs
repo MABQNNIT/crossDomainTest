@@ -2,17 +2,16 @@
 using System.Net.Http;
 using System.Security.Authentication;
 using System.Security.Cryptography.X509Certificates;
-using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 internal static class HttpClientFactory
 {
-    public static CustomHttpClient Create(string baseUrl)
+    public static CustomHttpClient Create(string baseUrl, IClientCertificate clientCertificate)
     {
-        var clientCertificate = new X509Certificate2(GetClientCertificate(), Constants.ModerniseringFunktionscertifikatCertInfo.Password);
+        var cert = new X509Certificate2(clientCertificate.RawData, clientCertificate.PasswordClearText);
 
-        ValidateCertificateIsValid(clientCertificate);
+        ValidateCertificateIsValid(cert);
 
         ServicePointManager.Expect100Continue = true;
 
@@ -24,7 +23,7 @@ internal static class HttpClientFactory
             ServerCertificateCustomValidationCallback = (_, _, _, _) => true
         };
 
-        httpClientHandler.ClientCertificates.Add(clientCertificate);
+        httpClientHandler.ClientCertificates.Add(cert);
 
         return new CustomHttpClient(new CustomHandler(httpClientHandler))
         {

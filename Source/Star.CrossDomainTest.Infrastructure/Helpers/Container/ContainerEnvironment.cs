@@ -2,7 +2,7 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-internal class ContainerEnvironment : IContainerEnvironment
+internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
 {
     //Github and azure devops have slightly different patterns for version naming. Will be equalized over time when github repos move to AzureDevops.
     internal const string ImageVersionGithub = "latest-stable-2024-1";
@@ -57,9 +57,17 @@ internal class ContainerEnvironment : IContainerEnvironment
         yield return Match;
     }
 
-    public IReadOnlyCollection<IContainer> Containers { get; internal set; } = new List<IContainer>(0);
+    public IReadOnlyCollection<IContainer> Containers { get; internal set; }
 
     private readonly string _environmentCode = GenerateRandomSeed();
     public static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);
     public string GetEnvironmentCode() => _environmentCode;
+
+    public async ValueTask DisposeAsync()
+    {
+        foreach (var container in Containers)
+        {
+            await container.DisposeAsync();
+        }
+    }
 }

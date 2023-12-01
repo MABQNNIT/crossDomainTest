@@ -1399,14 +1399,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithPortBinding(portServer, 5672)
             .WithWaitStrategy(Wait.ForUnixContainer()
                 .UntilMessageIsLogged("Server startup complete")
-                .AddCustomWaitStrategy(new RabbitUsersCreator(portManagementUi))
-                //.UntilOperationIsSucceeded(() =>
-                //{
-                //    Console.Out.WriteLine("punkt 1");
-                    
-                //    return true;
-                //}, maxCallCount: 10)
-                )
+                .AddCustomWaitStrategy(new RabbitUsersCreator(portManagementUi)))
             .WithCleanUp(DoCleanUp)
             .Build();
 

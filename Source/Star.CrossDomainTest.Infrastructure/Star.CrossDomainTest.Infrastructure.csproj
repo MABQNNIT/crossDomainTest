@@ -4,12 +4,6 @@
 		<Nullable>enable</Nullable>
 	</PropertyGroup>
 	<ItemGroup>
-		<None Remove="jobnet-ui-secrets.json" />
-		<None Remove="MOD-TvaergaaendeTest-AKasse.pfx" />
-		<None Remove="MOD-TvaergaaendeTest-Jobcenter.pfx" />
-		<None Remove="MOD-TvaergaaendeTest-STAR.pfx" />
-	</ItemGroup>
-	<ItemGroup>
 		<EmbeddedResource Include="jobnet-ui-secrets.json" />
 		<EmbeddedResource Include="Landsupport - Tx og PP.pfx" />
 		<EmbeddedResource Include="local.pfx" />

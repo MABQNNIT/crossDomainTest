@@ -16,6 +16,8 @@ public class PortManager
     public int GetIncrementedWebAppPort() => GetNextPort("WebApp");
     public int GetIncrementedRabbitMqGuiPort() => GetNextPort("RabbitMqGui");
     public int GetIncrementedRabbitMqServerPort() => GetNextPort("RabbitMqServer");
+    public int GetIncrementedRedisPort() => GetNextPort("Redis");
+
     private int _redisCounter = 6379;
 
     private static async Task<PortManager> InitializeAsync()
@@ -59,19 +61,5 @@ public class PortManager
             return newPort - 1;
         }
         throw new ArgumentException($"Unknown key: {key}");
-    }
-
-    public int GetIncrementedRedisPort()
-    {
-        int port = _redisCounter;
-        Increment(ref _redisCounter);
-        return port;
-    }
-
-    public int GetIncrementedRedisPort()
-    {
-        int port = _redisCounter;
-        Increment(ref _redisCounter);
-        return port;
     }
 }

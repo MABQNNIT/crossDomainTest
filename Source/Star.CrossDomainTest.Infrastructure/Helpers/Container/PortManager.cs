@@ -17,9 +17,7 @@ public class PortManager
     public int GetIncrementedRabbitMqGuiPort() => GetNextPort("RabbitMqGui");
     public int GetIncrementedRabbitMqServerPort() => GetNextPort("RabbitMqServer");
     public int GetIncrementedRedisPort() => GetNextPort("Redis");
-
-    private int _redisCounter = 6379;
-
+    
     private static async Task<PortManager> InitializeAsync()
     {
         //Let's define several port series which makes all our types of
@@ -32,7 +30,8 @@ public class PortManager
             { "WebApp", 7000 },
             { "Sql", 1434 },            //don't occupy the default sql server port on 1433
             { "RabbitMqGui", 15673 },   //don't occupy the default rabbit UI port on 15672
-            { "RabbitMqServer", 5673 }  //don't occupy the default rabbit port on 5672
+            { "RabbitMqServer", 5673 },  //don't occupy the default rabbit port on 5672
+            { "Redis", 6379 },
         };
 
         //get all ports that are currently exposed (=occupied) in Docker

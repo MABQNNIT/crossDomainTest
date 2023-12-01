@@ -16,11 +16,10 @@ public class Constants
     public static readonly CertificateInfo UnemploymentFundClientCert = new("UI:DK-O:G:b77b3a39-32b1-46b7-a53b-df86da402779", "utncpt3251HARX");
     public static readonly CertificateInfo LSSClientCertInfo = new("CVR:29973334-FID:9100000000506", "BxP3n!7D");
 
-    public const string
-        RabbitMqSubscriberUser = "RabbitSubUser",
-        RabbitMqSubscriberPassword = "WVU[Hv9Q8)", //this password is generated for this purpose only. Should be moves out of source code later.
-        RabbitMqPublisherUser = "RabbitPubUser",
-        RabbitMqPublisherPassword = "!!!-Hv9Q8["; //this password is generated for this purpose only. Should be moves out of source code later.
+    //these passwords are generated for this purpose only.
+    public static UsernamePassword
+        RabbitMqSubscriberUser = new("RabbitSubUser", "WVU[Hv9Q8)"),
+        RabbitMqPublisherUser = new("RabbitPubUser", "!!!-Hv9Q8[");
 }
 
 public record CertificateInfo(string SubjectName, string Password);

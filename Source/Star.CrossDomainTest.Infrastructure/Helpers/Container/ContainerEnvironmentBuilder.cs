@@ -1776,7 +1776,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     }
 }
 
-public record RabbutUser(string User, string Password, string Tags, string Configure, string Read, string Write);
+public record RabbutUser(UsernamePassword Credentials, string Tags, string Configure, string Read, string Write);
 public record EventReceiverArgs(string Name, string ImageName, string NameSeedPrefix, string ConnectionStringConfigurationName, DatabaseContext? DatabaseContext, Action<EventReceiverContainer>? InitializationAction);
 public record DatabaseContext(DatabaseServer Server, string DatabaseName, UsernamePasswordSet Credentials);
 public record DatabaseServer(MsSqlContainer Container, int ExternalPort, string ContainerName);

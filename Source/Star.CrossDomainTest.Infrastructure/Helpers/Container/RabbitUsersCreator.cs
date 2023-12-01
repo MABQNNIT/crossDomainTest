@@ -24,8 +24,8 @@ internal class RabbitUsersCreator : IWaitUntil
         RabbutUser[] data =
         { 
             //Tags: "administrator", "management", "policymaker", "monitoring", "impersonator"
-            new(Constants.RabbitMqPublisherUser, Constants.RabbitMqPublisherPassword, "administrator", ".*", ".*", ".*"),
-            new(Constants.RabbitMqSubscriberUser, Constants.RabbitMqSubscriberPassword, "administrator", ".*", ".*", ".*")
+            new(Constants.RabbitMqPublisherUser, "administrator", ".*", ".*", ".*"),
+            new(Constants.RabbitMqSubscriberUser, "administrator", ".*", ".*", ".*")
         };
 
         using var httpClient = new HttpClient();
@@ -35,16 +35,16 @@ internal class RabbitUsersCreator : IWaitUntil
         foreach (var tuple in data)
         {
             //Create user
-            TestcontainersSettings.Logger.LogInformation($"Create user: '{tuple.User}' on '{rabbitMqManagementApiUrl}'");
-            var userCreationPayload = new { password = tuple.Password, tags = tuple.Tags };
+            TestcontainersSettings.Logger.LogInformation($"Create user: '{tuple.Credentials.UserName}' on '{rabbitMqManagementApiUrl}'");
+            var userCreationPayload = new { password = tuple.Credentials.Password, tags = tuple.Tags };
             var content = new StringContent(JsonSerializer.Serialize(userCreationPayload), Encoding.UTF8, MediaTypeNames.Application.Json);
-            (await httpClient.PutAsync($"{rabbitMqManagementApiUrl}/api/users/{tuple.User}", content)).EnsureSuccessStatusCode();
+            (await httpClient.PutAsync($"{rabbitMqManagementApiUrl}/api/users/{tuple.Credentials.UserName}", content)).EnsureSuccessStatusCode();
 
             //Grant access to vhost
-            TestcontainersSettings.Logger.LogInformation($"Grant vhost for '{tuple.User}' on '{rabbitMqManagementApiUrl}'");
+            TestcontainersSettings.Logger.LogInformation($"Grant vhost for '{tuple.Credentials.UserName}' on '{rabbitMqManagementApiUrl}'");
             var permissionPayload = new { configure = tuple.Configure, write = tuple.Write, read = tuple.Read };
             var content2 = new StringContent(JsonSerializer.Serialize(permissionPayload), Encoding.UTF8, MediaTypeNames.Application.Json);
-            (await httpClient.PutAsync($"{rabbitMqManagementApiUrl}/api/permissions/%2F/{tuple.User}", content2)).EnsureSuccessStatusCode();
+            (await httpClient.PutAsync($"{rabbitMqManagementApiUrl}/api/permissions/%2F/{tuple.Credentials.UserName}", content2)).EnsureSuccessStatusCode();
         }
     }
 }

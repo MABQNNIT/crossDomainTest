@@ -85,17 +85,17 @@ public static class Extensions
         where T2 : IContainer
         where T3 : IContainerConfiguration
     {
-        return container.AddEventBrokerConfiguration(containerNameFunc, Constants.RabbitMqPublisherUser, Constants.RabbitMqPublisherPassword);
+        return container.AddEventBrokerConfiguration(containerNameFunc, Constants.RabbitMqPublisherUser);
     }
     public static ContainerBuilder<T, T2, T3> AddEventBrokerSubscriberConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, Func<string, string> containerNameFunc)
         where T : ContainerBuilder<T, T2, T3>
         where T2 : IContainer
         where T3 : IContainerConfiguration
     {
-        return container.AddEventBrokerConfiguration(containerNameFunc, Constants.RabbitMqSubscriberUser, Constants.RabbitMqSubscriberPassword);
+        return container.AddEventBrokerConfiguration(containerNameFunc, Constants.RabbitMqSubscriberUser);
     }
 
-    private static ContainerBuilder<T, T2, T3> AddEventBrokerConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, Func<string, string> containerNameFunc, string user, string pass)
+    private static ContainerBuilder<T, T2, T3> AddEventBrokerConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, Func<string, string> containerNameFunc, UsernamePassword credentials)
             where T : ContainerBuilder<T, T2, T3>
             where T2 : IContainer
             where T3 : IContainerConfiguration
@@ -103,8 +103,8 @@ public static class Extensions
         var config = GetRabbitMqConfiguration(containerNameFunc("myrabbitMq"));
         return container
             .WithEnvironment("RabbitMq__HostName", config.HostName)
-            .WithEnvironment("RabbitMq__UserName", user)
-            .WithEnvironment("RabbitMq__Password", pass)
+            .WithEnvironment("RabbitMq__UserName", credentials.UserName)
+            .WithEnvironment("RabbitMq__Password", credentials.Password)
             .WithEnvironment("RabbitMq__VirtualHost", config.VirtualHost)
             .WithEnvironment("RabbitMq__ConcurrentMessageLimit", "1")
             .WithEnvironment("RabbitMq__PrefetchCount", "1");

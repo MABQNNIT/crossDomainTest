@@ -1,11 +1,8 @@
-﻿using System.Collections;
-using System.Net.Http;
-using System.Net.Mime;
-using DotNet.Testcontainers.Networks;
+﻿using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
-using System.Security.Cryptography.X509Certificates;
 using Star.Foundation.Framework.CodeListEnums;
+using System.Security.Cryptography.X509Certificates;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
@@ -1402,11 +1399,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithPortBinding(portServer, 5672)
             .WithWaitStrategy(Wait.ForUnixContainer()
                 .UntilMessageIsLogged("Server startup complete")
-                .UntilOperationIsSucceeded(() =>
-                {
-                    CreateRabbitMqUsers(portManagementUi).GetAwaiter().GetResult();
-                    return true;
-                }, maxCallCount: 10))
+                .AddCustomWaitStrategy(new RabbitUsersCreator(portManagementUi))
+                //.UntilOperationIsSucceeded(() =>
+                //{
+                //    Console.Out.WriteLine("punkt 1");
+                    
+                //    return true;
+                //}, maxCallCount: 10)
+                )
             .WithCleanUp(DoCleanUp)
             .Build();
 
@@ -1670,36 +1670,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         _containers.Add(container);
 
         return container;
-    }
-
-    private static async Task CreateRabbitMqUsers(int port)
-    {
-        await Task.Delay(300);
-        RabbutUser[] data =
-        { 
-            //Tags: "administrator", "management", "policymaker", "monitoring", "impersonator"
-            new(Constants.RabbitMqPublisherUser, Constants.RabbitMqPublisherPassword, "administrator", ".*", ".*", ".*"),
-            new(Constants.RabbitMqSubscriberUser, Constants.RabbitMqSubscriberPassword, "administrator", ".*", ".*", ".*")
-        };
-
-        using var httpClient = new HttpClient();
-        var rabbitMqManagementApiUrl = $"http://localhost:{port}";
-        httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Basic", Convert.ToBase64String("guest:guest"u8.ToArray()));
-
-        foreach (var tuple in data)
-        {
-            //Create user
-            TestcontainersSettings.Logger.LogInformation($"Create user: '{tuple.User}' on '{rabbitMqManagementApiUrl}'");
-            var userCreationPayload = new { password = tuple.Password, tags = tuple.Tags };
-            var content = new StringContent(JsonSerializer.Serialize(userCreationPayload), Encoding.UTF8, MediaTypeNames.Application.Json);
-            (await httpClient.PutAsync($"{rabbitMqManagementApiUrl}/api/users/{tuple.User}", content)).EnsureSuccessStatusCode();
-
-            //Grant access to vhost
-            TestcontainersSettings.Logger.LogInformation($"Grant vhost for '{tuple.User}' on '{rabbitMqManagementApiUrl}'");
-            var permissionPayload = new { configure = tuple.Configure, write = tuple.Write, read = tuple.Read };
-            var content2 = new StringContent(JsonSerializer.Serialize(permissionPayload), Encoding.UTF8, MediaTypeNames.Application.Json);
-            (await httpClient.PutAsync($"{rabbitMqManagementApiUrl}/api/permissions/%2F/{tuple.User}", content2)).EnsureSuccessStatusCode();
-        }
     }
 
     public async Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)

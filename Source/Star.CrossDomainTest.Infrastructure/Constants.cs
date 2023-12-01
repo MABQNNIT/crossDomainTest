@@ -19,6 +19,12 @@ public class Constants
 
     //password in source code is by exception accepted as the pw is only used for this cert.
     public static readonly CertificateInfo LSSClientCertInfo = new("CVR:29973334-FID:9100000000506", "BxP3n!7D");
+
+    public const string
+        RabbitMqSubscriberUser = "RabbitSubUser",
+        RabbitMqSubscriberPassword = "WVU[Hv9Q8)", //this password is generated for this purpose only. Should be moves out of source code later.
+        RabbitMqPublisherUser = "RabbitPubUser",
+        RabbitMqPublisherPassword = "!!!-Hv9Q8["; //this password is generated for this purpose only. Should be moves out of source code later.
 }
 
 public record CertificateInfo(string SubjectName, string Password);

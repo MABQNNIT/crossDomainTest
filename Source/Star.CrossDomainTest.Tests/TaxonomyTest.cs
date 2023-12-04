@@ -63,8 +63,7 @@ public class TaxonomyTest
     public async Task Taxonomy_OccupationsAsUnknownOrganisation_ShouldNotAllowAccess()
     {
         // Arrange
-        var subjectSerialNumber =
-            "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
+        const string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
 
         var environmentBuilder = CreateTaxonomyEnvironment();
 

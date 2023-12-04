@@ -1,4 +1,4 @@
-﻿using DotNet.Testcontainers.Networks;
+using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.Foundation.Framework.CodeListEnums;
@@ -21,7 +21,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private const bool IsLocalHost = false;
     private const bool DoCleanUp = true;
     private readonly ContainerEnvironment _containerEnvironment = new();
-    private const string Secret = "CrossDomainSecret123";
+    private const string Secret = "FIG58wIi2zq2VD93";
 
     internal ContainerEnvironmentBuilder()
     {
@@ -783,6 +783,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("UseNewSecurity", "true")
             .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
+            .WithEnvironment("taxonomysecret", Secret)
             .AddLogConfiguration("taxonomy")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
@@ -1043,6 +1044,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__RedirectUri", "https://taxonomyadmin-t12.star.localhost/bff/signin-oidc")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__PostLogoutRedirectUri", "https://taxonomyadmin-t12.star.localhost/bff/signout-callback-oidc")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__BackChannelLogoutUri", "https://taxonomyadmin-t12.star.localhost/bff/duendebff/backchannel")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__Taxonomy__Secret", Secret)
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .Build();

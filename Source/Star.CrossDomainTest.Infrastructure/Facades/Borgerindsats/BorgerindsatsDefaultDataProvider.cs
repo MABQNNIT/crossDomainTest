@@ -1,4 +1,7 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
+﻿using Star.Borgerindsats.ClientApi.V2.Plan;
+using Star.Borgerindsats.ClientApi.Shared;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
 {
     internal class BorgerindsatsDefaultDataProvider : IBorgerindsatsDefaultDataProvider
     {
@@ -59,7 +62,15 @@
 
         public PlanV2Facade.CreatePlanRequestDtoWrapper GetDefaultDataForCreatePlanInPlanV2Facade()
         {
-            throw new NotImplementedException();
+            PlanV2Facade.CreatePlanRequestDtoWrapper wrapper = new PlanV2Facade.CreatePlanRequestDtoWrapper();
+            MyndighedDto myndighed = new MyndighedDto("101", OrganisationTypeCodeList.AKasse);
+            SagsbehandlerDto sagsbehandler = new SagsbehandlerDto("mock", "mock@gmail.com", "mock", "mock", "00000000", "11223344");
+            AnsvarligMyndighedDto ansvarligMyndighed = new AnsvarligMyndighedDto(myndighed, sagsbehandler);
+            CreateMaalDto maal = new CreateMaalDto(Guid.NewGuid(), "målbeskrivelse", "målkode", MaalKodeTypeCodeList.Disco, 1);
+            CreatePlanmaalDto planmaal = new CreatePlanmaalDto(ansvarligMyndighed, new List<CreateMaalDto> { maal }, DateTime.Now, "mock");
+            wrapper.PlanType = PlanTypeCodeList.Jobplan;
+            wrapper.Planmaal = planmaal;
+            return wrapper;
         }
 
         public PlanV2Facade.UpdateMaalbeskrivelseRequestDtoWrapper GetDefaultDataForUpdateMaalbeskrivelseInPlanV2Facade()

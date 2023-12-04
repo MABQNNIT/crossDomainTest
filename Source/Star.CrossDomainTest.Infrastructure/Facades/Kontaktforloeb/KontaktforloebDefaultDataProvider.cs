@@ -1,10 +1,27 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
+﻿using Star.Kontaktforloeb.ClientApi.Shared;
+using Star.Kontaktforloeb.ClientApi.V1.AfholdtSamtale;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 {
     internal class KontaktforloebDefaultDataProvider : IKontaktforloebDefaultDataProvider
     {
         public AfholdtSamtaleV1Facade.CreateAfholdtSamtaleRequestDtoWrapper GetDefaultDataForCreateAfholdtSamtaleInAfholdtSamtaleV1Facade()
         {
-            throw new NotImplementedException();
+            AfholdtSamtaleV1Facade.CreateAfholdtSamtaleRequestDtoWrapper wrapper = new AfholdtSamtaleV1Facade.CreateAfholdtSamtaleRequestDtoWrapper();
+            SagsbehandlerDto sagsbehandler = new SagsbehandlerDto("Doe", "123456789", "Jane", "Line");
+            AnsvarligMyndighedDto ansvarligMyndighed = new AnsvarligMyndighedDto(sagsbehandler, "10100", "Jobcenter København", OrganisationTypeCodeList.JobCenter);
+            List<MoededeltagerDto> deltagere = new();
+            wrapper.AfholdtSamtaleIdentifier = Guid.NewGuid();
+            wrapper.SamtaleType = SamtaleTypeCodeList.JobSamtale;
+            wrapper.IndkaldelseId = null;
+            wrapper.AfholdendeMyndighed = ansvarligMyndighed;
+            wrapper.MoedeStarttidspunkt = DateTime.Today.AddDays(-5).AddHours(10);
+            wrapper.Samtaleform = SamtaleformTypeCodeList.PersonligKontakt;
+            wrapper.GaestendeMyndighedIndkaldt = false;
+            wrapper.MoededeltagelseStatus = null;
+            wrapper.Moededeltagere = deltagere;
+            wrapper.Aftalebeskrivelse = "Min aftale";
+            return wrapper;
         }
 
         public AfholdtSamtaleV1Facade.CreateMoededeltagerRequestDtoWrapper GetDefaultDataForCreateMoededeltagerInAfholdtSamtaleV1Facade()

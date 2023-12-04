@@ -1370,7 +1370,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("IdentityServerSettings__DiscoveryUrl", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
             .WithEnvironment("IdentityServerSettings__Authority", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
             .WithEnvironment("IdentityServerSettings__ValidIssuer", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
-            .WithEnvironmentIfValueNotNull("YarpProxyAddressesSettings__TaxonomyBackend", _containerEnvironment.Taxonomy.ToDockerHttpsEndpoint(GetName(_containerEnvironment.Taxonomy.BaseName())))
+            .WithEnvironmentIfValueNotNull("YarpProxyAddressesSettings__TaxonomyBackend", TaxonomyEnvironment.ToDockerHttpsEndpoint(GetName(TaxonomyEnvironment.BaseName())))
             .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
             .WithEnvironment("FeatureManagement__DisableAllRevocationChecks", "true")
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")

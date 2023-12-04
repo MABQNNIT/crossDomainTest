@@ -1,6 +1,9 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.Framework.CodeListEnums;
+using TestPerson = Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestPerson;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation;
 
@@ -37,7 +40,7 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
         await dbHelper.Insert("ClientSystemCertificate", new { CertificateId = (int?)queryResult, ClientSystemTypeId = (int)clientSystemType });
     }
 
-    protected override EksternKommunikationImpersonatedTestContext Create(Helpers.TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+    protected override EksternKommunikationImpersonatedTestContext Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
     {
         IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
         ICorrelationIdCollector correlationIdCollector = ServiceProvider.GetRequiredService<ICorrelationIdCollector>();

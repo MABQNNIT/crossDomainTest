@@ -1,4 +1,7 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Star.CrossDomainTest.Infrastructure.Helpers.CustomHttpClient;
+using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using System.Net.Http;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
@@ -27,7 +30,7 @@ public abstract class ServiceFacadeBase<TService>
             ICorrelationIdCollector collector = scope.ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
             IClientCertificate clientCert = ClientCertificateFactory.Create(SecurityContext.ImpersonatedAuthority.OrganisationType);
 
-            CustomHttpClient httpClient = HttpClientFactory.Create(GetEndpoint(), clientCert);
+            CustomHttpClient.CustomHttpClient httpClient = HttpClientFactory.Create(GetEndpoint(), clientCert);
             TService service = GetServiceClient(httpClient);
             TResponse response = await expression(service);
 

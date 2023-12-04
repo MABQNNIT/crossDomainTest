@@ -28,7 +28,7 @@ internal class RabbitUsersCreator : IWaitUntil
             new(Constants.RabbitMqSubscriberUser, "administrator", ".*", ".*", ".*")
         };
 
-        using var httpClient = new HttpClient();
+        using var httpClient = new System.Net.Http.HttpClient();
         var rabbitMqManagementApiUrl = $"http://localhost:{port}";
         httpClient.DefaultRequestHeaders.Authorization = new System.Net.Http.Headers.AuthenticationHeaderValue("Basic", Convert.ToBase64String("guest:guest"u8.ToArray()));
 

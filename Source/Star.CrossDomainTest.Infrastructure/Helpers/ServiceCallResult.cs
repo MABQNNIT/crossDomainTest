@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 internal class ServiceCallResult : IServiceCallResult
 {

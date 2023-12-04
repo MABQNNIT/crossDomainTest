@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 
 namespace Star.CrossDomainTest.Infrastructure.UiTest;
 

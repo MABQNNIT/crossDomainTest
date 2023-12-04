@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 

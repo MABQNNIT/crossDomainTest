@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 
 public class TaxonomyImpersonatedTestContext : ImpersonatedTestContextBase<TaxonomyFacades>
 {

@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
 {
     public class YdelsesudstillingImpersonatedTestContext : ImpersonatedTestContextBase<YdelsesudstillingFacades>
     {

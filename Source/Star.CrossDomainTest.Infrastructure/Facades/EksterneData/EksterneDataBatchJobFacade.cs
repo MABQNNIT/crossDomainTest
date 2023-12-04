@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 
 public class EksterneDataBatchJobFacade : IBatchJobFacade
 {

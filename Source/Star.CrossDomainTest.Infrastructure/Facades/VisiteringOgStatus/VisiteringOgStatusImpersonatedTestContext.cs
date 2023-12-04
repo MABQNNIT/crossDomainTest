@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 {
     public class VisiteringOgStatusImpersonatedTestContext : ImpersonatedTestContextBase<VisiteringOgStatusFacades>
     {

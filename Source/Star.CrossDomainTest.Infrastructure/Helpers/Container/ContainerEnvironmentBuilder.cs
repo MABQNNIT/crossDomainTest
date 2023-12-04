@@ -1,6 +1,8 @@
 using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
+using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
+using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.Foundation.Framework.CodeListEnums;
 using System.Security.Cryptography.X509Certificates;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;

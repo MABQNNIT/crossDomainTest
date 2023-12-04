@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch;
 
 public class JobSearchBatchJobFacade : IBatchJobFacade
 {

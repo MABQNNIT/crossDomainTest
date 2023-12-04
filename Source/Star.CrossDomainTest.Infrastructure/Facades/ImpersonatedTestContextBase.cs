@@ -1,4 +1,7 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
+using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades;
 
 public abstract class ImpersonatedTestContextBase<TFacades> : IImpersonatedTestContext where TFacades : IFacades
 {

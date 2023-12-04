@@ -1,4 +1,5 @@
-﻿using Star.EksternKommunikation.Events.Security.V1;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+using Star.EksternKommunikation.Events.Security.V1;
 using Star.Foundation.Framework.CodeListEnums;
 
 namespace Star.CrossDomainTest.Tests;

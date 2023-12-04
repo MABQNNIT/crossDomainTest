@@ -238,11 +238,11 @@ public class TaxonomyTest
                 LogLevel.Information)).ToList();
         taxonomyLogs.Should().NotBeNull();
 
-        var requestLog = taxonomyLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
+        var requestLog = taxonomyLogs.SingleOrDefault(req => req.Metadata.EventId.Name == "RequestLog");
         requestLog.Should().NotBeNull();
         requestLog?.Url.Path.Should().Be("/v2/EscoStar/occupations");
 
-        var responseLog = taxonomyLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog");
+        var responseLog = taxonomyLogs.SingleOrDefault(req => req.Metadata.EventId.Name == "ResponseLog");
         responseLog.Should().NotBeNull();
         responseLog?.Url.Path.Should().Be("/v2/EscoStar/occupations");
         responseLog?.Http.RequestId.Should().Be(requestLog?.Http.RequestId);

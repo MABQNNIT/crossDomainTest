@@ -99,36 +99,34 @@ public class TaxonomyTest
 
         var builder = TestPersonBuilder.NoTestPerson();
 
-        await using (var executor = await TestExecutor.Create(builder, environmentBuilder))
-        {
-            // 1. Hent stillingsbetegnelsen 'Helikoptorpilot' fra Taxonomy
-            var handle = await executor.InTaxonomy().AsStar().Call(x =>
-                x.EscoStar.V2.GetOccupation(
-                    "http://data.star.dk/esco/occupation/713b3b6a-7f49-405c-adfd-52f761bd70d6"));
+        await using var executor = await TestExecutor.Create(builder, environmentBuilder);
+        // 1. Hent stillingsbetegnelsen 'Helikoptorpilot' fra Taxonomy
+        var handle = await executor.InTaxonomy().AsStar().Call(x =>
+            x.EscoStar.V2.GetOccupation(
+                "http://data.star.dk/esco/occupation/713b3b6a-7f49-405c-adfd-52f761bd70d6"));
 
-            // 2. Opret 'Jeg søger job som' som 'Helikoptorpilot' i JobSearch
-            await executor.InJobSearch().AsCitizen().Call(x =>
-                x.Joboenske.V1.CreateJoboensker(handle.ReturnValue.Occupation.ConceptUriDa));
+        // 2. Opret 'Jeg søger job som' som 'Helikoptorpilot' i JobSearch
+        await executor.InJobSearch().AsCitizen().Call(x =>
+            x.Joboenske.V1.CreateJoboensker(handle.ReturnValue.Occupation.ConceptUriDa));
 
-            // 3. Deaktiver stillingsbetegnelsen 'Helikoptorpilot' i Taxonomy
-            var updateOccupationDto = new UpdateOccupationDto(handle.ReturnValue.Occupation.AdditionalInformation,
-                handle.ReturnValue.Occupation.ConceptUriDa, handle.ReturnValue.Occupation.DescriptionDa,
-                EscoStarStatusCodeList.Inaktiv, handle.ReturnValue.Occupation.EscoStarType,
-                EuEscoStatusTypeCodeList.Opdateret, handle.ReturnValue.Occupation.PreferredLabelDa);
-            await executor.InTaxonomy().AsStar().Call(x =>
-                x.EscoStar.V2.UpdateOccupation(new UpdateOccupationRequestDto(updateOccupationDto)));
+        // 3. Deaktiver stillingsbetegnelsen 'Helikoptorpilot' i Taxonomy
+        var updateOccupationDto = new UpdateOccupationDto(handle.ReturnValue.Occupation.AdditionalInformation,
+            handle.ReturnValue.Occupation.ConceptUriDa, handle.ReturnValue.Occupation.DescriptionDa,
+            EscoStarStatusCodeList.Inaktiv, handle.ReturnValue.Occupation.EscoStarType,
+            EuEscoStatusTypeCodeList.Opdateret, handle.ReturnValue.Occupation.PreferredLabelDa);
+        await executor.InTaxonomy().AsStar().Call(x =>
+            x.EscoStar.V2.UpdateOccupation(new UpdateOccupationRequestDto(updateOccupationDto)));
 
-            //TODO: Rewrite
-            // 4. Afvent callback fra eventhandler
-            //executor.InJobSearch().OnEventHandledFrom(StarApplication.Taxonomy, async () =>
-            //{
-            //    // 5. Opret 'Jeg søger job som' som 'Helikoptorpilot' i JobSearch og forvent fejl
-            //    int expectedErrorCode = 8282;
-            //    await executor.InJobSearch().AsCitizen().ExpectErrorCode(expectedErrorCode, x => x.Joboenske.V1.CreateJoboensker(occupation.Occupation.ConceptUriDa));
-            //});
+        //TODO: Rewrite
+        // 4. Afvent callback fra eventhandler
+        //executor.InJobSearch().OnEventHandledFrom(StarApplication.Taxonomy, async () =>
+        //{
+        //    // 5. Opret 'Jeg søger job som' som 'Helikoptorpilot' i JobSearch og forvent fejl
+        //    int expectedErrorCode = 8282;
+        //    await executor.InJobSearch().AsCitizen().ExpectErrorCode(expectedErrorCode, x => x.Joboenske.V1.CreateJoboensker(occupation.Occupation.ConceptUriDa));
+        //});
 
-            await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
-        }
+        await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
     }
 
     [Test]

@@ -276,7 +276,7 @@ public class TaxonomyTest
 
     private async Task CreateIdentity(IContainerEnvironment environment,
         string displayName = "Test-user-001",
-        string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5", // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
+        string subjectSerialNumber = "ddbb1cba-ebca-4eea-ac6e-cb5942c1fbeb", // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
         int organisationId = 44)
     {
         ArgumentNullException.ThrowIfNull(environment.AuthAccess.Database);

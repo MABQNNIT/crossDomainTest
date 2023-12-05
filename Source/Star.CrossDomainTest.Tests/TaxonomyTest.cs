@@ -7,6 +7,7 @@ using Microsoft.Extensions.Logging;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;
 using FluentAssertions.Execution;
 using Star.AuthAccessEngine.CodeLists;
+using System.Text.RegularExpressions;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -133,7 +134,8 @@ public class TaxonomyTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            await CreateIdentity(executor.Environment);
+            var subjectSerialNumber = GetSubjectSerialNumber(Star.CrossDomainTest.Infrastructure.Constants.StarClientCert.SubjectName);
+            await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
 
             try
             {
@@ -172,7 +174,8 @@ public class TaxonomyTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            await CreateIdentity(executor.Environment);
+            var subjectSerialNumber = GetSubjectSerialNumber(Star.CrossDomainTest.Infrastructure.Constants.StarClientCert.SubjectName);
+            await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
 
             try
             {
@@ -209,7 +212,8 @@ public class TaxonomyTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            await CreateIdentity(executor.Environment);
+            var subjectSerialNumber = GetSubjectSerialNumber(Star.CrossDomainTest.Infrastructure.Constants.StarClientCert.SubjectName);
+            await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
 
             try
             {
@@ -323,6 +327,14 @@ public class TaxonomyTest
 
         conn.Open();
         cmd.ExecuteNonQuery();
+    }
+
+
+    private static string GetSubjectSerialNumber(string subjectSerialNumberValue)
+    {
+        var subjectSerialNumberGuid = Regex.Match(subjectSerialNumberValue, @"G\:([^:]+)");
+
+        return subjectSerialNumberGuid.Groups[1].Value;
     }
 
     public static IContainerEnvironmentBuilder CreateEnvironmentBuilder()

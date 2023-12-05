@@ -1368,6 +1368,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithName(GetName("apigateway"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
+            .AddLogConfiguration("apigateway")
+            .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("IdentityServerSettings__DiscoveryUrl", authorityUrl)
             .WithEnvironment("IdentityServerSettings__Authority", authorityUrl)
             .WithEnvironment("IdentityServerSettings__ValidIssuer", authorityUrl)

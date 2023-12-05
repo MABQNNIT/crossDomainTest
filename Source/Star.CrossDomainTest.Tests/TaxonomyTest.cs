@@ -8,7 +8,6 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
-using System.Text.RegularExpressions;
 using OrganisationTypeCodeList = Star.Foundation.Framework.CodeListEnums.OrganisationTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests;
@@ -145,7 +144,7 @@ public partial class TaxonomyTest
 
         await using var executor = await TestExecutor.Create(builder, environmentBuilder);
         var subjectSerialNumber =
-            GetSubjectSerialNumber(Constants.StarClientCert.SubjectName);
+            TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
         await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
 
         _ = await executor.InTaxonomy()
@@ -179,7 +178,7 @@ public partial class TaxonomyTest
 
         await using var executor = await TestExecutor.Create(builder, environmentBuilder);
         var subjectSerialNumber =
-            GetSubjectSerialNumber(Constants.StarClientCert.SubjectName);
+            TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
         await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
 
         _ = await executor.InTaxonomy().AsStar(StarApplication.Taxonomy)
@@ -212,7 +211,7 @@ public partial class TaxonomyTest
 
         await using var executor = await TestExecutor.Create(builder, environmentBuilder);
         var subjectSerialNumber =
-            GetSubjectSerialNumber(Constants.StarClientCert.SubjectName);
+            TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
         await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
 
         _ = await executor.InTaxonomy()
@@ -323,14 +322,6 @@ public partial class TaxonomyTest
         cmd.ExecuteNonQuery();
     }
 
-
-    private static string GetSubjectSerialNumber(string subjectSerialNumberValue)
-    {
-        var subjectSerialNumberGuid = SubjectSerialNumberRegex().Match(subjectSerialNumberValue);
-
-        return subjectSerialNumberGuid.Groups[1].Value;
-    }
-
     private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
     {
         return ContainerEnvironmentBuilderFactory.Create()
@@ -345,7 +336,4 @@ public partial class TaxonomyTest
     {
         return JsonSerializer.Serialize(infoLogs, new JsonSerializerOptions { WriteIndented = true });
     }
-
-    [GeneratedRegex("G\\:([^:]+)")]
-    private static partial Regex SubjectSerialNumberRegex();
 }

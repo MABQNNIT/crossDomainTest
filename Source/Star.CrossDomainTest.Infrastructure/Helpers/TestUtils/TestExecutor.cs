@@ -81,7 +81,7 @@ public class TestExecutor : IAsyncDisposable
         return new TestExecutor(environment, testPerson, false);
     }
 
-    private static string ExtractGuid(string inputString)
+    public static string ExtractGuid(string inputString)
     {
         string guidPattern = @"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}";
         Guid guid = Regex.Match(inputString, guidPattern).Success

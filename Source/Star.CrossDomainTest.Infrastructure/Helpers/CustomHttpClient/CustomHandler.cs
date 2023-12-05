@@ -40,7 +40,8 @@ internal class CustomHandler : DelegatingHandler
 
         if (response.Headers.TryGetValues(CommonHttpHeaders.CorrelationIdHeader, out var values))
         {
-            var correlationIdString = values?.FirstOrDefault();
+            var correlationIdString = values.FirstOrDefault();
+
             if (Guid.TryParse(correlationIdString, out var correlationId))
             {
                 CorrelationId = correlationId;

@@ -13,7 +13,7 @@ using OrganisationTypeCodeList = Star.Foundation.Framework.CodeListEnums.Organis
 
 namespace Star.CrossDomainTest.Tests;
 
-public class TaxonomyTest
+public partial class TaxonomyTest
 {
     [Test]
     [Ignore("Waiting for a startup bug in auth access engine to be fixed")]
@@ -158,11 +158,11 @@ public class TaxonomyTest
                 LogLevel.Information)).ToList();
         authAccessLogs.Should().NotBeNull();
 
-        var requestLog = authAccessLogs.SingleOrDefault(req => req.Metadata.EventId.Name == "RequestLog");
+        var requestLog = authAccessLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
         requestLog.Should().NotBeNull();
         requestLog?.Url.Path.Should().Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
 
-        var responseLog = authAccessLogs.SingleOrDefault(req => req.Metadata.EventId.Name == "ResponseLog");
+        var responseLog = authAccessLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog");
         responseLog.Should().NotBeNull();
         responseLog?.Url.Path.Should().Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
         responseLog?.Http.RequestId.Should().Be(requestLog?.Http.RequestId);
@@ -326,7 +326,7 @@ public class TaxonomyTest
 
     private static string GetSubjectSerialNumber(string subjectSerialNumberValue)
     {
-        var subjectSerialNumberGuid = Regex.Match(subjectSerialNumberValue, @"G\:([^:]+)");
+        var subjectSerialNumberGuid = SubjectSerialNumberRegex().Match(subjectSerialNumberValue);
 
         return subjectSerialNumberGuid.Groups[1].Value;
     }
@@ -345,4 +345,7 @@ public class TaxonomyTest
     {
         return JsonSerializer.Serialize(infoLogs, new JsonSerializerOptions { WriteIndented = true });
     }
+
+    [GeneratedRegex("G\\:([^:]+)")]
+    private static partial Regex SubjectSerialNumberRegex();
 }

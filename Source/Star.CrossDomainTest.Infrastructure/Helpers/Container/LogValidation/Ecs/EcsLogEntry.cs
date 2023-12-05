@@ -9,7 +9,7 @@ public class EcsLogEntry
 
     public EcsAgent Agent { get; set; }
 
-    [JsonPropertyName("ecs.version")] 
+    [JsonPropertyName("ecs.version")]
     public string EcsVersion { get; set; }
 
     public EcsEvent Event { get; set; }
@@ -31,7 +31,7 @@ public class EcsLogEntry
 
     public EcsUser User { get; set; }
 
-    public EcsMetadata Metadata { get; set; }
+    public EcsMetadata? Metadata { get; set; }
 
     public EcsClient Client { get; set; }
 

@@ -1394,15 +1394,18 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     public IContainerEnvironmentBuilder WithRabbitMq()
     {
+        var portServer = PortManager.Instance.GetIncrementedRabbitMqServerPort();
+        var portManagementUi = PortManager.Instance.GetIncrementedRabbitMqGuiPort();
+
         var container = new ContainerBuilder()
             .WithName(GetName("myrabbitMq"))
             .WithNetwork(_network)
             .WithImage("starplatform.azurecr.io/rabbitmq:management")
-            .WithPortBinding(PortManager.Instance.GetIncrementedRabbitMqGuiPort(), 15672)
-            .WithPortBinding(PortManager.Instance.GetIncrementedRabbitMqServerPort(), 5672)
+            .WithPortBinding(portManagementUi, 15672)
+            .WithPortBinding(portServer, 5672)
             .WithWaitStrategy(Wait.ForUnixContainer()
                 .UntilMessageIsLogged("Server startup complete")
-                .AddCustomWaitStrategy(new RabbitUsersCreator(PortManager.Instance.GetIncrementedRabbitMqGuiPort())))
+                .AddCustomWaitStrategy(new RabbitUsersCreator(portManagementUi)))
             .WithCleanUp(DoCleanUp)
             .Build();
 

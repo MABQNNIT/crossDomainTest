@@ -137,17 +137,9 @@ public class TaxonomyTest
             var subjectSerialNumber = GetSubjectSerialNumber(Star.CrossDomainTest.Infrastructure.Constants.StarClientCert.SubjectName);
             await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
 
-            try
-            {
-                _ = await executor.InTaxonomy()
-                    .AsStar(StarApplication.Taxonomy)
-                    .Call(x => x.EscoStar.V2.GetOccupations());
-            }
-            catch (Exception)
-            {
-                // TODO: JDA: fjern try/catch, når taxo virker igen.
-                Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
-            }
+            _ = await executor.InTaxonomy()
+                .AsStar(StarApplication.Taxonomy)
+                .Call(x => x.EscoStar.V2.GetOccupations());
 
             var authAccessLogs = (await executor.Environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information, LogLevel.Information)).ToList();
             authAccessLogs.Should().NotBeNull();
@@ -177,15 +169,7 @@ public class TaxonomyTest
             var subjectSerialNumber = GetSubjectSerialNumber(Star.CrossDomainTest.Infrastructure.Constants.StarClientCert.SubjectName);
             await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
 
-            try
-            {
-                _ = await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations());
-            }
-            catch (Exception)
-            {
-                // TODO: JDA: fjern try/catch, når taxo virker igen.
-                Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
-            }
+            _ = await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations());
 
             var idsLogs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information)).ToList();
             idsLogs.Should().NotBeNull();
@@ -215,17 +199,9 @@ public class TaxonomyTest
             var subjectSerialNumber = GetSubjectSerialNumber(Star.CrossDomainTest.Infrastructure.Constants.StarClientCert.SubjectName);
             await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
 
-            try
-            {
-                _ = await executor.InTaxonomy()
-                    .AsStar(StarApplication.Taxonomy)
-                    .Call(x => x.EscoStar.V2.GetOccupations());
-            }
-            catch (Exception)
-            {
-                // TODO: JDA: fjern try/catch, når taxo virker igen.
-                Console.WriteLine("executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
-            }
+            _ = await executor.InTaxonomy()
+                .AsStar(StarApplication.Taxonomy)
+                .Call(x => x.EscoStar.V2.GetOccupations());
 
             var taxonomyLogs = (await executor.Environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information)).ToList();
             taxonomyLogs.Should().NotBeNull();

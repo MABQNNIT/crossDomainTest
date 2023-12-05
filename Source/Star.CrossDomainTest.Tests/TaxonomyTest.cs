@@ -8,6 +8,10 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;
 using FluentAssertions.Execution;
 using Star.AuthAccessEngine.CodeLists;
 using System.Text.RegularExpressions;
+using Org.BouncyCastle.Asn1.Pkcs;
+using System.IO;
+using System.Security.Cryptography.X509Certificates;
+using System.Text.RegularExpressions;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -251,6 +255,30 @@ public class TaxonomyTest
             var logs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>()).ToList();
             logs.Should().NotBeNull();
         }
+    }
+
+    
+    private static string GetCertificateSubjectSerialNumber(string certPath, string certPass)
+    {
+        var collection = new X509Certificate2Collection();
+        collection.Import(certPath, certPass, X509KeyStorageFlags.PersistKeySet);
+
+        var cert = collection.First();
+
+        Console.WriteLine(cert.SubjectName.Name);
+
+        var match = Regex.Match(cert.SubjectName.Name, @"SERIALNUMBER=([^,]+),*");
+
+        var subjectSerialNumberValue = match.Groups[1].Value;
+
+        return GetSubjectSerialNumber(subjectSerialNumberValue);
+    }
+
+    private static string GetSubjectSerialNumber(string subjectSerialNumberValue)
+    {
+        var subjectSerialNumberGuid = Regex.Match(subjectSerialNumberValue, @"G\:([^:]+)");
+
+        return subjectSerialNumberGuid.Groups[1].Value;
     }
 
     private static string LogLinesToJSon(IEnumerable<string> logLines)

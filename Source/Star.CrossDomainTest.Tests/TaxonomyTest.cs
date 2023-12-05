@@ -2,11 +2,13 @@ using FluentAssertions;
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Logging;
 using Star.AuthAccessEngine.CodeLists;
+using Star.CrossDomainTest.Infrastructure;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;
 using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
+using System.Text.RegularExpressions;
 using OrganisationTypeCodeList = Star.Foundation.Framework.CodeListEnums.OrganisationTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests;
@@ -34,7 +36,9 @@ public class TaxonomyTest
     public async Task Taxonomy_OccupationsAsJobcenter_ShouldAllowReadNotWrite()
     {
         // Arrange
-        const string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
+        const string
+            subjectSerialNumber =
+                "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
 
         var environmentBuilder = CreateTaxonomyEnvironment();
 
@@ -65,7 +69,9 @@ public class TaxonomyTest
     public async Task Taxonomy_OccupationsAsUnknownOrganisation_ShouldNotAllowAccess()
     {
         // Arrange
-        const string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
+        const string
+            subjectSerialNumber =
+                "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
 
         var environmentBuilder = CreateTaxonomyEnvironment();
 
@@ -137,206 +143,206 @@ public class TaxonomyTest
 
         var builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
-        {
-            var subjectSerialNumber = GetSubjectSerialNumber(Star.CrossDomainTest.Infrastructure.Constants.StarClientCert.SubjectName);
-            await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
+        await using var executor = await TestExecutor.Create(builder, environmentBuilder);
+        var subjectSerialNumber =
+            GetSubjectSerialNumber(Constants.StarClientCert.SubjectName);
+        await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
 
+        _ = await executor.InTaxonomy()
+            .AsStar(StarApplication.Taxonomy)
+            .Call(x => x.EscoStar.V2.GetOccupations());
+
+        var authAccessLogs =
+            (await executor.Environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(
+                LogLevel.Information,
+                LogLevel.Information)).ToList();
+        authAccessLogs.Should().NotBeNull();
+
+        var requestLog = authAccessLogs.SingleOrDefault(req => req.Metadata.EventId.Name == "RequestLog");
+        requestLog.Should().NotBeNull();
+        requestLog?.Url.Path.Should().Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
+
+        var responseLog = authAccessLogs.SingleOrDefault(req => req.Metadata.EventId.Name == "ResponseLog");
+        responseLog.Should().NotBeNull();
+        responseLog?.Url.Path.Should().Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
+        responseLog?.Http.RequestId.Should().Be(requestLog?.Http.RequestId);
+        responseLog?.Labels.CorrelationId.Should().Be(requestLog?.Labels.CorrelationId);
+    }
+
+
+    [Test]
+    public async Task Taxonomy_IdentityServer_should_log_HttpRequest()
+    {
+        var environmentBuilder = CreateTaxonomyEnvironment();
+
+        var builder = TestPersonBuilder.NoTestPerson();
+
+        await using var executor = await TestExecutor.Create(builder, environmentBuilder);
+        var subjectSerialNumber =
+            GetSubjectSerialNumber(Constants.StarClientCert.SubjectName);
+        await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
+
+        _ = await executor.InTaxonomy().AsStar(StarApplication.Taxonomy)
+            .Call(x => x.EscoStar.V2.GetOccupations());
+
+        var idsLogs =
+            (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(
+                LogLevel.Information)).ToList();
+        idsLogs.Should().NotBeNull();
+
+        var requestLog = idsLogs.Find(req => req.Http?.RequestMethod == "GET"
+                                             && req.Url?.Path == "/.well-known/openid-configuration");
+
+        requestLog.Should().NotBeNull();
+
+        var responseLog = idsLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog"
+                                                         && req.Log.Logger ==
+                                                         "Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware"
+                                                         && req.Http.RequestId == requestLog!.Http.RequestId);
+        responseLog.Should().NotBeNull();
+        responseLog?.Labels.CorrelationId.Should().Be(requestLog?.Labels.CorrelationId);
+    }
+
+    [Test]
+    public async Task Taxonomy_should_log_HttpRequest()
+    {
+        var environmentBuilder = CreateTaxonomyEnvironment();
+
+        var builder = TestPersonBuilder.NoTestPerson();
+
+        await using var executor = await TestExecutor.Create(builder, environmentBuilder);
+        var subjectSerialNumber =
+            GetSubjectSerialNumber(Constants.StarClientCert.SubjectName);
+        await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
+
+        _ = await executor.InTaxonomy()
+            .AsStar(StarApplication.Taxonomy)
+            .Call(x => x.EscoStar.V2.GetOccupations());
+
+        var taxonomyLogs =
+            (await executor.Environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(
+                LogLevel.Information)).ToList();
+        taxonomyLogs.Should().NotBeNull();
+
+        var requestLog = taxonomyLogs.SingleOrDefault(req => req.Metadata.EventId.Name == "RequestLog");
+        requestLog.Should().NotBeNull();
+        requestLog?.Url.Path.Should().Be("/v2/EscoStar/occupations");
+
+        var responseLog = taxonomyLogs.SingleOrDefault(req => req.Metadata.EventId.Name == "ResponseLog");
+        responseLog.Should().NotBeNull();
+        responseLog?.Url.Path.Should().Be("/v2/EscoStar/occupations");
+        responseLog?.Http.RequestId.Should().Be(requestLog?.Http.RequestId);
+        responseLog?.Labels.CorrelationId.Should().Be(requestLog?.Labels.CorrelationId);
+    }
+
+
+    [Test]
+    [Ignore("Denne test er afventer implementering af TEK-1284 i IdentityServer")]
+    public async Task Taxonomy_should_log_userAccess_denied()
+    {
+        var environmentBuilder = CreateTaxonomyEnvironment();
+
+        var builder = TestPersonBuilder.NoTestPerson();
+
+        await using var executor = await TestExecutor.Create(builder, environmentBuilder);
+        try
+        {
             _ = await executor.InTaxonomy()
                 .AsStar(StarApplication.Taxonomy)
                 .Call(x => x.EscoStar.V2.GetOccupations());
-
-            var authAccessLogs =
-                (await executor.Environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information,
-                    LogLevel.Information)).ToList();
-            authAccessLogs.Should().NotBeNull();
-
-            var requestLog = authAccessLogs.SingleOrDefault(req => req.Metadata.EventId.Name == "RequestLog");
-            requestLog.Should().NotBeNull();
-            requestLog?.Url.Path.Should().Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
-
-            var responseLog = authAccessLogs.SingleOrDefault(req => req.Metadata.EventId.Name == "ResponseLog");
-            responseLog.Should().NotBeNull();
-            responseLog?.Url.Path.Should().Be("/v1/WebServiceUserRead/domain/taxonomy/accessscopes");
-            responseLog?.Http.RequestId.Should().Be(requestLog?.Http.RequestId);
-            responseLog?.Labels.CorrelationId.Should().Be(requestLog?.Labels.CorrelationId);
+        }
+        catch (Exception)
+        {
+            // TODO: JDA: fjern try/catch, når taxo virker igen.
+            Console.WriteLine(
+                "executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
         }
 
+        var allLogs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines()).ToList();
+        var allLogsJSon = LogLinesToJSon(allLogs);
 
-        [Test]
-        public async Task Taxonomy_IdentityServer_should_log_HttpRequest()
-        {
-            var environmentBuilder = CreateTaxonomyEnvironment();
+        var logs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>())
+            .ToList();
+        logs.Should().NotBeNull();
+    }
 
-            var builder = TestPersonBuilder.NoTestPerson();
+    private static string LogLinesToJSon(IEnumerable<string> logLines)
+    {
+        return $$"""{ "logs": [ {{string.Join(Environment.NewLine, logLines)}} ] }""";
+    }
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
-            {
-                var subjectSerialNumber = GetSubjectSerialNumber(Star.CrossDomainTest.Infrastructure.Constants.StarClientCert.SubjectName);
-                await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
+    private static IContainerEnvironmentBuilder CreateTaxonomyEnvironment()
+    {
+        var environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+            .WithTaxonomyDb()
+            .WithIdentityServerDb()
+            .WithAuthAccessDb()
+            .WithRabbitMq()
+            .WithIdentityServerDbSeeder()
+            .WithIdentityServer()
+            .WithAuthAccess()
+            .WithApiGateway()
+            .WithTaxonomyWebApi();
+        return environmentBuilder;
+    }
 
-                _ = await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations());
+    private static async Task CreateIdentity(IContainerEnvironment environment,
+        string displayName = "Test-user-001",
+        string subjectSerialNumber =
+            "cfd06518-68a0-4f9f-8129-fca8064ad2e5", // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
+        int organisationId = 44)
+    {
+        ArgumentNullException.ThrowIfNull(environment.AuthAccess.Database);
 
-                var idsLogs =
-                    (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(
-                        LogLevel.Information)).ToList();
-                idsLogs.Should().NotBeNull();
+        var connectionString = environment.AuthAccess.Database.GetConnectionString(true);
 
-                var requestLog = idsLogs.Find(req => req.Http?.RequestMethod == "GET"
-                                                     && req.Url?.Path == "/.well-known/openid-configuration");
+        await using var conn = new SqlConnection(connectionString);
+        await using var cmd = conn.CreateCommand();
+        cmd.CommandText = $$"""
+                            DECLARE @IdentityId INT;
 
-                requestLog.Should().NotBeNull();
-
-                var responseLog = idsLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog"
-                                                                 && req.Log.Logger ==
-                                                                 "Microsoft.AspNetCore.HttpLogging.HttpLoggingMiddleware"
-                                                                 && req.Http.RequestId == requestLog!.Http.RequestId);
-                responseLog.Should().NotBeNull();
-                responseLog?.Labels.CorrelationId.Should().Be(requestLog?.Labels.CorrelationId);
-            }
-
-            [Test]
-            public async Task Taxonomy_should_log_HttpRequest()
-            {
-                var environmentBuilder = CreateTaxonomyEnvironment();
-
-                var builder = TestPersonBuilder.NoTestPerson();
-
-                await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
-                {
-                    var subjectSerialNumber = GetSubjectSerialNumber(Star.CrossDomainTest.Infrastructure.Constants.StarClientCert.SubjectName);
-                    await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
-
-                    _ = await executor.InTaxonomy()
-                        .AsStar(StarApplication.Taxonomy)
-                        .Call(x => x.EscoStar.V2.GetOccupations());
-
-                    var taxonomyLogs =
-                        (await executor.Environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(
-                            LogLevel.Information)).ToList();
-                    taxonomyLogs.Should().NotBeNull();
-
-                    var requestLog = taxonomyLogs.SingleOrDefault(req => req.Metadata.EventId.Name == "RequestLog");
-                    requestLog.Should().NotBeNull();
-                    requestLog?.Url.Path.Should().Be("/v2/EscoStar/occupations");
-
-                    var responseLog = taxonomyLogs.SingleOrDefault(req => req.Metadata.EventId.Name == "ResponseLog");
-                    responseLog.Should().NotBeNull();
-                    responseLog?.Url.Path.Should().Be("/v2/EscoStar/occupations");
-                    responseLog?.Http.RequestId.Should().Be(requestLog?.Http.RequestId);
-                    responseLog?.Labels.CorrelationId.Should().Be(requestLog?.Labels.CorrelationId);
-                }
-
-                [Test]
-                [Ignore("Denne test er afventer implementering af TEK-1284 i IdentityServer")]
-                public async Task Taxonomy_should_log_userAccess_denied()
-                {
-                    var environmentBuilder = CreateTaxonomyEnvironment();
-
-                    var builder = TestPersonBuilder.NoTestPerson();
-
-                    await using var executor = await TestExecutor.Create(builder, environmentBuilder);
-                    try
-                    {
-                        _ = await executor.InTaxonomy()
-                            .AsStar(StarApplication.Taxonomy)
-                            .Call(x => x.EscoStar.V2.GetOccupations());
-                    }
-                    catch (Exception)
-                    {
-                        // TODO: JDA: fjern try/catch, når taxo virker igen.
-                        Console.WriteLine(
-                            "executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V2.GetOccupations()) failed.");
-                    }
-
-                    var allLogs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines()).ToList();
-                    var allLogsJSon = LogLinesToJSon(allLogs);
-
-                    var logs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>())
-                        .ToList();
-                    logs.Should().NotBeNull();
-                }
-
-                private static string LogLinesToJSon(IEnumerable<string> logLines)
-                {
-                    return $$"""{ "logs": [ {{string.Join(Environment.NewLine, logLines)}} ] }""";
-                }
-
-                private static IContainerEnvironmentBuilder CreateTaxonomyEnvironment()
-                {
-                    var environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
-                        .WithTaxonomyDb()
-                        .WithIdentityServerDb()
-                        .WithAuthAccessDb()
-                        .WithRabbitMq()
-                        .WithIdentityServerDbSeeder()
-                        .WithIdentityServer()
-                        .WithAuthAccess()
-                        .WithApiGateway()
-                        .WithTaxonomyWebApi();
-                    return environmentBuilder;
-                }
+                            INSERT INTO[AuthAccessEngine].[Identity]
+                                ([DisplayName], [Active], [LastLogon], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
+                            VALUES
+                                ('{{displayName}}', 1, GETDATE(), GETDATE(), GETDATE(), NEWID(), '{}');
+                            SET @IdentityId = SCOPE_IDENTITY();
 
 
-                private static async Task CreateIdentity(IContainerEnvironment environment,
-                    string displayName = "Test-user-001",
-                    string subjectSerialNumber =
-                        "cfd06518-68a0-4f9f-8129-fca8064ad2e5", // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
-                    int organisationId = 44)
-                {
-                    ArgumentNullException.ThrowIfNull(environment.AuthAccess.Database);
+                            INSERT INTO[AuthAccessEngine].[IdentityKey]
+                                ([IdentityId], [IdentityTypeId], [KeyValue], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
+                            VALUES
+                                (@IdentityId, 1, '{{subjectSerialNumber}}', GETDATE(), GETDATE(), NEWID(), '{}');
 
-                    var connectionString = environment.AuthAccess.Database.GetConnectionString(true);
-
-                    await using var conn = new SqlConnection(connectionString);
-                    await using var cmd = conn.CreateCommand();
-                    cmd.CommandText = $$"""
-                            
-                                                DECLARE @IdentityId INT;
-                            
-                                                INSERT INTO[AuthAccessEngine].[Identity]
-                                                    ([DisplayName], [Active], [LastLogon], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
-                                                VALUES
-                                                    ('{{displayName}}', 1, GETDATE(), GETDATE(), GETDATE(), NEWID(), '{}');
-                                                SET @IdentityId = SCOPE_IDENTITY();
-                            
-                            
-                                                INSERT INTO[AuthAccessEngine].[IdentityKey]
-                                                    ([IdentityId], [IdentityTypeId], [KeyValue], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
-                                                VALUES
-                                                    (@IdentityId, 1, '{{subjectSerialNumber}}', GETDATE(), GETDATE(), NEWID(), '{}');
-                            
-                                                INSERT INTO[AuthAccessEngine].[UserOrganisation]
-                                                    ([OrganisationId], [IdentityId], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
-                                                VALUES
-                                                    ({{organisationId}}, @IdentityId, GETDATE(), GETDATE(), NEWID(), '{}');
-                                            
+                            INSERT INTO[AuthAccessEngine].[UserOrganisation]
+                                ([OrganisationId], [IdentityId], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
+                            VALUES
+                                ({{organisationId}}, @IdentityId, GETDATE(), GETDATE(), NEWID(), '{}');
                             """;
 
-                    conn.Open();
-                    cmd.ExecuteNonQuery();
-                }
+        conn.Open();
+        cmd.ExecuteNonQuery();
+    }
 
 
-                private static string GetSubjectSerialNumber(string subjectSerialNumberValue)
-                {
-                    var subjectSerialNumberGuid = Regex.Match(subjectSerialNumberValue, @"G\:([^:]+)");
+    private static string GetSubjectSerialNumber(string subjectSerialNumberValue)
+    {
+        var subjectSerialNumberGuid = Regex.Match(subjectSerialNumberValue, @"G\:([^:]+)");
 
-                    return subjectSerialNumberGuid.Groups[1].Value;
-                }
+        return subjectSerialNumberGuid.Groups[1].Value;
+    }
 
-                public static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
-                {
-                    return ContainerEnvironmentBuilderFactory.Create()
-                        .WithProfileData()
-                        .WithStagingDwh()
-                        .WithRabbitMq()
-                        .WithJobSearchDb()
-                        .WithJobSearchWebApi();
-                }
+    private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
+    {
+        return ContainerEnvironmentBuilderFactory.Create()
+            .WithProfileData()
+            .WithStagingDwh()
+            .WithRabbitMq()
+            .WithJobSearchDb()
+            .WithJobSearchWebApi();
+    }
 
-                private static string ToIndenIdentityServertedJSon<TEntity>(TEntity infoLogs)
-                {
-                    return JsonSerializer.Serialize(infoLogs, new JsonSerializerOptions { WriteIndented = true });
-                }
-            }
+    private static string ToIndenIdentityServertedJSon<TEntity>(TEntity infoLogs)
+    {
+        return JsonSerializer.Serialize(infoLogs, new JsonSerializerOptions { WriteIndented = true });
+    }
+}

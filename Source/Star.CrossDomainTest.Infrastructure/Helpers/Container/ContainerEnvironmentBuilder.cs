@@ -1422,6 +1422,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .DependsOnExpression(() => _containerEnvironment.JobSearch.WebApi)
             .DependsOnExpression(() => _containerEnvironment.EksternKommunikation.WebApi)
             .DependsOnExpression(() => _containerEnvironment.Ydelsesudstilling.WebApi)
+            //.DependsOnExpression(() => Taxonomy.WebApi) //TODO: wait for this to be included correctly in crossdomaintest (NOT "Legacy")
             .DependsOnExpression(() => _containerEnvironment.Kontaktforloeb.WebApi)
             .DependsOnExpression(() => _containerEnvironment.Borgerkommunikation.WebApi)
             .DependsOnExpression(() => _containerEnvironment.VirksomhedsIndsats.WebApi)

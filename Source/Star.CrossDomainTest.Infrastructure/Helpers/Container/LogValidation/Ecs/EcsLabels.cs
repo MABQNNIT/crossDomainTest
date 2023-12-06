@@ -34,15 +34,18 @@ public class EcsLabels
     [JsonPropertyName("x-activeOrganisation")]
     public string XActiveOrganisation { get; set; }
 
-    [JsonPropertyName("x-requestUserMetadata")] 
+    [JsonPropertyName("x-requestUserMetadata")]
     public string XRequestUserMetadata { get; set; }
 
     public string Audience { get; set; }
 
     public string Authority { get; set; }
 
-    [JsonPropertyName("correlation.id")] 
+    [JsonPropertyName("correlation.id")]
     public string CorrelationId { get; set; }
+
+    [JsonPropertyName("x-requestId")]
+    public string? IdempotentHeader { get; set; }
 
     public string AuthorizationHeader { get; set; }
 

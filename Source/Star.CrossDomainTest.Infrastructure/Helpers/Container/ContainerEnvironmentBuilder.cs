@@ -712,10 +712,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .Build();
 
         _containers.Add(containerBff);
-        _containerEnvironment.TaxonomyAdmin = _containerEnvironment.TaxonomyAdmin with
-        {
-            BackendForFrontend = containerBff
-        };
+        _containerEnvironment.TaxonomyAdmin = _containerEnvironment.TaxonomyAdmin with { BackendForFrontend = containerBff };
 
         int appPort = PortManager.Instance.GetIncrementedWebAppPort();
 
@@ -739,10 +736,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .Build();
 
         _containers.Add(containerUi);
-        _containerEnvironment.TaxonomyAdmin = _containerEnvironment.TaxonomyAdmin with
-        {
-            WebApp = containerUi
-        };
+        _containerEnvironment.TaxonomyAdmin = _containerEnvironment.TaxonomyAdmin with { WebApp = containerUi };
 
         return this;
     }
@@ -752,10 +746,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "Taxonomy";
-        _containerEnvironment.Taxonomy = _containerEnvironment.Taxonomy with
-        {
-            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
-        };
+        _containerEnvironment.Taxonomy = _containerEnvironment.Taxonomy with { Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet) };
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/taxonomy-db-thin:{_containerEnvironment.Taxonomy.ImageVersion}", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
@@ -793,10 +784,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .Build();
 
         _containers.Add(container);
-        _containerEnvironment.Taxonomy = _containerEnvironment.Taxonomy with
-        {
-            WebApi = container
-        };
+        _containerEnvironment.Taxonomy = _containerEnvironment.Taxonomy with { WebApi = container };
 
         return this;
     }

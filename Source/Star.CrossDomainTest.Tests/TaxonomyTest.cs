@@ -1,11 +1,5 @@
-using FluentAssertions;
 using Microsoft.Data.SqlClient;
-using Microsoft.Extensions.Logging;
 using Star.AuthAccessEngine.CodeLists;
-using Star.CrossDomainTest.Infrastructure;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;
-using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 using OrganisationTypeCodeList = Star.Foundation.Framework.CodeListEnums.OrganisationTypeCodeList;
@@ -234,6 +228,32 @@ public partial class TaxonomyTest
         responseLog?.Labels.CorrelationId.Should().Be(requestLog?.Labels.CorrelationId);
     }
 
+    [Test]
+    public async Task Idempotent_header_should_be_forwarded()
+    {
+        const string idempotentHeader = "1234563";
+        var environmentBuilder = CreateTaxonomyEnvironment();
+
+        var builder = TestPersonBuilder.NoTestPerson();
+
+        await using var executor = await TestExecutor.Create(builder, environmentBuilder);
+        var subjectSerialNumber =
+            TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
+        await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
+
+        _ = await executor.InTaxonomy()
+            .AsStar(StarApplication.Taxonomy)
+            .Call(x => x.EscoStar.V2.GetOccupations(idempotentHeader));
+        var taxonomyLogs =
+            (await executor.Environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(
+                LogLevel.Information)).ToList();
+        taxonomyLogs.Should().NotBeNull();
+
+        var requestLog = taxonomyLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
+        requestLog.Should().NotBeNull();
+        requestLog?.Url.Path.Should().Be("/v2/EscoStar/occupations");
+        requestLog?.Labels.IdempotentHeader.Should().Be(idempotentHeader);
+    }
 
     [Test]
     [Ignore("Denne test er afventer implementering af TEK-1284 i IdentityServer")]

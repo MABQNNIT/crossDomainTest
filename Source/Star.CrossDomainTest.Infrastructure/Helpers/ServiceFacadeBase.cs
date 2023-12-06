@@ -23,25 +23,30 @@ public abstract class ServiceFacadeBase<TService>
 
     protected abstract TService GetServiceClient(HttpClient httpClient);
 
-    protected async Task<TResponse> Execute<TResponse>(Func<TService, Task<TResponse>> expression)
+    protected async Task<TResponse> Execute<TResponse>(Func<TService, Task<TResponse>> expression, string? idempotentHeader = null)
     {
-        using (IServiceScope scope = ServiceProvider.CreateScope())
+        using IServiceScope scope = ServiceProvider.CreateScope();
+        ICorrelationIdCollector collector = scope.ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
+        IClientCertificate clientCert = ClientCertificateFactory.Create(SecurityContext.ImpersonatedAuthority.OrganisationType);
+
+        CustomHttpClient.CustomHttpClient httpClient = HttpClientFactory.Create(GetEndpoint(), clientCert);
+
+        // Add the header to the HttpClient
+        if (!string.IsNullOrEmpty(idempotentHeader))
         {
-            ICorrelationIdCollector collector = scope.ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
-            IClientCertificate clientCert = ClientCertificateFactory.Create(SecurityContext.ImpersonatedAuthority.OrganisationType);
-
-            CustomHttpClient.CustomHttpClient httpClient = HttpClientFactory.Create(GetEndpoint(), clientCert);
-            TService service = GetServiceClient(httpClient);
-            TResponse response = await expression(service);
-
-            Guid? correlationId = httpClient.GetCorrelationId();
-            if (correlationId.HasValue)
-            {
-                collector.AddCorrelationId(correlationId.Value);
-            }
-
-            return response;
+            httpClient.DefaultRequestHeaders.Add("x-requestId", idempotentHeader);
         }
+
+        TService service = GetServiceClient(httpClient);
+        TResponse response = await expression(service);
+
+        Guid? correlationId = httpClient.GetCorrelationId();
+        if (correlationId.HasValue)
+        {
+            collector.AddCorrelationId(correlationId.Value);
+        }
+
+        return response;
     }
 
     protected async Task Execute(Func<TService, Task> expression)

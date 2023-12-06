@@ -91,7 +91,7 @@ public class TestExecutor : IAsyncDisposable
         return guid.ToString();
     }
 
-    public static async Task OnAfterDatabaseStartup(IContainerEnvironment environment)
+    private static async Task OnAfterDatabaseStartup(IContainerEnvironment environment)
     {
         if (environment.ProfileDataDb is not null)
         {
@@ -113,6 +113,7 @@ public class TestExecutor : IAsyncDisposable
     {
         IServiceCollection services = new ServiceCollection();
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
+        services.AddHttpContextAccessor();
         services.AddSingleton<EventWaiter>();
         services.AddSingleton<IEventMonitor, EventMonitor.EventMonitor>();
         services.AddTransient<BorgerindsatsBatchJobFacade>();
@@ -162,7 +163,7 @@ public class TestExecutor : IAsyncDisposable
         if (environment.EventBroker.RabbitMq is not null)
         {
             //add event publishing dependencies
-            var config = Container.Extensions.GetRabbitMqConfiguration($"localhost", environment.EventBroker.RabbitMq.GetMappedPublicPort(5672));
+            var config = Container.Extensions.GetRabbitMqConfiguration("localhost", environment.EventBroker.RabbitMq.GetMappedPublicPort(5672));
             services.AddScoped<IIdentificationProvider, IdentificationProvider>();
             services.AddScoped<ICertificateSerialNumberResolver, CertificateSerialNumberResolver>();
             services.AddScoped<ICorrelationIdProvider, CorrelationIdProvider>();

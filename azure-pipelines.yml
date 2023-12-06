@@ -1,50 +1,44 @@
-# https://aka.ms/yaml
-
+---
 pool:
   vmImage: ubuntu-latest
 trigger:
   branches:
     include:
-     - '*'
+      - "*"
   tags:
     include:
-    - '*'
-
+      - "*"
 schedules:
-- cron: "0 8,12 * * 1-5" # 8,12 => run at 10AM and 14PM DK time (dependent on summer time)
-  displayName: Auto scheduled build
-  branches:
-    include:
-    - 2023-4/master
-  always: true # run always as there might have been updates to latest docker images which are pulled at runtime
-
+  - cron: 0 8,12 * * 1-5
+    displayName: Auto scheduled build
+    branches:
+      include:
+        - 2023-4/master
+    always: true
 variables:
   - group: SIG
   - group: lib-service-connections
   - name: ProjectVersion
-    value: "" 
-
+    value: ""
 resources:
   repositories:
-  - repository: Templates
-    type: git
-    name: pipelineTemplates
-    #ref: adhb-add-solution    
-
+    - repository: Templates
+      type: git
+      name: pipelineTemplates
 stages:
-- stage: BuildAndTest
-  displayName: Build, Test and Create Artifact
-  jobs:
-  - template: Jobs/Dotnet/BuildAndTest.yml@Templates
-    parameters:
-      Project: crossDomainTest
-      BuildSolutionPath: Source/Star.CrossDomainTest.sln
-      IntTestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
-      IgnoreIntegrationTestFail: false
-      SnykOrganization: starplatform
-      SnykAllowIssues: false
-      ProjectFilePath: Source/Star.CrossDomainTest.sln
-      SonarProjectKey: 'starplatform_crossdomaintest'
-      SonarProjectName: 'crossDomainTest'
-      DotnetSDKContainerVersion: "7.0"
-      ContainerRegistry: 'starplatform ACR'
+  - stage: BuildAndTest
+    displayName: Build, Test and Create Artifact
+    jobs:
+      - template: Jobs/Dotnet/BuildAndTest.yml@Templates
+        parameters:
+          Project: crossDomainTest
+          BuildSolutionPath: Source/Star.CrossDomainTest.sln
+          IntTestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
+          IgnoreIntegrationTestFail: false
+          SnykOrganization: starplatform
+          SnykAllowIssues: false
+          ProjectFilePath: Source/Star.CrossDomainTest.sln
+          SonarProjectKey: starplatform_crossdomaintest
+          SonarProjectName: crossDomainTest
+          DotnetSDKContainerVersion: "7.0"
+          ContainerRegistry: starplatform ACR

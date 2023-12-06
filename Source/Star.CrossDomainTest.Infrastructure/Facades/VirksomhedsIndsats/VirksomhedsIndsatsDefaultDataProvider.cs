@@ -7,6 +7,11 @@
             throw new NotImplementedException();
         }
 
+        public CompanyV2Facade.UnlockCompanyRequestDtoWrapper GetDefaultDataForUnlockCompanyInCompanyV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public CompanyContactV1Facade.CreateContactRequestDtoWrapper GetDefaultDataForCreateContactInCompanyContactV1Facade()
         {
             throw new NotImplementedException();
@@ -108,6 +113,16 @@
         }
 
         public CompanyV1Facade.UpdateCompanyRequestDtoWrapper GetDefaultDataForUpdateCompanyInCompanyV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public CompanyV2Facade.LockCompanyRequestDtoWrapper GetDefaultDataForLockCompanyInCompanyV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public CompanyV2Facade.SetCompanyLogoRequestDtoWrapper GetDefaultDataForSetCompanyLogoInCompanyV2Facade()
         {
             throw new NotImplementedException();
         }

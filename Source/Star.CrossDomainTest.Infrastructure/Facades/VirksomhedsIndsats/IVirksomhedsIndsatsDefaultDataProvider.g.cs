@@ -11,6 +11,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         CompanyV1Facade.UnlockCompanyRequestDtoWrapper GetDefaultDataForUnlockCompanyInCompanyV1Facade();
         CompanyV1Facade.UpdateCaseworkerRequestDtoWrapper GetDefaultDataForUpdateCaseworkerInCompanyV1Facade();
         CompanyV1Facade.UpdateCompanyRequestDtoWrapper GetDefaultDataForUpdateCompanyInCompanyV1Facade();
+        CompanyV2Facade.LockCompanyRequestDtoWrapper GetDefaultDataForLockCompanyInCompanyV2Facade();
+        CompanyV2Facade.SetCompanyLogoRequestDtoWrapper GetDefaultDataForSetCompanyLogoInCompanyV2Facade();
+        CompanyV2Facade.UnlockCompanyRequestDtoWrapper GetDefaultDataForUnlockCompanyInCompanyV2Facade();
         CompanyContactV1Facade.CreateContactRequestDtoWrapper GetDefaultDataForCreateContactInCompanyContactV1Facade();
         CompanyContactV1Facade.SetMainContactRequestDtoWrapper GetDefaultDataForSetMainContactInCompanyContactV1Facade();
         CompanyContactV1Facade.UpdateContactRequestDtoWrapper GetDefaultDataForUpdateContactInCompanyContactV1Facade();

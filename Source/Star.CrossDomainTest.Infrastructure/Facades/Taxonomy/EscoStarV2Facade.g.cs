@@ -41,14 +41,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy
             return await Execute(x => x.GetOccupationsAsync(activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetOccupationsResponseDto> GetOccupations(string idempotentHeader)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetOccupationsAsync(activeOrganisation, requestUserMetadata), idempotentHeader);
-        }
-
         public async Task UpdateAlias(UpdateAliasRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);

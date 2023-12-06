@@ -37,7 +37,7 @@ public class TestExecutor : IAsyncDisposable
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
-    private readonly bool _isHeadLess = true;
+    private const bool IsHeadLess = true;
     private readonly bool _doDisposeEnvironment;
 
     private TestExecutor(IContainerEnvironment environment, TestPerson testPerson, bool doDisposeEnvironment = true)
@@ -83,7 +83,7 @@ public class TestExecutor : IAsyncDisposable
 
     public static string ExtractGuid(string inputString)
     {
-        string guidPattern = @"[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}";
+        string guidPattern = "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}";
         Guid guid = Regex.Match(inputString, guidPattern).Success
             ? new Guid(Regex.Match(inputString, guidPattern).Value)
             : throw new Exception("GUID not found in the input string.");
@@ -282,7 +282,7 @@ public class TestExecutor : IAsyncDisposable
 
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
-        return new(CreateArguments(page, Environment.Lss.WebApp!.ToDockerExternalHttpsEndpoint()));
+        return new LssTestContext(CreateArguments(page, Environment.Lss.WebApp!.ToDockerExternalHttpsEndpoint()));
     }
 
     public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext()
@@ -294,7 +294,7 @@ public class TestExecutor : IAsyncDisposable
 
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
-        return new(CreateArguments(page, Environment.TaxonomyAdmin.WebApp!.ToDockerExternalHttpsEndpoint()));
+        return new TaxonomyAdminTestContext(CreateArguments(page, Environment.TaxonomyAdmin.WebApp!.ToDockerExternalHttpsEndpoint()));
     }
 
     public async Task<JobnetTestContext> CreateJobnetContext()
@@ -342,7 +342,10 @@ public class TestExecutor : IAsyncDisposable
                 await d.DisposeAsync();
             }
         }
+
+        GC.SuppressFinalize(this);
     }
+
     private UiTestArguments CreateArguments(IPage page, string baseUri)
     {
         if (_playwright is null)
@@ -354,7 +357,7 @@ public class TestExecutor : IAsyncDisposable
             throw new InvalidOperationException(nameof(_browser) + " cannot be null");
         }
 
-        return new(this, _playwright, _browser, page, new Uri(baseUri), _isHeadLess);
+        return new UiTestArguments(this, _playwright, _browser, page, new Uri(baseUri), IsHeadLess);
     }
 
     private async Task<IBrowserContext> GetBrowserContext()
@@ -364,7 +367,7 @@ public class TestExecutor : IAsyncDisposable
         string outputFolder = $"videos/{testContext.Test.ClassName}/{testContext.Test.Name}/";
 
         _playwright ??= await Playwright.CreateAsync();
-        _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions() { Headless = _isHeadLess });
+        _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions() { Headless = IsHeadLess });
         _context ??= await _browser.NewContextAsync(new BrowserNewContextOptions()
         {
             RecordVideoDir = outputFolder,

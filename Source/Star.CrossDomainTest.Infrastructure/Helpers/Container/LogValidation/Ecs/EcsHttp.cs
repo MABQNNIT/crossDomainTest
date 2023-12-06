@@ -5,8 +5,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ec
 public class EcsHttp
 {
     [JsonPropertyName("request.id")]
-    public string RequestId { get; set; }
+    public string? RequestId { get; set; }
 
     [JsonPropertyName("request.method")]
-    public string RequestMethod { get; set; }
+    public string? RequestMethod { get; set; }
 }

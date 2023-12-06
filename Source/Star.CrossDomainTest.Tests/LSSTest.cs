@@ -1,6 +1,7 @@
 ﻿using FluentAssertions;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.JobSearch.ClientApi.Shared;
 
 namespace Star.CrossDomainTest.Tests;

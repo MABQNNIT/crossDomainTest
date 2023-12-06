@@ -1,4 +1,6 @@
 ﻿using FluentAssertions;
+using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.JobSearch.ClientApi.V3.Cv;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 

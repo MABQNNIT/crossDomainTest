@@ -4,28 +4,27 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 internal static class Extensions
 {
-    internal static byte[] GetJobnetUiSecrets() => GetResource("Star.CrossDomainTest.Infrastructure.jobnet-ui-secrets.json");
-    internal static byte[] GetLocalCertificate() => GetResource("Star.CrossDomainTest.Infrastructure.local.pfx");
-    internal static byte[] GetAKasseCertificate() => GetResource("Star.CrossDomainTest.Infrastructure.MOD-TvaergaaendeTest-AKasse.pfx");
-    internal static byte[] GetJobCenterCertificate() => GetResource("Star.CrossDomainTest.Infrastructure.MOD-TvaergaaendeTest-Jobcenter.pfx");
-    internal static byte[] GetStarCertificate() => GetResource("Star.CrossDomainTest.Infrastructure.MOD-TvaergaaendeTest-STAR.pfx");
-    internal static byte[] GetLSSClientCertificate() => GetResource("Star.CrossDomainTest.Infrastructure.Landsupport - Tx og PP.pfx");
+    private const string BaseResourcePath = "Star.CrossDomainTest.Infrastructure.Resources.";
+
+    internal static byte[] GetJobnetUiSecrets() => GetResource("jobnet-ui-secrets.json");
+    internal static byte[] GetLocalCertificate() => GetResource("local.pfx");
+    internal static byte[] GetAKasseCertificate() => GetResource("MOD-TvaergaaendeTest-AKasse.pfx");
+    internal static byte[] GetJobCenterCertificate() => GetResource("MOD-TvaergaaendeTest-Jobcenter.pfx");
+    internal static byte[] GetStarCertificate() => GetResource("MOD-TvaergaaendeTest-STAR.pfx");
+    internal static byte[] GetLssClientCertificate() => GetResource("Landsupport - Tx og PP.pfx");
 
     private static byte[] GetResource(string name)
     {
-        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
-        if (stream is null)
-        {
-            throw new ApplicationException($"Unable to find resource: {name}");
-        }
-
-        using MemoryStream memoryStream = new MemoryStream();
+        var fullPath = $"{BaseResourcePath}{name}";
+        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(fullPath) ??
+                           throw new ApplicationException($"Unable to find resource: {fullPath}");
+        using var memoryStream = new MemoryStream();
         stream.CopyTo(memoryStream);
         return memoryStream.ToArray();
     }
 
     internal static string[] GetLines(this string input)
     {
-        return input.Split(new string[] { "\r\n", "\n" }, StringSplitOptions.None);
+        return input.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
     }
 }

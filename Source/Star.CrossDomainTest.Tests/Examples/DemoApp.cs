@@ -6,6 +6,8 @@ using Star.EksternKommunikation.Events.Security.V1;
 using Star.Foundation.EventCore;
 using Star.JobSearch.ClientApi.V1.CodeLists;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
+using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.Tests.Examples;
 

@@ -1,7 +1,7 @@
 ﻿#nullable enable
 #pragma warning disable CS8618 //Non-nullable property
 using Microsoft.Extensions.DependencyInjection;
-using Star.CrossDomainTest.Infrastructure.Helpers;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using Star.Match.ClientApi.Shared;
 using Star.Match.ClientApi.V1.CodeLists;

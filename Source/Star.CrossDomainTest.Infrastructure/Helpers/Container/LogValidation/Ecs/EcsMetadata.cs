@@ -2,7 +2,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ec
 
 public class EcsMetadata
 {
-    public EcsEventId EventId { get; set; }
+    public EcsEventId? EventId { get; set; }
 
     public string KeyId { get; set; }
 

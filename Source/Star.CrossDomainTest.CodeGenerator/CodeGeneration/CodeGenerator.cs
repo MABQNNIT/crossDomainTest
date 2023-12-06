@@ -88,7 +88,7 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
             builder.AppendLine("#nullable enable");
             builder.AppendLine("#pragma warning disable CS8618 //Non-nullable property");
             builder.AppendLine("using Microsoft.Extensions.DependencyInjection;");
-            builder.AppendLine("using Star.CrossDomainTest.Infrastructure.Helpers;");
+            builder.AppendLine("using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;");
             builder.AppendLine("using Star.Foundation.Framework.Security;");
             builder.AppendLine($"using {clientApiNamespace}.Shared;");
             builder.AppendLine($"using {clientApiNamespace}.V{service.Version}.{service.Name};");
@@ -248,7 +248,7 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
         private static GeneratedCode GenerateServiceFacadeWrapper(string catalogName, ICollection<int> versions, string serviceName)
         {
             StringBuilder builder = new StringBuilder();
-            builder.AppendLine("using Star.CrossDomainTest.Infrastructure.Helpers;");
+            builder.AppendLine("using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;");
             builder.AppendLine("using Star.Foundation.Framework.Security;");
             builder.AppendLine("using System;");
             builder.AppendLine("using System.CodeDom.Compiler;");
@@ -286,7 +286,7 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
         {
             StringBuilder builder = new StringBuilder();
 
-            builder.AppendLine("using Star.CrossDomainTest.Infrastructure.Helpers;");
+            builder.AppendLine("using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;");
             builder.AppendLine("using Star.Foundation.Framework.Security;");
             builder.AppendLine("using System;");
             builder.AppendLine("using System.CodeDom.Compiler;");

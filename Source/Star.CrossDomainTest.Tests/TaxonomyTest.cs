@@ -229,7 +229,7 @@ public partial class TaxonomyTest
     }
 
     [Test]
-    public async Task Idempotent_header_should_be_forwarded()
+    public async Task Taxonomy_ApiGateway_Idempotent_header_should_be_forwarded()
     {
         const string idempotentHeader = "1234563";
         var environmentBuilder = CreateTaxonomyEnvironment();

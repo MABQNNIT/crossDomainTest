@@ -113,7 +113,6 @@ public class TestExecutor : IAsyncDisposable
     {
         IServiceCollection services = new ServiceCollection();
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
-        services.AddHttpContextAccessor();
         services.AddSingleton<EventWaiter>();
         services.AddSingleton<IEventMonitor, EventMonitor.EventMonitor>();
         services.AddTransient<BorgerindsatsBatchJobFacade>();

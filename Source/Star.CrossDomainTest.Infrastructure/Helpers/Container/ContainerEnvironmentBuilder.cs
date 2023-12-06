@@ -693,8 +693,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("USE_SSL", "true")
             .WithEnvironment("UI_URL_BROWSER", "https://taxonomy-admin-ui.star.localhost")
             .WithEnvironment("UI_URL_SERVER", "https://taxonomy-admin-ui.star.localhost:3000")
-            .WithEnvironment("OpenIdConnectSettings__Authority", $"{_containerEnvironment.IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
-            .WithEnvironment("OpenIdConnectSettings__ValidIssuer", $"{_containerEnvironment.IdentityServer.WebApi.ToDockerHttpsEndpoint()}/auth")
+            .WithEnvironment("OpenIdConnectSettings__Authority", $"{_containerEnvironment.IdentityServer.WebApi!.ToDockerHttpsEndpoint()}/auth")
+            .WithEnvironment("OpenIdConnectSettings__ValidIssuer", $"{_containerEnvironment.IdentityServer.WebApi!.ToDockerHttpsEndpoint()}/auth")
             .WithEnvironment("OpenIdConnectSettings__ClientId", "TaxonomyAdmin")
             .WithEnvironment("OpenIdConnectSettings__ClientSecret", "SecretFromAzureKeyvault")
             .WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
@@ -1443,7 +1443,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("AppSettings__ExternalSystemUrl.JobnetGodkendelsesModul", _containerEnvironment.JobnetData!.ToDockerHttpsEndpoint(includeProtocol: false))
             .WithPortBinding(PortManager.Instance.GetIncrementedWebApiPort(), 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
-            .WithResourceMapping(GetLSSClientCertificate(), "/https/clientcert.pfx")
+            .WithResourceMapping(GetLssClientCertificate(), "/https/clientcert.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
 

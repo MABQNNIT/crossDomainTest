@@ -10,6 +10,8 @@ internal static class Extensions
     internal static byte[] GetJobCenterCertificate() => GetResource("Star.CrossDomainTest.Infrastructure.MOD-TvaergaaendeTest-Jobcenter.pfx");
     internal static byte[] GetStarCertificate() => GetResource("Star.CrossDomainTest.Infrastructure.MOD-TvaergaaendeTest-STAR.pfx");
     internal static byte[] GetLSSClientCertificate() => GetResource("Star.CrossDomainTest.Infrastructure.Landsupport - Tx og PP.pfx");
+    internal static byte[] GetRedisConfiguration() => GetResource("Star.CrossDomainTest.Infrastructure.redis.conf");
+    internal static byte[] GetRedisStartupbash() => GetResource("Star.CrossDomainTest.Infrastructure.start_redis.sh");
 
     private static byte[] GetResource(string name)
     {

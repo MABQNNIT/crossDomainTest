@@ -4,12 +4,22 @@
 		<Nullable>enable</Nullable>
 	</PropertyGroup>
 	<ItemGroup>
+	  <None Remove="redis.conf" />
+	  <None Remove="start_redis.sh" />
+	</ItemGroup>
+	<ItemGroup>
 		<EmbeddedResource Include="jobnet-ui-secrets.json" />
 		<EmbeddedResource Include="Landsupport - Tx og PP.pfx" />
 		<EmbeddedResource Include="local.pfx" />
 		<EmbeddedResource Include="MOD-TvaergaaendeTest-AKasse.pfx" />
 		<EmbeddedResource Include="MOD-TvaergaaendeTest-Jobcenter.pfx" />
-		<EmbeddedResource Include="MOD-TvaergaaendeTest-STAR.pfx" />	</ItemGroup>
+		<EmbeddedResource Include="MOD-TvaergaaendeTest-STAR.pfx" />
+		<EmbeddedResource Include="redis.conf">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</EmbeddedResource>
+		<EmbeddedResource Include="start_redis.sh">
+		  <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+		</EmbeddedResource>	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Playwright.NUnit" Version="1.39.0" />
 		<PackageReference Include="Microsoft.Extensions.Http" Version="7.0.0" />

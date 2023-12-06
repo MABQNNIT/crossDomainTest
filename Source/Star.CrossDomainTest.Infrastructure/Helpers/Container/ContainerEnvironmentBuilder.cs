@@ -21,8 +21,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private const bool IsLocalHost = false;
     private const bool DoCleanUp = true;
     private readonly ContainerEnvironment _containerEnvironment = new();
-    private readonly IVolume _startRedisScript;
-    private readonly IVolume _redisConf;
     private const string Secret = "FIG58wIi2zq2VD93";
 
     internal ContainerEnvironmentBuilder()
@@ -34,14 +32,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         _sslTrustStore = new VolumeBuilder()
             .WithName(GetName("cross-domain-test-ssl-trust-store", addDomainSuffix: false))
-            .Build();
-
-        _startRedisScript = new VolumeBuilder()
-            .WithName(GetName("start-redis-script", addDomainSuffix: false))
-            .Build();
-
-        _redisConf = new VolumeBuilder()
-            .WithName(GetName("redisConf", addDomainSuffix: false))
             .Build();
 
         StarLogger.Instance.MinLogLevel = LogLevel.Warning;
@@ -1373,8 +1363,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithImage("starplatform.azurecr.io/redis:7.2.2-alpine3.18")
             .WithPortBinding(redisPort, 6379)
             .WithWaitStrategy(Wait.ForUnixContainer())
-            .WithVolumeMount(_startRedisScript, "/start_redis.sh") //Cluster or no cluster?
-            .WithVolumeMount(_redisConf, "/usr/local/etc/redis/redis.conf")
+            .WithResourceMapping(GetRedisStartupbash(), "/start_redis.sh")
+            .WithResourceMapping(GetRedisConfiguration(), "/usr/local/etc/redis/redis.conf")
             .Build();
 
         _containers.Add(container);

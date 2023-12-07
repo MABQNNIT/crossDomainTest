@@ -700,7 +700,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
             .WithEnvironment("TaxonomyAdminBffOptions__SessionLifetime", "60")
             .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{_containerEnvironment.ApiGateway.WebApi!.ToDockerHttpsEndpoint()}")
-            .WithEnvironment("TaxonomyAdminBffOptions__RedisHosts", "redis-1:6379,redis-2:6379,redis-3:6379")
+            .WithEnvironment("TaxonomyAdminBffOptions__RedisHosts", $"{GetName("redis")}:6379")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisPassword", "bffpassword")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisUserName", "taxonomyadminbff")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisPrefix", "taxonomyadminbff")
@@ -1341,6 +1341,29 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     }
 
     #endregion
+
+    public IContainerEnvironmentBuilder WithRedis()
+    {
+        int redisPort = PortManager.Instance.GetIncrementedRedisPort();
+
+        var container = new WebApiBuilder()
+            .WithName(GetName("redis"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .WithImage("starplatform.azurecr.io/redis:7.2.2-alpine3.18")
+            .WithPortBinding(redisPort, 6379)
+            .WithWaitStrategy(Wait.ForUnixContainer())
+            .WithResourceMapping(GetRedisStartupbash(), "/start_redis.sh")
+            .WithResourceMapping(GetRedisConfiguration(), "/usr/local/etc/redis/redis.conf")
+            .Build();
+
+        _containers.Add(container);
+        _containerEnvironment.Redis = _containerEnvironment.Redis with
+        {
+            Redis = container
+        };
+        return this;
+    }
 
     public IContainerEnvironmentBuilder WithApiGateway()
     {

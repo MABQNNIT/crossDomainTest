@@ -14,10 +14,10 @@
 		<EmbeddedResource Include="Resources\MOD-TvaergaaendeTest-AKasse.pfx" />
 		<EmbeddedResource Include="Resources\MOD-TvaergaaendeTest-Jobcenter.pfx" />
 		<EmbeddedResource Include="Resources\MOD-TvaergaaendeTest-STAR.pfx" />
-		<EmbeddedResource Include="redis.conf">
+		<EmbeddedResource Include="Resources\redis.conf">
 			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</EmbeddedResource>
-		<EmbeddedResource Include="start_redis.sh">
+		<EmbeddedResource Include="Resources\start_redis.sh">
 			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</EmbeddedResource>
 	</ItemGroup>

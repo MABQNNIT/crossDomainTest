@@ -16,13 +16,18 @@ public partial class TaxonomyTest
             .WithIdentityServerDb().WithIdentityServer()
             .WithAuthAccessDb().WithAuthAccess()
             .WithApiGateway()
+            .WithRabbitMq()
+            .WithRedis()
             .WithTaxonomyDb().WithTaxonomyWebApi().WithTaxonomyAdmin();
 
         var builder = TestPersonBuilder.NoTestPerson();
 
-        await using var executor = await TestExecutor.Create(builder, environmentBuilder);
+        await using (var executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
         await CreateIdentity(executor.Environment);
-        var x = "breakpoint mig";
+            var context = await executor.CreateTaxonomyAdminContext();
+            await context.GotoFrontPage();
+        }
     }
 
     [Test]
@@ -137,18 +142,14 @@ public partial class TaxonomyTest
         var builder = TestPersonBuilder.NoTestPerson();
 
         await using var executor = await TestExecutor.Create(builder, environmentBuilder);
-        var subjectSerialNumber =
-            TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
+        var subjectSerialNumber = TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
         await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
 
         _ = await executor.InTaxonomy()
             .AsStar(StarApplication.Taxonomy)
             .Call(x => x.EscoStar.V2.GetOccupations());
 
-        var authAccessLogs =
-            (await executor.Environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(
-                LogLevel.Information,
-                LogLevel.Information)).ToList();
+        var authAccessLogs = (await executor.Environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information, LogLevel.Information)).ToList();
         authAccessLogs.Should().NotBeNull();
 
         var requestLog = authAccessLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
@@ -307,11 +308,13 @@ public partial class TaxonomyTest
 
     private static async Task CreateIdentity(IContainerEnvironment environment,
         string displayName = "Test-user-001",
-        string subjectSerialNumber =
-            "cfd06518-68a0-4f9f-8129-fca8064ad2e5", // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
+        string? subjectSerialNumber = null, 
         int organisationId = 44)
     {
+        subjectSerialNumber ??= TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
+
         ArgumentNullException.ThrowIfNull(environment.AuthAccess.Database);
+
 
         var connectionString = environment.AuthAccess.Database.GetConnectionString(true);
 
@@ -352,7 +355,7 @@ public partial class TaxonomyTest
             .WithJobSearchWebApi();
     }
 
-    private static string ToIndenIdentityServertedJSon<TEntity>(TEntity infoLogs)
+    private static string ToIndentedJSon<TEntity>(TEntity infoLogs)
     {
         return JsonSerializer.Serialize(infoLogs, new JsonSerializerOptions { WriteIndented = true });
     }

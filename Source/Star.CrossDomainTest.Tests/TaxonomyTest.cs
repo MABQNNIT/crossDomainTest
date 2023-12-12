@@ -24,7 +24,7 @@ public partial class TaxonomyTest
 
         await using (var executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-        await CreateIdentity(executor.Environment);
+            await CreateIdentity(executor.Environment);
             var context = await executor.CreateTaxonomyAdminContext();
             await context.GotoFrontPage();
         }

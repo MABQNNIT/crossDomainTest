@@ -1715,16 +1715,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             string sql = item.GetCreateDatabaseScript(files[0], files[1]);
             await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql, MsSqlBuilder.SaCredentials);
 
-            try
-            {
-                byte[]? addLoginScriptBytes = await container.ReadFileAsync("/app/AddLogins.sql");
-                string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
-                await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
-            }
-            catch (FileNotFoundException e)
-            {
-                // TODO: We do need this file but not all have implemented it.
-            }
+            byte[]? addLoginScriptBytes = await container.ReadFileAsync("/app/AddLogins.sql");
+            string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
+            await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
 
             foreach (string user in item.Credentials.GetAllUserNames())
             {

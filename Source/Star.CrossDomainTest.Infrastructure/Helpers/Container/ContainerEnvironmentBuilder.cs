@@ -729,7 +729,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("BFF_URL", $"{_containerEnvironment.TaxonomyAdmin.BackendForFrontend.ToDockerHttpsEndpoint()}")
             .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
             .WithEnvironment("WATCHPACK_POLLING", "true")
-            .WithPortBinding(appPort, 443)
+            .WithPortBinding(appPort, 3000)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithResourceMapping(GetJobnetUiSecrets(), "/usr/node/config/secrets.json")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)

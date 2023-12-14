@@ -9,7 +9,7 @@ namespace Star.CrossDomainTest.Tests;
 public partial class TaxonomyTest
 {
     [Test]
-    [Ignore("Waiting for a startup bug in auth access engine to be fixed")]
+    //[Ignore("Waiting for a startup bug in auth access engine to be fixed")]
     public async Task CallTaxonomyAdmin()
     {
         var environmentBuilder = ContainerEnvironmentBuilderFactory.Create()

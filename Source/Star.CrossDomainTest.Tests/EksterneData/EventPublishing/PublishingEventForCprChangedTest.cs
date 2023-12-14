@@ -1,13 +1,10 @@
 ﻿using Star.Borgerindsats.ClientApi.V1.Rehabiliteringsforloeb;
-using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.JobSearch.ClientApi.V3.Cv;
 using Star.Kontaktforloeb.ClientApi.Shared;
 using Star.Kontaktforloeb.ClientApi.V1.Frist;
 using Star.VisiteringOgStatus.ClientApi.V1.Aktivitetstillaeg;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
-using static Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling.FeriedagpengeV1Facade;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {

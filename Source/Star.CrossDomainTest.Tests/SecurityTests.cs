@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-
-namespace Star.CrossDomainTest.Tests;
+﻿namespace Star.CrossDomainTest.Tests;
 
 public class SecurityTests
 {

@@ -1,7 +1,4 @@
-﻿using FluentAssertions;
-using Star.CrossDomainTest.Infrastructure;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-using Star.EksternKommunikation.ClientApi.Shared;
+﻿using Star.EksternKommunikation.ClientApi.Shared;
 using Star.EksternKommunikation.ClientApi.V1.Abonnement;
 using Star.EksternKommunikation.ClientApi.V1.Beskedtype;
 using Star.VisiteringOgStatus.ClientApi.V1.Underretning;

@@ -2,8 +2,8 @@
 
 /// <param name="AppCredential">Credentials for running the application</param>
 /// <param name="DeployCredentials">Elevated permissions for setting up/migrate the database</param>
-/// <param name="BatchjobCredentials">Credentials for executing batchjobs</param>
-public record UsernamePasswordSet(UsernamePassword AppCredential, UsernamePassword? DeployCredentials = null, UsernamePassword? BatchjobCredentials = null)
+/// <param name="BatchJobCredentials">Credentials for executing batchjobs</param>
+public record UsernamePasswordSet(UsernamePassword AppCredential, UsernamePassword? DeployCredentials = null, UsernamePassword? BatchJobCredentials = null)
 {
     public IEnumerable<string> GetAllUserNames()
     {
@@ -11,7 +11,9 @@ public record UsernamePasswordSet(UsernamePassword AppCredential, UsernamePasswo
         {
             AppCredential.UserName,
             DeployCredentials?.UserName,
-            BatchjobCredentials?.UserName
-        }.Where(x => x is not null)!; //it is not mandatory to have all usernames set
+            BatchJobCredentials?.UserName
+        }
+            .Where(x => x is not null) //it is not mandatory to have all usernames set
+            .Where(x=> x != "sa")!; //sa is not considered a user in this context
     }
 }

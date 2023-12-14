@@ -11,7 +11,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyncDisposable
 {
-    public const string InitContainer = "init-container";
+    internal const string InitContainer = "init-container";
     private bool _disposed;
     private IContainer? _initContainer;
     private readonly INetwork _network;
@@ -74,7 +74,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     public IContainerEnvironmentBuilder WithProfileData()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials);
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
         _containerEnvironment.ProfileDataDb = new DatabaseContext(_containerEnvironment.DatabaseServer, "ProfileData", credentialSet);
         _containerEnvironment.BrokerServicesDb = new DatabaseContext(_containerEnvironment.DatabaseServer, "BrokerServices", credentialSet);
         DatabaseFiles databaseFiles1 = new DatabaseFiles($"starplatform.azurecr.io/profiledata-db:{ContainerEnvironment.ImageVersionGithub}", "BrokerServices", "BrokerServices.mdf", "BrokerServices_log.ldf", credentialSet);
@@ -100,7 +100,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region Borgerindsats
     public IContainerEnvironmentBuilder WithBorgerindsatsDb()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+        UsernamePasswordSet credentialSet = new(
+            AppCredential: new("Borgerindsats_User", "Borgerindsats_User123@"),
+            DeployCredentials: new("Borgerindsats_Deploy", "Borgerindsats_Deploy123@"),
+            BatchJobCredentials: null);
 
         const string databaseName = "Borgerindsats";
         _containerEnvironment.Borgerindsats = _containerEnvironment.Borgerindsats with
@@ -170,11 +173,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region Borgerkommunikation
     public IContainerEnvironmentBuilder WithBorgerkommunikationDb()
     {
-        //UsernamePasswordSet credentialSet = new(
-        //    AppCredential: new("Borgerkommunikation_User", "Borgerkommunikation_User123@"),
-        //    DeployCredentials: new("Borgerkommunikation_Deploy", "Borgerkommunikation_Deploy123@"),
-        //    BatchjobCredentials: null);
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+        UsernamePasswordSet credentialSet = new(
+            AppCredential: new("Borgerkommunikation_User", "Borgerkommunikation_User123@"),
+            DeployCredentials: new("Borgerkommunikation_Deploy", "Borgerkommunikation_Deploy123@"),
+            BatchJobCredentials: null);
 
         const string databaseName = "Borgerkommunikation";
         _containerEnvironment.Borgerkommunikation = _containerEnvironment.Borgerkommunikation with
@@ -245,11 +247,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region JobSearch
     public IContainerEnvironmentBuilder WithJobSearchDb()
     {
-        //UsernamePasswordSet credentialSet = new(
-        //    AppCredential: new("JobSearch_user", "JobSearch_user123@"),
-        //    DeployCredentials: new("JobSearch_Deploy", "JobSearch_Deploy123@"),
-        //    BatchjobCredentials: new("Jobsearch_Batch", "Jobsearch_Batch123@")); //This user is likely not used in prod
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+        UsernamePasswordSet credentialSet = new(
+            AppCredential: new("JobSearch_user", "JobSearch_user123@"),
+            DeployCredentials: new("JobSearch_Deploy", "JobSearch_Deploy123@"),
+            BatchJobCredentials: new("Jobsearch_Batch", "Jobsearch_Batch123@")); //This user is likely not used in prod
 
         const string databaseName = "JobSearch";
         _containerEnvironment.JobSearch = _containerEnvironment.JobSearch with
@@ -271,7 +272,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
             .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
             .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{_containerEnvironment.JobSearch.ImageVersion}")
-            //.WithImage($"jobsearch-webapi:latest")
             .WithName(GetName("jobsearch-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -310,7 +310,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/jobsearch-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.JobSearch.ImageVersion}",
-            //ImageName: $"jobsearch-{x.GetValueForDockerImage()}-eventreceiver:latest",
             NameSeedPrefix: "jobsearch",
             ConnectionStringConfigurationName: "ConnectionStrings__JobSearchUserConnectionString",
             DatabaseContext: _containerEnvironment.JobSearch.Database,
@@ -328,7 +327,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .DependsOnExpression(() => _containerEnvironment.JobSearch.Database)
             .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
             .WithImage($"starplatform.azurecr.io/jobsearch-batchjobrunner:{_containerEnvironment.EksterneData.ImageVersion}")
-            //.WithImage($"jobsearch-batchjobrunner:latest")
             .WithName(GetName($"jobsearch-batchjobs-{batchJobName.ToLower()}"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -357,11 +355,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region EksternKommunikation
     public IContainerEnvironmentBuilder WithEksternkommunikationDb()
     {
-        //UsernamePasswordSet credentialSet = new(
-        //    AppCredential: new("Eksternkommunikation_User", "Eksternkommunikation_User123@"),
-        //    DeployCredentials: new("Eksternkommunikation_Deploy", "Eksternkommunikation_Deploy123@"),
-        //    BatchjobCredentials: null);
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+        UsernamePasswordSet credentialSet = new(
+            AppCredential: new("Eksternkommunikation_User", "Eksternkommunikation_User123@"),
+            DeployCredentials: new("Eksternkommunikation_Deploy", "Eksternkommunikation_Deploy123@"),
+            BatchJobCredentials: null);
+
         const string databaseName = "Eksternkommunikation";
 
         _containerEnvironment.EksternKommunikation = _containerEnvironment.EksternKommunikation with
@@ -469,7 +467,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     public IContainerEnvironmentBuilder WithEksterneDataDb()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+        UsernamePasswordSet credentialSet = new(
+            AppCredential: new("EksterneData_User", "EksterneData_User123@"),
+            DeployCredentials: new("EksterneData_Deploy", "EksterneData_Deploy123@"),
+            BatchJobCredentials: null);
 
         const string databaseName = "EksterneData";
         _containerEnvironment.EksterneData = _containerEnvironment.EksterneData with
@@ -492,7 +493,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
             .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
             .WithImage($"starplatform.azurecr.io/eksternedata-webapi:{_containerEnvironment.EksterneData.ImageVersion}")
-            //.WithImage($"eksternedata-webapi:latest") //til test lokalt
             .WithName(GetName("eksternedata-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -556,11 +556,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region Kontaktforloeb
     public IContainerEnvironmentBuilder WithKontaktforloebDb()
     {
-        //UsernamePasswordSet credentialSet = new(
-        //    AppCredential: new("Kontaktforleob_user", "Kontaktforleob_user123@"),
-        //    DeployCredentials: new("Kontaktforloeb_Deploy", "Kontaktforloeb_Deploy123@"),
-        //    BatchjobCredentials:new("Kontaktforloeb_Batch", "Kontaktforloeb_Batch123@"),
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+        UsernamePasswordSet credentialSet = new(
+            AppCredential: new("Kontaktforloeb_user", "Kontaktforloeb_user123@"),
+            DeployCredentials: new("Kontaktforloeb_Deploy", "Kontaktforloeb_Deploy123@"),
+            BatchJobCredentials: new("Kontaktforloeb_Batch", "Kontaktforloeb_Batch123@"));
 
         const string databaseName = "Kontaktforloeb";
         _containerEnvironment.Kontaktforloeb = _containerEnvironment.Kontaktforloeb with
@@ -793,7 +792,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region VirksomhedsIndsats
     public IContainerEnvironmentBuilder WithVirksomhedsIndsatsDb()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+        UsernamePasswordSet credentialSet = new(
+            AppCredential: new("VirksomhedsIndsats_user", "VirksomhedsIndsats_user123@"),
+            DeployCredentials: new("VirksomhedsIndsats_Deploy", "VirksomhedsIndsats_Deploy123@"),
+            BatchJobCredentials: null);
 
         const string databaseName = "VirksomhedsIndsats";
         _containerEnvironment.VirksomhedsIndsats = _containerEnvironment.VirksomhedsIndsats with
@@ -862,11 +864,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region VisiteringOgStatus
     public IContainerEnvironmentBuilder WithVisiteringOgStatusDb()
     {
-        //UsernamePasswordSet credentialSet = new(
-        //    AppCredential: new("VisiteringOgStatus_user", "VisiteringOgStatus_user123@"),
-        //    DeployCredentials: new("VisiteringOgStatusn_Deploy", "VisiteringOgStatus_Deploy123@"),
-        //    BatchjobCredentials: null);
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+        UsernamePasswordSet credentialSet = new(
+            AppCredential: new("VisiteringOgStatus_user", "VisiteringOgStatus_user123@"),
+            DeployCredentials: new("VisiteringOgStatusn_Deploy", "VisiteringOgStatus_Deploy123@"),
+            BatchJobCredentials: null);
+
 
         const string databaseName = "VisiteringOgStatus";
         _containerEnvironment.VisiteringOgStatus = _containerEnvironment.VisiteringOgStatus with
@@ -922,7 +924,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/visiteringogstatus-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.VisiteringOgStatus.ImageVersion}",
-            //ImageName: $"visiteringogstatus-borgerkomm-eventreceiver:latest",
             NameSeedPrefix: "visiteringogstatus",
             ConnectionStringConfigurationName: "ConnectionStrings__VisiteringOgStatusUserConnectionString",
             DatabaseContext: _containerEnvironment.VisiteringOgStatus.Database,
@@ -935,7 +936,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region Ydelsesudstilling
     public IContainerEnvironmentBuilder WithYdelsesudstillingDb()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+        UsernamePasswordSet credentialSet = new(
+            AppCredential: new("Ydelsesudstilling_user", "Ydelsesudstilling_user123@"),
+            DeployCredentials: new("Ydelsesudstilling_Deploy", "Ydelsesudstilling_Deploy123@"),
+            BatchJobCredentials: new("Ydelsesudstilling_Batch", "Ydelsesudstilling_Batch123@"));
 
         const string databaseName = "Ydelsesudstilling";
         _containerEnvironment.Ydelsesudstilling = _containerEnvironment.Ydelsesudstilling with
@@ -1194,7 +1198,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region AuthAccess
     public IContainerEnvironmentBuilder WithAuthAccessDb()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+        UsernamePasswordSet credentialSet = new(
+            AppCredential: new("AuthAccessEngine_user", "AuthAccessEngine_user123@"),
+            DeployCredentials: new("AuthAccessEngine_Deploy", "AuthAccessEngine_Deploy123@"),
+            BatchJobCredentials: null);
+
 
         const string databaseName = "AuthAccessEngineDb";
         _containerEnvironment.AuthAccess = _containerEnvironment.AuthAccess with
@@ -1299,8 +1307,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("UI_URL_BROWSER", $"{GetName("jobnet-ui")}")
             .WithEnvironment("UI_URL_SERVER", $"https://{GetName("jobnet-ui")}:{uiAppPort}")
             .WithEnvironment("CMS__URL", $"{_containerEnvironment.JobnetApp.Cms.WebApp.ToDockerExternalHttpsEndpoint()}")
-            //.WithEnvironment("Weather__URL", "https://api.weatherapi.com/v1/")
-            //.WithEnvironment("Weather__ApiKey", "011613099049402394673156231107")
             .WithPortBinding(apiPort, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -1336,7 +1342,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         _containers.Add(containerCms);
         _containerEnvironment.JobnetApp = _containerEnvironment.JobnetApp with
         {
-            Cms = new CmsEnvironment(containerCms, _containers.OfType<MsSqlContainer>().Single()) //this odd construction is caused by Umbraco which has a different setup than other STAR components
+            Cms = new CmsEnvironment(containerCms, _containerEnvironment.DatabaseServer.Container)
         };
     }
 
@@ -1357,7 +1363,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("apigateway")
-            .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("IdentityServerSettings__DiscoveryUrl", authorityUrl)
             .WithEnvironment("IdentityServerSettings__Authority", authorityUrl)
             .WithEnvironment("IdentityServerSettings__ValidIssuer", authorityUrl)
@@ -1616,7 +1621,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         X509Certificate2Collection certs = new X509Certificate2Collection
         {
-            new X509Certificate2(certificateBytes, certificatePassword, X509KeyStorageFlags.Exportable)
+            new(certificateBytes, certificatePassword, X509KeyStorageFlags.Exportable)
         };
         return certs.Export(X509ContentType.Pkcs12, keyStorePassword)!;
     }
@@ -1719,9 +1724,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
             await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
 
+            string databaseName = GetDatabaseName(sql);
             foreach (string user in item.Credentials.GetAllUserNames())
             {
-                string sql3 = $"EXEC sp_change_users_login 'Auto_Fix', '{user}';";
+                string sql3 = $"""
+                USE {databaseName};
+                GO
+                ALTER USER {user} WITH LOGIN = {user};
+                """;
                 await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql3, MsSqlBuilder.SaCredentials);
             }
         });
@@ -1730,6 +1740,22 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         await _containerEnvironment.DatabaseServer.Container.GetExtendedEventWrapper().StartExtendedEvents();
     }
 
+    private static string GetDatabaseName(string createSql)
+    {
+        string pattern = @"CREATE DATABASE \[?([^\]\s]+)\]?";
+        System.Text.RegularExpressions.Match match = Regex.Match(createSql, pattern);
+
+        if (match.Success)
+        {
+            string dbName = match.Groups[1].Value;
+            return dbName;
+        }
+        else
+        {
+            throw new InvalidOperationException("Cannot extract database name");
+        }
+    }
+    
     private string GetName(string containerName, bool addDomainSuffix)
     {
         return _containerEnvironment.GetEnvironmentCode() + "-" + containerName + (addDomainSuffix ? ".star.localhost" : string.Empty);

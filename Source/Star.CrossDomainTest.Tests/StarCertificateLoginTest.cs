@@ -36,9 +36,6 @@
                 .WithStarLoginCertificateOidc()
                 .WithTaxonomyWebApi();
             //.WithTaxonomyAdmin();
-
         }
-
-
     }
 }

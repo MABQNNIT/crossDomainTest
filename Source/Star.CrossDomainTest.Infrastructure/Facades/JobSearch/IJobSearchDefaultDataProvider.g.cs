@@ -88,5 +88,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
         CvWorkflowV2Facade.UpdateCvStatusRequestDtoWrapper GetDefaultDataForUpdateCvStatusInCvWorkflowV2Facade();
         JoboenskeV1Facade.JoboenskerDtoWrapper GetDefaultDataForCreateJoboenskerInJoboenskeV1Facade();
         JoboenskeV2Facade.JoboenskerDtoWrapper GetDefaultDataForCreateJoboenskerInJoboenskeV2Facade();
+        JoboenskeV2Facade.JoboenskeUpdateDtoWrapper GetDefaultDataForUpdateJoboenskeInJoboenskeV2Facade();
     }
 }

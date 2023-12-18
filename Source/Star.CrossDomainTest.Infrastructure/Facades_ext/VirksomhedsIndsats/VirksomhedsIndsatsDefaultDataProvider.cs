@@ -2,12 +2,12 @@
 {
     internal class VirksomhedsIndsatsDefaultDataProvider : IVirksomhedsIndsatsDefaultDataProvider
     {
-        public JobAdApprovalV1Facade.CloseJobPostingRequestDtoWrapper GetDefaultDataForCloseJobPostingInJobAdApprovalV1Facade()
+        public ForbudtOrdV1Facade.UpdateForbudtOrdRequestDtoWrapper GetDefaultDataForUpdateForbudtOrdInForbudtOrdV1Facade()
         {
             throw new NotImplementedException();
         }
 
-        public CompanyV2Facade.UnlockCompanyRequestDtoWrapper GetDefaultDataForUnlockCompanyInCompanyV2Facade()
+        public JobAdApprovalV1Facade.CloseJobPostingRequestDtoWrapper GetDefaultDataForCloseJobPostingInJobAdApprovalV1Facade()
         {
             throw new NotImplementedException();
         }
@@ -32,6 +32,11 @@
             throw new NotImplementedException();
         }
 
+        public JobannonceBatchV1Facade.CreateAktivtBatchjobRequestDtoWrapper GetDefaultDataForCreateAktivtBatchjobInJobannonceBatchV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public JobordreV1Facade.CreateJobordreRequestDtoWrapper GetDefaultDataForCreateJobordreInJobordreV1Facade()
         {
             throw new NotImplementedException();
@@ -43,11 +48,6 @@
         }
 
         public CompanyProductionUnitV1Facade.CreateProductionUnitRequestDtoWrapper GetDefaultDataForCreateProductionUnitInCompanyProductionUnitV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public JobAdBatchV1Facade.DeleteQueuedAnkiroEventsForJobAdRequestDtoWrapper GetDefaultDataForDeleteQueuedAnkiroEventsForJobAdInJobAdBatchV1Facade()
         {
             throw new NotImplementedException();
         }
@@ -117,16 +117,6 @@
             throw new NotImplementedException();
         }
 
-        public CompanyV2Facade.LockCompanyRequestDtoWrapper GetDefaultDataForLockCompanyInCompanyV2Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public CompanyV2Facade.SetCompanyLogoRequestDtoWrapper GetDefaultDataForSetCompanyLogoInCompanyV2Facade()
-        {
-            throw new NotImplementedException();
-        }
-
         public CompanyContactV1Facade.UpdateContactRequestDtoWrapper GetDefaultDataForUpdateContactInCompanyContactV1Facade()
         {
             throw new NotImplementedException();
@@ -182,7 +172,47 @@
             throw new NotImplementedException();
         }
 
+        public KontaktpersonV1Facade.CreateKontaktpersonRequestDtoWrapper GetDefaultDataForCreateKontaktpersonInKontaktpersonV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public KontaktpersonV1Facade.UpdateKontaktpersonRequestDtoWrapper GetDefaultDataForUpdateKontaktpersonInKontaktpersonV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public ProduktionsenhedV1Facade.SetLogoRequestDtoWrapper GetDefaultDataForSetLogoInProduktionsenhedV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public VirksomhedV1Facade.SetLogoRequestDtoWrapper GetDefaultDataForSetLogoInVirksomhedV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public VirksomhedV1Facade.SetLaasRequestDtoWrapper GetDefaultDataForSetLaasInVirksomhedV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public CompanyProductionUnitV1Facade.UpdateProductionUnitRequestDtoWrapper GetDefaultDataForUpdateProductionUnitInCompanyProductionUnitV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public EmailskabelonV1Facade.CreateEmailskabelonRequestDtoWrapper GetDefaultDataForCreateEmailskabelonInEmailskabelonV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public EmailskabelonV1Facade.UpdateEmailskabelonRequestDtoWrapper GetDefaultDataForUpdateEmailskabelonInEmailskabelonV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public ForbudtOrdV1Facade.CreateForbudtOrdRequestDtoWrapper GetDefaultDataForCreateForbudtOrdInForbudtOrdV1Facade()
         {
             throw new NotImplementedException();
         }

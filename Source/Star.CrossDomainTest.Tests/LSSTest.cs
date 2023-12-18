@@ -24,7 +24,7 @@ public class LssTest
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense(x => x.DriverLicenseType = DriverLicenseTypeCodeList.AM));
+            await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense(y => y.DriverLicenseType = DriverLicenseTypeCodeList.AM));
 
             LssTestContext context = await executor.CreateLssContext();
             FrontPage frontPage = await context.GotoFrontPage();

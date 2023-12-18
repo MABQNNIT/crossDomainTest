@@ -96,5 +96,10 @@
         {
             throw new NotImplementedException();
         }
+
+        public TilkendegivelseV1Facade.CreateTilkendegivelseRequestDtoWrapper GetDefaultDataForCreateTilkendegivelseInTilkendegivelseV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

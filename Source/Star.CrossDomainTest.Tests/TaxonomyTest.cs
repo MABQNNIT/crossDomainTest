@@ -26,7 +26,11 @@ public partial class TaxonomyTest
         {
             await CreateIdentity(executor.Environment);
             var context = await executor.CreateTaxonomyAdminContext();
-            await context.GotoFrontPage();
+            var frontPage = await context.GotoFrontPage();
+            
+            var loginPage = await frontPage.GotoLogin();
+
+            loginPage.Should().NotBeNull();
         }
     }
 

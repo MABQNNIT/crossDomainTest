@@ -12,6 +12,8 @@ internal static class Extensions
     internal static byte[] GetJobCenterCertificate() => GetResource("MOD-TvaergaaendeTest-Jobcenter.pfx");
     internal static byte[] GetStarCertificate() => GetResource("MOD-TvaergaaendeTest-STAR.pfx");
     internal static byte[] GetLssClientCertificate() => GetResource("Landsupport - Tx og PP.pfx");
+    internal static byte[] GetRedisConfiguration() => GetResource("redis.conf");
+    internal static byte[] GetRedisStartupbash() => GetResource("start_redis.sh");
 
     private static byte[] GetResource(string name)
     {

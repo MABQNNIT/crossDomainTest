@@ -59,4 +59,6 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithEksterneDataEventPublisher();
     IContainerEnvironmentBuilder WithJobnet();
     Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup);
+    IContainerEnvironmentBuilder WithRedis();
+
 }

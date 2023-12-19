@@ -700,7 +700,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
             .WithEnvironment("TaxonomyAdminBffOptions__SessionLifetime", "60")
             .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{_containerEnvironment.ApiGateway.WebApi!.ToDockerHttpsEndpoint()}")
-            .WithEnvironment("TaxonomyAdminBffOptions__RedisHosts", "redis-1:6379,redis-2:6379,redis-3:6379")
+            .WithEnvironment("TaxonomyAdminBffOptions__RedisHosts", $"{GetName("redis")}:6379")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisPassword", "bffpassword")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisUserName", "taxonomyadminbff")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisPrefix", "taxonomyadminbff")
@@ -723,15 +723,15 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithName(GetName("taxonomyadmin"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .WithEnvironment("NODE_EXTRA_CA_CERTS", "/etc/ssl/certs/local-ca.crt")
-            .WithEnvironment("NEXT_PUBLIC_API_URL", $"https://star.localhost:{appPort}/bff")
-            .WithEnvironment("NEXT_PUBLIC_LOGIN_URL", $"https://star.localhost:{appPort}/bff/duendebff/login")
+            .WithEnvironment("NODE_ENV", "production")
+            .WithEnvironment("PUBLIC_API_URL", $"https://star.localhost:{appPort}/bff")
+            .WithEnvironment("PUBLIC_LOGIN_URL", $"https://star.localhost:{appPort}/bff/duendebff/login")
             .WithEnvironment("BFF_URL", $"{_containerEnvironment.TaxonomyAdmin.BackendForFrontend.ToDockerHttpsEndpoint()}")
             .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
-            .WithEnvironment("HTTPS_PFX_PASSPHRASE", Constants.LocalPfxPassword)
             .WithEnvironment("WATCHPACK_POLLING", "true")
-            .WithPortBinding(appPort, 443)
+            .WithPortBinding(appPort, 3000)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
+            .WithResourceMapping(GetJobnetUiSecrets(), "/usr/node/config/secrets.json")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
 
@@ -1341,6 +1341,29 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     }
 
     #endregion
+
+    public IContainerEnvironmentBuilder WithRedis()
+    {
+        int redisPort = PortManager.Instance.GetIncrementedRedisPort();
+
+        var container = new WebApiBuilder()
+            .WithName(GetName("redis"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .WithImage("starplatform.azurecr.io/redis:7.2.2-alpine3.18")
+            .WithPortBinding(redisPort, 6379)
+            .WithWaitStrategy(Wait.ForUnixContainer())
+            .WithResourceMapping(GetRedisStartupbash(), "/start_redis.sh")
+            .WithResourceMapping(GetRedisConfiguration(), "/usr/local/etc/redis/redis.conf")
+            .Build();
+
+        _containers.Add(container);
+        _containerEnvironment.Redis = _containerEnvironment.Redis with
+        {
+            Redis = container
+        };
+        return this;
+    }
 
     public IContainerEnvironmentBuilder WithApiGateway()
     {

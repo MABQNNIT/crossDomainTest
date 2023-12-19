@@ -1,22 +1,22 @@
 ﻿using Microsoft.Playwright;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin.PageObjects;
 
 public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
 {
     //private readonly ILocator _searchCprInput;
-    //private readonly ILocator _searchButton;
+    private readonly ILocator _loginButton;
 
     public FrontPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        //_searchCprInput = Arguments.Page.GetByRole(AriaRole.Textbox);
-        //_searchButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Submit" });
+        _loginButton = Arguments.Page.GetByRole(AriaRole.Link, new PageGetByRoleOptions{Name = "Log ind" });
     }
 
-    //public async Task<StatusPage> SearchPerson(string? cpr = null)
-    //{
-    //    await _searchCprInput.FillAsync(cpr ?? Arguments.TestExecutor.TestPerson.CivilRegistrationIdentifier);
-    //    await _searchButton.ClickAsync();
-    //    return new StatusPage(Arguments);
-    //}
+    public async Task<LoginPage> GotoLogin(string? cpr = null)
+    {
+        var buttons = Arguments.Page.GetByRole(AriaRole.Navigation);
+        await _loginButton.ClickAsync();
+        return new LoginPage(Arguments);
+    }
 }

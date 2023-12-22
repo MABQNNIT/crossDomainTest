@@ -42,7 +42,7 @@ public class EcsLabels
     public string Authority { get; set; }
 
     [JsonPropertyName("correlation.id")]
-    public string CorrelationId { get; set; }
+    public string? CorrelationId { get; set; }
 
     [JsonPropertyName("x-requestId")]
     public string? IdempotentHeader { get; set; }

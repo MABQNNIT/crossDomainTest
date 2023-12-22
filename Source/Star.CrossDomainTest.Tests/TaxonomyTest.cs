@@ -1,5 +1,8 @@
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.DependencyInjection;
 using Star.AuthAccessEngine.CodeLists;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
+using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 using OrganisationTypeCodeList = Star.Foundation.Framework.CodeListEnums.OrganisationTypeCodeList;
@@ -232,6 +235,61 @@ public partial class TaxonomyTest
         responseLog?.Http.RequestId.Should().Be(requestLog?.Http.RequestId);
         responseLog?.Labels.CorrelationId.Should().Be(requestLog?.Labels.CorrelationId);
     }
+
+    [Test]
+    public async Task Taxonomy_should_log_WebsUserAccess()
+    {
+        var environmentBuilder = CreateTaxonomyEnvironment();
+
+        var builder = TestPersonBuilder.NoTestPerson();
+
+        await using var executor = await TestExecutor.Create(builder, environmentBuilder);
+        var subjectSerialNumber =
+            TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
+        await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
+
+        _ = await executor.InTaxonomy()
+            .AsStar(StarApplication.Taxonomy)
+            .Call(x => x.EscoStar.V2.GetOccupations());
+
+        var correlationIdCollector = executor.ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
+        Console.WriteLine(correlationIdCollector.GetLatestCorrelationId());
+
+        var taxonomyLogs = await GetLogsEcsLogEntries(executor.Environment.Taxonomy.WebApi!);
+        taxonomyLogs.Should().NotBeNull();
+        PrintCorrelationId(taxonomyLogs, "taxonomyLogs:");
+
+        var apiGwLogs = await GetLogsEcsLogEntries(executor.Environment.ApiGateway.WebApi!);
+        apiGwLogs.Should().NotBeNull();
+        PrintCorrelationId(apiGwLogs, "apiGwLogs:");
+
+
+        var idsLogs = await GetLogsEcsLogEntries(executor.Environment.IdentityServer.WebApi!);
+        idsLogs.Should().NotBeNull();
+        PrintCorrelationId(idsLogs, "idsLogs:");
+
+
+        var authAccessLogs = await GetLogsEcsLogEntries(executor.Environment.AuthAccess.WebApi!);
+        authAccessLogs.Should().NotBeNull();
+        PrintCorrelationId(authAccessLogs, "authAccessLogs:");
+    }
+
+    private static void PrintCorrelationId(List<EcsLogEntry> logs, string name)
+    {
+        Console.WriteLine(name);
+        logs.Where(l => l.Labels.CorrelationId != null).DistinctBy(l => l.Labels.CorrelationId).ToList().ForEach(l => Console.WriteLine(l.Labels.CorrelationId));
+        Console.WriteLine("------------------");
+        Console.WriteLine();
+    }
+
+    private static async Task<List<EcsLogEntry>> GetLogsEcsLogEntries(WebApiContainer webApiContainer, params LogLevel[] logLevels)
+    {
+        if (logLevels.Length == 0)
+            logLevels = new[] { LogLevel.Information };
+
+        return (await webApiContainer.LogFileReader.ReadLogLines<EcsLogEntry>(logLevels)).ToList();
+    }
+
 
     [Test]
     public async Task Taxonomy_ApiGateway_Idempotent_header_should_be_forwarded()

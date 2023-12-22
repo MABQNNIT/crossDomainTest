@@ -302,6 +302,7 @@ public partial class TaxonomyTest
             .WithIdentityServerDb()
             .WithAuthAccessDb()
             .WithRabbitMq()
+            .WithRedis()
             .WithIdentityServerDbSeeder()
             .WithIdentityServer()
             .WithAuthAccess()

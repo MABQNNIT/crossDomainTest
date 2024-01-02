@@ -1637,9 +1637,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     private static byte[] BuildKeyStore(byte[] certificateBytes, string certificatePassword, string keyStorePassword)
     {
+        string? password = null;
         X509Certificate2Collection certs = new X509Certificate2Collection
         {
-            new X509Certificate2(certificateBytes, certificatePassword, X509KeyStorageFlags.Exportable)
+            new X509Certificate2(certificateBytes, password, X509KeyStorageFlags.Exportable)
         };
         return certs.Export(X509ContentType.Pkcs12, keyStorePassword)!;
     }

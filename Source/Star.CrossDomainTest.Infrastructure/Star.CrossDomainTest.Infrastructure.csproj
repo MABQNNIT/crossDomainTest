@@ -5,6 +5,7 @@
 	</PropertyGroup>
 	<ItemGroup>
 		<None Remove="redis.conf" />
+		<None Remove="Resources\wildcard.star.localhost_20260916.pfx" />
 		<None Remove="start_redis.sh" />
 	</ItemGroup>
 	<ItemGroup>
@@ -20,6 +21,7 @@
 		<EmbeddedResource Include="Resources\start_redis.sh">
 			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
 		</EmbeddedResource>
+		<EmbeddedResource Include="Resources\wildcard.star.localhost_20260916.pfx" />
 	</ItemGroup>
 	<ItemGroup>
 		<PackageReference Include="Microsoft.Playwright.NUnit" Version="1.39.0" />

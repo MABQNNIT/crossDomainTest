@@ -7,7 +7,7 @@ internal static class Extensions
     private const string BaseResourcePath = "Star.CrossDomainTest.Infrastructure.Resources.";
 
     internal static byte[] GetJobnetUiSecrets() => GetResource("jobnet-ui-secrets.json");
-    internal static byte[] GetLocalCertificate() => GetResource("local.pfx");
+    internal static byte[] GetLocalCertificate() => GetResource("wildcard.star.localhost_20260916.pfx");
     internal static byte[] GetAKasseCertificate() => GetResource("MOD-TvaergaaendeTest-AKasse.pfx");
     internal static byte[] GetJobCenterCertificate() => GetResource("MOD-TvaergaaendeTest-Jobcenter.pfx");
     internal static byte[] GetStarCertificate() => GetResource("MOD-TvaergaaendeTest-STAR.pfx");

@@ -8,7 +8,7 @@ public class Constants
     //NOTE: Below password in source code is considered OK as certificates are completely useless outside tværgående test harness
     public const string
         LocalPfxPath = "/https/local.pfx",
-        LocalPfxPassword = "1234";
+        LocalPfxPassword = null;//"1234";
 
     //password in source code is by exception accepted as the pw is only used for this cert.
     public static readonly CertificateInfo StarClientCert = new("UI:DK-O:G:ddbb1cba-ebca-4eea-ac6e-cb5942c1fbeb", "kwjitf8880VHSE");

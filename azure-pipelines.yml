@@ -1,6 +1,5 @@
 ---
-pool:
-  vmImage: ubuntu-latest
+pool: SIT Pipelines
 trigger:
   branches:
     include:

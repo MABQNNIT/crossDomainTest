@@ -6,11 +6,7 @@ trigger:
      - '*'
   tags:
     include:
-    - '*'
-
-environment: 
-  name: Sit Pipelines
-  resourceType: VirtualMachine 
+    - '*' 
 
 schedules:
 - cron: "0 8,12 * * 1-5" # 8,12 => run at 10AM and 14PM DK time (dependent on summer time)
@@ -37,6 +33,9 @@ stages:
 - stage: BuildAndTest
   displayName: Build, Test and Create Artifact
   jobs:
+  - environment: 
+      name: Sit Pipelines
+      resourceType: VirtualMachine
   - template: Jobs/Dotnet/BuildAndTest.yml@Templates
     parameters:
       Project: crossDomainTest

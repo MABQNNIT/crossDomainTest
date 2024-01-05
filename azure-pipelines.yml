@@ -8,6 +8,10 @@ trigger:
     include:
     - '*'
 
+environment: 
+  name: Sit Pipelines
+  resourceType: VirtualMachine 
+
 schedules:
 - cron: "0 8,12 * * 1-5" # 8,12 => run at 10AM and 14PM DK time (dependent on summer time)
   displayName: Auto scheduled build

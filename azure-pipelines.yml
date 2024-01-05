@@ -1,5 +1,4 @@
 ---
-pool: SIT Pipelines
 trigger:
   branches:
     include:

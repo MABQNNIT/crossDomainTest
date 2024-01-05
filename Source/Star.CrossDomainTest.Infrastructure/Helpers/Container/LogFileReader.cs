@@ -16,6 +16,10 @@ internal class LogFileReader : ILogFileReader
     public async Task<string> ReadLogRaw()
     {
         var logPath = _configurationVariables["LOG_FILE_PATH"];
+        var logFileName = _configurationVariables["LOG_FILE_NAME"];
+        
+        logPath += logFileName;
+
         if (logPath is null) throw new InvalidOperationException("LOG_FILE_PATH environment variable is not set");
 
         var fileNameWithoutExtension = Path.GetFileNameWithoutExtension(logPath);
@@ -26,11 +30,13 @@ internal class LogFileReader : ILogFileReader
     
     public async Task<IEnumerable<string>> ReadLogLines(params LogLevel[] levels)
     {
-        string? logPath = _configurationVariables["LOG_FILE_PATH"];
-        if (logPath is null)
-        {
-            throw new InvalidOperationException("LOG_FILE_PATH environment variable is not set");
-        }
+        var logPath = _configurationVariables["LOG_FILE_PATH"];
+        var logFileName = _configurationVariables["LOG_FILE_NAME"];
+
+        logPath += logFileName;
+
+        if (logPath is null) throw new InvalidOperationException("LOG_FILE_PATH environment variable is not set");
+
         string fileNameWithoutExtension = Path.GetFileNameWithoutExtension(logPath);
         string formattedDate = DateTime.Now.ToString("yyyyMMdd");
         var fileBytes = await _container.ReadFileAsync($"/app/starlogs/{fileNameWithoutExtension}{formattedDate}.log");

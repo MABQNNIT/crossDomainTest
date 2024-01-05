@@ -1,6 +1,5 @@
 # https://aka.ms/yaml
 
-pool: SIT Pipelines
 trigger:
   branches:
    include:

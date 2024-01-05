@@ -11,7 +11,6 @@
 	<ItemGroup>
 		<EmbeddedResource Include="Resources\jobnet-ui-secrets.json" />
 		<EmbeddedResource Include="Resources\Landsupport - Tx og PP.pfx" />
-		<EmbeddedResource Include="Resources\local.pfx" />
 		<EmbeddedResource Include="Resources\MOD-TvaergaaendeTest-AKasse.pfx" />
 		<EmbeddedResource Include="Resources\MOD-TvaergaaendeTest-Jobcenter.pfx" />
 		<EmbeddedResource Include="Resources\MOD-TvaergaaendeTest-STAR.pfx" />

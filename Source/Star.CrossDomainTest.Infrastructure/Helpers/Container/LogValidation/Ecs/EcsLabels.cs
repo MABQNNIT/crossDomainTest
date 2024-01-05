@@ -1,3 +1,4 @@
+using Star.Foundation.WebApiCore.Helpers;
 using System.Text.Json.Serialization;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;
@@ -41,9 +42,9 @@ public class EcsLabels
 
     public string Authority { get; set; }
 
-    [JsonPropertyName("correlation.id")]
+    [JsonPropertyName(CommonHttpHeaders.CorrelationIdHeader)]
     public string? CorrelationId { get; set; }
-
+    
     [JsonPropertyName("x-requestId")]
     public string? IdempotentHeader { get; set; }
 

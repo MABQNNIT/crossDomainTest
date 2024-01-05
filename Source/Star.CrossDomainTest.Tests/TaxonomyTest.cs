@@ -1,10 +1,12 @@
 using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.DependencyInjection;
 using Star.AuthAccessEngine.CodeLists;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
+using System.IO;
 using OrganisationTypeCodeList = Star.Foundation.Framework.CodeListEnums.OrganisationTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests;
@@ -274,23 +276,67 @@ public partial class TaxonomyTest
         PrintCorrelationId(authAccessLogs, "authAccessLogs:");
     }
 
-    private static void PrintCorrelationId(List<EcsLogEntry> logs, string name)
+    [Test]
+    public async Task Taxonomy_flow_should_have_same_CorrelationId_all_the_way()
     {
-        Console.WriteLine(name);
-        logs.Where(l => l.Labels.CorrelationId != null).DistinctBy(l => l.Labels.CorrelationId).ToList().ForEach(l => Console.WriteLine(l.Labels.CorrelationId));
-        Console.WriteLine("------------------");
-        Console.WriteLine();
+        var environmentBuilder = CreateTaxonomyEnvironment();
+
+        var builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            await CreateIdentity(executor.Environment);
+
+            _ = await executor.InTaxonomy()
+                .AsStar(StarApplication.Taxonomy)
+                .Call(x => x.EscoStar.V2.GetOccupations());
+
+            var correlationIdCollector = (ICorrelationIdCollector) executor.ServiceProvider.GetService(typeof(ICorrelationIdCollector))!;
+            var latestCorrelationId = correlationIdCollector.GetLatestCorrelationId().ToString();
+            
+            Console.WriteLine($"GetLatestCorrelationId: {latestCorrelationId}");
+
+            WriteLog(executor, executor.Environment.ApiGateway);
+            WriteLog(executor, executor.Environment.Taxonomy);
+            WriteLog(executor, executor.Environment.IdentityServer);
+            WriteLog(executor, executor.Environment.AuthAccess);
+
+            // ApiGateway
+            var apiGatewayLogs = (await executor.Environment.ApiGateway.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>())
+                .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
+                .ToList();
+
+            apiGatewayLogs.Should().NotBeNullOrEmpty();
+
+
+            // Taxonomy
+            var taxonomyLogs = (await executor.Environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
+                .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
+                .ToList();
+
+            taxonomyLogs.Should().NotBeNullOrEmpty();
+
+            // IdentityServer
+            var identityServiceLogs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
+                .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
+                .ToList();
+
+            identityServiceLogs.Should().NotBeNullOrEmpty();
+
+            // AuthAccessEngine
+            var authAccessLogs = (await executor.Environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
+                .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
+                .ToList();
+
+            authAccessLogs.Should().NotBeNullOrEmpty();
+
+            DisplayCorrelationIdsInLogs(apiGatewayLogs, "ApiGateway");
+            DisplayCorrelationIdsInLogs(taxonomyLogs, "Taxonomy");
+            DisplayCorrelationIdsInLogs(identityServiceLogs, "IdentityService");
+            DisplayCorrelationIdsInLogs(authAccessLogs, "AuthAccess");
+        }
     }
-
-    private static async Task<List<EcsLogEntry>> GetLogsEcsLogEntries(WebApiContainer webApiContainer, params LogLevel[] logLevels)
-    {
-        if (logLevels.Length == 0)
-            logLevels = new[] { LogLevel.Information };
-
-        return (await webApiContainer.LogFileReader.ReadLogLines<EcsLogEntry>(logLevels)).ToList();
-    }
-
-
+   
     [Test]
     public async Task Taxonomy_ApiGateway_Idempotent_header_should_be_forwarded()
     {
@@ -422,4 +468,50 @@ public partial class TaxonomyTest
     {
         return JsonSerializer.Serialize(infoLogs, new JsonSerializerOptions { WriteIndented = true });
     }
+
+    private static void DisplayCorrelationIdsInLogs(List<EcsLogEntry> logs, string name)
+    {
+        var correlationIds = logs
+            .DistinctBy(l => l.Labels.CorrelationId)
+            .Select(l => l.Labels.CorrelationId);
+
+        Console.WriteLine($"XCorrelationIds in ({name}): {string.Join(Environment.NewLine, correlationIds)}{Environment.NewLine}--------");
+    }
+
+    private static async Task WriteLog(TestExecutor executor, IWebApi webApi)
+    {
+        var environmentCode = executor.Environment.GetEnvironmentCode();
+        var logLines = await webApi.WebApi!.LogFileReader.ReadLogRaw();
+        var logText = string.Join(',', logLines);
+        var filename = $"{webApi.WebApi.Name}.log";
+        var dir = Path.Join(Path.GetTempPath(), "CorrelationIdTests");
+        Directory.CreateDirectory(dir);
+
+        var filePath = Path.Join(dir, filename);
+
+        await using var writer = File.CreateText(filePath);
+        await writer.WriteAsync("{\"logs\": [");
+        await writer.WriteAsync(logText);
+        await writer.WriteAsync("]}");
+
+        Console.WriteLine(filePath);
+    }
+
+    private static void PrintCorrelationId(List<EcsLogEntry> logs, string name)
+    {
+        Console.WriteLine(name);
+        logs.Where(l => l.Labels.CorrelationId != null).DistinctBy(l => l.Labels.CorrelationId).ToList().ForEach(l => Console.WriteLine(l.Labels.CorrelationId));
+        Console.WriteLine("------------------");
+        Console.WriteLine();
+    }
+
+    private static async Task<List<EcsLogEntry>> GetLogsEcsLogEntries(WebApiContainer webApiContainer, params LogLevel[] logLevels)
+    {
+        if (logLevels.Length == 0)
+            logLevels = new[] { LogLevel.Information };
+
+        return (await webApiContainer.LogFileReader.ReadLogLines<EcsLogEntry>(logLevels)).ToList();
+    }
+
+
 }

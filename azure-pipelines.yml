@@ -33,10 +33,6 @@ stages:
 - stage: BuildAndTest
   displayName: Build, Test and Create Artifact
   jobs:
-  - deployment: 
-    environment: 
-        name: SIT Pipelines
-        resourceType: VirtualMachine 
   - template: Jobs/Dotnet/BuildAndTest.yml@Templates
     parameters:
       Project: crossDomainTest

@@ -24,6 +24,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private const bool DoCleanUp = true;
     private readonly ContainerEnvironment _containerEnvironment = new();
     private const string Secret = "FIG58wIi2zq2VD93";
+    private readonly IList<StarApplication> _applications = new List<StarApplication>();
+    private readonly HashSet<string> _builtDependencies = new HashSet<string>();
+    private readonly List<Action<IEnumerable<StarApplication>>> _eventReceiverActions = new List<Action<IEnumerable<StarApplication>>>();
 
     internal ContainerEnvironmentBuilder()
     {
@@ -70,6 +73,111 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         await _sslTrustStore.DisposeAsync();
 
         _disposed = true;
+    }
+
+    public IContainerEnvironmentBuilder WithJobSearch()
+    {
+        _applications.Add(StarApplication.JobSearch);
+        WithJobSearchDb();
+        WithJobSearchWebApi();
+        WithEventReceiver(StarApplication.JobSearch, WithJobSearchEventReceiver);
+        WithJobSearchBatchJobRunner();
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilder WithBorgerindsats()
+    {
+        _applications.Add(StarApplication.Borgerindsats);
+        WithBorgerindsatsDb();
+        WithBorgerindsatsWebApi();
+        WithEventReceiver(StarApplication.Borgerindsats, WithBorgerindsatsEventReceiver);
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilder WithEksternKommunikation()
+    {
+        _applications.Add(StarApplication.EksternKommunikation);
+        WithEksternKommunikationDb();
+        WithEksternKommunikationWebApi();
+        WithEventReceiver(StarApplication.EksternKommunikation, WithEksternKommunikationEventReceiver);
+        WithEksternkommunikationFromFoundationEventReceiver();
+        WithEksternkommunikationQueuedMessageDispatchService();
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilder WithBorgerkommunikation()
+    {
+        _applications.Add(StarApplication.Borgerkommunikation);
+        WithBorgerkommunikationDb();
+        WithBorgerkommunikationWebApi();
+        WithEventReceiver(StarApplication.Borgerkommunikation, WithBorgerkommunikationEventReceiver);
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilder WithVisiteringOgStatus()
+    {
+        _applications.Add(StarApplication.VisiteringOgStatus);
+        WithVisiteringOgStatusDb();
+        WithVisiteringOgStatusWebApi();
+
+        WithEventReceiver(StarApplication.VisiteringOgStatus, WithVisiteringOgStatusEventReceiver);
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilder WithYdelsesudstilling()
+    {
+        _applications.Add(StarApplication.Ydelsesudstilling);
+        WithYdelsesudstillingDb();
+        WithYdelsesudstillingWebApi();
+
+        WithEventReceiver(StarApplication.Ydelsesudstilling, WithYdelsesudstillingEventReceiver);
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilder WithKontaktforloeb()
+    {
+        _applications.Add(StarApplication.Kontaktforloeb);
+        WithKontaktforloebDb();
+        WithKontaktforloebWebApi();
+        WithEventReceiver(StarApplication.Kontaktforloeb, WithKontaktforloebEventReceiver);
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilder WithMatch()
+    {
+        _applications.Add(StarApplication.Match);
+        WithMatchDb();
+        WithMatchWebApi();
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilder WithVirksomhedsindsats()
+    {
+        _applications.Add(StarApplication.Virksomhedsindsats);
+        WithVirksomhedsIndsatsDb();
+        WithVirksomhedsIndsatsWebApi();
+        WithEventReceiver(StarApplication.Virksomhedsindsats, WithVirksomhedsIndsatsEventReceiver);
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilder WithEksterneData()
+    {
+        _applications.Add(StarApplication.EksterneData);
+        WithEksterneDataDb();
+        WithStagingDwh();
+        WithEksterneDataWebApi();
+        WithEksterneDataEventPublisher();
+
+        return this;
     }
 
     public IContainerEnvironmentBuilder WithProfileData()
@@ -120,9 +228,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => _containerEnvironment.Borgerindsats.Database)
-            .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
-            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
+            .WithDependency(WithRabbitMq, _builtDependencies)
+            .WithDependency(WithProfileData, _builtDependencies)
             .WithImage($"starplatform.azurecr.io/borgerindsats-webapi:{_containerEnvironment.Borgerindsats.ImageVersion}")
             .WithName(GetName("borgerindsats-webapi"))
             .WithCleanUp(DoCleanUp)
@@ -150,12 +257,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
             { StarApplication.Borgerkommunikation, (cont) => _containerEnvironment.Borgerindsats = _containerEnvironment.Borgerindsats with { EventReceiverBorgerkomm = cont } },
-            { StarApplication.EksterneData, (cont) => _containerEnvironment.Borgerindsats = _containerEnvironment.Borgerindsats with { EventReceiverEksterneData = cont } },
             { StarApplication.Kontaktforloeb, (cont) => _containerEnvironment.Borgerindsats = _containerEnvironment.Borgerindsats with { EventReceiverKontaktforloeb = cont } },
             { StarApplication.VisiteringOgStatus, (cont) => _containerEnvironment.Borgerindsats = _containerEnvironment.Borgerindsats with { EventReceiverVisiteringOgStatus = cont } },
         };
 
-        var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
+        var args = Concat(publisherApplication, publisherApplications).Where(map.ContainsKey).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/borgerindsats-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.Borgerindsats.ImageVersion}",
             NameSeedPrefix: "borgerindsats",
@@ -192,10 +298,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
+            .WithDependency(WithRabbitMq, _builtDependencies)
+            .WithDependency(WithProfileData, _builtDependencies)
             .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => _containerEnvironment.Borgerkommunikation.Database)
-            .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
-            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
             .WithImage($"starplatform.azurecr.io/borgerkommunikation-webapi:{_containerEnvironment.Borgerkommunikation.ImageVersion}")
             //.WithImage($"borgerkommunikation-webapi:latest") //til test lokalt
             .WithName(GetName("borgerkommunikation-webapi"))
@@ -229,7 +334,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             { StarApplication.Borgerindsats, (cont) => _containerEnvironment.Borgerkommunikation = _containerEnvironment.Borgerkommunikation with { EventReceiverBorgerindsats = cont } },
         };
 
-        var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
+        var args = Concat(publisherApplication, publisherApplications).Where(map.ContainsKey).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/borgerkomm-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.Borgerkommunikation.ImageVersion}",
             //ImageName: $"borgerkomm-{x.GetValueForDockerImage()}-eventreceiver:latest",
@@ -266,10 +371,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
+            .WithDependency(WithRabbitMq, _builtDependencies)
+            .WithDependency(WithProfileData, _builtDependencies)
             .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => _containerEnvironment.JobSearch.Database)
-            .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
-            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
             .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{_containerEnvironment.JobSearch.ImageVersion}")
             //.WithImage($"jobsearch-webapi:latest")
             .WithName(GetName("jobsearch-webapi"))
@@ -296,6 +400,21 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
+    private IContainerEnvironmentBuilder WithEventReceiver(StarApplication subscriberApplication, Func<StarApplication, StarApplication[], IContainerEnvironmentBuilder> getEventReciever)
+    {
+        _eventReceiverActions.Add(x =>
+        {
+            List<StarApplication> applications = x.Where(y => y != subscriberApplication).ToList();
+            if (applications.Any())
+            {
+                getEventReciever.Invoke(x.First(), x.Skip(1).ToArray());
+            }
+        });
+
+        return this;
+    }
+
+
     public IContainerEnvironmentBuilder WithJobSearchEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
@@ -307,7 +426,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             { StarApplication.VisiteringOgStatus, (cont) => _containerEnvironment.JobSearch = _containerEnvironment.JobSearch with { VisiteringOgStatusEventReceiver = cont } },
         };
 
-        var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
+        var args = Concat(publisherApplication, publisherApplications).Where(map.ContainsKey).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/jobsearch-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.JobSearch.ImageVersion}",
             //ImageName: $"jobsearch-{x.GetValueForDockerImage()}-eventreceiver:latest",
@@ -325,8 +444,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         BuildBatchJobContainerDelegate func = (batchJobName, correlationId) =>
         new ContainerBuilder()
-            .DependsOnExpression(() => _containerEnvironment.JobSearch.Database)
-            .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
+            .WithDependency(WithRabbitMq, _builtDependencies)
+            .WithDependency(WithProfileData, _builtDependencies)
             .WithImage($"starplatform.azurecr.io/jobsearch-batchjobrunner:{_containerEnvironment.EksterneData.ImageVersion}")
             //.WithImage($"jobsearch-batchjobrunner:latest")
             .WithName(GetName($"jobsearch-batchjobs-{batchJobName.ToLower()}"))
@@ -355,7 +474,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #endregion
 
     #region EksternKommunikation
-    public IContainerEnvironmentBuilder WithEksternkommunikationDb()
+    public IContainerEnvironmentBuilder WithEksternKommunikationDb()
     {
         //UsernamePasswordSet credentialSet = new(
         //    AppCredential: new("Eksternkommunikation_User", "Eksternkommunikation_User123@"),
@@ -374,14 +493,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
-    public IContainerEnvironmentBuilder WithEksternkommunikationWebApi()
+    public IContainerEnvironmentBuilder WithEksternKommunikationWebApi()
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
-            .DependsOnExpression(() => _containerEnvironment.EksternKommunikation.Database)
+            .WithDependency(WithRabbitMq, _builtDependencies)
+            .WithDependency(WithProfileData, _builtDependencies)
             .WithImage($"starplatform.azurecr.io/eksternkommunikation-webapi:{_containerEnvironment.EksternKommunikation.ImageVersion}")
             .WithName(GetName("eksternkommunikation-webapi"))
             .WithCleanUp(DoCleanUp)
@@ -430,17 +549,16 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     }
 
 
-    public IContainerEnvironmentBuilder WithEksternkommunikationEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
+    public IContainerEnvironmentBuilder WithEksternKommunikationEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
             { StarApplication.Borgerkommunikation, (cont) => _containerEnvironment.EksternKommunikation = _containerEnvironment.EksternKommunikation with { BorgerkommunikationEventReceiver = cont } },
-            { StarApplication.EksterneData, (cont) => _containerEnvironment.EksternKommunikation = _containerEnvironment.EksternKommunikation with { EksterneDataEventReceiver = cont } },
             { StarApplication.VisiteringOgStatus, (cont) => _containerEnvironment.EksternKommunikation = _containerEnvironment.EksternKommunikation with { VisiteringOgStatusEventReceiver = cont } },
             { StarApplication.DFDG, (cont) => _containerEnvironment.EksternKommunikation = _containerEnvironment.EksternKommunikation with { DfdgEventReceiver = cont } },
         };
 
-        var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
+        var args = Concat(publisherApplication, publisherApplications).Where(map.ContainsKey).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/eksternkommunikation-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.EksternKommunikation.ImageVersion}",
             NameSeedPrefix: "eksternkommunikation",
@@ -487,10 +605,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
+            .WithDependency(WithRabbitMq, _builtDependencies)
+            .WithDependency(WithProfileData, _builtDependencies)
             .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => _containerEnvironment.EksterneData.Database)
-            .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
-            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
             .WithImage($"starplatform.azurecr.io/eksternedata-webapi:{_containerEnvironment.EksterneData.ImageVersion}")
             //.WithImage($"eksternedata-webapi:latest") //til test lokalt
             .WithName(GetName("eksternedata-webapi"))
@@ -517,6 +634,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         BuildBatchJobContainerDelegate func = (batchJobName, correlationId) =>
         new ContainerBuilder()
+            .WithDependency(WithRabbitMq, _builtDependencies)
             .DependsOnExpression(() => _containerEnvironment.EksterneData.StagingDatabase)
             .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
             .WithImage($"starplatform.azurecr.io/eksternedata-eventpublisher:{_containerEnvironment.EksterneData.ImageVersion}")
@@ -579,9 +697,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => _containerEnvironment.Kontaktforloeb.Database)
-            .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
-            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
+            .WithDependency(WithRabbitMq, _builtDependencies)
+            .WithDependency(WithProfileData, _builtDependencies)
             .WithImage($"starplatform.azurecr.io/kontaktforloeb-webapi:{_containerEnvironment.Kontaktforloeb.ImageVersion}")
             .WithName(GetName("kontaktforloeb-webapi"))
             .WithCleanUp(DoCleanUp)
@@ -610,10 +727,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             { StarApplication.VisiteringOgStatus, (cont) =>_containerEnvironment. Kontaktforloeb = _containerEnvironment.Kontaktforloeb with { EventReceiverVisiteringOgStatus = cont } },
             { StarApplication.Borgerkommunikation, (cont) =>_containerEnvironment. Kontaktforloeb = _containerEnvironment.Kontaktforloeb with { EventReceiverBorgerkomm = cont } },
-            { StarApplication.EksterneData, (cont) => _containerEnvironment.Kontaktforloeb = _containerEnvironment.Kontaktforloeb with { EventReceiverEksterneData = cont } },
         };
 
-        var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
+        var args = Concat(publisherApplication, publisherApplications).Where(map.ContainsKey).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/kontaktforloeb-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.Kontaktforloeb.ImageVersion}",
             NameSeedPrefix: "kontaktforloeb",
@@ -647,9 +763,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => _containerEnvironment.Match.Database)
-            .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
-            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
+            .WithDependency(WithRabbitMq, _builtDependencies)
+            .WithDependency(WithProfileData, _builtDependencies)
             .WithImage($"starplatform.azurecr.io/match-webapi:{_containerEnvironment.Match.ImageVersion}")
             .WithName(GetName("match-webapi"))
             .WithCleanUp(DoCleanUp)
@@ -812,9 +927,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => _containerEnvironment.VirksomhedsIndsats.Database)
-            .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
-            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
+            .WithDependency(WithRabbitMq, _builtDependencies)
+            .WithDependency(WithProfileData, _builtDependencies)
             .WithImage($"starplatform.azurecr.io/virksomhedsindsats-webapi:{_containerEnvironment.VirksomhedsIndsats.ImageVersion}")
             .WithName(GetName("virksomhedsindsats-webapi"))
             .WithCleanUp(DoCleanUp)
@@ -847,7 +961,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             { StarApplication.Taxonomy, (cont) => _containerEnvironment.VirksomhedsIndsats =_containerEnvironment. VirksomhedsIndsats with { EventReceiverTaxonomy = cont } },
         };
 
-        var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
+        var args = Concat(publisherApplication, publisherApplications).Where(map.ContainsKey).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/virksomhedsindsats-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.VirksomhedsIndsats.ImageVersion}",
             NameSeedPrefix: "virksomhedsindsats",
@@ -885,9 +999,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => _containerEnvironment.VisiteringOgStatus.Database)
-            .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
-            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
+            .WithDependency(WithRabbitMq, _builtDependencies)
+            .WithDependency(WithProfileData, _builtDependencies)
             .WithImage($"starplatform.azurecr.io/visiteringogstatus-webapi:{_containerEnvironment.VisiteringOgStatus.ImageVersion}")
             .WithName(GetName("visiteringogstatus-webapi"))
             .WithCleanUp(DoCleanUp)
@@ -914,12 +1027,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
-            { StarApplication.EksterneData, (cont) => _containerEnvironment.VisiteringOgStatus = _containerEnvironment.VisiteringOgStatus with { EventReceiverEksterneData = cont } },
             { StarApplication.Borgerkommunikation, (cont) => _containerEnvironment.VisiteringOgStatus = _containerEnvironment.VisiteringOgStatus with { EventReceiverBorgerkomm = cont } },
             { StarApplication.DFDG, (cont) => _containerEnvironment.VisiteringOgStatus = _containerEnvironment.VisiteringOgStatus with { EventReceiverDFDG = cont } },
         };
 
-        var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
+        var args = Concat(publisherApplication, publisherApplications).Where(map.ContainsKey).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/visiteringogstatus-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.VisiteringOgStatus.ImageVersion}",
             //ImageName: $"visiteringogstatus-borgerkomm-eventreceiver:latest",
@@ -954,9 +1066,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => _containerEnvironment.Ydelsesudstilling.Database)
-            .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
-            .DependsOnExpression(() => _containerEnvironment.ProfileDataDb)
+            .WithDependency(WithRabbitMq, _builtDependencies)
+            .WithDependency(WithProfileData, _builtDependencies)
             .WithImage($"starplatform.azurecr.io/ydelsesudstilling-webapi:{_containerEnvironment.Ydelsesudstilling.ImageVersion}")
             .WithName(GetName("ydelsesudstilling-webapi"))
             .WithCleanUp(DoCleanUp)
@@ -989,7 +1100,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             { StarApplication.Borgerkommunikation, (cont) => _containerEnvironment.Ydelsesudstilling =_containerEnvironment. Ydelsesudstilling with { EventReceiverBorgerkomm = cont } },
         };
 
-        var args = Concat(publisherApplication, publisherApplications).Select(x => new EventReceiverArgs(
+        var args = Concat(publisherApplication, publisherApplications).Where(map.ContainsKey).Select(x => new EventReceiverArgs(
             Name: x.GetValueForDockerImage(),
             ImageName: $"starplatform.azurecr.io/ydelsesudstilling-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.Ydelsesudstilling.ImageVersion}",
             NameSeedPrefix: "ydelsesudstilling",
@@ -1552,10 +1663,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private IContainerEnvironmentBuilder WithEventReceiver(IEnumerable<EventReceiverArgs> args)
     {
         var list = args.ToList();
-        if (!list.Any())
-        {
-            throw new ArgumentException("Please specify at least one publisher application as argument");
-        }
 
         foreach (EventReceiverArgs arg in list)
         {
@@ -1635,12 +1742,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
-    private static byte[] BuildKeyStore(byte[] certificateBytes, string certificatePassword, string keyStorePassword)
+    private static byte[] BuildKeyStore(byte[] certificateBytes, string? certificatePassword, string keyStorePassword)
     {
-        string? password = null;
         X509Certificate2Collection certs = new X509Certificate2Collection
         {
-            new X509Certificate2(certificateBytes, password, X509KeyStorageFlags.Exportable)
+            new X509Certificate2(certificateBytes, certificatePassword, X509KeyStorageFlags.Exportable)
         };
         return certs.Export(X509ContentType.Pkcs12, keyStorePassword)!;
     }
@@ -1691,6 +1797,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         await onAfterDatabaseStartup(_containerEnvironment);
         CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
         using ContainerExitedObserver containerExitedObserver = ContainerExitedObserver.Start(_containers, cancellationTokenSource);
+
+        foreach (var eventReceiverAction in _eventReceiverActions)
+        {
+            eventReceiverAction.Invoke(_applications);
+        }
 
         List<Task> containerStartTask = _containers.Select(obj => obj.StartAsync(cancellationTokenSource.Token)).ToList();
 

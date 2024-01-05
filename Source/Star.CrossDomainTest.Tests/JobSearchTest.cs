@@ -1,6 +1,3 @@
-using FluentAssertions;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-
 namespace Star.CrossDomainTest.Tests;
 
 public class JobSearchTest
@@ -10,11 +7,7 @@ public class JobSearchTest
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
             .WithMockServerDfdg(scriptSubFolder: "Simple1")
-            .WithProfileData()
-            .WithRabbitMq()
-            .WithJobSearchDb()
-            .WithJobSearchWebApi()
-            .WithJobSearchBatchJobRunner();
+            .WithJobSearch();
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
             .WithDefaultCv();
@@ -34,10 +27,7 @@ public class JobSearchTest
             .WithMockServerDawa(scriptSubFolder: "Simple1")
             .WithMockServerAnkiroManagement(scriptSubFolder: "Simple1")
             .WithMockServerAnkiroSearch(scriptSubFolder: "Simple1")
-            .WithProfileData()
-            .WithRabbitMq()
-            .WithJobSearchDb()
-            .WithJobSearchWebApi();
+            .WithJobSearch();
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
             .WithDefaultCv();

@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-
-namespace Star.CrossDomainTest.Tests
+﻿namespace Star.CrossDomainTest.Tests
 {
     public class VirksomhedsIndsatsTest
     {
@@ -20,11 +18,7 @@ namespace Star.CrossDomainTest.Tests
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
-                .WithProfileData()
-                .WithRabbitMq()
-                .WithVirksomhedsIndsatsDb()
-                .WithVirksomhedsIndsatsWebApi()
-                .WithVirksomhedsIndsatsEventReceiver(StarApplication.EksterneData, StarApplication.VisiteringOgStatus, StarApplication.Taxonomy, StarApplication.Borgerkommunikation);
+                .WithVirksomhedsindsats();
         }
     }
 }

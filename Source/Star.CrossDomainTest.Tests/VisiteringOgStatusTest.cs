@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-
-namespace Star.CrossDomainTest.Tests
+﻿namespace Star.CrossDomainTest.Tests
 {
     public class VisiteringOgStatusTest
     {
@@ -20,12 +18,7 @@ namespace Star.CrossDomainTest.Tests
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
-                .WithProfileData()
-                .WithRabbitMq()
-                .WithVisiteringOgStatusDb()
-                .WithVisiteringOgStatusWebApi()
-                .WithVisiteringOgStatusEventReceiver(StarApplication.Borgerkommunikation, StarApplication.DFDG/*, StarApplication.EksterneData //Denne eventreceiver er disabled i services.xml og forventes at tages i brug i fremtiden. (DS-13378)*/)
-                ;
+                .WithVisiteringOgStatus();
         }
     }
 }

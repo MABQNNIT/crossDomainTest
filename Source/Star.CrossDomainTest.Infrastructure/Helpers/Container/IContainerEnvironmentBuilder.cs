@@ -2,38 +2,6 @@
 
 public interface IContainerEnvironmentBuilder
 {
-    IContainerEnvironmentBuilder WithProfileData();
-    IContainerEnvironmentBuilder WithJobSearchDb();
-    IContainerEnvironmentBuilder WithJobSearchWebApi();
-    IContainerEnvironmentBuilder WithJobSearchEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
-    IContainerEnvironmentBuilder WithJobSearchBatchJobRunner();
-    IContainerEnvironmentBuilder WithEksternkommunikationDb();
-    IContainerEnvironmentBuilder WithEksternkommunikationWebApi();
-    IContainerEnvironmentBuilder WithEksternkommunikationQueuedMessageDispatchService();
-    IContainerEnvironmentBuilder WithEksternkommunikationEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
-    IContainerEnvironmentBuilder WithEksternkommunikationFromFoundationEventReceiver();
-    IContainerEnvironmentBuilder WithBorgerkommunikationDb();
-    IContainerEnvironmentBuilder WithBorgerkommunikationWebApi();
-    IContainerEnvironmentBuilder WithBorgerkommunikationEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
-    IContainerEnvironmentBuilder WithVisiteringOgStatusDb();
-    IContainerEnvironmentBuilder WithVisiteringOgStatusWebApi();
-    IContainerEnvironmentBuilder WithVisiteringOgStatusEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
-    IContainerEnvironmentBuilder WithKontaktforloebDb();
-    IContainerEnvironmentBuilder WithKontaktforloebWebApi();
-    IContainerEnvironmentBuilder WithKontaktforloebEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
-    IContainerEnvironmentBuilder WithBorgerindsatsDb();
-    IContainerEnvironmentBuilder WithBorgerindsatsWebApi();
-    IContainerEnvironmentBuilder WithEksterneDataDb();
-    IContainerEnvironmentBuilder WithEksterneDataWebApi();
-    IContainerEnvironmentBuilder WithBorgerindsatsEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
-    IContainerEnvironmentBuilder WithVirksomhedsIndsatsDb();
-    IContainerEnvironmentBuilder WithVirksomhedsIndsatsWebApi();
-    IContainerEnvironmentBuilder WithVirksomhedsIndsatsEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
-    IContainerEnvironmentBuilder WithMatchDb();
-    IContainerEnvironmentBuilder WithMatchWebApi();
-    IContainerEnvironmentBuilder WithYdelsesudstillingDb();
-    IContainerEnvironmentBuilder WithYdelsesudstillingWebApi();
-    IContainerEnvironmentBuilder WithYdelsesudstillingEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
     IContainerEnvironmentBuilder WithStagingDwh();
     IContainerEnvironmentBuilder WithRabbitMq();
     IContainerEnvironmentBuilder WithTaxonomyAdmin();
@@ -60,5 +28,14 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithJobnet();
     Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup);
     IContainerEnvironmentBuilder WithRedis();
-
+    IContainerEnvironmentBuilder WithJobSearch();
+    IContainerEnvironmentBuilder WithEksterneData();
+    IContainerEnvironmentBuilder WithBorgerkommunikation();
+    IContainerEnvironmentBuilder WithBorgerindsats();
+    IContainerEnvironmentBuilder WithVisiteringOgStatus();
+    IContainerEnvironmentBuilder WithKontaktforloeb();
+    IContainerEnvironmentBuilder WithEksternKommunikation();
+    IContainerEnvironmentBuilder WithYdelsesudstilling();
+    IContainerEnvironmentBuilder WithVirksomhedsindsats();
+    IContainerEnvironmentBuilder WithMatch();
 }

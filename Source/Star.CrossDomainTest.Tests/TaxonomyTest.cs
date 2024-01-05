@@ -27,7 +27,7 @@ public partial class TaxonomyTest
             await CreateIdentity(executor.Environment);
             var context = await executor.CreateTaxonomyAdminContext();
             var frontPage = await context.GotoFrontPage();
-            
+
             var loginPage = await frontPage.GotoLogin();
 
             loginPage.Should().NotBeNull();
@@ -312,7 +312,7 @@ public partial class TaxonomyTest
 
     private static async Task CreateIdentity(IContainerEnvironment environment,
         string displayName = "Test-user-001",
-        string? subjectSerialNumber = null, 
+        string? subjectSerialNumber = null,
         int organisationId = 44)
     {
         subjectSerialNumber ??= TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
@@ -352,11 +352,8 @@ public partial class TaxonomyTest
     private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
     {
         return ContainerEnvironmentBuilderFactory.Create()
-            .WithProfileData()
-            .WithStagingDwh()
-            .WithRabbitMq()
-            .WithJobSearchDb()
-            .WithJobSearchWebApi();
+            .WithJobSearch()
+            .WithEksterneData();
     }
 
     private static string ToIndentedJSon<TEntity>(TEntity infoLogs)

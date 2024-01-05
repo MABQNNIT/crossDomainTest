@@ -35,6 +35,22 @@ public static class Extensions
         return builder;
     }
 
+    internal static ContainerBuilder<T, T2, T3> WithDependency<T, T2, T3>(this ContainerBuilder<T, T2, T3> builder, Func<IContainerEnvironmentBuilder> dependency, HashSet<string> builtDependencies)
+        where T : ContainerBuilder<T, T2, T3>
+        where T2 : IContainer
+        where T3 : IContainerConfiguration
+    {
+        string key = dependency.Method.ToString()!;
+        if (!builtDependencies.Contains(key))
+        {
+            dependency();
+            builtDependencies.Add(key);
+        }
+
+
+        return builder;
+    }
+
     public static ContainerBuilder<T, T2, T3> DependsOnExpression<T, T2, T3>(this ContainerBuilder<T, T2, T3> builder, Expression<Func<DatabaseContext?>> expression, [CallerMemberName] string callingMethod = "")
         where T : ContainerBuilder<T, T2, T3>
         where T2 : IContainer

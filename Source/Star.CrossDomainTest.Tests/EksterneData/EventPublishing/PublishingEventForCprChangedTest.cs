@@ -1,13 +1,10 @@
 ﻿using Star.Borgerindsats.ClientApi.V1.Rehabiliteringsforloeb;
-using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.JobSearch.ClientApi.V3.Cv;
 using Star.Kontaktforloeb.ClientApi.Shared;
 using Star.Kontaktforloeb.ClientApi.V1.Frist;
 using Star.VisiteringOgStatus.ClientApi.V1.Aktivitetstillaeg;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
-using static Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling.FeriedagpengeV1Facade;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {
@@ -94,7 +91,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 {
                     await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCvReference(oldCivilRegistrationIdentifier, cvReference));
                 });
-                
+
                 cvAfterUpdate = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv(newCivilRegistrationIdentifier));
                 Assert.NotNull(cvAfterUpdate.ReturnValue);
                 await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCvReference(newCivilRegistrationIdentifier, cvReference));
@@ -125,30 +122,15 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
-                .WithProfileData()
-                .WithStagingDwh()
-                .WithRabbitMq()
-                .WithBorgerkommunikationDb()
-                .WithVisiteringOgStatusDb()
-                .WithKontaktforloebDb()
-                .WithBorgerindsatsDb()
-                .WithJobSearchDb()
-                .WithYdelsesudstillingDb()
-                .WithEksternkommunikationDb()
-                .WithVisiteringOgStatusWebApi()
-                .WithKontaktforloebWebApi()
-                .WithBorgerindsatsWebApi()
-                .WithJobSearchWebApi()
-                .WithYdelsesudstillingWebApi()
-                .WithEksternkommunikationWebApi()
-                .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
-                .WithVisiteringOgStatusEventReceiver(StarApplication.Borgerkommunikation)
-                .WithKontaktforloebEventReceiver(StarApplication.Borgerkommunikation)
-                .WithBorgerindsatsEventReceiver(StarApplication.Borgerkommunikation)
-                .WithJobSearchEventReceiver(StarApplication.Borgerkommunikation)
-                .WithYdelsesudstillingEventReceiver(StarApplication.Borgerkommunikation)
-                .WithEksternkommunikationEventReceiver(StarApplication.Borgerkommunikation)
-                .WithEksterneDataEventPublisher();
+                //.WithEksternKom
+                .WithBorgerindsats()
+                .WithJobSearch()
+                .WithEksternKommunikation()
+                .WithBorgerkommunikation()
+                .WithEksterneData()
+                .WithKontaktforloeb()
+                .WithVisiteringOgStatus()
+                .WithYdelsesudstilling();
         }
     }
 }

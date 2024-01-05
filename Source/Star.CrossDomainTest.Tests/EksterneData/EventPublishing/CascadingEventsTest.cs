@@ -1,6 +1,4 @@
-﻿using FluentAssertions;
-using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.JobSearch.ClientApi.V3.Cv;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
@@ -39,16 +37,9 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
-                .WithProfileData()
-                .WithStagingDwh()
-                .WithRabbitMq()
-                .WithJobSearchDb()
-                .WithJobSearchWebApi()
-                .WithJobSearchEventReceiver(StarApplication.Borgerkommunikation)
-                .WithBorgerkommunikationDb()
-                .WithBorgerkommunikationWebApi()
-                .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
-                .WithEksterneDataEventPublisher();
+                .WithJobSearch()
+                .WithEksterneData()
+                .WithBorgerkommunikation();
         }
     }
 }

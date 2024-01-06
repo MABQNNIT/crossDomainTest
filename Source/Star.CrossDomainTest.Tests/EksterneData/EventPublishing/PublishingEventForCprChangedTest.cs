@@ -122,7 +122,6 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
-                //.WithEksternKom
                 .WithBorgerindsats()
                 .WithJobSearch()
                 .WithEksternKommunikation()

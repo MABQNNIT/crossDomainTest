@@ -88,6 +88,7 @@ public class LssTest
             .WithKontaktforloeb()
             .WithVirksomhedsindsats()
             .WithYdelsesudstilling()
+            .WithJobSearch()
             .WithLss();
     }
 }

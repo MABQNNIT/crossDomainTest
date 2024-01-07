@@ -75,6 +75,15 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         _disposed = true;
     }
 
+    public IContainerEnvironmentBuilder WithTaxonomy()
+    {
+        _applications.Add(StarApplication.Taxonomy);
+        WithTaxonomyDb();
+        WithTaxonomyWebApi();
+
+        return this;
+    }
+
     public IContainerEnvironmentBuilder WithJobSearch()
     {
         _applications.Add(StarApplication.JobSearch);
@@ -926,10 +935,23 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => _containerEnvironment.Taxonomy.Database)
-            .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
-            .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
-            .DependsOnExpression(() => _containerEnvironment.ApiGateway.WebApi)
+            //.DependsOnExpression(() => _containerEnvironment.Taxonomy.Database)
+            //.DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
+            //.DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
+            //.DependsOnExpression(() => _containerEnvironment.ApiGateway.WebApi)
+
+            .WithDependency(WithRabbitMq, _builtDependencies)
+            .WithDependency(WithRedis, _builtDependencies)
+
+            .WithDependency(WithIdentityServerDb, _builtDependencies)
+            .WithDependency(WithAuthAccessDb, _builtDependencies)
+            .WithDependency(WithRabbitMq, _builtDependencies)
+            .WithDependency(WithRedis, _builtDependencies)
+            .WithDependency(WithIdentityServerDbSeeder, _builtDependencies)
+            .WithDependency(WithIdentityServer, _builtDependencies)
+            .WithDependency(WithAuthAccess, _builtDependencies)
+            .WithDependency(WithApiGateway, _builtDependencies)
+
             .WithImage($"starplatform.azurecr.io/taxonomy:{_containerEnvironment.Taxonomy.ImageVersion}")
             .WithName(GetName("taxonomy-webapi"))
             .WithCleanUp(DoCleanUp)

@@ -18,12 +18,7 @@ public partial class TaxonomyTest
     public async Task CallTaxonomyAdmin()
     {
         var environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
-            .WithIdentityServerDb().WithIdentityServer()
-            .WithAuthAccessDb().WithAuthAccess()
-            .WithApiGateway()
-            .WithRabbitMq()
-            .WithRedis()
-            .WithTaxonomyDb().WithTaxonomyWebApi().WithTaxonomyAdmin();
+            .WithTaxonomy();
 
         var builder = TestPersonBuilder.NoTestPerson();
 
@@ -291,9 +286,9 @@ public partial class TaxonomyTest
                 .AsStar(StarApplication.Taxonomy)
                 .Call(x => x.EscoStar.V2.GetOccupations());
 
-            var correlationIdCollector = (ICorrelationIdCollector) executor.ServiceProvider.GetService(typeof(ICorrelationIdCollector))!;
+            var correlationIdCollector = (ICorrelationIdCollector)executor.ServiceProvider.GetService(typeof(ICorrelationIdCollector))!;
             var latestCorrelationId = correlationIdCollector.GetLatestCorrelationId().ToString();
-            
+
             Console.WriteLine($"GetLatestCorrelationId: {latestCorrelationId}");
 
             WriteLog(executor, executor.Environment.ApiGateway);
@@ -336,7 +331,7 @@ public partial class TaxonomyTest
             DisplayCorrelationIdsInLogs(authAccessLogs, "AuthAccess");
         }
     }
-   
+
     [Test]
     public async Task Taxonomy_ApiGateway_Idempotent_header_should_be_forwarded()
     {
@@ -402,16 +397,7 @@ public partial class TaxonomyTest
     private static IContainerEnvironmentBuilder CreateTaxonomyEnvironment()
     {
         var environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
-            .WithTaxonomyDb()
-            .WithIdentityServerDb()
-            .WithAuthAccessDb()
-            .WithRabbitMq()
-            .WithRedis()
-            .WithIdentityServerDbSeeder()
-            .WithIdentityServer()
-            .WithAuthAccess()
-            .WithApiGateway()
-            .WithTaxonomyWebApi();
+            .WithTaxonomy();
         return environmentBuilder;
     }
 

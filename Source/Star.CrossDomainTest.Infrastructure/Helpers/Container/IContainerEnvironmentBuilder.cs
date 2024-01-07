@@ -2,19 +2,9 @@
 
 public interface IContainerEnvironmentBuilder
 {
-    IContainerEnvironmentBuilder WithStagingDwh();
     IContainerEnvironmentBuilder WithRabbitMq();
     IContainerEnvironmentBuilder WithTaxonomyAdmin();
-    IContainerEnvironmentBuilder WithTaxonomyDb();
-    IContainerEnvironmentBuilder WithTaxonomyWebApi();
-    IContainerEnvironmentBuilder WithIdentityServer();
-    IContainerEnvironmentBuilder WithStarLoginCertificateOidc();
     IContainerEnvironmentBuilder WithStarLoginUI();
-    IContainerEnvironmentBuilder WithStarLoginCertificateOidcDb();
-    IContainerEnvironmentBuilder WithIdentityServerDb();
-    IContainerEnvironmentBuilder WithAuthAccessDb();
-    IContainerEnvironmentBuilder WithAuthAccess();
-    IContainerEnvironmentBuilder WithApiGateway();
     IContainerEnvironmentBuilder WithLss();
     IContainerEnvironmentBuilder WithMockServerWebHook(string scriptSubFolder);
     IContainerEnvironmentBuilder WithMockServerDawa(string scriptSubFolder);
@@ -23,11 +13,8 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithMockServerLegacy(string scriptSubFolder);
     IContainerEnvironmentBuilder WithMockServerAnkiroSearch(string scriptSubFolder);
     IContainerEnvironmentBuilder WithMockServerAnkiroManagement(string scriptSubFolder);
-    IContainerEnvironmentBuilder WithIdentityServerDbSeeder();
-    IContainerEnvironmentBuilder WithEksterneDataEventPublisher();
     IContainerEnvironmentBuilder WithJobnet();
     Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup);
-    IContainerEnvironmentBuilder WithRedis();
     IContainerEnvironmentBuilder WithJobSearch();
     IContainerEnvironmentBuilder WithEksterneData();
     IContainerEnvironmentBuilder WithBorgerkommunikation();
@@ -39,4 +26,5 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithVirksomhedsindsats();
     IContainerEnvironmentBuilder WithMatch();
     IContainerEnvironmentBuilder WithKomposit();
+    IContainerEnvironmentBuilder WithTaxonomy();
 }

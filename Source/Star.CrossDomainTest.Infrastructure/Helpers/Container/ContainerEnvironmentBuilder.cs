@@ -159,6 +159,15 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
+    public IContainerEnvironmentBuilder WithKomposit()
+    {
+        _applications.Add(StarApplication.Komposit);
+        WithKompositDb();
+        WithKompositWebApi();
+
+        return this;
+    }
+
     public IContainerEnvironmentBuilder WithVirksomhedsindsats()
     {
         _applications.Add(StarApplication.Virksomhedsindsats);
@@ -757,6 +766,21 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
+    public IContainerEnvironmentBuilder WithKompositDb()
+    {
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+
+        const string databaseName = "Komposit";
+        _containerEnvironment.Komposit = _containerEnvironment.Komposit with
+        {
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+        };
+
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/komposit-db:{_containerEnvironment.Komposit.ImageVersion}", databaseName, "Komposit.mdf", "Komposit_log.ldf", credentialSet);
+        _dataFilesList.Add(databaseFiles);
+        return this;
+    }
+
     public IContainerEnvironmentBuilder WithMatchWebApi()
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
@@ -780,6 +804,35 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         _containers.Add(container);
         _containerEnvironment.Match = _containerEnvironment.Match with
+        {
+            WebApi = container
+        };
+
+        return this;
+    }
+
+    public IContainerEnvironmentBuilder WithKompositWebApi()
+    {
+        int port = PortManager.Instance.GetIncrementedWebApiPort();
+
+        var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .WithDependency(WithProfileData, _builtDependencies)
+            .WithImage($"starplatform.azurecr.io/komposit-webapi:{_containerEnvironment.Komposit.ImageVersion}")
+            .WithName(GetName("komposit-webapi"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddLogConfiguration("komposit")
+            .AddEventBrokerPublisherConfiguration(GetName)
+            .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("UserConnectionString", _containerEnvironment.Komposit.Database!.GetConnectionString(IsLocalHost))
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .Build();
+
+        _containers.Add(container);
+        _containerEnvironment.Komposit = _containerEnvironment.Komposit with
         {
             WebApi = container
         };

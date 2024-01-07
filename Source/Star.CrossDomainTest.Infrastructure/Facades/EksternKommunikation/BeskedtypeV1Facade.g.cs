@@ -54,35 +54,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
              }
         }
 
-        public async Task CreateTilladtAbonnement(CreateTilladtAbonnementRequestDto body)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.CreateTilladtAbonnementAsync(activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task CreateTilladtAbonnement(Action<CreateTilladtAbonnementRequestDtoWrapper>? action = null)
-        {
-            CreateTilladtAbonnementRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateTilladtAbonnementInBeskedtypeV1Facade();
-            action?.Invoke(input);
-            CreateTilladtAbonnementRequestDto body = input.Build();
-
-            await CreateTilladtAbonnement(body);
-        }
-
-        public class CreateTilladtAbonnementRequestDtoWrapper
-        {
-             public EntityTypeCodeList EntitetType { get; set; }
-             public OrganisationTypeCodeList OrganisationType { get; set; }
-
-             public CreateTilladtAbonnementRequestDto Build()
-             {
-                 return new CreateTilladtAbonnementRequestDto(EntitetType, OrganisationType);
-             }
-        }
-
         public async Task CreateTilladtSystemAbonnement(CreateTilladtSystemAbonnementRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -140,35 +111,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
              public DeleteDistributionsstrategiRequestDto Build()
              {
                  return new DeleteDistributionsstrategiRequestDto(EntitetType, Strategitype);
-             }
-        }
-
-        public async Task DeleteTilladtAbonnement(DeleteTilladtAbonnementRequestDto body)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.DeleteTilladtAbonnementAsync(activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task DeleteTilladtAbonnement(Action<DeleteTilladtAbonnementRequestDtoWrapper>? action = null)
-        {
-            DeleteTilladtAbonnementRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForDeleteTilladtAbonnementInBeskedtypeV1Facade();
-            action?.Invoke(input);
-            DeleteTilladtAbonnementRequestDto body = input.Build();
-
-            await DeleteTilladtAbonnement(body);
-        }
-
-        public class DeleteTilladtAbonnementRequestDtoWrapper
-        {
-             public EntityTypeCodeList EntitetType { get; set; }
-             public OrganisationTypeCodeList OrganisationType { get; set; }
-
-             public DeleteTilladtAbonnementRequestDto Build()
-             {
-                 return new DeleteTilladtAbonnementRequestDto(EntitetType, OrganisationType);
              }
         }
 

@@ -1,0 +1,12 @@
+﻿using System;
+using System.CodeDom.Compiler;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
+{
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
+    public interface IKompositDefaultDataProvider
+    {
+        EmploymentV1Facade.CreateEmploymentRequestDtoWrapper GetDefaultDataForCreateEmploymentInEmploymentV1Facade();
+        EmploymentV1Facade.UpdateEmploymentRequestDtoWrapper GetDefaultDataForUpdateEmploymentInEmploymentV1Facade();
+    }
+}

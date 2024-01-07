@@ -38,4 +38,5 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithYdelsesudstilling();
     IContainerEnvironmentBuilder WithVirksomhedsindsats();
     IContainerEnvironmentBuilder WithMatch();
+    IContainerEnvironmentBuilder WithKomposit();
 }

@@ -27,22 +27,12 @@
             throw new NotImplementedException();
         }
 
-        public BeskedtypeV1Facade.CreateTilladtAbonnementRequestDtoWrapper GetDefaultDataForCreateTilladtAbonnementInBeskedtypeV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
         public BeskedtypeV1Facade.CreateTilladtSystemAbonnementRequestDtoWrapper GetDefaultDataForCreateTilladtSystemAbonnementInBeskedtypeV1Facade()
         {
             throw new NotImplementedException();
         }
 
         public BeskedtypeV1Facade.DeleteDistributionsstrategiRequestDtoWrapper GetDefaultDataForDeleteDistributionsstrategiInBeskedtypeV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public BeskedtypeV1Facade.DeleteTilladtAbonnementRequestDtoWrapper GetDefaultDataForDeleteTilladtAbonnementInBeskedtypeV1Facade()
         {
             throw new NotImplementedException();
         }

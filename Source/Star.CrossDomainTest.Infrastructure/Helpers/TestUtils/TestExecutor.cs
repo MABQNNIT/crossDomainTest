@@ -9,6 +9,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker;
 using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker.Publisher;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet;
+using Star.CrossDomainTest.Infrastructure.Facades.Komposit;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss;
 using Star.CrossDomainTest.Infrastructure.Facades.Match;
 using Star.CrossDomainTest.Infrastructure.Facades.SqlServer;
@@ -122,6 +123,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<JobSearchBatchJobFacade>();
         services.AddTransient<KontaktforloebBatchJobFacade>();
         services.AddTransient<MatchBatchJobFacade>();
+        services.AddTransient<KompositBatchJobFacade>();
         services.AddTransient<TaxonomyBatchJobFacade>();
         services.AddTransient<VirksomhedsIndsatsBatchJobFacade>();
         services.AddTransient<VisiteringOgStatusBatchJobFacade>();
@@ -135,6 +137,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<IJobSearchDefaultDataProvider, JobSearchDefaultDataProvider>();
         services.AddTransient<IKontaktforloebDefaultDataProvider, KontaktforloebDefaultDataProvider>();
         services.AddTransient<IMatchDefaultDataProvider, MatchDefaultDataProvider>();
+        services.AddTransient<IKompositDefaultDataProvider, KompositDefaultDataProvider>();
         services.AddTransient<ITaxonomyDefaultDataProvider, TaxonomyDefaultDataProvider>();
         services.AddTransient<IVirksomhedsIndsatsDefaultDataProvider, VirksomhedsIndsatsDefaultDataProvider>();
         services.AddTransient<IVisiteringOgStatusDefaultDataProvider, VisiteringOgStatusDefaultDataProvider>();
@@ -147,6 +150,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(Environment));
         services.AddSingleton<IKontaktforloebEndpointProvider>(x => new KontaktforloebEndpointProvider(Environment));
         services.AddSingleton<IMatchEndpointProvider>(x => new MatchEndpointProvider(Environment));
+        services.AddSingleton<IKompositEndpointProvider>(x => new KompositEndpointProvider(Environment));
         services.AddSingleton<ITaxonomyEndpointProvider>(x => new TaxonomyEndpointProvider(Environment));
         services.AddSingleton<IVirksomhedsIndsatsEndpointProvider>(x => new VirksomhedsIndsatsEndpointProvider(Environment));
         services.AddSingleton<IVisiteringOgStatusEndpointProvider>(x => new VisiteringOgStatusEndpointProvider(Environment));
@@ -248,6 +252,12 @@ public class TestExecutor : IAsyncDisposable
     {
         var args = TestContextArgs<MatchBatchJobFacade>.Create<MatchBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new MatchTestContext(args);
+    }
+
+    public KompositTestContext InKomposit()
+    {
+        var args = TestContextArgs<KompositBatchJobFacade>.Create<KompositBatchJobFacade>(TestPerson, ServiceProvider, Environment);
+        return new KompositTestContext(args);
     }
 
     public YdelsesudstillingTestContext InYdelsesudstilling()

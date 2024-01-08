@@ -3,7 +3,6 @@
 public class KompositTest
 {
     [Test]
-    [Ignore("Work in progress")]
     public async Task Komposit_GetAllCodeLists_ExpectSuccess()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironment();
@@ -20,16 +19,17 @@ public class KompositTest
     private static IContainerEnvironmentBuilder GetEnvironment()
     {
         return ContainerEnvironmentBuilderFactory.Create()
-            .WithKomposit();
-        //.WithJobSearch()
-        //.WithVisiteringOgStatus()
-        //.WithKontaktforloeb()
-        //.WithEksternKommunikation()
-        //.WithBorgerkommunikation()
-        //.WithEksterneData()
-        //.WithVirksomhedsindsats()
-        //.WithYdelsesudstilling()
-        //.WithMatch();
+            .WithKomposit()
+            .WithJobSearch()
+            .WithVisiteringOgStatus()
+            .WithKontaktforloeb()
+            .WithEksternKommunikation()
+            .WithBorgerkommunikation()
+            .WithEksterneData()
+            .WithVirksomhedsindsats()
+            .WithYdelsesudstilling()
+            .WithBorgerindsats()
+            .WithMatch();
     }
 }
 

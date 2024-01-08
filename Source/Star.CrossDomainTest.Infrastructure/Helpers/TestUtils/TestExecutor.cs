@@ -102,7 +102,7 @@ public class TestExecutor : IAsyncDisposable
             string lssUserName = Constants.LSSClientCertInfo.SubjectName;
 
             await new ProfileDataBuilder(environment.ProfileDataDb.GetConnectionString(true))
-                .AddWebServiceUser(starClientCertificateUserName, x => x.WithStarApplication(StarApplication.DFDG, StarApplication.Jobnet))
+                .AddWebServiceUser(starClientCertificateUserName, x => x.WithStarApplication(StarApplication.DFDG, StarApplication.Jobnet, StarApplication.Komposit))
                 .AddWebServiceUser(lssUserName, x => x.WithStarApplication(StarApplication.LSS))
                 .AddWebServiceUser(jobCenterClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.JobCenter, "10100", "75100", "53000"))
                 .AddWebServiceUser(unemploymentFundClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.AKasse, "15", "17", "42"))

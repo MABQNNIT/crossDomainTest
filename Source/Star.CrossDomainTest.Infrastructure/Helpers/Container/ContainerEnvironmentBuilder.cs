@@ -833,10 +833,25 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .AddLogConfiguration("komposit")
             .AddEventBrokerPublisherConfiguration(GetName)
+            .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
+            .WithEnvironment("ClientCertPassword", Constants.StarClientCert.Password)
             .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithEnvironment("UserConnectionString", _containerEnvironment.Komposit.Database!.GetConnectionString(IsLocalHost))
+
+            .WithEnvironment("JobSearch__BaseUrl", "https://" + GetName("jobsearch-webapi"))
+            .WithEnvironment("VisiteringOgStatus__BaseUrl", "https://" + GetName("visiteringogstatus-webapi"))
+            .WithEnvironment("Kontaktforloeb__BaseUrl", "https://" + GetName("kontaktforloeb-webapi"))
+            .WithEnvironment("EksternKommunikation__BaseUrl", "https://" + GetName("eksternkommunikation-webapi"))
+            .WithEnvironment("Borgerkommunikation__BaseUrl", "https://" + GetName("borgerkommunikation-webapi"))
+            .WithEnvironment("EksterneData__BaseUrl", "https://" + GetName("eksternedata-webapi"))
+            .WithEnvironment("Virksomhedsindsats__BaseUrl", "https://" + GetName("virksomhedsindsats-webapi"))
+            .WithEnvironment("Ydelsesudstilling__BaseUrl", "https://" + GetName("ydelsesudstilling-webapi"))
+            .WithEnvironment("Borgerindsats__BaseUrl", "https://" + GetName("borgerindsats-webapi"))
+            .WithEnvironment("Match__BaseUrl", "https://" + GetName("match-webapi"))
+
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
+            .WithResourceMapping(GetStarCertificate(), "/https/clientcert.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
 

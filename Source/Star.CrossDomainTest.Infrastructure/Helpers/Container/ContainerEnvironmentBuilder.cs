@@ -806,7 +806,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("ClientCertPassword", Constants.StarClientCert.Password)
             .WithEnvironment("ConnectionStrings__ProfileData", _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithEnvironment("UserConnectionString", _containerEnvironment.Komposit.Database!.GetConnectionString(IsLocalHost))
-
             .WithEnvironment("JobSearch__BaseUrl", "https://" + GetName("jobsearch-webapi"))
             .WithEnvironment("VisiteringOgStatus__BaseUrl", "https://" + GetName("visiteringogstatus-webapi"))
             .WithEnvironment("Kontaktforloeb__BaseUrl", "https://" + GetName("kontaktforloeb-webapi"))
@@ -817,7 +816,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("Ydelsesudstilling__BaseUrl", "https://" + GetName("ydelsesudstilling-webapi"))
             .WithEnvironment("Borgerindsats__BaseUrl", "https://" + GetName("borgerindsats-webapi"))
             .WithEnvironment("Match__BaseUrl", "https://" + GetName("match-webapi"))
-
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithResourceMapping(GetStarCertificate(), "/https/clientcert.pfx")

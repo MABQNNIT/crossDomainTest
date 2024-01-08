@@ -2,35 +2,42 @@
 
 public class KompositTest
 {
+    private static IContainerEnvironment? _environment = null;
+
     [Test]
+    [Sequential]
     public async Task Komposit_GetAllCodeLists_ExpectSuccess()
     {
-        IContainerEnvironmentBuilder environmentBuilder = GetEnvironment();
-
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
             .WithDefaultCv();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
         {
-            await executor.InKomposit().AsStar().Call(x => x.CodeLists.V1.GetAllCodeLists());
+            var result = await executor.InKomposit().AsStar().Call(x => x.CodeLists.V1.GetAllCodeLists());
+            result.ReturnValue.Should().HaveCountGreaterThan(1); // Antallet af elementer er ikke vigtigt for denne test
         }
     }
 
     [Test]
+    [Sequential]
     public async Task Komposit_GetAllErrorCodes_ExpectSuccess()
     {
-        IContainerEnvironmentBuilder environmentBuilder = GetEnvironment();
-
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
             .WithDefaultCv();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
         {
-            await executor.InKomposit().AsStar().Call(x => x.CodeLists.V1.GetAllErrorCodeList());
+            var result = await executor.InKomposit().AsStar().Call(x => x.CodeLists.V1.GetAllErrorCodeList());
+            result.ReturnValue.Should().HaveCountGreaterThan(1); // Antallet af elementer er ikke vigtigt for denne test
         }
     }
 
-    private static IContainerEnvironmentBuilder GetEnvironment()
+    private async static Task<IContainerEnvironment> GetEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
+    {
+        return _environment ??= await GetEnvironmentBuilder().StartEnvironment(onAfterDatabaseStartup);
+    }
+
+    private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithKomposit()
@@ -44,6 +51,15 @@ public class KompositTest
             .WithYdelsesudstilling()
             .WithBorgerindsats()
             .WithMatch();
+    }
+
+    [OneTimeTearDown]
+    public async Task OneTimeTearDown()
+    {
+        if (_environment is IAsyncDisposable disposable)
+        {
+            await disposable.DisposeAsync();
+        }
     }
 }
 

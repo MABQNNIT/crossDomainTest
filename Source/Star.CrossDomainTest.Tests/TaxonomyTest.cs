@@ -291,10 +291,10 @@ public partial class TaxonomyTest
 
             Console.WriteLine($"GetLatestCorrelationId: {latestCorrelationId}");
 
-            WriteLog(executor, executor.Environment.ApiGateway);
-            WriteLog(executor, executor.Environment.Taxonomy);
-            WriteLog(executor, executor.Environment.IdentityServer);
-            WriteLog(executor, executor.Environment.AuthAccess);
+            await WriteLog(executor, executor.Environment.ApiGateway);
+            await WriteLog(executor, executor.Environment.Taxonomy);
+            await WriteLog(executor, executor.Environment.IdentityServer);
+            await WriteLog(executor, executor.Environment.AuthAccess);
 
             // ApiGateway
             var apiGatewayLogs = (await executor.Environment.ApiGateway.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>())

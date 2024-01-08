@@ -25,8 +25,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private readonly ContainerEnvironment _containerEnvironment = new();
     private const string Secret = "FIG58wIi2zq2VD93";
     private readonly IList<StarApplication> _applications = new List<StarApplication>();
-    private readonly HashSet<string> _builtDependencies = new HashSet<string>();
-    private readonly List<Action<IEnumerable<StarApplication>>> _eventReceiverActions = new List<Action<IEnumerable<StarApplication>>>();
+    private readonly HashSet<string> _builtDependencies = new();
+    private readonly List<Action<IEnumerable<StarApplication>>> _eventReceiverActions = new();
 
     internal ContainerEnvironmentBuilder()
     {
@@ -198,7 +198,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
-    public IContainerEnvironmentBuilder WithProfileData()
+    private IContainerEnvironmentBuilder WithProfileData()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials);
         _containerEnvironment.ProfileDataDb = new DatabaseContext(_containerEnvironment.DatabaseServer, "ProfileData", credentialSet);
@@ -224,7 +224,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     }
 
     #region Borgerindsats
-    public IContainerEnvironmentBuilder WithBorgerindsatsDb()
+    private void WithBorgerindsatsDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -236,11 +236,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/borgerindsats-db:{_containerEnvironment.Borgerindsats.ImageVersion}", databaseName, "Borgerindsats.mdf", "Borgerindsats_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
-        return this;
     }
 
 
-    public IContainerEnvironmentBuilder WithBorgerindsatsWebApi()
+    private void WithBorgerindsatsWebApi()
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
@@ -266,11 +265,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             WebApi = container
         };
-
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithBorgerindsatsEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
+    private IContainerEnvironmentBuilder WithBorgerindsatsEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -292,7 +289,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #endregion
 
     #region Borgerkommunikation
-    public IContainerEnvironmentBuilder WithBorgerkommunikationDb()
+    private void WithBorgerkommunikationDb()
     {
         //UsernamePasswordSet credentialSet = new(
         //    AppCredential: new("Borgerkommunikation_User", "Borgerkommunikation_User123@"),
@@ -308,10 +305,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/borgerkommunikation-db:{_containerEnvironment.Borgerkommunikation.ImageVersion}", databaseName, "BorgerKommunikation.mdf", "BorgerKommunikation_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithBorgerkommunikationWebApi()
+    private void WithBorgerkommunikationWebApi()
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
@@ -338,12 +334,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             WebApi = container
         };
-
-        return this;
     }
 
 
-    public IContainerEnvironmentBuilder WithBorgerkommunikationEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
+    private IContainerEnvironmentBuilder WithBorgerkommunikationEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -366,7 +360,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #endregion
 
     #region JobSearch
-    public IContainerEnvironmentBuilder WithJobSearchDb()
+    private void WithJobSearchDb()
     {
         //UsernamePasswordSet credentialSet = new(
         //    AppCredential: new("JobSearch_user", "JobSearch_user123@"),
@@ -381,10 +375,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         };
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/jobsearch-db:{_containerEnvironment.JobSearch.ImageVersion}", databaseName, "JobSearch.mdf", "JobSearch_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithJobSearchWebApi()
+    private void WithJobSearchWebApi()
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
@@ -414,11 +407,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             WebApi = container
         };
-
-        return this;
     }
 
-    private IContainerEnvironmentBuilder WithEventReceiver(StarApplication subscriberApplication, Func<StarApplication, StarApplication[], IContainerEnvironmentBuilder> getEventReciever)
+    private void WithEventReceiver(StarApplication subscriberApplication,
+        Func<StarApplication, StarApplication[], IContainerEnvironmentBuilder> getEventReciever)
     {
         _eventReceiverActions.Add(x =>
         {
@@ -428,12 +420,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 getEventReciever.Invoke(x.First(), x.Skip(1).ToArray());
             }
         });
-
-        return this;
     }
 
-
-    public IContainerEnvironmentBuilder WithJobSearchEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
+    private IContainerEnvironmentBuilder WithJobSearchEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -456,7 +445,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return WithEventReceiver(args);
     }
 
-    public IContainerEnvironmentBuilder WithJobSearchBatchJobRunner()
+    private void WithJobSearchBatchJobRunner()
     {
         IClientCertificate cert = ClientCertificateFactory.Create(OrganisationTypeCodeList.STAR);
 
@@ -485,14 +474,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             BatchJobRunner = func
         };
-
-        return this;
     }
 
     #endregion
 
     #region EksternKommunikation
-    public IContainerEnvironmentBuilder WithEksternKommunikationDb()
+    private void WithEksternKommunikationDb()
     {
         //UsernamePasswordSet credentialSet = new(
         //    AppCredential: new("Eksternkommunikation_User", "Eksternkommunikation_User123@"),
@@ -508,10 +495,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/eksternkommunikation-db:{_containerEnvironment.EksternKommunikation.ImageVersion}", databaseName, "Eksternkommunikation.mdf", "Eksternkommunikation_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithEksternKommunikationWebApi()
+    private void WithEksternKommunikationWebApi()
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
@@ -536,11 +522,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             WebApi = container
         };
-
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithEksternkommunikationQueuedMessageDispatchService()
+    private void WithEksternkommunikationQueuedMessageDispatchService()
     {
         var container = new ContainerBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -562,12 +546,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             QueuedMessageDispatchService = container
         };
-
-        return this;
     }
 
 
-    public IContainerEnvironmentBuilder WithEksternKommunikationEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
+    private IContainerEnvironmentBuilder WithEksternKommunikationEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -587,7 +569,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return WithEventReceiver(args);
     }
 
-    public IContainerEnvironmentBuilder WithEksternkommunikationFromFoundationEventReceiver()
+    private void WithEksternkommunikationFromFoundationEventReceiver()
     {
         var arg = new EventReceiverArgs(
             Name: "foundation",
@@ -597,13 +579,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             DatabaseContext: _containerEnvironment.EksternKommunikation.Database,
             InitializationAction: (cont) => _containerEnvironment.EksternKommunikation = _containerEnvironment.EksternKommunikation with { Foundation = cont }
         );
-        return WithEventReceiver(new[] { arg });
+        WithEventReceiver(new[] { arg });
     }
     #endregion
 
     #region EksterneData
 
-    public IContainerEnvironmentBuilder WithEksterneDataDb()
+    private void WithEksterneDataDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -615,10 +597,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/eksternedata-db:{_containerEnvironment.EksterneData.ImageVersion}", databaseName, "EksterneData.mdf", "EksterneData_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithEksterneDataWebApi()
+    private void WithEksterneDataWebApi()
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
@@ -644,11 +625,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             WebApi = container
         };
-
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithEksterneDataEventPublisher()
+    private void WithEksterneDataEventPublisher()
     {
         BuildBatchJobContainerDelegate func = (batchJobName, correlationId) =>
         new ContainerBuilder()
@@ -670,11 +649,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             EventPublisherBatchJob = func
         };
-
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithStagingDwh()
+    private void WithStagingDwh()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
         const string databaseName = "Staging_DWH";
@@ -685,12 +662,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/staging_dwh-db:{_containerEnvironment.EksterneData.ImageVersion}", databaseName, "Staging_DWH.mdf", "Staging_DWH_log.ldf", credentialSet);
 
         _dataFilesList.Add(databaseFiles);
-        return this;
     }
     #endregion
 
     #region Kontaktforloeb
-    public IContainerEnvironmentBuilder WithKontaktforloebDb()
+    private void WithKontaktforloebDb()
     {
         //UsernamePasswordSet credentialSet = new(
         //    AppCredential: new("Kontaktforleob_user", "Kontaktforleob_user123@"),
@@ -706,10 +682,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/kontaktforloeb-db:{_containerEnvironment.Kontaktforloeb.ImageVersion}", databaseName, "Kontaktforloeb.mdf", "Kontaktforloeb_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithKontaktforloebWebApi()
+    private void WithKontaktforloebWebApi()
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
@@ -735,11 +710,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             WebApi = container
         };
-
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithKontaktforloebEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
+    private IContainerEnvironmentBuilder WithKontaktforloebEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -760,7 +733,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #endregion
 
     #region Match
-    public IContainerEnvironmentBuilder WithMatchDb()
+    private void WithMatchDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -772,10 +745,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/match-db:{_containerEnvironment.Match.ImageVersion}", databaseName, "Match.mdf", "Match_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithKompositDb()
+    private void WithKompositDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -787,10 +759,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/komposit-db:{_containerEnvironment.Komposit.ImageVersion}", databaseName, "Komposit.mdf", "Komposit_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithMatchWebApi()
+    private void WithMatchWebApi()
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
@@ -816,11 +787,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             WebApi = container
         };
-
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithKompositWebApi()
+    private void WithKompositWebApi()
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
@@ -860,8 +829,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             WebApi = container
         };
-
-        return this;
     }
     #endregion
 
@@ -929,11 +896,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         _containers.Add(containerUi);
         _containerEnvironment.TaxonomyAdmin = _containerEnvironment.TaxonomyAdmin with { WebApp = containerUi };
-
         return this;
     }
 
-    public IContainerEnvironmentBuilder WithTaxonomyDb()
+    private void WithTaxonomyDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -942,9 +908,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/taxonomy-db-thin:{_containerEnvironment.Taxonomy.ImageVersion}", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
-        return this;
     }
-    public IContainerEnvironmentBuilder WithTaxonomyWebApi()
+    private void WithTaxonomyWebApi()
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
@@ -956,8 +921,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             //.DependsOnExpression(() => _containerEnvironment.ApiGateway.WebApi)
 
             .WithDependency(WithRabbitMq, _builtDependencies)
-            .WithDependency(WithRedis, _builtDependencies)
-
             .WithDependency(WithIdentityServerDb, _builtDependencies)
             .WithDependency(WithAuthAccessDb, _builtDependencies)
             .WithDependency(WithRabbitMq, _builtDependencies)
@@ -990,13 +953,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         _containers.Add(container);
         _containerEnvironment.Taxonomy = _containerEnvironment.Taxonomy with { WebApi = container };
-
-        return this;
     }
     #endregion
 
     #region VirksomhedsIndsats
-    public IContainerEnvironmentBuilder WithVirksomhedsIndsatsDb()
+    private void WithVirksomhedsIndsatsDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -1008,10 +969,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/virksomhedsindsats-db:{_containerEnvironment.VirksomhedsIndsats.ImageVersion}", databaseName, "VirksomhedsIndsats.mdf", "VirksomhedsIndsats_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithVirksomhedsIndsatsWebApi()
+    private void WithVirksomhedsIndsatsWebApi()
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
@@ -1037,11 +997,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             WebApi = container
         };
-
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithVirksomhedsIndsatsEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
+    private IContainerEnvironmentBuilder WithVirksomhedsIndsatsEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -1064,7 +1022,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #endregion
 
     #region VisiteringOgStatus
-    public IContainerEnvironmentBuilder WithVisiteringOgStatusDb()
+    private void WithVisiteringOgStatusDb()
     {
         //UsernamePasswordSet credentialSet = new(
         //    AppCredential: new("VisiteringOgStatus_user", "VisiteringOgStatus_user123@"),
@@ -1080,10 +1038,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/visiteringogstatus-db:{_containerEnvironment.VisiteringOgStatus.ImageVersion}", databaseName, "VisiteringOgStatus.mdf", "VisiteringOgStatus_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithVisiteringOgStatusWebApi()
+    private void WithVisiteringOgStatusWebApi()
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
@@ -1109,11 +1066,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             WebApi = container
         };
-
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithVisiteringOgStatusEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
+    private IContainerEnvironmentBuilder WithVisiteringOgStatusEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -1135,7 +1090,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #endregion
 
     #region Ydelsesudstilling
-    public IContainerEnvironmentBuilder WithYdelsesudstillingDb()
+    private void WithYdelsesudstillingDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -1147,10 +1102,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/ydelsesudstilling-db:{_containerEnvironment.Ydelsesudstilling.ImageVersion}", databaseName, "Ydelsesudstilling.mdf", "Ydelsesudstilling_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithYdelsesudstillingWebApi()
+    private void WithYdelsesudstillingWebApi()
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
@@ -1176,11 +1130,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             WebApi = container
         };
-
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithYdelsesudstillingEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
+    private IContainerEnvironmentBuilder WithYdelsesudstillingEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -1203,10 +1155,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #endregion
 
     #region IdentityServer
-
-
-
-    public IContainerEnvironmentBuilder WithIdentityServerDb()
+    private IContainerEnvironmentBuilder WithIdentityServerDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -1222,7 +1171,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
-    public IContainerEnvironmentBuilder WithIdentityServerDbSeeder()
+    private IContainerEnvironmentBuilder WithIdentityServerDbSeeder()
     {
         var container = new ContainerBuilder()
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
@@ -1244,7 +1193,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
-    public IContainerEnvironmentBuilder WithIdentityServer()
+    private IContainerEnvironmentBuilder WithIdentityServer()
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
@@ -1295,7 +1244,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
-
         var starloginUiContainer = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
             .WithImage($"starplatform.azurecr.io/starlogin-ui:{_containerEnvironment.StarLoginUi.ImageVersion}")
@@ -1325,7 +1273,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     }
 
 
-    public IContainerEnvironmentBuilder WithStarLoginCertificateOidcDb()
+    private void WithStarLoginCertificateOidcDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -1339,10 +1287,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/certificatelogin-db:{_containerEnvironment.StarLoginCertificateOidc.ImageVersion}", databaseName, "StarloginCertificate.mdf", "StarloginCertificate_log.ldf", credentialSet);
 
         _dataFilesList.Add(databaseFiles);
-        return this;
     }
 
-    public IContainerEnvironmentBuilder WithStarLoginCertificateOidc()
+    private void WithStarLoginCertificateOidc()
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
@@ -1386,14 +1333,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             WebApi = container
         };
 
-        return this;
-
     }
     #endregion
 
-
     #region AuthAccess
-    public IContainerEnvironmentBuilder WithAuthAccessDb()
+    private IContainerEnvironmentBuilder WithAuthAccessDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -1409,7 +1353,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
-    public IContainerEnvironmentBuilder WithAuthAccess()
+    private IContainerEnvironmentBuilder WithAuthAccess()
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
@@ -1548,7 +1492,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     #endregion
 
-    public IContainerEnvironmentBuilder WithRedis()
+    private IContainerEnvironmentBuilder WithRedis()
     {
         int redisPort = PortManager.Instance.GetIncrementedRedisPort();
 
@@ -1571,7 +1515,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
-    public IContainerEnvironmentBuilder WithApiGateway()
+    private IContainerEnvironmentBuilder WithApiGateway()
     {
         // Define URLs
         var authorityUrl = _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName()));
@@ -1604,12 +1548,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         // Update the environment and add the container
         _containerEnvironment.ApiGateway = _containerEnvironment.ApiGateway with { WebApi = container };
         _containers.Add(container);
-
         return this;
     }
 
 
-    public IContainerEnvironmentBuilder WithRabbitMq()
+    private IContainerEnvironmentBuilder WithRabbitMq()
     {
         var portServer = PortManager.Instance.GetIncrementedRabbitMqServerPort();
         var portManagementUi = PortManager.Instance.GetIncrementedRabbitMqGuiPort();
@@ -1628,7 +1571,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         _containerEnvironment.EventBroker = _containerEnvironment.EventBroker with { RabbitMq = container };
         _containers.Add(container);
-
         return this;
     }
 
@@ -1678,7 +1620,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         _containerEnvironment.Lss = _containerEnvironment.Lss with { WebApp = container };
         _containers.Add(container);
-
         return this;
     }
 
@@ -1791,8 +1732,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         if (arg.InitializationAction is null)
         {
-            throw new ArgumentException(
-                $"Cannot connect EventReceiver from image {arg.ImageName} to publisher application");
+            throw new ArgumentException($"Cannot connect EventReceiver from image {arg.ImageName} to publisher application");
         }
     }
 
@@ -1841,7 +1781,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         X509Certificate2Collection certs = new X509Certificate2Collection
         {
-            new X509Certificate2(certificateBytes, certificatePassword, X509KeyStorageFlags.Exportable)
+            new(certificateBytes, certificatePassword, X509KeyStorageFlags.Exportable)
         };
         return certs.Export(X509ContentType.Pkcs12, keyStorePassword)!;
     }

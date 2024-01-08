@@ -8,8 +8,7 @@ public class KompositTest
     [Sequential]
     public async Task Komposit_GetAllCodeLists_ExpectSuccess()
     {
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
-            .WithDefaultCv();
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
         {
@@ -22,8 +21,7 @@ public class KompositTest
     [Sequential]
     public async Task Komposit_GetAllErrorCodes_ExpectSuccess()
     {
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
-            .WithDefaultCv();
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
         {

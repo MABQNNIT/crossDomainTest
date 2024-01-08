@@ -1,5 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-using Star.EksternKommunikation.Events.Security.V1;
+﻿using Star.EksternKommunikation.Events.Security.V1;
 using Star.Foundation.Framework.CodeListEnums;
 
 namespace Star.CrossDomainTest.Tests;
@@ -38,7 +37,6 @@ internal class IamTest
 
     private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
-        return ContainerEnvironmentBuilderFactory.Create()
-            .WithRabbitMq();
+        return ContainerEnvironmentBuilderFactory.Create().WithJobSearch(); //just pick any component that will start up rabbit mq
     }
 }

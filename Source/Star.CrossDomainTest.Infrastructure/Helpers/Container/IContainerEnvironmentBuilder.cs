@@ -2,7 +2,6 @@
 
 public interface IContainerEnvironmentBuilder
 {
-    IContainerEnvironmentBuilder WithRabbitMq();
     IContainerEnvironmentBuilder WithTaxonomyAdmin();
     IContainerEnvironmentBuilder WithStarLoginUI();
     IContainerEnvironmentBuilder WithLss();
@@ -14,7 +13,6 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithMockServerAnkiroSearch(string scriptSubFolder);
     IContainerEnvironmentBuilder WithMockServerAnkiroManagement(string scriptSubFolder);
     IContainerEnvironmentBuilder WithJobnet();
-    Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup);
     IContainerEnvironmentBuilder WithJobSearch();
     IContainerEnvironmentBuilder WithEksterneData();
     IContainerEnvironmentBuilder WithBorgerkommunikation();
@@ -27,4 +25,5 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithMatch();
     IContainerEnvironmentBuilder WithKomposit();
     IContainerEnvironmentBuilder WithTaxonomy();
+    Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup);
 }

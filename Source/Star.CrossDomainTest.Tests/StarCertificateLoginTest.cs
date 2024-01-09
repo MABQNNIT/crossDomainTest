@@ -1,7 +1,4 @@
-﻿using FluentAssertions;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-
-namespace Star.CrossDomainTest.Tests
+﻿namespace Star.CrossDomainTest.Tests
 {
     public class StarCertificateLoginTest
     {
@@ -26,18 +23,8 @@ namespace Star.CrossDomainTest.Tests
         private static IContainerEnvironmentBuilder CreateStarLoginEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
-                //.WithStarLoginUI()
-                .WithIdentityServerDb()
-                .WithIdentityServer()
-                .WithIdentityServerDbSeeder()
-                .WithStarLoginCertificateOidcDb()
-                .WithAuthAccessDb()
-                .WithAuthAccess()
-                .WithTaxonomyDb()
-                .WithRabbitMq()
-                .WithApiGateway()
-                .WithStarLoginCertificateOidc()
-                .WithTaxonomyWebApi();
+                .WithTaxonomy();
+            //.WithStarLoginUI()
             //.WithTaxonomyAdmin();
 
         }

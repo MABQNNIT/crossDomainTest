@@ -18,12 +18,7 @@ public partial class TaxonomyTest
     public async Task CallTaxonomyAdmin()
     {
         var environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
-            .WithIdentityServerDb().WithIdentityServer()
-            .WithAuthAccessDb().WithAuthAccess()
-            .WithApiGateway()
-            .WithRabbitMq()
-            .WithRedis()
-            .WithTaxonomyDb().WithTaxonomyWebApi().WithTaxonomyAdmin();
+            .WithTaxonomy();
 
         var builder = TestPersonBuilder.NoTestPerson();
 
@@ -32,7 +27,7 @@ public partial class TaxonomyTest
             await CreateIdentity(executor.Environment);
             var context = await executor.CreateTaxonomyAdminContext();
             var frontPage = await context.GotoFrontPage();
-            
+
             var loginPage = await frontPage.GotoLogin();
 
             loginPage.Should().NotBeNull();
@@ -291,15 +286,15 @@ public partial class TaxonomyTest
                 .AsStar(StarApplication.Taxonomy)
                 .Call(x => x.EscoStar.V2.GetOccupations());
 
-            var correlationIdCollector = (ICorrelationIdCollector) executor.ServiceProvider.GetService(typeof(ICorrelationIdCollector))!;
+            var correlationIdCollector = (ICorrelationIdCollector)executor.ServiceProvider.GetService(typeof(ICorrelationIdCollector))!;
             var latestCorrelationId = correlationIdCollector.GetLatestCorrelationId().ToString();
-            
+
             Console.WriteLine($"GetLatestCorrelationId: {latestCorrelationId}");
 
-            WriteLog(executor, executor.Environment.ApiGateway);
-            WriteLog(executor, executor.Environment.Taxonomy);
-            WriteLog(executor, executor.Environment.IdentityServer);
-            WriteLog(executor, executor.Environment.AuthAccess);
+            await WriteLog(executor, executor.Environment.ApiGateway);
+            await WriteLog(executor, executor.Environment.Taxonomy);
+            await WriteLog(executor, executor.Environment.IdentityServer);
+            await WriteLog(executor, executor.Environment.AuthAccess);
 
             // ApiGateway
             var apiGatewayLogs = (await executor.Environment.ApiGateway.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>())
@@ -336,7 +331,7 @@ public partial class TaxonomyTest
             DisplayCorrelationIdsInLogs(authAccessLogs, "AuthAccess");
         }
     }
-   
+
     [Test]
     public async Task Taxonomy_ApiGateway_Idempotent_header_should_be_forwarded()
     {
@@ -402,22 +397,13 @@ public partial class TaxonomyTest
     private static IContainerEnvironmentBuilder CreateTaxonomyEnvironment()
     {
         var environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
-            .WithTaxonomyDb()
-            .WithIdentityServerDb()
-            .WithAuthAccessDb()
-            .WithRabbitMq()
-            .WithRedis()
-            .WithIdentityServerDbSeeder()
-            .WithIdentityServer()
-            .WithAuthAccess()
-            .WithApiGateway()
-            .WithTaxonomyWebApi();
+            .WithTaxonomy();
         return environmentBuilder;
     }
 
     private static async Task CreateIdentity(IContainerEnvironment environment,
         string displayName = "Test-user-001",
-        string? subjectSerialNumber = null, 
+        string? subjectSerialNumber = null,
         int organisationId = 44)
     {
         subjectSerialNumber ??= TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
@@ -457,11 +443,8 @@ public partial class TaxonomyTest
     private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
     {
         return ContainerEnvironmentBuilderFactory.Create()
-            .WithProfileData()
-            .WithStagingDwh()
-            .WithRabbitMq()
-            .WithJobSearchDb()
-            .WithJobSearchWebApi();
+            .WithJobSearch()
+            .WithEksterneData();
     }
 
     private static string ToIndentedJSon<TEntity>(TEntity infoLogs)

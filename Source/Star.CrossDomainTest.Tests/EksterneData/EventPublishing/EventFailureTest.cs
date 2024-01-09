@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
+﻿using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {
@@ -31,12 +29,8 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
-                .WithProfileData()
-                .WithStagingDwh()
-                .WithRabbitMq()
-                .WithBorgerkommunikationDb()
-                .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
-                .WithEksterneDataEventPublisher();
+                .WithBorgerkommunikation()
+                .WithEksterneData();
         }
     }
 }

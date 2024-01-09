@@ -1,7 +1,5 @@
-﻿using FluentAssertions;
-using Star.CrossDomainTest.Infrastructure.Facades.Lss;
+﻿using Star.CrossDomainTest.Infrastructure.Facades.Lss;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.JobSearch.ClientApi.Shared;
 
 namespace Star.CrossDomainTest.Tests;
@@ -79,22 +77,18 @@ public class LssTest
     private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
         return ContainerEnvironmentBuilderFactory.Create()
-            .WithRabbitMq()
-            .WithProfileData()
-            .WithStagingDwh()
             .WithMockServerDfdg(scriptSubFolder: "Simple1")
             .WithMockServerJobnet(scriptSubFolder: "Simple1")
             .WithMockServerLegacy(scriptSubFolder: "Simple1")
-            .WithJobSearchDb().WithJobSearchWebApi()
-            .WithJobSearchEventReceiver(StarApplication.Borgerkommunikation)
-            .WithBorgerkommunikationDb().WithBorgerkommunikationWebApi()
-            .WithBorgerindsatsDb().WithBorgerindsatsWebApi()
-            .WithEksterneDataDb().WithEksterneDataWebApi()
-            .WithEksternkommunikationDb().WithEksternkommunikationWebApi()
-            .WithVisiteringOgStatusDb().WithVisiteringOgStatusWebApi()
-            .WithKontaktforloebDb().WithKontaktforloebWebApi()
-            .WithVirksomhedsIndsatsDb().WithVirksomhedsIndsatsWebApi()
-            .WithYdelsesudstillingDb().WithYdelsesudstillingWebApi()
+            .WithBorgerkommunikation()
+            .WithBorgerindsats()
+            .WithEksterneData()
+            .WithEksternKommunikation()
+            .WithVisiteringOgStatus()
+            .WithKontaktforloeb()
+            .WithVirksomhedsindsats()
+            .WithYdelsesudstilling()
+            .WithJobSearch()
             .WithLss();
     }
 }

@@ -1,13 +1,11 @@
-﻿using FluentAssertions;
-using Star.Borgerkommunikation.CodeLists;
+﻿using Star.Borgerkommunikation.CodeLists;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
+using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.EksternKommunikation.Events.Security.V1;
 using Star.Foundation.EventCore;
-using Star.JobSearch.ClientApi.V1.CodeLists;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+using Star.JobSearch.ClientApi.V1.CodeLists;
 
 namespace Star.CrossDomainTest.Tests.Examples;
 
@@ -116,7 +114,7 @@ public class DemoApp
                 //the person to all components in the environment and assign him a fictive cpr number. 
                 //That is typically sufficient for a test case...
                 TestPersonBuilder.DataCatalog.GetDagpengeModtager()
-                    .InBorgerkommunikation(x=> x.WithBorgerstamdata(PersonCivilRegistrationStatusTypeCodeList.AendretPersonnummer))
+                    .InBorgerkommunikation(x => x.WithBorgerstamdata(PersonCivilRegistrationStatusTypeCodeList.AendretPersonnummer))
                 //...but in case you need more specific setup you can optionally specify
                 //test person further. Let's give him a default CV
                 .WithDefaultCv();
@@ -186,17 +184,13 @@ public class DemoApp
         */
         return ContainerEnvironmentBuilderFactory
             .Create()
-            .WithProfileData()
-            .WithRabbitMq()
+            .WithJobSearch()
             //.WithLss()
             .WithMockServerDawa(scriptSubFolder: "Simple1") //.\crossDomainTest\Source\Star.CrossDomainTest.Tests\Mappings\Dawa\Simple1\.
                                                             // mapping.json points to request and response template (See schema documentation for wiremock here: https://wiremock.org/docs/)
                                                             // response files are defined as exact content of the returning service. PREFER: making simple and generic wiremock files that can me reused across multiple tests
                                                             // TODO: HOW TO RECORD
-            .WithStagingDwh()
-            .WithJobSearchDb().WithJobSearchWebApi().WithJobSearchEventReceiver(StarApplication.Borgerindsats) //One by one you build you desired
-                                                                                                               //environment from the components in the builder. There are many components so to improve performance, only pick what you need - but don't be afraid to build what is required.
-            .WithEksterneDataEventPublisher();
-
+                                                            //environment from the components in the builder. There are many components so to improve performance, only pick what you need - but don't be afraid to build what is required.
+            .WithEksterneData();
     }
 }

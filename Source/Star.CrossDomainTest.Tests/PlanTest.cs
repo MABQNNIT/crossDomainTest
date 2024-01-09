@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-
-namespace Star.CrossDomainTest.Tests
+﻿namespace Star.CrossDomainTest.Tests
 {
     public class PlanTest
     {
@@ -8,7 +6,7 @@ namespace Star.CrossDomainTest.Tests
         //[TestCaseNumber(69801)]
         public async Task Citizen_WithPlanAndResettingInterview_ExpectNewMinPlan()
         {
-            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithKontaktforloebDb().WithKontaktforloebWebApi();
+            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithKontaktforloeb();
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
@@ -27,7 +25,7 @@ namespace Star.CrossDomainTest.Tests
         //[TestCaseNumber(69802)]
         public async Task Citizen_WithKG7AndFlexjob_ExpectChangeToKG10()
         {
-            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithVisiteringOgStatusDb().WithVisiteringOgStatusWebApi();
+            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithVisiteringOgStatus();
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetFleksJobVisiteret();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
@@ -48,11 +46,7 @@ namespace Star.CrossDomainTest.Tests
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
-                .WithProfileData()
-                .WithRabbitMq()
-                .WithBorgerindsatsDb()
-                .WithBorgerindsatsWebApi()
-                .WithBorgerindsatsEventReceiver(StarApplication.Borgerkommunikation, StarApplication.VisiteringOgStatus, StarApplication.Kontaktforloeb);
+                .WithBorgerindsats();
         }
     }
 }

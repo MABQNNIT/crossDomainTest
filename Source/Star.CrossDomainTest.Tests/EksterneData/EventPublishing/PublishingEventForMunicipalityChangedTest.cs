@@ -1,5 +1,4 @@
 ﻿using Star.Borgerkommunikation.ClientApi.V1.Jobcentertilknytning;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.Foundation.Framework.CodeListEnums;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
@@ -90,16 +89,9 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
-                .WithProfileData()
-                .WithStagingDwh()
-                .WithRabbitMq()
-                .WithBorgerkommunikationDb()
-                .WithKontaktforloebDb()
-                .WithBorgerkommunikationWebApi()
-                .WithKontaktforloebWebApi()
-                .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
-                .WithKontaktforloebEventReceiver(StarApplication.Borgerkommunikation)
-                .WithEksterneDataEventPublisher();
+                .WithKontaktforloeb()
+                .WithBorgerkommunikation()
+                .WithEksterneData();
         }
     }
 }

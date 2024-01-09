@@ -2,51 +2,8 @@
 
 public interface IContainerEnvironmentBuilder
 {
-    IContainerEnvironmentBuilder WithProfileData();
-    IContainerEnvironmentBuilder WithJobSearchDb();
-    IContainerEnvironmentBuilder WithJobSearchWebApi();
-    IContainerEnvironmentBuilder WithJobSearchEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
-    IContainerEnvironmentBuilder WithJobSearchBatchJobRunner();
-    IContainerEnvironmentBuilder WithEksternkommunikationDb();
-    IContainerEnvironmentBuilder WithEksternkommunikationWebApi();
-    IContainerEnvironmentBuilder WithEksternkommunikationQueuedMessageDispatchService();
-    IContainerEnvironmentBuilder WithEksternkommunikationEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
-    IContainerEnvironmentBuilder WithEksternkommunikationFromFoundationEventReceiver();
-    IContainerEnvironmentBuilder WithBorgerkommunikationDb();
-    IContainerEnvironmentBuilder WithBorgerkommunikationWebApi();
-    IContainerEnvironmentBuilder WithBorgerkommunikationEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
-    IContainerEnvironmentBuilder WithVisiteringOgStatusDb();
-    IContainerEnvironmentBuilder WithVisiteringOgStatusWebApi();
-    IContainerEnvironmentBuilder WithVisiteringOgStatusEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
-    IContainerEnvironmentBuilder WithKontaktforloebDb();
-    IContainerEnvironmentBuilder WithKontaktforloebWebApi();
-    IContainerEnvironmentBuilder WithKontaktforloebEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
-    IContainerEnvironmentBuilder WithBorgerindsatsDb();
-    IContainerEnvironmentBuilder WithBorgerindsatsWebApi();
-    IContainerEnvironmentBuilder WithEksterneDataDb();
-    IContainerEnvironmentBuilder WithEksterneDataWebApi();
-    IContainerEnvironmentBuilder WithBorgerindsatsEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
-    IContainerEnvironmentBuilder WithVirksomhedsIndsatsDb();
-    IContainerEnvironmentBuilder WithVirksomhedsIndsatsWebApi();
-    IContainerEnvironmentBuilder WithVirksomhedsIndsatsEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
-    IContainerEnvironmentBuilder WithMatchDb();
-    IContainerEnvironmentBuilder WithMatchWebApi();
-    IContainerEnvironmentBuilder WithYdelsesudstillingDb();
-    IContainerEnvironmentBuilder WithYdelsesudstillingWebApi();
-    IContainerEnvironmentBuilder WithYdelsesudstillingEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications);
-    IContainerEnvironmentBuilder WithStagingDwh();
-    IContainerEnvironmentBuilder WithRabbitMq();
     IContainerEnvironmentBuilder WithTaxonomyAdmin();
-    IContainerEnvironmentBuilder WithTaxonomyDb();
-    IContainerEnvironmentBuilder WithTaxonomyWebApi();
-    IContainerEnvironmentBuilder WithIdentityServer();
-    IContainerEnvironmentBuilder WithStarLoginCertificateOidc();
     IContainerEnvironmentBuilder WithStarLoginUI();
-    IContainerEnvironmentBuilder WithStarLoginCertificateOidcDb();
-    IContainerEnvironmentBuilder WithIdentityServerDb();
-    IContainerEnvironmentBuilder WithAuthAccessDb();
-    IContainerEnvironmentBuilder WithAuthAccess();
-    IContainerEnvironmentBuilder WithApiGateway();
     IContainerEnvironmentBuilder WithLss();
     IContainerEnvironmentBuilder WithMockServerWebHook(string scriptSubFolder);
     IContainerEnvironmentBuilder WithMockServerDawa(string scriptSubFolder);
@@ -55,10 +12,18 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithMockServerLegacy(string scriptSubFolder);
     IContainerEnvironmentBuilder WithMockServerAnkiroSearch(string scriptSubFolder);
     IContainerEnvironmentBuilder WithMockServerAnkiroManagement(string scriptSubFolder);
-    IContainerEnvironmentBuilder WithIdentityServerDbSeeder();
-    IContainerEnvironmentBuilder WithEksterneDataEventPublisher();
     IContainerEnvironmentBuilder WithJobnet();
+    IContainerEnvironmentBuilder WithJobSearch();
+    IContainerEnvironmentBuilder WithEksterneData();
+    IContainerEnvironmentBuilder WithBorgerkommunikation();
+    IContainerEnvironmentBuilder WithBorgerindsats();
+    IContainerEnvironmentBuilder WithVisiteringOgStatus();
+    IContainerEnvironmentBuilder WithKontaktforloeb();
+    IContainerEnvironmentBuilder WithEksternKommunikation();
+    IContainerEnvironmentBuilder WithYdelsesudstilling();
+    IContainerEnvironmentBuilder WithVirksomhedsindsats();
+    IContainerEnvironmentBuilder WithMatch();
+    IContainerEnvironmentBuilder WithKomposit();
+    IContainerEnvironmentBuilder WithTaxonomy();
     Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup);
-    IContainerEnvironmentBuilder WithRedis();
-
 }

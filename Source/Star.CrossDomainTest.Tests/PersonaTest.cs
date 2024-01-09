@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-
-namespace Star.CrossDomainTest.Tests
+﻿namespace Star.CrossDomainTest.Tests
 {
     public class PersonaTest
     {
@@ -169,18 +167,15 @@ namespace Star.CrossDomainTest.Tests
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
-                .WithProfileData()
-                .WithStagingDwh()
-                .WithJobSearchDb()
-                .WithBorgerindsatsDb()
-                .WithBorgerkommunikationDb()
-                .WithEksternkommunikationDb()
-                .WithEksterneDataDb()
-                .WithMatchDb()
-                .WithKontaktforloebDb()
-                .WithVirksomhedsIndsatsDb()
-                .WithVisiteringOgStatusDb()
-                .WithYdelsesudstillingDb();
+                .WithJobSearch()
+                .WithVisiteringOgStatus()
+                .WithKontaktforloeb()
+                .WithEksternKommunikation()
+                .WithBorgerkommunikation()
+                .WithEksterneData()
+                .WithVirksomhedsindsats()
+                .WithYdelsesudstilling()
+                .WithMatch();
         }
     }
 }

@@ -1,7 +1,4 @@
-﻿using FluentAssertions;
-using Star.CrossDomainTest.Infrastructure;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-using Star.EksternKommunikation.ClientApi.Shared;
+﻿using Star.EksternKommunikation.ClientApi.Shared;
 using Star.EksternKommunikation.ClientApi.V1.Abonnement;
 using Star.EksternKommunikation.ClientApi.V1.Beskedtype;
 using Star.VisiteringOgStatus.ClientApi.V1.Underretning;
@@ -245,28 +242,16 @@ internal class WebserviceBeskederTest
     private static IContainerEnvironmentBuilder GetEnvironmentWithJobSearch()
     {
         return ContainerEnvironmentBuilderFactory.Create()
-            .WithProfileData()
-            .WithRabbitMq()
-            .WithJobSearchDb()
-            .WithJobSearchWebApi()
-            .WithEksternkommunikationDb()
-            .WithEksternkommunikationFromFoundationEventReceiver()
-            .WithEksternkommunikationWebApi()
-            .WithEksternkommunikationQueuedMessageDispatchService()
+            .WithJobSearch()
+            .WithEksternKommunikation()
             .WithMockServerWebHook("Success");
     }
 
     private static IContainerEnvironmentBuilder GetEnvironmentWithVisiteringOgStatus()
     {
         return ContainerEnvironmentBuilderFactory.Create()
-            .WithProfileData()
-            .WithRabbitMq()
-            .WithVisiteringOgStatusDb()
-            .WithVisiteringOgStatusWebApi()
-            .WithEksternkommunikationDb()
-            .WithEksternkommunikationFromFoundationEventReceiver()
-            .WithEksternkommunikationWebApi()
-            .WithEksternkommunikationQueuedMessageDispatchService();
+            .WithVisiteringOgStatus()
+            .WithEksternKommunikation();
     }
 
     // For now this is just a minimal representation of a WSM, only including

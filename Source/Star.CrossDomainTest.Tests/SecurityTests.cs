@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-
-namespace Star.CrossDomainTest.Tests;
+﻿namespace Star.CrossDomainTest.Tests;
 
 public class SecurityTests
 {
@@ -66,8 +64,6 @@ public class SecurityTests
     private IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
         return ContainerEnvironmentBuilderFactory.Create()
-            .WithRabbitMq()
-            .WithProfileData()
-            .WithJobSearchDb().WithJobSearchWebApi();
+            .WithJobSearch();
     }
 }

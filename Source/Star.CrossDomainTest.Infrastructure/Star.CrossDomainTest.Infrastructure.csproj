@@ -35,14 +35,14 @@
 		<PackageReference Include="Star.EksterneData.ClientApi" Version="2024.1.0.6" />
 		<PackageReference Include="Star.EksterneData.CodeLists" Version="2024.1.0.6" />
 		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2024.1.0.6" />
-		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2024.1.0.9" />
-		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2024.1.0.9" />
-		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2024.1.0.27" />
-		<PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2024.1.0.27" />
-		<PackageReference Include="Star.Foundation.Framework" Version="2024.1.0.27" />
-		<PackageReference Include="Star.Foundation.Security" Version="2024.1.0.27" />
-		<PackageReference Include="Star.Foundation.DataAccess" Version="2024.1.0.27" />
-    <PackageReference Include="Star.Foundation.WebApiCore" Version="2024.1.0.27" />
+		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2024.1.0.38" />
+		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2024.1.0.38" />
+		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2024.1.0.48" />
+		<PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2024.1.0.48" />
+		<PackageReference Include="Star.Foundation.Framework" Version="2024.1.0.48" />
+		<PackageReference Include="Star.Foundation.Security" Version="2024.1.0.48" />
+		<PackageReference Include="Star.Foundation.DataAccess" Version="2024.1.0.48" />
+    <PackageReference Include="Star.Foundation.WebApiCore" Version="2024.1.0.48" />
 		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2024.1.0.11" />
 		<PackageReference Include="Star.JobSearch.ClientApi" Version="2024.1.0.11" />
 		<PackageReference Include="Star.Kontaktforloeb.ClientApi" Version="2024.1.0.6" />
@@ -57,6 +57,7 @@
 		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2024.1.0.7" />
 		<PackageReference Include="Star.Ydelsesudstilling.ClientApi" Version="2024.1.0.6" />
 		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2024.1.0.6" />
+    <PackageReference Include="Star.Komposit.ClientApi" Version="2024.1.0.20" />    
 		<PackageReference Include="TestContainers" Version="3.5.0" />
 	</ItemGroup>
 	<ItemGroup>
@@ -66,5 +67,8 @@
 	</ItemGroup>
 	<ItemGroup>
 	  <Page Include="Resources\wildcard.star.localhost_20260916.pfx" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Folder Include="Facades\Komposit\" />
 	</ItemGroup>
 </Project>

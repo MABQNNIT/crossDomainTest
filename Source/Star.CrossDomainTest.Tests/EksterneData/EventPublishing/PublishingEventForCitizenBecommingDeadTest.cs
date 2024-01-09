@@ -1,5 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-using Star.Foundation.Framework.CodeListEnums;
+﻿using Star.Foundation.Framework.CodeListEnums;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
@@ -94,23 +93,11 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithMockServerDfdg("Simple1")
-                .WithProfileData()
-                .WithStagingDwh()
-                .WithRabbitMq()
-                .WithBorgerkommunikationDb()
-                .WithVisiteringOgStatusDb()
-                .WithKontaktforloebDb()
-                .WithJobSearchDb()
-                .WithBorgerkommunikationWebApi()
-                .WithVisiteringOgStatusWebApi()
-                .WithKontaktforloebWebApi()
-                .WithJobSearchWebApi()
-                .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
-                .WithVisiteringOgStatusEventReceiver(StarApplication.Borgerkommunikation)
-                .WithKontaktforloebEventReceiver(StarApplication.Borgerkommunikation)
-                .WithJobSearchEventReceiver(StarApplication.Borgerkommunikation)
-                .WithEksterneDataEventPublisher()
-                .WithJobSearchBatchJobRunner();
+                .WithBorgerkommunikation()
+                .WithVisiteringOgStatus()
+                .WithKontaktforloeb()
+                .WithEksterneData()
+                .WithJobSearch();
         }
     }
 }

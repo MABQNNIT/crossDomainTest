@@ -22,6 +22,7 @@ public interface IContainerEnvironment
     BorgerindsatsEnvironment Borgerindsats { get; }
     VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; }
     MatchEnvironment Match { get; }
+    KompositEnvironment Komposit { get; }
     YdelsesudstillingEnvironment Ydelsesudstilling { get; }
     LssEnvironment Lss { get; }
     JobnetEnvironment? JobnetApp { get; }

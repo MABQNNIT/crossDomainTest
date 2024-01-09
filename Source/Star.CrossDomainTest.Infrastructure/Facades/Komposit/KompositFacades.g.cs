@@ -1,0 +1,24 @@
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+using Star.Foundation.Framework.Security;
+using System;
+using System.CodeDom.Compiler;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
+{
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
+    public partial class KompositFacades : IFacades
+    {
+        public KompositFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        {
+            CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
+            Employment = new EmploymentFacades(testPerson, securityContext, serviceProvider);
+            MinPlan = new MinPlanFacades(testPerson, securityContext, serviceProvider);
+            Ungeindsats = new UngeindsatsFacades(testPerson, securityContext, serviceProvider);
+        }
+
+        public CodeListsFacades CodeLists { get; }
+        public EmploymentFacades Employment { get; }
+        public MinPlanFacades MinPlan { get; }
+        public UngeindsatsFacades Ungeindsats { get; }
+    }
+}

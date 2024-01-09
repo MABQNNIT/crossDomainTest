@@ -1,6 +1,4 @@
-﻿using FluentAssertions;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-using Star.JobSearch.ClientApi.V3.Cv;
+﻿using Star.JobSearch.ClientApi.V3.Cv;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
@@ -8,7 +6,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
     [TestFixture]
     public class PublishingEventForAddressUpdatedTest
     {
-        [Test] //Not running because of DS-13378
+        [Test]
         public async Task PublishBorgerstamdataOpdateretEvent_WithAddressChange_ExpectAdressUpdatedAtPersonsCV()
         {
             IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
@@ -48,15 +46,9 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
-                .WithProfileData()
-                .WithStagingDwh()
-                .WithRabbitMq()
-                .WithJobSearchDb()
-                .WithBorgerkommunikationDb()
-                .WithJobSearchWebApi()
-                .WithBorgerkommunikationEventReceiver(StarApplication.EksterneData)
-                .WithJobSearchEventReceiver(StarApplication.Borgerkommunikation)
-                .WithEksterneDataEventPublisher();
+                .WithJobSearch()
+                .WithEksterneData()
+                .WithBorgerkommunikation();
         }
     }
 }

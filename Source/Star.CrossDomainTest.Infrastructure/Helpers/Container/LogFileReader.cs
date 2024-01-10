@@ -16,7 +16,7 @@ internal class LogFileReader : ILogFileReader
     public async Task<string> ReadLogRaw()
     {
         var logPath = _configurationVariables["LOG_FILE_PATH"];
-        var logFileName = _configurationVariables["LOG_FILE_NAME"];
+        _configurationVariables.TryGetValue("LOG_FILE_NAME", out var logFileName);
         
         logPath += logFileName;
 
@@ -31,7 +31,7 @@ internal class LogFileReader : ILogFileReader
     public async Task<IEnumerable<string>> ReadLogLines(params LogLevel[] levels)
     {
         var logPath = _configurationVariables["LOG_FILE_PATH"];
-        var logFileName = _configurationVariables["LOG_FILE_NAME"];
+        _configurationVariables.TryGetValue("LOG_FILE_NAME", out var logFileName);
 
         logPath += logFileName;
 

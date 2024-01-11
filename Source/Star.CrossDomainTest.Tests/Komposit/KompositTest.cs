@@ -30,6 +30,29 @@ public class KompositTest
         }
     }
 
+    [Test]
+    [Sequential]
+    public async Task Komposit_GetFullMyPlan_ExpectSuccess()
+    {
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, GetFullMyPlanEnvironment))
+        {
+            var s = await executor.InBorgerindsats().ExecuteDbOperationAsync
+            var activity = await executor.InBorgerindsats().AsStar().Call(x => x.Aktivitet.V1.CreateAktivitet());
+
+            // uddannelses plan!
+            var integrationContract = await executor.InBorgerindsats().AsStar().Call(x => x.Integrationslov.V1.CreateIntegrationslovsdata());
+
+            var plan = await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
+            var jobSearchDefinition = await executor.InBorgerindsats().AsStar().Call(x => x.KravTilJobsoegning.V1.CreateKravTilJobsoegning());
+            var jobCenterInterview = await executor.InKontaktforloeb().AsStar().Call(x => x.AfholdtSamtale.V1.CreateAfholdtSamtale());
+            var myPlanVersions = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
+            var minPlanPdf = await executor.InKomposit().AsStar().Call(x => x.MinPlan.V1.GetMinPlanMedFuldtIndhold(myPlanVersions.ReturnValue.MinPlanVersioner.First().VersionId));
+
+        }
+    }
+
     private async static Task<IContainerEnvironment> GetEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
     {
         return _environment ??= await GetEnvironmentBuilder().StartEnvironment(onAfterDatabaseStartup);
@@ -49,6 +72,20 @@ public class KompositTest
             .WithYdelsesudstilling()
             .WithBorgerindsats()
             .WithMatch();
+    }
+
+    private async static Task<IContainerEnvironment> GetFullMyPlanEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
+    {
+        return _environment ??= await GetFullMyPlanEnvironment().StartEnvironment(onAfterDatabaseStartup);
+    }
+
+
+    private static IContainerEnvironmentBuilder GetFullMyPlanEnvironment()
+    {
+        return ContainerEnvironmentBuilderFactory.Create()
+            .WithKomposit()
+            .WithKontaktforloeb()
+            .WithBorgerindsats();
     }
 
     [OneTimeTearDown]

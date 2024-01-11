@@ -1,6 +1,6 @@
-﻿using Star.Borgerindsats.ClientApi.V2.Plan;
-using Star.Borgerindsats.ClientApi.Shared;
+﻿using Star.Borgerindsats.ClientApi.Shared;
 using Star.Borgerindsats.ClientApi.V1.Aktivitet;
+using Star.Borgerindsats.ClientApi.V2.Plan;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
 {
@@ -19,7 +19,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             EksternReferenceDto eksternReferenceDto2 = new EksternReferenceDto("Intern opgave hos CBrain", "2", EksternReferenceTypeCodeList.Jobannonce, ClientSystemTypeCodeList.CBrain);
             ICollection<EksternReferenceDto> eksternReferenceDtos = new List<EksternReferenceDto>() { eksternReferenceDto1, eksternReferenceDto2 };
             KontaktpersonDto kontaktpersonDto = new KontaktpersonDto("Kurt", "dwight@shrute-farms.com", "Dwight", "Kurt", "72217400");
-            AktivitetStamdataDto aktivitetStamdata = new AktivitetStamdataDto(Guid.NewGuid(),
+            AktivitetStamdataDto aktivitetStamdata = new AktivitetStamdataDto(null,
                 adresseDto,
                 "Skal lære at møde til tiden",
                 "Kontrol af mødedisciplin",

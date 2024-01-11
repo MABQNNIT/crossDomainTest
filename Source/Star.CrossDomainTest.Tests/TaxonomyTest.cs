@@ -1,5 +1,4 @@
 using Microsoft.Data.SqlClient;
-using Microsoft.Extensions.DependencyInjection;
 using Star.AuthAccessEngine.CodeLists;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
@@ -241,35 +240,81 @@ public partial class TaxonomyTest
         var builder = TestPersonBuilder.NoTestPerson();
 
         await using var executor = await TestExecutor.Create(builder, environmentBuilder);
-        var subjectSerialNumber =
-            TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
-        await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
+        await CreateIdentity(executor.Environment);
 
         _ = await executor.InTaxonomy()
             .AsStar(StarApplication.Taxonomy)
             .Call(x => x.EscoStar.V2.GetOccupations());
 
-        var correlationIdCollector = executor.ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
-        Console.WriteLine(correlationIdCollector.GetLatestCorrelationId());
+        var correlationIdCollector = (ICorrelationIdCollector)executor.ServiceProvider.GetService(typeof(ICorrelationIdCollector))!;
+        var latestCorrelationId = correlationIdCollector.GetLatestCorrelationId().ToString();
 
-        var taxonomyLogs = await GetLogsEcsLogEntries(executor.Environment.Taxonomy.WebApi!);
-        taxonomyLogs.Should().NotBeNull();
-        PrintCorrelationId(taxonomyLogs, "taxonomyLogs:");
+        // ApiGateway
+        var apiGatewayLogs = (await executor.Environment.ApiGateway.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>())
+            .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
+            .ToList();
 
-        var apiGwLogs = await GetLogsEcsLogEntries(executor.Environment.ApiGateway.WebApi!);
-        apiGwLogs.Should().NotBeNull();
-        PrintCorrelationId(apiGwLogs, "apiGwLogs:");
-
-
-        var idsLogs = await GetLogsEcsLogEntries(executor.Environment.IdentityServer.WebApi!);
-        idsLogs.Should().NotBeNull();
-        PrintCorrelationId(idsLogs, "idsLogs:");
+        apiGatewayLogs.Should().NotBeNullOrEmpty();
 
 
-        var authAccessLogs = await GetLogsEcsLogEntries(executor.Environment.AuthAccess.WebApi!);
-        authAccessLogs.Should().NotBeNull();
-        PrintCorrelationId(authAccessLogs, "authAccessLogs:");
+        // Taxonomy
+        var taxonomyLogs = (await executor.Environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
+            .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
+            .ToList();
+
+        taxonomyLogs.Should().NotBeNullOrEmpty();
+
+        // IdentityServer
+        var identityServiceLogs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
+            .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
+            .ToList();
+
+        identityServiceLogs.Should().NotBeNullOrEmpty();
+
+        // AuthAccessEngine
+        var authAccessLogs = (await executor.Environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
+            .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
+            .ToList();
+
+        authAccessLogs.Should().NotBeNullOrEmpty();
+
+        var allCorrelatedLogs = new List<EcsLogEntry>();
+        allCorrelatedLogs.AddRange(apiGatewayLogs);
+        allCorrelatedLogs.AddRange(taxonomyLogs);
+        allCorrelatedLogs.AddRange(identityServiceLogs);
+        allCorrelatedLogs.AddRange(authAccessLogs);
+
+        var logWithActiveOrganisation = allCorrelatedLogs.FirstOrDefault(l => l.Labels.XActiveOrganisation != null);
+        logWithActiveOrganisation.Should().NotBeNull();
+            
+        var activeUserOrganisation = JsonSerializer.Deserialize<EcsActiveOrganisation>(logWithActiveOrganisation.Labels.XActiveOrganisation);
+        activeUserOrganisation.OrganisationType.Should().Be(5);
+        activeUserOrganisation.OrganisationCode.Should().Be("16");
+
+
+        var logWithRequestUserMetadata = allCorrelatedLogs.FirstOrDefault(l => l.Labels.XRequestUserMetadata != null);
+        logWithRequestUserMetadata.Should().NotBeNull();
+
+        var requestUserMetadata = JsonSerializer.Deserialize<EcsRequestUserMetadata>(logWithActiveOrganisation.Labels.XRequestUserMetadata);
+        requestUserMetadata.ActiveOrganisation.OrganisationType.Should().Be(5);
+        requestUserMetadata.ActiveOrganisation.OrganisationCode.Should().Be("16");
+        requestUserMetadata.UserStructure.UserFullName.Should().Be("identifier");
+        requestUserMetadata.UserStructure.UserIdentifier.Should().Be("fullname");
+        requestUserMetadata.UserStructure.UserType.Should().Be(2);
+
+        // TODO: JDA: fjern denne, når testen er done!
+        var allCorrelatedLogsJson = ToIndentedJSon(allCorrelatedLogs);
+        Console.WriteLine(allCorrelatedLogsJson);
     }
+
+    [Test]
+    public async Task Hest()
+    {
+        string json = "{\u0022organisationType\u0022:5,\u0022organisationCode\u0022:\u002216\u0022}";
+        var ecsActiveOrganisation = JsonSerializer.Deserialize<EcsActiveOrganisation>(json);
+        Console.WriteLine(ecsActiveOrganisation);
+    }
+
 
     [Test]
     public async Task Taxonomy_flow_should_have_same_CorrelationId_all_the_way()

@@ -59,6 +59,13 @@ public class EcsLabels
     public string EntityType { get; set; }
 
     public string Property { get; set; }
+
+    [JsonPropertyName("Body")]
+    public string? Body { get; set; }
+
+    [JsonPropertyName("Certificate")]
+    public string? Certificate { get; set; }
+
 }
 
 public class EcsActiveOrganisation

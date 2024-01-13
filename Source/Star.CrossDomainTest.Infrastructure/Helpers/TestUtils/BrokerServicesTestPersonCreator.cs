@@ -16,9 +16,9 @@ internal class BrokerServicesTestPersonCreator : IBrokerServicesTestPersonCreato
 
     public IBrokerServicesTestPersonCreator WithJobCenter(string jobCenterCode)
     {
-        _actions.Add(async (dbHelper, testPerson) =>
+        _actions.Add((dbHelper, testPerson) =>
         {
-            await dbHelper.Insert("tblCprAuthority", new
+            return dbHelper.Insert("tblCprAuthority", new
             {
                 CivilregistrationIdentifier = testPerson.CivilRegistrationIdentifier,
                 MunicipalityCode = "101",
@@ -34,9 +34,9 @@ internal class BrokerServicesTestPersonCreator : IBrokerServicesTestPersonCreato
 
     public IBrokerServicesTestPersonCreator WithUnemploymentFund(string unemploymentFundCode, DateTime startDate, DateTime? endDate)
     {
-        _actions.Add(async (dbHelper, testPerson) =>
+        _actions.Add((dbHelper, testPerson) =>
         {
-            await dbHelper.Insert("tblUnemploymentFundMembership", new
+            return dbHelper.Insert("tblUnemploymentFundMembership", new
             {
                 MembershipIdentifier = Guid.NewGuid(),
                 PersonCivilRegistrationIdentifier = testPerson.CivilRegistrationIdentifier,
@@ -56,9 +56,9 @@ internal class BrokerServicesTestPersonCreator : IBrokerServicesTestPersonCreato
 
     public IBrokerServicesTestPersonCreator WithExternalOperatorRun(string cvr, string pNumber, string jobCenterCode, DateTime startDate, DateTime? endDate)
     {
-        _actions.Add(async (dbHelper, testPerson) =>
+        _actions.Add((dbHelper, testPerson) =>
         {
-            await dbHelper.Insert("tblEoRun", new
+            return dbHelper.Insert("tblEoRun", new
             {
                 RunIdentifier = Guid.NewGuid(),
                 PersonCivilRegistrationIdentifier = testPerson.CivilRegistrationIdentifier,

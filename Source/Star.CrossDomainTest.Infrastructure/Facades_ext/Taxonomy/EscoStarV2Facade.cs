@@ -7,12 +7,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy
 {
     public partial class EscoStarV2Facade : ServiceFacadeBase<EscoStarClient>
     {
-        public async Task<GetOccupationsResponseDto> GetOccupations(string idempotentHeader)
+        public Task<GetOccupationsResponseDto> GetOccupations(string idempotentHeader)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetOccupationsAsync(activeOrganisation, requestUserMetadata), idempotentHeader);
+            return Execute(x => x.GetOccupationsAsync(activeOrganisation, requestUserMetadata), idempotentHeader);
         }
     }
 }

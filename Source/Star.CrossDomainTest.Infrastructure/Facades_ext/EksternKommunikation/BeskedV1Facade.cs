@@ -7,12 +7,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
 {
     public partial class BeskedV1Facade : ServiceFacadeBase<BeskedClient>
     {
-        public async Task<GetBeskederResponseDto> GetBeskeder(string civilRegistrationIdentifier, DateTime? startTidspunkt, DateTime? slutTidspunkt, EntityTypeCodeList? entitetstype, int? antalBeskeder)
+        public Task<GetBeskederResponseDto> GetBeskeder(string civilRegistrationIdentifier, DateTime? startTidspunkt, DateTime? slutTidspunkt, EntityTypeCodeList? entitetstype, int? antalBeskeder)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetBeskederAsync(civilRegistrationIdentifier, startTidspunkt, slutTidspunkt, entitetstype, antalBeskeder, activeOrganisation, requestUserMetadata));
+            return Execute(x => x.GetBeskederAsync(civilRegistrationIdentifier, startTidspunkt, slutTidspunkt, entitetstype, antalBeskeder, activeOrganisation, requestUserMetadata));
         }
     }
 }

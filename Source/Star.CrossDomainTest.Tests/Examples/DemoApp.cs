@@ -56,9 +56,9 @@ public class DemoApp
         }
     }
 
-    private async Task VerifyIndirectCallsToCustomMock(TestExecutor executor)
+    private Task VerifyIndirectCallsToCustomMock(TestExecutor executor)
     {
-        await executor
+        return executor
             .InCustomMockServer(executor.Environment.Dawa!) // Specify which mock server you want to inspect (you might have many in your test)
             .Verify(apiResponse =>
             {
@@ -126,12 +126,12 @@ public class DemoApp
         }
     }
 
-    private async Task ExecuteSql(TestExecutor executor)
+    private Task ExecuteSql(TestExecutor executor)
     {
         //Specify in which database you want to use SQL
-        await executor.InJobSearch().ExecuteDbOperationAsync(async (helper, person) =>
+        return executor.InJobSearch().ExecuteDbOperationAsync((helper, person) =>
         {
-            await helper.ExecuteSqlCommandAsync(async command =>
+            return helper.ExecuteSqlCommandAsync(async command =>
             {
                 //Execute a query against the database. You can read (eg. for verification) or insert data if you like.
                 //WARNING: Typically you only want to insert data via SQL in very rare and specific cases. Normally you want to use either predefined builders or web service interaction to insert data

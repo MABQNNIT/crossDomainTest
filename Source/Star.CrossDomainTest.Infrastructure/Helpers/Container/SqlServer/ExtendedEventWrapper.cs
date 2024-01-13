@@ -51,11 +51,11 @@ internal class ExtendedEventWrapper : IExtendedEventWrapper
 
     }
 
-    public async Task StopExtendedEvents()
+    public Task StopExtendedEvents()
     {
         string sql = "ALTER EVENT SESSION[CrossDomainTest_Session] ON SERVER STATE = STOP;";
 
-        await _dbHelper.ExecuteSqlAsync(sql);
+        return _dbHelper.ExecuteSqlAsync(sql);
     }
 
     public async Task<IReadOnlyCollection<ExtendedEventItem>> GetExtendedEvents(Func<ExtendedEventItem, bool> filter)

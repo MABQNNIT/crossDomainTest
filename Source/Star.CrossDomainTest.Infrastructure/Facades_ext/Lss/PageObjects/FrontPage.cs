@@ -13,9 +13,9 @@ public class FrontPage : LssPageObjectBase<FrontPage>
         _searchButton = Arguments.Page.GetByTestId("PersonSearchButton").First;
     }
 
-    public async Task<StatusPage> SearchPerson(string? cpr = null)
+    public Task<StatusPage> SearchPerson(string? cpr = null)
     {
-        return await Execute(async arguments =>
+        return Execute(async arguments =>
         {
             await _searchCprInput.FillAsync(cpr ?? Arguments.TestExecutor.TestPerson.CivilRegistrationIdentifier);
             await _searchButton.ClickAsync();

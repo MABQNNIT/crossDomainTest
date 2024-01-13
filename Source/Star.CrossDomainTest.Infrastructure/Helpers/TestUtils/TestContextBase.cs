@@ -96,10 +96,10 @@ public abstract class TestContextBase<T, TBatchJobFacade>
 
     protected abstract string GetConnectionString();
 
-    public async Task ExecuteDbOperationAsync(Func<DbHelper, TestPerson, Task> func)
+    public Task ExecuteDbOperationAsync(Func<DbHelper, TestPerson, Task> func)
     {
         var dbHelper = new DbHelper(GetConnectionString());
-        await func(dbHelper, TestPerson);
+        return func(dbHelper, TestPerson);
     }
 
     protected abstract IEnumerable<EventReceiverContainer?> EventReceiverContainers { get; }

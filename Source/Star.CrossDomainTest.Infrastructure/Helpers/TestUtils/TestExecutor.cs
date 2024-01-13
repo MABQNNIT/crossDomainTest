@@ -92,7 +92,7 @@ public class TestExecutor : IAsyncDisposable
         return guid.ToString();
     }
 
-    private static async Task OnAfterDatabaseStartup(IContainerEnvironment environment)
+    private static Task OnAfterDatabaseStartup(IContainerEnvironment environment)
     {
         if (environment.ProfileDataDb is not null)
         {
@@ -101,13 +101,15 @@ public class TestExecutor : IAsyncDisposable
             string unemploymentFundClientCertificateUserName = ExtractGuid(Constants.UnemploymentFundClientCert.SubjectName);
             string lssUserName = Constants.LSSClientCertInfo.SubjectName;
 
-            await new ProfileDataBuilder(environment.ProfileDataDb.GetConnectionString(true))
+            return new ProfileDataBuilder(environment.ProfileDataDb.GetConnectionString(true))
                 .AddWebServiceUser(starClientCertificateUserName, x => x.WithStarApplication(StarApplication.DFDG, StarApplication.Jobnet, StarApplication.Komposit))
                 .AddWebServiceUser(lssUserName, x => x.WithStarApplication(StarApplication.LSS))
                 .AddWebServiceUser(jobCenterClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.JobCenter, "10100", "75100", "53000"))
                 .AddWebServiceUser(unemploymentFundClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.AKasse, "15", "17", "42"))
                 .Build();
         }
+
+        return Task.CompletedTask;
     }
 
     private IServiceProvider BuildServiceProvider(IContainerEnvironment environment)

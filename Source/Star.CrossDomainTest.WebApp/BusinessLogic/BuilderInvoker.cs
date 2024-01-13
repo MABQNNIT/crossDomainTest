@@ -8,12 +8,12 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
 {
     public class BuilderInvoker
     {
-        public async Task<TestPerson> Invoke(IEnumerable<MethodCall> methodsCalls, IContainerEnvironment environment)
+        public Task<TestPerson> Invoke(IEnumerable<MethodCall> methodsCalls, IContainerEnvironment environment)
         {
-            return await InvokeBuilder(methodsCalls.ToArray(), environment);
+            return InvokeBuilder(methodsCalls.ToArray(), environment);
         }
 
-        private async Task<TestPerson> InvokeBuilder(IEnumerable<MethodCall> methodCalls, IContainerEnvironment environment)
+        private Task<TestPerson> InvokeBuilder(IEnumerable<MethodCall> methodCalls, IContainerEnvironment environment)
         {
             TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
             foreach (MethodCall methodCall in methodCalls)
@@ -23,7 +23,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                 object?[] arguments = BuildArguments(methodCall.Parameters, method.GetParameters());
                 method.Invoke(builder, arguments);
             }
-            return await builder.Build(environment);
+            return builder.Build(environment);
         }
 
         private object?[] BuildArguments(IEnumerable<ParameterValue> parameters, ParameterInfo[] parameterInfos)

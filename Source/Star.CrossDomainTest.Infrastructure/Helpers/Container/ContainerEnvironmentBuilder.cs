@@ -1842,7 +1842,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             await Task.WhenAll(containerStartTask);
         }
-        catch (TimeoutException)
+        catch (TimeoutException)    
         {
             if (containerExitedObserver.ContainerExitedErrorMessage is not null)
             {

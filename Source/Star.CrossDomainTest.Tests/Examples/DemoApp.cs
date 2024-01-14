@@ -1,4 +1,5 @@
 ﻿using Star.Borgerkommunikation.CodeLists;
+using Star.JobSearch.ClientApi.V3.Cv;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
@@ -6,6 +7,9 @@ using Star.EksternKommunikation.Events.Security.V1;
 using Star.Foundation.EventCore;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.ClientApi.V1.CodeLists;
+using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
+using Microsoft.Extensions.DependencyInjection;
+using Star.Foundation.Framework.Cqs.BatchJob;
 
 namespace Star.CrossDomainTest.Tests.Examples;
 
@@ -53,6 +57,42 @@ public class DemoApp
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             await VerifyCprShownInLssIsCorrect(executor);
+        }
+    }
+
+
+    [Test]
+    public async Task Example3_()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+            .WithJobSearch()
+            .WithEksterneData()
+            .WithBorgerkommunikation();
+
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager().WithDefaultCv();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            await executor.Environment.Borgerkommunikation.EventReceiverEksterneData!.StopAsync();
+            await executor.Environment.JobSearch.BorgerKommunikationEventReceiver!.StopAsync();
+            await executor.InEksterneData().ExecuteDbOperationInStagingAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
+            IBatchJobResult batchJobResult = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2, waitForEventsToComplete: false);
+
+            var cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.GetCv());
+            VerifyAddress(cvAfterUpdate.ReturnValue, "Købmagergade");
+
+            await executor.Environment.Borgerkommunikation.EventReceiverEksterneData!.StartAsync();
+            await executor.Environment.JobSearch.BorgerKommunikationEventReceiver!.StartAsync();
+            var cvAfterUpdate2 = await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.GetCv());
+
+            IEventMonitor eventMonitor = executor.ServiceProvider.GetRequiredService<IEventMonitor>();
+            await eventMonitor.WaitForAllEventsToComplete(batchJobResult.LogOutput, executor.Environment, batchJobResult.CorrelationId);
+            VerifyAddress(cvAfterUpdate2.ReturnValue, "Gærtorvet");
+        }
+        static void VerifyAddress(GetCvResponseDto cv, string streetName)
+        {
+            PersonAddressDto actual = cv.CvProfile.AddressContactInfo;
+            actual.StreetName.Should().Be(streetName);
         }
     }
 
@@ -172,16 +212,6 @@ public class DemoApp
 
     private static IContainerEnvironmentBuilder MyEnvironmentBuilder()
     {
-        /*WARNING: the order in which you add the builder components does matter.
-         To ease the coding of the framework, the builder pattern does not "guide" the developer to a correct order :-(
-        Prefer this order: 
-        - MockServers
-        - Other infrastructure (RabbitMq, Redis)
-        - Databases (ProfileData, Domain-databases, IAM)
-        - Event Receivers
-        - WebApis, WebApps, BFF
-        - (Batch Jobs?)
-        */
         return ContainerEnvironmentBuilderFactory
             .Create()
             .WithJobSearch()

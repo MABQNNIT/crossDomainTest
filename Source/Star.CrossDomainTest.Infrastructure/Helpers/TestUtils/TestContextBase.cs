@@ -83,13 +83,13 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         return Create(TestPerson, securityContext, ServiceProvider);
     }
 
-    public async Task<IBatchJobResult> RunBatchJob(Func<TBatchJobFacade, IBatchJob> body)
+    public async Task<IBatchJobResult> RunBatchJob(Func<TBatchJobFacade, IBatchJob> body, bool waitForEventsToComplete = true)
     {
         IBatchJob batchJob = body(_batchJobFacade);
         BatchJobExecutionResult batchJobResult = await batchJob.Execute(Environment);
 
         IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
-        await eventMonitor.WaitForAllEventsToComplete(batchJobResult.LogOutput, Environment, batchJobResult.CorrelationId);
+        await eventMonitor.WaitForAllEventsToComplete(batchJobResult.LogOutput, Environment, batchJobResult.CorrelationId, waitForEventsToComplete);
 
         return new BatchJobCompletedResult(batchJobResult.ReturnCode, batchJob.CorrelationId);
     }

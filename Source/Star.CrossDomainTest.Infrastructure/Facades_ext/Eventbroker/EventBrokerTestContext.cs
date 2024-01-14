@@ -17,7 +17,7 @@ public class EventBrokerTestContext : TestContextBase<EventBrokerImpersonatedTes
     {
     }
 
-    public async Task<IActionCompletedResult> PublishEvent(IEvent @event)
+    public async Task<IActionCompletedResult> PublishEvent(IEvent @event, bool waitForEventsToComplete = true)
     {
         ICommandFeature<PublishEventCommandRequest> feature = ServiceProvider.GetRequiredService<ICommandFeature<PublishEventCommandRequest>>();
         IEventMonitor eventMonitor = ServiceProvider.GetRequiredService<IEventMonitor>();
@@ -32,7 +32,7 @@ public class EventBrokerTestContext : TestContextBase<EventBrokerImpersonatedTes
         string text = notificationReader.GetAllText();
 
         Guid correlationId = correlationIdProvider.GetCorrelationId();
-        await eventMonitor.WaitForAllEventsToComplete(text, Environment, correlationId);
+        await eventMonitor.WaitForAllEventsToComplete(text, Environment, correlationId, waitForEventsToComplete);
 
         return new EventPublishedResult(correlationId);
     }

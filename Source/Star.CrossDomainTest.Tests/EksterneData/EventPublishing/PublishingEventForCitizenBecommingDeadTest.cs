@@ -44,7 +44,6 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.CreateCv());
 
                 // Check at alt er sat korrekt op
-
                 var henvisningerBefore = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetAndenAktoerHenvisninger());
                 Assert.AreEqual(1, henvisningerBefore.ReturnValue.Henvisninger.Count());
                 Assert.AreEqual(andenAktoerInitialSlutDato, henvisningerBefore.ReturnValue.Henvisninger.ElementAt(0).SlutDato);

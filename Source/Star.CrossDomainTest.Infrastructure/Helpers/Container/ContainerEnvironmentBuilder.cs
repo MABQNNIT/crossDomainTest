@@ -226,18 +226,17 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region Borgerindsats
     private void WithBorgerindsatsDb()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
-
         const string databaseName = "Borgerindsats";
+
+        UsernamePasswordSet credentials = GetCredentialSet(databaseName);
         _containerEnvironment.Borgerindsats = _containerEnvironment.Borgerindsats with
         {
-            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentials)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/borgerindsats-db:{_containerEnvironment.Borgerindsats.ImageVersion}", databaseName, "Borgerindsats.mdf", "Borgerindsats_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/borgerindsats-db:{_containerEnvironment.Borgerindsats.ImageVersion}", databaseName, "Borgerindsats.mdf", "Borgerindsats_log.ldf", credentials);
         _dataFilesList.Add(databaseFiles);
     }
-
 
     private void WithBorgerindsatsWebApi()
     {
@@ -291,19 +290,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region Borgerkommunikation
     private void WithBorgerkommunikationDb()
     {
-        //UsernamePasswordSet credentialSet = new(
-        //    AppCredential: new("Borgerkommunikation_User", "Borgerkommunikation_User123@"),
-        //    DeployCredentials: new("Borgerkommunikation_Deploy", "Borgerkommunikation_Deploy123@"),
-        //    BatchjobCredentials: null);
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
-
         const string databaseName = "Borgerkommunikation";
+        UsernamePasswordSet credentials = GetCredentialSet(databaseName);
         _containerEnvironment.Borgerkommunikation = _containerEnvironment.Borgerkommunikation with
         {
-            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentials)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/borgerkommunikation-db:{_containerEnvironment.Borgerkommunikation.ImageVersion}", databaseName, "BorgerKommunikation.mdf", "BorgerKommunikation_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/borgerkommunikation-db:{_containerEnvironment.Borgerkommunikation.ImageVersion}", databaseName, "BorgerKommunikation.mdf", "BorgerKommunikation_log.ldf", credentials);
         _dataFilesList.Add(databaseFiles);
     }
 
@@ -362,18 +356,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region JobSearch
     private void WithJobSearchDb()
     {
-        //UsernamePasswordSet credentialSet = new(
-        //    AppCredential: new("JobSearch_user", "JobSearch_user123@"),
-        //    DeployCredentials: new("JobSearch_Deploy", "JobSearch_Deploy123@"),
-        //    BatchjobCredentials: new("Jobsearch_Batch", "Jobsearch_Batch123@")); //This user is likely not used in prod
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
-
         const string databaseName = "JobSearch";
+        UsernamePasswordSet credentials = GetCredentialSet(databaseName);
         _containerEnvironment.JobSearch = _containerEnvironment.JobSearch with
         {
-            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentials)
         };
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/jobsearch-db:{_containerEnvironment.JobSearch.ImageVersion}", databaseName, "JobSearch.mdf", "JobSearch_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/jobsearch-db:{_containerEnvironment.JobSearch.ImageVersion}", databaseName, "JobSearch.mdf", "JobSearch_log.ldf", credentials);
         _dataFilesList.Add(databaseFiles);
     }
 
@@ -481,19 +470,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region EksternKommunikation
     private void WithEksternKommunikationDb()
     {
-        //UsernamePasswordSet credentialSet = new(
-        //    AppCredential: new("Eksternkommunikation_User", "Eksternkommunikation_User123@"),
-        //    DeployCredentials: new("Eksternkommunikation_Deploy", "Eksternkommunikation_Deploy123@"),
-        //    BatchjobCredentials: null);
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
         const string databaseName = "Eksternkommunikation";
-
+        UsernamePasswordSet credentials = GetCredentialSet(databaseName);
         _containerEnvironment.EksternKommunikation = _containerEnvironment.EksternKommunikation with
         {
-            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentials)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/eksternkommunikation-db:{_containerEnvironment.EksternKommunikation.ImageVersion}", databaseName, "Eksternkommunikation.mdf", "Eksternkommunikation_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/eksternkommunikation-db:{_containerEnvironment.EksternKommunikation.ImageVersion}", databaseName, "Eksternkommunikation.mdf", "Eksternkommunikation_log.ldf", credentials);
         _dataFilesList.Add(databaseFiles);
     }
 
@@ -587,15 +571,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     private void WithEksterneDataDb()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
-
         const string databaseName = "EksterneData";
+        UsernamePasswordSet credentials = GetCredentialSet(databaseName);
         _containerEnvironment.EksterneData = _containerEnvironment.EksterneData with
         {
-            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentials)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/eksternedata-db:{_containerEnvironment.EksterneData.ImageVersion}", databaseName, "EksterneData.mdf", "EksterneData_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/eksternedata-db:{_containerEnvironment.EksterneData.ImageVersion}", databaseName, "EksterneData.mdf", "EksterneData_log.ldf", credentials);
         _dataFilesList.Add(databaseFiles);
     }
 
@@ -653,13 +636,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     private void WithStagingDwh()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
         const string databaseName = "Staging_DWH";
+        UsernamePasswordSet credentials = GetCredentialSet(databaseName, true);
         _containerEnvironment.EksterneData = _containerEnvironment.EksterneData with
         {
-            StagingDatabase = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+            StagingDatabase = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentials)
         };
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/staging_dwh-db:{_containerEnvironment.EksterneData.ImageVersion}", databaseName, "Staging_DWH.mdf", "Staging_DWH_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/staging_dwh-db:{_containerEnvironment.EksterneData.ImageVersion}", databaseName, "Staging_DWH.mdf", "Staging_DWH_log.ldf", credentials);
 
         _dataFilesList.Add(databaseFiles);
     }
@@ -668,19 +651,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region Kontaktforloeb
     private void WithKontaktforloebDb()
     {
-        //UsernamePasswordSet credentialSet = new(
-        //    AppCredential: new("Kontaktforleob_user", "Kontaktforleob_user123@"),
-        //    DeployCredentials: new("Kontaktforloeb_Deploy", "Kontaktforloeb_Deploy123@"),
-        //    BatchjobCredentials:new("Kontaktforloeb_Batch", "Kontaktforloeb_Batch123@"),
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
-
         const string databaseName = "Kontaktforloeb";
+        UsernamePasswordSet credentials = GetCredentialSet(databaseName);
         _containerEnvironment.Kontaktforloeb = _containerEnvironment.Kontaktforloeb with
         {
-            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentials)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/kontaktforloeb-db:{_containerEnvironment.Kontaktforloeb.ImageVersion}", databaseName, "Kontaktforloeb.mdf", "Kontaktforloeb_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/kontaktforloeb-db:{_containerEnvironment.Kontaktforloeb.ImageVersion}", databaseName, "Kontaktforloeb.mdf", "Kontaktforloeb_log.ldf", credentials);
         _dataFilesList.Add(databaseFiles);
     }
 
@@ -735,29 +713,27 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region Match
     private void WithMatchDb()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
-
         const string databaseName = "Match";
+        UsernamePasswordSet credentials = GetCredentialSet(databaseName);
         _containerEnvironment.Match = _containerEnvironment.Match with
         {
-            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentials)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/match-db:{_containerEnvironment.Match.ImageVersion}", databaseName, "Match.mdf", "Match_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/match-db:{_containerEnvironment.Match.ImageVersion}", databaseName, "Match.mdf", "Match_log.ldf", credentials);
         _dataFilesList.Add(databaseFiles);
     }
 
     private void WithKompositDb()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
-
         const string databaseName = "Komposit";
+        UsernamePasswordSet credentials = GetCredentialSet(databaseName, true);
         _containerEnvironment.Komposit = _containerEnvironment.Komposit with
         {
-            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentials)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/komposit-db:{_containerEnvironment.Komposit.ImageVersion}", databaseName, "Komposit.mdf", "Komposit_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/komposit-db:{_containerEnvironment.Komposit.ImageVersion}", databaseName, "Komposit.mdf", "Komposit_log.ldf", credentials);
         _dataFilesList.Add(databaseFiles);
     }
 
@@ -899,12 +875,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     private void WithTaxonomyDb()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
-
         const string databaseName = "Taxonomy";
-        _containerEnvironment.Taxonomy = _containerEnvironment.Taxonomy with { Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet) };
+        UsernamePasswordSet credentials = GetCredentialSet(databaseName);
+        _containerEnvironment.Taxonomy = _containerEnvironment.Taxonomy with
+        {
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentials)
+        };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/taxonomy-db-thin:{_containerEnvironment.Taxonomy.ImageVersion}", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/taxonomy-db-thin:{_containerEnvironment.Taxonomy.ImageVersion}", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentials);
         _dataFilesList.Add(databaseFiles);
     }
     private void WithTaxonomyWebApi()
@@ -913,10 +891,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
-            //.DependsOnExpression(() => _containerEnvironment.Taxonomy.Database)
-            //.DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
-            //.DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
-            //.DependsOnExpression(() => _containerEnvironment.ApiGateway.WebApi)
 
             .WithDependency(WithRabbitMq, _builtDependencies)
             .WithDependency(WithIdentityServerDb, _builtDependencies)
@@ -957,15 +931,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region VirksomhedsIndsats
     private void WithVirksomhedsIndsatsDb()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
-
         const string databaseName = "VirksomhedsIndsats";
+        UsernamePasswordSet credentials = GetCredentialSet(databaseName);
         _containerEnvironment.VirksomhedsIndsats = _containerEnvironment.VirksomhedsIndsats with
         {
-            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentials)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/virksomhedsindsats-db:{_containerEnvironment.VirksomhedsIndsats.ImageVersion}", databaseName, "VirksomhedsIndsats.mdf", "VirksomhedsIndsats_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/virksomhedsindsats-db:{_containerEnvironment.VirksomhedsIndsats.ImageVersion}", databaseName, "VirksomhedsIndsats.mdf", "VirksomhedsIndsats_log.ldf", credentials);
         _dataFilesList.Add(databaseFiles);
     }
 
@@ -1022,19 +995,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region VisiteringOgStatus
     private void WithVisiteringOgStatusDb()
     {
-        //UsernamePasswordSet credentialSet = new(
-        //    AppCredential: new("VisiteringOgStatus_user", "VisiteringOgStatus_user123@"),
-        //    DeployCredentials: new("VisiteringOgStatusn_Deploy", "VisiteringOgStatus_Deploy123@"),
-        //    BatchjobCredentials: null);
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
-
         const string databaseName = "VisiteringOgStatus";
+        UsernamePasswordSet credentials = GetCredentialSet(databaseName);
         _containerEnvironment.VisiteringOgStatus = _containerEnvironment.VisiteringOgStatus with
         {
-            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentials)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/visiteringogstatus-db:{_containerEnvironment.VisiteringOgStatus.ImageVersion}", databaseName, "VisiteringOgStatus.mdf", "VisiteringOgStatus_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/visiteringogstatus-db:{_containerEnvironment.VisiteringOgStatus.ImageVersion}", databaseName, "VisiteringOgStatus.mdf", "VisiteringOgStatus_log.ldf", credentials);
         _dataFilesList.Add(databaseFiles);
     }
 
@@ -1090,15 +1058,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region Ydelsesudstilling
     private void WithYdelsesudstillingDb()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
-
         const string databaseName = "Ydelsesudstilling";
+        UsernamePasswordSet credentials = GetCredentialSet(databaseName);
         _containerEnvironment.Ydelsesudstilling = _containerEnvironment.Ydelsesudstilling with
         {
-            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentials)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/ydelsesudstilling-db:{_containerEnvironment.Ydelsesudstilling.ImageVersion}", databaseName, "Ydelsesudstilling.mdf", "Ydelsesudstilling_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/ydelsesudstilling-db:{_containerEnvironment.Ydelsesudstilling.ImageVersion}", databaseName, "Ydelsesudstilling.mdf", "Ydelsesudstilling_log.ldf", credentials);
         _dataFilesList.Add(databaseFiles);
     }
 
@@ -1155,15 +1122,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region IdentityServer
     private IContainerEnvironmentBuilder WithIdentityServerDb()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
-
         const string databaseName = "IdentityServer";
+        UsernamePasswordSet credentials = GetCredentialSet(databaseName, true);
         _containerEnvironment.IdentityServer = _containerEnvironment.IdentityServer with
         {
-            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentials)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/identityserver-db-crossdomaintest:{_containerEnvironment.IdentityServer.ImageVersion}", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/identityserver-db-crossdomaintest:{_containerEnvironment.IdentityServer.ImageVersion}", databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentials);
 
         _dataFilesList.Add(databaseFiles);
         return this;
@@ -1273,16 +1239,15 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     private void WithStarLoginCertificateOidcDb()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
-
         const string databaseName = "StarloginCertificate";
+        UsernamePasswordSet credentials = GetCredentialSet(databaseName, true);
         _containerEnvironment.StarLoginCertificateOidc = _containerEnvironment.StarLoginCertificateOidc with
         {
-            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentials)
 
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/certificatelogin-db:{_containerEnvironment.StarLoginCertificateOidc.ImageVersion}", databaseName, "StarloginCertificate.mdf", "StarloginCertificate_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/certificatelogin-db:{_containerEnvironment.StarLoginCertificateOidc.ImageVersion}", databaseName, "StarloginCertificate.mdf", "StarloginCertificate_log.ldf", credentials);
 
         _dataFilesList.Add(databaseFiles);
     }
@@ -1337,15 +1302,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #region AuthAccess
     private IContainerEnvironmentBuilder WithAuthAccessDb()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
-
         const string databaseName = "AuthAccessEngineDb";
+        UsernamePasswordSet credentials = GetCredentialSet(databaseName);
         _containerEnvironment.AuthAccess = _containerEnvironment.AuthAccess with
         {
-            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentials)
         };
 
-        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/authaccess-db-thin:{_containerEnvironment.AuthAccess.ImageVersion}", databaseName, "AuthAccessEngineDb.mdf", "AuthAccessEngineDb_log.ldf", credentialSet);
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/authaccess-db-thin:{_containerEnvironment.AuthAccess.ImageVersion}", databaseName, "AuthAccessEngineDb.mdf", "AuthAccessEngineDb_log.ldf", credentials);
 
         _dataFilesList.Add(databaseFiles);
         return this;
@@ -1549,7 +1513,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
-
     private IContainerEnvironmentBuilder WithRabbitMq()
     {
         var portServer = PortManager.Instance.GetIncrementedRabbitMqServerPort();
@@ -1620,7 +1583,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         _containers.Add(container);
         return this;
     }
-
 
     public IContainerEnvironmentBuilder WithMockServerWebHook(string scriptSubFolder)
     {
@@ -1858,7 +1820,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private async Task StartDatabaseServer(IEnumerable<DatabaseFiles> dataFilesList)
     {
         await _containerEnvironment.DatabaseServer.Container.StartAsync();
-
         IEnumerable<Task> tasks = dataFilesList.Select(async item =>
         {
             string name = GetName($"{item.DatabaseName}_dbfiles");
@@ -1887,22 +1848,49 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             {
                 byte[]? addLoginScriptBytes = await container.ReadFileAsync("/app/AddLogins.sql");
                 string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
+
                 await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
             }
             catch (FileNotFoundException e)
             {
+                await Console.Error.WriteLineAsync($"Cannot find file /app/AddLogins.sql in {item.ImageName}");
                 // TODO: We do need this file but not all have implemented it.
             }
 
             foreach (string user in item.Credentials.GetAllUserNames())
             {
-                string sql3 = $"EXEC sp_change_users_login 'Auto_Fix', '{user}';";
-                await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql3, MsSqlBuilder.SaCredentials);
+                //this script will check for orphaned users
+                //SELECT dp.name AS 'OrphanedUserName'
+                //FROM sys.database_principals AS dp
+                //LEFT JOIN sys.server_principals AS sp ON dp.sid = sp.sid
+                //WHERE dp.type IN('U', 'S') AND-- U = Windows user, S = SQL user
+                //dp.sid IS NOT NULL AND sp.sid IS NULL;
+
+                string sql3 = $"ALTER USER [{user}] WITH LOGIN = [{user}];";
+                await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql3, MsSqlBuilder.SaCredentials, databaseName: item.DatabaseName);
             }
         });
 
         await Task.WhenAll(tasks);
         await _containerEnvironment.DatabaseServer.Container.GetExtendedEventWrapper().StartExtendedEvents();
+    }
+
+    private static UsernamePasswordSet GetCredentialSet(string databaseName, bool useSa = false)
+    {
+        if (useSa)
+        {
+            return new(
+                AppCredential: MsSqlBuilder.SaCredentials,
+                DeployCredentials: MsSqlBuilder.SaCredentials,
+                BatchjobCredentials: null);
+        }
+        else
+        {
+            return new(
+                AppCredential: new($"{databaseName}_User", $"{databaseName}_User123@"),
+                DeployCredentials: new($"{databaseName}_Deploy", $"{databaseName}_Deploy123@"),
+                BatchjobCredentials: null);
+        }
     }
 
     private string GetName(string containerName, bool addDomainSuffix)

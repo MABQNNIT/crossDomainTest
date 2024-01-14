@@ -7,7 +7,7 @@ public sealed class MsSqlContainer : DockerContainer
     {
     }
 
-    public async Task<ExecResult> ExecScriptAsync(string scriptContent, UsernamePassword credentials)
+    public async Task<ExecResult> ExecScriptAsync(string scriptContent, UsernamePassword credentials, string databaseName = "master")
     {
         var scriptFilePath =
             string.Join("/", string.Empty, "tmp", Guid.NewGuid().ToString("D"), Path.GetRandomFileName());
@@ -18,9 +18,11 @@ public sealed class MsSqlContainer : DockerContainer
             new[]
             {
                 "/opt/mssql-tools/bin/sqlcmd", "-b", "-r", "1", "-U", credentials.UserName, "-P", credentials.Password,
+                "-d", databaseName,
                 "-i", scriptFilePath
             }, CancellationToken.None).ConfigureAwait(false);
     }
+
 
     public IExtendedEventWrapper GetExtendedEventWrapper()
     {

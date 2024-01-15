@@ -59,7 +59,9 @@ public class DemoApp
         }
     }
 
-
+    /// <summary>
+    /// This test shows how to stop and restart containers in the test environment. This is ONLY intented for corner case scenarios.
+    /// </summary>
     [Test]
     public async Task Example3_StopAndRestartContainers()
     {
@@ -81,7 +83,7 @@ public class DemoApp
             IEventMonitorScope scope = await eventMonitor.StartScope(executor.Environment);
 
             // Afvikl batchjob
-            IBatchJobResult batchJobResult = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2, waitForEventsToComplete: true);
+            await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2, waitForEventsToComplete: true);
 
             // Verificér at adressen er uændret
             var cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.GetCv());

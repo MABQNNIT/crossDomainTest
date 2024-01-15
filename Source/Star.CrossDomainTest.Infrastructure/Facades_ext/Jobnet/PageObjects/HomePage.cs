@@ -12,9 +12,9 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
         _acceptRequiredCookiesButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Kun nødvendige cookies" });
     }
 
-    public async Task<FindJobPage> FindYourNewJobSearch(string searchString)
+    public Task<FindJobPage> FindYourNewJobSearch(string searchString)
     {
-        return await Execute(async arguments =>
+        return Execute(async arguments =>
         {
             await _findYourNewJobSearchField.FillAsync(searchString);
             await _searchButton.ClickAsync();
@@ -22,11 +22,13 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
         });
     }
 
-    public async Task AcceptCookies()
+    public Task AcceptCookies()
     {
         if (!Arguments.IsHeadLess)
         {
-            await _acceptRequiredCookiesButton.ClickAsync();
+            return _acceptRequiredCookiesButton.ClickAsync();
         }
+
+        return Task.CompletedTask;
     }
 }

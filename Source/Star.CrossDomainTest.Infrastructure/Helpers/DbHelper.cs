@@ -23,9 +23,9 @@ public class DbHelper
         }
     }
 
-    public async Task<int> Insert(string tableName, object parameters, string identityColumn)
+    public Task<int> Insert(string tableName, object parameters, string identityColumn)
     {
-        return await InsertPrivate(tableName, parameters, identityColumn);
+        return InsertPrivate(tableName, parameters, identityColumn);
     }
 
     public async Task Insert(string tableName, object parameters)

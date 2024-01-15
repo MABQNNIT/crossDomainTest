@@ -3,6 +3,7 @@
     public interface IEventMonitor
     {
         Task<IEventMonitorScope> StartScope(IContainerEnvironment environment);
-        Task WaitForAllEventsToComplete(string logOutput, IContainerEnvironment environment, Guid correlationId);
+        Task WaitForAllEventsToComplete(string logOutput, IContainerEnvironment environment, Guid correlationId,
+            bool waitForEventsToComplete);
     }
 }

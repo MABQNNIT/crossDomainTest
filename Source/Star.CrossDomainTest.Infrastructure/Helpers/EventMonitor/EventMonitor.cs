@@ -17,8 +17,13 @@ internal class EventMonitor : EventMonitorBase, IEventMonitor
         return EventMonitorScope.Start(_eventWaiter, environment);
     }
 
-    public async Task WaitForAllEventsToComplete(string logOutput, IContainerEnvironment environment, Guid correlationId)
+    public async Task WaitForAllEventsToComplete(string logOutput, IContainerEnvironment environment, Guid correlationId, bool waitForEventsToComplete)
     {
+        if (!waitForEventsToComplete)
+        {
+            //this 'backdoor' allows us to skip waiting for events to complete which is useful for some corner scenarioes
+            return;
+        }
         IEnumerable<PublishedEvent> publishedEvents = ExtractPublishedEvents(logOutput, correlationId).ToList();
 
         foreach (var publishedEvent in publishedEvents)

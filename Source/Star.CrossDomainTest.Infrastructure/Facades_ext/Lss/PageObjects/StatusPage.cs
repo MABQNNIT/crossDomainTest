@@ -13,18 +13,18 @@ public class StatusPage : LssPageObjectBase<StatusPage>
         _jobcenterTilknytningLink = Arguments.Page.GetByText("Redigér jobcentertilknytning");
     }
 
-    public async Task<CvPage> VisCv()
+    public Task<CvPage> VisCv()
     {
-        return await Execute(async arguments =>
+        return Execute(async arguments =>
         {
             await _visCvLink.ClickAsync();
             return new CvPage(arguments);
         });
     }
 
-    public async Task<JobcenterTilknytningPage> RedigerJobcentertilknytning()
+    public Task<JobcenterTilknytningPage> RedigerJobcentertilknytning()
     {
-        return await Execute(async arguments =>
+        return Execute(async arguments =>
         {
             await _jobcenterTilknytningLink.ClickAsync();
             return new JobcenterTilknytningPage(arguments);

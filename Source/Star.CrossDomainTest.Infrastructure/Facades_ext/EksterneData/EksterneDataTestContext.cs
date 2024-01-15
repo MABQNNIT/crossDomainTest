@@ -25,15 +25,15 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
         return new EksterneDataImpersonatedTestContext(new EksterneDataFacades(testPerson, securityContext, serviceProvider), Environment, eventMonitor, correlationIdCollector);
     }
 
-    public async Task ExecuteDbOperationInStagingAsync(Func<DbHelper, TestPerson, Task> func)
+    public Task ExecuteDbOperationInStagingAsync(Func<DbHelper, TestPerson, Task> func)
     {
         var dbHelper = new DbHelper(this.Environment.EksterneData.StagingDatabase.GetConnectionString(true));
-        await func(dbHelper, TestPerson);
+        return func(dbHelper, TestPerson);
     }
 
-    public static async Task InsertCprChange(string oldCivilRegistrationIdentifier, string newCivilRegistrationIdentifier, DbHelper dbHelper)
+    public static Task InsertCprChange(string oldCivilRegistrationIdentifier, string newCivilRegistrationIdentifier, DbHelper dbHelper)
     {
-        await dbHelper.Insert("Event.BorgerstamdataOpdateretEvent_v2", new
+        return dbHelper.Insert("Event.BorgerstamdataOpdateretEvent_v2", new
         {
             PersonNummer = newCivilRegistrationIdentifier,
             Personnummerhistorikstruktur = $"[{{\"Personnummer\":\"{oldCivilRegistrationIdentifier}\", \"Personstatus\":60, \"PersonnummerSlutdato\":\"1999-05-27T09:55:00+02:00\"}},{{\"Personnummer\":\"{newCivilRegistrationIdentifier}\", \"Personstatus\":1, \"PersonnummerSlutdato\":null}}]",
@@ -70,9 +70,9 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
         });
     }
 
-    public static async Task InsertBorgerstamdataOpdateretEventData(string streetName, string streetBuildingIdentifier, string postCodeIdentifier, string districtName, DbHelper dbHelper, TestPerson person)
+    public static Task InsertBorgerstamdataOpdateretEventData(string streetName, string streetBuildingIdentifier, string postCodeIdentifier, string districtName, DbHelper dbHelper, TestPerson person)
     {
-        await dbHelper.Insert("Event.BorgerstamdataOpdateretEvent_v2", new
+        return dbHelper.Insert("Event.BorgerstamdataOpdateretEvent_v2", new
         {
             PersonNummer = person.CivilRegistrationIdentifier,
             Personnummerhistorikstruktur = "[]",
@@ -109,9 +109,9 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
         });
     }
 
-    public static async Task InsertMunicipalityChange(int municipality, DbHelper dbHelper, TestPerson person)
+    public static Task InsertMunicipalityChange(int municipality, DbHelper dbHelper, TestPerson person)
     {
-        await dbHelper.Insert("Event.BorgerstamdataOpdateretEvent_v2", new
+        return dbHelper.Insert("Event.BorgerstamdataOpdateretEvent_v2", new
         {
             PersonNummer = person.CivilRegistrationIdentifier,
             Personnummerhistorikstruktur = "[]",
@@ -148,9 +148,9 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
         });
     }
 
-    public static async Task InsertCitizenBecommingDead(DbHelper dbHelper, TestPerson person)
+    public static Task InsertCitizenBecommingDead(DbHelper dbHelper, TestPerson person)
     {
-        await dbHelper.Insert("Event.BorgerstamdataOpdateretEvent_v2", new
+        return dbHelper.Insert("Event.BorgerstamdataOpdateretEvent_v2", new
         {
             PersonNummer = person.CivilRegistrationIdentifier,
             Personnummerhistorikstruktur = "[]",

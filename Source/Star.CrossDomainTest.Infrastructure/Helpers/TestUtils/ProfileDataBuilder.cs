@@ -73,9 +73,9 @@ public class ProfileDataBuilder
         }
     }
 
-    private async Task InsertAllowedOrganisation(string userName, AllowedOrganisation allowedOrganisation)
+    private Task InsertAllowedOrganisation(string userName, AllowedOrganisation allowedOrganisation)
     {
-        await _dbHelper.Insert("tblProfileDataInt", new
+        return _dbHelper.Insert("tblProfileDataInt", new
         {
             UserName = userName,
             ProfileName = allowedOrganisation.OrganisationLookupKey,
@@ -217,9 +217,9 @@ public class ProfileDataBuilder
         return map;
     }
 
-    private async Task<int> InsertUser(User user, int organisationId, int companyId)
+    private Task<int> InsertUser(User user, int organisationId, int companyId)
     {
-        return await _dbHelper.Insert("User", new
+        return _dbHelper.Insert("User", new
         {
             OrganisationId = organisationId,
             CompanyId = companyId,
@@ -236,9 +236,9 @@ public class ProfileDataBuilder
         }, "Id");
     }
 
-    private async Task InsertUserWebService(int userId)
+    private Task InsertUserWebService(int userId)
     {
-        await _dbHelper.Insert("UserWebService", new
+        return _dbHelper.Insert("UserWebService", new
         {
             UserId = userId,
             //,WebserviceId

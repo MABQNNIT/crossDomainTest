@@ -7,9 +7,9 @@ public class JobcenterTilknytningPage : LssPageObjectBase<JobcenterTilknytningPa
     {
     }
 
-    public async Task<StatusPage> SkiftJobcenter(string jobcenter)
+    public Task<StatusPage> SkiftJobcenter(string jobcenter)
     {
-        return await Execute(async arguments =>
+        return Execute(async arguments =>
         {
             await arguments.Page.GetById("JobCenter").SelectOptionAsync(jobcenter);
             await arguments.Page.GetByText("OK").ClickAsync();

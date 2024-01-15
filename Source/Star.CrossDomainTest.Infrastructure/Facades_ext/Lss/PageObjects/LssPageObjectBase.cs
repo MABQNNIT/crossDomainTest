@@ -12,5 +12,5 @@ public class LssPageObjectBase<T> : PageObjectBase<T> where T : PageObjectBase<T
         _page = args.Page;
     }
 
-    public async Task<string> GetHtml() => await _page.ContentAsync();
+    public Task<string> GetHtml() => _page.ContentAsync();
 }

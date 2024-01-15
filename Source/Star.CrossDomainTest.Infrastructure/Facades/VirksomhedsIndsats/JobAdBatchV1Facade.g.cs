@@ -70,32 +70,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             await Execute(x => x.DeleteActiveBatchJobAsync(batchJobName, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task DeleteQueuedAnkiroEventsForJobAd(DeleteQueuedAnkiroEventsForJobAdRequestDto body)
+        public async Task DeleteQueuedAnkiroEvent(int id)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.DeleteQueuedAnkiroEventsForJobAdAsync(activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task DeleteQueuedAnkiroEventsForJobAd(Action<DeleteQueuedAnkiroEventsForJobAdRequestDtoWrapper>? action = null)
-        {
-            DeleteQueuedAnkiroEventsForJobAdRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForDeleteQueuedAnkiroEventsForJobAdInJobAdBatchV1Facade();
-            action?.Invoke(input);
-            DeleteQueuedAnkiroEventsForJobAdRequestDto body = input.Build();
-
-            await DeleteQueuedAnkiroEventsForJobAd(body);
-        }
-
-        public class DeleteQueuedAnkiroEventsForJobAdRequestDtoWrapper
-        {
-             public ICollection<int> JobAdIds { get; set; }
-
-             public DeleteQueuedAnkiroEventsForJobAdRequestDto Build()
-             {
-                 return new DeleteQueuedAnkiroEventsForJobAdRequestDto(JobAdIds);
-             }
+            await Execute(x => x.DeleteQueuedAnkiroEventAsync(id, activeOrganisation, requestUserMetadata, requestId));
         }
 
         public async Task<GetJobAdsReadyToArchiveResponseDto> GetJobAdsReadyToArchive(int daysToKeepJobAds)

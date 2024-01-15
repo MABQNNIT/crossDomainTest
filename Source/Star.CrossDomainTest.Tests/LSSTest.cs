@@ -16,8 +16,10 @@ public class LssTest
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog
             .GetDagpengeModtager()
-            .InBorgerkommunikation(x => x.WithAuthorityJobCenter("75100", "JobCenter75100").WithAuthorityJobCenter("75101", "JobCenter75101"))
-            .InEksterneData(x => x.WithJobCenterInformation("Jobcenter Aarhus", 75100).WithJobCenterInformation("Jobcenter København", 10100))
+            .InBorgerkommunikation(x => x.WithAuthorityJobCenter("75100", "JobCenter75100")
+            .WithAuthorityJobCenter("75101", "JobCenter75101"))
+            .InEksterneData(x => x.WithJobCenterInformation("Jobcenter Aarhus", 75100)
+            .WithJobCenterInformation("Jobcenter København", 10100))
             .WithDefaultCv();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))

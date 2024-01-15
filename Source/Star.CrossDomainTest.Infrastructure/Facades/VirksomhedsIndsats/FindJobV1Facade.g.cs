@@ -41,12 +41,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             return await Execute(x => x.GetJobAdForAnkiroAsync(jobAdId, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetJobAdLogoByIdResponseDto> GetJobAdLogoById(int jobAdId)
+        public async Task<GetJobAdLogoResponseDto> GetJobAdLogo(int productionUnitId, int companyId, int jobAdId)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetJobAdLogoByIdAsync(jobAdId, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetJobAdLogoAsync(productionUnitId, companyId, jobAdId, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetJobPositionPostingResponseDto> GetJobPositionPosting(int jobAdId)

@@ -4,6 +4,8 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.Foundation.Framework.CodeListEnums;
+using Star.Foundation.TestFramework.Authorization;
+using Star.VirksomhedsIndsats.CrossDomainTest;
 using System.Security.Cryptography.X509Certificates;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
@@ -27,6 +29,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private readonly IList<StarApplication> _applications = new List<StarApplication>();
     private readonly HashSet<string> _builtDependencies = new();
     private readonly List<Action<IEnumerable<StarApplication>>> _eventReceiverActions = new();
+    private readonly IList<DatabaseSeed> _databaseSeeds = new List<DatabaseSeed>();
 
     internal ContainerEnvironmentBuilder()
     {
@@ -955,7 +958,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #endregion
 
     #region VirksomhedsIndsats
-    private void WithVirksomhedsIndsatsDb()
+    private void WithVirksomhedsIndsatsDb(bool seedDatabase = true)
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -967,6 +970,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/virksomhedsindsats-db:{_containerEnvironment.VirksomhedsIndsats.ImageVersion}", databaseName, "VirksomhedsIndsats.mdf", "VirksomhedsIndsats_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
+
+
+
+        if (seedDatabase)
+        {
+            _databaseSeeds.Add(new DatabaseSeed(_containerEnvironment.VirksomhedsIndsats.Database, (x, s) => new VirksomhedsIndsatsStaticTestDataCreatorFactory().Create(x).Create(s)));
+        }
     }
 
     private void WithVirksomhedsIndsatsWebApi()
@@ -1827,6 +1837,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         string fullDockerPullDebugString = string.Join(Environment.NewLine, _containers.Select(x => "docker pull " + x.Image.FullName).Distinct());
 
         await StartDatabaseServer(_dataFilesList);
+
+        await SeedDatabases(_databaseSeeds);
+
         await onAfterDatabaseStartup(_containerEnvironment);
         CancellationTokenSource cancellationTokenSource = new CancellationTokenSource();
         using ContainerExitedObserver containerExitedObserver = ContainerExitedObserver.Start(_containers, cancellationTokenSource);
@@ -1853,6 +1866,15 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         _containerEnvironment.Containers = new List<IContainer>(_containers).AsReadOnly();
         return _containerEnvironment;
+    }
+
+    private static async Task SeedDatabases(IList<DatabaseSeed> databaseSeeds)
+    {
+        foreach (DatabaseSeed databaseSeed in databaseSeeds)
+        {
+            string connectionString = databaseSeed.Database.GetConnectionString(true);
+            await databaseSeed.InsertData(connectionString, new TestDataSecurityContext());
+        }
     }
 
     private async Task StartDatabaseServer(IEnumerable<DatabaseFiles> dataFilesList)
@@ -1940,3 +1962,4 @@ public record DatabaseFiles(string ImageName, string DatabaseName, string DataFi
                 """;
     }
 }
+public record DatabaseSeed(DatabaseContext Database, Func<string, ISecurityContext, Task> InsertData);

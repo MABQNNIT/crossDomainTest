@@ -39,6 +39,7 @@ internal class EventMonitorBase
         IEnumerable<EventReceiverContainer> eventReceivers = environment.GetBusinessDomains()
             .SelectMany(x => x.GetEventReceiverContainers())
             .Where(x => x is not null)
+            .Where(x => x.State == TestcontainersStates.Running)
             .ToList()!;
 
         List<EventReceiverContainer> result = new List<EventReceiverContainer>();

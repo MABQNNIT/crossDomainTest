@@ -1,5 +1,5 @@
-﻿using Star.Borgerkommunikation.CodeLists;
-using Star.JobSearch.ClientApi.V3.Cv;
+﻿using Microsoft.Extensions.DependencyInjection;
+using Star.Borgerkommunikation.CodeLists;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
@@ -7,9 +7,8 @@ using Star.EksternKommunikation.Events.Security.V1;
 using Star.Foundation.EventCore;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.ClientApi.V1.CodeLists;
+using Star.JobSearch.ClientApi.V3.Cv;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
-using Microsoft.Extensions.DependencyInjection;
-using Star.Foundation.Framework.Cqs.BatchJob;
 
 namespace Star.CrossDomainTest.Tests.Examples;
 
@@ -62,7 +61,7 @@ public class DemoApp
 
 
     [Test]
-    public async Task Example3_()
+    public async Task Example3_StopAndRestartContainers()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
             .WithJobSearch()
@@ -73,20 +72,27 @@ public class DemoApp
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            await executor.Environment.Borgerkommunikation.EventReceiverEksterneData!.StopAsync();
+            // Stop EventReceiver i JobSearch, der lytter på events fra Borgerkommunikation
             await executor.Environment.JobSearch.BorgerKommunikationEventReceiver!.StopAsync();
             await executor.InEksterneData().ExecuteDbOperationInStagingAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
-            IBatchJobResult batchJobResult = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2, waitForEventsToComplete: false);
 
+            // Sæt monitorering af events op
+            IEventMonitor eventMonitor = executor.ServiceProvider.GetRequiredService<IEventMonitor>();
+            IEventMonitorScope scope = await eventMonitor.StartScope(executor.Environment);
+
+            // Afvikl batchjob
+            IBatchJobResult batchJobResult = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2, waitForEventsToComplete: true);
+
+            // Verificér at adressen er uændret
             var cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.GetCv());
             VerifyAddress(cvAfterUpdate.ReturnValue, "Købmagergade");
 
-            await executor.Environment.Borgerkommunikation.EventReceiverEksterneData!.StartAsync();
+            // Genstart EventReceiver og vent på afledte events
             await executor.Environment.JobSearch.BorgerKommunikationEventReceiver!.StartAsync();
-            var cvAfterUpdate2 = await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.GetCv());
+            await scope.WaitForAllEventsToComplete();
 
-            IEventMonitor eventMonitor = executor.ServiceProvider.GetRequiredService<IEventMonitor>();
-            await eventMonitor.WaitForAllEventsToComplete(batchJobResult.LogOutput, executor.Environment, batchJobResult.CorrelationId);
+            // Verificér at adressen er nu opdateret efter EventReceiveren har processeret eventet
+            var cvAfterUpdate2 = await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.GetCv());
             VerifyAddress(cvAfterUpdate2.ReturnValue, "Gærtorvet");
         }
         static void VerifyAddress(GetCvResponseDto cv, string streetName)

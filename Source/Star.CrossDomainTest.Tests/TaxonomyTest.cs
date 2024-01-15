@@ -330,6 +330,9 @@ public partial class TaxonomyTest
         requestUserMetadata.UserStructure.UserType.Should().Be(2);
 
         var logsWithCertificate = allCorrelatedLogs.FirstOrDefault(l => l.Labels.Certificate != null);
+        logsWithCertificate.Should().NotBeNull();
+        logsWithCertificate.Labels.Certificate.Should().Contain($"SERIALNUMBER=UI:DK-O:G:{subjectSerialNumber}");
+
         var logWithRequestBody = allCorrelatedLogs.FirstOrDefault(l => l.Labels.Body != null);
         //logWithRequestBody.Should().NotBeNull();
 

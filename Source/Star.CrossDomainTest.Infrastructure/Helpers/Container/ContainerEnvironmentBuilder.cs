@@ -1136,7 +1136,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             { StarApplication.VisiteringOgStatus, (cont) => _containerEnvironment.Ydelsesudstilling = _containerEnvironment.Ydelsesudstilling with { EventReceiverVisiteringOgStatus = cont } },
             { StarApplication.Taxonomy, (cont) =>_containerEnvironment. Ydelsesudstilling =_containerEnvironment. Ydelsesudstilling with { EventReceiverTaxonomy = cont } },
-            { StarApplication.EksterneData, (cont) =>_containerEnvironment. Ydelsesudstilling = _containerEnvironment.Ydelsesudstilling with { EventReceiverEksterneData = cont } },
             { StarApplication.Borgerkommunikation, (cont) => _containerEnvironment.Ydelsesudstilling =_containerEnvironment. Ydelsesudstilling with { EventReceiverBorgerkomm = cont } },
         };
 

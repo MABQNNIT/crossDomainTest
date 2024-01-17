@@ -99,16 +99,14 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 // Check kald til Ydelsesudstilling
                 var feriedagpengeperiode = await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.GetFeriedagpengeperiode(oldCivilRegistrationIdentifier, DateTime.Today.Year));
                 Assert.NotNull(feriedagpengeperiode.ReturnValue);
-                // TODO: Nedenstående Exception kastes ikke hvilket den skulle - koden skal genindsættes når FB405442 er rettet
-                //Assert.ThrowsAsync<ServiceCallFailedException>(async () =>
-                //{
-                //    await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.DeleteFeriedagpengeperiode(oldCivilRegistrationIdentifier, feriedagpengeId));
-                //});
+                Assert.ThrowsAsync<ServiceCallFailedException>(async () =>
+                {
+                    await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.DeleteFeriedagpengeperiode(oldCivilRegistrationIdentifier, feriedagpengeId));
+                });
 
-                // TODO: Følgende kald med det nye CPR fejler med: "Unknown cpr" - koden skal genindsættes når FB405442 er rettet
-                //feriedagpengeperiode = await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.GetFeriedagpengeperiode(newCivilRegistrationIdentifier, DateTime.Today.Year));
-                //Assert.NotNull(feriedagpengeperiode.ReturnValue);
-                //await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.DeleteFeriedagpengeperiode(newCivilRegistrationIdentifier, feriedagpengeId));
+                feriedagpengeperiode = await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.GetFeriedagpengeperiode(newCivilRegistrationIdentifier, DateTime.Today.Year));
+                Assert.NotNull(feriedagpengeperiode.ReturnValue);
+                await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.DeleteFeriedagpengeperiode(newCivilRegistrationIdentifier, feriedagpengeId));
 
                 // Check kald til EksternKommunikation
                 var beskeder = await executor.InEksternKommunikation().AsStar().Call(x => x.Besked.V1.GetBeskeder(oldCivilRegistrationIdentifier, DateTime.Now.AddDays(-20), DateTime.Now.AddDays(-10), EksternKommunikation.ClientApi.Shared.EntityTypeCodeList.CvStatus, 10));

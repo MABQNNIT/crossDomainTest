@@ -8,6 +8,7 @@ using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 using System;
 using System.Data;
 using System.IO;
+using System.Text.Json.Serialization;
 using OrganisationTypeCodeList = Star.Foundation.Framework.CodeListEnums.OrganisationTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests;
@@ -251,8 +252,8 @@ public partial class TaxonomyTest
         await using var executor = await TestExecutor.Create(builder, environmentBuilder);
         //await CreateIdentity(executor.Environment);
 
-        var conceptUriDa = "TestConceptsUriDa";
-        _ = await CreateOcupation(executor, conceptUriDa);
+        var conceptUriDaToTest = "TestConceptsUriDa";
+        _ = await CreateOcupation(executor, conceptUriDaToTest);
         
         var updateOccupationDto = new UpdateOccupationDto(
             additionalInformation: "Version 1.0",
@@ -260,7 +261,7 @@ public partial class TaxonomyTest
             escoStarStatus: EscoStarStatusCodeList.Inaktiv,
             escoStarType: EscoStarTypeCodeList.IkkeDefineret,
             preferredLabelDa: "Militært arbejde",
-            conceptUriDa: conceptUriDa,
+            conceptUriDa: conceptUriDaToTest,
             euescoStatusType: EuEscoStatusTypeCodeList.Opdateret
         );
 
@@ -334,14 +335,10 @@ public partial class TaxonomyTest
         logsWithCertificate.Labels.Certificate.Should().Contain($"SERIALNUMBER=UI:DK-O:G:{subjectSerialNumber}");
 
         var logWithRequestBody = allCorrelatedLogs.FirstOrDefault(l => l.Labels.Body != null);
-        //logWithRequestBody.Should().NotBeNull();
+        logWithRequestBody.Should().NotBeNull();
 
-        //var requestBody = JsonSerializer.Deserialize<EcsRequestUserMetadata>(logWithActiveOrganisation.Labels.Body);
-
-
-        // TODO: JDA: fjern denne, når testen er done!
-        var allCorrelatedLogsJson = ToIndentedJSon(allCorrelatedLogs);
-        Console.WriteLine(allCorrelatedLogsJson);
+        var loggedRequestBody = JsonSerializer.Deserialize<TaxonomyRequestBody>(logWithRequestBody.Labels.Body);
+        loggedRequestBody.Occupation.ConceptUriDa.Should().Be(conceptUriDaToTest);
     }
 
     [Test]
@@ -634,4 +631,34 @@ VALUES
 
         return occupationDto;
     }
+}
+
+public class TaxonomyRequestBody
+{
+    [JsonPropertyName("occupation")]
+    public TaxonomyOccupation Occupation { get; set; }
+}
+
+public class TaxonomyOccupation
+{
+    [JsonPropertyName("additionalInformation")]
+    public string? AdditionalInformation { get; set; }
+    
+    [JsonPropertyName("conceptUriDa")]
+    public string? ConceptUriDa { get; set; }
+    
+    [JsonPropertyName("descriptionDa")]
+    public string? DescriptionDa { get; set; }
+    
+    [JsonPropertyName("escoStarStatus")]
+    public int EscoStarStatus { get; set; }
+    
+    [JsonPropertyName("escoStarType")]
+    public int EscoStarType { get; set; }
+    
+    [JsonPropertyName("euescoStatusType")]
+    public int EuescoStatusType { get; set; }
+    
+    [JsonPropertyName("preferredLabelDa")]
+    public string? PreferredLabelDa { get; set; }
 }

@@ -238,7 +238,7 @@ public partial class TaxonomyTest
     [Test]
     public async Task Taxonomy_should_log_WebsUserAccess()
     {
-        
+        // ***** Arrange ***** 
         var environmentBuilder = CreateTaxonomyEnvironment();
 
         var subjectSerialNumber = TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
@@ -250,7 +250,6 @@ public partial class TaxonomyTest
                 .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte()));
 
         await using var executor = await TestExecutor.Create(builder, environmentBuilder);
-        //await CreateIdentity(executor.Environment);
 
         var conceptUriDaToTest = "TestConceptsUriDa";
         _ = await CreateOcupation(executor, conceptUriDaToTest);
@@ -265,46 +264,27 @@ public partial class TaxonomyTest
             euescoStatusType: EuEscoStatusTypeCodeList.Opdateret
         );
 
+        // ***** Act ***** 
         _ = await executor.InTaxonomy()
             .AsStar(StarApplication.Taxonomy)
             .Call(x => x.EscoStar.V2.UpdateOccupation(new UpdateOccupationRequestDto(updateOccupationDto)));
 
-        await WriteLog(executor, executor.Environment.ApiGateway);
-        await WriteLog(executor, executor.Environment.Taxonomy);
-        await WriteLog(executor, executor.Environment.IdentityServer);
-        await WriteLog(executor, executor.Environment.AuthAccess);
+        // ***** Assert ***** 
 
         var correlationIdCollector = (ICorrelationIdCollector)executor.ServiceProvider.GetService(typeof(ICorrelationIdCollector))!;
         var latestCorrelationId = correlationIdCollector.GetLatestCorrelationId().ToString();
 
         // ApiGateway
-        var apiGatewayLogs = (await executor.Environment.ApiGateway.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>())
-            .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
-            .ToList();
-
-        apiGatewayLogs.Should().NotBeNullOrEmpty();
-
-
+        var apiGatewayLogs = await GetLogs(executor.Environment.ApiGateway.WebApi!, latestCorrelationId);
+        
         // Taxonomy
-        var taxonomyLogs = (await executor.Environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
-            .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
-            .ToList();
-
-        taxonomyLogs.Should().NotBeNullOrEmpty();
+        var taxonomyLogs = await GetLogs(executor.Environment.Taxonomy.WebApi!, latestCorrelationId);
 
         // IdentityServer
-        var identityServiceLogs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
-            .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
-            .ToList();
-
-        identityServiceLogs.Should().NotBeNullOrEmpty();
+        var identityServiceLogs = await GetLogs(executor.Environment.IdentityServer.WebApi!, latestCorrelationId); 
 
         // AuthAccessEngine
-        var authAccessLogs = (await executor.Environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
-            .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
-            .ToList();
-
-        authAccessLogs.Should().NotBeNullOrEmpty();
+        var authAccessLogs = await GetLogs(executor.Environment.AuthAccess.WebApi!, latestCorrelationId);
 
         var allCorrelatedLogs = new List<EcsLogEntry>();
         allCorrelatedLogs.AddRange(apiGatewayLogs);
@@ -457,6 +437,16 @@ public partial class TaxonomyTest
         var logs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>())
             .ToList();
         logs.Should().NotBeNull();
+    }
+
+    private static async Task<List<EcsLogEntry>> GetLogs(WebApiContainer webApi, string latestCorrelationId)
+    {
+        var apiGatewayLogs = (await webApi.LogFileReader.ReadLogLines<EcsLogEntry>())
+            .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
+            .ToList();
+
+        apiGatewayLogs.Should().NotBeNullOrEmpty();
+        return apiGatewayLogs;
     }
 
     private static string LogLinesToJSon(IEnumerable<string> logLines)

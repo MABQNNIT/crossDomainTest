@@ -33,10 +33,10 @@ public class EcsLabels
     public string Traceparent { get; set; }
 
     [JsonPropertyName("x-activeOrganisation")]
-    public string XActiveOrganisation { get; set; }
+    public string? XActiveOrganisation { get; set; }
 
     [JsonPropertyName("x-requestUserMetadata")]
-    public string XRequestUserMetadata { get; set; }
+    public string? XRequestUserMetadata { get; set; }
 
     public string Audience { get; set; }
 
@@ -59,4 +59,42 @@ public class EcsLabels
     public string EntityType { get; set; }
 
     public string Property { get; set; }
+
+    [JsonPropertyName("Body")]
+    public string? Body { get; set; }
+
+    [JsonPropertyName("Certificate")]
+    public string? Certificate { get; set; }
+
+}
+
+public class EcsActiveOrganisation
+{
+    [JsonPropertyName("organisationType")]
+    public int OrganisationType { get; set; }
+    
+    [JsonPropertyName("organisationCode")]
+    public string OrganisationCode { get; set; }
+}
+
+public class EcsRequestUserMetadata
+{
+    [JsonPropertyName("requestOrganisationStructure")]
+    public EcsActiveOrganisation ActiveOrganisation { get; set; }
+
+    [JsonPropertyName("requestUserStructure")]
+    public EcsUserStructure UserStructure { get; set; }
+}
+
+public class EcsUserStructure
+{
+    [JsonPropertyName("requestUserType")]
+    public int UserType { get; set; }
+
+    [JsonPropertyName("userFullName")]
+    public string UserFullName { get; set; }
+
+    [JsonPropertyName("userIdentifier")]
+    public string UserIdentifier { get; set; }
+
 }

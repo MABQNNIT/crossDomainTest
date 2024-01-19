@@ -1,12 +1,14 @@
 using Microsoft.Data.SqlClient;
-using Microsoft.Extensions.DependencyInjection;
 using Star.AuthAccessEngine.CodeLists;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
+using System;
+using System.Data;
 using System.IO;
+using System.Text.Json.Serialization;
 using OrganisationTypeCodeList = Star.Foundation.Framework.CodeListEnums.OrganisationTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests;
@@ -236,39 +238,107 @@ public partial class TaxonomyTest
     [Test]
     public async Task Taxonomy_should_log_WebsUserAccess()
     {
+        
         var environmentBuilder = CreateTaxonomyEnvironment();
 
-        var builder = TestPersonBuilder.NoTestPerson();
+        var subjectSerialNumber = TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
+
+        var builder = TestPersonBuilder.Create()
+            .InAuthAccessEngine(x => x.CreateSystem2SystemIdentity(subjectSerialNumber)
+                .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR,
+                    Convert.ToString((int)StarApplication.Taxonomy))
+                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte()));
 
         await using var executor = await TestExecutor.Create(builder, environmentBuilder);
-        var subjectSerialNumber =
-            TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
-        await CreateIdentity(executor.Environment, subjectSerialNumber: subjectSerialNumber);
+        //await CreateIdentity(executor.Environment);
+
+        var conceptUriDaToTest = "TestConceptsUriDa";
+        _ = await CreateOcupation(executor, conceptUriDaToTest);
+        
+        var updateOccupationDto = new UpdateOccupationDto(
+            additionalInformation: "Version 1.0",
+            descriptionDa: "123",
+            escoStarStatus: EscoStarStatusCodeList.Inaktiv,
+            escoStarType: EscoStarTypeCodeList.IkkeDefineret,
+            preferredLabelDa: "Militært arbejde",
+            conceptUriDa: conceptUriDaToTest,
+            euescoStatusType: EuEscoStatusTypeCodeList.Opdateret
+        );
 
         _ = await executor.InTaxonomy()
             .AsStar(StarApplication.Taxonomy)
-            .Call(x => x.EscoStar.V2.GetOccupations());
+            .Call(x => x.EscoStar.V2.UpdateOccupation(new UpdateOccupationRequestDto(updateOccupationDto)));
 
-        var correlationIdCollector = executor.ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
-        Console.WriteLine(correlationIdCollector.GetLatestCorrelationId());
+        await WriteLog(executor, executor.Environment.ApiGateway);
+        await WriteLog(executor, executor.Environment.Taxonomy);
+        await WriteLog(executor, executor.Environment.IdentityServer);
+        await WriteLog(executor, executor.Environment.AuthAccess);
 
-        var taxonomyLogs = await GetLogsEcsLogEntries(executor.Environment.Taxonomy.WebApi!);
-        taxonomyLogs.Should().NotBeNull();
-        PrintCorrelationId(taxonomyLogs, "taxonomyLogs:");
+        var correlationIdCollector = (ICorrelationIdCollector)executor.ServiceProvider.GetService(typeof(ICorrelationIdCollector))!;
+        var latestCorrelationId = correlationIdCollector.GetLatestCorrelationId().ToString();
 
-        var apiGwLogs = await GetLogsEcsLogEntries(executor.Environment.ApiGateway.WebApi!);
-        apiGwLogs.Should().NotBeNull();
-        PrintCorrelationId(apiGwLogs, "apiGwLogs:");
+        // ApiGateway
+        var apiGatewayLogs = (await executor.Environment.ApiGateway.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>())
+            .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
+            .ToList();
 
-
-        var idsLogs = await GetLogsEcsLogEntries(executor.Environment.IdentityServer.WebApi!);
-        idsLogs.Should().NotBeNull();
-        PrintCorrelationId(idsLogs, "idsLogs:");
+        apiGatewayLogs.Should().NotBeNullOrEmpty();
 
 
-        var authAccessLogs = await GetLogsEcsLogEntries(executor.Environment.AuthAccess.WebApi!);
-        authAccessLogs.Should().NotBeNull();
-        PrintCorrelationId(authAccessLogs, "authAccessLogs:");
+        // Taxonomy
+        var taxonomyLogs = (await executor.Environment.Taxonomy.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
+            .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
+            .ToList();
+
+        taxonomyLogs.Should().NotBeNullOrEmpty();
+
+        // IdentityServer
+        var identityServiceLogs = (await executor.Environment.IdentityServer.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
+            .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
+            .ToList();
+
+        identityServiceLogs.Should().NotBeNullOrEmpty();
+
+        // AuthAccessEngine
+        var authAccessLogs = (await executor.Environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
+            .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
+            .ToList();
+
+        authAccessLogs.Should().NotBeNullOrEmpty();
+
+        var allCorrelatedLogs = new List<EcsLogEntry>();
+        allCorrelatedLogs.AddRange(apiGatewayLogs);
+        allCorrelatedLogs.AddRange(taxonomyLogs);
+        allCorrelatedLogs.AddRange(identityServiceLogs);
+        allCorrelatedLogs.AddRange(authAccessLogs);
+
+        var logWithActiveOrganisation = allCorrelatedLogs.FirstOrDefault(l => l.Labels.XActiveOrganisation != null);
+        logWithActiveOrganisation.Should().NotBeNull();
+
+        var activeUserOrganisation = JsonSerializer.Deserialize<EcsActiveOrganisation>(logWithActiveOrganisation.Labels.XActiveOrganisation);
+        activeUserOrganisation.OrganisationType.Should().Be(5);
+        activeUserOrganisation.OrganisationCode.Should().Be("16");
+
+
+        var logWithRequestUserMetadata = allCorrelatedLogs.FirstOrDefault(l => l.Labels.XRequestUserMetadata != null);
+        logWithRequestUserMetadata.Should().NotBeNull();
+
+        var requestUserMetadata = JsonSerializer.Deserialize<EcsRequestUserMetadata>(logWithActiveOrganisation.Labels.XRequestUserMetadata);
+        requestUserMetadata.ActiveOrganisation.OrganisationType.Should().Be(5);
+        requestUserMetadata.ActiveOrganisation.OrganisationCode.Should().Be("16");
+        requestUserMetadata.UserStructure.UserFullName.Should().Be("identifier");
+        requestUserMetadata.UserStructure.UserIdentifier.Should().Be("fullname");
+        requestUserMetadata.UserStructure.UserType.Should().Be(2);
+
+        var logsWithCertificate = allCorrelatedLogs.FirstOrDefault(l => l.Labels.Certificate != null);
+        logsWithCertificate.Should().NotBeNull();
+        logsWithCertificate.Labels.Certificate.Should().Contain($"SERIALNUMBER=UI:DK-O:G:{subjectSerialNumber}");
+
+        var logWithRequestBody = allCorrelatedLogs.FirstOrDefault(l => l.Labels.Body != null);
+        logWithRequestBody.Should().NotBeNull();
+
+        var loggedRequestBody = JsonSerializer.Deserialize<TaxonomyRequestBody>(logWithRequestBody.Labels.Body);
+        loggedRequestBody.Occupation.ConceptUriDa.Should().Be(conceptUriDaToTest);
     }
 
     [Test]
@@ -496,5 +566,99 @@ public partial class TaxonomyTest
         return (await webApiContainer.LogFileReader.ReadLogLines<EcsLogEntry>(logLevels)).ToList();
     }
 
+    private static async Task<OccupationDto> CreateOcupation(
+        TestExecutor testExecutor, 
+        string conceptUriDa = "TestConceptsUriDa")
+    {
+        var occupationDto = new OccupationDto(
+            additionalInformation: "",
+            aliases: Array.Empty<AliasDto>(),
+            conceptUriDa: conceptUriDa,
+            conceptUriEu: "",
+            definition: "",
+            descriptionDa: "",
+            descriptionEu: "",
+            escoStarStatus: EscoStarStatusCodeList.Inaktiv,
+            escoStarType: EscoStarTypeCodeList.IkkeDefineret,
+            escoStatus: "",
+            euescoStatusType: EuEscoStatusTypeCodeList.Ny,
+            iscoCode: "",
+            iscoGroup: "",
+            modifiedByEuDateTime: null,
+            parentConceptUriDa: null,
+            preferredLabelDa: "",
+            preferredLabelEu: "",
+            preferredLabelsForeign: Array.Empty<PreferredLabelForeignDto>(),
+            regulatedProfessionNote: "",
+            schemes: Array.Empty<SchemeDto>(),
+            scopeNote: "",
+            tags: Array.Empty<TagDto>(),
+            validFrom: DateTime.Now.AddDays(-60),
+            validTo: DateTime.Now.AddDays(60)
+        );
 
+        var connectionString = testExecutor.Environment.Taxonomy.Database.GetConnectionString(true);
+
+        await using var conn = new SqlConnection(connectionString);
+        await using var cmd = conn.CreateCommand();
+        cmd.Parameters.Add(nameof(occupationDto.ConceptUriDa), SqlDbType.Char).Value = occupationDto.ConceptUriDa;
+        cmd.Parameters.Add(nameof(occupationDto.EscoStarStatus), SqlDbType.Int).Value = occupationDto.EscoStarStatus;
+        cmd.Parameters.Add(nameof(occupationDto.EscoStarType), SqlDbType.Int).Value = occupationDto.EscoStarType;
+        cmd.Parameters.Add(nameof(occupationDto.EuescoStatusType), SqlDbType.Int).Value = occupationDto.EuescoStatusType;
+
+        cmd.CommandText = @"
+INSERT INTO [Esco].[Occupation]
+(
+    ConceptUriDa,
+    EscoStarStatus,
+    EscoStarType,
+    ExternalVersionIdentifier,
+    MetadataJson,
+    EUESCOStatusType
+)
+VALUES
+(
+    @ConceptUriDa,
+    @EscoStarStatus,
+    @EscoStarType,
+    NEWID(),
+    '{}',
+    @EUESCOStatusType
+)";
+
+        conn.Open();
+        cmd.ExecuteNonQuery();
+
+        return occupationDto;
+    }
+}
+
+public class TaxonomyRequestBody
+{
+    [JsonPropertyName("occupation")]
+    public TaxonomyOccupation Occupation { get; set; }
+}
+
+public class TaxonomyOccupation
+{
+    [JsonPropertyName("additionalInformation")]
+    public string? AdditionalInformation { get; set; }
+    
+    [JsonPropertyName("conceptUriDa")]
+    public string? ConceptUriDa { get; set; }
+    
+    [JsonPropertyName("descriptionDa")]
+    public string? DescriptionDa { get; set; }
+    
+    [JsonPropertyName("escoStarStatus")]
+    public int EscoStarStatus { get; set; }
+    
+    [JsonPropertyName("escoStarType")]
+    public int EscoStarType { get; set; }
+    
+    [JsonPropertyName("euescoStatusType")]
+    public int EuescoStatusType { get; set; }
+    
+    [JsonPropertyName("preferredLabelDa")]
+    public string? PreferredLabelDa { get; set; }
 }

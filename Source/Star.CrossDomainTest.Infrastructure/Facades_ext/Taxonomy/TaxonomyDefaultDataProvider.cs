@@ -1,5 +1,6 @@
 ﻿#nullable disable
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
+using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 
@@ -44,6 +45,17 @@ public class TaxonomyDefaultDataProvider : ITaxonomyDefaultDataProvider
 
     public EscoStarV2Facade.UpdateOccupationRequestDtoWrapper GetDefaultDataForUpdateOccupationInEscoStarV2Facade()
     {
-        throw new NotImplementedException();
+        return new EscoStarV2Facade.UpdateOccupationRequestDtoWrapper
+        {
+            Occupation = new(
+                additionalInformation: "Version 1.0",
+                descriptionDa: "123",
+                escoStarStatus: EscoStarStatusCodeList.Inaktiv,
+                escoStarType: EscoStarTypeCodeList.IkkeDefineret,
+                preferredLabelDa: "Militært arbejde",
+                conceptUriDa: "TestConceptsUriDa",
+                euescoStatusType:EuEscoStatusTypeCodeList.Opdateret
+            )
+        };
     }
 }

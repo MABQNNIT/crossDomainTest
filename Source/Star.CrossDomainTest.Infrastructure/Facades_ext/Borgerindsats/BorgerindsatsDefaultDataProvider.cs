@@ -1,6 +1,6 @@
-﻿using Star.Borgerindsats.ClientApi.V2.Plan;
-using Star.Borgerindsats.ClientApi.Shared;
+﻿using Star.Borgerindsats.ClientApi.Shared;
 using Star.Borgerindsats.ClientApi.V1.Aktivitet;
+using Star.Borgerindsats.ClientApi.V2.Plan;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
 {
@@ -127,7 +127,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             Star.Borgerindsats.ClientApi.V2.Plan.MyndighedDto myndighed = new Star.Borgerindsats.ClientApi.V2.Plan.MyndighedDto("101", OrganisationTypeCodeList.AKasse);
             Star.Borgerindsats.ClientApi.V2.Plan.SagsbehandlerDto sagsbehandler = new Star.Borgerindsats.ClientApi.V2.Plan.SagsbehandlerDto("mock", "mock@gmail.com", "mock", "mock", "00000000", "11223344");
             Star.Borgerindsats.ClientApi.V2.Plan.AnsvarligMyndighedDto ansvarligMyndighed = new Star.Borgerindsats.ClientApi.V2.Plan.AnsvarligMyndighedDto(myndighed, sagsbehandler);
-            CreateMaalDto maal = new CreateMaalDto(Guid.NewGuid(), "målbeskrivelse", "målkode", MaalKodeTypeCodeList.Disco, 1);
+            CreateMaalDto maal = new CreateMaalDto(Guid.NewGuid(), "målbeskrivelse", null, "målkode", MaalKodeTypeCodeList.Disco, 1);
             CreatePlanmaalDto planmaal = new CreatePlanmaalDto(ansvarligMyndighed, new List<CreateMaalDto> { maal }, DateTime.Now, "mock");
             wrapper.PlanType = PlanTypeCodeList.Jobplan;
             wrapper.Planmaal = planmaal;

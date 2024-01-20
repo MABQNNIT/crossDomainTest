@@ -1,5 +1,7 @@
 using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
+using Star.Borgerindsats.CrossDomainTest;
+using Star.Borgerkommunikation.CrossDomainTest;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
@@ -227,7 +229,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     }
 
     #region Borgerindsats
-    private void WithBorgerindsatsDb()
+    private void WithBorgerindsatsDb(bool seedDatabase = true)
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -239,6 +241,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/borgerindsats-db:{_containerEnvironment.Borgerindsats.ImageVersion}", databaseName, "Borgerindsats.mdf", "Borgerindsats_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
+
+        if (seedDatabase)
+        {
+            _databaseSeeds.Add(new DatabaseSeed(_containerEnvironment.Borgerindsats.Database, (x, s) => new BorgerindsatsStaticTestDataCreatorFactory().Create(x).Create(s)));
+        }
     }
 
 
@@ -292,7 +299,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     #endregion
 
     #region Borgerkommunikation
-    private void WithBorgerkommunikationDb()
+    private void WithBorgerkommunikationDb(bool seedDatabase = true)
     {
         //UsernamePasswordSet credentialSet = new(
         //    AppCredential: new("Borgerkommunikation_User", "Borgerkommunikation_User123@"),
@@ -308,6 +315,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/borgerkommunikation-db:{_containerEnvironment.Borgerkommunikation.ImageVersion}", databaseName, "BorgerKommunikation.mdf", "BorgerKommunikation_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
+
+        if (seedDatabase)
+        {
+            _databaseSeeds.Add(new DatabaseSeed(_containerEnvironment.Borgerkommunikation.Database, (x, s) => new BorgerkommunikationStaticTestDataCreatorFactory().Create(x).Create(s)));
+        }
     }
 
     private void WithBorgerkommunikationWebApi()
@@ -970,8 +982,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/virksomhedsindsats-db:{_containerEnvironment.VirksomhedsIndsats.ImageVersion}", databaseName, "VirksomhedsIndsats.mdf", "VirksomhedsIndsats_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
-
-
 
         if (seedDatabase)
         {

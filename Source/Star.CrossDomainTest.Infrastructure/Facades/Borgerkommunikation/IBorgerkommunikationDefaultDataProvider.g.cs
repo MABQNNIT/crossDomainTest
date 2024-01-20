@@ -25,5 +25,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         PersonkommentarV1Facade.CreatePersonkommentarRequestDtoWrapper GetDefaultDataForCreatePersonkommentarInPersonkommentarV1Facade();
         PersonkommentarV1Facade.UpdatePersonkommentarRequestDtoWrapper GetDefaultDataForUpdatePersonkommentarInPersonkommentarV1Facade();
         PersonkommentarV1Facade.UpdatePersonkommentarRequestDtoWrapper GetDefaultDataForUpdatePersonkommentarLegacyInPersonkommentarV1Facade();
+        TilkendegivelseV1Facade.CreateTilkendegivelseRequestDtoWrapper GetDefaultDataForCreateTilkendegivelseInTilkendegivelseV1Facade();
     }
 }

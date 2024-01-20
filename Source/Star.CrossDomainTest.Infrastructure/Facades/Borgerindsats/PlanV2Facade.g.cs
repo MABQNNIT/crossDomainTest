@@ -48,10 +48,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
         {
              public PlanTypeCodeList PlanType { get; set; }
              public CreatePlanmaalDto Planmaal { get; set; }
+             public UddannelsesplanDto UddannelsesPlan { get; set; }
 
              public CreatePlanRequestDto Build()
              {
-                 return new CreatePlanRequestDto(Planmaal, PlanType);
+                 return new CreatePlanRequestDto(Planmaal, PlanType, UddannelsesPlan);
              }
         }
 

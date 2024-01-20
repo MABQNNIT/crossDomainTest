@@ -25,7 +25,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithAge(21, 29)
                 .WithContactGroup(ContactGroupTypeCodeList.Kontanthjaelpsmodtager, DateTime.Today.AddYears(-2), null)
                 // Borgerkommunikation
-                .InBorgerkommunikation(x => x?.WithBorgerstamdata())
+                .InBorgerkommunikation(x => x?.WithMasterData(true))
                 .InBorgerkommunikation(x => x?.WithCompanyCoreDataAndProductionUnit("12345678", "1234567890"))
                 .WithExternalOperatorRun("12345678", "10101", andenAktoerInitialStartDato, andenAktoerInitialSlutDato)
                 // VisiteringOgStatus

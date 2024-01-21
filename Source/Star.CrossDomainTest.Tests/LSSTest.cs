@@ -16,8 +16,6 @@ public class LssTest
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog
             .GetDagpengeModtager()
-            .InEksterneData(x => x.WithJobCenterInformation("Jobcenter Aarhus", 75100)
-            .WithJobCenterInformation("Jobcenter København", 10100))
             .WithDefaultCv();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
@@ -50,7 +48,6 @@ public class LssTest
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog
             .GetDagpengeModtager()
-            .InEksterneData(x => x.WithJobCenterInformation("Jobcenter Aarhus", 75100).WithJobCenterInformation("Jobcenter København", 10100))
             .WithDefaultCv();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))

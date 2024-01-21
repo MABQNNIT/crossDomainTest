@@ -32,9 +32,9 @@
 		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2024.1.0.62" />
 		<PackageReference Include="Star.Borgerkommunikation.ClientApi" Version="2024.1.0.32" />
 		<PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2024.1.0.32" />
-		<PackageReference Include="Star.EksterneData.ClientApi" Version="2024.1.0.6" />
-		<PackageReference Include="Star.EksterneData.CodeLists" Version="2024.1.0.6" />
-		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2024.1.0.6" />
+		<PackageReference Include="Star.EksterneData.ClientApi" Version="2024.1.0.25" />
+		<PackageReference Include="Star.EksterneData.CodeLists" Version="2024.1.0.25" />
+		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2024.1.0.25" />
 		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2024.1.0.38" />
 		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2024.1.0.38" />
 		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2024.1.0.56" />

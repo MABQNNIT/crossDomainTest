@@ -5,6 +5,7 @@ using Star.Borgerkommunikation.CrossDomainTest;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+using Star.EksterneData.CrossDomainTest;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.TestFramework.Authorization;
 using Star.VirksomhedsIndsats.CrossDomainTest;
@@ -600,7 +601,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     #region EksterneData
 
-    private void WithEksterneDataDb()
+    private void WithEksterneDataDb(bool seedDatabase = true)
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -612,6 +613,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/eksternedata-db:{_containerEnvironment.EksterneData.ImageVersion}", databaseName, "EksterneData.mdf", "EksterneData_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
+
+        if (seedDatabase)
+        {
+            _databaseSeeds.Add(new DatabaseSeed(_containerEnvironment.EksterneData.Database, (x, s) => new EksterneDataStaticTestDataCreatorFactory().Create(x).Create(s)));
+        }
     }
 
     private void WithEksterneDataWebApi()

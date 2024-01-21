@@ -140,12 +140,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
              }
         }
 
-        public async Task<SearchJobannonceResponseDto> SearchJobannonce(IEnumerable<int> jobcenterkoder, string jobcenterNavn, string kontaktIdentifikation, DateTime? opdateretTidspunktFra, DateTime? opdateretTidspunktTil, string cvrNummerEllerPNummer, string virksomhedNavn, int? jobannonceId, IEnumerable<JobannonceEgenskabSoegeTypeCodeList> jobannonceEgenskaber, int? kommunenummer, IEnumerable<string> stillingsbetegnelseKoder, string stillingsbetegnelseNavn, int? sidenummer, int? sideStoerrelse, string oprettetAf, int? regionsnummer, JobannonceStatusTypeCodeList? status, string sagsbehandlerRid)
+        public async Task<SearchJobannonceResponseDto> SearchJobannonce(IEnumerable<int> jobcenterkoder, string jobcenterNavn, string kontaktIdentifikation, DateTime? opdateretTidspunktFra, DateTime? opdateretTidspunktTil, string cvrNummerEllerPNummer, string virksomhedNavn, int? jobannonceId, IEnumerable<JobannonceEgenskabSoegeTypeCodeList> jobannonceEgenskaber, int? kommunenummer, IEnumerable<string> conceptUriDaKoder, string stillingsbetegnelseNavn, int? sidenummer, int? sideStoerrelse, string oprettetAf, int? regionsnummer, JobannonceStatusTypeCodeList? status, string sagsbehandlerRid)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.SearchJobannonceAsync(jobcenterkoder, jobcenterNavn, kontaktIdentifikation, opdateretTidspunktFra, opdateretTidspunktTil, cvrNummerEllerPNummer, virksomhedNavn, jobannonceId, jobannonceEgenskaber, kommunenummer, stillingsbetegnelseKoder, stillingsbetegnelseNavn, sidenummer, sideStoerrelse, oprettetAf, regionsnummer, status, sagsbehandlerRid, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.SearchJobannonceAsync(jobcenterkoder, jobcenterNavn, kontaktIdentifikation, opdateretTidspunktFra, opdateretTidspunktTil, cvrNummerEllerPNummer, virksomhedNavn, jobannonceId, jobannonceEgenskaber, kommunenummer, conceptUriDaKoder, stillingsbetegnelseNavn, sidenummer, sideStoerrelse, oprettetAf, regionsnummer, status, sagsbehandlerRid, activeOrganisation, requestUserMetadata));
         }
 
         public async Task UpdateJobannonce(int jobannonceId, UpdateJobannonceRequestDto body)

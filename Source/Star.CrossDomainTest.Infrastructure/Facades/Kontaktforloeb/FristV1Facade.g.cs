@@ -56,23 +56,23 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
              }
         }
 
-        public async Task<Guid> CreateFrist2(Guid fristId, CreateFristRequestDto body)
+        public async Task<Guid> CreateFrist(Guid fristId, CreateFristRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.CreateFrist2Async(fristId, civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.CreateFristAsync(fristId, civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<Guid> CreateFrist2(Guid fristId, Action<CreateFristRequestDtoWrapper>? action = null)
+        public async Task<Guid> CreateFrist(Guid fristId, Action<CreateFristRequestDtoWrapper>? action = null)
         {
-            CreateFristRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateFrist2InFristV1Facade();
+            CreateFristRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateFristInFristV1Facade();
             action?.Invoke(input);
             CreateFristRequestDto body = input.Build();
 
-            return await CreateFrist2(fristId, body);
+            return await CreateFrist(fristId, body);
         }
 
         public async Task<GetFristResponseDto> GetFrist()
@@ -84,13 +84,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
             return await Execute(x => x.GetFristAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetFristResponseDto> GetFrist2(Guid fristId)
+        public async Task<GetFristResponseDto> GetFrist(Guid fristId)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetFrist2Async(fristId, civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetFristAsync(fristId, civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetFristhistorikResponseDto> GetFristhistorik()

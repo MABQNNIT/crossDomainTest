@@ -73,23 +73,23 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
              }
         }
 
-        public async Task<Guid> CreateIndkaldelse2(Guid indkaldelseId, CreateIndkaldelseRequestDto body)
+        public async Task<Guid> CreateIndkaldelse(Guid indkaldelseId, CreateIndkaldelseRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.CreateIndkaldelse2Async(indkaldelseId, civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.CreateIndkaldelseAsync(indkaldelseId, civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<Guid> CreateIndkaldelse2(Guid indkaldelseId, Action<CreateIndkaldelseRequestDtoWrapper>? action = null)
+        public async Task<Guid> CreateIndkaldelse(Guid indkaldelseId, Action<CreateIndkaldelseRequestDtoWrapper>? action = null)
         {
-            CreateIndkaldelseRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateIndkaldelse2InIndkaldelseV1Facade();
+            CreateIndkaldelseRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateIndkaldelseInIndkaldelseV1Facade();
             action?.Invoke(input);
             CreateIndkaldelseRequestDto body = input.Build();
 
-            return await CreateIndkaldelse2(indkaldelseId, body);
+            return await CreateIndkaldelse(indkaldelseId, body);
         }
 
         public async Task<Guid> CreateMyndighedsdeltager(Guid myndighedsdeltagerid, CreateMyndighedsdeltagerRequestDto body)
@@ -195,13 +195,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
             return await Execute(x => x.GetIndkaldelseshistorikAsync(indkaldelseId, civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetIndkaldelseshistorikResponseDto> GetIndkaldelseshistorik2()
+        public async Task<GetIndkaldelseshistorikResponseDto> GetIndkaldelseshistorik()
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetIndkaldelseshistorik2Async(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetIndkaldelseshistorikAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetIndkaldelseSoegningResponseDto> GetSoegning(GetIndkaldelseSoegningRequestDto body)

@@ -1,7 +1,17 @@
-﻿using Star.EksternKommunikation.ClientApi.Shared;
+﻿using Newtonsoft.Json.Linq;
+using Star.EksternKommunikation.ClientApi.Shared;
 using Star.EksternKommunikation.ClientApi.V1.Abonnement;
 using Star.EksternKommunikation.ClientApi.V1.Beskedtype;
+using Star.Kontaktforloeb.ClientApi.V1.Indkaldelse;
+using Star.Kontaktforloeb.CodeLists;
 using Star.VisiteringOgStatus.ClientApi.V1.Underretning;
+using ChangeTypeCodeList = Star.Foundation.Framework.CodeListEnums.ChangeTypeCodeList;
+using ClientSystemTypeCodeListKontaktforloeb = Star.Kontaktforloeb.ClientApi.Shared.ClientSystemTypeCodeList;
+using DeltagerrolleTypeCodeList = Star.Kontaktforloeb.ClientApi.Shared.DeltagerrolleTypeCodeList;
+using IdentificationTypeCodeList = Star.Foundation.Framework.CodeListEnums.IdentificationTypeCodeList;
+using MoedeGruppeTypeCodeList = Star.Kontaktforloeb.ClientApi.Shared.MoedeGruppeTypeCodeList;
+using SamtaleformTypeCodeList = Star.Kontaktforloeb.ClientApi.Shared.SamtaleformTypeCodeList;
+using SamtaleTypeCodeList = Star.Kontaktforloeb.ClientApi.Shared.SamtaleTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -226,6 +236,114 @@ internal class WebserviceBeskederTest
         }
     }
 
+    [Test]
+    // [TestCaseNumber(70811)]
+    public async Task ReceivedWebServiceMessage_JobcenterSubscription_Expect_Indkaldelse()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithKontaktforloeb()
+            .WithMockServerWebHook("Success"); //webhook index [0]
+
+        const string jobcenterId = "53000";
+        const string systemName = "System 0";
+        const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
+
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(jobCenter: jobcenterId, municipality: "530");
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            // Arrange
+            string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
+            var createRequestSystem = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName);
+            Guid systemIdentifier = (await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequestSystem))).ReturnValue;
+
+            await CreateSubscription(jobcenterId, EntityTypeCodeList.Indkaldelse, executor, systemIdentifier);
+
+            // Act
+            Guid indkaldelseId = await CreateIndkaldelse(executor);
+
+            // Assert
+            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
+            {
+                x.Requests.Count.Should().Be(1);
+                x.Requests.Single().WasMatched.Should().BeTrue();
+                x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
+
+                JObject bodyJson = JObject.Parse(x.Requests.Single().Request.Body);
+                Assert.AreEqual((int)IndkaldelseshaendelseTypeCodeList.IndkaldelsesoprettelseellerOpdatering, (int)bodyJson["Body"]["Indkaldelsehaendelsestype"]);
+
+                AssertMetadataInIndkaldelseWsbSentToJobcenter(executor, bodyJson, jobcenterId, indkaldelseId, ChangeTypeCodeList.Create);
+            });
+
+            // Arrange
+            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).ClearRequestLog();
+
+            // Act
+            await executor.InKontaktforloeb().AsJobCenter().Call(x => x.Indkaldelse.V1.DeleteIndkaldelse(indkaldelseId, Kontaktforloeb.ClientApi.Shared.AflysningsaarsagTypeCodeList.MyndighedAflyserSamtalen, "Møde ønskes ikke"));
+
+            // Assert
+            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
+            {
+                x.Requests.Count.Should().Be(1);
+                x.Requests.Single().WasMatched.Should().BeTrue();
+                x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
+
+                JObject bodyJson = JObject.Parse(x.Requests.Single().Request.Body);
+                Assert.AreEqual((int)IndkaldelseshaendelseTypeCodeList.Aflyst, (int)bodyJson["Body"]["Indkaldelsehaendelsestype"]);
+
+                AssertMetadataInIndkaldelseWsbSentToJobcenter(executor, bodyJson, jobcenterId, indkaldelseId, ChangeTypeCodeList.Delete);
+            });
+        }
+    }
+
+    private static void AssertMetadataInIndkaldelseWsbSentToJobcenter(TestExecutor executor, JObject bodyJson, string jobcenterId, Guid indkaldelseId, ChangeTypeCodeList changetype)
+    {
+        JObject metadataJson = (JObject)bodyJson["Metadata"];
+        Assert.AreEqual((int)OrganisationTypeCodeList.JobCenter, (int)metadataJson["Oprindelse"]["RegistrerendeMyndighed"]["OrganisationType"]);
+        Assert.AreEqual(jobcenterId, metadataJson["Oprindelse"]["RegistrerendeMyndighed"]["OrganisationKode"].ToString());
+        Assert.AreEqual((int)ClientSystemTypeCodeList.Andet, (int)metadataJson["Oprindelse"]["SystemId"]);
+        Assert.AreEqual(ClientSystemTypeCodeList.Andet.ToString(), metadataJson["Oprindelse"]["Systemnavn"].ToString());
+        Assert.AreEqual((int)EntityTypeCodeList.Indkaldelse, (int)metadataJson["EntitetstypeId"]);
+        Assert.AreEqual(EntityTypeCodeList.Indkaldelse.ToString(), metadataJson["EntitetstypeNavn"].ToString());
+        Assert.AreEqual(indkaldelseId, new Guid(metadataJson["EksternIdentifier"].ToString()));
+        Assert.AreEqual(executor.TestPerson.CivilRegistrationIdentifier, metadataJson["Identifikation"].ToString());
+        Assert.AreEqual((int)IdentificationTypeCodeList.CPR, (int)metadataJson["IdentifikationstypeId"]);
+        Assert.AreEqual(IdentificationTypeCodeList.CPR.ToString(), metadataJson["IdentifikationstypeNavn"].ToString());
+        Assert.AreEqual((int)changetype, (int)metadataJson["AendringstypeId"]);
+        Assert.AreEqual(changetype.ToString(), metadataJson["AendringstypeNavn"].ToString());
+    }
+
+    private static async Task<Guid> CreateIndkaldelse(TestExecutor executor)
+    {
+        var afholdendeSagsbehandler = new SagsbehandlerDto("Efternavn", "eksterntId", "Fornavne", "Mellemnavn");
+        var kontaktinformationDto = new KontaktinformationDto(false, "", "12345678");
+        var adresseDto = new AdresseDto("Bynavn", "3", "123", "DK", "2800", "th", "Fuglevej");
+        var moedeLokationDto = new MoedeLokationDto(adresseDto, "Rundt om hjørnet");
+        List<MyndighedsdeltagerDto> myndighedsdeltagere = new()
+            {
+                new MyndighedsdeltagerDto(null, null, Guid.NewGuid(), DeltagerrolleTypeCodeList.Sundhedskoordinator, "EksterntId", "test@test.dk", "Coach",
+                false, "Bodil", "12345678")
+            };
+        var createIndkaldelseRequestDto = new CreateIndkaldelseRequestDto(afholdendeSagsbehandler, false, null, ClientSystemTypeCodeListKontaktforloeb.DFDG, Guid.NewGuid(),
+            kontaktinformationDto, "Beskrivelse af møde om job", MoedeGruppeTypeCodeList.IndividueltMoede, moedeLokationDto,
+            DateTime.Today.AddDays(20).AddHours(10), DateTime.Today.AddDays(20).AddHours(9), "Møde om job", null, myndighedsdeltagere, null,
+            false, SamtaleformTypeCodeList.DigitaltMoede, SamtaleTypeCodeList.JobSamtale, false, false);
+        Guid indkaldelseId = (await executor.InKontaktforloeb().AsJobCenter().Call(x => x.Indkaldelse.V1.CreateIndkaldelse(createIndkaldelseRequestDto))).ReturnValue;
+        return indkaldelseId;
+    }
+
+    private static async Task CreateSubscription(string jobcenterId, EntityTypeCodeList entityType, TestExecutor executor, Guid systemIdentifier)
+    {
+        var createRequestTilladtSystemAbonnement = new CreateTilladtSystemAbonnementRequestDto(entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, systemIdentifier);
+        await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequestTilladtSystemAbonnement));
+
+        List<SyncAbonnementDto> subscriptions = new List<SyncAbonnementDto>
+            {
+                new SyncAbonnementDto(entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
+            };
+        var createRequestAbonnement = new SyncAbonnementRequestDto(subscriptions, systemIdentifier);
+        await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.SyncAbonnementer(createRequestAbonnement));
+    }
+
     private static async Task TriggerWebhookInvocation(TestExecutor executor, string baseUrl, string webhook)
     {
         const EksternKommunikation.CodeLists.EntityTypeCodeList externalMessageTypeId = EksternKommunikation.CodeLists.EntityTypeCodeList.Cv;
@@ -245,6 +363,13 @@ internal class WebserviceBeskederTest
             .WithJobSearch()
             .WithEksternKommunikation()
             .WithMockServerWebHook("Success");
+    }
+
+    private static IContainerEnvironmentBuilder GetEnvironmentWithKontaktforloeb()
+    {
+        return ContainerEnvironmentBuilderFactory.Create()
+            .WithKontaktforloeb()
+            .WithEksternKommunikation();
     }
 
     private static IContainerEnvironmentBuilder GetEnvironmentWithVisiteringOgStatus()

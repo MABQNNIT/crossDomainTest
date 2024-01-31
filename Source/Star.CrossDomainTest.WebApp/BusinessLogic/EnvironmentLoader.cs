@@ -51,6 +51,7 @@ public static class EnvironmentLoader
             .WithYdelsesudstilling()
             .WithVirksomhedsindsats()
             .WithBorgerindsats()
+            .WithKomposit()
             .WithLss();
     }
 

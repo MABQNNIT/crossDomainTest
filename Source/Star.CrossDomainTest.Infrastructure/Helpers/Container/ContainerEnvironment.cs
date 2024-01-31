@@ -6,6 +6,7 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
 {
     //Github and azure devops have slightly different patterns for version naming. Will be equalized over time when github repos move to AzureDevops.
     internal const string ImageVersionGithub = "latest-stable-2024-1";
+    internal const string ImageVersionDataMonitor = "latest-stable-2024-1-Master";
     private const string ImageVersionAzureDevops = "latest-stable-2023.4";
     private const string ImageVersionJobnet = "latest-stable-2024.2"; //Jobnet runs for now it's own branch pattern
     private const string ImageVersionTaxonomy = "latest-stable"; //taxonomy will soon be moved to AzureDevops and is for now not aligned with other namings.
@@ -27,7 +28,7 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public BorgerindsatsEnvironment Borgerindsats { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null);
     public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null);
     public MatchEnvironment Match { get; internal set; } = new(ImageVersionGithub, null, null);
-    public KompositEnvironment Komposit { get; internal set; } = new("latest-stable-2024-1-tek-1424", null, null);
+    public KompositEnvironment Komposit { get; internal set; } = new(ImageVersionGithub, null, null);
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null);
     public LssEnvironment Lss { get; internal set; } = new(ImageVersionGithub, null);
     public JobnetEnvironment JobnetApp { get; internal set; } = new(ImageVersionJobnet, null, null, null);
@@ -37,6 +38,7 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public StarLoginUiEnvironment StarLoginUi { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public DatabaseServer DatabaseServer { get; internal set; }
+    public DataMonitorEnvironment DataMonitor { get; internal set; } = new(ImageVersionDataMonitor, null);
     public AuthAccessEnvironment AuthAccess { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public RedisEnvironment Redis { get; internal set; } = new(ImageVersionAzureDevops, null);
     public ApiGatewayEnvironment ApiGateway { get; internal set; } = new(ImageVersionAzureDevops, null);
@@ -57,6 +59,7 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
         yield return VisiteringOgStatus;
         yield return Ydelsesudstilling;
         yield return Match;
+        yield return Komposit;
     }
 
     public IReadOnlyCollection<IContainer> Containers { get; internal set; }

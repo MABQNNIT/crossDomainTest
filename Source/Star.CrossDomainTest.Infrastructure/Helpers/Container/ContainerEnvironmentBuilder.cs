@@ -1515,6 +1515,24 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     #endregion
 
+    #region Datamonitor
+    internal IContainerEnvironmentBuilder WithDatamonitorDb()
+    {
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+
+        const string databaseName = "DFDGStats";
+        _containerEnvironment.AuthAccess = _containerEnvironment.AuthAccess with
+        {
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+        };
+
+        DatabaseFiles databaseFiles = new DatabaseFiles($"starplatform.azurecr.io/data-monitor-db:{_containerEnvironment.DataMonitor.ImageVersion}", databaseName, $"{databaseName}.mdf", $"{databaseName}_log.ldf", credentialSet);
+
+        _dataFilesList.Add(databaseFiles);
+        return this;
+    }
+    #endregion
+
     private IContainerEnvironmentBuilder WithRedis()
     {
         int redisPort = PortManager.Instance.GetIncrementedRedisPort();
@@ -1870,7 +1888,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             await Task.WhenAll(containerStartTask);
         }
-        catch (TimeoutException)    
+        catch (TimeoutException)
         {
             if (containerExitedObserver.ContainerExitedErrorMessage is not null)
             {
@@ -1920,21 +1938,28 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             string sql = item.GetCreateDatabaseScript(files[0], files[1]);
             await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql, MsSqlBuilder.SaCredentials);
 
-            try
+            if (!container.Name.Contains("DFDGStats"))
             {
-                byte[]? addLoginScriptBytes = await container.ReadFileAsync("/app/AddLogins.sql");
-                string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
-                await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
-            }
-            catch (FileNotFoundException e)
-            {
-                // TODO: We do need this file but not all have implemented it.
-            }
+                try
+                {
+                    byte[]? addLoginScriptBytes = await container.ReadFileAsync("/app/AddLogins.sql");
+                    string sql2 = Encoding.Default.GetString(addLoginScriptBytes);
+                    await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
+                }
+                catch (FileNotFoundException e)
+                {
+                    // TODO: We do need this file but not all have implemented it.
+                }
+                catch (Exception e)
+                {
+                    Console.WriteLine(e);
+                }
 
-            foreach (string user in item.Credentials.GetAllUserNames())
-            {
-                string sql3 = $"EXEC sp_change_users_login 'Auto_Fix', '{user}';";
-                await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql3, MsSqlBuilder.SaCredentials);
+                foreach (string user in item.Credentials.GetAllUserNames())
+                {
+                    string sql3 = $"EXEC sp_change_users_login 'Auto_Fix', '{user}';";
+                    await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql3, MsSqlBuilder.SaCredentials);
+                }
             }
         });
 

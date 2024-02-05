@@ -30,7 +30,7 @@ public class KompositTest
         }
     }
 
-    private async static Task<IContainerEnvironment> GetEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
+    private static async Task<IContainerEnvironment> GetEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
     {
         return _environment ??= await GetEnvironmentBuilder().StartEnvironment(onAfterDatabaseStartup);
     }

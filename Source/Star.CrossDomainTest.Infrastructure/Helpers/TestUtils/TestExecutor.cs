@@ -30,17 +30,42 @@ using System.Net.Http;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
+/// <summary>
+/// TestExecutor is responsible for creating a test environment which has all the necessary test data and dependencies
+/// Each test should create exactly one new instance of TestExecutor and use it to execute the test.
+///
+/// Remember to surround TestExecutor with an 'await using' statement to ensure that the environment is disposed after the test has run.
+/// Sample usage: See <seealso cref="Star.CrossDomainTest.Tests.Examples.DemoApp"/>
+/// </summary>
 public class TestExecutor : IAsyncDisposable
 {
+    /// <summary>
+    /// This property gives you access to the environment that the test is running in. Be aware that dependent on how the environment is setup nested properties might be null.
+    /// Use this property when you need to call into other APIs what need current environment as argument.
+    /// </summary>
     public IContainerEnvironment Environment { get; }
+    
+    /// <summary>
+    /// This property container the test person/citizen that the test is running on behalf of.
+    /// If your test does not need any TestPerson you can use the TestPersonBuilder.NoTestPerson method.
+    /// This framework does not support more than one TestPerson. 
+    /// </summary>
     public TestPerson TestPerson { get; }
+
+    /// <summary>
+    /// This property gives you access to the service provider that is used to resolve dependencies in the test.
+    /// </summary>
     public IServiceProvider ServiceProvider { get; }
+    
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
     private const bool IsHeadLess = true;
     private readonly bool _doDisposeEnvironment;
 
+    /// <summary>
+    /// Clients should use TestExecutor.Create(...) to create a new instance of TestExecutor.
+    /// </summary>
     private TestExecutor(IContainerEnvironment environment, TestPerson testPerson, bool doDisposeEnvironment = true)
     {
         Environment = environment;
@@ -49,7 +74,11 @@ public class TestExecutor : IAsyncDisposable
         ServiceProvider = BuildServiceProvider(Environment);
     }
 
-    public string SwitchCpr()
+    /// <summary>
+    /// Change the CPR number of the TestPerson to new CPR number. The generated CPR number will be a test-CPR and will be GDPR-compliant
+    /// </summary>
+    /// <returns>The new CPR of the TestPerson.</returns>
+    public CivilRegistrationIdentifier SwitchCpr()
     {
         CivilRegistrationIdentifier cpr = new(TestPerson.CivilRegistrationIdentifier);
         for (int i = 0; i < 3; i++)
@@ -58,14 +87,14 @@ public class TestExecutor : IAsyncDisposable
             if (newCpr != cpr.Value)
             {
                 TestPerson.CivilRegistrationIdentifier = newCpr;
-                return TestPerson.CivilRegistrationIdentifier;
+                return new CivilRegistrationIdentifier(TestPerson.CivilRegistrationIdentifier);
             }
         }
-        throw new Exception("Unable to generate new cpr number");
+        throw new Exception("Unable to generate new unique cpr number");
     }
 
     /// <summary>
-    /// After this method has been called you have an ready-to-use environment with all the test data that you have requested by the builder.
+    /// After this method has been called you have a ready-to-use environment with all the test data that you have requested by the builder.
     /// </summary>
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
@@ -75,6 +104,7 @@ public class TestExecutor : IAsyncDisposable
         return new TestExecutor(environment, testPerson);
     }
 
+    //TODO: Add documentation (Søby)
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, Func<Func<IContainerEnvironment, Task>, Task<IContainerEnvironment>> getEnvironment)
     {
         IContainerEnvironment environment = await getEnvironment(OnAfterDatabaseStartup);
@@ -82,6 +112,7 @@ public class TestExecutor : IAsyncDisposable
         return new TestExecutor(environment, testPerson, false);
     }
 
+    //TODO: move to a separate helper class
     public static string ExtractGuid(string inputString)
     {
         string guidPattern = "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}";
@@ -92,6 +123,12 @@ public class TestExecutor : IAsyncDisposable
         return guid.ToString();
     }
 
+    /// <summary>
+    /// This method ensures to populate basic WebServiceUsers to the ProfileData database.
+    /// We create users independently of the test actually uses that specific component.
+    ///
+    /// Update here if new UserGroups are added to the system.
+    /// </summary>
     private static Task OnAfterDatabaseStartup(IContainerEnvironment environment)
     {
         if (environment.ProfileDataDb is not null)
@@ -112,6 +149,10 @@ public class TestExecutor : IAsyncDisposable
         return Task.CompletedTask;
     }
 
+    /// <summary>
+    /// Sets up the DI-container for the test.
+    /// Add here if you need to add more services to the service provider.
+    /// </summary>
     private IServiceProvider BuildServiceProvider(IContainerEnvironment environment)
     {
         IServiceCollection services = new ServiceCollection();
@@ -145,18 +186,18 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<IVisiteringOgStatusDefaultDataProvider, VisiteringOgStatusDefaultDataProvider>();
         services.AddTransient<IYdelsesudstillingDefaultDataProvider, YdelsesudstillingDefaultDataProvider>();
 
-        services.AddSingleton<IBorgerindsatsEndpointProvider>(x => new BorgerindsatsEndpointProvider(Environment));
-        services.AddSingleton<IBorgerkommunikationEndpointProvider>(x => new BorgerkommunikationEndpointProvider(Environment));
-        services.AddSingleton<IEksternKommunikationEndpointProvider>(x => new EksternKommunikationEndpointProvider(Environment));
-        services.AddSingleton<IEksterneDataEndpointProvider>(x => new EksterneDataEndpointProvider(Environment));
-        services.AddSingleton<IJobSearchEndpointProvider>(x => new JobSearchEndpointProvider(Environment));
-        services.AddSingleton<IKontaktforloebEndpointProvider>(x => new KontaktforloebEndpointProvider(Environment));
-        services.AddSingleton<IMatchEndpointProvider>(x => new MatchEndpointProvider(Environment));
-        services.AddSingleton<IKompositEndpointProvider>(x => new KompositEndpointProvider(Environment));
-        services.AddSingleton<ITaxonomyEndpointProvider>(x => new TaxonomyEndpointProvider(Environment));
-        services.AddSingleton<IVirksomhedsIndsatsEndpointProvider>(x => new VirksomhedsIndsatsEndpointProvider(Environment));
-        services.AddSingleton<IVisiteringOgStatusEndpointProvider>(x => new VisiteringOgStatusEndpointProvider(Environment));
-        services.AddSingleton<IYdelsesudstillingEndpointProvider>(x => new YdelsesudstillingEndpointProvider(Environment));
+        services.AddSingleton<IBorgerindsatsEndpointProvider>(_ => new BorgerindsatsEndpointProvider(Environment));
+        services.AddSingleton<IBorgerkommunikationEndpointProvider>(_ => new BorgerkommunikationEndpointProvider(Environment));
+        services.AddSingleton<IEksternKommunikationEndpointProvider>(_ => new EksternKommunikationEndpointProvider(Environment));
+        services.AddSingleton<IEksterneDataEndpointProvider>(_ => new EksterneDataEndpointProvider(Environment));
+        services.AddSingleton<IJobSearchEndpointProvider>(_ => new JobSearchEndpointProvider(Environment));
+        services.AddSingleton<IKontaktforloebEndpointProvider>(_ => new KontaktforloebEndpointProvider(Environment));
+        services.AddSingleton<IMatchEndpointProvider>(_ => new MatchEndpointProvider(Environment));
+        services.AddSingleton<IKompositEndpointProvider>(_ => new KompositEndpointProvider(Environment));
+        services.AddSingleton<ITaxonomyEndpointProvider>(_ => new TaxonomyEndpointProvider(Environment));
+        services.AddSingleton<IVirksomhedsIndsatsEndpointProvider>(_ => new VirksomhedsIndsatsEndpointProvider(Environment));
+        services.AddSingleton<IVisiteringOgStatusEndpointProvider>(_ => new VisiteringOgStatusEndpointProvider(Environment));
+        services.AddSingleton<IYdelsesudstillingEndpointProvider>(_ => new YdelsesudstillingEndpointProvider(Environment));
         services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
         services.AddTransient<ISecurityContextProvider, SecurityContextProvider>();
         SetupDependenciesForLocalEventPublish(environment, services);
@@ -208,83 +249,126 @@ public class TestExecutor : IAsyncDisposable
         await File.WriteAllTextAsync(path, sb.ToString());
     }
 
+    /// <summary>
+    /// Gives access to the JobSearch domain in a strongly typed manner. Use for making api call to the domain.
+    /// </summary>
     public JobSearchTestContext InJobSearch()
     {
         var args = TestContextArgs<JobSearchBatchJobFacade>.Create<JobSearchBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new JobSearchTestContext(args);
     }
 
+    /// <summary>
+    /// Gives access to the EksternKommunikation domain in a strongly typed manner. Use for making api call to the domain.
+    /// </summary>
     public EksternKommunikationTestContext InEksternKommunikation()
     {
         var args = TestContextArgs<BorgerkommunikationBatchJobFacade>.Create<EksternKommunikationBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new EksternKommunikationTestContext(args);
     }
 
+    /// <summary>
+    /// Gives access to the Borgerkommunikation domain in a strongly typed manner. Use for making api call to the domain.
+    /// </summary>
     public BorgerkommunikationTestContext InBorgerkommunikation()
     {
         var args = TestContextArgs<BorgerkommunikationBatchJobFacade>.Create<BorgerkommunikationBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new BorgerkommunikationTestContext(args);
     }
 
+    /// <summary>
+    /// Gives access to the VisiteringOgStatus domain in a strongly typed manner. Use for making api call to the domain.
+    /// </summary>
     public VisiteringOgStatusTestContext InVisiteringOgStatus()
     {
         var args = TestContextArgs<VisiteringOgStatusBatchJobFacade>.Create<VisiteringOgStatusBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new VisiteringOgStatusTestContext(args);
     }
 
+    /// <summary>
+    /// Gives access to the KontaktForloeb domain in a strongly typed manner. Use for making api call to the domain.
+    /// </summary>
     public KontaktforloebTestContext InKontaktforloeb()
     {
         var args = TestContextArgs<KontaktforloebBatchJobFacade>.Create<KontaktforloebBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new KontaktforloebTestContext(args);
     }
 
+    /// <summary>
+    /// Gives access to the BorgerIndsats domain in a strongly typed manner. Use for making api call to the domain.
+    /// </summary>
     public BorgerinsdatsTestContext InBorgerindsats()
     {
         var args = TestContextArgs<BorgerindsatsBatchJobFacade>.Create<BorgerindsatsBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new BorgerinsdatsTestContext(args);
     }
 
+    /// <summary>
+    /// Gives access to the VirksomhedsIndsats domain in a strongly typed manner. Use for making api call to the domain.
+    /// </summary>
     public VirksomhedsIndsatsTestContext InVirksomhedsIndsats()
     {
         var args = TestContextArgs<VirksomhedsIndsatsBatchJobFacade>.Create<VirksomhedsIndsatsBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new VirksomhedsIndsatsTestContext(args);
     }
 
+    /// <summary>
+    /// Gives access to the Match domain in a strongly typed manner. Use for making api call to the domain.
+    /// </summary>
     public MatchTestContext InMatch()
     {
         var args = TestContextArgs<MatchBatchJobFacade>.Create<MatchBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new MatchTestContext(args);
     }
 
+    /// <summary>
+    /// Gives access to the Komposit domain in a strongly typed manner. Use for making api call to the domain.
+    /// </summary>
     public KompositTestContext InKomposit()
     {
         var args = TestContextArgs<KompositBatchJobFacade>.Create<KompositBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new KompositTestContext(args);
     }
 
+    /// <summary>
+    /// Gives access to the Ydelsesudstilling domain in a strongly typed manner. Use for making api call to the domain.
+    /// </summary>
     public YdelsesudstillingTestContext InYdelsesudstilling()
     {
         var args = TestContextArgs<YdelsesudstillingBatchJobFacade>.Create<YdelsesudstillingBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new YdelsesudstillingTestContext(args);
     }
 
+    /// <summary>
+    /// Gives access to the Taxonomy domain in a strongly typed manner. Use for making api call to the domain.
+    /// </summary>
     public TaxonomyTestContext InTaxonomy()
     {
         var args = TestContextArgs<TaxonomyBatchJobFacade>.Create<TaxonomyBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new TaxonomyTestContext(args);
     }
 
+    /// <summary>
+    /// Gives access to the EKsterneData domain in a strongly typed manner. Use for making api call to the domain.
+    /// </summary>
     public EksterneDataTestContext InEksterneData()
     {
         var args = TestContextArgs<EksterneDataBatchJobFacade>.Create<EksterneDataBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new EksterneDataTestContext(args);
     }
 
+    /// <summary>
+    /// Gives access to the Custom mock server (wiremock) for an external dependency.
+    /// </summary>
     public WireMockTestContext InCustomMockServer(ILocalEndpoint endpoint)
     {
         return new WireMockTestContext(ServiceProvider.GetRequiredService<IHttpClientFactory>(), endpoint);
     }
 
+    /// <summary>
+    /// Gives access to LSS for making UI tests in a strongly typed manner.
+    /// Requires that the LSS web app is added to the environment.
+    /// </summary>
     public async Task<LssTestContext> CreateLssContext()
     {
         if (Environment.Lss.WebApp is null)
@@ -297,6 +381,10 @@ public class TestExecutor : IAsyncDisposable
         return new LssTestContext(CreateArguments(page, Environment.Lss.WebApp!.ToDockerExternalHttpsEndpoint()));
     }
 
+    /// <summary>
+    /// Gives access to Taxonomy Admin for making UI tests in a strongly typed manner.
+    /// Requires that the Taxonomy Admin web app is added to the environment.
+    /// </summary>
     public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext()
     {
         if (Environment.TaxonomyAdmin.WebApp is null)
@@ -309,6 +397,10 @@ public class TestExecutor : IAsyncDisposable
         return new TaxonomyAdminTestContext(CreateArguments(page, Environment.TaxonomyAdmin.WebApp!.ToDockerExternalHttpsEndpoint()));
     }
 
+    /// <summary>
+    /// Gives access to Jobnet for making UI tests in a strongly typed manner.
+    /// Requires that the Jobnet web app is added to the environment.
+    /// </summary>
     public async Task<JobnetTestContext> CreateJobnetContext()
     {
         if (Environment.JobnetApp?.WebApp is null)
@@ -321,22 +413,33 @@ public class TestExecutor : IAsyncDisposable
         return new JobnetTestContext(CreateArguments(page, Environment.JobnetApp.WebApp.ToDockerExternalHttpsEndpoint()));
     }
 
+    /// <summary>
+    /// Gives access to the event broker for sending explicit events.
+    /// Primary use case is to simulate events that comes from DFDG Classic.
+    /// </summary>
     public EventBrokerTestContext InEventBroker()
     {
         return new EventBrokerTestContext(TestContextArgs<NoBatchJobFacade>.Create<NoBatchJobFacade>(TestPerson, ServiceProvider, Environment));
     }
+
+    /// <summary>
+    /// Gives access to the SqlServer explicit investigating of the current state in the database.
+    /// </summary>
     public SqlServerTestContext InSqlServer()
     {
         return new SqlServerTestContext(Environment.DatabaseServer.Container);
     }
 
+    /// <summary>
+    /// Disposes the test context and all resources that has been created.
+    /// </summary>
     public async ValueTask DisposeAsync()
     {
         await SaveContainerLogs(Environment);
 
         //lets ensure that Guid.Empty has not been used - eg. as MetaDataJson correlation id
 
-        //TODO: below code can be introduced when all silos used star.foundation >= 2023.4.0.73 (as this version introduces 
+        //TODO: below code can be introduced when all silos used star.foundation >= 2023.4.0.73
         //var faultedItems = await _containerEnvironmentBuilder.GetSqlServer().GetExtentedEventWrapper().GetExtendedEvents(x=> x.SqlText is not null && x.SqlText.Contains(Guid.Empty.ToString()));
         //Assert.AreEqual(0, faultedItems.Count, "Guid.Empty has been used in sql which seems suspicious");
 
@@ -372,6 +475,9 @@ public class TestExecutor : IAsyncDisposable
         return new UiTestArguments(this, _playwright, _browser, page, new Uri(baseUri), IsHeadLess);
     }
 
+    /// <summary>
+    /// If you need to support more that the chromium browser, then you need to extend this method
+    /// </summary>
     private async Task<IBrowserContext> GetBrowserContext()
     {
         //consider to handle more browser types: _playwright.Chromium (IBrowserType)
@@ -379,7 +485,10 @@ public class TestExecutor : IAsyncDisposable
         string outputFolder = $"videos/{testContext.Test.ClassName}/{testContext.Test.Name}/";
 
         _playwright ??= await Playwright.CreateAsync();
-        _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions() { Headless = IsHeadLess });
+        _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()
+        {
+            Headless = IsHeadLess
+        });
         _context ??= await _browser.NewContextAsync(new BrowserNewContextOptions()
         {
             RecordVideoDir = outputFolder,
@@ -388,4 +497,3 @@ public class TestExecutor : IAsyncDisposable
         return _context;
     }
 }
-

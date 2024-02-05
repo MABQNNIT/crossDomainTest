@@ -36,7 +36,7 @@ internal class EventWaiter
             string[] lines = stdout.GetLines();
             List<LogEntry> logEntries = LogParser.Parse(stdout).ToList();
 
-            _logger.LogInformation("Searching for consumed event of type {} in {container} from {publisher}. {contentLength}", publishedEvent.FullName, container.Name, publishedEvent.PublisherApplication.ToString(), stdout.Length);
+            _logger.LogInformation("Searching for consumed event of type {type} in {container} from {publisher}. {contentLength}", publishedEvent.FullName, container.Name, publishedEvent.PublisherApplication.ToString(), stdout.Length);
 
             foreach (var logEntry in logEntries)
             {

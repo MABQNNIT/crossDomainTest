@@ -34,6 +34,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
             return await Execute(x => x.GetMinPlanAsync(civilRegistrationIdentifier, myPlanIdentifier, signature, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task<GetMinPlanResponseDto> GetMinPlanMedFuldtIndhold(Guid myPlanIdentifier)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetMinPlanMedFuldtIndholdAsync(civilRegistrationIdentifier, myPlanIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
         protected override MinPlanClient GetServiceClient(HttpClient httpClient) => new MinPlanClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();

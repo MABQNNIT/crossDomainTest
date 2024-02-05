@@ -6,13 +6,13 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public partial class KontaktpersonFacades
+    public partial class EmailTemplateFacades
     {
-        public KontaktpersonFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        public EmailTemplateFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
-            V1 = new KontaktpersonV1Facade(testPerson, securityContext, serviceProvider);
+            V1 = new EmailTemplateV1Facade(testPerson, securityContext, serviceProvider);
         }
 
-        public KontaktpersonV1Facade V1 { get; }
+        public EmailTemplateV1Facade V1 { get; }
     }
 }

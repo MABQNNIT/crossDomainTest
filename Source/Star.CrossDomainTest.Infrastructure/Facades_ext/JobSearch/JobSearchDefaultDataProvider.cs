@@ -106,4 +106,9 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
     {
         throw new NotImplementedException();
     }
+
+    public JoboenskeV2Facade.JoboenskeUpdateDtoWrapper GetDefaultDataForUpdateJoboenskeInJoboenskeV2Facade()
+    {
+        throw new NotImplementedException();
+    }
 }

@@ -170,7 +170,7 @@ public class TestPersonBuilder
         return this;
     }
 
-    [Description("I AuthAccessEngine")]
+    [Description("I AuthAccessEngine"), Obsolete("Auth access engine indeholder ikke borgere og skal derfor ikke kalders på personbuilderen")]
     public TestPersonBuilder InAuthAccessEngine(Action<ITestIdentityCreator> action)
     {
         _testIdentityCreatorActions.Add(x => { if (x is not null) { action(x); } });

@@ -11,7 +11,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
         public EksterneDataFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
-            Employment = new EmploymentFacades(testPerson, securityContext, serviceProvider);
             Jobcenter = new JobcenterFacades(testPerson, securityContext, serviceProvider);
             PersonStatus = new PersonStatusFacades(testPerson, securityContext, serviceProvider);
             SUOplysninger = new SUOplysningerFacades(testPerson, securityContext, serviceProvider);
@@ -19,7 +18,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
         }
 
         public CodeListsFacades CodeLists { get; }
-        public EmploymentFacades Employment { get; }
         public JobcenterFacades Jobcenter { get; }
         public PersonStatusFacades PersonStatus { get; }
         public SUOplysningerFacades SUOplysninger { get; }

@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using Star.VirksomhedsIndsats.ClientApi.Shared;
-using Star.VirksomhedsIndsats.ClientApi.V1.Produktionsenhed;
+using Star.VirksomhedsIndsats.ClientApi.V1.EmailTemplate;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
@@ -14,79 +14,99 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public partial class ProduktionsenhedV1Facade : ServiceFacadeBase<ProduktionsenhedClient>
+    public partial class EmailTemplateV1Facade : ServiceFacadeBase<EmailTemplateClient>
     {
         private readonly IVirksomhedsIndsatsDefaultDataProvider _defaultDataProvider;
         private readonly IVirksomhedsIndsatsEndpointProvider _endpointProvider;
 
-        public ProduktionsenhedV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        public EmailTemplateV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
         {
             _defaultDataProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsDefaultDataProvider>();
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task DeleteLogo(string pNummer)
+        public async Task CreateEmailTemplate(CreateEmailTemplateRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.DeleteLogoAsync(pNummer, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.CreateEmailTemplateAsync(activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<GetLogoResponseDto> GetLogo(string pNummer)
+        public async Task CreateEmailTemplate(Action<CreateEmailTemplateRequestDtoWrapper>? action = null)
         {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetLogoAsync(pNummer, activeOrganisation, requestUserMetadata));
-        }
-
-        public async Task<GetProduktionsenhedResponseDto> GetProduktionsenhed(string pNummer)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetProduktionsenhedAsync(pNummer, activeOrganisation, requestUserMetadata));
-        }
-
-        public async Task SetLogo(string pNummer, SetLogoRequestDto body)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.SetLogoAsync(pNummer, activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task SetLogo(string pNummer, Action<SetLogoRequestDtoWrapper>? action = null)
-        {
-            SetLogoRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForSetLogoInProduktionsenhedV1Facade();
+            CreateEmailTemplateRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateEmailTemplateInEmailTemplateV1Facade();
             action?.Invoke(input);
-            SetLogoRequestDto body = input.Build();
+            CreateEmailTemplateRequestDto body = input.Build();
 
-            await SetLogo(pNummer, body);
+            await CreateEmailTemplate(body);
         }
 
-        public class SetLogoRequestDtoWrapper
+        public class CreateEmailTemplateRequestDtoWrapper
         {
-             public Byte[] Logo { get; set; }
+             public EmailTemplateDto Emailskabelon { get; set; }
 
-             public SetLogoRequestDto Build()
+             public CreateEmailTemplateRequestDto Build()
              {
-                 return new SetLogoRequestDto(Logo);
+                 return new CreateEmailTemplateRequestDto(Emailskabelon);
              }
         }
 
-        public async Task<SoegProduktionsenhederResponseDto> SoegProduktionsenheder(string navn, string cvrNummer, Boolean? inkluderLukkede)
+        public async Task DeleteEmailTemplate(Guid id)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.DeleteEmailTemplateAsync(id, activeOrganisation, requestUserMetadata, requestId));
+        }
+
+        public async Task<GetEmailTemplateResponseDto> GetEmailTemplate(Guid id)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.SoegProduktionsenhederAsync(navn, cvrNummer, inkluderLukkede, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetEmailTemplateAsync(id, activeOrganisation, requestUserMetadata));
         }
 
-        protected override ProduktionsenhedClient GetServiceClient(HttpClient httpClient) => new ProduktionsenhedClient(httpClient);
+        public async Task<GetEmailTemplatesResponseDto> GetEmailTemplates()
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetEmailTemplatesAsync(activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task UpdateEmailTemplate(Guid id, UpdateEmailTemplateRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateEmailTemplateAsync(id, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateEmailTemplate(Guid id, Action<UpdateEmailTemplateRequestDtoWrapper>? action = null)
+        {
+            UpdateEmailTemplateRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateEmailTemplateInEmailTemplateV1Facade();
+            action?.Invoke(input);
+            UpdateEmailTemplateRequestDto body = input.Build();
+
+            await UpdateEmailTemplate(id, body);
+        }
+
+        public class UpdateEmailTemplateRequestDtoWrapper
+        {
+             public EmailTemplateDto Emailskabelon { get; set; }
+
+             public UpdateEmailTemplateRequestDto Build()
+             {
+                 return new UpdateEmailTemplateRequestDto(Emailskabelon);
+             }
+        }
+
+        protected override EmailTemplateClient GetServiceClient(HttpClient httpClient) => new EmailTemplateClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
 

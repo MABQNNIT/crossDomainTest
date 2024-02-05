@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using Star.VirksomhedsIndsats.ClientApi.Shared;
-using Star.VirksomhedsIndsats.ClientApi.V1.Emailskabelon;
+using Star.VirksomhedsIndsats.ClientApi.V1.ProductionUnit;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
@@ -14,99 +14,79 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public partial class EmailskabelonV1Facade : ServiceFacadeBase<EmailskabelonClient>
+    public partial class ProductionUnitV1Facade : ServiceFacadeBase<ProductionUnitClient>
     {
         private readonly IVirksomhedsIndsatsDefaultDataProvider _defaultDataProvider;
         private readonly IVirksomhedsIndsatsEndpointProvider _endpointProvider;
 
-        public EmailskabelonV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        public ProductionUnitV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
         {
             _defaultDataProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsDefaultDataProvider>();
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task CreateEmailskabelon(CreateEmailskabelonRequestDto body)
+        public async Task DeleteLogo(string pNumber)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.CreateEmailskabelonAsync(activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.DeleteLogoAsync(pNumber, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task CreateEmailskabelon(Action<CreateEmailskabelonRequestDtoWrapper>? action = null)
+        public async Task<GetLogoResponseDto> GetLogo(string pNumber)
         {
-            CreateEmailskabelonRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateEmailskabelonInEmailskabelonV1Facade();
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetLogoAsync(pNumber, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetProductionUnitResponseDto> GetProductionUnit(string pNumber)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetProductionUnitAsync(pNumber, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<SearchProductionUnitsResponseDto> SearchProductionUnits(string name, string cvrNumber, Boolean? includeClosed)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.SearchProductionUnitsAsync(name, cvrNumber, includeClosed, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task SetLogo(string pNumber, SetLogoRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.SetLogoAsync(pNumber, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task SetLogo(string pNumber, Action<SetLogoRequestDtoWrapper>? action = null)
+        {
+            SetLogoRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForSetLogoInProductionUnitV1Facade();
             action?.Invoke(input);
-            CreateEmailskabelonRequestDto body = input.Build();
+            SetLogoRequestDto body = input.Build();
 
-            await CreateEmailskabelon(body);
+            await SetLogo(pNumber, body);
         }
 
-        public class CreateEmailskabelonRequestDtoWrapper
+        public class SetLogoRequestDtoWrapper
         {
-             public EmailskabelonDto Skabelon { get; set; }
+             public Byte[] Logo { get; set; }
 
-             public CreateEmailskabelonRequestDto Build()
+             public SetLogoRequestDto Build()
              {
-                 return new CreateEmailskabelonRequestDto(Skabelon);
+                 return new SetLogoRequestDto(Logo);
              }
         }
 
-        public async Task DeleteEmailskabelon(Guid id)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.DeleteEmailskabelonAsync(id, activeOrganisation, requestUserMetadata, requestId));
-        }
-
-        public async Task<GetEmailskabelonResponseDto> GetEmailskabelon(Guid id)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetEmailskabelonAsync(id, activeOrganisation, requestUserMetadata));
-        }
-
-        public async Task<GetEmailskabelonerResponseDto> GetEmailskabeloner()
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetEmailskabelonerAsync(activeOrganisation, requestUserMetadata));
-        }
-
-        public async Task UpdateEmailskabelon(Guid id, UpdateEmailskabelonRequestDto body)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.UpdateEmailskabelonAsync(id, activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task UpdateEmailskabelon(Guid id, Action<UpdateEmailskabelonRequestDtoWrapper>? action = null)
-        {
-            UpdateEmailskabelonRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateEmailskabelonInEmailskabelonV1Facade();
-            action?.Invoke(input);
-            UpdateEmailskabelonRequestDto body = input.Build();
-
-            await UpdateEmailskabelon(id, body);
-        }
-
-        public class UpdateEmailskabelonRequestDtoWrapper
-        {
-             public EmailskabelonDto Skabelon { get; set; }
-
-             public UpdateEmailskabelonRequestDto Build()
-             {
-                 return new UpdateEmailskabelonRequestDto(Skabelon);
-             }
-        }
-
-        protected override EmailskabelonClient GetServiceClient(HttpClient httpClient) => new EmailskabelonClient(httpClient);
+        protected override ProductionUnitClient GetServiceClient(HttpClient httpClient) => new ProductionUnitClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
 

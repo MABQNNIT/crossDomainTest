@@ -73,7 +73,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 
         public class CreateJobannonceRequestDtoWrapper
         {
-             public JobannonceDto Jobannonce { get; set; }
+             public JobannonceSetDto Jobannonce { get; set; }
 
              public CreateJobannonceRequestDto Build()
              {
@@ -148,12 +148,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             await Execute(x => x.LukJobannonceAsync(id, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task<SoegJobannoncerResponseDto> SoegJobannoncer(IEnumerable<int> ansvarligeJobcentrekoder, Guid? opretterEksternReference, Guid? kontaktpersonEksternReference, string cvrNummer, string pNummer, string arbejdsgiverNavn, int? kommunenummer, int? regionsnummer, string stillingsbetegnelseNavn, IEnumerable<string> conceptUriDaKoder, GodkendelsesstatusTypeCodeList? godkendelsesstatus, IEnumerable<JobannonceEgenskabSoegeTypeCodeList> jobannonceEgenskaber, DateTime? opdateretTidspunktFra, DateTime? opdateretTidspunktTil, int? sidenummer, int? sidestoerrelse)
+        public async Task<SoegJobannoncerResponseDto> SoegJobannoncer(IEnumerable<int> ansvarligeJobcentrekoder, Guid? opretterEksternReference, Guid? kontaktpersonEksternReference, string cvrNummer, string pNummer, string arbejdsgiverNavn, int? kommunenummer, int? regionsnummer, IEnumerable<string> conceptUriDas, GodkendelsesstatusTypeCodeList? godkendelsesstatus, IEnumerable<JobannonceEgenskabSoegeTypeCodeList> jobannonceEgenskaber, DateTime? publiceringstidspunktFra, DateTime? publiceringstidspunktTil, DateTime? afpubliceringstidspunktFra, DateTime? afpubliceringstidspunktTil, DateTime? opdateretTidspunktFra, DateTime? opdateretTidspunktTil, int? sidenummer, int? sidestoerrelse)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.SoegJobannoncerAsync(ansvarligeJobcentrekoder, opretterEksternReference, kontaktpersonEksternReference, cvrNummer, pNummer, arbejdsgiverNavn, kommunenummer, regionsnummer, stillingsbetegnelseNavn, conceptUriDaKoder, godkendelsesstatus, jobannonceEgenskaber, opdateretTidspunktFra, opdateretTidspunktTil, sidenummer, sidestoerrelse, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.SoegJobannoncerAsync(ansvarligeJobcentrekoder, opretterEksternReference, kontaktpersonEksternReference, cvrNummer, pNummer, arbejdsgiverNavn, kommunenummer, regionsnummer, conceptUriDas, godkendelsesstatus, jobannonceEgenskaber, publiceringstidspunktFra, publiceringstidspunktTil, afpubliceringstidspunktFra, afpubliceringstidspunktTil, opdateretTidspunktFra, opdateretTidspunktTil, sidenummer, sidestoerrelse, activeOrganisation, requestUserMetadata));
         }
 
         public async Task UpdateJobannonce(Guid id, UpdateJobannonceRequestDto body)
@@ -176,7 +176,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 
         public class UpdateJobannonceRequestDtoWrapper
         {
-             public JobannonceDto Jobannonce { get; set; }
+             public JobannonceSetDto Jobannonce { get; set; }
 
              public UpdateJobannonceRequestDto Build()
              {

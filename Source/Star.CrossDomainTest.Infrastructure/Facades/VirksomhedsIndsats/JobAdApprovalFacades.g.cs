@@ -11,8 +11,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         public JobAdApprovalFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             V1 = new JobAdApprovalV1Facade(testPerson, securityContext, serviceProvider);
+            V2 = new JobAdApprovalV2Facade(testPerson, securityContext, serviceProvider);
         }
 
         public JobAdApprovalV1Facade V1 { get; }
+        public JobAdApprovalV2Facade V2 { get; }
     }
 }

@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using Star.VirksomhedsIndsats.ClientApi.Shared;
-using Star.VirksomhedsIndsats.ClientApi.V1.ForbudtOrd;
+using Star.VirksomhedsIndsats.ClientApi.V2.JobAdBatch;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
@@ -14,99 +14,73 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public partial class ForbudtOrdV1Facade : ServiceFacadeBase<ForbudtOrdClient>
+    public partial class JobAdBatchV2Facade : ServiceFacadeBase<JobAdBatchClient>
     {
         private readonly IVirksomhedsIndsatsDefaultDataProvider _defaultDataProvider;
         private readonly IVirksomhedsIndsatsEndpointProvider _endpointProvider;
 
-        public ForbudtOrdV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        public JobAdBatchV2Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
         {
             _defaultDataProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsDefaultDataProvider>();
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task CreateForbudtOrd(CreateForbudtOrdRequestDto body)
+        public async Task CreateActiveBatchJob(CreateActiveBatchJobRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.CreateForbudtOrdAsync(activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.CreateActiveBatchJobAsync(activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task CreateForbudtOrd(Action<CreateForbudtOrdRequestDtoWrapper>? action = null)
+        public async Task CreateActiveBatchJob(Action<CreateActiveBatchJobRequestDtoWrapper>? action = null)
         {
-            CreateForbudtOrdRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateForbudtOrdInForbudtOrdV1Facade();
+            CreateActiveBatchJobRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateActiveBatchJobInJobAdBatchV2Facade();
             action?.Invoke(input);
-            CreateForbudtOrdRequestDto body = input.Build();
+            CreateActiveBatchJobRequestDto body = input.Build();
 
-            await CreateForbudtOrd(body);
+            await CreateActiveBatchJob(body);
         }
 
-        public class CreateForbudtOrdRequestDtoWrapper
+        public class CreateActiveBatchJobRequestDtoWrapper
         {
-             public string Ord { get; set; }
+             public string Name { get; set; }
+             public int? StaleThresholdSeconds { get; set; }
 
-             public CreateForbudtOrdRequestDto Build()
+             public CreateActiveBatchJobRequestDto Build()
              {
-                 return new CreateForbudtOrdRequestDto(Ord);
+                 return new CreateActiveBatchJobRequestDto(Name, StaleThresholdSeconds);
              }
         }
 
-        public async Task DeleteForbudtOrd(Guid id)
+        public async Task DeleteActiveBatchJob(string name)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.DeleteForbudtOrdAsync(id, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.DeleteActiveBatchJobAsync(name, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task<GetForbudteOrdResponseDto> GetForbudteOrd()
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetForbudteOrdAsync(activeOrganisation, requestUserMetadata));
-        }
-
-        public async Task<GetForbudtOrdResponseDto> GetForbudtOrd(Guid id)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetForbudtOrdAsync(id, activeOrganisation, requestUserMetadata));
-        }
-
-        public async Task UpdateForbudtOrd(Guid id, UpdateForbudtOrdRequestDto body)
+        public async Task DeleteIndexEvent(Guid id)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.UpdateForbudtOrdAsync(id, activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.DeleteIndexEventAsync(id, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task UpdateForbudtOrd(Guid id, Action<UpdateForbudtOrdRequestDtoWrapper>? action = null)
+        public async Task<GetIndexEventsResponseDto> GetIndexEvents()
         {
-            UpdateForbudtOrdRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateForbudtOrdInForbudtOrdV1Facade();
-            action?.Invoke(input);
-            UpdateForbudtOrdRequestDto body = input.Build();
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            await UpdateForbudtOrd(id, body);
+            return await Execute(x => x.GetIndexEventsAsync(activeOrganisation, requestUserMetadata));
         }
 
-        public class UpdateForbudtOrdRequestDtoWrapper
-        {
-             public string Ord { get; set; }
-
-             public UpdateForbudtOrdRequestDto Build()
-             {
-                 return new UpdateForbudtOrdRequestDto(Ord);
-             }
-        }
-
-        protected override ForbudtOrdClient GetServiceClient(HttpClient httpClient) => new ForbudtOrdClient(httpClient);
+        protected override JobAdBatchClient GetServiceClient(HttpClient httpClient) => new JobAdBatchClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
 

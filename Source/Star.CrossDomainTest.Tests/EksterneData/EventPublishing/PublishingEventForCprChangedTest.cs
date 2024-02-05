@@ -39,7 +39,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 
                 // Opdatér CPR i BI og afvikl EventPublisher
                 string oldCivilRegistrationIdentifier = executor.TestPerson.CivilRegistrationIdentifier;
-                string newCivilRegistrationIdentifier = executor.SwitchCpr();
+                string newCivilRegistrationIdentifier = executor.SwitchCpr().Value;
                 await executor.InEksterneData().ExecuteDbOperationInStagingAsync((db, _) => InsertCprChange(oldCivilRegistrationIdentifier, newCivilRegistrationIdentifier, db));
                 IBatchJobResult handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 

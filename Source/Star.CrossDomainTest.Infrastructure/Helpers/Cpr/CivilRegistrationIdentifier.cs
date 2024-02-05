@@ -1,6 +1,6 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Cpr;
 
-internal class CivilRegistrationIdentifier
+public class CivilRegistrationIdentifier
 {
     public string Value { get; }
     public DateOnly BirthDate { get; }

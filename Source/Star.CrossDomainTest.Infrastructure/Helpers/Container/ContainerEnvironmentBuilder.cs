@@ -91,9 +91,17 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
+    public IContainerEnvironmentBuilder WithIdentityServer()
+    {
+        WithIdentityServerDb();
+        WithIdentityServerDbSeeder();
+        WithIdentityServerWebApi();
+
+        return this;
+    }
+
     public IContainerEnvironmentBuilder WithStarLogin()
     {
-        _applications.Add(StarApplication.IAM);
         WithStarLoginUI();
         WithStarLoginCertificateOidcDb();
         WithStarLoginCertificateOidc();
@@ -1599,12 +1607,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
             .WithDependency(WithRabbitMq, _builtDependencies)
-            .WithDependency(WithIdentityServerDb, _builtDependencies)
-            .WithDependency(WithAuthAccessDb, _builtDependencies)
-            .WithDependency(WithRabbitMq, _builtDependencies)
             .WithDependency(WithRedis, _builtDependencies)
-            .WithDependency(WithIdentityServerDbSeeder, _builtDependencies)
             .WithDependency(WithIdentityServer, _builtDependencies)
+            .WithDependency(WithAuthAccessDb, _builtDependencies)
             .WithDependency(WithAuthAccess, _builtDependencies)
             .WithDependency(WithApiGateway, _builtDependencies)
             .WithImage($"starplatform.azurecr.io/taxonomy:{_containerEnvironment.Taxonomy.ImageVersion}")
@@ -1926,7 +1931,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     #region IdentityServer
 
-       private IContainerEnvironmentBuilder WithIdentityServer()
+       private IContainerEnvironmentBuilder WithIdentityServerWebApi()
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort();
 

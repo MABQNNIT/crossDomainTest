@@ -2034,7 +2034,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithImage($"starplatform.azurecr.io/starlogin-ui:{_containerEnvironment.StarLoginUi.ImageVersion}")
             .WithName(GetName("star-login-ui"))
             .WithEnvironment("NODE_ENV", "production")
-            .WithEnvironment("PUBLIC_BFF_API_URL", $"https://star.localhost:{port}")
+            .WithEnvironment("PUBLIC_BFF_API_URL", _containerEnvironment.StarLoginUi.ToDockerExternalHttpsEndpoint(port))
             .WithEnvironment("PUBLIC_IDS_API_URL", "https://star.localhost:6001")
             .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
             .WithPortBinding(port, 3000)

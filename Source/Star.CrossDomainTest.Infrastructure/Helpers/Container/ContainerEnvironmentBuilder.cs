@@ -1951,7 +1951,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                     GetName(_containerEnvironment.AuthAccess.BaseName())))
             .WithEnvironment("UserAccessRestService__GetAccessScopesPath",
                 "/accessscopes/{subjectSerialNumber}/{organisationCode}/{organisationType}/{domainName}")
-            .WithEnvironment("StarLoginBaseUrl", "https://star.localhost:6004") // updated to "StarLoginSettings__BaseUrl" in 2024.2
+            .WithEnvironment("StarLoginBaseUrl", "https://star.localhost:6004") // updated variable name to "StarLoginSettings__BaseUrl" in 2024.2
             .WithEnvironment("Idps__CertificateLogin__Enable", "true")
             .WithEnvironment("Idps__CertificateLogin__Scheme", "certificate")
             .WithEnvironment("Idps__CertificateLogin__Name", "Certificate Login")

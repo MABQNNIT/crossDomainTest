@@ -94,6 +94,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
             throw new NotImplementedException();
         }
 
+        public BorgerBookingTestSetupV1Facade.UpdateTestMoedeRequestDtoWrapper GetDefaultDataForUpdateTestMoedeInBorgerBookingTestSetupV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public FristV1Facade.CreateFristRequestDtoWrapper GetDefaultDataForCreateFristInFristV1Facade()
         {
             throw new NotImplementedException();

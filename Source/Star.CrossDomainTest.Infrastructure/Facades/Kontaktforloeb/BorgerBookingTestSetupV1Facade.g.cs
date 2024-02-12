@@ -56,6 +56,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
         {
              public string Jobcenterkode { get; set; }
              public SamtaleTypeCodeList SamtaleType { get; set; }
+             public Boolean BorgerKanVaelgeSagsbehandler { get; set; }
+             public Boolean OmbookingMulig { get; set; }
+             public Boolean AflysningMulig { get; set; }
              public Boolean PersonligtFremmoede { get; set; }
              public Boolean TelefoniskMoede { get; set; }
              public DateTime FoersteMoedetid { get; set; }
@@ -66,10 +69,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
              public Boolean DigitaltMoede { get; set; }
              public int AntalSlots { get; set; }
              public int AntalPladserPrSlot { get; set; }
+             public int AntalSagsbehandlerePrSlot { get; set; }
 
              public CreateTestMoedeRequestDto Build()
              {
-                 return new CreateTestMoedeRequestDto(AntalPladserPrSlot, AntalSlots, DigitaltMoede, FejlendeMetode, Fejlkode, FoersteMoedetid, Jobcenterkode, Moedetitel, PersonligtFremmoede, SamtaleType, SidsteMoedetid, TelefoniskMoede);
+                 return new CreateTestMoedeRequestDto(AflysningMulig, AntalPladserPrSlot, AntalSagsbehandlerePrSlot, AntalSlots, BorgerKanVaelgeSagsbehandler, DigitaltMoede, FejlendeMetode, Fejlkode, FoersteMoedetid, Jobcenterkode, Moedetitel, OmbookingMulig, PersonligtFremmoede, SamtaleType, SidsteMoedetid, TelefoniskMoede);
              }
         }
 
@@ -106,6 +110,49 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
             string requestId = Guid.NewGuid().ToString();
 
             await Execute(x => x.ResetDatabaseAsync(activeOrganisation, requestUserMetadata, requestId));
+        }
+
+        public async Task UpdateTestMoede(Guid moedetilbudId, UpdateTestMoedeRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateTestMoedeAsync(moedetilbudId, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateTestMoede(Guid moedetilbudId, Action<UpdateTestMoedeRequestDtoWrapper>? action = null)
+        {
+            UpdateTestMoedeRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateTestMoedeInBorgerBookingTestSetupV1Facade();
+            action?.Invoke(input);
+            UpdateTestMoedeRequestDto body = input.Build();
+
+            await UpdateTestMoede(moedetilbudId, body);
+        }
+
+        public class UpdateTestMoedeRequestDtoWrapper
+        {
+             public string Jobcenterkode { get; set; }
+             public SamtaleTypeCodeList SamtaleType { get; set; }
+             public Boolean BorgerKanVaelgeSagsbehandler { get; set; }
+             public Boolean OmbookingMulig { get; set; }
+             public Boolean AflysningMulig { get; set; }
+             public Boolean PersonligtFremmoede { get; set; }
+             public Boolean TelefoniskMoede { get; set; }
+             public DateTime FoersteMoedetid { get; set; }
+             public DateTime SidsteMoedetid { get; set; }
+             public string Moedetitel { get; set; }
+             public int? Fejlkode { get; set; }
+             public string FejlendeMetode { get; set; }
+             public Boolean DigitaltMoede { get; set; }
+             public int AntalSlots { get; set; }
+             public int AntalPladserPrSlot { get; set; }
+             public int AntalSagsbehandlerePrSlot { get; set; }
+
+             public UpdateTestMoedeRequestDto Build()
+             {
+                 return new UpdateTestMoedeRequestDto(AflysningMulig, AntalPladserPrSlot, AntalSagsbehandlerePrSlot, AntalSlots, BorgerKanVaelgeSagsbehandler, DigitaltMoede, FejlendeMetode, Fejlkode, FoersteMoedetid, Jobcenterkode, Moedetitel, OmbookingMulig, PersonligtFremmoede, SamtaleType, SidsteMoedetid, TelefoniskMoede);
+             }
         }
 
         protected override BorgerBookingTestSetupClient GetServiceClient(HttpClient httpClient) => new BorgerBookingTestSetupClient(httpClient);

@@ -90,6 +90,16 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
+    public IContainerEnvironmentBuilder WithStarLogin()
+    {
+        _applications.Add(StarApplication.IAM);
+        WithStarLoginUI();
+        WithStarLoginCertificateOidcDb();
+        WithStarLoginCertificateOidc();
+
+        return this;
+    }
+
     public IContainerEnvironmentBuilder WithJobSearch()
     {
         _applications.Add(StarApplication.JobSearch);
@@ -855,39 +865,38 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     public IContainerEnvironmentBuilder WithTaxonomyAdmin()
     {
-        int apiPort = PortManager.Instance.GetIncrementedWebApiPort();
+        int apiPort = PortManager.Instance.GetIncrementedWebAppPort();
 
         var containerBff = new WebApiBuilder()
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
-            .DependsOnExpression(() => _containerEnvironment.Taxonomy.WebApi)
-            .DependsOnExpression(() => _containerEnvironment.ApiGateway.WebApi)
-            .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui-bff:{_containerEnvironment.TaxonomyAdmin.ImageVersion}")
-            .WithName(GetName("taxonomyadminbff"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddLogConfiguration("taxonomyadminbff")
-            //Latest environment variables are defined here: https://dev.azure.com/STARPLATFORM/STAR/_git/taxonomyAdmin?path=/development/docker/docker-compose.env.yml
-            .WithEnvironment("USE_SSL", "true")
-            .WithEnvironment("UI_URL_BROWSER", "https://taxonomy-admin-ui.star.localhost")
-            .WithEnvironment("UI_URL_SERVER", "https://taxonomy-admin-ui.star.localhost:3000")
-            .WithEnvironment("OpenIdConnectSettings__Authority", $"{_containerEnvironment.IdentityServer.WebApi!.ToDockerHttpsEndpoint()}/auth")
-            .WithEnvironment("OpenIdConnectSettings__ValidIssuer", $"{_containerEnvironment.IdentityServer.WebApi!.ToDockerHttpsEndpoint()}/auth")
-            .WithEnvironment("OpenIdConnectSettings__ClientId", "TaxonomyAdmin")
-            .WithEnvironment("OpenIdConnectSettings__ClientSecret", "SecretFromAzureKeyvault")
-            .WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
-            .WithEnvironment("TaxonomyAdminBffOptions__SessionLifetime", "60")
-            .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{_containerEnvironment.ApiGateway.WebApi!.ToDockerHttpsEndpoint()}")
-            .WithEnvironment("TaxonomyAdminBffOptions__RedisHosts", $"{GetName("redis")}:6379")
-            .WithEnvironment("TaxonomyAdminBffOptions__RedisPassword", "bffpassword")
-            .WithEnvironment("TaxonomyAdminBffOptions__RedisUserName", "taxonomyadminbff")
-            .WithEnvironment("TaxonomyAdminBffOptions__RedisPrefix", "taxonomyadminbff")
-            .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
-            .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
-            .WithPortBinding(apiPort, 443)
-            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
-            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .Build();
+           .DependsOnExpression(() => _initContainer)
+           .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
+           .DependsOnExpression(() => _containerEnvironment.Taxonomy.WebApi)
+           .DependsOnExpression(() => _containerEnvironment.ApiGateway.WebApi)
+           .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui-bff:{_containerEnvironment.TaxonomyAdmin.ImageVersion}")
+           .WithName(GetName("taxonomyadminbff"))
+           .WithCleanUp(DoCleanUp)
+           .WithNetwork(_network)
+           .AddLogConfiguration("taxonomyadminbff")
+           .WithEnvironment("USE_SSL", "true")
+           .WithEnvironment("UI_URL_BROWSER", "https://taxonomy-admin-ui.star.localhost")
+           .WithEnvironment("UI_URL_SERVER", "https://taxonomy-admin-ui.star.localhost:3000")
+           .WithEnvironment("OpenIdConnectSettings__Authority", $"{_containerEnvironment.IdentityServer.WebApi!.ToDockerHttpsEndpoint()}")
+           .WithEnvironment("OpenIdConnectSettings__ValidIssuer", _containerEnvironment.IdentityServer.WebApi!.ToDockerExternalHttpsEndpoint())
+           .WithEnvironment("OpenIdConnectSettings__ClientId", "TaxonomyAdmin")
+           .WithEnvironment("OpenIdConnectSettings__ClientSecret", "SecretFromAzureKeyvault")
+           .WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
+           .WithEnvironment("TaxonomyAdminBffOptions__SessionLifetime", "60")
+           .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{_containerEnvironment.ApiGateway.WebApi!.ToDockerHttpsEndpoint()}")
+           .WithEnvironment("TaxonomyAdminBffOptions__RedisHosts", $"{GetName("redis")}:6379")
+           .WithEnvironment("TaxonomyAdminBffOptions__RedisPassword", "bffpassword")
+           .WithEnvironment("TaxonomyAdminBffOptions__RedisUserName", "taxonomyadminbff")
+           .WithEnvironment("TaxonomyAdminBffOptions__RedisPrefix", "taxonomyadminbff")
+           .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
+           .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
+           .WithPortBinding(apiPort, 443)
+           .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
+           .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+           .Build();
 
         _containers.Add(containerBff);
         _containerEnvironment.TaxonomyAdmin = _containerEnvironment.TaxonomyAdmin with { BackendForFrontend = containerBff };
@@ -895,23 +904,23 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         int appPort = PortManager.Instance.GetIncrementedWebAppPort();
 
         var containerUi = new WebAppBuilder()
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => _containerEnvironment.TaxonomyAdmin.BackendForFrontend)
-            .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui:{_containerEnvironment.TaxonomyAdmin.ImageVersion}")
-            .WithName(GetName("taxonomyadmin"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .WithEnvironment("NODE_ENV", "production")
-            .WithEnvironment("PUBLIC_API_URL", $"https://star.localhost:{appPort}/bff")
-            .WithEnvironment("PUBLIC_LOGIN_URL", $"https://star.localhost:{appPort}/bff/duendebff/login")
-            .WithEnvironment("BFF_URL", $"{_containerEnvironment.TaxonomyAdmin.BackendForFrontend.ToDockerHttpsEndpoint()}")
-            .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
-            .WithEnvironment("WATCHPACK_POLLING", "true")
-            .WithPortBinding(appPort, 3000)
-            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
-            .WithResourceMapping(GetJobnetUiSecrets(), "/usr/node/config/secrets.json")
-            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .Build();
+        .DependsOnExpression(() => _initContainer)
+        .DependsOnExpression(() => _containerEnvironment.TaxonomyAdmin.BackendForFrontend)
+        .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui:{_containerEnvironment.TaxonomyAdmin.ImageVersion}")
+        .WithName(GetName("taxonomyadmin"))
+        .WithCleanUp(DoCleanUp)
+        .WithNetwork(_network)
+        .WithEnvironment("NODE_ENV", "production")
+        .WithEnvironment("PUBLIC_API_URL", _containerEnvironment.TaxonomyAdmin.BackendForFrontend.ToDockerExternalHttpsEndpoint()+"bff")
+        .WithEnvironment("PUBLIC_LOGIN_URL", _containerEnvironment.TaxonomyAdmin.BackendForFrontend.ToDockerExternalHttpsEndpoint()+"bff/duendebff/login")
+        .WithEnvironment("BFF_URL", _containerEnvironment.TaxonomyAdmin.BackendForFrontend.ToDockerExternalHttpsEndpoint())
+        .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
+        .WithEnvironment("WATCHPACK_POLLING", "true")
+        .WithPortBinding(appPort, 3000)
+        .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
+        .WithResourceMapping(GetJobnetUiSecrets(), "/usr/node/config/secrets.json")
+        .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+        .Build();
 
         _containers.Add(containerUi);
         _containerEnvironment.TaxonomyAdmin = _containerEnvironment.TaxonomyAdmin with { WebApp = containerUi };
@@ -934,11 +943,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
-            //.DependsOnExpression(() => _containerEnvironment.Taxonomy.Database)
-            //.DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
-            //.DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
-            //.DependsOnExpression(() => _containerEnvironment.ApiGateway.WebApi)
-
             .WithDependency(WithRabbitMq, _builtDependencies)
             .WithDependency(WithIdentityServerDb, _builtDependencies)
             .WithDependency(WithAuthAccessDb, _builtDependencies)
@@ -948,7 +952,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithDependency(WithIdentityServer, _builtDependencies)
             .WithDependency(WithAuthAccess, _builtDependencies)
             .WithDependency(WithApiGateway, _builtDependencies)
-
             .WithImage($"starplatform.azurecr.io/taxonomy:{_containerEnvironment.Taxonomy.ImageVersion}")
             .WithName(GetName("taxonomy-webapi"))
             .WithCleanUp(DoCleanUp)
@@ -1198,15 +1201,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var container = new ContainerBuilder()
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
-            .WithImage("starplatform.azurecr.io/identityserverseeder:latest-stable-2023.4")
+            .WithImage($"starplatform.azurecr.io/identityserverseeder:{_containerEnvironment.IdentityServer.ImageVersion}")
             .WithName(GetName($"{_containerEnvironment.IdentityServer.BaseName()}-seeder"))
             .WithEnvironment("IdentityStoreOptions__ConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("DomainSecrets__taxonomysecret", Secret)
             .WithEnvironment("IdentityStoreOptions__UpdateIdentityServerConfiguration", "true")
-            //TODO: Fix taxonomiAdmin paths - but only if taxonomy admin is running
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__RedirectUri", "https://taxonomyadmin-t12.star.localhost/bff/signin-oidc")
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__PostLogoutRedirectUri", "https://taxonomyadmin-t12.star.localhost/bff/signout-callback-oidc")
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__BackChannelLogoutUri", "https://taxonomyadmin-t12.star.localhost/bff/duendebff/backchannel")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__RedirectUri", "https://star.localhost:7000/bff/signin-oidc")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__PostLogoutRedirectUri", "https://star.localhost:7000/signout-callback-oidc")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__BackChannelLogoutUri", "https://star.localhost:7000/duendebff/backchannel")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__Taxonomy__Secret", Secret)
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -1227,11 +1229,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithName(GetName(_containerEnvironment.IdentityServer.BaseName()))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
+            .AddLogConfiguration(GetName(_containerEnvironment.IdentityServer.BaseName()))
             .WithEnvironment("ConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
-            .AddLogConfiguration("identityserverbackend")
-            .WithEnvironment("IssuerUri", $"https://{_containerEnvironment.GetEnvironmentCode()}-identityserverbackend.star.localhost/")
+            .WithEnvironment("IssuerUri", $"https://star.localhost:{port}")
             .WithEnvironment("UserAccessRestService__BaseUrl", _containerEnvironment.AuthAccess.ToDockerHttpsWebServiceUserEndpoint(GetName(_containerEnvironment.AuthAccess.BaseName())))
             .WithEnvironment("UserAccessRestService__GetAccessScopesPath", "/accessscopes/{subjectSerialNumber}/{organisationCode}/{organisationType}/{domainName}")
+            .WithEnvironment("StarLoginBaseUrl", "https://star.localhost:6004") // updated to "StarLoginSettings__BaseUrl" in 2024.2
             .WithEnvironment("Idps__CertificateLogin__Enable", "true")
             .WithEnvironment("Idps__CertificateLogin__Scheme", "certificate")
             .WithEnvironment("Idps__CertificateLogin__Name", "Certificate Login")
@@ -1253,10 +1256,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .Build();
 
         _containers.Add(container);
-        _containerEnvironment.IdentityServer = _containerEnvironment.IdentityServer with
-        {
-            WebApi = container
-        };
+        _containerEnvironment.IdentityServer = _containerEnvironment.IdentityServer with { WebApi = container };
         return this;
     }
     #endregion
@@ -1267,24 +1267,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
-        var starloginUiContainer = new WebApiBuilder()
+        var starloginUiContainer = new WebAppBuilder()
             .DependsOnExpression(() => _initContainer)
             .WithImage($"starplatform.azurecr.io/starlogin-ui:{_containerEnvironment.StarLoginUi.ImageVersion}")
             .WithName(GetName("star-login-ui"))
             .WithEnvironment("NODE_ENV", "production")
-            .WithEnvironment("PUBLIC_CMS_URL", "https://cms.star.localhost")
-            .WithEnvironment("CMS_URL", "https://cms:443")
-            .WithEnvironment("PUBLIC_BFF_API_URL", "https://login.star.localhost")
-            .WithEnvironment("BFF_URL", "https://login.star.localhost:443")
-            .WithEnvironment("PUBLIC_IDS_API_URL", "https://login.star.localhost/auth")
+            .WithEnvironment("PUBLIC_BFF_API_URL", $"https://star.localhost:{port}")
+            .WithEnvironment("PUBLIC_IDS_API_URL", "https://star.localhost:6001")
             .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
-            //.WithLabel("traefik.enable", "true")
-            //.WithLabel("traefik.http.routers.starloginui.priority", "10")
-            //.WithLabel("traefik.http.routers.starloginui.rule", "Host(`login.star.localhost`)")
-            //.WithLabel("traefik.http.routers.starloginui.entrypoints", "websecure")
-            //.WithLabel("traefik.http.routers.starloginui.tls", "true")
-            //.WithLabel("traefik.http.services.starloginui.loadbalancer.server.scheme", "https")
-            //.WithLabel("traefik.http.services.starloginui.loadbalancer.server.port", "3000")
             .WithPortBinding(port, 3000)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -1292,6 +1282,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .Build();
         _containers.Add(starloginUiContainer);
+
+        _containerEnvironment.StarLoginUi = _containerEnvironment.StarLoginUi with { WebApp = starloginUiContainer };
         return this;
     }
 
@@ -1319,7 +1311,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.StarLoginCertificateOidc.Database)
-            .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
             .WithImage($"starplatform.azurecr.io/starlogincertificate:{_containerEnvironment.StarLoginCertificateOidc.ImageVersion}")
             .WithName(GetName(_containerEnvironment.StarLoginCertificateOidc.BaseName()))
             .WithCleanUp(DoCleanUp)
@@ -1327,25 +1318,17 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .AddLogConfiguration("starlogincertificate")
             .WithEnvironment("USE_SSL", "true")
             .WithEnvironment("ProviderOptions__ConnectionString", _containerEnvironment.StarLoginCertificateOidc.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ProviderOptions__IssuerUri", $"https://{_containerEnvironment.GetEnvironmentCode()}-certificate.star.localhost/")
+            .WithEnvironment("ProviderOptions__IssuerUri", $"https://{_containerEnvironment.GetEnvironmentCode()}-certificate.star.localhost/") // starlocalhost med egen port
             .WithEnvironment("ProviderOptions__KeysDirectory", "/app/keys")
             .WithEnvironment("ProviderOptions__CertificateForwardingHeader", "X-Forwarded-Tls-Client-Cert")
             .WithEnvironment("ProviderOptions__AllowedCertificateAuthorities", "DC=int, CN=STARDFDG-CA, DC=startest, DC=dk;C=DK, O=Den Danske Stat, OU=Test - cti, CN=Den Danske Stat OCES rod-CA;C=DK, O=Den Danske Stat, OU=Test - cti, CN=Den Danske Stat OCES udstedende-CA 1")
             .WithEnvironment("ProviderOptions__IdentityServerClientId", "IdentityServer")
             .WithEnvironment("ProviderOptions__IdentityServerSecret", Secret)
-            .WithEnvironment("ProviderOptions__IdentityServerRedirectUri", "https://login.star.localhost/auth/certificate/signin-oidc")
-            .WithEnvironment("ProviderOptions__IdentityServerPostLogoutRedirectUri", "https://login.star.localhost/auth/certificate/signout-callback-oidc")
+            .WithEnvironment("ProviderOptions__IdentityServerRedirectUri", "https://login.star.localhost/certificate/signin-oidc") //ekstern til ids
+            .WithEnvironment("ProviderOptions__IdentityServerPostLogoutRedirectUri", "https://login.star.localhost/certificate/signout-callback-oidc") //ekstern til ids
             .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithEnvironment("FeatureManagement__DisableAllRevocationChecks", "false")
-            //.WithLabel("traefik.enable", "true")
-            //.WithLabel("traefik.http.routers.certificatelogin.entrypoints", "websecure")
-            //.WithLabel("traefik.http.routers.certificatelogin.rule", "Host(`certificatelogin.star.localhost`)")
-            //.WithLabel("traefik.http.routers.certificatelogin.tls.options", "require-mtls@file")
-            //.WithLabel("traefik.http.routers.certificatelogin.middlewares", "certificatelogin")
-            //.WithLabel("traefik.http.middlewares.certificatelogin.passtlsclientcert.pem", "true")
-            //.WithLabel("traefik.http.services.certificatelogin.loadbalancer.server.port", "443")
-            //.WithLabel("traefik.http.services.certificatelogin.loadbalancer.server.scheme", "https")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
@@ -1378,6 +1361,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     private IContainerEnvironmentBuilder WithAuthAccess()
     {
+        var authorityUrl = _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName()));
         int port = PortManager.Instance.GetIncrementedWebApiPort();
 
         var container = new WebApiBuilder()
@@ -1391,8 +1375,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("ConnectionStrings__UserConnectionString", _containerEnvironment.AuthAccess.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithEnvironment("IdentityServer__Audience", "authaccessengine")
-            .WithEnvironment("IdentityServer__Authority", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
-            .WithEnvironment("IdentityServer__ValidIssuer", _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName(_containerEnvironment.IdentityServer.BaseName())))
+            .WithEnvironment("IdentityServer__Authority", authorityUrl)
+            .WithEnvironment("IdentityServer__ValidIssuer", authorityUrl)
             .WithEnvironment("STAR_UseNewIam", "true")
             .WithEnvironment("AppSettings__JwtTokenValidationDisabled", "false")
             .WithEnvironment("ErrorHandling__ShowDetailsForUnhandledExceptions", "true")
@@ -1531,10 +1515,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .Build();
 
         _containers.Add(container);
-        _containerEnvironment.Redis = _containerEnvironment.Redis with
-        {
-            Redis = container
-        };
+        _containerEnvironment.Redis = _containerEnvironment.Redis with { Redis = container };
         return this;
     }
 

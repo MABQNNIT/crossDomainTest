@@ -25,5 +25,6 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithMatch();
     IContainerEnvironmentBuilder WithKomposit();
     IContainerEnvironmentBuilder WithTaxonomy();
+    IContainerEnvironmentBuilder WithStarLogin();
     Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup);
 }

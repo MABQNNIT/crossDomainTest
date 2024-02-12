@@ -5,7 +5,6 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
-using System;
 using System.Data;
 using System.IO;
 using System.Text.Json.Serialization;
@@ -16,24 +15,23 @@ namespace Star.CrossDomainTest.Tests;
 public partial class TaxonomyTest
 {
     [Test]
-    [Ignore("Waiting for a startup bug in auth access engine to be fixed")]
     public async Task CallTaxonomyAdmin()
     {
         var environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
-            .WithTaxonomy();
+            .WithTaxonomy()
+            .WithStarLogin()
+            .WithTaxonomyAdmin();
 
         var builder = TestPersonBuilder.NoTestPerson();
 
-        await using (var executor = await TestExecutor.Create(builder, environmentBuilder))
-        {
-            await CreateIdentity(executor.Environment);
-            var context = await executor.CreateTaxonomyAdminContext();
-            var frontPage = await context.GotoFrontPage();
+        await using var executor = await TestExecutor.Create(builder, environmentBuilder);
+        await CreateIdentity(executor.Environment);
+        var context = await executor.CreateTaxonomyAdminContext();
+        var frontPage = await context.GotoFrontPage();
 
-            var loginPage = await frontPage.GotoLogin();
+        var loginPage = await frontPage.GotoLogin();
 
-            loginPage.Should().NotBeNull();
-        }
+        loginPage.Should().NotBeNull();
     }
 
     [Test]

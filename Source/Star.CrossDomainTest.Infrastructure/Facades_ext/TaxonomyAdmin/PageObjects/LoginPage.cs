@@ -14,12 +14,10 @@ public partial class LoginPage : TaxonomyAdminPageObjectBase<LoginPage>
         _certLoginButton = Arguments.Page.GetByTestId("login-button-cert");
     }
 
-    public async Task<int> VerifyButtonsExist()
+    public async Task VerifyButtonsExist()
     {
-        var nemLoginButtonCount = await _nemLoginButton.CountAsync();
-        var certLoginButtonCount = await _certLoginButton.CountAsync();
-
-        return nemLoginButtonCount & certLoginButtonCount;
+        await Assertions.Expect(_nemLoginButton).ToBeVisibleAsync();
+        await Assertions.Expect(_certLoginButton).ToBeVisibleAsync();
     }
 
     public async Task<HomePage> Login()

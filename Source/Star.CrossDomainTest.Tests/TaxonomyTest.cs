@@ -29,9 +29,7 @@ public partial class TaxonomyTest
         var context = await executor.CreateTaxonomyAdminContext();
         var frontPage = await context.GotoFrontPage();
         var loginPage = await frontPage.GotoLogin();
-        var buttons =  await loginPage.VerifyButtonsExist();
-
-        Assert.AreNotEqual(0,buttons);
+        await loginPage.VerifyButtonsExist();
     }
 
     [Test]

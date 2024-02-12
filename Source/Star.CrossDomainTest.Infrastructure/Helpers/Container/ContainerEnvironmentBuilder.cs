@@ -540,7 +540,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
-    private void BeforeEventReceiverStartValidation(EventReceiverArgs arg)
+    private static void BeforeEventReceiverStartValidation(EventReceiverArgs arg)
     {
         if (arg.InitializationAction is null)
         {
@@ -1513,8 +1513,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
             .DependsOnExpression(() => _containerEnvironment.Taxonomy.WebApi)
             .DependsOnExpression(() => _containerEnvironment.ApiGateway.WebApi)
-            .WithImage(
-                $"starplatform.azurecr.io/taxonomy-admin-ui-bff:{_containerEnvironment.TaxonomyAdmin.ImageVersion}")
+            .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui-bff:{_containerEnvironment.TaxonomyAdmin.ImageVersion}")
             .WithName(GetName("taxonomyadminbff"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -1927,6 +1926,56 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     #region IdentityServer
 
+       private IContainerEnvironmentBuilder WithIdentityServer()
+    {
+        var port = PortManager.Instance.GetIncrementedWebApiPort();
+
+        var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
+            .WithImage($"starplatform.azurecr.io/identityserverbackend:{_containerEnvironment.IdentityServer.ImageVersion}")
+            .WithName(GetName("identityserverbackend"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .AddLogConfiguration(GetName(_containerEnvironment.IdentityServer.BaseName()))
+            .WithEnvironment("ConnectionString",
+                _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("IssuerUri", _containerEnvironment.IdentityServer.ToDockerExternalHttpsEndpoint(port))
+            .WithEnvironment("UserAccessRestService__BaseUrl",
+                _containerEnvironment.AuthAccess.ToDockerHttpsWebServiceUserEndpoint(
+                    GetName(_containerEnvironment.AuthAccess.BaseName())))
+            .WithEnvironment("UserAccessRestService__GetAccessScopesPath",
+                "/accessscopes/{subjectSerialNumber}/{organisationCode}/{organisationType}/{domainName}")
+            .WithEnvironment("StarLoginBaseUrl", "https://star.localhost:6004") // updated to "StarLoginSettings__BaseUrl" in 2024.2
+            .WithEnvironment("Idps__CertificateLogin__Enable", "true")
+            .WithEnvironment("Idps__CertificateLogin__Scheme", "certificate")
+            .WithEnvironment("Idps__CertificateLogin__Name", "Certificate Login")
+            .WithEnvironment("Idps__CertificateLogin__Authority",
+                _containerEnvironment.StarLoginCertificateOidc.ToDockerHttpsEndpoint(
+                    GetName(_containerEnvironment.IdentityServer.BaseName())))
+            .WithEnvironment("Idps__CertificateLogin__ValidIssuer",
+                _containerEnvironment.StarLoginCertificateOidc.ToDockerHttpsEndpoint(
+                    GetName(_containerEnvironment.IdentityServer.BaseName())))
+            .WithEnvironment("Idps__CertificateLogin__ClientId", "IdentityServer")
+            .WithEnvironment("Idps__CertificateLogin__Secret", Secret)
+            .WithEnvironment("Idps__NemloginLogin__Enable", "true")
+            .WithEnvironment("Idps__NemloginLogin__Scheme", "nemlogin")
+            .WithEnvironment("Idps__NemloginLogin__Name", "NemLog-in Login")
+            .WithEnvironment("Idps__NemloginLogin__SubIdps__0", "preproduktion")
+            .WithEnvironment("Idps__NemloginLogin__Authority", "https://nemlogin.star.localhost")
+            .WithEnvironment("Idps__NemloginLogin__ValidIssuer", "https://nemlogin.star.localhost")
+            .WithEnvironment("Idps__NemloginLogin__ClientId", "IdentityServer")
+            .WithEnvironment("Idps__NemloginLogin__Secret", "0e159dc2-c774-4888-925f-86e7761e54ac")
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .Build();
+
+        _containers.Add(container);
+        _containerEnvironment.IdentityServer = _containerEnvironment.IdentityServer with { WebApi = container };
+        return this;
+    }
+
     private IContainerEnvironmentBuilder WithIdentityServerDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
@@ -1969,58 +2018,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .Build();
 
         _containers.Add(container);
-        return this;
-    }
-
-    private IContainerEnvironmentBuilder WithIdentityServer()
-    {
-        var port = PortManager.Instance.GetIncrementedWebApiPort();
-
-        var container = new WebApiBuilder()
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
-            .WithImage(
-                $"starplatform.azurecr.io/identityserverbackend:{_containerEnvironment.IdentityServer.ImageVersion}")
-            .WithName(GetName(_containerEnvironment.IdentityServer.BaseName()))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .AddLogConfiguration(GetName(_containerEnvironment.IdentityServer.BaseName()))
-            .WithEnvironment("ConnectionString",
-                _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("IssuerUri", $"https://star.localhost:{port}")
-            .WithEnvironment("UserAccessRestService__BaseUrl",
-                _containerEnvironment.AuthAccess.ToDockerHttpsWebServiceUserEndpoint(
-                    GetName(_containerEnvironment.AuthAccess.BaseName())))
-            .WithEnvironment("UserAccessRestService__GetAccessScopesPath",
-                "/accessscopes/{subjectSerialNumber}/{organisationCode}/{organisationType}/{domainName}")
-            .WithEnvironment("StarLoginBaseUrl",
-                "https://star.localhost:6004") // updated to "StarLoginSettings__BaseUrl" in 2024.2
-            .WithEnvironment("Idps__CertificateLogin__Enable", "true")
-            .WithEnvironment("Idps__CertificateLogin__Scheme", "certificate")
-            .WithEnvironment("Idps__CertificateLogin__Name", "Certificate Login")
-            .WithEnvironment("Idps__CertificateLogin__Authority",
-                _containerEnvironment.StarLoginCertificateOidc.ToDockerHttpsEndpoint(
-                    GetName(_containerEnvironment.IdentityServer.BaseName())))
-            .WithEnvironment("Idps__CertificateLogin__ValidIssuer",
-                _containerEnvironment.StarLoginCertificateOidc.ToDockerHttpsEndpoint(
-                    GetName(_containerEnvironment.IdentityServer.BaseName())))
-            .WithEnvironment("Idps__CertificateLogin__ClientId", "IdentityServer")
-            .WithEnvironment("Idps__CertificateLogin__Secret", Secret)
-            .WithEnvironment("Idps__NemloginLogin__Enable", "true")
-            .WithEnvironment("Idps__NemloginLogin__Scheme", "nemlogin")
-            .WithEnvironment("Idps__NemloginLogin__Name", "NemLog-in Login")
-            .WithEnvironment("Idps__NemloginLogin__SubIdps__0", "preproduktion")
-            .WithEnvironment("Idps__NemloginLogin__Authority", "https://nemlogin.star.localhost")
-            .WithEnvironment("Idps__NemloginLogin__ValidIssuer", "https://nemlogin.star.localhost")
-            .WithEnvironment("Idps__NemloginLogin__ClientId", "IdentityServer")
-            .WithEnvironment("Idps__NemloginLogin__Secret", "0e159dc2-c774-4888-925f-86e7761e54ac")
-            .WithPortBinding(port, 443)
-            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
-            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .Build();
-
-        _containers.Add(container);
-        _containerEnvironment.IdentityServer = _containerEnvironment.IdentityServer with { WebApi = container };
         return this;
     }
 
@@ -2107,10 +2104,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
             .Build();
         _containers.Add(container);
-        _containerEnvironment.StarLoginCertificateOidc = _containerEnvironment.StarLoginCertificateOidc with
-        {
-            WebApi = container
-        };
+        _containerEnvironment.StarLoginCertificateOidc = _containerEnvironment.StarLoginCertificateOidc with { WebApi = container };
     }
 
     #endregion

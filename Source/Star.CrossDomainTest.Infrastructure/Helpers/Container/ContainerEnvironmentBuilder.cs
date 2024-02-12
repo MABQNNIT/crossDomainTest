@@ -1557,10 +1557,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .WithEnvironment("NODE_ENV", "production")
             .WithEnvironment("PUBLIC_API_URL",
-                _containerEnvironment.TaxonomyAdmin.BackendForFrontend.ToDockerExternalHttpsEndpoint() + "bff")
+                _containerEnvironment.TaxonomyAdmin.BackendForFrontend.ToDockerExternalHttpsEndpoint() + "/bff")
             .WithEnvironment("PUBLIC_LOGIN_URL",
                 _containerEnvironment.TaxonomyAdmin.BackendForFrontend.ToDockerExternalHttpsEndpoint() +
-                "bff/duendebff/login")
+                "/bff/duendebff/login")
             .WithEnvironment("BFF_URL",
                 _containerEnvironment.TaxonomyAdmin.BackendForFrontend.ToDockerExternalHttpsEndpoint())
             .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
@@ -2035,7 +2035,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithName(GetName("star-login-ui"))
             .WithEnvironment("NODE_ENV", "production")
             .WithEnvironment("PUBLIC_BFF_API_URL", _containerEnvironment.StarLoginUi.ToDockerExternalHttpsEndpoint(port))
-            .WithEnvironment("PUBLIC_IDS_API_URL", "https://star.localhost:6001")
+            .WithEnvironment("PUBLIC_IDS_API_URL", _containerEnvironment.IdentityServer.WebApi?.ToDockerExternalHttpsEndpoint()) //"https://star.localhost:6001")
             .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
             .WithPortBinding(port, 3000)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)

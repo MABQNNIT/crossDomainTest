@@ -15,13 +15,7 @@ public partial class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
     public async Task<LoginPage> GotoLogin()
     {
         await _loginButton.ClickAsync();
-
-        //await Arguments.Page.WaitForURLAsync(new Regex(@"login.star")); 
-
         await Arguments.Page.WaitForURLAsync(StarLoginRegex());
-
-
-
         return new LoginPage(Arguments);
     }
 

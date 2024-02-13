@@ -292,8 +292,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var webhookSeed = ContainerEnvironment.GenerateRandomSeed();
 
-        var httpPort = PortManager.Instance.GetIncrementedWireMockPort(GetName($"webhook{webhookSeed}"));
-        var httpsPort = PortManager.Instance.GetIncrementedWireMockPort(GetName($"webhook{webhookSeed}"));
+        var httpPort = PortManager.Instance.GetIncrementedWireMockPort(GetName($"webhook{webhookSeed}1"));
+        var httpsPort = PortManager.Instance.GetIncrementedWireMockPort(GetName($"webhook{webhookSeed}2"));
 
         var webhook = new DockerMockedServer<WebHookMockServerEndpoint>(GetName($"webhook{webhookSeed}"), httpPort,
             httpsPort, new WebHookMockServerEndpoint(scriptSubFolder));
@@ -304,8 +304,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     public IContainerEnvironmentBuilder WithMockServerDawa(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Dawa);
-        var httpPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("dawa"));
-        var httpsPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("dawa"));
+        var httpPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("dawa1"));
+        var httpsPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("dawa2"));
 
         _containerEnvironment.Dawa = new DockerMockedServer<DawaMockServerEndpoint>(GetName("dawa"), httpPort,
             httpsPort, new DawaMockServerEndpoint(scriptSubFolder));
@@ -315,8 +315,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     public IContainerEnvironmentBuilder WithMockServerDfdg(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Dfdg);
-        var httpPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("dfdg"));
-        var httpsPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("dfdg"));
+        var httpPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("dfdg-http"));
+        var httpsPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("dfdg-https"));
 
         _containerEnvironment.Dfdg = new DockerMockedServer<DfdgMockServerEndpoint>(GetName("dfdg"), httpPort,
             httpsPort, new DfdgMockServerEndpoint(scriptSubFolder));
@@ -326,8 +326,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     public IContainerEnvironmentBuilder WithMockServerJobnet(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.JobnetData);
-        var httpPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("jobnet"));
-        var httpsPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("jobnet"));
+        var httpPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("jobnet-http"));
+        var httpsPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("jobnet-https"));
 
         _containerEnvironment.JobnetData = new DockerMockedServer<JobnetMockServerEndpoint>(GetName("jobnet"), httpPort,
             httpsPort, new JobnetMockServerEndpoint(scriptSubFolder));
@@ -337,8 +337,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     public IContainerEnvironmentBuilder WithMockServerLegacy(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.Legacy);
-        var httpPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("legacy"));
-        var httpsPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("legacy"));
+        var httpPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("legacy-http"));
+        var httpsPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("legacy-https"));
 
         _containerEnvironment.Legacy = new DockerMockedServer<LegacyMockServerEndpoint>(GetName("legacy"), httpPort,
             httpsPort, new LegacyMockServerEndpoint(scriptSubFolder));
@@ -348,8 +348,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     public IContainerEnvironmentBuilder WithMockServerAnkiroSearch(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.AnkiroSearch);
-        var httpPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("ankiro-search"));
-        var httpsPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("ankiro-search"));
+        var httpPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("ankiro-search-http"));
+        var httpsPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("ankiro-search-https"));
 
         _containerEnvironment.AnkiroSearch = new DockerMockedServer<AnkiroSearchMockServerEndpoint>(
             GetName("ankiro-search"), httpPort, httpsPort, new AnkiroSearchMockServerEndpoint(scriptSubFolder));
@@ -359,8 +359,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     public IContainerEnvironmentBuilder WithMockServerAnkiroManagement(string scriptSubFolder)
     {
         EnsureOnlyOneInstance(x => x.AnkiroManagement);
-        var httpPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("ankiro-management"));
-        var httpsPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("ankiro-management"));
+        var httpPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("ankiro-management-http"));
+        var httpsPort = PortManager.Instance.GetIncrementedWireMockPort(GetName("ankiro-management-https"));
 
         _containerEnvironment.AnkiroManagement = new DockerMockedServer<AnkiroManagementMockServerEndpoint>(
             GetName("ankiro-management"), httpPort, httpsPort, new AnkiroManagementMockServerEndpoint(scriptSubFolder));
@@ -466,7 +466,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var authorityUrl =
             _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName("identityserverbackend"));
         var taxonomyBackendUrl =
-            _containerEnvironment.Taxonomy.ToDockerHttpsEndpoint(GetName(_containerEnvironment.Taxonomy.BaseName()));
+            _containerEnvironment.Taxonomy.ToDockerHttpsEndpoint(GetName("taxonomy-webapi"));
 
         // Define the builder and add environment variables
         var container = new WebApiBuilder()

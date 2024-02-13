@@ -12,6 +12,4 @@ public sealed class WebApiContainer : DockerContainer
     }
 
     public string ToDockerHttpsEndpoint() => $"https://{_configuration.Name}/";
-
-    public string ToDockerExternalHttpsEndpoint() => $"https://star.localhost:{_configuration.PortBindings.Single().Value}";
 }

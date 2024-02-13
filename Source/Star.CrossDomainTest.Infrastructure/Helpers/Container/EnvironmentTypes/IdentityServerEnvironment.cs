@@ -5,6 +5,4 @@ public record IdentityServerEnvironment(string ImageVersion, WebApiContainer? We
     public string ToDockerHttpsEndpoint(string name) => new($"https://{name}");
 
     public string ToDockerExternalHttpsEndpoint(int port) => $"https://star.localhost:{port}";
-
-    public string BaseName() => new("identityserverbackend"); //TODO: refactor this: see Taxonomy.WebApi
 }

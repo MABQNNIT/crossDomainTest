@@ -35,7 +35,7 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public IdentityServerEnvironment IdentityServer { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; internal set; } = new(ImageVersionAzureDevops, null, null);
-    public StarLoginUiEnvironment StarLoginUi { get; internal set; } = new("2024.2.5", null, null);
+    public StarLoginUiEnvironment StarLoginUi { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public DatabaseServer DatabaseServer { get; internal set; }
     public AuthAccessEnvironment AuthAccess { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public RedisEnvironment Redis { get; internal set; } = new(ImageVersionAzureDevops, null);

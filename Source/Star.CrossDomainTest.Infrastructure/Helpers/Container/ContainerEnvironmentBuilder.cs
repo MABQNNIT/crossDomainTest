@@ -503,8 +503,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     private IContainerEnvironmentBuilder WithRabbitMq()
     {
-        var portServer = PortManager.Instance.GetIncrementedRabbitMqServerPort(GetName("myrabbitMq"));
-        var portManagementUi = PortManager.Instance.GetIncrementedRabbitMqGuiPort(GetName("myrabbitMq"));
+        var portServer = PortManager.Instance.GetIncrementedRabbitMqServerPort(GetName("rabbitMq-portServer"));
+        var portManagementUi = PortManager.Instance.GetIncrementedRabbitMqGuiPort(GetName("rabbitMq-portManagementUi"));
 
         var container = new ContainerBuilder()
             .WithName(GetName("myrabbitMq"))
@@ -1558,7 +1558,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         public IContainerEnvironmentBuilder WithTaxonomyAdminBff()
     {
         var apiPort = PortManager.Instance.GetIncrementedWebApiPort(GetName("taxonomyadminbff"));
-        var idsPort  = PortManager.Instance.GetIncrementedWebApiPort(GetName("identityserverbackend"));
+        var idsPort = PortManager.Instance.GetIncrementedWebApiPort(GetName("identityserverbackend"));
         
         var containerBff = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -1607,7 +1607,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     private void WithTaxonomyWebApi()
     {
-        var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("taxonomy-webapi"));
+        var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("taxonomy"));
 
         var container = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
@@ -1618,7 +1618,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithDependency(WithAuthAccess, _builtDependencies)
             .WithDependency(WithApiGateway, _builtDependencies)
             .WithImage($"starplatform.azurecr.io/taxonomy:{_containerEnvironment.Taxonomy.ImageVersion}")
-            .WithName(GetName("taxonomy-webapi"))
+            .WithName(GetName("taxonomy"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerPublisherConfiguration(GetName)

@@ -462,6 +462,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     private IContainerEnvironmentBuilder WithApiGateway()
     {
+        var apiPort =  PortManager.Instance.GetIncrementedWebApiPort(GetName("apigateway"));
+
         // Define URLs
         var authorityUrl =
             _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName("identityserverbackend"));
@@ -487,7 +489,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithEnvironment("ProviderOptions__CertificateForwardingHeader", "X-Forwarded-Tls-Client-Cert")
             .WithEnvironment("taxonomysecret", Secret)
-            .WithPortBinding(PortManager.Instance.GetIncrementedWebApiPort(GetName("apigateway")), 443)
+            .WithPortBinding(apiPort, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();

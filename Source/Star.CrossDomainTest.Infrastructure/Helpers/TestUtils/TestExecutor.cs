@@ -438,9 +438,9 @@ public class TestExecutor : IAsyncDisposable
         await SaveContainerLogs(Environment);
 
         //lets ensure that Guid.Empty has not been used - eg. as MetaDataJson correlation id
-
-        //TODO: below code can be introduced when all silos used star.foundation >= 2023.4.0.73
-        //var faultedItems = await _containerEnvironmentBuilder.GetSqlServer().GetExtentedEventWrapper().GetExtendedEvents(x=> x.SqlText is not null && x.SqlText.Contains(Guid.Empty.ToString()));
+        var faultedItems = await Environment.DatabaseServer.Container.GetExtendedEventWrapper().GetExtendedEvents(x=> x.SqlText is not null && x.SqlText.Contains(Guid.Empty.ToString()));
+        
+        //TODO: include below assert when we have fixed issues with Guid.Empty
         //Assert.AreEqual(0, faultedItems.Count, "Guid.Empty has been used in sql which seems suspicious");
 
         if (_browser is not null)

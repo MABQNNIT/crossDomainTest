@@ -31,7 +31,6 @@ public abstract class ServiceFacadeBase<TService>
 
         CustomHttpClient.CustomHttpClient httpClient = HttpClientFactory.Create(GetEndpoint(), clientCert);
 
-        // Add the header to the HttpClient
         if (!string.IsNullOrEmpty(idempotentHeader))
         {
             httpClient.DefaultRequestHeaders.Add("x-requestId", idempotentHeader);

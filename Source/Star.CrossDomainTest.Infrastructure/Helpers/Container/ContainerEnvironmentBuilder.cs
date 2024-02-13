@@ -91,6 +91,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
+    public IContainerEnvironmentBuilder WithTaxonomyAdmin()
+    {
+        WithTaxonomyAdminBff();
+        WithTaxonomyAdminUi();
+
+        return this;
+    }
+
     public IContainerEnvironmentBuilder WithIdentityServer()
     {
         WithIdentityServerDb();
@@ -1510,9 +1518,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     #endregion
 
-    #region Taxonomy
+    #region Taxonomy Admin
 
-    public IContainerEnvironmentBuilder WithTaxonomyAdmin()
+    public IContainerEnvironmentBuilder WithTaxonomyAdminBff()
     {
         var apiPort = PortManager.Instance.GetIncrementedWebAppPort();
 
@@ -1521,7 +1529,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
             .DependsOnExpression(() => _containerEnvironment.Taxonomy.WebApi)
             .DependsOnExpression(() => _containerEnvironment.ApiGateway.WebApi)
-            .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui-bff:{_containerEnvironment.TaxonomyAdmin.ImageVersion}")
+            .WithImage(
+                $"starplatform.azurecr.io/taxonomy-admin-ui-bff:{_containerEnvironment.TaxonomyAdmin.ImageVersion}")
             .WithName(GetName("taxonomyadminbff"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -1554,51 +1563,44 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         _containerEnvironment.TaxonomyAdmin =
             _containerEnvironment.TaxonomyAdmin with { BackendForFrontend = containerBff };
 
-        var appPort = PortManager.Instance.GetIncrementedWebAppPort();
-
-        var containerUi = new WebAppBuilder()
-            .DependsOnExpression(() => _initContainer)
-            .DependsOnExpression(() => _containerEnvironment.TaxonomyAdmin.BackendForFrontend)
-            .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui:{_containerEnvironment.TaxonomyAdmin.ImageVersion}")
-            .WithName(GetName("taxonomyadmin"))
-            .WithCleanUp(DoCleanUp)
-            .WithNetwork(_network)
-            .WithEnvironment("NODE_ENV", "production")
-            .WithEnvironment("PUBLIC_API_URL",
-                _containerEnvironment.TaxonomyAdmin.BackendForFrontend.ToDockerExternalHttpsEndpoint() + "/bff")
-            .WithEnvironment("PUBLIC_LOGIN_URL",
-                _containerEnvironment.TaxonomyAdmin.BackendForFrontend.ToDockerExternalHttpsEndpoint() +
-                "/bff/duendebff/login")
-            .WithEnvironment("BFF_URL",
-                _containerEnvironment.TaxonomyAdmin.BackendForFrontend.ToDockerExternalHttpsEndpoint())
-            .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
-            .WithEnvironment("WATCHPACK_POLLING", "true")
-            .WithPortBinding(appPort, 3000)
-            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
-            .WithResourceMapping(GetJobnetUiSecrets(), "/usr/node/config/secrets.json")
-            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-            .Build();
-
-        _containers.Add(containerUi);
-        _containerEnvironment.TaxonomyAdmin = _containerEnvironment.TaxonomyAdmin with { WebApp = containerUi };
         return this;
     }
 
-    private void WithTaxonomyDb()
+    public IContainerEnvironmentBuilder WithTaxonomyAdminUi()
     {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+       var appPort = PortManager.Instance.GetIncrementedWebAppPort();
 
-        const string databaseName = "Taxonomy";
-        _containerEnvironment.Taxonomy = _containerEnvironment.Taxonomy with
-        {
-            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
-        };
+       var containerUi = new WebAppBuilder()
+           .DependsOnExpression(() => _initContainer)
+           .DependsOnExpression(() => _containerEnvironment.TaxonomyAdmin.BackendForFrontend)
+           .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui:{_containerEnvironment.TaxonomyAdmin.ImageVersion}")
+           .WithName(GetName("taxonomyadmin"))
+           .WithCleanUp(DoCleanUp)
+           .WithNetwork(_network)
+           .WithEnvironment("NODE_ENV", "production")
+           .WithEnvironment("PUBLIC_API_URL",
+               _containerEnvironment.TaxonomyAdmin.BackendForFrontend.ToDockerExternalHttpsEndpoint() + "/bff")
+           .WithEnvironment("PUBLIC_LOGIN_URL",
+               _containerEnvironment.TaxonomyAdmin.BackendForFrontend.ToDockerExternalHttpsEndpoint() +
+               "/bff/duendebff/login")
+           .WithEnvironment("BFF_URL",
+               _containerEnvironment.TaxonomyAdmin.BackendForFrontend.ToDockerExternalHttpsEndpoint())
+           .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
+           .WithEnvironment("WATCHPACK_POLLING", "true")
+           .WithPortBinding(appPort, 3000)
+           .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
+           .WithResourceMapping(GetJobnetUiSecrets(), "/usr/node/config/secrets.json")
+           .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+           .Build();
 
-        var databaseFiles =
-            new DatabaseFiles($"starplatform.azurecr.io/taxonomy-db-thin:{_containerEnvironment.Taxonomy.ImageVersion}",
-                databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
-        _dataFilesList.Add(databaseFiles);
+       _containers.Add(containerUi);
+       _containerEnvironment.TaxonomyAdmin = _containerEnvironment.TaxonomyAdmin with { WebApp = containerUi };
+       return this;
     }
+
+    #endregion
+
+    #region Taxonomy
 
     private void WithTaxonomyWebApi()
     {
@@ -1638,6 +1640,22 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         _containers.Add(container);
         _containerEnvironment.Taxonomy = _containerEnvironment.Taxonomy with { WebApi = container };
+    }
+
+    private void WithTaxonomyDb()
+    {
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+
+        const string databaseName = "Taxonomy";
+        _containerEnvironment.Taxonomy = _containerEnvironment.Taxonomy with
+        {
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+        };
+
+        var databaseFiles =
+            new DatabaseFiles($"starplatform.azurecr.io/taxonomy-db-thin:{_containerEnvironment.Taxonomy.ImageVersion}",
+                databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
+        _dataFilesList.Add(databaseFiles);
     }
 
     #endregion

@@ -2,7 +2,6 @@
 
 public interface IContainerEnvironmentBuilder
 {
-    IContainerEnvironmentBuilder WithTaxonomyAdmin();
     IContainerEnvironmentBuilder WithStarLoginUI();
     IContainerEnvironmentBuilder WithLss();
     IContainerEnvironmentBuilder WithMockServerWebHook(string scriptSubFolder);
@@ -24,6 +23,7 @@ public interface IContainerEnvironmentBuilder
     IContainerEnvironmentBuilder WithVirksomhedsindsats();
     IContainerEnvironmentBuilder WithMatch();
     IContainerEnvironmentBuilder WithKomposit();
+    IContainerEnvironmentBuilder WithTaxonomyAdmin();
     IContainerEnvironmentBuilder WithTaxonomy();
     IContainerEnvironmentBuilder WithStarLogin();
     Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup);

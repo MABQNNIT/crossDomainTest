@@ -37,7 +37,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         _network = new NetworkBuilder()
             .WithDriver(NetworkDriver.Bridge)
-            .WithName(GetName("cross-domain-test-network", false))
+            .WithName(GetName("cross-domain-test-network", true))
             .WithCleanUp(DoCleanUp)
             .Build();
 

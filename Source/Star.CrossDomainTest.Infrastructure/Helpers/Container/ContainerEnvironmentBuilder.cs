@@ -469,7 +469,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var authorityUrl =
             _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName("identityserverbackend"));
         var taxonomyBackendUrl =
-            _containerEnvironment.Taxonomy.ToDockerHttpsEndpoint(GetName("taxonomy-webapi"));
+            _containerEnvironment.Taxonomy.ToDockerHttpsEndpoint(GetName("taxonomy"));
 
         // Define the builder and add environment variables
         var container = new WebApiBuilder()

@@ -1,22 +1,25 @@
 ﻿using Microsoft.Playwright;
-using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
+using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin.PageObjects;
 
-namespace Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin.PageObjects;
+namespace Star.CrossDomainTest.Infrastructure.Facades_ext.TaxonomyAdmin.PageObjects;
 
-public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
+public partial class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
 {
-    //private readonly ILocator _searchCprInput;
     private readonly ILocator _loginButton;
 
     public FrontPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _loginButton = Arguments.Page.GetByRole(AriaRole.Link, new PageGetByRoleOptions{Name = "Log ind" });
+        _loginButton = Arguments.Page.GetByText("Log ind");
     }
 
-    public async Task<LoginPage> GotoLogin(string? cpr = null)
+    public async Task<LoginPage> GotoLogin()
     {
-        var buttons = Arguments.Page.GetByRole(AriaRole.Navigation);
         await _loginButton.ClickAsync();
+        await Arguments.Page.WaitForURLAsync(StarLoginRegex());
         return new LoginPage(Arguments);
     }
+
+    [GeneratedRegex("https://star.localhost:\\d+/login")]
+    private static partial Regex StarLoginRegex();
 }
+

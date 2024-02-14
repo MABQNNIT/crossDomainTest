@@ -21,7 +21,7 @@ internal class RabbitUsersCreator : IWaitUntil
     private static async Task CreateRabbitMqUsers(int port)
     {
         await Task.Delay(300);
-        RabbutUser[] data =
+        RabbitUser[] data =
         { 
             //Tags: "administrator", "management", "policymaker", "monitoring", "impersonator"
             new(Constants.RabbitMqPublisherUser, "administrator", ".*", ".*", ".*"),

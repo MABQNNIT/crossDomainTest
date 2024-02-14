@@ -1,3 +1,10 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-public record TaxonomyAdminEnvironment(string ImageVersion, WebAppContainer? WebApp, WebApiContainer? BackendForFrontend) : IBff, IWebApp;
+public record TaxonomyAdminEnvironment(
+    string ImageVersion,
+    WebAppContainer? WebApp,
+    WebApiContainer? BackendForFrontend) : IBff, IWebApp
+{
+    public string ToDockerExternalHttpsEndpoint(int port) => $"https://star.localhost:{port}";
+
+}

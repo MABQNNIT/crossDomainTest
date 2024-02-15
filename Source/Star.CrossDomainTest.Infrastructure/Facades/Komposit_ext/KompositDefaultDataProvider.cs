@@ -1,0 +1,18 @@
+﻿using Star.CrossDomainTest.Infrastructure.Facades.Komposit;
+using EmploymentV1Facade = Star.CrossDomainTest.Infrastructure.Facades.Komposit.EmploymentV1Facade;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit_ext
+{
+    internal class KompositDefaultDataProvider : IKompositDefaultDataProvider
+    {
+        public EmploymentV1Facade.CreateEmploymentRequestDtoWrapper GetDefaultDataForCreateEmploymentInEmploymentV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public EmploymentV1Facade.UpdateEmploymentRequestDtoWrapper GetDefaultDataForUpdateEmploymentInEmploymentV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+    }
+}

@@ -1,5 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Facades.Jobnet;
-using Star.CrossDomainTest.Infrastructure.Facades.Jobnet.PageObjects;
+﻿using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
 namespace Star.CrossDomainTest.Tests;
 

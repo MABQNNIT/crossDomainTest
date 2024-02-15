@@ -1,0 +1,110 @@
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus_ext
+{
+    internal class VisiteringOgStatusDefaultDataProvider : IVisiteringOgStatusDefaultDataProvider
+    {
+        public AktivitetstillaegV1Facade.CreateAktivitetstillaegRequestDtoWrapper GetDefaultDataForCreateAktivitetstillaegInAktivitetstillaegV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public AktivitetstillaegV1Facade.UpdateAktivitetstillaegRequestDtoWrapper GetDefaultDataForUpdateAktivitetstillaegInAktivitetstillaegV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public EmploymentV1Facade.CreateEmploymentRequestDtoWrapper GetDefaultDataForCreateEmploymentInEmploymentV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public EmploymentV1Facade.UpdateEmploymentRequestDtoWrapper GetDefaultDataForUpdateEmploymentInEmploymentV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public HelbredsbegraensningV1Facade.CreateHelbredsbegraensningRequestDtoWrapper GetDefaultDataForCreateHelbredsbegraensningInHelbredsbegraensningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public HelbredsbegraensningV1Facade.UpdateHelbredsbegraensningRequestDtoWrapper GetDefaultDataForUpdateHelbredsbegraensningInHelbredsbegraensningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonVisiteringV1Facade.CreateKontaktgruppeRequestDtoWrapper GetDefaultDataForCreateKontaktgruppeInPersonVisiteringV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonVisiteringV1Facade.CreatePersonkategoriRequestDtoWrapper GetDefaultDataForCreatePersonkategoriInPersonVisiteringV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonVisiteringV1Facade.UpdateKontaktgruppeRequestDtoWrapper GetDefaultDataForUpdateKontaktgruppeInPersonVisiteringV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonVisiteringV1Facade.UpdatePersonkategoriRequestDtoWrapper GetDefaultDataForUpdatePersonkategoriInPersonVisiteringV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonVisiteringServiceV1Facade.CreateKontaktgruppeRequestDtoWrapper GetDefaultDataForCreateKontaktgruppeInPersonVisiteringServiceV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public SanktionV1Facade.CreateSanktionRequestDtoWrapper GetDefaultDataForCreateSanktionInSanktionV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public SanktionV1Facade.UpdateSanktionRequestDtoWrapper GetDefaultDataForUpdateSanktionInSanktionV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnderretningV1Facade.CreateForespoergselPaaYderligereOplysningRequestDtoWrapper GetDefaultDataForCreateForespoergselPaaYderligereOplysningInUnderretningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnderretningV1Facade.CreateSvarPaaYderligereOplysningRequestDtoWrapper GetDefaultDataForCreateSvarPaaYderligereOplysningInUnderretningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnderretningV1Facade.CreateUnderretningRequestDtoWrapper GetDefaultDataForCreateUnderretningInUnderretningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnderretningV1Facade.CreateUnderretningSvarRequestDtoWrapper GetDefaultDataForCreateUnderretningSvarInUnderretningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnderretningV1Facade.UpdateUnderretningRequestDtoWrapper GetDefaultDataForUpdateUnderretningInUnderretningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnderretningV1Facade.UpdateUnderretningSvarRequestDtoWrapper GetDefaultDataForUpdateUnderretningSvarInUnderretningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnderretningV1Facade.DokumentInputDtoWrapper GetDefaultDataForCreateUnderretningDokumentInUnderretningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnderretningV1Facade.DokumentInputDtoWrapper GetDefaultDataForCreateUnderretningSvarDokumentInUnderretningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+    }
+}

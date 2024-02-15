@@ -1,5 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Facades.Lss;
-using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
+﻿using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 using Star.JobSearch.ClientApi.Shared;
 
 namespace Star.CrossDomainTest.Tests;

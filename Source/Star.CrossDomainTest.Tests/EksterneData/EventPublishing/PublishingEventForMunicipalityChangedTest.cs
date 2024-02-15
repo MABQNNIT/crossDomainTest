@@ -1,6 +1,6 @@
 ﻿using Star.Borgerkommunikation.ClientApi.V1.Jobcentertilknytning;
 using Star.Foundation.Framework.CodeListEnums;
-using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
+using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {

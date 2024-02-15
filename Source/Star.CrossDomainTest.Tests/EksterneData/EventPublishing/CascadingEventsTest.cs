@@ -1,6 +1,6 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.JobSearch.ClientApi.V3.Cv;
-using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
+using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {

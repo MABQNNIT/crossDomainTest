@@ -1,14 +1,14 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Star.Borgerkommunikation.CodeLists;
-using Star.CrossDomainTest.Infrastructure.Facades.Lss;
-using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.EksternKommunikation.Events.Security.V1;
 using Star.Foundation.EventCore;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.ClientApi.V1.CodeLists;
 using Star.JobSearch.ClientApi.V3.Cv;
-using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData.EksterneDataTestContext;
+using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.Examples;
 

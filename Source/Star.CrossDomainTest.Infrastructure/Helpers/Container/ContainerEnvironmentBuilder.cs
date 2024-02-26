@@ -35,12 +35,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     internal ContainerEnvironmentBuilder()
     {
+        //For at sikre at alle containers kan kalde hindanden giver vi dem alle et fællesnetværk vi explicit laver her
         _network = new NetworkBuilder()
             .WithDriver(NetworkDriver.Bridge)
             .WithName(GetName("cross-domain-test-network", false))
             .WithCleanUp(DoCleanUp)
             .Build();
 
+        //For at sikre at alle containers har ssl certifikater og trust mellem hindanden opsætter vi et store some vi populerer med InitContainer der deles mellem all containers
         _sslTrustStore = new VolumeBuilder()
             .WithName(GetName("cross-domain-test-ssl-trust-store", false))
             .Build();
@@ -48,6 +50,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         StarLogger.Instance.MinLogLevel = LogLevel.Warning;
         TestcontainersSettings.Logger = StarLogger.Instance;
 
+        //Init container populere SSL store før andre containers bliver givet det.
         AddInitContainer();
 
         var sqlServerContainerName = GetName("sql-server");

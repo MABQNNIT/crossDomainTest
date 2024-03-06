@@ -23,6 +23,9 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                 object?[] arguments = BuildArguments(methodCall.Parameters, method.GetParameters());
                 method.Invoke(builder, arguments);
             }
+
+            //HACK: it is not possible to call domain-builders from the GUI
+            builder.InBorgerkommunikation(x => x.WithMasterData(maxData: true));
             return builder.Build(environment);
         }
 

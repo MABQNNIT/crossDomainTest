@@ -39,5 +39,5 @@ stages:
           ProjectFilePath: Source/Star.CrossDomainTest.sln
           SonarProjectKey: starplatform_crossdomaintest
           SonarProjectName: crossDomainTest
-          DotnetSDKContainerVersion: "7.0"
+          DotnetSDKContainerVersion: "8.0"
           ContainerRegistry: starplatform ACR

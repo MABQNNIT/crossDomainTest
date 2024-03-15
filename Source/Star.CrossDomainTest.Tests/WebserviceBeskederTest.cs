@@ -1,10 +1,13 @@
 ﻿using Newtonsoft.Json.Linq;
+using Star.Borgerkommunikation.CodeLists;
 using Star.EksternKommunikation.ClientApi.Shared;
 using Star.EksternKommunikation.ClientApi.V1.Abonnement;
 using Star.EksternKommunikation.ClientApi.V1.Beskedtype;
 using Star.Kontaktforloeb.ClientApi.V1.Indkaldelse;
 using Star.Kontaktforloeb.CodeLists;
 using Star.VisiteringOgStatus.ClientApi.V1.Underretning;
+using Star.Ydelsesudstilling.ClientApi.V1.Dagpenge;
+using Star.Ydelsesudstilling.Events.Dagpenge.V1.WebServiceMessageBody;
 using ChangeTypeCodeList = Star.Foundation.Framework.CodeListEnums.ChangeTypeCodeList;
 using ClientSystemTypeCodeListKontaktforloeb = Star.Kontaktforloeb.ClientApi.Shared.ClientSystemTypeCodeList;
 using DeltagerrolleTypeCodeList = Star.Kontaktforloeb.ClientApi.Shared.DeltagerrolleTypeCodeList;
@@ -256,7 +259,7 @@ internal class WebserviceBeskederTest
             var createRequestSystem = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName);
             Guid systemIdentifier = (await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequestSystem))).ReturnValue;
 
-            await CreateSubscription(jobcenterId, EntityTypeCodeList.Indkaldelse, executor, systemIdentifier);
+            await CreateJobcenterSubscription(jobcenterId, EntityTypeCodeList.Indkaldelse, executor, systemIdentifier);
 
             // Act
             Guid indkaldelseId = await CreateIndkaldelse(executor);
@@ -295,16 +298,131 @@ internal class WebserviceBeskederTest
         }
     }
 
+    //TODO: Verify when docker images are ready!
+    [Test]
+    public async Task ReceivedWebServiceMessage_UnemploymentFundSubscription_YdelsesudstillingCreateDagpenge_ExpectDagpengeAendretWSB()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithYdelsesudstilling()
+            .WithMockServerWebHook("Success"); //webhook index [0]
+
+        const string formerUnemploymentFund = "53";
+        const string currentUnemploymentFund = "42";
+        
+        const string systemName = "System 0";
+        const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
+
+        TestPersonBuilder builder = TestPersonBuilder.Create()
+                .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+                .WithUnemploymentFund("53", new DateTime(2023, 1, 1), DateTime.Today.AddDays(-50))
+                .WithUnemploymentFund("42", DateTime.Today.AddDays(-50))
+                .InBorgerkommunikation(x => x.WithMasterData(true, PersonCivilRegistrationStatusTypeCodeList.RegistreretMedBopaelIDanskFolkeregister));
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            // Arrange
+            string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
+            var createRequestSystem = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName);
+            Guid systemIdentifier = (await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequestSystem))).ReturnValue;
+
+            await CreateUnemploymentFundSubscription(currentUnemploymentFund, EntityTypeCodeList.DagpengeindberetningAendret, executor, systemIdentifier);
+
+            // Act
+            const string paymentYearMonth = "2023-05";
+            Guid dagpengeId = await CreateDagpenge(executor, formerUnemploymentFund, paymentYearMonth);
+
+            // Assert
+            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
+            {
+                x.Requests.Count.Should().Be(1);
+                x.Requests.Single().WasMatched.Should().BeTrue();
+                x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
+
+                JObject requestBodyJson = JObject.Parse(x.Requests.Single().Request.Body);
+                var wsbBody = JsonSerializer.Deserialize<FleurChangesWebServiceMessageBody>(requestBodyJson["Body"]!.ToString());
+                
+                Assert.IsNotNull(wsbBody);
+
+                Assert.IsNotNull(wsbBody!.DagpengeindberetningAendring);
+                Assert.AreEqual(paymentYearMonth, wsbBody.DagpengeindberetningAendring.MaanedMedAendringer);
+
+                Assert.IsNull(wsbBody.SupplerendeDagpengeugeAendring);
+
+                AssertMetadata(executor, requestBodyJson, OrganisationTypeCodeList.AKasse, formerUnemploymentFund, ChangeTypeCodeList.Update);
+            });
+        }
+    }
+
+    //TODO: Verify when docker images are ready!
+    [Test]
+    public async Task ReceivedWebServiceMessage_UnemploymentFundSubscription_YdelsesudstillingCreateUgerMedSupplerendeDagpenge_ExpectDagpengeAendretWSB()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithYdelsesudstilling()
+            .WithMockServerWebHook("Success"); //webhook index [0]
+
+        const string formerUnemploymentFund = "53";
+        const string currentUnemploymentFund = "42";
+
+        const string systemName = "System 0";
+        const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
+
+        TestPersonBuilder builder = TestPersonBuilder.Create()
+                .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+                .WithUnemploymentFund("53", new DateTime(2023, 1, 1), DateTime.Today.AddDays(-50))
+                .WithUnemploymentFund("42", DateTime.Today.AddDays(-50))
+                .InBorgerkommunikation(x => x.WithMasterData(true, PersonCivilRegistrationStatusTypeCodeList.RegistreretMedBopaelIDanskFolkeregister));
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            // Arrange
+            string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
+            var createRequestSystem = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName);
+            Guid systemIdentifier = (await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequestSystem))).ReturnValue;
+
+            await CreateUnemploymentFundSubscription(currentUnemploymentFund, EntityTypeCodeList.DagpengeindberetningAendret, executor, systemIdentifier);
+
+            // Act
+            const int startWeek = 202301;
+            const int endWeek = 202307;
+            Guid dagpengeId = await CreateUgerMedSupplerendeDagpenge(executor, formerUnemploymentFund, startWeek, endWeek);
+
+            // Assert
+            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
+            {
+                x.Requests.Count.Should().Be(1);
+                x.Requests.Single().WasMatched.Should().BeTrue();
+                x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
+
+                JObject requestBodyJson = JObject.Parse(x.Requests.Single().Request.Body);
+                var wsbBody = JsonSerializer.Deserialize<FleurChangesWebServiceMessageBody>(requestBodyJson["Body"]!.ToString());
+
+                Assert.IsNotNull(wsbBody);
+
+                Assert.IsNotNull(wsbBody!.SupplerendeDagpengeugeAendring);
+                Assert.AreEqual(startWeek, wsbBody.SupplerendeDagpengeugeAendring.FoersteAendringsuge);
+                Assert.AreEqual(endWeek, wsbBody.SupplerendeDagpengeugeAendring.SidsteAendringsuge);
+                
+                Assert.IsNull(wsbBody.DagpengeindberetningAendring);
+
+                AssertMetadata(executor, requestBodyJson, OrganisationTypeCodeList.AKasse, formerUnemploymentFund, ChangeTypeCodeList.Update);
+            });
+        }
+    }
+
     private static void AssertMetadataInIndkaldelseWsbSentToJobcenter(TestExecutor executor, JObject bodyJson, string jobcenterId, Guid indkaldelseId, ChangeTypeCodeList changetype)
     {
+        AssertMetadata(executor, bodyJson, OrganisationTypeCodeList.JobCenter, jobcenterId, changetype, indkaldelseId);
+    }
+
+    private static void AssertMetadata(TestExecutor executor, JObject bodyJson, OrganisationTypeCodeList organisationType, string organisationCode, ChangeTypeCodeList changetype, Guid externalIdentifier = default)
+    {
         JObject metadataJson = (JObject)bodyJson["Metadata"];
-        Assert.AreEqual((int)OrganisationTypeCodeList.JobCenter, (int)metadataJson["Oprindelse"]["RegistrerendeMyndighed"]["OrganisationType"]);
-        Assert.AreEqual(jobcenterId, metadataJson["Oprindelse"]["RegistrerendeMyndighed"]["OrganisationKode"].ToString());
+        Assert.AreEqual((int)organisationType, (int)metadataJson["Oprindelse"]["RegistrerendeMyndighed"]["OrganisationType"]);
+        Assert.AreEqual(organisationCode, metadataJson["Oprindelse"]["RegistrerendeMyndighed"]["OrganisationKode"].ToString());
         Assert.AreEqual((int)ClientSystemTypeCodeList.Andet, (int)metadataJson["Oprindelse"]["SystemId"]);
         Assert.AreEqual(ClientSystemTypeCodeList.Andet.ToString(), metadataJson["Oprindelse"]["Systemnavn"].ToString());
         Assert.AreEqual((int)EntityTypeCodeList.Indkaldelse, (int)metadataJson["EntitetstypeId"]);
         Assert.AreEqual(EntityTypeCodeList.Indkaldelse.ToString(), metadataJson["EntitetstypeNavn"].ToString());
-        Assert.AreEqual(indkaldelseId, new Guid(metadataJson["EksternIdentifier"].ToString()));
+        Assert.AreEqual(externalIdentifier, new Guid(metadataJson["EksternIdentifier"].ToString()));
         Assert.AreEqual(executor.TestPerson.CivilRegistrationIdentifier, metadataJson["Identifikation"].ToString());
         Assert.AreEqual((int)IdentificationTypeCodeList.CPR, (int)metadataJson["IdentifikationstypeId"]);
         Assert.AreEqual(IdentificationTypeCodeList.CPR.ToString(), metadataJson["IdentifikationstypeNavn"].ToString());
@@ -331,14 +449,61 @@ internal class WebserviceBeskederTest
         return indkaldelseId;
     }
 
-    private static async Task CreateSubscription(string jobcenterId, EntityTypeCodeList entityType, TestExecutor executor, Guid systemIdentifier)
+    private static async Task<Guid> CreateDagpenge(TestExecutor executor, string unemploymentFundCode, string paymentYearMonth)
     {
-        var createRequestTilladtSystemAbonnement = new CreateTilladtSystemAbonnementRequestDto(entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, systemIdentifier);
+        List<DagMedBelaegningDto> dageMedBelaegningMaxData = new()
+        {
+            new DagMedBelaegningDto(new DateTime(2023, 5, 2), new List<TimebelaegningDto>() { new TimebelaegningDto(dagpengebelaegningType: Ydelsesudstilling.ClientApi.Shared.DagpengebelaegningTypeCodeList.BelaegningFritidsbeskaeftigelseMedFradrag, timeantal: 33.5) })
+        };
+
+        CreateDagpengeRequestDto createDagpengeRequestDto = new(
+                dageMedBelaegning: dageMedBelaegningMaxData,
+                dagpengeId: Guid.NewGuid(),
+                forbrugteDagpengetimer: 110.0,
+                forsikringsgrad: Ydelsesudstilling.ClientApi.Shared.ForsikringsgradTypeCodeList.Heltidsforsikret,
+                fradragForUdbetaltElevloen: 5600.45,
+                karantaenetimer: 25.0,
+                primoMaanedssats: 12.900,
+                timerFrivilligtUloennetArbejde: 45.8,
+                udbetalingsmaaned: paymentYearMonth,
+                udbetalteTimerPrimoSats: 74.0,
+                udbetalteTimerUltimoSats: 70.5,
+                ultimoMaanedssats: 11500.70);
+
+        Guid dagpengeId = (await executor.InYdelsesudstilling().AsUnemploymentFund(unemploymentFundCode).Call(x => x.Dagpenge.V1.CreateDagpenge(createDagpengeRequestDto))).ReturnValue;
+        return dagpengeId;
+
+    }
+
+    private static async Task<Guid> CreateUgerMedSupplerendeDagpenge(TestExecutor executor, string unemploymentFundCode, int startWeek, int endWeek)
+    {
+        CreateUgerMedSupplerendeDagpengeRequestDto createUgerMedSupplerendeDagpengeRequestDto = new(
+            slutRapporteringsuge: endWeek.ToString(),
+            startRapporteringsuge: startWeek.ToString(),
+            ugerMedSupplerendeDagpenge: new[] { new UgerMedSupplerendeDagpengeDto(ugeMedSupplerendeDagpenge: startWeek.ToString()), new UgerMedSupplerendeDagpengeDto(ugeMedSupplerendeDagpenge: endWeek.ToString()) });
+            
+        Guid dagpengeId = (await executor.InYdelsesudstilling().AsUnemploymentFund(unemploymentFundCode).Call(x => x.Dagpenge.V1.CreateUgerMedSupplerendeDagpenge(createUgerMedSupplerendeDagpengeRequestDto))).ReturnValue;
+        return dagpengeId;
+    }
+
+    private static Task CreateJobcenterSubscription(string jobcenterId, EntityTypeCodeList entityType, TestExecutor executor, Guid systemIdentifier)
+    {
+        return CreateSubscription(OrganisationTypeCodeList.JobCenter, jobcenterId, entityType, executor, systemIdentifier);
+    }
+
+    private static Task CreateUnemploymentFundSubscription(string unemploymendFundCode, EntityTypeCodeList entityType, TestExecutor executor, Guid systemIdentifier)
+    {
+        return CreateSubscription(OrganisationTypeCodeList.AKasse, unemploymendFundCode, entityType, executor, systemIdentifier);
+    }
+
+    private static async Task CreateSubscription(OrganisationTypeCodeList organisationType, string organisationCode, EntityTypeCodeList entityType, TestExecutor executor, Guid systemIdentifier)
+    {
+        var createRequestTilladtSystemAbonnement = new CreateTilladtSystemAbonnementRequestDto(entityType, organisationCode, organisationType, systemIdentifier);
         await executor.InEksternKommunikation().AsStar().Call(x => x.Beskedtype.V1.CreateTilladtSystemAbonnement(createRequestTilladtSystemAbonnement));
 
         List<SyncAbonnementDto> subscriptions = new List<SyncAbonnementDto>
             {
-                new SyncAbonnementDto(entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
+                new SyncAbonnementDto(entityType, organisationCode, organisationType, null, DateTime.Today, "/webhook")
             };
         var createRequestAbonnement = new SyncAbonnementRequestDto(subscriptions, systemIdentifier);
         await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.SyncAbonnementer(createRequestAbonnement));
@@ -376,6 +541,13 @@ internal class WebserviceBeskederTest
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithVisiteringOgStatus()
+            .WithEksternKommunikation();
+    }
+
+    private static IContainerEnvironmentBuilder GetEnvironmentWithYdelsesudstilling()
+    {
+        return ContainerEnvironmentBuilderFactory.Create()
+            .WithYdelsesudstilling()
             .WithEksternKommunikation();
     }
 

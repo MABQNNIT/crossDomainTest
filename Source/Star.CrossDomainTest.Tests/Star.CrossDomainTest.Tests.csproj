@@ -16,6 +16,7 @@
     <PackageReference Include="Star.EksternKommunikation.Events" Version="2024.1.0.81" />
     <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2024.1.0.6" />
     <PackageReference Include="Star.Foundation.WebApiCore.TestSuite" Version="2024.1.0.82" />
+    <PackageReference Include="Star.Ydelsesudstilling.Events" Version="2024.2.0.24" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj" />

@@ -65,7 +65,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetBeskederAsync(civilRegistrationIdentifier, startTidspunkt, slutTidspunkt, entitetstype, antalBeskeder, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetBeskederAsync(civilRegistrationIdentifier, startTidspunkt, slutTidspunkt, entitetstype, antalBeskeder, null, null, activeOrganisation, requestUserMetadata));
         }
 
         protected override BeskedClient GetServiceClient(HttpClient httpClient) => new BeskedClient(httpClient);

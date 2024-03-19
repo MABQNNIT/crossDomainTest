@@ -30,11 +30,11 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public KompositEnvironment Komposit { get; internal set; } = new("latest-stable-2024-1-tek-1424", null, null);
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null);
     public LssEnvironment Lss { get; internal set; } = new(ImageVersionGithub, null);
-    public JobnetEnvironment JobnetApp { get; internal set; } = new(ImageVersionJobnet, null, null, null);
+    public JobnetEnvironment JobnetApp { get; internal set; } = new(ImageVersionAzureDevops, null, null, null);
     public TaxonomyEnvironment Taxonomy { get; internal set; } = new(ImageVersionTaxonomy, null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public IdentityServerEnvironment IdentityServer { get; internal set; } = new(ImageVersionAzureDevops, null, null);
-    public StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; internal set; } = new(ImageVersionAzureDevops, null, null);
+    //public StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public StarLoginUiEnvironment StarLoginUi { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public DatabaseServer DatabaseServer { get; internal set; }
     public AuthAccessEnvironment AuthAccess { get; internal set; } = new(ImageVersionAzureDevops, null, null);
@@ -62,7 +62,7 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public IReadOnlyCollection<IContainer> Containers { get; internal set; }
 
     private readonly string _environmentCode = GenerateRandomSeed();
-    public static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);
+    public static string GenerateRandomSeed() => Guid.NewGuid().ToString("D")[..4];
     public string GetEnvironmentCode() => _environmentCode;
 
     public async ValueTask DisposeAsync()

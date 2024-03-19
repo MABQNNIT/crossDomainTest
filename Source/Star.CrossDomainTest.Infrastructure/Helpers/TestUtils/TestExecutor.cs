@@ -406,7 +406,7 @@ public class TestExecutor : IAsyncDisposable
 
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
-        return new TaxonomyAdminTestContext(CreateArguments(page, Environment.TaxonomyAdmin.WebApp!.ToDockerExternalHttpsEndpoint()));
+        return new TaxonomyAdminTestContext(CreateArguments(page, Environment.TaxonomyAdmin.WebApp!.ToDockerExternalHttpEndpoint()));
     }
 
     /// <summary>

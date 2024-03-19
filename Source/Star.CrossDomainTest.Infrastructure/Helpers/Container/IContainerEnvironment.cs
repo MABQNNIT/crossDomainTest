@@ -32,7 +32,7 @@ public interface IContainerEnvironment
     DatabaseContext? BrokerServicesDb { get; }
     AuthAccessEnvironment AuthAccess { get; }
     IdentityServerEnvironment IdentityServer { get; }
-    StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; }
+    //StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; }
     StarLoginUiEnvironment StarLoginUi { get; }
     DatabaseServer DatabaseServer { get; }
     IEnumerable<IBusinessDomainEnvironment> GetBusinessDomains();

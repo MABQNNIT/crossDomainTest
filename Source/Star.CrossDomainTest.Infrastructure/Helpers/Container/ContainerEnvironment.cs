@@ -30,7 +30,7 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public KompositEnvironment Komposit { get; internal set; } = new("latest-stable-2024-1-tek-1424", null, null);
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null);
     public LssEnvironment Lss { get; internal set; } = new(ImageVersionGithub, null);
-    public JobnetEnvironment JobnetApp { get; internal set; } = new(ImageVersionAzureDevops, null, null, null);
+    public JobnetEnvironment JobnetApp { get; internal set; } = new(ImageVersionJobnet, null, null, null);
     public TaxonomyEnvironment Taxonomy { get; internal set; } = new(ImageVersionTaxonomy, null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public IdentityServerEnvironment IdentityServer { get; internal set; } = new(ImageVersionAzureDevops, null, null);

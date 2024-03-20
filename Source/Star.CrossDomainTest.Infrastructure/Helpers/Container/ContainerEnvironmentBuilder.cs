@@ -377,6 +377,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         await SetupNetworkAndTrustStoreAsync();
         await StartDatabaseServerAndSeedAsync();
 
+        //Set a breakpoint here to get a complete manual docker pull statement list.
+        var fullDockerPullDebugString = string.Join(Environment.NewLine,
+            _containers.Select(x => "docker pull " + x.Image.FullName).Distinct());
+        Console.WriteLine("The following are the distinct Docker pull commands for the images:");
+        Console.WriteLine(fullDockerPullDebugString);
+
         await onAfterDatabaseStartup(_containerEnvironment);
 
         await StartContainersAndObserveExitAsync();
@@ -1653,7 +1659,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("IdentityServer__Audience", "taxonomy")
             .WithEnvironment("STAR_UseNewIam", "true")
             .WithEnvironment("UseNewSecurity", "true")
-            .WithEnvironment("LOG_CONSOLE_MINIMUM_LEVEL","Information")
             .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithEnvironment("taxonomysecret", Secret)

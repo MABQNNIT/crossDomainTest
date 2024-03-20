@@ -146,6 +146,8 @@ public static class Extensions
             .WithEnvironment("LOG_ENVIRONMENT_NAME", "Development")
             .WithEnvironment("LOG_MINIMUM_LEVEL", "Debug")
             .WithEnvironment("LOG_SILENT_FAIL", "false")
-            .WithEnvironment("LOG_BLOCK_ASYNC_WHEN_FULL", "true");
+            .WithEnvironment("LOG_BLOCK_ASYNC_WHEN_FULL", "true")
+            .WithEnvironment("LOG_CONSOLE_MINIMUM_LEVEL", "Information");
+
     }
 }

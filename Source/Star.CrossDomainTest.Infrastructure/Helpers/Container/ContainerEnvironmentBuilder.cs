@@ -2001,25 +2001,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                     GetName("authaccessengine")))
             .WithEnvironment("UserAccessRestService__GetAccessScopesPath", "/accessscopes/{subjectSerialNumber}/{organisationCode}/{organisationType}/{domainName}")
             .WithEnvironment("StarLoginBaseUrl", _containerEnvironment.StarLoginUi.ToDockerExternalHttpsEndpoint(starLoginPort)) // updated variable name to "StarLoginSettings__BaseUrl" in 2024.2
-            //.WithEnvironment("Idps__CertificateLogin__Enable", "true")
-            //.WithEnvironment("Idps__CertificateLogin__Scheme", "certificate")
-            //.WithEnvironment("Idps__CertificateLogin__Name", "Certificate Login")
-            //.WithEnvironment("Idps__CertificateLogin__Authority",
-            //    _containerEnvironment.StarLoginCertificateOidc.ToDockerHttpsEndpoint(
-            //        GetName("identityserverbackend")))
-            //.WithEnvironment("Idps__CertificateLogin__ValidIssuer",
-            //    _containerEnvironment.StarLoginCertificateOidc.ToDockerHttpsEndpoint(
-            //        GetName("identityserverbackend")))
-            //.WithEnvironment("Idps__CertificateLogin__ClientId", "IdentityServer")
-            //.WithEnvironment("Idps__CertificateLogin__Secret", Secret)
-            //.WithEnvironment("Idps__NemloginLogin__Enable", "true")
-            //.WithEnvironment("Idps__NemloginLogin__Scheme", "nemlogin")
-            //.WithEnvironment("Idps__NemloginLogin__Name", "NemLog-in Login")
-            //.WithEnvironment("Idps__NemloginLogin__SubIdps__0", "preproduktion")
-            //.WithEnvironment("Idps__NemloginLogin__Authority", "https://nemlogin.star.localhost")
-            //.WithEnvironment("Idps__NemloginLogin__ValidIssuer", "https://nemlogin.star.localhost")
-            //.WithEnvironment("Idps__NemloginLogin__ClientId", "IdentityServer")
-            //.WithEnvironment("Idps__NemloginLogin__Secret", "0e159dc2-c774-4888-925f-86e7761e54ac")
+            .WithEnvironment("Idps__testidp__Enable", "true")
+            .WithEnvironment("Idps__testidp__Scheme", "testidp")
+            .WithEnvironment("Idps__testidp__Name", "OIDC Login")
+            .WithEnvironment("Idps__testidp__Authority", "http://testidp.star.localhost")
+            .WithEnvironment("Idps__testidp__ValidIssuer", "http://testidp.star.localhost")
+            .WithEnvironment("Idps__testidp__ClientId", "IdentityServer")
+            .WithEnvironment("Idps__testidp__Secret", "0e159dc2-c774-4888-925f-86e7761e54ac")
+            .WithEnvironment("Idps__testidp__Protocol", "http")
             .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -2105,6 +2094,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
+    // Todo: Replace with TestIdp
 
     //private void WithStarLoginCertificateOidcDb()
     //{

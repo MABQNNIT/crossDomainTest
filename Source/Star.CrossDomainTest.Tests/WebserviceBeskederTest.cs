@@ -2,6 +2,7 @@
 using Star.EksternKommunikation.ClientApi.Shared;
 using Star.EksternKommunikation.ClientApi.V1.Abonnement;
 using Star.EksternKommunikation.ClientApi.V1.Beskedtype;
+using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.Kontaktforloeb.ClientApi.V1.Indkaldelse;
 using Star.Kontaktforloeb.CodeLists;
 using Star.VisiteringOgStatus.ClientApi.V1.Underretning;
@@ -18,6 +19,7 @@ namespace Star.CrossDomainTest.Tests;
 internal class WebserviceBeskederTest
 {
     [Test]
+    [JiraIssue("TODO")]
     public async Task ReceivedEvent_UnemploymentFundSubscription_ExpectMessages()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithJobSearch();
@@ -46,6 +48,7 @@ internal class WebserviceBeskederTest
     }
 
     [Test]
+    [JiraIssue("TODO")]
     public async Task ReceivedEvent_JobcenterSubscriptionSetupWithServices_ExpectMessages()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithJobSearch();
@@ -89,6 +92,7 @@ internal class WebserviceBeskederTest
     }
 
     [Test]
+    [JiraIssue("TODO")]
     public async Task ReceivedEvent_WithKnownCertificate_ExpectWsmMetadataToContainSystemInfo()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithJobSearch();
@@ -117,6 +121,7 @@ internal class WebserviceBeskederTest
     }
 
     [Test]
+    [JiraIssue("TODO")]
     public async Task ReceivedEvent_WithUnknownCertificate_ExpectWsmMetadataToContainDefaultSystemInfo()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithJobSearch();
@@ -146,6 +151,7 @@ internal class WebserviceBeskederTest
     }
 
     [Test]
+    [JiraIssue("TODO")]
     // [TestCaseNumber(49557)]
     public async Task ReceivedWebServiceMessage_JobcenterSubscription_Expect_NuphUddybendeSpoergsmaal_And_NuphUddybendeSvar()
     {
@@ -237,6 +243,7 @@ internal class WebserviceBeskederTest
     }
 
     [Test]
+    [JiraIssue("TODO")]
     // [TestCaseNumber(70811)]
     public async Task ReceivedWebServiceMessage_JobcenterSubscription_Expect_Indkaldelse()
     {

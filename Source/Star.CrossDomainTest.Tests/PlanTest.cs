@@ -1,8 +1,11 @@
-﻿namespace Star.CrossDomainTest.Tests
+﻿using Star.Foundation.WebApiCore.TestSuite.Attributes;
+
+namespace Star.CrossDomainTest.Tests
 {
     public class PlanTest
     {
         [Test]
+        [JiraIssue("TODO")]
         //[TestCaseNumber(69801)]
         public async Task Citizen_WithPlanAndResettingInterview_ExpectNewMinPlan()
         {
@@ -21,6 +24,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Ignore("WIP")]
         //[TestCaseNumber(69802)]
         public async Task Citizen_WithKG7AndFlexjob_ExpectChangeToKG10()

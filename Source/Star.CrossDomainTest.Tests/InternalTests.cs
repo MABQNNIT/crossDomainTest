@@ -1,10 +1,12 @@
-﻿using System.Reflection;
+﻿using Star.Foundation.WebApiCore.TestSuite.Attributes;
+using System.Reflection;
 
 namespace Star.CrossDomainTest.Tests;
 
 public class InternalTests
 {
     [Test]
+    [JiraIssue("TODO")]
     public void EnsureDescriptionAttributeOnAllWithMethodsInTestPersonBuilder()
     {
         var methodsMissingADescription = typeof(TestPersonBuilder)

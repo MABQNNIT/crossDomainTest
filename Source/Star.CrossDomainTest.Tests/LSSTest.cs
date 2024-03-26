@@ -1,5 +1,6 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
+using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.ClientApi.Shared;
 
 namespace Star.CrossDomainTest.Tests;
@@ -10,6 +11,7 @@ namespace Star.CrossDomainTest.Tests;
 public class LssTest
 {
     [Test]
+    [JiraIssue("TODO")]
     public async Task TestLss()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
@@ -42,6 +44,7 @@ public class LssTest
     }
 
     [Test]
+    [JiraIssue("TODO")]
     public async Task UpdateJobcentertilknytningViaLss()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

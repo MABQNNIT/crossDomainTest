@@ -1,11 +1,13 @@
 ﻿using Star.EksternKommunikation.Events.Security.V1;
 using Star.Foundation.Framework.CodeListEnums;
+using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests;
 
 internal class IamTest
 {
     [Test]
+    [JiraIssue("TODO")]
     public async Task TestIam()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

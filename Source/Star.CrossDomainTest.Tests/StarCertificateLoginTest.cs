@@ -1,8 +1,11 @@
-﻿namespace Star.CrossDomainTest.Tests;
+﻿using Star.Foundation.WebApiCore.TestSuite.Attributes;
+
+namespace Star.CrossDomainTest.Tests;
 
 public class StarCertificateLoginTest
 {
     [Test]
+    [JiraIssue("TODO")]
     //INDFØR TEST HER.
     public async Task GetCertificateLoginSetup()
     {

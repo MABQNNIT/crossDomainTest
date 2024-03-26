@@ -1,5 +1,6 @@
 ﻿using Star.Borgerkommunikation.ClientApi.V1.Jobcentertilknytning;
 using Star.Foundation.Framework.CodeListEnums;
+using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
@@ -8,6 +9,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
     public class PublishingEventForMunicipalityChangedTest
     {
         [Test]
+        [JiraIssue("TODO")]
         [TestCase(false)]
         [TestCase(true)]
         // [TestCaseNumber(69645)]

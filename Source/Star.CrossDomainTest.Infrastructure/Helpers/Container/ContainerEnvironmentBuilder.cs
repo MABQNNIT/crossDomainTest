@@ -1,4 +1,3 @@
-using System.Security.Cryptography.X509Certificates;
 using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.Borgerindsats.CrossDomainTest;
@@ -9,6 +8,7 @@ using Star.EksterneData.CrossDomainTest;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.TestFramework.Authorization;
 using Star.VirksomhedsIndsats.CrossDomainTest;
+using System.Security.Cryptography.X509Certificates;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
@@ -373,7 +373,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     public async Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
     {
-        await _network.CreateAsync().ConfigureAwait(false);
+        using (var scope = Timer.Start("Starting network"))
+        {
+            await _network.CreateAsync().ConfigureAwait(false);
+        }
+
         _networkCreated = true;
 
         await _sslTrustStore.CreateAsync().ConfigureAwait(false);
@@ -383,11 +387,21 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var fullDockerPullDebugString = string.Join(Environment.NewLine,
             _containers.Select(x => "docker pull " + x.Image.FullName).Distinct());
 
-        await StartDatabaseServer(_dataFilesList);
+        using (var scope = Timer.Start(nameof(StartDatabaseServer)))
+        {
+            await StartDatabaseServer(_dataFilesList);
+        }
 
-        await SeedDatabases(_databaseSeeds);
+        using (var scope = Timer.Start(nameof(SeedDatabases)))
+        {
+            await SeedDatabases(_databaseSeeds);
+        }
 
-        await onAfterDatabaseStartup(_containerEnvironment);
+        using (var scope = Timer.Start(nameof(onAfterDatabaseStartup)))
+        {
+            await onAfterDatabaseStartup(_containerEnvironment);
+        }
+
         var cancellationTokenSource = new CancellationTokenSource();
         using var containerExitedObserver = ContainerExitedObserver.Start(_containers, cancellationTokenSource);
 
@@ -397,7 +411,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         try
         {
-            await Task.WhenAll(containerStartTask);
+            using (var scope = Timer.Start("Task.WhenAll(containerStartTask)"))
+            {
+                await Task.WhenAll(containerStartTask);
+            }
+
         }
         catch (TimeoutException)
         {
@@ -466,7 +484,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     private IContainerEnvironmentBuilder WithApiGateway()
     {
-        var apiPort =  PortManager.Instance.GetIncrementedWebApiPort(GetName("apigateway"));
+        var apiPort = PortManager.Instance.GetIncrementedWebApiPort(GetName("apigateway"));
 
         // Define URLs
         var authorityUrl =
@@ -1527,43 +1545,43 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     public IContainerEnvironmentBuilder WithTaxonomyAdminUi()
     {
-       var appPort = PortManager.Instance.GetIncrementedWebAppPort(GetName("taxonomyadmin"));
-       var bffPort = PortManager.Instance.GetIncrementedWebApiPort(GetName("taxonomyadminbff"));
+        var appPort = PortManager.Instance.GetIncrementedWebAppPort(GetName("taxonomyadmin"));
+        var bffPort = PortManager.Instance.GetIncrementedWebApiPort(GetName("taxonomyadminbff"));
 
 
-       var containerUi = new WebAppBuilder()
-           .DependsOnExpression(() => _initContainer)
-           .DependsOnExpression(() => _containerEnvironment.TaxonomyAdmin.BackendForFrontend)
-           .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui:{_containerEnvironment.TaxonomyAdmin.ImageVersion}")
-           .WithName(GetName("taxonomyadmin"))
-           .WithCleanUp(DoCleanUp)
-           .WithNetwork(_network)
-           .WithEnvironment("NODE_ENV", "production")
-           .WithEnvironment("PUBLIC_API_URL",
-               _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/bff")
-           .WithEnvironment("PUBLIC_LOGIN_URL",
-               _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) +
-               "/bff/duendebff/login")
-           .WithEnvironment("BFF_URL",
-               _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort))
-           .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
-           .WithEnvironment("WATCHPACK_POLLING", "true")
-           .WithPortBinding(appPort, 3000)
-           .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
-           .WithResourceMapping(GetJobnetUiSecrets(), "/usr/node/config/secrets.json")
-           .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-           .Build();
+        var containerUi = new WebAppBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.TaxonomyAdmin.BackendForFrontend)
+            .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui:{_containerEnvironment.TaxonomyAdmin.ImageVersion}")
+            .WithName(GetName("taxonomyadmin"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .WithEnvironment("NODE_ENV", "production")
+            .WithEnvironment("PUBLIC_API_URL",
+                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/bff")
+            .WithEnvironment("PUBLIC_LOGIN_URL",
+                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) +
+                "/bff/duendebff/login")
+            .WithEnvironment("BFF_URL",
+                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort))
+            .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
+            .WithEnvironment("WATCHPACK_POLLING", "true")
+            .WithPortBinding(appPort, 3000)
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
+            .WithResourceMapping(GetJobnetUiSecrets(), "/usr/node/config/secrets.json")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .Build();
 
-       _containers.Add(containerUi);
-       _containerEnvironment.TaxonomyAdmin = _containerEnvironment.TaxonomyAdmin with { WebApp = containerUi };
-       return this;
+        _containers.Add(containerUi);
+        _containerEnvironment.TaxonomyAdmin = _containerEnvironment.TaxonomyAdmin with { WebApp = containerUi };
+        return this;
     }
 
-        public IContainerEnvironmentBuilder WithTaxonomyAdminBff()
+    public IContainerEnvironmentBuilder WithTaxonomyAdminBff()
     {
         var apiPort = PortManager.Instance.GetIncrementedWebApiPort(GetName("taxonomyadminbff"));
         var idsPort = PortManager.Instance.GetIncrementedWebApiPort(GetName("identityserverbackend"));
-        
+
         var containerBff = new WebApiBuilder()
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
@@ -1956,7 +1974,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     #region IdentityServer
 
-       private IContainerEnvironmentBuilder WithIdentityServerWebApi()
+    private IContainerEnvironmentBuilder WithIdentityServerWebApi()
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("identityserverbackend"));
         var starLoginPort = PortManager.Instance.GetIncrementedWebAppPort(GetName("star-login-ui"));
@@ -2041,11 +2059,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("DomainSecrets__taxonomysecret", Secret)
             .WithEnvironment("IdentityStoreOptions__UpdateIdentityServerConfiguration", "true")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__RedirectUri",
-                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort)+"/bff/signin-oidc")
+                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/bff/signin-oidc")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__PostLogoutRedirectUri",
-                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort)+"/signout-callback-oidc")
+                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/signout-callback-oidc")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__BackChannelLogoutUri",
-                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort)+"/duendebff/backchannel")
+                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/duendebff/backchannel")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__Taxonomy__Secret", Secret)
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -2349,5 +2367,3 @@ public record DatabaseFiles(
                 """;
     }
 }
-
-public record DatabaseSeed(DatabaseContext Database, Func<string, ISecurityContext, Task> InsertData);

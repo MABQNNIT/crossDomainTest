@@ -12,7 +12,7 @@ using OrganisationTypeCodeList = Star.Foundation.Framework.CodeListEnums.Organis
 
 namespace Star.CrossDomainTest.Tests;
 
-public partial class TaxonomyTest
+public class TaxonomyTest
 {
     [Test]
     public async Task CallTaxonomyAdmin()

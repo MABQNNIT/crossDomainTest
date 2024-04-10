@@ -1,7 +1,6 @@
 using System.Security.Cryptography.X509Certificates;
 using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
-using Microsoft.VisualBasic;
 using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CrossDomainTest;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
@@ -36,7 +35,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     internal ContainerEnvironmentBuilder()
     {
-        //For at sikre at alle containers kan kalde hindanden giver vi dem alle et fællesnetværk vi explicit laver her
+        //For at sikre at alle containers kan kalde hinanden giver vi dem alle et fællesnetværk vi explicit laver her
         _network = new NetworkBuilder()
             .WithDriver(NetworkDriver.Bridge)
             .WithName(GetName("cross-domain-test-network", false))
@@ -104,12 +103,37 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
+    private IContainerEnvironmentBuilder WithFullIam()
+    {
+        WithIdentityServer();
+        WithAuthAccess();
+        //WithMedlemskabstilknytning();
+        WithApiGateway();
+
+        return this;
+    }
+
     private IContainerEnvironmentBuilder WithIdentityServer()
     {
         WithIdentityServerDb();
         WithIdentityServerDbSeeder();
         WithIdentityServerWebApi();
 
+        return this;
+    }
+
+    private IContainerEnvironmentBuilder WithAuthAccess()
+    {
+        WithAuthAccessDb();
+        WithAuthAccessWebApi();
+        return this;
+    }
+
+    private IContainerEnvironmentBuilder WithMedlemskabstilknytning()
+    {
+        WithMedlemskabstilknytningDb();
+        WithMedlemskabstilknytningWebApi();
+        WithEventReceiver(StarApplication.Borgerkommunikation, WithMedlemskabstilknytningEventReceiver);
         return this;
     }
 
@@ -515,6 +539,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("FeatureManagement__DisableAllRevocationChecks", "true")
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithEnvironment("ProviderOptions__CertificateForwardingHeader", "X-Forwarded-Tls-Client-Cert")
+            .WithEnvironment("DomainOptions__Settings__Taxonomy__Url", taxonomyBackendUrl)
+            .WithEnvironment("DomainOptions__Settings__Taxonomy__Secret", Secret)
+            .WithEnvironment("CertificateSettings__CacheSize", "1024")
+            .WithEnvironment("CertificateSettings__CacheEntryExpirationInMinutes", "2")
+            //.WithEnvironment("DomainOptions__Settings__Ydelsesudstilling__Secret", "FIG58wIi2zq2VD94")
+            //.WithEnvironment("DomainOptions__Settings__Ydelsesudstilling__Url", "http://ydelsesudstilling.star.localhost")
+            //.WithEnvironment("DomainOptions__Settings__EksterneData__Url", "http://eksternedata.star.localhost")
+            //.WithEnvironment("DomainOptions__Settings__EksterneData__Secret", "FIG58wIi2zq2VD96")
             .WithEnvironment("taxonomysecret", Secret)
             .WithPortBinding(apiPort, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
@@ -1597,25 +1629,20 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("taxonomyadminbff")
-            .WithEnvironment("USE_SSL", "true")
             .WithEnvironment("UI_URL_BROWSER", "https://taxonomy-admin-ui.star.localhost")
             .WithEnvironment("UI_URL_SERVER", "https://taxonomy-admin-ui.star.localhost:3000")
-            .WithEnvironment("OpenIdConnectSettings__Authority",
-                $"{_containerEnvironment.IdentityServer.WebApi!.ToDockerHttpsEndpoint()}")
-            .WithEnvironment("OpenIdConnectSettings__ValidIssuer",
-                _containerEnvironment.IdentityServer.ToDockerExternalHttpsEndpoint(idsPort))
+            .WithEnvironment("OpenIdConnectSettings__Authority",  $"{_containerEnvironment.IdentityServer.WebApi!.ToDockerHttpsEndpoint()}")
+            .WithEnvironment("OpenIdConnectSettings__ValidIssuer", _containerEnvironment.IdentityServer.ToDockerExternalHttpsEndpoint(idsPort))
             .WithEnvironment("OpenIdConnectSettings__ClientId", "TaxonomyAdmin")
             .WithEnvironment("OpenIdConnectSettings__ClientSecret", "SecretFromAzureKeyvault")
             .WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
             .WithEnvironment("TaxonomyAdminBffOptions__SessionLifetime", "60")
-            .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl",
-                $"{_containerEnvironment.ApiGateway.WebApi!.ToDockerHttpsEndpoint()}")
+            .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", $"{_containerEnvironment.ApiGateway.WebApi!.ToDockerHttpsEndpoint()}")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisHosts", $"{GetName("redis")}:6379")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisPassword", "bffpassword")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisUserName", "taxonomyadminbff")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisPrefix", "taxonomyadminbff")
-            .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
-            .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
+            //.WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithPortBinding(apiPort, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -1640,16 +1667,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .DependsOnExpression(() => _initContainer)
             .WithDependency(WithRabbitMq, _builtDependencies)
             .WithDependency(WithRedis, _builtDependencies)
-            .WithDependency(WithIdentityServer, _builtDependencies)
-            .WithDependency(WithAuthAccessDb, _builtDependencies)
-            .WithDependency(WithAuthAccess, _builtDependencies)
-            .WithDependency(WithApiGateway, _builtDependencies)
+            .WithDependency(WithFullIam, _builtDependencies)
             .WithImage($"starplatform.azurecr.io/taxonomy:{_containerEnvironment.Taxonomy.ImageVersion}")
             .WithName(GetName("taxonomy"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("ConnectionStrings__TaxonomyUserConnectionString",
+            .WithEnvironment("ConnectionStrings__UserConnectionString",
                 _containerEnvironment.Taxonomy.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("AppSettings__ConceptUriNameSpace", "http://data.star.dk/esco-star/occupation/")
             .WithEnvironment("IdentityServer__Authority",
@@ -1657,8 +1681,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("IdentityServer__ValidIssuer",
                 $"{_containerEnvironment.IdentityServer.WebApi!.ToDockerHttpsEndpoint()}")
             .WithEnvironment("IdentityServer__Audience", "taxonomy")
-            .WithEnvironment("STAR_UseNewIam", "true")
-            .WithEnvironment("UseNewSecurity", "true")
             .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithEnvironment("taxonomysecret", Secret)
@@ -2155,6 +2177,90 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     #endregion
 
+    #region Medlemskabstilknytning
+
+    private IContainerEnvironmentBuilder WithMedlemskabstilknytningDb()
+    {
+        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
+        const string databaseName = "MedlemskabstilknytningDb";
+        _containerEnvironment.Medlemskabstilknytning = _containerEnvironment.Medlemskabstilknytning with
+        {
+            Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
+        };
+
+        var databaseFiles =
+            new DatabaseFiles(
+                $"starplatform.azurecr.io/medlemskabstilknytning-db-thin:{_containerEnvironment.AuthAccess.ImageVersion}",
+                databaseName, "MedlemskabsTilknytningDb.mdf", "MedlemskabsTilknytningDb_log.ldf", credentialSet);
+
+        _dataFilesList.Add(databaseFiles);
+        return this;
+    }
+
+    private IContainerEnvironmentBuilder WithMedlemskabstilknytningEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
+    {
+        var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
+        {
+            {
+                StarApplication.Borgerkommunikation,
+                cont => _containerEnvironment.Medlemskabstilknytning = _containerEnvironment.Medlemskabstilknytning with
+                {
+                    BorgerKommunikationEventReceiver = cont
+                }
+            }
+        };
+
+        var args = Concat(publisherApplication, publisherApplications).Where(map.ContainsKey).Select(x =>
+            new EventReceiverArgs(
+                x.GetValueForDockerImage(),
+                $"starplatform.azurecr.io/medlemskabstilknytning-eventreceiver:{_containerEnvironment.Medlemskabstilknytning.ImageVersion}",
+                "medlemskabstilknytning",
+                "ConnectionStrings__UserConnectionString",
+                _containerEnvironment.Medlemskabstilknytning.Database,
+                map[x]
+            ));
+        return WithEventReceiver(args);
+    }
+
+    private IContainerEnvironmentBuilder WithMedlemskabstilknytningWebApi()
+    {
+        var authorityUrl = _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName("medlemskabstilknytning"));
+        var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("medlemskabstilknytning"));
+
+        var container = new WebApiBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.Medlemskabstilknytning.Database)
+            .WithImage($"starplatform.azurecr.io/medlemskabstilknytning:{_containerEnvironment.AuthAccess.ImageVersion}")
+            .WithName(GetName("medlemskabstilknytning"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .WithEnvironment("ConnectionStrings__UserConnectionString", _containerEnvironment.Medlemskabstilknytning.Database!.GetConnectionString(IsLocalHost))
+            //.WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
+            //.WithEnvironment("IdentityServer__Audience", "authaccessengine")
+            //.WithEnvironment("IdentityServer__Authority", authorityUrl)
+            //.WithEnvironment("IdentityServer__ValidIssuer", authorityUrl)
+            //.WithEnvironment("AppSettings__JwtTokenValidationDisabled", "false")
+            //.WithEnvironment("ErrorHandling__ShowDetailsForUnhandledExceptions", "true")
+            //.WithEnvironment("RedisOptions__RedisHosts", $"{GetName("redis")}:6379")
+            //.WithEnvironment("RedisOptions__RedisPassword", "authaccessenginepassword")
+            //.WithEnvironment("RedisOptions__RedisUserName", "authaccessengine")
+            //.WithEnvironment("RedisOptions__RedisPrefix", "authaccessengine")
+            .WithEnvironment("FeatureManagement__EnableMedlemskabstilknytningsService", "false")
+            .AddLogConfiguration("medlemskabstilknytning")
+            .WithPortBinding(port, 443)
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .Build();
+
+        _containers.Add(container);
+        _containerEnvironment.AuthAccess = _containerEnvironment.AuthAccess with
+        {
+            WebApi = container
+        };
+        return this;
+    }
+    #endregion
+
     #region AuthAccess
 
     private IContainerEnvironmentBuilder WithAuthAccessDb()
@@ -2176,7 +2282,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
-    private IContainerEnvironmentBuilder WithAuthAccess()
+    private IContainerEnvironmentBuilder WithAuthAccessWebApi()
     {
         var authorityUrl =
             _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(
@@ -2197,7 +2303,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("IdentityServer__Audience", "authaccessengine")
             .WithEnvironment("IdentityServer__Authority", authorityUrl)
             .WithEnvironment("IdentityServer__ValidIssuer", authorityUrl)
-            .WithEnvironment("STAR_UseNewIam", "true")
             .WithEnvironment("AppSettings__JwtTokenValidationDisabled", "false")
             .WithEnvironment("ErrorHandling__ShowDetailsForUnhandledExceptions", "true")
             .WithEnvironment("RedisOptions__RedisHosts", $"{GetName("redis")}:6379")

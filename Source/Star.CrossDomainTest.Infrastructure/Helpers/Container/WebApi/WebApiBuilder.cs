@@ -32,9 +32,16 @@ public sealed class WebApiBuilder : ContainerBuilder<WebApiBuilder, WebApiContai
             .WithEnvironment("DOTNET_ENVIRONMENT", "Development")
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Path", Constants.LocalPfxPath)
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", Constants.LocalPfxPassword)
-            .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
+            //.WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
+            .WithEnvironment("ASPNETCORE_URLS", "http://+:80")
             //.WithEnvironment("Logging__LogLevel__Microsoft.EntityFrameworkCore.Database.Command", "Debug") //ensure that sql if only logged on debug level
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
+            .WithEnvironment("FeatureManagement__EnableJwtSecurity", "true")
+            .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "true")
+            .WithEnvironment("FeatureManagement__EnableMedlemskabstilknytningsService", "true")
+            .WithEnvironment("FeatureManagement__EnableJwtTokenValidation", "true")
+            .WithEnvironment("FeatureManagement__EnableKestrel", "true")
+            .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
             .WithExposedPort(443)
             .WithImagePullPolicy(imagePullPolicy: PullPolicy.Always)
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()));

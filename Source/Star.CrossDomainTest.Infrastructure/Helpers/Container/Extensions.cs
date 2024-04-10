@@ -6,6 +6,21 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public static class Extensions
 {
+    public static ContainerBuilder<T, T2, T3> AddLogConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, string servicename)
+        where T : ContainerBuilder<T, T2, T3>
+        where T2 : IContainer
+        where T3 : IContainerConfiguration
+    {
+        return container
+            .WithEnvironment("LOG_FILE_PATH", "starlogs")
+            .WithEnvironment("LOG_FILE_NAME", $"{servicename}.log")
+            .WithEnvironment("LOG_ENVIRONMENT_NAME", "Development")
+            .WithEnvironment("LOG_MINIMUM_LEVEL", "Debug")
+            .WithEnvironment("LOG_SILENT_FAIL", "false")
+            .WithEnvironment("LOG_BLOCK_ASYNC_WHEN_FULL", "true")
+            .WithEnvironment("LOG_CONSOLE_MINIMUM_LEVEL", "Information");
+    }
+
     public static string GetValueForDockerImage(this StarApplication application)
     {
         return application switch
@@ -134,20 +149,5 @@ public static class Extensions
             VirtualHost = "/",
             HostName = host
         };
-    }
-
-    public static ContainerBuilder<T, T2, T3> AddLogConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, string servicename)
-       where T : ContainerBuilder<T, T2, T3>
-       where T2 : IContainer
-       where T3 : IContainerConfiguration
-    {
-        return container
-            .WithEnvironment("LOG_FILE_PATH", $"starlogs/{servicename}.log")
-            .WithEnvironment("LOG_ENVIRONMENT_NAME", "Development")
-            .WithEnvironment("LOG_MINIMUM_LEVEL", "Debug")
-            .WithEnvironment("LOG_SILENT_FAIL", "false")
-            .WithEnvironment("LOG_BLOCK_ASYNC_WHEN_FULL", "true")
-            .WithEnvironment("LOG_CONSOLE_MINIMUM_LEVEL", "Information");
-
     }
 }

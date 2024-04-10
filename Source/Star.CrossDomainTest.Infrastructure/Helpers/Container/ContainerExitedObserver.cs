@@ -1,16 +1,19 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿using Docker.DotNet;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 internal class ContainerExitedObserver : IDisposable
 {
-    private bool _isRunning = false;
-    private Task? _task = null;
+    private bool _isRunning;
+    private Task? _task;
     public string? ContainerExitedErrorMessage { get; private set; }
 
     private ContainerExitedObserver()
     {
     }
 
-    public static ContainerExitedObserver Start(ICollection<IContainer> containers, CancellationTokenSource cancellationTokenSource)
+    public static ContainerExitedObserver Start(ICollection<IContainer> containers,
+        CancellationTokenSource cancellationTokenSource)
     {
         var observer = new ContainerExitedObserver();
         observer.StartPrivate(containers, cancellationTokenSource);
@@ -24,15 +27,32 @@ internal class ContainerExitedObserver : IDisposable
         {
             while (_isRunning)
             {
-                IContainer? exitedContainer = containers.FirstOrDefault(x => x.State == TestcontainersStates.Exited);
+                var exitedContainer = containers.FirstOrDefault(x => x.State == TestcontainersStates.Exited);
 
-                //only the init container is allowed to exit before time (consider if other are also allowed)
-                if (exitedContainer is not null && !exitedContainer.Name.Contains(ContainerEnvironmentBuilder.InitContainer)) 
+                if (exitedContainer is not null &&
+                    !exitedContainer.Name.Contains(ContainerEnvironmentBuilder.InitContainer))
                 {
-                    ContainerExitedErrorMessage = "Container has exited unexpectedly: " + exitedContainer.Name;
+                    // Create a Docker client
+                    var dockerClient = new DockerClientConfiguration().CreateClient();
+
+                    // Get the logs of the container
+                    var logsParameters = new ContainerLogsParameters
+                    {
+                        ShowStdout = true,
+                        ShowStderr = true
+                    };
+
+                    // The second argument is false because the container was not created with a TTY
+                    var multiplexedStream =
+                        await dockerClient.Containers.GetContainerLogsAsync(exitedContainer.Id, false, logsParameters);
+                    var logs = await multiplexedStream.ReadOutputToEndAsync(CancellationToken.None);
+
+                    ContainerExitedErrorMessage = "Container has exited unexpectedly: " + exitedContainer.Name +
+                                                  "\nLogs:\n" + logs.stdout + "\n" + logs.stderr;
                     await Console.Error.WriteLineAsync(ContainerExitedErrorMessage);
                     cancellationTokenSource.Cancel();
                 }
+
                 await Task.Delay(100);
             }
         });

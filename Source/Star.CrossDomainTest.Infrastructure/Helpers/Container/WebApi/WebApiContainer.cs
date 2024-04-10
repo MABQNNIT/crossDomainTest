@@ -12,4 +12,5 @@ public sealed class WebApiContainer : DockerContainer
     }
 
     public string ToDockerHttpsEndpoint() => $"https://{_configuration.Name}/";
+    public string ToDockerHttpEndpoint() => $"http://{_configuration.Name}/";
 }

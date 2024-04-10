@@ -1,8 +1,11 @@
-﻿namespace Star.CrossDomainTest.Tests
+﻿using Star.Foundation.WebApiCore.TestSuite.Attributes;
+
+namespace Star.CrossDomainTest.Tests
 {
     public class VisiteringOgStatusTest
     {
         [Test]
+        [JiraIssue("TODO")]
         public async Task VisiteringOgStatusSimpleTest()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

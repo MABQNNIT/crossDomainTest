@@ -1,8 +1,11 @@
-﻿namespace Star.CrossDomainTest.Tests
+﻿using Star.Foundation.WebApiCore.TestSuite.Attributes;
+
+namespace Star.CrossDomainTest.Tests
 {
     public class BorgerkommunikationTest
     {
         [Test]
+        [JiraIssue("TODO")]
         public async Task BorgerkommunikationSimpleTest()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

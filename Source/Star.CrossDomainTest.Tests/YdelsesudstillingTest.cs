@@ -1,8 +1,11 @@
-﻿namespace Star.CrossDomainTest.Tests
+﻿using Star.Foundation.WebApiCore.TestSuite.Attributes;
+
+namespace Star.CrossDomainTest.Tests
 {
     public class YdelsesudstilligTest
     {
         [Test]
+        [JiraIssue("TODO")]
         public async Task YdelsesudstillingSimpleTest()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

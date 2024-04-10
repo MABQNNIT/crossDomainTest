@@ -1,10 +1,13 @@
-﻿namespace Star.CrossDomainTest.Tests.Komposit;
+﻿using Star.Foundation.WebApiCore.TestSuite.Attributes;
+
+namespace Star.CrossDomainTest.Tests.Komposit;
 
 public class KompositTest
 {
     private static IContainerEnvironment? _environment = null;
 
     [Test]
+    [JiraIssue("TODO")]
     [Sequential]
     public async Task Komposit_GetAllCodeLists_ExpectSuccess()
     {
@@ -18,6 +21,7 @@ public class KompositTest
     }
 
     [Test]
+    [JiraIssue("TODO")]
     [Sequential]
     public async Task Komposit_GetAllErrorCodes_ExpectSuccess()
     {

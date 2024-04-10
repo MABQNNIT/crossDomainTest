@@ -37,16 +37,14 @@ public class TaxonomyTest
     public async Task Taxonomy_OccupationsAsJobcenter_ShouldAllowReadNotWrite()
     {
         // Arrange
-        const string
-            subjectSerialNumber =
-                "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
+        const string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
 
         var environmentBuilder = CreateTaxonomyEnvironment();
 
         var testPerson = TestPersonBuilder.Create()
+            .WithCpr("1802970391")
             .InAuthAccessEngine(x => x.CreateSystem2SystemIdentity(subjectSerialNumber)
-                .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR,
-                    Convert.ToString((int)StarApplication.Taxonomy))
+                .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Taxonomy))
                 .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte()));
 
         await using (var executor = await TestExecutor.Create(testPerson, environmentBuilder))
@@ -56,8 +54,7 @@ public class TaxonomyTest
 
             var gentofte = AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte();
 
-            var exception = Assert.ThrowsAsync<ServiceCallFailedException>(async () =>
-                await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V1.CreateOccupation()));
+            var exception = Assert.ThrowsAsync<ServiceCallFailedException>(async () => await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V1.CreateOccupation()));
             Assert.NotNull(exception);
             Assert.AreEqual(4575, exception?.ErrorCode);
 
@@ -72,9 +69,7 @@ public class TaxonomyTest
     public async Task Taxonomy_OccupationsAsUnknownOrganisation_ShouldNotAllowAccess()
     {
         // Arrange
-        const string
-            subjectSerialNumber =
-                "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
+        const string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
 
         var environmentBuilder = CreateTaxonomyEnvironment();
 

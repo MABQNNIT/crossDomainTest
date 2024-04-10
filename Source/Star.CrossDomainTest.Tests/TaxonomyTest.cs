@@ -29,7 +29,7 @@ public class TaxonomyTest
         var context = await executor.CreateTaxonomyAdminContext();
         var frontPage = await context.GotoFrontPage();
         var loginPage = await frontPage.GotoLogin();
-        
+
         await loginPage.VerifyButtonsExist();
     }
 
@@ -49,21 +49,23 @@ public class TaxonomyTest
                     Convert.ToString((int)StarApplication.Taxonomy))
                 .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte()));
 
-        await using var executor = await TestExecutor.Create(testPerson, environmentBuilder);
-        // Act
-        await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V1.CreateOccupation());
+        await using (var executor = await TestExecutor.Create(testPerson, environmentBuilder))
+        {
+            // Act
+            await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V1.CreateOccupation());
 
-        var gentofte = AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte();
+            var gentofte = AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte();
 
-        var exception = Assert.ThrowsAsync<ServiceCallFailedException>(async () =>
-            await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V1.CreateOccupation()));
-        Assert.NotNull(exception);
-        Assert.AreEqual(4575, exception?.ErrorCode);
+            var exception = Assert.ThrowsAsync<ServiceCallFailedException>(async () =>
+                await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V1.CreateOccupation()));
+            Assert.NotNull(exception);
+            Assert.AreEqual(4575, exception?.ErrorCode);
 
-        var request = await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V2.GetOccupations());
+            var request = await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V2.GetOccupations());
 
-        // Assert
-        Assert.Greater(request.ReturnValue.Occupations.Count, 0);
+            // Assert
+            Assert.Greater(request.ReturnValue.Occupations.Count, 0);
+        }
     }
 
     [Test]
@@ -250,7 +252,7 @@ public class TaxonomyTest
 
         var conceptUriDaToTest = "TestConceptsUriDa";
         _ = await CreateOcupation(executor, conceptUriDaToTest);
-        
+
         var updateOccupationDto = new UpdateOccupationDto(
             additionalInformation: "Version 1.0",
             descriptionDa: "123",
@@ -273,12 +275,12 @@ public class TaxonomyTest
 
         // ApiGateway
         var apiGatewayLogs = await GetLogs(executor.Environment.ApiGateway.WebApi!, latestCorrelationId);
-        
+
         // Taxonomy
         var taxonomyLogs = await GetLogs(executor.Environment.Taxonomy.WebApi!, latestCorrelationId);
 
         // IdentityServer
-        var identityServiceLogs = await GetLogs(executor.Environment.IdentityServer.WebApi!, latestCorrelationId); 
+        var identityServiceLogs = await GetLogs(executor.Environment.IdentityServer.WebApi!, latestCorrelationId);
 
         // AuthAccessEngine
         var authAccessLogs = await GetLogs(executor.Environment.AuthAccess.WebApi!, latestCorrelationId);
@@ -554,7 +556,7 @@ public class TaxonomyTest
     }
 
     private static async Task<OccupationDto> CreateOcupation(
-        TestExecutor testExecutor, 
+        TestExecutor testExecutor,
         string conceptUriDa = "TestConceptsUriDa")
     {
         var occupationDto = new OccupationDto(
@@ -630,22 +632,22 @@ public class TaxonomyOccupation
 {
     [JsonPropertyName("additionalInformation")]
     public string? AdditionalInformation { get; set; }
-    
+
     [JsonPropertyName("conceptUriDa")]
     public string? ConceptUriDa { get; set; }
-    
+
     [JsonPropertyName("descriptionDa")]
     public string? DescriptionDa { get; set; }
-    
+
     [JsonPropertyName("escoStarStatus")]
     public int EscoStarStatus { get; set; }
-    
+
     [JsonPropertyName("escoStarType")]
     public int EscoStarType { get; set; }
-    
+
     [JsonPropertyName("euescoStatusType")]
     public int EuescoStatusType { get; set; }
-    
+
     [JsonPropertyName("preferredLabelDa")]
     public string? PreferredLabelDa { get; set; }
 }

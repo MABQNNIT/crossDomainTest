@@ -107,7 +107,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         WithIdentityServer();
         WithAuthAccess();
-        //WithMedlemskabstilknytning();
+        WithMedlemskabstilknytning();
         WithApiGateway();
 
         return this;
@@ -495,7 +495,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var redisPort = PortManager.Instance.GetIncrementedRedisPort(GetName("redis"));
 
-        var container = new WebApiBuilder()
+        var container = new ContainerBuilder()
             .WithName(GetName("redis"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -513,16 +513,16 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     private IContainerEnvironmentBuilder WithApiGateway()
     {
-        var apiPort =  PortManager.Instance.GetIncrementedWebApiPort(GetName("apigateway"));
+        var port =  PortManager.Instance.GetIncrementedWebApiPort(GetName("apigateway"));
 
         // Define URLs
         var authorityUrl =
             _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName("identityserverbackend"));
         var taxonomyBackendUrl =
-            _containerEnvironment.Taxonomy.ToDockerHttpsEndpoint(GetName("taxonomy"));
+            _containerEnvironment.Taxonomy.ToDockerHttpEndpoint(GetName("taxonomy"));
 
         // Define the builder and add environment variables
-        var container = new WebApiBuilder()
+        var container = new WebApiBuilderSit(port)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
             .WithImage($"starplatform.azurecr.io/apigateway:{_containerEnvironment.ApiGateway.ImageVersion}")
@@ -548,7 +548,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             //.WithEnvironment("DomainOptions__Settings__EksterneData__Url", "http://eksternedata.star.localhost")
             //.WithEnvironment("DomainOptions__Settings__EksterneData__Secret", "FIG58wIi2zq2VD96")
             .WithEnvironment("taxonomysecret", Secret)
-            .WithPortBinding(apiPort, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -780,11 +779,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return GetName(containerName, true);
     }
 
-    private static IEnumerable<StarApplication> Concat(StarApplication publisherApplication,
-        IEnumerable<StarApplication> publisherApplications)
+    private static IEnumerable<StarApplication> Concat(StarApplication publisherApplication, IEnumerable<StarApplication> publisherApplications)
     {
         yield return publisherApplication;
-        foreach (var starApplication in publisherApplications) yield return starApplication;
+        foreach (var starApplication in publisherApplications)
+        {
+            yield return starApplication;
+        }
     }
 
     #region Borgerindsats
@@ -817,7 +818,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("borgerindsats-webapi"));
 
-        var container = new WebApiBuilder()
+        var container = new WebApiBuilderKyndryl(port)
             .DependsOnExpression(() => _initContainer)
             .WithDependency(WithRabbitMq, _builtDependencies)
             .WithDependency(WithProfileData, _builtDependencies)
@@ -832,7 +833,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 _containerEnvironment.Borgerindsats.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
-            .WithPortBinding(port, 443)
+            
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -919,7 +920,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("borgerkommunikation"));
 
-        var container = new WebApiBuilder()
+        var container = new WebApiBuilderKyndryl(port)
             .WithDependency(WithRabbitMq, _builtDependencies)
             .WithDependency(WithProfileData, _builtDependencies)
             .DependsOnExpression(() => _initContainer)
@@ -935,7 +936,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 _containerEnvironment.Borgerkommunikation.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
-            .WithPortBinding(port, 443)
+            
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -1016,7 +1017,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("jobsearch-webapi"));
 
-        var container = new WebApiBuilder()
+        var container = new WebApiBuilderKyndryl(port)
             .WithDependency(WithRabbitMq, _builtDependencies)
             .WithDependency(WithProfileData, _builtDependencies)
             .DependsOnExpression(() => _initContainer)
@@ -1039,7 +1040,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress",
                 _containerEnvironment.AnkiroSearch?.Endpoint.GetEndpoint(_containerEnvironment.AnkiroSearch
                     .ToDockerHttpEndpoint()))
-            .WithPortBinding(port, 443)
+            
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -1172,7 +1173,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("eksternkommunikation-webapi"));
 
-        var container = new WebApiBuilder()
+        var container = new WebApiBuilderKyndryl(port)
             .DependsOnExpression(() => _initContainer)
             .WithDependency(WithRabbitMq, _builtDependencies)
             .WithDependency(WithProfileData, _builtDependencies)
@@ -1186,7 +1187,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 _containerEnvironment.EksternKommunikation.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
-            .WithPortBinding(port, 443)
+            
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -1310,7 +1311,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("eksternedata-webapi"));
 
-        var container = new WebApiBuilder()
+        var container = new WebApiBuilderKyndryl(port)
             .WithDependency(WithRabbitMq, _builtDependencies)
             .WithDependency(WithProfileData, _builtDependencies)
             .DependsOnExpression(() => _initContainer)
@@ -1324,7 +1325,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 _containerEnvironment.EksterneData.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
-            .WithPortBinding(port, 443)
+            
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -1407,8 +1408,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private void WithKontaktforloebWebApi()
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("kontaktforloeb-webapi"));
-
-        var container = new WebApiBuilder()
+        
+        var container = new WebApiBuilderKyndryl(port)
             .DependsOnExpression(() => _initContainer)
             .WithDependency(WithRabbitMq, _builtDependencies)
             .WithDependency(WithProfileData, _builtDependencies)
@@ -1423,7 +1424,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 _containerEnvironment.Kontaktforloeb.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
-            .WithPortBinding(port, 443)
+            
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -1508,7 +1509,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("match-webapi"));
 
-        var container = new WebApiBuilder()
+        var container = new WebApiBuilderKyndryl(port)
             .DependsOnExpression(() => _initContainer)
             .WithDependency(WithRabbitMq, _builtDependencies)
             .WithDependency(WithProfileData, _builtDependencies)
@@ -1522,7 +1523,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 _containerEnvironment.Match.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
-            .WithPortBinding(port, 443)
+            
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -1538,7 +1539,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("komposit-webapi"));
 
-        var container = new WebApiBuilder()
+        var container = new WebApiBuilderKyndryl(port)
             .DependsOnExpression(() => _initContainer)
             .WithDependency(WithProfileData, _builtDependencies)
             .WithImage($"starplatform.azurecr.io/komposit-webapi:{_containerEnvironment.Komposit.ImageVersion}")
@@ -1563,7 +1564,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("Ydelsesudstilling__BaseUrl", "https://" + GetName("ydelsesudstilling-webapi"))
             .WithEnvironment("Borgerindsats__BaseUrl", "https://" + GetName("borgerindsats-webapi"))
             .WithEnvironment("Match__BaseUrl", "https://" + GetName("match-webapi"))
-            .WithPortBinding(port, 443)
+            
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithResourceMapping(GetStarCertificate(), "/https/clientcert.pfx")
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -1618,7 +1619,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var apiPort = PortManager.Instance.GetIncrementedWebApiPort(GetName("taxonomyadminbff"));
         var idsPort = PortManager.Instance.GetIncrementedWebApiPort(GetName("identityserverbackend"));
         
-        var containerBff = new WebApiBuilder()
+        var containerBff = new WebApiBuilderSit(apiPort)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
             .DependsOnExpression(() => _containerEnvironment.Taxonomy.WebApi)
@@ -1643,7 +1644,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("TaxonomyAdminBffOptions__RedisUserName", "taxonomyadminbff")
             .WithEnvironment("TaxonomyAdminBffOptions__RedisPrefix", "taxonomyadminbff")
             //.WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
-            .WithPortBinding(apiPort, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -1663,7 +1663,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("taxonomy"));
 
-        var container = new WebApiBuilder()
+        var container = new WebApiBuilderSit(port)
             .DependsOnExpression(() => _initContainer)
             .WithDependency(WithRabbitMq, _builtDependencies)
             .WithDependency(WithRedis, _builtDependencies)
@@ -1685,7 +1685,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithEnvironment("taxonomysecret", Secret)
             .AddLogConfiguration("taxonomy")
-            .WithPortBinding(port, 443)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -1741,7 +1740,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("virksomhedsindsats-webapi"));
 
-        var container = new WebApiBuilder()
+        var container = new WebApiBuilderKyndryl(port)
             .DependsOnExpression(() => _initContainer)
             .WithDependency(WithRabbitMq, _builtDependencies)
             .WithDependency(WithProfileData, _builtDependencies)
@@ -1756,7 +1755,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 _containerEnvironment.VirksomhedsIndsats.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
-            .WithPortBinding(port, 443)
+            
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -1844,7 +1843,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("visiteringogstatus-webapi"));
 
-        var container = new WebApiBuilder()
+        var container = new WebApiBuilderKyndryl(port)
             .DependsOnExpression(() => _initContainer)
             .WithDependency(WithRabbitMq, _builtDependencies)
             .WithDependency(WithProfileData, _builtDependencies)
@@ -1859,7 +1858,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 _containerEnvironment.VisiteringOgStatus.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
-            .WithPortBinding(port, 443)
+            
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -1930,7 +1929,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("ydelsesudstilling-webapi"));
 
-        var container = new WebApiBuilder()
+        var container = new WebApiBuilderKyndryl(port)
             .DependsOnExpression(() => _initContainer)
             .WithDependency(WithRabbitMq, _builtDependencies)
             .WithDependency(WithProfileData, _builtDependencies)
@@ -1945,7 +1944,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 _containerEnvironment.Ydelsesudstilling.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
-            .WithPortBinding(port, 443)
+            
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -2007,7 +2006,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var starLoginPort = PortManager.Instance.GetIncrementedWebAppPort(GetName("star-login-ui"));
 
 
-        var container = new WebApiBuilder()
+        var container = new WebApiBuilderSit(port)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
             .WithImage($"starplatform.azurecr.io/identityserverbackend:{_containerEnvironment.IdentityServer.ImageVersion}")
@@ -2031,7 +2030,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("Idps__testidp__ClientId", "IdentityServer")
             .WithEnvironment("Idps__testidp__Secret", "0e159dc2-c774-4888-925f-86e7761e54ac")
             .WithEnvironment("Idps__testidp__Protocol", "http")
-            .WithPortBinding(port, 443)
+            
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -2167,7 +2166,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     //        .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true")
     //        .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
     //        .WithEnvironment("FeatureManagement__DisableAllRevocationChecks", "false")
-    //        .WithPortBinding(port, 443)
+    //        
     //        .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
     //        .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
     //        .Build();
@@ -2227,7 +2226,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var authorityUrl = _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName("medlemskabstilknytning"));
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("medlemskabstilknytning"));
 
-        var container = new WebApiBuilder()
+        var container = new WebApiBuilderSit(port)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.Medlemskabstilknytning.Database)
             .WithImage($"starplatform.azurecr.io/medlemskabstilknytning:{_containerEnvironment.AuthAccess.ImageVersion}")
@@ -2247,7 +2246,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             //.WithEnvironment("RedisOptions__RedisPrefix", "authaccessengine")
             .WithEnvironment("FeatureManagement__EnableMedlemskabstilknytningsService", "false")
             .AddLogConfiguration("medlemskabstilknytning")
-            .WithPortBinding(port, 443)
+            
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -2289,7 +2288,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 GetName("identityserverbackend"));
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("authaccessengine"));
 
-        var container = new WebApiBuilder()
+        var container = new WebApiBuilderSit(port)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
             .DependsOnExpression(() => _containerEnvironment.AuthAccess.Database)
@@ -2310,7 +2309,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("RedisOptions__RedisUserName", "authaccessengine")
             .WithEnvironment("RedisOptions__RedisPrefix", "authaccessengine")
             .AddLogConfiguration("authaccess")
-            .WithPortBinding(port, 443)
+            
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -2370,7 +2369,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         var uiAppPort = PortManager.Instance.GetIncrementedWebAppPort(GetName("jobnet-ui"));
         var apiPort = PortManager.Instance.GetIncrementedWebApiPort(GetName(baseName));
-        var containerBff = new WebApiBuilder()
+        var containerBff = new WebApiBuilderSit(apiPort)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.JobnetApp.Cms!.WebApp)
             .DependsOnExpression(() => _containerEnvironment.JobnetApp.Cms!.Database)
@@ -2381,14 +2380,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .AddLogConfiguration(baseName)
             //Latest environment variables are defined here: https://dev.azure.com/STARPLATFORM/STAR/_git/jobnet?path=/development/docker/docker-compose.env.yml
-            .WithEnvironment("USE_SSL", "true")
             .WithEnvironment("UI_URL_BROWSER", $"{GetName("jobnet-ui")}")
             .WithEnvironment("UI_URL_SERVER", $"https://{GetName("jobnet-ui")}:{uiAppPort}")
-            .WithEnvironment("CMS__URL",
-                $"{_containerEnvironment.JobnetApp.Cms.WebApp.ToDockerExternalHttpsEndpoint()}")
-            //.WithEnvironment("Weather__URL", "https://api.weatherapi.com/v1/")
-            //.WithEnvironment("Weather__ApiKey", "011613099049402394673156231107")
-            .WithPortBinding(apiPort, 443)
+            .WithEnvironment("CMS__URL",$"{_containerEnvironment.JobnetApp.Cms.WebApp.ToDockerExternalHttpsEndpoint()}")
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();

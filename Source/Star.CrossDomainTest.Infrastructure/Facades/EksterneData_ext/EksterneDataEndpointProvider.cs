@@ -10,7 +10,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext
         {
             _environment = environment;
         }
-        //public string GetEndpoint() => $"https://localhost:{_environment!.EksterneData!.WebApi!.GetMappedPublicPort(443)}/";
-        public string GetEndpoint() => $"http://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/eksternedata/";
+        public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/eksternedata/";
     }
 }

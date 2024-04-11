@@ -1,6 +1,9 @@
-﻿using Star.Borgerindsats.ClientApi.Shared;
+﻿using NUnit.Framework.Constraints;
+using Star.Borgerindsats.ClientApi.Shared;
 using Star.Borgerindsats.ClientApi.V1.Aktivitet;
+using Star.Borgerindsats.ClientApi.V1.Integrationslov;
 using Star.Borgerindsats.ClientApi.V2.Plan;
+using Star.Borgerindsats.CrossDomainTest;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
 {
@@ -78,7 +81,27 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
 
         public IntegrationslovV1Facade.CreateIntegrationslovsdataRequestDtoWrapper GetDefaultDataForCreateIntegrationslovsdataInIntegrationslovV1Facade()
         {
-            throw new NotImplementedException();
+            IntegrationslovV1Facade.CreateIntegrationslovsdataRequestDtoWrapper wrapper = new IntegrationslovV1Facade.CreateIntegrationslovsdataRequestDtoWrapper();
+
+            SprogStamdataDto sprogStamdataDto = new SprogStamdataDto(1, null);
+            List<SprogDto> sprogDto = new List<SprogDto>() { new SprogDto(LanguageSkillLevelTypeCodeList.Oevet, LanguageSkillLevelTypeCodeList.Oevet, "sprogerfaring", sprogStamdataDto, LanguageSkillLevelTypeCodeList.Oevet, LanguageSkillLevelTypeCodeList.Oevet) };
+            CreateHelbredstilstandDto HelbredstilstandDto = new CreateHelbredstilstandDto("bedre", "god");
+            CreateHelbredsvurderingDto HelbredsvurderingDto = new CreateHelbredsvurderingDto(true, "andet godt", true, "semi god");
+            CreateDanskmaalDto DanskmaalDto = new CreateDanskmaalDto(DanskmaalTypeCodeList.Danskuddannelse1, DateTime.Today, DateTime.Today);
+            CreateKontraktDto KontraktDto = new CreateKontraktDto(1, DanskmaalDto, DateTime.Today, "tæt", "ingen", AarsagTilOpholdstilladelseTypeCodeList.FlygtningSomAfgraenset);
+            KontraktvarighedDto kontraktvarighedDto = new KontraktvarighedDto(DateTime.Today, DateTime.Today.AddYears(1), DateTime.Today.AddYears(1), DateTime.Today);
+            CreateUddannelseDto UddannelseDto = new CreateUddannelseDto(DateTime.Today, UddannelsesVurderingssagsstatusTypeCodeList.SagErPaabegyndt);
+
+            wrapper.IntegrationslovsdataIdentifier = null;
+            wrapper.Kontraktvarighed = kontraktvarighedDto;
+            wrapper.Borgersprog = sprogDto;
+            wrapper.Uddannelse = UddannelseDto;
+            wrapper.Helbredstilstand = HelbredstilstandDto;
+            wrapper.Helbredsvurdering = HelbredsvurderingDto;
+            wrapper.Kontrakt = KontraktDto;
+            wrapper.KoordinerendeForvaltning = "koordinerendeforvaltning";
+            wrapper.Kommentar = "kommentar";
+            return wrapper;
         }
 
         public KravTilJobsoegningV1Facade.CreateKravTilJobsoegningRequestDtoWrapper GetDefaultDataForCreateKravTilJobsoegningInKravTilJobsoegningV1Facade()
@@ -127,8 +150,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
             Star.Borgerindsats.ClientApi.V2.Plan.MyndighedDto myndighed = new Star.Borgerindsats.ClientApi.V2.Plan.MyndighedDto("101", OrganisationTypeCodeList.AKasse);
             Star.Borgerindsats.ClientApi.V2.Plan.SagsbehandlerDto sagsbehandler = new Star.Borgerindsats.ClientApi.V2.Plan.SagsbehandlerDto("mock", "mock@gmail.com", "mock", "mock", "00000000", "11223344");
             Star.Borgerindsats.ClientApi.V2.Plan.AnsvarligMyndighedDto ansvarligMyndighed = new Star.Borgerindsats.ClientApi.V2.Plan.AnsvarligMyndighedDto(myndighed, sagsbehandler);
-            CreateMaalDto maal = new CreateMaalDto(Guid.NewGuid(), "målbeskrivelse", null, "målkode", MaalKodeTypeCodeList.Disco, 1);
-            CreatePlanmaalDto planmaal = new CreatePlanmaalDto(ansvarligMyndighed, new List<CreateMaalDto> { maal }, DateTime.Now, "mock");
+            CreateMaalDto maal = new CreateMaalDto(EscoStarCodes.Default.AliasIdentifier, "målbeskrivelse", null, EscoStarCodes.Default.ConceptUriDa, MaalKodeTypeCodeList.EscoStar, 1);
+            CreatePlanmaalDto planmaal = new CreatePlanmaalDto(ansvarligMyndighed, new List<CreateMaalDto> { maal }, DateTime.Now, null);
             wrapper.PlanType = PlanTypeCodeList.Jobplan;
             wrapper.Planmaal = planmaal;
             return wrapper;

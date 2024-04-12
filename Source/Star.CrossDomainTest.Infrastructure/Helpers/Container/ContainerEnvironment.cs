@@ -6,7 +6,7 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
 {
     //Github and azure devops have slightly different patterns for version naming. Will be equalized over time when github repos move to AzureDevops.
     internal const string ImageVersionGithub = "latest-stable-2024-1";
-    private const string ImageVersionAzureDevops = "latest-stable-2023.4";
+    private const string ImageVersionAzureDevops = "2024.2-latest-stable";
     private const string ImageVersionJobnet = "latest-stable-2024.2"; //Jobnet runs for now it's own branch pattern
     private const string ImageVersionTaxonomy = "latest-stable"; //taxonomy will soon be moved to AzureDevops and is for now not aligned with other namings.
 
@@ -38,6 +38,7 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public StarLoginUiEnvironment StarLoginUi { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public DatabaseServer DatabaseServer { get; internal set; }
     public AuthAccessEnvironment AuthAccess { get; internal set; } = new(ImageVersionAzureDevops, null, null);
+    public MedlemskabstilknytningEnvironment Medlemskabstilknytning { get; internal set; } = new(ImageVersionAzureDevops, null, null, null);
     public RedisEnvironment Redis { get; internal set; } = new(ImageVersionAzureDevops, null);
     public ApiGatewayEnvironment ApiGateway { get; internal set; } = new(ImageVersionAzureDevops, null);
     public EventBrokerEnvironment EventBroker { get; internal set; } = new(ImageVersionGithub, null);
@@ -57,6 +58,8 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
         yield return VisiteringOgStatus;
         yield return Ydelsesudstilling;
         yield return Match;
+        yield return Komposit;
+        yield return Medlemskabstilknytning;
     }
 
     public IReadOnlyCollection<IContainer> Containers { get; internal set; }

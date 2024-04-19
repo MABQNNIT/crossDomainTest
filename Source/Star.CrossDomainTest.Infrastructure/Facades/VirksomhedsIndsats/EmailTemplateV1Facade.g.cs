@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using Star.VirksomhedsIndsats.ClientApi.Shared;
-using Star.VirksomhedsIndsats.ClientApi.V1.Emailskabelon;
+using Star.VirksomhedsIndsats.ClientApi.V1.EmailTemplate;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
@@ -14,99 +14,99 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public partial class EmailskabelonV1Facade : ServiceFacadeBase<EmailskabelonClient>
+    public partial class EmailTemplateV1Facade : ServiceFacadeBase<EmailTemplateClient>
     {
         private readonly IVirksomhedsIndsatsDefaultDataProvider _defaultDataProvider;
         private readonly IVirksomhedsIndsatsEndpointProvider _endpointProvider;
 
-        public EmailskabelonV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        public EmailTemplateV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
         {
             _defaultDataProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsDefaultDataProvider>();
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task CreateEmailskabelon(CreateEmailskabelonRequestDto body)
+        public async Task CreateEmailTemplate(CreateEmailTemplateRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.CreateEmailskabelonAsync(activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.CreateEmailTemplateAsync(activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task CreateEmailskabelon(Action<CreateEmailskabelonRequestDtoWrapper>? action = null)
+        public async Task CreateEmailTemplate(Action<CreateEmailTemplateRequestDtoWrapper>? action = null)
         {
-            CreateEmailskabelonRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateEmailskabelonInEmailskabelonV1Facade();
+            CreateEmailTemplateRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateEmailTemplateInEmailTemplateV1Facade();
             action?.Invoke(input);
-            CreateEmailskabelonRequestDto body = input.Build();
+            CreateEmailTemplateRequestDto body = input.Build();
 
-            await CreateEmailskabelon(body);
+            await CreateEmailTemplate(body);
         }
 
-        public class CreateEmailskabelonRequestDtoWrapper
+        public class CreateEmailTemplateRequestDtoWrapper
         {
-             public EmailskabelonDto Skabelon { get; set; }
+             public EmailTemplateDto EmailTemplate { get; set; }
 
-             public CreateEmailskabelonRequestDto Build()
+             public CreateEmailTemplateRequestDto Build()
              {
-                 return new CreateEmailskabelonRequestDto(Skabelon);
+                 return new CreateEmailTemplateRequestDto(EmailTemplate);
              }
         }
 
-        public async Task DeleteEmailskabelon(Guid id)
+        public async Task DeleteEmailTemplate(Guid id)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.DeleteEmailskabelonAsync(id, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.DeleteEmailTemplateAsync(id, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task<GetEmailskabelonResponseDto> GetEmailskabelon(Guid id)
+        public async Task<GetEmailTemplateResponseDto> GetEmailTemplate(Guid id)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetEmailskabelonAsync(id, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetEmailTemplateAsync(id, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetEmailskabelonerResponseDto> GetEmailskabeloner()
+        public async Task<GetEmailTemplatesResponseDto> GetEmailTemplates()
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetEmailskabelonerAsync(activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetEmailTemplatesAsync(activeOrganisation, requestUserMetadata));
         }
 
-        public async Task UpdateEmailskabelon(Guid id, UpdateEmailskabelonRequestDto body)
+        public async Task UpdateEmailTemplate(Guid id, UpdateEmailTemplateRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.UpdateEmailskabelonAsync(id, activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.UpdateEmailTemplateAsync(id, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task UpdateEmailskabelon(Guid id, Action<UpdateEmailskabelonRequestDtoWrapper>? action = null)
+        public async Task UpdateEmailTemplate(Guid id, Action<UpdateEmailTemplateRequestDtoWrapper>? action = null)
         {
-            UpdateEmailskabelonRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateEmailskabelonInEmailskabelonV1Facade();
+            UpdateEmailTemplateRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateEmailTemplateInEmailTemplateV1Facade();
             action?.Invoke(input);
-            UpdateEmailskabelonRequestDto body = input.Build();
+            UpdateEmailTemplateRequestDto body = input.Build();
 
-            await UpdateEmailskabelon(id, body);
+            await UpdateEmailTemplate(id, body);
         }
 
-        public class UpdateEmailskabelonRequestDtoWrapper
+        public class UpdateEmailTemplateRequestDtoWrapper
         {
-             public EmailskabelonDto Skabelon { get; set; }
+             public EmailTemplateDto EmailTemplate { get; set; }
 
-             public UpdateEmailskabelonRequestDto Build()
+             public UpdateEmailTemplateRequestDto Build()
              {
-                 return new UpdateEmailskabelonRequestDto(Skabelon);
+                 return new UpdateEmailTemplateRequestDto(EmailTemplate);
              }
         }
 
-        protected override EmailskabelonClient GetServiceClient(HttpClient httpClient) => new EmailskabelonClient(httpClient);
+        protected override EmailTemplateClient GetServiceClient(HttpClient httpClient) => new EmailTemplateClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
 

@@ -10,16 +10,16 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
     {
         public EksterneDataFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
+            Borgerstamdata = new BorgerstamdataFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
-            Employment = new EmploymentFacades(testPerson, securityContext, serviceProvider);
             Jobcenter = new JobcenterFacades(testPerson, securityContext, serviceProvider);
             PersonStatus = new PersonStatusFacades(testPerson, securityContext, serviceProvider);
             SUOplysninger = new SUOplysningerFacades(testPerson, securityContext, serviceProvider);
             Uddannelsesinstitution = new UddannelsesinstitutionFacades(testPerson, securityContext, serviceProvider);
         }
 
+        public BorgerstamdataFacades Borgerstamdata { get; }
         public CodeListsFacades CodeLists { get; }
-        public EmploymentFacades Employment { get; }
         public JobcenterFacades Jobcenter { get; }
         public PersonStatusFacades PersonStatus { get; }
         public SUOplysningerFacades SUOplysninger { get; }

@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using Star.VirksomhedsIndsats.ClientApi.Shared;
-using Star.VirksomhedsIndsats.ClientApi.V1.JobannonceBatch;
+using Star.VirksomhedsIndsats.ClientApi.V1.CompanyLogin;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
@@ -14,73 +14,43 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public partial class JobannonceBatchV1Facade : ServiceFacadeBase<JobannonceBatchClient>
+    public partial class CompanyLoginV1Facade : ServiceFacadeBase<CompanyLoginClient>
     {
         private readonly IVirksomhedsIndsatsDefaultDataProvider _defaultDataProvider;
         private readonly IVirksomhedsIndsatsEndpointProvider _endpointProvider;
 
-        public JobannonceBatchV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        public CompanyLoginV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
         {
             _defaultDataProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsDefaultDataProvider>();
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task CreateAktivtBatchjob(CreateAktivtBatchjobRequestDto body)
+        public async Task<GetCompanyLoginResponseDto> GetCompanyLogin(string cvrNumber)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetCompanyLoginAsync(cvrNumber, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetCompanyLoginsResponseDto> GetCompanyLogins()
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetCompanyLoginsAsync(activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task UpdateCompanyLogin(string cvrNumber)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.CreateAktivtBatchjobAsync(activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.UpdateCompanyLoginAsync(cvrNumber, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task CreateAktivtBatchjob(Action<CreateAktivtBatchjobRequestDtoWrapper>? action = null)
-        {
-            CreateAktivtBatchjobRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateAktivtBatchjobInJobannonceBatchV1Facade();
-            action?.Invoke(input);
-            CreateAktivtBatchjobRequestDto body = input.Build();
-
-            await CreateAktivtBatchjob(body);
-        }
-
-        public class CreateAktivtBatchjobRequestDtoWrapper
-        {
-             public string Navn { get; set; }
-             public int? UdloebSekunder { get; set; }
-
-             public CreateAktivtBatchjobRequestDto Build()
-             {
-                 return new CreateAktivtBatchjobRequestDto(Navn, UdloebSekunder);
-             }
-        }
-
-        public async Task DeleteAktivtBatchjob(string navn)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.DeleteAktivtBatchjobAsync(navn, activeOrganisation, requestUserMetadata, requestId));
-        }
-
-        public async Task DeleteIndekseringsEvent(Guid id)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.DeleteIndekseringsEventAsync(id, activeOrganisation, requestUserMetadata, requestId));
-        }
-
-        public async Task<GetIndekseringsEventsResponseDto> GetIndekseringsEvents()
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetIndekseringsEventsAsync(activeOrganisation, requestUserMetadata));
-        }
-
-        protected override JobannonceBatchClient GetServiceClient(HttpClient httpClient) => new JobannonceBatchClient(httpClient);
+        protected override CompanyLoginClient GetServiceClient(HttpClient httpClient) => new CompanyLoginClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
 

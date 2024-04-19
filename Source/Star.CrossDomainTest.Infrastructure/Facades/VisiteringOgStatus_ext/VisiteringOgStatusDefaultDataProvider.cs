@@ -12,16 +12,6 @@
             throw new NotImplementedException();
         }
 
-        public EmploymentV1Facade.CreateEmploymentRequestDtoWrapper GetDefaultDataForCreateEmploymentInEmploymentV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public EmploymentV1Facade.UpdateEmploymentRequestDtoWrapper GetDefaultDataForUpdateEmploymentInEmploymentV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
         public HelbredsbegraensningV1Facade.CreateHelbredsbegraensningRequestDtoWrapper GetDefaultDataForCreateHelbredsbegraensningInHelbredsbegraensningV1Facade()
         {
             throw new NotImplementedException();
@@ -48,11 +38,6 @@
         }
 
         public PersonVisiteringV1Facade.UpdatePersonkategoriRequestDtoWrapper GetDefaultDataForUpdatePersonkategoriInPersonVisiteringV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public PersonVisiteringServiceV1Facade.CreateKontaktgruppeRequestDtoWrapper GetDefaultDataForCreateKontaktgruppeInPersonVisiteringServiceV1Facade()
         {
             throw new NotImplementedException();
         }
@@ -103,6 +88,41 @@
         }
 
         public UnderretningV1Facade.DokumentInputDtoWrapper GetDefaultDataForCreateUnderretningSvarDokumentInUnderretningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public AbsenceV1Facade.CreateAbsenceRequestDtoWrapper GetDefaultDataForCreateAbsenceInAbsenceV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public AbsenceV1Facade.UpdateAbsenceRequestDtoWrapper GetDefaultDataForUpdateAbsenceInAbsenceV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public EnrollmentV1Facade.CreateEnrollmentRequestDtoWrapper GetDefaultDataForCreateEnrollmentInEnrollmentV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public EnrollmentV1Facade.UpdateEnrollmentRequestDtoWrapper GetDefaultDataForUpdateEnrollmentInEnrollmentV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public ScreeningV1Facade.GetNextGroupOfQuestionsRequestDtoWrapper GetDefaultDataForSaveAnswersAndGetNextGroupOfQuestionsInScreeningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public ScreeningV1Facade.SaveScreeningRegistrationsRequestDtoWrapper GetDefaultDataForSaveScreeningRegistrationsInScreeningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnemploymentEnrollmentV1Facade.CreateTilmeldingRequestDtoWrapper GetDefaultDataForCreateUnemploymentEnrollmentInUnemploymentEnrollmentV1Facade()
         {
             throw new NotImplementedException();
         }

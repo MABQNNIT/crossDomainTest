@@ -6,13 +6,13 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public partial class EmploymentFacades
+    public partial class BorgerstamdataFacades
     {
-        public EmploymentFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        public BorgerstamdataFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
-            V1 = new EmploymentV1Facade(testPerson, securityContext, serviceProvider);
+            V1 = new BorgerstamdataV1Facade(testPerson, securityContext, serviceProvider);
         }
 
-        public EmploymentV1Facade V1 { get; }
+        public BorgerstamdataV1Facade V1 { get; }
     }
 }

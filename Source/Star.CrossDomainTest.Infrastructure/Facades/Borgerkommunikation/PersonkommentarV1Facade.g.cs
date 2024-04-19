@@ -73,13 +73,22 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
             await Execute(x => x.DeletePersonkommentarLegacyAsync(personkommentarId, berigtigelseskommentar, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task<GetPersonkommentarResponseDto> GetPersonkommentarer()
+        public async Task<GetPersonCommentsResponseDto> GetPersonComment(Guid personKommentarId)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetPersonkommentarerAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetPersonCommentAsync(personKommentarId, civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetPersonCommentsResponseDto> GetPersonComments()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetPersonCommentsAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetPersonkommentarHistorikResponseDto> GetPersonkommentarerHistorik()

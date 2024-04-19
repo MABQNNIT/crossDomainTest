@@ -10,25 +10,29 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
     {
         public VisiteringOgStatusFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
+            Absence = new AbsenceFacades(testPerson, securityContext, serviceProvider);
             Aktivitetstillaeg = new AktivitetstillaegFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
-            Employment = new EmploymentFacades(testPerson, securityContext, serviceProvider);
+            Enrollment = new EnrollmentFacades(testPerson, securityContext, serviceProvider);
             Helbredsbegraensning = new HelbredsbegraensningFacades(testPerson, securityContext, serviceProvider);
             PersonVisitering = new PersonVisiteringFacades(testPerson, securityContext, serviceProvider);
-            PersonVisiteringService = new PersonVisiteringServiceFacades(testPerson, securityContext, serviceProvider);
             Sanktion = new SanktionFacades(testPerson, securityContext, serviceProvider);
+            Screening = new ScreeningFacades(testPerson, securityContext, serviceProvider);
             Underretning = new UnderretningFacades(testPerson, securityContext, serviceProvider);
+            UnemploymentEnrollment = new UnemploymentEnrollmentFacades(testPerson, securityContext, serviceProvider);
             VisiteringOgStatusStatus = new VisiteringOgStatusStatusFacades(testPerson, securityContext, serviceProvider);
         }
 
+        public AbsenceFacades Absence { get; }
         public AktivitetstillaegFacades Aktivitetstillaeg { get; }
         public CodeListsFacades CodeLists { get; }
-        public EmploymentFacades Employment { get; }
+        public EnrollmentFacades Enrollment { get; }
         public HelbredsbegraensningFacades Helbredsbegraensning { get; }
         public PersonVisiteringFacades PersonVisitering { get; }
-        public PersonVisiteringServiceFacades PersonVisiteringService { get; }
         public SanktionFacades Sanktion { get; }
+        public ScreeningFacades Screening { get; }
         public UnderretningFacades Underretning { get; }
+        public UnemploymentEnrollmentFacades UnemploymentEnrollment { get; }
         public VisiteringOgStatusStatusFacades VisiteringOgStatusStatus { get; }
     }
 }

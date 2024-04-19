@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using Star.VirksomhedsIndsats.ClientApi.Shared;
-using Star.VirksomhedsIndsats.ClientApi.V1.Produktionsenhed;
+using Star.VirksomhedsIndsats.ClientApi.V1.CompanyLoginInfo;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
@@ -14,79 +14,43 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public partial class ProduktionsenhedV1Facade : ServiceFacadeBase<ProduktionsenhedClient>
+    public partial class CompanyLoginInfoV1Facade : ServiceFacadeBase<CompanyLoginInfoClient>
     {
         private readonly IVirksomhedsIndsatsDefaultDataProvider _defaultDataProvider;
         private readonly IVirksomhedsIndsatsEndpointProvider _endpointProvider;
 
-        public ProduktionsenhedV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        public CompanyLoginInfoV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
         {
             _defaultDataProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsDefaultDataProvider>();
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task DeleteLogo(string pNummer)
+        public async Task<GetCompanyLoginRequestDto> GetCompanyLogin(string cvr)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetCompanyLoginAsync(cvr, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetCompanyLoginsRequestDto> GetCompanyLogins()
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetCompanyLoginsAsync(activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task UpdateCompanyLogin(string cvrNumber)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.DeleteLogoAsync(pNummer, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.UpdateCompanyLoginAsync(cvrNumber, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task<GetLogoResponseDto> GetLogo(string pNummer)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetLogoAsync(pNummer, activeOrganisation, requestUserMetadata));
-        }
-
-        public async Task<GetProduktionsenhedResponseDto> GetProduktionsenhed(string pNummer)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetProduktionsenhedAsync(pNummer, activeOrganisation, requestUserMetadata));
-        }
-
-        public async Task SetLogo(string pNummer, SetLogoRequestDto body)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.SetLogoAsync(pNummer, activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task SetLogo(string pNummer, Action<SetLogoRequestDtoWrapper>? action = null)
-        {
-            SetLogoRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForSetLogoInProduktionsenhedV1Facade();
-            action?.Invoke(input);
-            SetLogoRequestDto body = input.Build();
-
-            await SetLogo(pNummer, body);
-        }
-
-        public class SetLogoRequestDtoWrapper
-        {
-             public Byte[] Logo { get; set; }
-
-             public SetLogoRequestDto Build()
-             {
-                 return new SetLogoRequestDto(Logo);
-             }
-        }
-
-        public async Task<SoegProduktionsenhederResponseDto> SoegProduktionsenheder(string navn, string cvrNummer, Boolean? inkluderLukkede)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.SoegProduktionsenhederAsync(navn, cvrNummer, inkluderLukkede, activeOrganisation, requestUserMetadata));
-        }
-
-        protected override ProduktionsenhedClient GetServiceClient(HttpClient httpClient) => new ProduktionsenhedClient(httpClient);
+        protected override CompanyLoginInfoClient GetServiceClient(HttpClient httpClient) => new CompanyLoginInfoClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
 

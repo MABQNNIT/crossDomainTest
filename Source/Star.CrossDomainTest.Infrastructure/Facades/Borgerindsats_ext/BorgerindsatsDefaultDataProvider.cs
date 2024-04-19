@@ -1,5 +1,7 @@
 ﻿using Star.Borgerindsats.ClientApi.Shared;
 using Star.Borgerindsats.ClientApi.V1.Aktivitet;
+using Star.Borgerindsats.ClientApi.V1.Integrationslov;
+using Star.Borgerindsats.ClientApi.V1.KravTilJobsoegning;
 using Star.Borgerindsats.ClientApi.V2.Plan;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
@@ -70,17 +72,36 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
 
         public IntegrationslovV1Facade.AfslutKontraktRequestDtoWrapper GetDefaultDataForAfslutKontraktInIntegrationslovV1Facade()
         {
-            throw new NotImplementedException();
+            IntegrationslovV1Facade.AfslutKontraktRequestDtoWrapper wrapper = new IntegrationslovV1Facade.AfslutKontraktRequestDtoWrapper();
+            AfslutKontraktRequestDto finishInterviewDto = new AfslutKontraktRequestDto("afsluttende kommentar", DateTime.Today);
+            wrapper.Kommentar = finishInterviewDto.Kommentar;
+            wrapper.KontraktSlutdato = finishInterviewDto.KontraktSlutdato;
+            return wrapper;
         }
 
         public IntegrationslovV1Facade.CreateIntegrationslovsdataRequestDtoWrapper GetDefaultDataForCreateIntegrationslovsdataInIntegrationslovV1Facade()
         {
-            throw new NotImplementedException();
+            IntegrationslovV1Facade.CreateIntegrationslovsdataRequestDtoWrapper wrapper = new IntegrationslovV1Facade.CreateIntegrationslovsdataRequestDtoWrapper
+            {
+                KoordinerendeForvaltning = "koordinerende forvaltning",
+                Borgersprog = new List<SprogDto> { new SprogDto(LanguageSkillLevelTypeCodeList.Oevet, LanguageSkillLevelTypeCodeList.Oevet, "meget erfaring", new SprogStamdataDto(5, "Dansk"), LanguageSkillLevelTypeCodeList.Oevet, LanguageSkillLevelTypeCodeList.Oevet) },
+                Kommentar = "han er en god mand og vil rigtig gerne blive en del af vores samfund",
+                Helbredstilstand = new CreateHelbredstilstandDto("Han er døende", "skal til lægen"),
+                Helbredsvurdering = new CreateHelbredsvurderingDto(true, "han har 2 dage tilbage at leve i", true, "han klarer den ikke"),
+                Kontraktvarighed = new KontraktvarighedDto(DateTime.Today, DateTime.Today.AddDays(1), DateTime.Today.AddDays(1), DateTime.Today)
+            };
+            return wrapper;
         }
 
         public KravTilJobsoegningV1Facade.CreateKravTilJobsoegningRequestDtoWrapper GetDefaultDataForCreateKravTilJobsoegningInKravTilJobsoegningV1Facade()
         {
-            throw new NotImplementedException();
+            KravTilJobsoegningV1Facade.CreateKravTilJobsoegningRequestDtoWrapper wrapper = new KravTilJobsoegningV1Facade.CreateKravTilJobsoegningRequestDtoWrapper
+            {
+                GeografiskOmraader = new List<CreateGeografiskOmraadeDto> { new CreateGeografiskOmraadeDto(AnsoegningsomraadeTypeCodeList.Nordjylland, "i en sump", GeografiskOmraadeTypeCodeList.Fritekst, new CreateKommuneomraadeDto("sumpe kommune", new List<string> { "101" })) },
+                SkalSoegeSom = new List<CreateSkalSoegeSomDto> { new CreateSkalSoegeSomDto("Tømmer", new EscoStarStillingerDto(Guid.NewGuid(), ""), FagomraadeTypeCodeList.EscoStar) },
+                AnsvarligMyndighed = new Star.Borgerindsats.ClientApi.V1.KravTilJobsoegning.AnsvarligMyndighedDto(new Star.Borgerindsats.ClientApi.V1.KravTilJobsoegning.MyndighedDto("101", "myndighedsnavn", OrganisationTypeCodeList.AKasse), new Star.Borgerindsats.ClientApi.V1.KravTilJobsoegning.SagsbehandlerDto("testefternavn", "test@email.com", "testfornavn", "testmellemnavn", "testid", "00000000"))
+            };
+            return wrapper;
         }
 
         public PlanV1Facade.CreatePlanRequestDtoWrapper GetDefaultDataForCreatePlanInPlanV1Facade()
@@ -90,32 +111,120 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
 
         public RehabiliteringsforloebV1Facade.UpdateRehabiliteringsforloebRequestDtoWrapper GetDefaultDataForUpdateRehabiliteringsforloebInRehabiliteringsforloebV1Facade()
         {
-            throw new NotImplementedException();
+            return new RehabiliteringsforloebV1Facade.UpdateRehabiliteringsforloebRequestDtoWrapper
+            {
+                RehabiliteringsforloebStatus = RehabiliteringsforloebStatusCodeList.ForberedendeDel,
+                Berigtigelseskommentar = "Forberedende del kommentar",
+                IndstillingId = null
+            };
         }
 
         public RehabiliteringsindstillingV1Facade.CreateRehabiliteringsindstillingDtoWrapper GetDefaultDataForCreateRehabiliteringsindstillingInRehabiliteringsindstillingV1Facade()
         {
-            throw new NotImplementedException();
+            return new RehabiliteringsindstillingV1Facade.CreateRehabiliteringsindstillingDtoWrapper
+            {
+                Formaal = "formål beskrivelse",
+                Indstillingsdato = DateTime.Today,
+                RehabiliteringsindstillingResultatType = RehabiliteringsindstillingResultatTypeCodeList.NytJobafklaringsforloeb,
+                VarighedIMaaneder = 2
+            };
         }
 
         public RehabiliteringsindstillingV1Facade.UpdateRehabiliteringsindstillingRequestDtoWrapper GetDefaultDataForUpdateRehabiliteringsindstillingInRehabiliteringsindstillingV1Facade()
         {
-            throw new NotImplementedException();
+            return new RehabiliteringsindstillingV1Facade.UpdateRehabiliteringsindstillingRequestDtoWrapper
+            {
+                Berigtigelseskommentar = "berigtigelseskommentar",
+                Formaal = "formål",
+                Indstillingsdato = DateTime.Today,
+                VarighedIMaaneder = 2,
+                RehabiliteringsindstillingResultatType = RehabiliteringsindstillingResultatTypeCodeList.SygedagpengeKategori3
+            };
         }
 
         public AktivitetV1Facade.UpdateAktivitetRequestDtoWrapper GetDefaultDataForUpdateAktivitetInAktivitetV1Facade()
         {
-            throw new NotImplementedException();
+            AktivitetV1Facade.UpdateAktivitetRequestDtoWrapper wrapper = new AktivitetV1Facade.UpdateAktivitetRequestDtoWrapper();
+
+            AdresseDto adresseDto = new AdresseDto("København N", "3", "38", "DA", "2200", null, "Vermundsgade");
+            AktivitetsudbyderDto aktivitetsudbyderDto = new AktivitetsudbyderDto("12345678", "1234567890");
+            Star.Borgerindsats.ClientApi.V1.Aktivitet.MyndighedDto myndighedDto = new Star.Borgerindsats.ClientApi.V1.Aktivitet.MyndighedDto("17", OrganisationTypeCodeList.AKasse);
+            Star.Borgerindsats.ClientApi.V1.Aktivitet.SagsbehandlerDto sagsbehandlerDto = new Star.Borgerindsats.ClientApi.V1.Aktivitet.SagsbehandlerDto("Gary", "mgs@dunder-mifflin.com", "Michael", "Gary", "12345678", null);
+            Star.Borgerindsats.ClientApi.V1.Aktivitet.AnsvarligMyndighedDto ansvarligMyndighedDto = new Star.Borgerindsats.ClientApi.V1.Aktivitet.AnsvarligMyndighedDto(myndighedDto, sagsbehandlerDto);
+            EksternReferenceDto eksternReferenceDto1 = new EksternReferenceDto("Opslået på Jobnet", "1", EksternReferenceTypeCodeList.Jobannonce, ClientSystemTypeCodeList.Jobnet);
+            EksternReferenceDto eksternReferenceDto2 = new EksternReferenceDto("Intern opgave hos CBrain", "2", EksternReferenceTypeCodeList.Jobannonce, ClientSystemTypeCodeList.CBrain);
+            ICollection<EksternReferenceDto> eksternReferenceDtos = new List<EksternReferenceDto>() { eksternReferenceDto1, eksternReferenceDto2 };
+            KontaktpersonDto kontaktpersonDto = new KontaktpersonDto("Kurt", "dwight@shrute-farms.com", "Dwight", "Kurt", "72217400");
+            AktivitetStamdataDto aktivitetStamdata = new AktivitetStamdataDto(Guid.NewGuid(),
+                adresseDto,
+                "Skal lære at møde til tiden",
+                "Kontrol af mødedisciplin",
+                AktivitetsStatusTypeCodeList.Aftalt,
+                AktivitetsStatusAarsagsTypeCodeList.UdeblevetFraStartEllerMoede,
+                "STAR",
+                aktivitetsudbyderDto,
+                ansvarligMyndighedDto,
+                eksternReferenceDtos,
+                DateTime.Now,
+                false,
+                kontaktpersonDto,
+                15,
+                Guid.NewGuid(),
+                DateTime.Now.AddDays(14),
+                DateTime.Now.AddDays(7),
+                30,
+                "Mødte ikke til den aftalte tid");
+
+            VirksomhedsrettetAktivitetDto virksomhedsrettetAktivitetDto = new VirksomhedsrettetAktivitetDto(
+                AktiveringspuljeTypeCodeList.VoksenlaerlingBeskaeftigelseUfaglaert,
+                Guid.NewGuid(),
+                "http://data.star.dk/esco/occupation/ef5618fa-2731-494f-90e4-eada7cf68541",
+                FleksJobansaettelseTypeCodeList.FleksjobansattePaaNyOrdningIMidlertidigFleksjob,
+                FormaalskodeTypeCodeList.Arbejdsfastholdelse,
+                "Super good job",
+                1,
+                JobtilbudTypeCodeList.FleksjobForPersonerMedNedsatErhvervsevne,
+                //JobtilbudTypeCodeList.Voksenelev,
+                MyndighedsomraadeTypeCodeList.Privat,
+                true,
+                TimetilskudsatsTypeCodeList.Voksenelev98GStk12Pkt
+                );
+
+            AktivitetDto aktivitetDto = new AktivitetDto(
+                aktivitetStamdata,
+                null,
+                null,
+                null,
+                null,
+                null,
+                null,
+                virksomhedsrettetAktivitetDto);
+
+            wrapper.Aktivitet = aktivitetDto;
+            return wrapper;
         }
 
         public AsylovergivelseV1Facade.CreateAsylovergivelseRequestDtoWrapper GetDefaultDataForCreateAsylovergivelseInAsylovergivelseV1Facade()
         {
-            throw new NotImplementedException();
+            return new AsylovergivelseV1Facade.CreateAsylovergivelseRequestDtoWrapper
+            {
+                Overgivelsesdato = DateTime.Today,
+                Overgivelseskommunekode = "101",
+                TidligCvOvergivelsesdato = DateTime.Today,
+                TidligKontraktOvergivelsesdato = DateTime.Today
+            };
         }
 
         public AsylovergivelseV1Facade.UpdateAsylovergivelseRequestDtoWrapper GetDefaultDataForUpdateAsylovergivelseInAsylovergivelseV1Facade()
         {
-            throw new NotImplementedException();
+            return new AsylovergivelseV1Facade.UpdateAsylovergivelseRequestDtoWrapper
+            {
+                Overgivelsesdato = DateTime.Today,
+                Overgivelseskommunekode = "101",
+                TidligCvOvergivelsesdato = DateTime.Today,
+                TidligKontraktOvergivelsesdato = DateTime.Today,
+                Kommentar = "kommentar"
+            };
         }
 
         public PlanV2Facade.CreatePlanRequestDtoWrapper GetDefaultDataForCreatePlanInPlanV2Facade()
@@ -133,22 +242,41 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
 
         public PlanV2Facade.UpdateMaalbeskrivelseRequestDtoWrapper GetDefaultDataForUpdateMaalbeskrivelseInPlanV2Facade()
         {
-            throw new NotImplementedException();
+            return new PlanV2Facade.UpdateMaalbeskrivelseRequestDtoWrapper
+            {
+                Maalbeskrivelse = "maal beskrivelse"
+            };
         }
 
         public PlanV2Facade.UpdatePlanbeskrivelseRequestDtoWrapper GetDefaultDataForUpdatePlanbeskrivelseInPlanV2Facade()
         {
-            throw new NotImplementedException();
+            return new PlanV2Facade.UpdatePlanbeskrivelseRequestDtoWrapper
+            {
+                PlanBeskrivelse = "plan beskrivelse"
+            };
         }
 
         public RehabiliteringsforloebV1Facade.CreateRehabiliteringsdokumentRequestDtoWrapper GetDefaultDataForCreateRehabiliteringsdokumentInRehabiliteringsforloebV1Facade()
         {
-            throw new NotImplementedException();
+            return new RehabiliteringsforloebV1Facade.CreateRehabiliteringsdokumentRequestDtoWrapper
+            {
+                Dokumentdata = new List<byte>().ToArray(),
+                DokumentExtensionType = DokumentTypeCodeList.Xml,
+                RehabiliteringsdokumentType = RehabiliteringsdokumentTypeCodeList.BilagTilForberendeDokument,
+                Titel = "titel"
+            };
         }
 
         public RehabiliteringsforloebV1Facade.UpdateRehabiliteringsdokumentRequestDtoWrapper GetDefaultDataForUpdateRehabiliteringsdokumentInRehabiliteringsforloebV1Facade()
         {
-            throw new NotImplementedException();
+            return new RehabiliteringsforloebV1Facade.UpdateRehabiliteringsdokumentRequestDtoWrapper
+            {
+                Dokumentdata = new List<byte>().ToArray(),
+                DokumentExtensionType = DokumentTypeCodeList.Xml,
+                RehabiliteringsdokumentType = RehabiliteringsdokumentTypeCodeList.BilagTilForberendeDokument,
+                Titel = "titel",
+                Berigtigelseskommentar = "berigtigelseskommentar"
+            };
         }
     }
 }

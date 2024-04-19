@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using Star.VisiteringOgStatus.ClientApi.Shared;
-using Star.VisiteringOgStatus.ClientApi.V1.PersonVisiteringService;
+using Star.VisiteringOgStatus.ClientApi.V1.UnemploymentEnrollment;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
@@ -14,60 +14,50 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public partial class PersonVisiteringServiceV1Facade : ServiceFacadeBase<PersonVisiteringServiceClient>
+    public partial class UnemploymentEnrollmentV1Facade : ServiceFacadeBase<UnemploymentEnrollmentClient>
     {
         private readonly IVisiteringOgStatusDefaultDataProvider _defaultDataProvider;
         private readonly IVisiteringOgStatusEndpointProvider _endpointProvider;
 
-        public PersonVisiteringServiceV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        public UnemploymentEnrollmentV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
         {
             _defaultDataProvider = serviceProvider.GetRequiredService<IVisiteringOgStatusDefaultDataProvider>();
             _endpointProvider = serviceProvider.GetRequiredService<IVisiteringOgStatusEndpointProvider>();
         }
 
-        public async Task<Guid> CreateKontaktgruppe(CreateKontaktgruppeRequestDto body)
+        public async Task<Guid> CreateUnemploymentEnrollment(CreateTilmeldingRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.CreateKontaktgruppeAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.CreateUnemploymentEnrollmentAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<Guid> CreateKontaktgruppe(Action<CreateKontaktgruppeRequestDtoWrapper>? action = null)
+        public async Task<Guid> CreateUnemploymentEnrollment(Action<CreateTilmeldingRequestDtoWrapper>? action = null)
         {
-            CreateKontaktgruppeRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateKontaktgruppeInPersonVisiteringServiceV1Facade();
+            CreateTilmeldingRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateUnemploymentEnrollmentInUnemploymentEnrollmentV1Facade();
             action?.Invoke(input);
-            CreateKontaktgruppeRequestDto body = input.Build();
+            CreateTilmeldingRequestDto body = input.Build();
 
-            return await CreateKontaktgruppe(body);
+            return await CreateUnemploymentEnrollment(body);
         }
 
-        public class CreateKontaktgruppeRequestDtoWrapper
+        public class CreateTilmeldingRequestDtoWrapper
         {
-             public ContactGroupTypeCodeList KontaktgruppeType { get; set; }
-             public DateTime Startdato { get; set; }
-             public DateTime? Slutdato { get; set; }
-             public DateTime KontaktgruppeHaendelsesdato { get; set; }
-             public IDictionary<string, Object> AdditionalProperties { get; set; }
+             public int ClientCategoryTypeIdentifier { get; set; }
+             public DateTime EnrollmentDate { get; set; }
+             public int Ledighedsgrad { get; set; }
+             public ICollection<Profession> StillingsBetegnelser { get; set; }
 
-             public CreateKontaktgruppeRequestDto Build()
+             public CreateTilmeldingRequestDto Build()
              {
-                 return new CreateKontaktgruppeRequestDto(KontaktgruppeHaendelsesdato, KontaktgruppeType, Slutdato, Startdato);
+                 return new CreateTilmeldingRequestDto(ClientCategoryTypeIdentifier, EnrollmentDate, Ledighedsgrad, StillingsBetegnelser);
              }
         }
 
-        public async Task<GetKontaktgrupperResponseDto> GetKontaktgrupper()
-        {
-            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetKontaktgrupperAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
-        }
-
-        protected override PersonVisiteringServiceClient GetServiceClient(HttpClient httpClient) => new PersonVisiteringServiceClient(httpClient);
+        protected override UnemploymentEnrollmentClient GetServiceClient(HttpClient httpClient) => new UnemploymentEnrollmentClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
 

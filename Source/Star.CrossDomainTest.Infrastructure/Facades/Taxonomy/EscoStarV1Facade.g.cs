@@ -121,12 +121,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy
             return await Execute(x => x.GetSpecialEscoStarHierarkiAsync(hierarkielementId, hierarkiType, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetSpecialEscoStarHierarkiResponseDto> GetSpecialEscoStarHierarki2(int hierarkiType)
+        public async Task<GetSpecialEscoStarHierarkiResponseDto> GetSpecialEscoStarHierarki(int hierarkiType)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetSpecialEscoStarHierarki2Async(hierarkiType, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetSpecialEscoStarHierarkiAsync(hierarkiType, activeOrganisation, requestUserMetadata));
         }
 
         public async Task UpdateAlias(UpdateAliasRequestDto body)

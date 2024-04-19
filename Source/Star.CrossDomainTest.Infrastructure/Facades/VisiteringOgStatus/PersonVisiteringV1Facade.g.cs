@@ -25,55 +25,55 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             _endpointProvider = serviceProvider.GetRequiredService<IVisiteringOgStatusEndpointProvider>();
         }
 
-        public async Task<Guid> CreateKontaktgruppe(CreateKontaktgruppeRequestDto body)
+        public async Task<Guid> CreateKontaktgruppe(Guid? kontaktgruppeId, CreateKontaktgruppeRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.CreateKontaktgruppeAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.CreateKontaktgruppeAsync(civilRegistrationIdentifier, kontaktgruppeId, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<Guid> CreateKontaktgruppe(Action<CreateKontaktgruppeRequestDtoWrapper>? action = null)
+        public async Task<Guid> CreateKontaktgruppe(Guid? kontaktgruppeId, Action<CreateKontaktgruppeRequestDtoWrapper>? action = null)
         {
             CreateKontaktgruppeRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateKontaktgruppeInPersonVisiteringV1Facade();
             action?.Invoke(input);
             CreateKontaktgruppeRequestDto body = input.Build();
 
-            return await CreateKontaktgruppe(body);
+            return await CreateKontaktgruppe(kontaktgruppeId, body);
         }
 
         public class CreateKontaktgruppeRequestDtoWrapper
         {
-             public ContactGroupTypeCodeList KontaktgruppeType { get; set; }
-             public DateTime? Haendelsestidspunkt { get; set; }
-             public DateTime Starttidspunkt { get; set; }
-             public DateTime? Sluttidspunkt { get; set; }
+             public ContactGroupTypeCodeList ContactGroupTypeIdentifier { get; set; }
+             public DateTime? ContactGroupEventTime { get; set; }
+             public DateTime ContactGroupStartTime { get; set; }
+             public DateTime? ContactGroupEndTime { get; set; }
 
              public CreateKontaktgruppeRequestDto Build()
              {
-                 return new CreateKontaktgruppeRequestDto(Haendelsestidspunkt, KontaktgruppeType, Sluttidspunkt, Starttidspunkt);
+                 return new CreateKontaktgruppeRequestDto(ContactGroupEventTime, ContactGroupTypeIdentifier, ContactGroupEndTime, ContactGroupStartTime);
              }
         }
 
-        public async Task<Guid> CreatePersonkategori(CreatePersonkategoriRequestDto body)
+        public async Task<Guid> CreatePersonkategori(Guid? personkategoriId, CreatePersonkategoriRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.CreatePersonkategoriAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.CreatePersonkategoriAsync(civilRegistrationIdentifier, personkategoriId, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<Guid> CreatePersonkategori(Action<CreatePersonkategoriRequestDtoWrapper>? action = null)
+        public async Task<Guid> CreatePersonkategori(Guid? personkategoriId, Action<CreatePersonkategoriRequestDtoWrapper>? action = null)
         {
             CreatePersonkategoriRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreatePersonkategoriInPersonVisiteringV1Facade();
             action?.Invoke(input);
             CreatePersonkategoriRequestDto body = input.Build();
 
-            return await CreatePersonkategori(body);
+            return await CreatePersonkategori(personkategoriId, body);
         }
 
         public class CreatePersonkategoriRequestDtoWrapper
@@ -85,6 +85,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
              {
                  return new CreatePersonkategoriRequestDto(Haendelsestidspunkt, KategoriType);
              }
+        }
+
+        public async Task<GetKontaktgrupperResponseDto> GetKontaktgruppe(Guid kontaktgruppeId)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetKontaktgruppeAsync(civilRegistrationIdentifier, kontaktgruppeId, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetKontaktgruppeHistorikResponseDto> GetKontaktgruppeHistorik()
@@ -103,6 +112,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetKontaktgrupperAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetPersonkategorierResponseDto> GetPersonkategori(Guid personkategoriId)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetPersonkategoriAsync(civilRegistrationIdentifier, personkategoriId, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetPersonkategorierResponseDto> GetPersonkategorier()
@@ -144,15 +162,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
         public class UpdateKontaktgruppeRequestDtoWrapper
         {
-             public ContactGroupTypeCodeList KontaktgruppeType { get; set; }
-             public DateTime? Haendelsestidspunkt { get; set; }
-             public DateTime Starttidspunkt { get; set; }
-             public DateTime? Sluttidspunkt { get; set; }
-             public string Berigtigelseskommentar { get; set; }
+             public DateTime? ContactGroupEndTime { get; set; }
+             public string CorrectionComment { get; set; }
 
              public UpdateKontaktgruppeRequestDto Build()
              {
-                 return new UpdateKontaktgruppeRequestDto(Berigtigelseskommentar, Haendelsestidspunkt, KontaktgruppeType, Sluttidspunkt, Starttidspunkt);
+                 return new UpdateKontaktgruppeRequestDto(CorrectionComment, ContactGroupEndTime);
              }
         }
 

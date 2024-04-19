@@ -60,4 +60,14 @@ public class TaxonomyDefaultDataProvider : ITaxonomyDefaultDataProvider
             )
         };
     }
+
+    public EscoStarV2Facade.CreateHierarchyElementRelationRequestDtoWrapper GetDefaultDataForCreateHierarchyRelationInEscoStarV2Facade()
+    {
+        throw new NotImplementedException();
+    }
+
+    public EscoStarV2Facade.UpdateHierarchyElementRelationRequestDtoWrapper GetDefaultDataForUpdateHierarchyRelationInEscoStarV2Facade()
+    {
+        throw new NotImplementedException();
+    }
 }

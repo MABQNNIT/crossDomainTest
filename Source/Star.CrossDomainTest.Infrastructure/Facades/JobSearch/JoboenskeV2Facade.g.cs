@@ -64,6 +64,25 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
              }
         }
 
+        public async Task DeleteJoboenske(Guid joboenskeIdentifier)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.DeleteJoboenskeAsync(civilRegistrationIdentifier, joboenskeIdentifier, activeOrganisation, requestUserMetadata, requestId));
+        }
+
+        public async Task<JoboenskerDto> GetJoboenske(Guid jobTargetIdentifier)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetJoboenskeAsync(civilRegistrationIdentifier, jobTargetIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
         public async Task<JoboenskehistorikResponseDto> Getjoboenskehistorik()
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -80,6 +99,37 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetJoboenskerAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task UpdateJoboenske(Guid joboenskeIdentifier, JoboenskeUpdateDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateJoboenskeAsync(civilRegistrationIdentifier, joboenskeIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateJoboenske(Guid joboenskeIdentifier, Action<JoboenskeUpdateDtoWrapper>? action = null)
+        {
+            JoboenskeUpdateDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateJoboenskeInJoboenskeV2Facade();
+            action?.Invoke(input);
+            JoboenskeUpdateDto body = input.Build();
+
+            await UpdateJoboenske(joboenskeIdentifier, body);
+        }
+
+        public class JoboenskeUpdateDtoWrapper
+        {
+             public Boolean HarUddannelse { get; set; }
+             public int? AarSidstBrugt { get; set; }
+             public int? MaanederMedErfaring { get; set; }
+
+             public JoboenskeUpdateDto Build()
+             {
+                 return new JoboenskeUpdateDto(HarUddannelse, MaanederMedErfaring, AarSidstBrugt);
+             }
         }
 
         protected override JoboenskeClient GetServiceClient(HttpClient httpClient) => new JoboenskeClient(httpClient);

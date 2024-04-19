@@ -12,6 +12,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
         {
             Aktivitet = new AktivitetFacades(testPerson, securityContext, serviceProvider);
             Asylovergivelse = new AsylovergivelseFacades(testPerson, securityContext, serviceProvider);
+            BorgerindsatsStatus = new BorgerindsatsStatusFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
             Integrationslov = new IntegrationslovFacades(testPerson, securityContext, serviceProvider);
             KravTilJobsoegning = new KravTilJobsoegningFacades(testPerson, securityContext, serviceProvider);
@@ -24,6 +25,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
 
         public AktivitetFacades Aktivitet { get; }
         public AsylovergivelseFacades Asylovergivelse { get; }
+        public BorgerindsatsStatusFacades BorgerindsatsStatus { get; }
         public CodeListsFacades CodeLists { get; }
         public IntegrationslovFacades Integrationslov { get; }
         public KravTilJobsoegningFacades KravTilJobsoegning { get; }

@@ -153,21 +153,30 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
              }
         }
 
-        public async Task<GetFagprofessionelKontaktForBorgerResponseDto> GetFagprofessionelKontaktForBorger()
-        {
-            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetFagprofessionelKontaktForBorgerAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
-        }
-
         public async Task<GetFagprofessionelKontaktForAnsvarligMyndighedResponseDto> GetFagprofessionelKontaktForOrganisation(OrganisationTypeCodeList organisationType, string organisationCode)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetFagprofessionelKontaktForOrganisationAsync(organisationType, organisationCode, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetFagprofessionelKontaktForBorgerResponseDto> GetProfessionalContactForCitizen(Guid fagprofessionelKontaktRelationId)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetProfessionalContactForCitizenAsync(fagprofessionelKontaktRelationId, civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetFagprofessionelKontaktForBorgerResponseDto> GetProfessionalContactsForCitizen()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetProfessionalContactsForCitizenAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task UpdateFagprofessionelKontakt(UpdateFagprofessionelKontaktRequestDto body)

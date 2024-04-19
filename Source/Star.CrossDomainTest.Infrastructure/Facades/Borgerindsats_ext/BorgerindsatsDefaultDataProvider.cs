@@ -62,9 +62,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
                 null,
                 null,
                 null,
-                null,
-                null,
-                null,
                 virksomhedsrettetAktivitetDto);
 
             wrapper.Aktivitet = aktivitetDto;

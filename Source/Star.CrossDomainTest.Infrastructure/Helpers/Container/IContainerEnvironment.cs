@@ -30,7 +30,7 @@ public interface IContainerEnvironment
     EventBrokerEnvironment EventBroker { get; }
     DatabaseContext? ProfileDataDb { get; }
     DatabaseContext? BrokerServicesDb { get; }
-    AuthAccessEnvironment AuthAccess { get; }
+    AuthAccessEngineEnvironment AuthAccessEngine { get; }
     IdentityServerEnvironment IdentityServer { get; }
     //StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; }
     StarLoginUiEnvironment StarLoginUi { get; }

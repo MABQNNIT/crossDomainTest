@@ -149,7 +149,7 @@ public class TaxonomyTest
             .AsStar(StarApplication.Taxonomy)
             .Call(x => x.EscoStar.V2.GetOccupations());
 
-        var authAccessLogs = (await executor.Environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information, LogLevel.Information)).ToList();
+        var authAccessLogs = (await executor.Environment.AuthAccessEngine.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information, LogLevel.Information)).ToList();
         authAccessLogs.Should().NotBeNull();
 
         var requestLog = authAccessLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
@@ -278,7 +278,7 @@ public class TaxonomyTest
         var identityServiceLogs = await GetLogs(executor.Environment.IdentityServer.WebApi!, latestCorrelationId);
 
         // AuthAccessEngine
-        var authAccessLogs = await GetLogs(executor.Environment.AuthAccess.WebApi!, latestCorrelationId);
+        var authAccessLogs = await GetLogs(executor.Environment.AuthAccessEngine.WebApi!, latestCorrelationId);
 
         var allCorrelatedLogs = new List<EcsLogEntry>();
         allCorrelatedLogs.AddRange(apiGatewayLogs);
@@ -338,7 +338,7 @@ public class TaxonomyTest
             await WriteLog(executor, executor.Environment.ApiGateway);
             await WriteLog(executor, executor.Environment.Taxonomy);
             await WriteLog(executor, executor.Environment.IdentityServer);
-            await WriteLog(executor, executor.Environment.AuthAccess);
+            await WriteLog(executor, executor.Environment.AuthAccessEngine);
 
             // ApiGateway
             var apiGatewayLogs = (await executor.Environment.ApiGateway.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>())
@@ -363,7 +363,7 @@ public class TaxonomyTest
             identityServiceLogs.Should().NotBeNullOrEmpty();
 
             // AuthAccessEngine
-            var authAccessLogs = (await executor.Environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
+            var authAccessLogs = (await executor.Environment.AuthAccessEngine.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
                 .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
                 .ToList();
 
@@ -462,10 +462,10 @@ public class TaxonomyTest
     {
         subjectSerialNumber ??= TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
 
-        ArgumentNullException.ThrowIfNull(environment.AuthAccess.Database);
+        ArgumentNullException.ThrowIfNull(environment.AuthAccessEngine.Database);
 
 
-        var connectionString = environment.AuthAccess.Database.GetConnectionString(true);
+        var connectionString = environment.AuthAccessEngine.Database.GetConnectionString(true);
 
         await using var conn = new SqlConnection(connectionString);
         await using var cmd = conn.CreateCommand();

@@ -129,6 +129,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         WithAuthAccessDb();
         WithAuthAccessWebApi();
+        WithEventReceiver(StarApplication.EksternKommunikation, WithAuthAccessEngineEventReceiver);
         return this;
     }
 
@@ -2008,7 +2009,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("IssuerUri", _containerEnvironment.IdentityServer.ToDockerExternalHttpsEndpoint(port))
             .WithEnvironment("UserAccessRestService__BaseUrl",
-                _containerEnvironment.AuthAccess.ToDockerHttpsWebServiceUserEndpoint(
+                _containerEnvironment.AuthAccessEngine.ToDockerHttpsWebServiceUserEndpoint(
                     GetName("authaccessengine")))
             .WithEnvironment("UserAccessRestService__GetAccessScopesPath", "/accessscopes/{subjectSerialNumber}/{organisationCode}/{organisationType}/{domainName}")
             .WithEnvironment("StarLoginBaseUrl", _containerEnvironment.StarLoginUi.ToDockerExternalHttpsEndpoint(starLoginPort)) // updated variable name to "StarLoginSettings__BaseUrl" in 2024.2
@@ -2178,7 +2179,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         var databaseFiles =
             new DatabaseFiles(
-                $"starplatform.azurecr.io/medlemskabstilknytning-db-thin:{_containerEnvironment.AuthAccess.ImageVersion}",
+                $"starplatform.azurecr.io/medlemskabstilknytning-db-thin:{_containerEnvironment.AuthAccessEngine.ImageVersion}",
                 databaseName, "MedlemskabsTilknytningDb.mdf", "MedlemskabsTilknytningDb_log.ldf", credentialSet);
 
         _dataFilesList.Add(databaseFiles);
@@ -2218,7 +2219,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var container = new WebApiBuilderSit(port)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.Medlemskabstilknytning.Database)
-            .WithImage($"starplatform.azurecr.io/medlemskabstilknytning:{_containerEnvironment.AuthAccess.ImageVersion}")
+            .WithImage($"starplatform.azurecr.io/medlemskabstilknytning:{_containerEnvironment.AuthAccessEngine.ImageVersion}")
             .WithName(GetName("medlemskabstilknytning"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -2241,7 +2242,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .Build();
 
         _containers.Add(container);
-        _containerEnvironment.AuthAccess = _containerEnvironment.AuthAccess with
+        _containerEnvironment.AuthAccessEngine = _containerEnvironment.AuthAccessEngine with
         {
             WebApi = container
         };
@@ -2256,19 +2257,45 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
         const string databaseName = "AuthAccessEngineDb";
-        _containerEnvironment.AuthAccess = _containerEnvironment.AuthAccess with
+        _containerEnvironment.AuthAccessEngine = _containerEnvironment.AuthAccessEngine with
         {
             Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
 
         var databaseFiles =
             new DatabaseFiles(
-                $"starplatform.azurecr.io/authaccess-db-thin:{_containerEnvironment.AuthAccess.ImageVersion}",
+                $"starplatform.azurecr.io/authaccess-db-thin:{_containerEnvironment.AuthAccessEngine.ImageVersion}",
                 databaseName, "AuthAccessEngineDb.mdf", "AuthAccessEngineDb_log.ldf", credentialSet);
 
         _dataFilesList.Add(databaseFiles);
         return this;
     }
+
+    private IContainerEnvironmentBuilder WithAuthAccessEngineEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
+    {
+        var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
+        {
+            {
+                StarApplication.EksternKommunikation,
+                cont => _containerEnvironment.AuthAccessEngine = _containerEnvironment.AuthAccessEngine with
+                {
+                    EksternKommEventReceiver = cont
+                }
+            }
+        };
+
+        var args = Concat(publisherApplication, publisherApplications).Where(map.ContainsKey).Select(x =>
+            new EventReceiverArgs(
+                x.GetValueForDockerImage(),
+                $"starplatform.azurecr.io/authaccessengine-eksternkomm-eventreceiver:{_containerEnvironment.AuthAccessEngine.ImageVersion}",
+                "authaccessengine",
+                "ConnectionStrings__UserConnectionString",
+                _containerEnvironment.AuthAccessEngine.Database,
+                map[x]
+            ));
+        return WithEventReceiver(args);
+    }
+
 
     private IContainerEnvironmentBuilder WithAuthAccessWebApi()
     {
@@ -2280,13 +2307,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var container = new WebApiBuilderSit(port)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
-            .DependsOnExpression(() => _containerEnvironment.AuthAccess.Database)
-            .WithImage($"starplatform.azurecr.io/authaccessengine:{_containerEnvironment.AuthAccess.ImageVersion}")
+            .DependsOnExpression(() => _containerEnvironment.AuthAccessEngine.Database)
+            .WithImage($"starplatform.azurecr.io/authaccessengine:{_containerEnvironment.AuthAccessEngine.ImageVersion}")
             .WithName(GetName("authaccessengine"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("ConnectionStrings__UserConnectionString",
-                _containerEnvironment.AuthAccess.Database!.GetConnectionString(IsLocalHost))
+                _containerEnvironment.AuthAccessEngine.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
             .WithEnvironment("IdentityServer__Audience", "authaccessengine")
             .WithEnvironment("IdentityServer__Authority", authorityUrl)
@@ -2304,7 +2331,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .Build();
 
         _containers.Add(container);
-        _containerEnvironment.AuthAccess = _containerEnvironment.AuthAccess with
+        _containerEnvironment.AuthAccessEngine = _containerEnvironment.AuthAccessEngine with
         {
             WebApi = container
         };

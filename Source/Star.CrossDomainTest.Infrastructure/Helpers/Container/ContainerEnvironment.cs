@@ -37,7 +37,7 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     //public StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public StarLoginUiEnvironment StarLoginUi { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public DatabaseServer DatabaseServer { get; internal set; }
-    public AuthAccessEnvironment AuthAccess { get; internal set; } = new(ImageVersionAzureDevops, null, null);
+    public AuthAccessEngineEnvironment AuthAccessEngine { get; internal set; } = new(ImageVersionAzureDevops, null, null, null);
     public MedlemskabstilknytningEnvironment Medlemskabstilknytning { get; internal set; } = new(ImageVersionAzureDevops, null, null, null);
     public RedisEnvironment Redis { get; internal set; } = new(ImageVersionAzureDevops, null);
     public ApiGatewayEnvironment ApiGateway { get; internal set; } = new(ImageVersionAzureDevops, null);

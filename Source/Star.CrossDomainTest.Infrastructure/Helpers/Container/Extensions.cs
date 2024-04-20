@@ -1,6 +1,7 @@
 ﻿using Star.Foundation.EventBroker.Shared.Configuration;
 using System.Linq.Expressions;
 using System.Runtime.CompilerServices;
+using Star.Foundation.Framework.Configuration;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
@@ -28,12 +29,12 @@ public static class Extensions
     {
         string val = isSit.ToString().ToLower();
         return container
-            .WithEnvironment("FeatureManagement__EnableJwtSecurity", val)
-            .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", val)
-            .WithEnvironment("FeatureManagement__EnableMedlemskabstilknytningsService", val)
-            .WithEnvironment("FeatureManagement__EnableJwtTokenValidation", val)
-            .WithEnvironment("FeatureManagement__EnableKestrel", val)
-            .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true");
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableJwtSecurity}", val)
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableUnsecureHttpTraffic}", val)
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableMedlemskabstilknytningsService}", val)
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableJwtTokenValidation}", val)
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableKestrel}", val)
+            .WithEnvironment($"FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true");
     }
 
     public static string GetValueForDockerImage(this StarApplication application)

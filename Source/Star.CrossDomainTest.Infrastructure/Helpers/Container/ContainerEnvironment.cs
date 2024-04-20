@@ -62,17 +62,26 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
         yield return Medlemskabstilknytning;
     }
 
-    public IReadOnlyCollection<IContainer> Containers { get; internal set; }
-
+    public IReadOnlyCollection<IContainer>? Containers { get; internal set; }
     private readonly string _environmentCode = GenerateRandomSeed();
     public static string GenerateRandomSeed() => Guid.NewGuid().ToString("D")[..4];
     public string GetEnvironmentCode() => _environmentCode;
 
+    public IAsyncDisposable? Disposable { get; set; }
+
     public async ValueTask DisposeAsync()
     {
-        foreach (var container in Containers)
+        if (Containers is not null)
         {
-            await container.DisposeAsync();
+            foreach (var container in Containers)
+            {
+                await container.DisposeAsync();
+            }
+        }
+
+        if (Disposable != null)
+        {
+            await Disposable.DisposeAsync();
         }
     }
 }

@@ -9,6 +9,7 @@
             yield return EventReceiverEksterneData;
             yield return EventReceiverKontaktforloeb;
         }
+
         public IWebApi GetWebApi() => this;
     }
 }

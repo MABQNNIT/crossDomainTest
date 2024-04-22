@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using Star.VirksomhedsIndsats.ClientApi.Shared;
-using Star.VirksomhedsIndsats.ClientApi.V1.Virksomhed;
+using Star.VirksomhedsIndsats.ClientApi.V2.Company;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
@@ -14,104 +14,112 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public partial class VirksomhedV1Facade : ServiceFacadeBase<VirksomhedClient>
+    public partial class CompanyV2Facade : ServiceFacadeBase<CompanyClient>
     {
         private readonly IVirksomhedsIndsatsDefaultDataProvider _defaultDataProvider;
         private readonly IVirksomhedsIndsatsEndpointProvider _endpointProvider;
 
-        public VirksomhedV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        public CompanyV2Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
         {
             _defaultDataProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsDefaultDataProvider>();
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task DeleteLaas(string cvrNummer, string aarsag)
+        public async Task DeleteLock(string cvrNumber, string reason)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.DeleteLaasAsync(cvrNummer, aarsag, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.DeleteLockAsync(cvrNumber, reason, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task DeleteLogo(string cvrNummer)
+        public async Task DeleteLogo(string cvrNumber)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.DeleteLogoAsync(cvrNummer, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.DeleteLogoAsync(cvrNumber, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task<GetLaasehistorikResponseDto> GetLaasehistorik(string cvrNummer)
+        public async Task<GetCompanyResponseDto> GetCompany(string cvrNumber)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetLaasehistorikAsync(cvrNummer, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetCompanyAsync(cvrNumber, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetLogoResponseDto> GetLogo(string cvrNummer)
+        public async Task<GetLockHistoryResponseDto> GetLockHistory(string cvrNumber)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetLogoAsync(cvrNummer, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetLockHistoryAsync(cvrNumber, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetVirksomhedResponseDto> GetVirksomhed(string cvrNummer)
+        public async Task<GetLogoResponseDto> GetLogo(string cvrNumber)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetVirksomhedAsync(cvrNummer, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetLogoAsync(cvrNumber, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task SetLaas(string cvrNummer, SetLaasRequestDto body)
+        public async Task<SearchCompaniesResponseDto> SearchCompanies(string name, string cvrNumber, IEnumerable<VirksomhedslaasTypeCodeList> includeLocks, Boolean? includeClosed, int? pageSize, int? pageNumber)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.SearchCompaniesAsync(name, cvrNumber, includeLocks, includeClosed, pageSize, pageNumber, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task SetLock(string cvrNumber, SetLockRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.SetLaasAsync(cvrNummer, activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.SetLockAsync(cvrNumber, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task SetLaas(string cvrNummer, Action<SetLaasRequestDtoWrapper>? action = null)
+        public async Task SetLock(string cvrNumber, Action<SetLockRequestDtoWrapper>? action = null)
         {
-            SetLaasRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForSetLaasInVirksomhedV1Facade();
+            SetLockRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForSetLockInCompanyV2Facade();
             action?.Invoke(input);
-            SetLaasRequestDto body = input.Build();
+            SetLockRequestDto body = input.Build();
 
-            await SetLaas(cvrNummer, body);
+            await SetLock(cvrNumber, body);
         }
 
-        public class SetLaasRequestDtoWrapper
+        public class SetLockRequestDtoWrapper
         {
-             public VirksomhedslaasTypeCodeList Laas { get; set; }
-             public string Aarsag { get; set; }
+             public VirksomhedslaasTypeCodeList Lock { get; set; }
+             public string Reason { get; set; }
 
-             public SetLaasRequestDto Build()
+             public SetLockRequestDto Build()
              {
-                 return new SetLaasRequestDto(Laas, Aarsag);
+                 return new SetLockRequestDto(Lock, Reason);
              }
         }
 
-        public async Task SetLogo(string cvrNummer, SetLogoRequestDto body)
+        public async Task SetLogo(string cvrNumber, SetLogoRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.SetLogoAsync(cvrNummer, activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.SetLogoAsync(cvrNumber, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task SetLogo(string cvrNummer, Action<SetLogoRequestDtoWrapper>? action = null)
+        public async Task SetLogo(string cvrNumber, Action<SetLogoRequestDtoWrapper>? action = null)
         {
-            SetLogoRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForSetLogoInVirksomhedV1Facade();
+            SetLogoRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForSetLogoInCompanyV2Facade();
             action?.Invoke(input);
             SetLogoRequestDto body = input.Build();
 
-            await SetLogo(cvrNummer, body);
+            await SetLogo(cvrNumber, body);
         }
 
         public class SetLogoRequestDtoWrapper
@@ -124,15 +132,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
              }
         }
 
-        public async Task<SoegVirksomhederResponseDto> SoegVirksomheder(string name, IEnumerable<VirksomhedslaasTypeCodeList> laase, Boolean? inkluderLukkede)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.SoegVirksomhederAsync(name, laase, inkluderLukkede, activeOrganisation, requestUserMetadata));
-        }
-
-        protected override VirksomhedClient GetServiceClient(HttpClient httpClient) => new VirksomhedClient(httpClient);
+        protected override CompanyClient GetServiceClient(HttpClient httpClient) => new CompanyClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
 

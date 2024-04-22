@@ -13,7 +13,7 @@ using OrganisationTypeCodeList = Star.Foundation.Framework.CodeListEnums.Organis
 
 namespace Star.CrossDomainTest.Tests;
 
-public partial class TaxonomyTest
+public class TaxonomyTest
 {
     [Test]
     [JiraIssue("TODO")]
@@ -40,33 +40,32 @@ public partial class TaxonomyTest
     public async Task Taxonomy_OccupationsAsJobcenter_ShouldAllowReadNotWrite()
     {
         // Arrange
-        const string
-            subjectSerialNumber =
-                "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
+        const string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
 
         var environmentBuilder = CreateTaxonomyEnvironment();
 
         var testPerson = TestPersonBuilder.Create()
+            .WithCpr("1802970391")
             .InAuthAccessEngine(x => x.CreateSystem2SystemIdentity(subjectSerialNumber)
-                .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR,
-                    Convert.ToString((int)StarApplication.Taxonomy))
+                .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Taxonomy))
                 .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte()));
 
-        await using var executor = await TestExecutor.Create(testPerson, environmentBuilder);
-        // Act
-        await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V1.CreateOccupation());
+        await using (var executor = await TestExecutor.Create(testPerson, environmentBuilder))
+        {
+            // Act
+            await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V1.CreateOccupation());
 
-        var gentofte = AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte();
+            var gentofte = AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte();
 
-        var exception = Assert.ThrowsAsync<ServiceCallFailedException>(async () =>
-            await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V1.CreateOccupation()));
-        Assert.NotNull(exception);
-        Assert.AreEqual(4575, exception?.ErrorCode);
+            var exception = Assert.ThrowsAsync<ServiceCallFailedException>(async () => await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V1.CreateOccupation()));
+            Assert.NotNull(exception);
+            Assert.AreEqual(4575, exception?.ErrorCode);
 
-        var request = await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V2.GetOccupations());
+            var request = await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V2.GetOccupations());
 
-        // Assert
-        Assert.Greater(request.ReturnValue.Occupations.Count, 0);
+            // Assert
+            Assert.Greater(request.ReturnValue.Occupations.Count, 0);
+        }
     }
 
     [Test]
@@ -74,9 +73,7 @@ public partial class TaxonomyTest
     public async Task Taxonomy_OccupationsAsUnknownOrganisation_ShouldNotAllowAccess()
     {
         // Arrange
-        const string
-            subjectSerialNumber =
-                "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
+        const string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
 
         var environmentBuilder = CreateTaxonomyEnvironment();
 
@@ -158,7 +155,7 @@ public partial class TaxonomyTest
             .AsStar(StarApplication.Taxonomy)
             .Call(x => x.EscoStar.V2.GetOccupations());
 
-        var authAccessLogs = (await executor.Environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information, LogLevel.Information)).ToList();
+        var authAccessLogs = (await executor.Environment.AuthAccessEngine.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information, LogLevel.Information)).ToList();
         authAccessLogs.Should().NotBeNull();
 
         var requestLog = authAccessLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
@@ -290,7 +287,7 @@ public partial class TaxonomyTest
         var identityServiceLogs = await GetLogs(executor.Environment.IdentityServer.WebApi!, latestCorrelationId);
 
         // AuthAccessEngine
-        var authAccessLogs = await GetLogs(executor.Environment.AuthAccess.WebApi!, latestCorrelationId);
+        var authAccessLogs = await GetLogs(executor.Environment.AuthAccessEngine.WebApi!, latestCorrelationId);
 
         var allCorrelatedLogs = new List<EcsLogEntry>();
         allCorrelatedLogs.AddRange(apiGatewayLogs);
@@ -351,7 +348,7 @@ public partial class TaxonomyTest
             await WriteLog(executor, executor.Environment.ApiGateway);
             await WriteLog(executor, executor.Environment.Taxonomy);
             await WriteLog(executor, executor.Environment.IdentityServer);
-            await WriteLog(executor, executor.Environment.AuthAccess);
+            await WriteLog(executor, executor.Environment.AuthAccessEngine);
 
             // ApiGateway
             var apiGatewayLogs = (await executor.Environment.ApiGateway.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>())
@@ -376,7 +373,7 @@ public partial class TaxonomyTest
             identityServiceLogs.Should().NotBeNullOrEmpty();
 
             // AuthAccessEngine
-            var authAccessLogs = (await executor.Environment.AuthAccess.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
+            var authAccessLogs = (await executor.Environment.AuthAccessEngine.WebApi!.LogFileReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
                 .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
                 .ToList();
 
@@ -477,10 +474,10 @@ public partial class TaxonomyTest
     {
         subjectSerialNumber ??= TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
 
-        ArgumentNullException.ThrowIfNull(environment.AuthAccess.Database);
+        ArgumentNullException.ThrowIfNull(environment.AuthAccessEngine.Database);
 
 
-        var connectionString = environment.AuthAccess.Database.GetConnectionString(true);
+        var connectionString = environment.AuthAccessEngine.Database.GetConnectionString(true);
 
         await using var conn = new SqlConnection(connectionString);
         await using var cmd = conn.CreateCommand();

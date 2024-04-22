@@ -77,6 +77,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             return await Execute(x => x.GetHelbredsbegraensningAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task<GetHelbredsbegraensningResponseDto> GetHelbredsbegraensning(Guid helbredsbegraensningId)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetHelbredsbegraensningAsync(civilRegistrationIdentifier, helbredsbegraensningId, activeOrganisation, requestUserMetadata));
+        }
+
         public async Task<GetHelbredsbegraensningHistorikResponseDto> GetHistoriskeHelbredsbegraensninger()
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;

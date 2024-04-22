@@ -2,17 +2,17 @@
 {
     internal class VirksomhedsIndsatsDefaultDataProvider : IVirksomhedsIndsatsDefaultDataProvider
     {
+        public JobAdApprovalV2Facade.ApproveJobAdRequestDtoWrapper GetDefaultDataForApproveJobAdInJobAdApprovalV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public JobAdApprovalV1Facade.CloseJobPostingRequestDtoWrapper GetDefaultDataForCloseJobPostingInJobAdApprovalV1Facade()
         {
             throw new NotImplementedException();
         }
 
-        public JobannonceBatchV1Facade.CreateAktivtBatchjobRequestDtoWrapper GetDefaultDataForCreateAktivtBatchjobInJobannonceBatchV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public JobannonceV2Facade.CreateBilletRequestDtoWrapper GetDefaultDataForCreateBilletInJobannonceV2Facade()
+        public JobAdBatchV2Facade.CreateActiveBatchJobRequestDtoWrapper GetDefaultDataForCreateActiveBatchJobInJobAdBatchV2Facade()
         {
             throw new NotImplementedException();
         }
@@ -22,12 +22,22 @@
             throw new NotImplementedException();
         }
 
-        public EmailskabelonV1Facade.CreateEmailskabelonRequestDtoWrapper GetDefaultDataForCreateEmailskabelonInEmailskabelonV1Facade()
+        public ContactPersonV1Facade.CreateContactPersonRequestDtoWrapper GetDefaultDataForCreateContactPersonInContactPersonV1Facade()
         {
             throw new NotImplementedException();
         }
 
-        public ForbudtOrdV1Facade.CreateForbudtOrdRequestDtoWrapper GetDefaultDataForCreateForbudtOrdInForbudtOrdV1Facade()
+        public EmailTemplateV1Facade.CreateEmailTemplateRequestDtoWrapper GetDefaultDataForCreateEmailTemplateInEmailTemplateV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public ForbiddenWordV1Facade.CreateForbiddenWordRequestDtoWrapper GetDefaultDataForCreateForbiddenWordInForbiddenWordV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public JobAdV2Facade.CreateJobAdRequestDtoWrapper GetDefaultDataForCreateJobAdInJobAdV2Facade()
         {
             throw new NotImplementedException();
         }
@@ -37,32 +47,12 @@
             throw new NotImplementedException();
         }
 
-        public JobannonceV2Facade.CreateJobannonceRequestDtoWrapper GetDefaultDataForCreateJobannonceInJobannonceV2Facade()
+        public JobOrderV2Facade.CreateJobOrderRequestDtoWrapper GetDefaultDataForCreateJobOrderInJobOrderV2Facade()
         {
             throw new NotImplementedException();
         }
 
-        public JobordreV1Facade.CreateJobordreFormidlingRequestDtoWrapper GetDefaultDataForCreateJobordreFormidlingInJobordreV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public JobordreV2Facade.CreateJobordreFormidlingRequestDtoWrapper GetDefaultDataForCreateJobordreFormidlingInJobordreV2Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public JobordreV1Facade.CreateJobordreRequestDtoWrapper GetDefaultDataForCreateJobordreInJobordreV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public JobordreV2Facade.CreateJobordreRequestDtoWrapper GetDefaultDataForCreateJobordreInJobordreV2Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public KontaktpersonV1Facade.CreateKontaktpersonRequestDtoWrapper GetDefaultDataForCreateKontaktpersonInKontaktpersonV1Facade()
+        public JobOrderV2Facade.CreateJobOrderMediationRequestDtoWrapper GetDefaultDataForCreateJobOrderMediationInJobOrderV2Facade()
         {
             throw new NotImplementedException();
         }
@@ -72,7 +62,7 @@
             throw new NotImplementedException();
         }
 
-        public JobannoncegodkendelseV1Facade.FrigoerLaasteJobannoncerRequestDtoWrapper GetDefaultDataForFrigoerLaasteJobannoncerInJobannoncegodkendelseV1Facade()
+        public JobAdV2Facade.CreateTicketRequestDtoWrapper GetDefaultDataForCreateTicketInJobAdV2Facade()
         {
             throw new NotImplementedException();
         }
@@ -82,27 +72,22 @@
             throw new NotImplementedException();
         }
 
-        public JobannoncegodkendelseV1Facade.GetAkkumuleretStatistikRequestDtoWrapper GetDefaultDataForGetAkkumuleretStatistikInJobannoncegodkendelseV1Facade()
+        public JobAdApprovalV2Facade.GetAccumulatedStatisticsRequestDtoWrapper GetDefaultDataForGetAccumulatedStatisticsInJobAdApprovalV2Facade()
         {
             throw new NotImplementedException();
         }
 
-        public JobannoncegodkendelseV1Facade.GetJobannoncegodkendelseRequestDtoWrapper GetDefaultDataForGetJobannonceGodkendelseInJobannoncegodkendelseV1Facade()
+        public JobAdApprovalV2Facade.GetCaseworkerStatisticsRequestDtoWrapper GetDefaultDataForGetCaseworkerStatisticsInJobAdApprovalV2Facade()
         {
             throw new NotImplementedException();
         }
 
-        public JobannoncegodkendelseV1Facade.GetNaesteJobannoncegodkendelseRequestDtoWrapper GetDefaultDataForGetNaesteJobannonceGodkendelseInJobannoncegodkendelseV1Facade()
+        public JobAdApprovalV2Facade.GetJobAdApprovalRequestDtoWrapper GetDefaultDataForGetJobAdApprovalInJobAdApprovalV2Facade()
         {
             throw new NotImplementedException();
         }
 
-        public JobannoncegodkendelseV1Facade.GetSagsbehandlerStatistikRequestDtoWrapper GetDefaultDataForGetSagsbehandlerStatistikInJobannoncegodkendelseV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public JobannoncegodkendelseV1Facade.GodkendJobannonceRequestDtoWrapper GetDefaultDataForGodkendJobannonceInJobannoncegodkendelseV1Facade()
+        public JobAdApprovalV2Facade.GetNextJobAdApprovalRequestDtoWrapper GetDefaultDataForGetNextJobAdApprovalInJobAdApprovalV2Facade()
         {
             throw new NotImplementedException();
         }
@@ -112,7 +97,7 @@
             throw new NotImplementedException();
         }
 
-        public JobannoncegodkendelseV1Facade.ParkerJobannonceRequestDtoWrapper GetDefaultDataForParkerJobannonceInJobannoncegodkendelseV1Facade()
+        public JobAdApprovalV2Facade.ParkJobAdRequestDtoWrapper GetDefaultDataForParkJobAdInJobAdApprovalV2Facade()
         {
             throw new NotImplementedException();
         }
@@ -122,12 +107,17 @@
             throw new NotImplementedException();
         }
 
-        public JobannoncegodkendelseV1Facade.ProcesserJobannonceRequestDtoWrapper GetDefaultDataForProcesserJobannonceInJobannoncegodkendelseV1Facade()
+        public JobAdApprovalV2Facade.ProcessJobAdRequestDtoWrapper GetDefaultDataForProcessJobAdInJobAdApprovalV2Facade()
         {
             throw new NotImplementedException();
         }
 
         public JobAdBatchV1Facade.RegisterActiveBatchJobRequestDtoWrapper GetDefaultDataForRegisterActiveBatchJobInJobAdBatchV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public JobAdApprovalV2Facade.ReleaseJobAdsRequestDtoWrapper GetDefaultDataForReleaseJobAdsInJobAdApprovalV2Facade()
         {
             throw new NotImplementedException();
         }
@@ -147,7 +137,7 @@
             throw new NotImplementedException();
         }
 
-        public VirksomhedV1Facade.SetLaasRequestDtoWrapper GetDefaultDataForSetLaasInVirksomhedV1Facade()
+        public CompanyV2Facade.SetLockRequestDtoWrapper GetDefaultDataForSetLockInCompanyV2Facade()
         {
             throw new NotImplementedException();
         }
@@ -162,12 +152,12 @@
             throw new NotImplementedException();
         }
 
-        public ProduktionsenhedV1Facade.SetLogoRequestDtoWrapper GetDefaultDataForSetLogoInProduktionsenhedV1Facade()
+        public CompanyV2Facade.SetLogoRequestDtoWrapper GetDefaultDataForSetLogoInCompanyV2Facade()
         {
             throw new NotImplementedException();
         }
 
-        public VirksomhedV1Facade.SetLogoRequestDtoWrapper GetDefaultDataForSetLogoInVirksomhedV1Facade()
+        public ProductionUnitV1Facade.SetLogoRequestDtoWrapper GetDefaultDataForSetLogoInProductionUnitV1Facade()
         {
             throw new NotImplementedException();
         }
@@ -197,12 +187,17 @@
             throw new NotImplementedException();
         }
 
-        public EmailskabelonV1Facade.UpdateEmailskabelonRequestDtoWrapper GetDefaultDataForUpdateEmailskabelonInEmailskabelonV1Facade()
+        public ContactPersonV1Facade.UpdateContactPersonRequestDtoWrapper GetDefaultDataForUpdateContactPersonInContactPersonV1Facade()
         {
             throw new NotImplementedException();
         }
 
-        public ForbudtOrdV1Facade.UpdateForbudtOrdRequestDtoWrapper GetDefaultDataForUpdateForbudtOrdInForbudtOrdV1Facade()
+        public EmailTemplateV1Facade.UpdateEmailTemplateRequestDtoWrapper GetDefaultDataForUpdateEmailTemplateInEmailTemplateV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public ForbiddenWordV1Facade.UpdateForbiddenWordRequestDtoWrapper GetDefaultDataForUpdateForbiddenWordInForbiddenWordV1Facade()
         {
             throw new NotImplementedException();
         }
@@ -217,52 +212,32 @@
             throw new NotImplementedException();
         }
 
+        public JobAdV2Facade.UpdateJobAdRequestDtoWrapper GetDefaultDataForUpdateJobAdInJobAdV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public JobannonceV1Facade.UpdateJobannonceRequestDtoWrapper GetDefaultDataForUpdateJobannonceInJobannonceV1Facade()
         {
             throw new NotImplementedException();
         }
 
-        public JobannonceV2Facade.UpdateJobannonceRequestDtoWrapper GetDefaultDataForUpdateJobannonceInJobannonceV2Facade()
+        public JobOrderV2Facade.UpdateJobOrderRequestDtoWrapper GetDefaultDataForUpdateJobOrderInJobOrderV2Facade()
         {
             throw new NotImplementedException();
         }
 
-        public JobordreV2Facade.UpdateJobordreAnsvarRequestDtoWrapper GetDefaultDataForUpdateJobordreAnsvarInJobordreV2Facade()
+        public JobOrderV2Facade.UpdateJobOrderMediationRequestDtoWrapper GetDefaultDataForUpdateJobOrderMediationInJobOrderV2Facade()
         {
             throw new NotImplementedException();
         }
 
-        public JobordreV1Facade.UpdateJobordreFormidlingRequestDtoWrapper GetDefaultDataForUpdateJobordreFormidlingInJobordreV1Facade()
+        public JobOrderV2Facade.UpdateJobOrderResponsibilityRequestDtoWrapper GetDefaultDataForUpdateJobOrderResponsibilityInJobOrderV2Facade()
         {
             throw new NotImplementedException();
         }
 
-        public JobordreV2Facade.UpdateJobordreFormidlingRequestDtoWrapper GetDefaultDataForUpdateJobordreFormidlingInJobordreV2Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public JobordreV1Facade.UpdateJobordreRequestDtoWrapper GetDefaultDataForUpdateJobordreInJobordreV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public JobordreV2Facade.UpdateJobordreRequestDtoWrapper GetDefaultDataForUpdateJobordreInJobordreV2Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public JobordreV1Facade.UpdateJobordreStatusRequestDtoWrapper GetDefaultDataForUpdateJobordreStatusInJobordreV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public JobordreV2Facade.UpdateJobordreStatusRequestDtoWrapper GetDefaultDataForUpdateJobordreStatusInJobordreV2Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public KontaktpersonV1Facade.UpdateKontaktpersonRequestDtoWrapper GetDefaultDataForUpdateKontaktpersonInKontaktpersonV1Facade()
+        public JobOrderV2Facade.UpdateJobOrderStatusRequestDtoWrapper GetDefaultDataForUpdateJobOrderStatusInJobOrderV2Facade()
         {
             throw new NotImplementedException();
         }

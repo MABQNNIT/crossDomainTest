@@ -6,13 +6,13 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public partial class VirksomhedFacades
+    public partial class ForbiddenWordFacades
     {
-        public VirksomhedFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        public ForbiddenWordFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
-            V1 = new VirksomhedV1Facade(testPerson, securityContext, serviceProvider);
+            V1 = new ForbiddenWordV1Facade(testPerson, securityContext, serviceProvider);
         }
 
-        public VirksomhedV1Facade V1 { get; }
+        public ForbiddenWordV1Facade V1 { get; }
     }
 }

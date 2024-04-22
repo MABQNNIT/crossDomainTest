@@ -7,6 +7,6 @@ public record TaxonomyEnvironment(string ImageVersion, WebApiContainer? WebApi, 
         yield break;
     }
 
-    public string ToDockerHttpsEndpoint(string name) => new($"https://{name}:443/");
+    public string ToDockerHttpEndpoint(string name) => new($"http://{name}/");
     public IWebApi GetWebApi() => this;
 }

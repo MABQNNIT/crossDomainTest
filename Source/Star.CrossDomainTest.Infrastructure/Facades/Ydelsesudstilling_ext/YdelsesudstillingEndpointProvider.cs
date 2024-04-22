@@ -8,6 +8,7 @@
         {
             _environment = environment;
         }
-        public string GetEndpoint() => $"https://localhost:{_environment!.Ydelsesudstilling!.WebApi!.GetMappedPublicPort(443)}/";
+
+        public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/ydelsesudstilling/";
     }
 }

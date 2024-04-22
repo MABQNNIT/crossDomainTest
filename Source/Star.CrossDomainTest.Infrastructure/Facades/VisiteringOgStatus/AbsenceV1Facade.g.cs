@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using Star.VisiteringOgStatus.ClientApi.Shared;
-using Star.VisiteringOgStatus.ClientApi.V1.Employment;
+using Star.VisiteringOgStatus.ClientApi.V1.Absence;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
@@ -14,102 +14,115 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public partial class EmploymentV1Facade : ServiceFacadeBase<EmploymentClient>
+    public partial class AbsenceV1Facade : ServiceFacadeBase<AbsenceClient>
     {
         private readonly IVisiteringOgStatusDefaultDataProvider _defaultDataProvider;
         private readonly IVisiteringOgStatusEndpointProvider _endpointProvider;
 
-        public EmploymentV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        public AbsenceV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
         {
             _defaultDataProvider = serviceProvider.GetRequiredService<IVisiteringOgStatusDefaultDataProvider>();
             _endpointProvider = serviceProvider.GetRequiredService<IVisiteringOgStatusEndpointProvider>();
         }
 
-        public async Task<Guid> CreateEmployment(CreateEmploymentRequestDto body)
+        public async Task<Guid> CreateAbsence(Guid? fravaerIdentifier, CreateAbsenceRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.CreateEmploymentAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.CreateAbsenceAsync(civilRegistrationIdentifier, fravaerIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<Guid> CreateEmployment(Action<CreateEmploymentRequestDtoWrapper>? action = null)
+        public async Task<Guid> CreateAbsence(Guid? fravaerIdentifier, Action<CreateAbsenceRequestDtoWrapper>? action = null)
         {
-            CreateEmploymentRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateEmploymentInEmploymentV1Facade();
+            CreateAbsenceRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateAbsenceInAbsenceV1Facade();
             action?.Invoke(input);
-            CreateEmploymentRequestDto body = input.Build();
+            CreateAbsenceRequestDto body = input.Build();
 
-            return await CreateEmployment(body);
+            return await CreateAbsence(fravaerIdentifier, body);
         }
 
-        public class CreateEmploymentRequestDtoWrapper
+        public class CreateAbsenceRequestDtoWrapper
         {
-             public EmploymentTypeCodeList EmploymentType { get; set; }
-             public string Company { get; set; }
+             public AbsenceTypeCodeList AbsenceTypeidentifier { get; set; }
              public DateTime StartDate { get; set; }
              public DateTime? EndDate { get; set; }
+             public string AbsenceComment { get; set; }
+             public DateTime NotificationDate { get; set; }
+             public CauseTypeCodeList? AbsenceCauseTypeidentifier { get; set; }
 
-             public CreateEmploymentRequestDto Build()
+             public CreateAbsenceRequestDto Build()
              {
-                 return new CreateEmploymentRequestDto(Company, EmploymentType, EndDate, StartDate);
+                 return new CreateAbsenceRequestDto(NotificationDate, AbsenceCauseTypeidentifier, AbsenceComment, AbsenceTypeidentifier, EndDate, StartDate);
              }
         }
 
-        public async Task DeleteEmployment(Guid externalIdentifier)
+        public async Task DeleteAbsence(Guid fravaerIdentifier, string correctionComment)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.DeleteEmploymentAsync(civilRegistrationIdentifier, externalIdentifier, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.DeleteAbsenceAsync(civilRegistrationIdentifier, fravaerIdentifier, correctionComment, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task<GetEmploymentResponseDto> GetEmployment(Guid externalIdentifier)
+        public async Task<AbsenceTypeDto> GetAbsence(Guid fravaerIdentifier)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetEmploymentAsync(civilRegistrationIdentifier, externalIdentifier, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetAbsenceAsync(civilRegistrationIdentifier, fravaerIdentifier, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task UpdateEmployment(UpdateEmploymentRequestDto body)
+        public async Task<GetAbsenceResponseDto> GetAbsence()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetAbsenceAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task UpdateAbsence(Guid fravaerIdentifier, UpdateAbsenceRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.UpdateEmploymentAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.UpdateAbsenceAsync(civilRegistrationIdentifier, fravaerIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task UpdateEmployment(Action<UpdateEmploymentRequestDtoWrapper>? action = null)
+        public async Task UpdateAbsence(Guid fravaerIdentifier, Action<UpdateAbsenceRequestDtoWrapper>? action = null)
         {
-            UpdateEmploymentRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateEmploymentInEmploymentV1Facade();
+            UpdateAbsenceRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateAbsenceInAbsenceV1Facade();
             action?.Invoke(input);
-            UpdateEmploymentRequestDto body = input.Build();
+            UpdateAbsenceRequestDto body = input.Build();
 
-            await UpdateEmployment(body);
+            await UpdateAbsence(fravaerIdentifier, body);
         }
 
-        public class UpdateEmploymentRequestDtoWrapper
+        public class UpdateAbsenceRequestDtoWrapper
         {
-             public Guid ExternalIdentifier { get; set; }
-             public EmploymentTypeCodeList EmploymentType { get; set; }
-             public string Company { get; set; }
+             public AbsenceTypeCodeList AbsenceTypeidentifier { get; set; }
              public DateTime StartDate { get; set; }
              public DateTime? EndDate { get; set; }
+             public string AbsenceComment { get; set; }
+             public DateTime NotificationDate { get; set; }
+             public CauseTypeCodeList? AbsenceCauseTypeidentifier { get; set; }
+             public string CorrectionComment { get; set; }
 
-             public UpdateEmploymentRequestDto Build()
+             public UpdateAbsenceRequestDto Build()
              {
-                 return new UpdateEmploymentRequestDto(Company, EmploymentType, EndDate, ExternalIdentifier, StartDate);
+                 return new UpdateAbsenceRequestDto(NotificationDate, CorrectionComment, AbsenceCauseTypeidentifier, AbsenceComment, AbsenceTypeidentifier, EndDate, StartDate);
              }
         }
 
-        protected override EmploymentClient GetServiceClient(HttpClient httpClient) => new EmploymentClient(httpClient);
+        protected override AbsenceClient GetServiceClient(HttpClient httpClient) => new AbsenceClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
 

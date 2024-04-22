@@ -3,6 +3,7 @@ using Star.Borgerindsats.ClientApi.V1.Aktivitet;
 using Star.Borgerindsats.ClientApi.V1.Integrationslov;
 using Star.Borgerindsats.ClientApi.V1.KravTilJobsoegning;
 using Star.Borgerindsats.ClientApi.V2.Plan;
+using Star.Borgerindsats.CrossDomainTest;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
 {
@@ -21,7 +22,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
             EksternReferenceDto eksternReferenceDto2 = new EksternReferenceDto("Intern opgave hos CBrain", "2", EksternReferenceTypeCodeList.Jobannonce, ClientSystemTypeCodeList.CBrain);
             ICollection<EksternReferenceDto> eksternReferenceDtos = new List<EksternReferenceDto>() { eksternReferenceDto1, eksternReferenceDto2 };
             KontaktpersonDto kontaktpersonDto = new KontaktpersonDto("Kurt", "dwight@shrute-farms.com", "Dwight", "Kurt", "72217400");
-            AktivitetStamdataDto aktivitetStamdata = new AktivitetStamdataDto(Guid.NewGuid(),
+            AktivitetStamdataDto aktivitetStamdata = new AktivitetStamdataDto(null,
                 adresseDto,
                 "Skal lære at møde til tiden",
                 "Kontrol af mødedisciplin",
@@ -35,7 +36,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
                 false,
                 kontaktpersonDto,
                 15,
-                Guid.NewGuid(),
+                null,
                 DateTime.Now.AddDays(14),
                 DateTime.Now.AddDays(7),
                 30,
@@ -43,13 +44,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
 
             VirksomhedsrettetAktivitetDto virksomhedsrettetAktivitetDto = new VirksomhedsrettetAktivitetDto(
                 AktiveringspuljeTypeCodeList.VoksenlaerlingBeskaeftigelseUfaglaert,
-                Guid.NewGuid(),
-                "http://data.star.dk/esco/occupation/ef5618fa-2731-494f-90e4-eada7cf68541",
+                EscoStarCodes.Default.AliasIdentifier,
+                EscoStarCodes.Default.ConceptUriDa,
                 FleksJobansaettelseTypeCodeList.FleksjobansattePaaNyOrdningIMidlertidigFleksjob,
                 FormaalskodeTypeCodeList.Arbejdsfastholdelse,
                 "Super good job",
                 1,
-                JobtilbudTypeCodeList.FleksjobForPersonerMedNedsatErhvervsevne,
+                JobtilbudTypeCodeList.Voksenelev,
                 //JobtilbudTypeCodeList.Voksenelev,
                 MyndighedsomraadeTypeCodeList.Privat,
                 true,
@@ -84,11 +85,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
             IntegrationslovV1Facade.CreateIntegrationslovsdataRequestDtoWrapper wrapper = new IntegrationslovV1Facade.CreateIntegrationslovsdataRequestDtoWrapper
             {
                 KoordinerendeForvaltning = "koordinerende forvaltning",
-                Borgersprog = new List<SprogDto> { new SprogDto(LanguageSkillLevelTypeCodeList.Oevet, LanguageSkillLevelTypeCodeList.Oevet, "meget erfaring", new SprogStamdataDto(5, "Dansk"), LanguageSkillLevelTypeCodeList.Oevet, LanguageSkillLevelTypeCodeList.Oevet) },
+                Borgersprog = new List<SprogDto> { new SprogDto(LanguageSkillLevelTypeCodeList.Oevet, LanguageSkillLevelTypeCodeList.Oevet, "meget erfaring", new SprogStamdataDto(5, null), LanguageSkillLevelTypeCodeList.Oevet, LanguageSkillLevelTypeCodeList.Oevet) },
                 Kommentar = "han er en god mand og vil rigtig gerne blive en del af vores samfund",
                 Helbredstilstand = new CreateHelbredstilstandDto("Han er døende", "skal til lægen"),
                 Helbredsvurdering = new CreateHelbredsvurderingDto(true, "han har 2 dage tilbage at leve i", true, "han klarer den ikke"),
-                Kontraktvarighed = new KontraktvarighedDto(DateTime.Today, DateTime.Today.AddDays(1), DateTime.Today.AddDays(1), DateTime.Today)
+                Kontraktvarighed = new KontraktvarighedDto(DateTime.Today, DateTime.Today.AddDays(1), DateTime.Today.AddDays(1), DateTime.Today),
+                Uddannelse = new CreateUddannelseDto(DateTime.Today, UddannelsesVurderingssagsstatusTypeCodeList.SagErPaabegyndt),
+                IntegrationslovsdataIdentifier = null,
+                Kontrakt = new CreateKontraktDto(1, new CreateDanskmaalDto(DanskmaalTypeCodeList.Danskuddannelse1, DateTime.Now, DateTime.Now), null, "Dårligt", "endnu dårligere", AarsagTilOpholdstilladelseTypeCodeList.FamiliesammenfoertUdlaending),
             };
             return wrapper;
         }
@@ -98,7 +102,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
             KravTilJobsoegningV1Facade.CreateKravTilJobsoegningRequestDtoWrapper wrapper = new KravTilJobsoegningV1Facade.CreateKravTilJobsoegningRequestDtoWrapper
             {
                 GeografiskOmraader = new List<CreateGeografiskOmraadeDto> { new CreateGeografiskOmraadeDto(AnsoegningsomraadeTypeCodeList.Nordjylland, "i en sump", GeografiskOmraadeTypeCodeList.Fritekst, new CreateKommuneomraadeDto("sumpe kommune", new List<string> { "101" })) },
-                SkalSoegeSom = new List<CreateSkalSoegeSomDto> { new CreateSkalSoegeSomDto("Tømmer", new EscoStarStillingerDto(Guid.NewGuid(), ""), FagomraadeTypeCodeList.EscoStar) },
+                SkalSoegeSom = new List<CreateSkalSoegeSomDto> { new CreateSkalSoegeSomDto("Tømmer", new EscoStarStillingerDto(EscoStarCodes.Default.AliasIdentifier, EscoStarCodes.Default.ConceptUriDa), FagomraadeTypeCodeList.EscoStar) },
                 AnsvarligMyndighed = new Star.Borgerindsats.ClientApi.V1.KravTilJobsoegning.AnsvarligMyndighedDto(new Star.Borgerindsats.ClientApi.V1.KravTilJobsoegning.MyndighedDto("101", "myndighedsnavn", OrganisationTypeCodeList.AKasse), new Star.Borgerindsats.ClientApi.V1.KravTilJobsoegning.SagsbehandlerDto("testefternavn", "test@email.com", "testfornavn", "testmellemnavn", "testid", "00000000"))
             };
             return wrapper;
@@ -177,13 +181,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
 
             VirksomhedsrettetAktivitetDto virksomhedsrettetAktivitetDto = new VirksomhedsrettetAktivitetDto(
                 AktiveringspuljeTypeCodeList.VoksenlaerlingBeskaeftigelseUfaglaert,
-                Guid.NewGuid(),
-                "http://data.star.dk/esco/occupation/ef5618fa-2731-494f-90e4-eada7cf68541",
+                EscoStarCodes.Default.AliasIdentifier,
+                EscoStarCodes.Default.ConceptUriDa,
                 FleksJobansaettelseTypeCodeList.FleksjobansattePaaNyOrdningIMidlertidigFleksjob,
                 FormaalskodeTypeCodeList.Arbejdsfastholdelse,
                 "Super good job",
                 1,
-                JobtilbudTypeCodeList.FleksjobForPersonerMedNedsatErhvervsevne,
+                JobtilbudTypeCodeList.Voksenelev,
                 //JobtilbudTypeCodeList.Voksenelev,
                 MyndighedsomraadeTypeCodeList.Privat,
                 true,
@@ -233,7 +237,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
             Star.Borgerindsats.ClientApi.V2.Plan.MyndighedDto myndighed = new Star.Borgerindsats.ClientApi.V2.Plan.MyndighedDto("101", OrganisationTypeCodeList.AKasse);
             Star.Borgerindsats.ClientApi.V2.Plan.SagsbehandlerDto sagsbehandler = new Star.Borgerindsats.ClientApi.V2.Plan.SagsbehandlerDto("mock", "mock@gmail.com", "mock", "mock", "00000000", "11223344");
             Star.Borgerindsats.ClientApi.V2.Plan.AnsvarligMyndighedDto ansvarligMyndighed = new Star.Borgerindsats.ClientApi.V2.Plan.AnsvarligMyndighedDto(myndighed, sagsbehandler);
-            CreateMaalDto maal = new CreateMaalDto(Guid.NewGuid(), "målbeskrivelse", null, "målkode", MaalKodeTypeCodeList.Disco, 1);
+            CreateMaalDto maal = new CreateMaalDto(EscoStarCodes.Default.AliasIdentifier, "målbeskrivelse", null, EscoStarCodes.Default.ConceptUriDa, MaalKodeTypeCodeList.Disco, 1);
             CreatePlanmaalDto planmaal = new CreatePlanmaalDto(ansvarligMyndighed, new List<CreateMaalDto> { maal }, DateTime.Now, "mock");
             wrapper.PlanType = PlanTypeCodeList.Jobplan;
             wrapper.Planmaal = planmaal;
@@ -258,10 +262,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
 
         public RehabiliteringsforloebV1Facade.CreateRehabiliteringsdokumentRequestDtoWrapper GetDefaultDataForCreateRehabiliteringsdokumentInRehabiliteringsforloebV1Facade()
         {
+            var bytes = new Byte[10];
+            new Random().NextBytes(bytes);
             return new RehabiliteringsforloebV1Facade.CreateRehabiliteringsdokumentRequestDtoWrapper
             {
-                Dokumentdata = new List<byte>().ToArray(),
-                DokumentExtensionType = DokumentTypeCodeList.Xml,
+                Dokumentdata =bytes,
+                DokumentExtensionType = DokumentTypeCodeList.Pdf,
                 RehabiliteringsdokumentType = RehabiliteringsdokumentTypeCodeList.BilagTilForberendeDokument,
                 Titel = "titel"
             };
@@ -269,10 +275,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
 
         public RehabiliteringsforloebV1Facade.UpdateRehabiliteringsdokumentRequestDtoWrapper GetDefaultDataForUpdateRehabiliteringsdokumentInRehabiliteringsforloebV1Facade()
         {
+            var bytes = new Byte[10];
+            new Random().NextBytes(bytes);
             return new RehabiliteringsforloebV1Facade.UpdateRehabiliteringsdokumentRequestDtoWrapper
             {
-                Dokumentdata = new List<byte>().ToArray(),
-                DokumentExtensionType = DokumentTypeCodeList.Xml,
+                Dokumentdata = bytes,
+                DokumentExtensionType = DokumentTypeCodeList.Pdf,
                 RehabiliteringsdokumentType = RehabiliteringsdokumentTypeCodeList.BilagTilForberendeDokument,
                 Titel = "titel",
                 Berigtigelseskommentar = "berigtigelseskommentar"

@@ -1,5 +1,6 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
+using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -9,6 +10,7 @@ namespace Star.CrossDomainTest.Tests;
 public class JobnetTest
 {
     [Test]
+    [JiraIssue("TODO")]
     public async Task TestJobnet()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create().WithJobnet();

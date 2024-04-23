@@ -3,6 +3,7 @@ using Star.AuthAccessEngine.CodeLists;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 using System.Data;
@@ -15,6 +16,7 @@ namespace Star.CrossDomainTest.Tests;
 public class TaxonomyTest
 {
     [Test]
+    [JiraIssue("TODO")]
     public async Task CallTaxonomyAdmin()
     {
         var environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
@@ -34,6 +36,7 @@ public class TaxonomyTest
     }
 
     [Test]
+    [JiraIssue("TODO")]
     public async Task Taxonomy_OccupationsAsJobcenter_ShouldAllowReadNotWrite()
     {
         // Arrange
@@ -66,6 +69,7 @@ public class TaxonomyTest
     }
 
     [Test]
+    [JiraIssue("TODO")]
     public async Task Taxonomy_OccupationsAsUnknownOrganisation_ShouldNotAllowAccess()
     {
         // Arrange
@@ -97,6 +101,7 @@ public class TaxonomyTest
     }
 
     [Test]
+    [JiraIssue("TODO")]
     [Ignore("Denne test er afventer at Taxonomy kommer ind i rammeværket - herefter bør den navngives korrekt")]
     public async Task TaxonomyAdvanced()
     {
@@ -135,6 +140,7 @@ public class TaxonomyTest
     }
 
     [Test]
+    [JiraIssue("TODO")]
     public async Task Taxonomy_AuthAccess_should_log_HttpRequest()
     {
         var environmentBuilder = CreateTaxonomyEnvironment();
@@ -165,6 +171,7 @@ public class TaxonomyTest
 
 
     [Test]
+    [JiraIssue("TODO")]
     public async Task Taxonomy_IdentityServer_should_log_HttpRequest()
     {
         var environmentBuilder = CreateTaxonomyEnvironment();
@@ -198,6 +205,7 @@ public class TaxonomyTest
     }
 
     [Test]
+    [JiraIssue("TODO")]
     public async Task Taxonomy_should_log_HttpRequest()
     {
         var environmentBuilder = CreateTaxonomyEnvironment();
@@ -230,6 +238,7 @@ public class TaxonomyTest
     }
 
     [Test]
+    [JiraIssue("TODO")]
     public async Task Taxonomy_should_log_WebsUserAccess()
     {
         // ***** Arrange ***** 
@@ -316,6 +325,7 @@ public class TaxonomyTest
     }
 
     [Test]
+    [JiraIssue("TODO")]
     public async Task Taxonomy_flow_should_have_same_CorrelationId_all_the_way()
     {
         var environmentBuilder = CreateTaxonomyEnvironment();
@@ -377,6 +387,7 @@ public class TaxonomyTest
     }
 
     [Test]
+    [JiraIssue("TODO")]
     public async Task Taxonomy_ApiGateway_Idempotent_header_should_be_forwarded()
     {
         const string idempotentHeader = "1234563";
@@ -404,6 +415,7 @@ public class TaxonomyTest
     }
 
     [Test]
+    [JiraIssue("TODO")]
     [Ignore("Denne test er afventer implementering af TEK-1284 i IdentityServer")]
     public async Task Taxonomy_should_log_userAccess_denied()
     {

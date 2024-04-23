@@ -1,8 +1,11 @@
-﻿namespace Star.CrossDomainTest.Tests;
+﻿using Star.Foundation.WebApiCore.TestSuite.Attributes;
+
+namespace Star.CrossDomainTest.Tests;
 
 public class SecurityTests
 {
     [Test]
+    [JiraIssue("TODO")]
     public async Task CallWebService_AsVariousOrganisationsAssociatedWithCitizen_ExpectNoErrors()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
@@ -23,6 +26,7 @@ public class SecurityTests
     }
 
     [Test]
+    [JiraIssue("TODO")]
     public async Task CallWebService_AsVariousOrganisationsNotAssociatedWithCitizen_ExpectNotAuthorizedWithErrorCode4575()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
@@ -42,6 +46,7 @@ public class SecurityTests
     }
 
     [Test]
+    [JiraIssue("TODO")]
     public async Task CallWebService_AsVariousOrganisationsNotAssociatedWithCallingUser_ExpectPermissionDeniedWithErrorCode1100()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

@@ -1,4 +1,5 @@
-﻿using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.EksterneDataTestContext;
+﻿using Star.Foundation.WebApiCore.TestSuite.Attributes;
+using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {
@@ -7,6 +8,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
     public class EventFailureTest
     {
         [Test]
+        [JiraIssue("TODO")]
         public async Task FailedEventTest()
         {
             IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();

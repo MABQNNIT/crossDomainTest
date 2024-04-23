@@ -1,8 +1,11 @@
-﻿namespace Star.CrossDomainTest.Tests
+﻿using Star.Foundation.WebApiCore.TestSuite.Attributes;
+
+namespace Star.CrossDomainTest.Tests
 {
     public class VirksomhedsIndsatsTest
     {
         [Test]
+        [JiraIssue("TODO")]
         public async Task VirksomhedsIndsatsSimpleTest()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

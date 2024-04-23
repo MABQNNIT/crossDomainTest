@@ -1,8 +1,11 @@
+using Star.Foundation.WebApiCore.TestSuite.Attributes;
+
 namespace Star.CrossDomainTest.Tests;
 
 public class JobSearchTest
 {
     [Test]
+    [JiraIssue("TODO")]
     public async Task JobSearch_ExecuteBatchJob_AssertBatchLogServiceIsCalledTwice()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
@@ -21,6 +24,7 @@ public class JobSearchTest
     }
 
     [Test]
+    [JiraIssue("TODO")]
     public async Task CallFritekstsoegningInJobSearch_TriggersCallsToAnkiroAndDawa()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()

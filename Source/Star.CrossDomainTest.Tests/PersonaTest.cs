@@ -1,10 +1,13 @@
-﻿namespace Star.CrossDomainTest.Tests
+﻿using Star.Foundation.WebApiCore.TestSuite.Attributes;
+
+namespace Star.CrossDomainTest.Tests
 {
     public class PersonaTest
     {
         private static IContainerEnvironment? _environment = null;
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetDagpengeModtager_ExpectNoError()
         {
@@ -12,6 +15,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetKontanthjaelpsmodtager_ExpectNoError()
         {
@@ -19,6 +23,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetKontanthjaelpsmodtagerIkkeVisiteret_ExpectNoError()
         {
@@ -26,6 +31,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetKontanthjaelpsModtagerAktivitetsparat_ExpectNoError()
         {
@@ -33,6 +39,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetSygedagpengemodtager_ExpectNoError()
         {
@@ -40,6 +47,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetDagpengemodtagerMedForsoeg_ExpectNoError()
         {
@@ -47,6 +55,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetSygedagpengemodtagerFraBeskaeftigelse_ExpectNoError()
         {
@@ -54,6 +63,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetSelvforsoergende_ExpectNoError()
         {
@@ -61,6 +71,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetIndvandrereOmfattetAfIntroduktionsforloebet_ExpectNoError()
         {
@@ -68,6 +79,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetBeskaeftigede_ExpectNoError()
         {
@@ -75,6 +87,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetHjemrejseydelsesmodtager_ExpectNoError()
         {
@@ -82,6 +95,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetFleksJobAnsat_ExpectNoError()
         {
@@ -89,6 +103,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetFleksJobVisiteret_ExpectNoError()
         {
@@ -96,6 +111,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetUddannelseshjaelpModtager_ExpectNoError()
         {
@@ -103,6 +119,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetJobParatKontakthjaelpsmodtager_ExpectNoError()
         {
@@ -110,6 +127,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetUdenYdelse_ExpectNoError()
         {
@@ -117,6 +135,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetRevalidering_ExpectNoError()
         {
@@ -124,6 +143,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetForRevalidering_ExpectNoError()
         {
@@ -131,6 +151,7 @@
         }
 
         [Test]
+        [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetOvergangsydelsesmodtager_ExpectNoError()
         {

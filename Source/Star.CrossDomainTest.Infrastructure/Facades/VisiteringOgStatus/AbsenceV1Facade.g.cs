@@ -51,7 +51,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
              public DateTime? EndDate { get; set; }
              public string AbsenceComment { get; set; }
              public DateTime NotificationDate { get; set; }
-             public CauseTypeCodeList? AbsenceCauseTypeidentifier { get; set; }
+             public AbsenceCauseTypeCodeList? AbsenceCauseTypeidentifier { get; set; }
 
              public CreateAbsenceRequestDto Build()
              {
@@ -113,7 +113,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
              public DateTime? EndDate { get; set; }
              public string AbsenceComment { get; set; }
              public DateTime NotificationDate { get; set; }
-             public CauseTypeCodeList? AbsenceCauseTypeidentifier { get; set; }
+             public AbsenceCauseTypeCodeList? AbsenceCauseTypeidentifier { get; set; }
              public string CorrectionComment { get; set; }
 
              public UpdateAbsenceRequestDto Build()

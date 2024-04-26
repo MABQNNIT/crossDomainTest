@@ -13,7 +13,7 @@ public class WebApiBuilderKyndryl : WebApiBuilderBase
     {
         return base.Init()
             .WithPortBinding(_port, 443)
-            .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
+            .WithEnvironment("ASPNETCORE_URLS", "https://+:443")
             .AddFeatures(isSit:false);
     }
 }

@@ -68,6 +68,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
             return await Execute(x => x.GetBeskederAsync(civilRegistrationIdentifier, startTidspunkt, slutTidspunkt, entitetstype, sidenummer, sideStoerrelse, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task<GetBlockedMessagesResponseDto> GetBlokeredeBeskeder(Guid abonnerendeSystemIdentifier)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetBlokeredeBeskederAsync(abonnerendeSystemIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
         protected override BeskedClient GetServiceClient(HttpClient httpClient) => new BeskedClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();

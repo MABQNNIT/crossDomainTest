@@ -14,20 +14,20 @@
     <ProjectReference Include="..\Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="2024.2.50" />
-    <PackageReference Include="Star.Foundation.Framework" Version="2024.2.0.94" />
-    <PackageReference Include="Star.Foundation.Security" Version="2024.2.0.94" />
-    <PackageReference Include="Star.Foundation.DataAccess" Version="2024.2.0.94" />
-    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2024.2.0.94" />
-    <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2024.2.0.21" />
-    <PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2024.2.26" />
+    <PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="2024.2.58" />
+    <PackageReference Include="Star.Foundation.Framework" Version="2024.2.0.108" />
+    <PackageReference Include="Star.Foundation.Security" Version="2024.2.0.108" />
+    <PackageReference Include="Star.Foundation.DataAccess" Version="2024.2.0.108" />
+    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2024.2.0.108" />
+    <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2024.2.0.27" />
+    <PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2024.2.28" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="7.0.3" />
     <PackageReference Include="System.ServiceModel.Duplex" Version="6.0.0" />
     <PackageReference Include="System.ServiceModel.Federation" Version="6.1.0" />
     <PackageReference Include="System.ServiceModel.Http" Version="6.1.0" />
     <PackageReference Include="System.ServiceModel.NetTcp" Version="6.1.0" />
     <PackageReference Include="System.ServiceModel.Security" Version="6.0.0" />
-    <PackageReference Include="Star.JobSearch.ClientApi" Version="2024.2.0.21" />
+    <PackageReference Include="Star.JobSearch.ClientApi" Version="2024.2.0.27" />
     <PackageReference Include="System.Text.RegularExpressions" Version="4.3.1" />
     <PackageReference Include="TestContainers" Version="3.5.0" />
   </ItemGroup>

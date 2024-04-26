@@ -25,13 +25,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task CloseJobAd(Guid id)
+        public async Task CloseJobAd(Guid externalIdentifier)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.CloseJobAdAsync(id, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.CloseJobAdAsync(externalIdentifier, activeOrganisation, requestUserMetadata, requestId));
         }
 
         public async Task<CreateJobAdResponseDto> CreateJobAd(CreateJobAdRequestDto body)

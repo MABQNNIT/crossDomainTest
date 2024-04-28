@@ -18,7 +18,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     public const string InitContainer = "init-container";
     private const bool IsLocalHost = false;
     private const bool DoCleanUp = true;
-    private const string 
+    private const string
         SecretTaxo = "FIG58wIi2zq2VD93",
         SecretYdelsesudstilling = "FIG58wIi2zq2VD94",
         SecretEksterneData = "FIG58wIi2zq2VD96";
@@ -207,6 +207,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     public IContainerEnvironmentBuilder WithYdelsesudstilling()
     {
         _applications.Add(StarApplication.Ydelsesudstilling);
+        WithFullIam();
         WithYdelsesudstillingDb();
         WithYdelsesudstillingWebApi();
 
@@ -256,6 +257,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     public IContainerEnvironmentBuilder WithEksterneData()
     {
         _applications.Add(StarApplication.EksterneData);
+        WithFullIam();
         WithEksterneDataDb();
         WithStagingDwh();
         WithEksterneDataWebApi();
@@ -518,7 +520,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     private IContainerEnvironmentBuilder WithApiGateway()
     {
-        var port =  PortManager.Instance.GetIncrementedWebApiPort(GetName("apigateway"));
+        var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("apigateway"));
 
         // Define URLs
         var authorityUrl = _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName("identityserverbackend"));
@@ -882,7 +884,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 x.GetValueForDockerImage(),
                 $"starplatform.azurecr.io/borgerindsats-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.Borgerindsats.ImageVersion}",
                 "borgerindsats",
-                "ConnectionStrings__BorgerindsatsUserConnectionString",
+                "ConnectionStrings__UserConnectionString",
                 _containerEnvironment.Borgerindsats.Database,
                 map[x]
             ));
@@ -936,7 +938,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .AddLogConfiguration("borgerkommunikation")
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("BorgerkommunikationUserConnectionString",
+            .WithEnvironment("UserConnectionString",
                 _containerEnvironment.Borgerkommunikation.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
@@ -986,7 +988,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 $"starplatform.azurecr.io/borgerkomm-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.Borgerkommunikation.ImageVersion}",
                 //ImageName: $"borgerkomm-{x.GetValueForDockerImage()}-eventreceiver:latest",
                 "borgerkomm",
-                "ConnectionStrings__BorgerkommunikationUserConnectionString",
+                "ConnectionStrings__UserConnectionString",
                 _containerEnvironment.Borgerkommunikation.Database,
                 map[x]
             ));
@@ -1031,7 +1033,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .AddLogConfiguration("jobsearch")
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("JobSearchUserConnectionString",
+            .WithEnvironment("UserConnectionString",
                 _containerEnvironment.JobSearch.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
@@ -1105,7 +1107,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 $"starplatform.azurecr.io/jobsearch-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.JobSearch.ImageVersion}",
                 //ImageName: $"jobsearch-{x.GetValueForDockerImage()}-eventreceiver:latest",
                 "jobsearch",
-                "ConnectionStrings__JobSearchUserConnectionString",
+                "ConnectionStrings__UserConnectionString",
                 _containerEnvironment.JobSearch.Database,
                 map[x]
             ));
@@ -1127,7 +1129,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 .WithCleanUp(DoCleanUp)
                 .WithNetwork(_network)
                 .AddEventBrokerPublisherConfiguration(GetName)
-                .WithEnvironment("ConnectionStrings__JobSearchUserConnectionString",
+                .WithEnvironment("ConnectionStrings__UserConnectionString",
                     _containerEnvironment.JobSearch.Database!.GetConnectionString(IsLocalHost))
                 .WithEnvironment("CorrelationId", correlationId.ToString())
                 .WithEntrypoint("dotnet", "Star.JobSearch.Cv.BatchJobRunner.dll", "/name", batchJobName)
@@ -1317,15 +1319,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithDependency(WithProfileData, _builtDependencies)
             .DependsOnExpression(() => _initContainer)
             .WithImage($"starplatform.azurecr.io/eksternedata-webapi:{_containerEnvironment.EksterneData.ImageVersion}")
-            //.WithImage($"eksternedata-webapi:latest") //til test lokalt
             .WithName(GetName("eksternedata-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("EksterneDataUserConnectionString",
+            .WithEnvironment("UserConnectionString",
                 _containerEnvironment.EksterneData.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("ConnectionStrings__ProfileData",
-                _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -1408,7 +1407,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private void WithKontaktforloebWebApi()
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("kontaktforloeb-webapi"));
-        
+
         var container = new WebApiBuilderKyndryl(port)
             .DependsOnExpression(() => _initContainer)
             .WithDependency(WithRabbitMq, _builtDependencies)
@@ -1420,7 +1419,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .AddLogConfiguration("kontaktforloeb")
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("KontaktforloebUserConnectionString",
+            .WithEnvironment("UserConnectionString",
                 _containerEnvironment.Kontaktforloeb.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
@@ -1461,7 +1460,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 x.GetValueForDockerImage(),
                 $"starplatform.azurecr.io/kontaktforloeb-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.Kontaktforloeb.ImageVersion}",
                 "kontaktforloeb",
-                "ConnectionStrings__KontaktforloebUserConnectionString",
+                "ConnectionStrings__UserConnectionString",
                 _containerEnvironment.Kontaktforloeb.Database,
                 map[x]
             ));
@@ -1580,42 +1579,42 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     public IContainerEnvironmentBuilder WithTaxonomyAdminUi()
     {
-       var appPort = PortManager.Instance.GetIncrementedWebAppPort(GetName("taxonomyadmin"));
-       var bffPort = PortManager.Instance.GetIncrementedWebApiPort(GetName("taxonomyadminbff"));
+        var appPort = PortManager.Instance.GetIncrementedWebAppPort(GetName("taxonomyadmin"));
+        var bffPort = PortManager.Instance.GetIncrementedWebApiPort(GetName("taxonomyadminbff"));
 
-       var containerUi = new WebAppBuilder()
-           .DependsOnExpression(() => _initContainer)
-           .DependsOnExpression(() => _containerEnvironment.TaxonomyAdmin.BackendForFrontend)
-           .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui:{_containerEnvironment.TaxonomyAdmin.ImageVersion}")
-           .WithName(GetName("taxonomyadmin"))
-           .WithCleanUp(DoCleanUp)
-           .WithNetwork(_network)
-           .WithEnvironment("NODE_ENV", "production")
-           .WithEnvironment("PUBLIC_API_URL",
-               _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/bff")
-           .WithEnvironment("PUBLIC_LOGIN_URL",
-               _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) +
-               "/bff/duendebff/login")
-           .WithEnvironment("BFF_URL",
-               _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort))
-           .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
-           .WithEnvironment("WATCHPACK_POLLING", "true")
-           .WithPortBinding(appPort, 3000)
-           .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
-           .WithResourceMapping(GetJobnetUiSecrets(), "/usr/node/config/secrets.json")
-           .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
-           .Build();
+        var containerUi = new WebAppBuilder()
+            .DependsOnExpression(() => _initContainer)
+            .DependsOnExpression(() => _containerEnvironment.TaxonomyAdmin.BackendForFrontend)
+            .WithImage($"starplatform.azurecr.io/taxonomy-admin-ui:{_containerEnvironment.TaxonomyAdmin.ImageVersion}")
+            .WithName(GetName("taxonomyadmin"))
+            .WithCleanUp(DoCleanUp)
+            .WithNetwork(_network)
+            .WithEnvironment("NODE_ENV", "production")
+            .WithEnvironment("PUBLIC_API_URL",
+                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/bff")
+            .WithEnvironment("PUBLIC_LOGIN_URL",
+                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) +
+                "/bff/duendebff/login")
+            .WithEnvironment("BFF_URL",
+                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort))
+            .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
+            .WithEnvironment("WATCHPACK_POLLING", "true")
+            .WithPortBinding(appPort, 3000)
+            .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
+            .WithResourceMapping(GetJobnetUiSecrets(), "/usr/node/config/secrets.json")
+            .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .Build();
 
-       _containers.Add(containerUi);
-       _containerEnvironment.TaxonomyAdmin = _containerEnvironment.TaxonomyAdmin with { WebApp = containerUi };
-       return this;
+        _containers.Add(containerUi);
+        _containerEnvironment.TaxonomyAdmin = _containerEnvironment.TaxonomyAdmin with { WebApp = containerUi };
+        return this;
     }
 
-        public IContainerEnvironmentBuilder WithTaxonomyAdminBff()
+    public IContainerEnvironmentBuilder WithTaxonomyAdminBff()
     {
         var apiPort = PortManager.Instance.GetIncrementedWebApiPort(GetName("taxonomyadminbff"));
         var idsPort = PortManager.Instance.GetIncrementedWebApiPort(GetName("identityserverbackend"));
-        
+
         var containerBff = new WebApiBuilderSit(apiPort)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
@@ -1629,7 +1628,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .AddLogConfiguration("taxonomyadminbff")
             .WithEnvironment("UI_URL_BROWSER", "https://taxonomy-admin-ui.star.localhost")
             .WithEnvironment("UI_URL_SERVER", "https://taxonomy-admin-ui.star.localhost:3000")
-            .WithEnvironment("OpenIdConnectSettings__Authority",  $"{_containerEnvironment.IdentityServer.WebApi!.ToDockerHttpsEndpoint()}")
+            .WithEnvironment("OpenIdConnectSettings__Authority", $"{_containerEnvironment.IdentityServer.WebApi!.ToDockerHttpsEndpoint()}")
             .WithEnvironment("OpenIdConnectSettings__ValidIssuer", _containerEnvironment.IdentityServer.ToDockerExternalHttpsEndpoint(idsPort))
             .WithEnvironment("OpenIdConnectSettings__ClientId", "TaxonomyAdmin")
             .WithEnvironment("OpenIdConnectSettings__ClientSecret", "SecretFromAzureKeyvault")
@@ -1747,7 +1746,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .AddLogConfiguration("virksomhedsindsats")
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("VirksomhedsIndsatsUserConnectionString",
+            .WithEnvironment("UserConnectionString",
                 _containerEnvironment.VirksomhedsIndsats.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
@@ -1802,7 +1801,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 x.GetValueForDockerImage(),
                 $"starplatform.azurecr.io/virksomhedsindsats-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.VirksomhedsIndsats.ImageVersion}",
                 "virksomhedsindsats",
-                "ConnectionStrings__VirksomhedsIndsatsUserConnectionString",
+                "ConnectionStrings__UserConnectionString",
                 _containerEnvironment.VirksomhedsIndsats.Database,
                 map[x]
             ));
@@ -1980,7 +1979,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 x.GetValueForDockerImage(),
                 $"starplatform.azurecr.io/ydelsesudstilling-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.Ydelsesudstilling.ImageVersion}",
                 "ydelsesudstilling",
-                "ConnectionStrings__YdelsesudstillingUserConnectionString",
+                "ConnectionStrings__UserConnectionString",
                 _containerEnvironment.Ydelsesudstilling.Database,
                 map[x]
             ));
@@ -1991,7 +1990,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     #region IdentityServer
 
-       private IContainerEnvironmentBuilder WithIdentityServerWebApi()
+    private IContainerEnvironmentBuilder WithIdentityServerWebApi()
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("identityserverbackend"));
         var starLoginPort = PortManager.Instance.GetIncrementedWebAppPort(GetName("star-login-ui"));
@@ -2005,7 +2004,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration(GetName("identityserverbackend"))
-            .WithEnvironment("ConnectionString",
+            .WithEnvironment("UserConnectionString",
                 _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("IssuerUri", _containerEnvironment.IdentityServer.ToDockerExternalHttpsEndpoint(port))
             .WithEnvironment("UserAccessRestService__BaseUrl",
@@ -2063,11 +2062,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("DomainSecrets__eksternedatadomainsecret", SecretEksterneData)
             .WithEnvironment("IdentityStoreOptions__UpdateIdentityServerConfiguration", "true")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__RedirectUri",
-                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort)+"/bff/signin-oidc")
+                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/bff/signin-oidc")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__PostLogoutRedirectUri",
-                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort)+"/signout-callback-oidc")
+                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/signout-callback-oidc")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__BackChannelLogoutUri",
-                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort)+"/duendebff/backchannel")
+                _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/duendebff/backchannel")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__Taxonomy__Secret", SecretTaxo)
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -2236,7 +2235,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             //.WithEnvironment("RedisOptions__RedisPrefix", "authaccessengine")
             .WithEnvironment("FeatureManagement__EnableMedlemskabstilknytningsService", "false")
             .AddLogConfiguration("medlemskabstilknytning")
-            
+
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -2325,7 +2324,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("RedisOptions__RedisUserName", "authaccessengine")
             .WithEnvironment("RedisOptions__RedisPrefix", "authaccessengine")
             .AddLogConfiguration("authaccess")
-            
+
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -2398,7 +2397,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             //Latest environment variables are defined here: https://dev.azure.com/STARPLATFORM/STAR/_git/jobnet?path=/development/docker/docker-compose.env.yml
             .WithEnvironment("UI_URL_BROWSER", $"{GetName("jobnet-ui")}")
             .WithEnvironment("UI_URL_SERVER", $"https://{GetName("jobnet-ui")}:{uiAppPort}")
-            .WithEnvironment("CMS__URL",$"{_containerEnvironment.JobnetApp.Cms.WebApp.ToDockerExternalHttpsEndpoint()}")
+            .WithEnvironment("CMS__URL", $"{_containerEnvironment.JobnetApp.Cms.WebApp.ToDockerExternalHttpsEndpoint()}")
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();

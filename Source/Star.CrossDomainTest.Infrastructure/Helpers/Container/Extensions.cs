@@ -1,7 +1,7 @@
 ﻿using Star.Foundation.EventBroker.Shared.Configuration;
+using Star.Foundation.Framework.Configuration;
 using System.Linq.Expressions;
 using System.Runtime.CompilerServices;
-using Star.Foundation.Framework.Configuration;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
@@ -33,7 +33,7 @@ public static class Extensions
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableUnsecureHttpTraffic}", val)
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableMedlemskabstilknytningsService}", val)
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableJwtTokenValidation}", val)
-            .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableKestrel}", val)
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableKestrel}", "true") //always use kestrel in crossdomain tests
             .WithEnvironment($"FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true");
     }
 

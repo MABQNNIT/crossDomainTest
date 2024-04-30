@@ -119,7 +119,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private IContainerEnvironmentBuilder WithIdentityServer()
     {
         WithIdentityServerDb();
-        WithIdentityServerDbSeeder();
+        //WithIdentityServerDbSeeder();
         WithIdentityServerWebApi();
 
         return this;
@@ -535,9 +535,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithImage($"starplatform.azurecr.io/apigateway:{_containerEnvironment.ApiGateway.ImageVersion}")
             .WithName(GetName("apigateway"))
             .WithCleanUp(DoCleanUp)
+            .AddFeatures(true)
             .WithNetwork(_network)
             .AddLogConfiguration("apigateway")
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
+            .WithEnvironment("FeatureManagement__DisableJwtTokenValidation", "true") //TODO: should be removed in april 2024
             .WithEnvironment("IdentityServerSettings__DiscoveryUrl", authorityUrl)
             .WithEnvironment("IdentityServerSettings__Authority", authorityUrl)
             .WithEnvironment("IdentityServerSettings__ValidIssuer", authorityUrl)
@@ -836,7 +838,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .AddLogConfiguration("borgerindsats")
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("UserConnectionString",
+            .WithEnvironment("ConnectionStrings__UserConnectionString",
                 _containerEnvironment.Borgerindsats.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
@@ -938,7 +940,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .AddLogConfiguration("borgerkommunikation")
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("UserConnectionString",
+            .WithEnvironment("ConnectionStrings__UserConnectionString",
                 _containerEnvironment.Borgerkommunikation.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
@@ -1033,7 +1035,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .AddLogConfiguration("jobsearch")
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("UserConnectionString",
+            .WithEnvironment("JobSearchUserConnectionString",
                 _containerEnvironment.JobSearch.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
@@ -1187,7 +1189,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration("eksternkommunikation")
-            .WithEnvironment("UserConnectionString",
+            .WithEnvironment("ConnectionStrings__UserConnectionString",
                 _containerEnvironment.EksternKommunikation.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
@@ -1318,12 +1320,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithDependency(WithRabbitMq, _builtDependencies)
             .WithDependency(WithProfileData, _builtDependencies)
             .DependsOnExpression(() => _initContainer)
-            .WithImage($"starplatform.azurecr.io/eksternedata-webapi:{_containerEnvironment.EksterneData.ImageVersion}")
+            .WithImage($"starplatform.azurecr.io/eksternedata-webapi:2024.2-latest-stable")
+            //.WithImage($"starplatform.azurecr.io/eksternedata-webapi:{_containerEnvironment.EksterneData.ImageVersion}")
             .WithName(GetName("eksternedata-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("UserConnectionString",
+            .WithEnvironment("ConnectionStrings__UserConnectionString",
                 _containerEnvironment.EksterneData.Database!.GetConnectionString(IsLocalHost))
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -1419,7 +1422,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .AddLogConfiguration("kontaktforloeb")
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("UserConnectionString",
+            .WithEnvironment("ConnectionStrings__UserConnectionString",
                 _containerEnvironment.Kontaktforloeb.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
@@ -1517,7 +1520,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .AddLogConfiguration("match")
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("UserConnectionString",
+            .WithEnvironment("ConnectionStrings__UserConnectionString",
                 _containerEnvironment.Match.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
@@ -1549,7 +1552,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("ClientCertPassword", Constants.StarClientCert.Password)
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("UserConnectionString",
+            .WithEnvironment("ConnectionStrings__UserConnectionString",
                 _containerEnvironment.Komposit.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("JobSearch__BaseUrl", "https://" + GetName("jobsearch-webapi"))
             .WithEnvironment("VisiteringOgStatus__BaseUrl", "https://" + GetName("visiteringogstatus-webapi"))
@@ -1746,7 +1749,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .AddLogConfiguration("virksomhedsindsats")
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("UserConnectionString",
+            .WithEnvironment("ConnectionStrings__UserConnectionString",
                 _containerEnvironment.VirksomhedsIndsats.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
@@ -1848,7 +1851,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .AddLogConfiguration("visiteringogstatus")
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("UserConnectionString",
+            .WithEnvironment("ConnectionStrings__UserConnectionString",
                 _containerEnvironment.VisiteringOgStatus.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
@@ -1933,7 +1936,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .AddLogConfiguration("ydelsesudstilling")
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("UserConnectionString",
+            .WithEnvironment("ConnectionStrings__UserConnectionString",
                 _containerEnvironment.Ydelsesudstilling.Database!.GetConnectionString(IsLocalHost))
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -2004,8 +2007,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration(GetName("identityserverbackend"))
-            .WithEnvironment("UserConnectionString",
-                _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__UserConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__DeployConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost)).WithEnvironment("ConnectionStrings__UserConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("IssuerUri", _containerEnvironment.IdentityServer.ToDockerExternalHttpsEndpoint(port))
             .WithEnvironment("UserAccessRestService__BaseUrl",
                 _containerEnvironment.AuthAccessEngine.ToDockerHttpsWebServiceUserEndpoint(
@@ -2056,7 +2059,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
             .WithImage($"starplatform.azurecr.io/identityserverseeder:{_containerEnvironment.IdentityServer.ImageVersion}")
             .WithName(GetName($"{GetName("identityserverbackend")}-seeder"))
-            .WithEnvironment("IdentityStoreOptions__ConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__UserConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__DeployConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("DomainSecrets__taxonomysecret", SecretTaxo)
             .WithEnvironment("DomainSecrets__ydelsesudstillingdomainsecret", SecretYdelsesudstilling)
             .WithEnvironment("DomainSecrets__eksternedatadomainsecret", SecretEksterneData)

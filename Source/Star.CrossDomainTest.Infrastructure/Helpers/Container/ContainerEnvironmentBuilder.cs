@@ -259,7 +259,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         _applications.Add(StarApplication.EksterneData);
         WithFullIam();
         WithEksterneDataDb();
-        WithStagingDwh();
+        WithStagingDwhDb();
         WithEksterneDataWebApi();
         WithEksterneDataEventPublisher();
 
@@ -1320,8 +1320,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithDependency(WithRabbitMq, _builtDependencies)
             .WithDependency(WithProfileData, _builtDependencies)
             .DependsOnExpression(() => _initContainer)
-            .WithImage($"starplatform.azurecr.io/eksternedata-webapi:2024.2-latest-stable")
-            //.WithImage($"starplatform.azurecr.io/eksternedata-webapi:{_containerEnvironment.EksterneData.ImageVersion}")
+            .WithImage($"starplatform.azurecr.io/eksternedata-webapi:{_containerEnvironment.EksterneData.ImageVersion}")
             .WithName(GetName("eksternedata-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -1366,7 +1365,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         };
     }
 
-    private void WithStagingDwh()
+    private void WithStagingDwhDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
         const string databaseName = "Staging_DWH";
@@ -1376,7 +1375,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         };
         var databaseFiles =
             new DatabaseFiles(
-                $"starplatform.azurecr.io/staging_dwh-db:{_containerEnvironment.EksterneData.ImageVersion}",
+                $"starplatform.azurecr.io/staging_dwh-db:{ContainerEnvironment.ImageVersionGithub}",  //BUG: This must be hardcoded to the latest github version untill azure devops publishes images
+                //$"starplatform.azurecr.io/staging_dwh-db:{_containerEnvironment.EksterneData.ImageVersion}",
                 databaseName, "Staging_DWH.mdf", "Staging_DWH_log.ldf", credentialSet);
 
         _dataFilesList.Add(databaseFiles);

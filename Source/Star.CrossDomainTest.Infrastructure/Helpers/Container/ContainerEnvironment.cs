@@ -7,7 +7,6 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     //Github and azure devops have slightly different patterns for version naming. Will be equalized over time when github repos move to AzureDevops.
     internal const string ImageVersionGithub = "latest-stable-2024-2";
     private const string ImageVersionAzureDevops = "2024.2-latest-stable";
-    private const string ImageVersionJobnet = "latest-stable-2024.2"; //Jobnet runs for now it's own branch pattern
 
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; internal set; }
     public IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; } = new List<DockerMockedServer<WebHookMockServerEndpoint>>();
@@ -29,7 +28,7 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public KompositEnvironment Komposit { get; internal set; } = new(ImageVersionGithub, null, null);
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null);
     public LssEnvironment Lss { get; internal set; } = new(ImageVersionGithub, null);
-    public JobnetEnvironment JobnetApp { get; internal set; } = new(ImageVersionJobnet, null, null, null);
+    public JobnetEnvironment JobnetApp { get; internal set; } = new(ImageVersionAzureDevops, null, null, null);
     public TaxonomyEnvironment Taxonomy { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public IdentityServerEnvironment IdentityServer { get; internal set; } = new(ImageVersionAzureDevops, null, null);

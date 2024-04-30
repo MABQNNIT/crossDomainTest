@@ -34,7 +34,7 @@ public static class Extensions
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableMedlemskabstilknytningsService}", val)
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableJwtTokenValidation}", val)
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableKestrel}", "true") //always use kestrel in crossdomain tests
-            .WithEnvironment($"FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true");
+            .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true");
     }
 
     public static string GetValueForDockerImage(this StarApplication application)

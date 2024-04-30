@@ -33,7 +33,6 @@ internal class EventWaiter
             await Task.Delay(100);
             var (stdout, _) = await container.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
 
-            string[] lines = stdout.GetLines();
             List<LogEntry> logEntries = LogParser.Parse(stdout).ToList();
 
             _logger.LogInformation("Searching for consumed event of type {type} in {container} from {publisher}. {contentLength}", publishedEvent.FullName, container.Name, publishedEvent.PublisherApplication.ToString(), stdout.Length);

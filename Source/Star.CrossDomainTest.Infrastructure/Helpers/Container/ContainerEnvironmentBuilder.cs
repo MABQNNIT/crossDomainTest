@@ -106,12 +106,19 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
+    bool _isIamInitialized = false;
     private IContainerEnvironmentBuilder WithFullIam()
     {
+        if (_isIamInitialized)
+        {
+            return this;
+        }
+
         WithIdentityServer();
         WithAuthAccess();
         WithMedlemskabstilknytning();
         WithApiGateway();
+        _isIamInitialized = true; //IAM might be requested to be setup multiple times, but we only want to do it once
 
         return this;
     }
@@ -539,21 +546,20 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .AddLogConfiguration("apigateway")
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
-            .WithEnvironment("FeatureManagement__DisableJwtTokenValidation", "true") //TODO: should be removed in april 2024
             .WithEnvironment("IdentityServerSettings__DiscoveryUrl", authorityUrl)
             .WithEnvironment("IdentityServerSettings__Authority", authorityUrl)
             .WithEnvironment("IdentityServerSettings__ValidIssuer", authorityUrl)
             .WithEnvironmentIfValueNotNull("YarpProxyAddressesSettings__TaxonomyBackend", taxonomyBackendUrl)
             .WithEnvironment("FeatureManagement__DisableAllRevocationChecks", "true")
             .WithEnvironment("ProviderOptions__CertificateForwardingHeader", "X-Forwarded-Tls-Client-Cert")
-            .WithEnvironment("DomainOptions__Settings__Taxonomy__Url", taxonomyBackendUrl)
-            .WithEnvironment("DomainOptions__Settings__Taxonomy__Secret", SecretTaxo)
             .WithEnvironment("CertificateSettings__CacheSize", "1024")
             .WithEnvironment("CertificateSettings__CacheEntryExpirationInMinutes", "2")
             .WithEnvironment("DomainOptions__Settings__Ydelsesudstilling__Secret", SecretYdelsesudstilling)
             .WithEnvironment("DomainOptions__Settings__Ydelsesudstilling__Url", ydelsesudstillingBackendUrl)
             .WithEnvironment("DomainOptions__Settings__EksterneData__Secret", SecretEksterneData)
             .WithEnvironment("DomainOptions__Settings__EksterneData__Url", eksterneDataBackendUrl)
+            .WithEnvironment("DomainOptions__Settings__Taxonomy__Secret", SecretTaxo)
+            .WithEnvironment("DomainOptions__Settings__Taxonomy__Url", taxonomyBackendUrl)
             .WithEnvironment("taxonomysecret", SecretTaxo)
             .WithEnvironment("ydelsesudstillingdomainsecret", SecretYdelsesudstilling)
             .WithEnvironment("eksternedatadomainsecret", SecretEksterneData)

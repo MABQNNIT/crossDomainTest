@@ -29,6 +29,8 @@ public static class Extensions
     {
         string val = isSit.ToString().ToLower();
         return container
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableJsonConsoleFormat}", "false")
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableFileLogging}", val) //this will be false in SIT production, but to ease troubleshooting we enable it in cross domain test
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableJwtSecurity}", val)
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableUnsecureHttpTraffic}", val)
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableMedlemskabstilknytningsService}", val)

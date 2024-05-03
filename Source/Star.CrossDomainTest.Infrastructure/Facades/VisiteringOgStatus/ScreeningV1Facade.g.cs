@@ -50,7 +50,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             return await Execute(x => x.GetScreeningRegistrationsAsync(activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetScreeningResultResponseDto> GetScreeningResult(Guid? screeningResultIdentifier)
+        public async Task<GetScreeningResultResponseDto> GetScreeningResult(Guid screeningResultIdentifier)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -59,13 +59,31 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             return await Execute(x => x.GetScreeningResultAsync(civilRegistrationIdentifier, screeningResultIdentifier, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<Byte[]> GetScreeningResultAsPdf(Guid? screeningResultIdentifier)
+        public async Task<GetScreeningResultResponseDto> GetScreeningResult()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetScreeningResultAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<Byte[]> GetScreeningResultAsPdf(Guid screeningResultIdentifier)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetScreeningResultAsPdfAsync(civilRegistrationIdentifier, screeningResultIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<Byte[]> GetScreeningResultAsPdf()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetScreeningResultAsPdfAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetScreeningResultsResponseDto> GetScreeningResults()

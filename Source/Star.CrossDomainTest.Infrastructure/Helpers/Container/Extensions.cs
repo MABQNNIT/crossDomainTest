@@ -56,6 +56,23 @@ public static class Extensions
         return value is null ? builder : builder.WithEnvironment(name, value);
     }
 
+    public static ContainerBuilder<T, T2, T3> WithEnvironments<T, T2, T3>(this ContainerBuilder<T, T2, T3> builder, IDictionary<string, string>? dictionary)
+        where T : ContainerBuilder<T, T2, T3>
+        where T2 : IContainer
+        where T3 : IContainerConfiguration
+    {
+
+        if (dictionary is not null)
+        {
+            foreach (var item in dictionary)
+            {
+                builder = builder.WithEnvironment(item.Key, item.Value);
+            }
+        }
+
+        return builder;
+    }
+
     public static ContainerBuilder<T, T2, T3> WithBindMounts<T, T2, T3>(this ContainerBuilder<T, T2, T3> builder, IEnumerable<string> responseFiles)
         where T : ContainerBuilder<T, T2, T3>
         where T2 : IContainer

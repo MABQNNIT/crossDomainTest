@@ -135,7 +135,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         WithAuthAccessDb();
         WithAuthAccessWebApi();
-        //WithEventReceiver(StarApplication.EksternKommunikation, WithAuthAccessEngineEventReceiver);
+        WithEventReceiver(StarApplication.EksternKommunikation, WithAuthAccessEngineEventReceiver);
     }
 
     private void WithMedlemskabstilknytning()
@@ -532,7 +532,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var eksterneDataBackendUrl = _containerEnvironment.EksterneData.ToDockerHttpEndpoint(GetName("eksternedata"));
 
         // Define the builder and add environment variables
-        var container = new WebApiBuilderApiGateWay(port) 
+        var container = new WebApiBuilderApiGateWay(port)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
             .WithImage($"starplatform.azurecr.io/apigateway:{_containerEnvironment.ApiGateway.ImageVersion}")
@@ -615,6 +615,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                     .AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
                 .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
                 .WithEnvironment("ClientCertPassword", cert.PasswordClearText)
+                .WithEnvironments(arg.AdditionalEnvironmentVariables)
                 .WithResourceMapping(cert.RawData, "/https/clientcert.pfx")
                 .Build();
             _containers.Add(container);
@@ -2297,7 +2298,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 "authaccessengine",
                 "ConnectionStrings__UserConnectionString",
                 _containerEnvironment.AuthAccessEngine.Database,
-                map[x]
+                map[x], new Dictionary<string, string>()
+                {
+                    {"AppSettings__CallerIdentifier", "NOT_USED"}
+                }
             ));
         return WithEventReceiver(args);
     }
@@ -2459,7 +2463,7 @@ public record EventReceiverArgs(
     string NameSeedPrefix,
     string ConnectionStringConfigurationName,
     DatabaseContext? DatabaseContext,
-    Action<EventReceiverContainer>? InitializationAction);
+    Action<EventReceiverContainer>? InitializationAction, IDictionary<string, string>? AdditionalEnvironmentVariables = null);
 
 public record DatabaseContext(DatabaseServer Server, string DatabaseName, UsernamePasswordSet Credentials);
 

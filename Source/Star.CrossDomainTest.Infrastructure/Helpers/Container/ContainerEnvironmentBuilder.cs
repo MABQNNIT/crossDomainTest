@@ -1898,7 +1898,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 $"starplatform.azurecr.io/visiteringogstatus-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.VisiteringOgStatus.ImageVersion}",
                 //ImageName: $"visiteringogstatus-borgerkomm-eventreceiver:latest",
                 "visiteringogstatus",
-                "ConnectionStrings__VisiteringOgStatusUserConnectionString",
+                "ConnectionStrings__UserConnectionString",
                 _containerEnvironment.VisiteringOgStatus.Database,
                 map[x]
             ));
@@ -2213,7 +2213,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 "medlemskabstilknytning",
                 "ConnectionStrings__UserConnectionString",
                 _containerEnvironment.Medlemskabstilknytning.Database,
-                map[x]
+                map[x], new Dictionary<string, string>()
+                {
+                    {"AppSettings__CallerIdentifier", "NOT_USED"}
+                }
             ));
         return WithEventReceiver(args);
     }

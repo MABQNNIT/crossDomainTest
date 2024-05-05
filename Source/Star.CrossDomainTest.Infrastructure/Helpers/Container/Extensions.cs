@@ -7,19 +7,19 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public static class Extensions
 {
-    public static ContainerBuilder<T, T2, T3> AddLogConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, string servicename)
+    public static ContainerBuilder<T, T2, T3> AddLogConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, string serviceName)
         where T : ContainerBuilder<T, T2, T3>
         where T2 : IContainer
         where T3 : IContainerConfiguration
     {
         return container
             .WithEnvironment("LOG_FILE_PATH", "starlogs")
-            .WithEnvironment("LOG_FILE_NAME", $"{servicename}.log")
+            .WithEnvironment("LOG_FILE_NAME", $"{serviceName}.log")
             .WithEnvironment("LOG_ENVIRONMENT_NAME", "Development")
             .WithEnvironment("LOG_MINIMUM_LEVEL", "Debug")
             .WithEnvironment("LOG_SILENT_FAIL", "false")
             .WithEnvironment("LOG_BLOCK_ASYNC_WHEN_FULL", "true")
-            .WithEnvironment("LOG_CONSOLE_MINIMUM_LEVEL", "Information");
+            .WithEnvironment("LOG_CONSOLE_MINIMUM_LEVEL", "Debug"); //This must be set to Debug to ensure that event listening system is working
     }
 
     public static T AddFeatures<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, bool isSit)

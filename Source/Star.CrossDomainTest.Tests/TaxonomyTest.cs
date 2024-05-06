@@ -57,10 +57,7 @@ public class TaxonomyTest
 
             var gentofte = AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte();
 
-            var exception = Assert.ThrowsAsync<ServiceCallFailedException>(async () => await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V1.CreateOccupation()));
-            Assert.NotNull(exception);
-            Assert.AreEqual(4575, exception?.ErrorCode);
-
+            await executor.InTaxonomy().AsJobCenter(gentofte).ExpectErrorCode(4575, x => x.EscoStar.V1.GetOccupations());
             var request = await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V2.GetOccupations());
 
             // Assert

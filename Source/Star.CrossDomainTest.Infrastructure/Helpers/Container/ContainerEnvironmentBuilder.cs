@@ -1,4 +1,5 @@
 using System.Security.Cryptography.X509Certificates;
+using DotNet.Testcontainers.Images;
 using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
 using Star.Borgerindsats.CrossDomainTest;
@@ -123,29 +124,25 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
-    private IContainerEnvironmentBuilder WithIdentityServer()
+    private void WithIdentityServer()
     {
         WithIdentityServerDb();
         //WithIdentityServerDbSeeder();
         WithIdentityServerWebApi();
-
-        return this;
     }
 
-    private IContainerEnvironmentBuilder WithAuthAccess()
+    private void WithAuthAccess()
     {
         WithAuthAccessDb();
         WithAuthAccessWebApi();
         WithEventReceiver(StarApplication.EksternKommunikation, WithAuthAccessEngineEventReceiver);
-        return this;
     }
 
-    private IContainerEnvironmentBuilder WithMedlemskabstilknytning()
+    private void WithMedlemskabstilknytning()
     {
         WithMedlemskabstilknytningDb();
         WithMedlemskabstilknytningWebApi();
         WithEventReceiver(StarApplication.Borgerkommunikation, WithMedlemskabstilknytningEventReceiver);
-        return this;
     }
 
     public IContainerEnvironmentBuilder WithStarLogin()
@@ -328,7 +325,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         _containers.Add(container);
         return this;
     }
-
 
     public IContainerEnvironmentBuilder WithMockServerWebHook(string scriptSubFolder)
     {
@@ -525,7 +521,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return this;
     }
 
-    private IContainerEnvironmentBuilder WithApiGateway()
+    private void WithApiGateway()
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("apigateway"));
 
@@ -536,7 +532,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var eksterneDataBackendUrl = _containerEnvironment.EksterneData.ToDockerHttpEndpoint(GetName("eksternedata"));
 
         // Define the builder and add environment variables
-        var container = new WebApiBuilderKyndryl(port) //apigateway should run with https
+        var container = new WebApiBuilderApiGateWay(port)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
             .WithImage($"starplatform.azurecr.io/apigateway:{_containerEnvironment.ApiGateway.ImageVersion}")
@@ -570,7 +566,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         // Update the environment and add the container
         _containerEnvironment.ApiGateway = _containerEnvironment.ApiGateway with { WebApi = container };
         _containers.Add(container);
-        return this;
     }
 
 
@@ -620,6 +615,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                     .AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()))
                 .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
                 .WithEnvironment("ClientCertPassword", cert.PasswordClearText)
+                .WithEnvironments(arg.AdditionalEnvironmentVariables)
                 .WithResourceMapping(cert.RawData, "/https/clientcert.pfx")
                 .Build();
             _containers.Add(container);
@@ -743,19 +739,19 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 .WithName(name)
                 .WithImage(item.ImageName)
                 .WithCleanUp(DoCleanUp)
+                .WithImagePullPolicy(imagePullPolicy: PullPolicy.Always)
                 .Build();
 
             await container.StartAsync();
 
-            string[] files = { item.DataFile, item.LogFile };
+            string[] files = [item.DataFile, item.LogFile];
 
             //Copy database files from source container to real sql server
             foreach (var file in files)
             {
                 var sourceFileBytes = await container.ReadFileAsync($"/app/{file}");
                 var destinationDataFilePath = $"/var/opt/mssql/data/{file}";
-                await _containerEnvironment.DatabaseServer.Container.CopyAsync(sourceFileBytes,
-                    destinationDataFilePath);
+                await _containerEnvironment.DatabaseServer.Container.CopyAsync(sourceFileBytes, destinationDataFilePath);
             }
 
             var sql = item.GetCreateDatabaseScript(files[0], files[1]);
@@ -769,7 +765,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             }
             catch (FileNotFoundException e)
             {
-                // TODO: We do need this file but not all have implemented it.
+                throw; // TODO: We do need this file but not all have implemented it.
             }
 
             foreach (var user in item.Credentials.GetAllUserNames())
@@ -1212,6 +1208,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     private void WithEksternkommunikationQueuedMessageDispatchService()
     {
+        var cert = ClientCertificateFactory.Create(OrganisationTypeCodeList.STAR);
         var container = new ContainerBuilder()
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.EksternKommunikation.Database)
@@ -1220,6 +1217,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithName(GetName("eksternkommunikation-queued-message-dispatch-service"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
+            .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
+            .WithEnvironment("ClientCertPassword", cert.PasswordClearText)
+            .WithResourceMapping(cert.RawData, "/https/clientcert.pfx")
             .WithEnvironment("AppSettings__CallerIdentifier", "CVR:55568510-FID:9200000000964")
             .WithEnvironment("AppSettings__EnvironmentName", "CROSSDOMAINTEST")
             .WithEnvironment("AppSettings__MinimumDurationBetweenBackgroundTaskRunsInSeconds", "10")
@@ -1322,9 +1322,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("eksternedata-webapi"));
 
-        var container = new WebApiBuilderKyndryl(port)
+        var container = new WebApiBuilderSit(port)
             .WithDependency(WithRabbitMq, _builtDependencies)
-            .WithDependency(WithProfileData, _builtDependencies)
             .DependsOnExpression(() => _initContainer)
             .WithImage($"starplatform.azurecr.io/eksternedata-webapi:{_containerEnvironment.EksterneData.ImageVersion}")
             .WithName(GetName("eksternedata-webapi"))
@@ -1382,7 +1381,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var databaseFiles =
             new DatabaseFiles(
                 $"starplatform.azurecr.io/staging_dwh-db:{ContainerEnvironment.ImageVersionGithub}",  //BUG: This must be hardcoded to the latest github version untill azure devops publishes images
-                //$"starplatform.azurecr.io/staging_dwh-db:{_containerEnvironment.EksterneData.ImageVersion}",
+                                                                                                      //$"starplatform.azurecr.io/staging_dwh-db:{_containerEnvironment.EksterneData.ImageVersion}",
                 databaseName, "Staging_DWH.mdf", "Staging_DWH_log.ldf", credentialSet);
 
         _dataFilesList.Add(databaseFiles);
@@ -1706,10 +1705,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
-
+        
         var databaseFiles =
-            new DatabaseFiles($"starplatform.azurecr.io/taxonomy-db-thin:{_containerEnvironment.Taxonomy.ImageVersion}",
-                databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
+            new DatabaseFiles($"starplatform.azurecr.io/taxonomy-db-thin:latest-stable", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);  //BUG: This image does not follow the pattern of the other images, so it is hardcoded here
+        //new DatabaseFiles($"starplatform.azurecr.io/taxonomy-db-thin:{_containerEnvironment.Taxonomy.ImageVersion}", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
         _dataFilesList.Add(databaseFiles);
     }
 
@@ -1899,7 +1898,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 $"starplatform.azurecr.io/visiteringogstatus-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.VisiteringOgStatus.ImageVersion}",
                 //ImageName: $"visiteringogstatus-borgerkomm-eventreceiver:latest",
                 "visiteringogstatus",
-                "ConnectionStrings__VisiteringOgStatusUserConnectionString",
+                "ConnectionStrings__UserConnectionString",
                 _containerEnvironment.VisiteringOgStatus.Database,
                 map[x]
             ));
@@ -1934,7 +1933,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var container = new WebApiBuilderSit(port)
             .DependsOnExpression(() => _initContainer)
             .WithDependency(WithRabbitMq, _builtDependencies)
-            .WithDependency(WithProfileData, _builtDependencies)
             .WithImage(
                 $"starplatform.azurecr.io/ydelsesudstilling-webapi:{_containerEnvironment.Ydelsesudstilling.ImageVersion}")
             .WithName(GetName("ydelsesudstilling-webapi"))
@@ -2215,7 +2213,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 "medlemskabstilknytning",
                 "ConnectionStrings__UserConnectionString",
                 _containerEnvironment.Medlemskabstilknytning.Database,
-                map[x]
+                map[x], new Dictionary<string, string>()
+                {
+                    {"AppSettings__CallerIdentifier", "NOT_USED"}
+                }
             ));
         return WithEventReceiver(args);
     }
@@ -2300,7 +2301,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 "authaccessengine",
                 "ConnectionStrings__UserConnectionString",
                 _containerEnvironment.AuthAccessEngine.Database,
-                map[x]
+                map[x], new Dictionary<string, string>()
+                {
+                    {"AppSettings__CallerIdentifier", "NOT_USED"}
+                }
             ));
         return WithEventReceiver(args);
     }
@@ -2462,7 +2466,7 @@ public record EventReceiverArgs(
     string NameSeedPrefix,
     string ConnectionStringConfigurationName,
     DatabaseContext? DatabaseContext,
-    Action<EventReceiverContainer>? InitializationAction);
+    Action<EventReceiverContainer>? InitializationAction, IDictionary<string, string>? AdditionalEnvironmentVariables = null);
 
 public record DatabaseContext(DatabaseServer Server, string DatabaseName, UsernamePasswordSet Credentials);
 

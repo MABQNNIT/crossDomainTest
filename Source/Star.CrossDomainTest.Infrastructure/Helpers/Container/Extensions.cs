@@ -7,19 +7,19 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 public static class Extensions
 {
-    public static ContainerBuilder<T, T2, T3> AddLogConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, string servicename)
+    public static ContainerBuilder<T, T2, T3> AddLogConfiguration<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, string serviceName)
         where T : ContainerBuilder<T, T2, T3>
         where T2 : IContainer
         where T3 : IContainerConfiguration
     {
         return container
             .WithEnvironment("LOG_FILE_PATH", "starlogs")
-            .WithEnvironment("LOG_FILE_NAME", $"{servicename}.log")
+            .WithEnvironment("LOG_FILE_NAME", $"{serviceName}.log")
             .WithEnvironment("LOG_ENVIRONMENT_NAME", "Development")
             .WithEnvironment("LOG_MINIMUM_LEVEL", "Debug")
             .WithEnvironment("LOG_SILENT_FAIL", "false")
             .WithEnvironment("LOG_BLOCK_ASYNC_WHEN_FULL", "true")
-            .WithEnvironment("LOG_CONSOLE_MINIMUM_LEVEL", "Information");
+            .WithEnvironment("LOG_CONSOLE_MINIMUM_LEVEL", "Debug"); //This must be set to Debug to ensure that event listening system is working
     }
 
     public static T AddFeatures<T, T2, T3>(this ContainerBuilder<T, T2, T3> container, bool isSit)
@@ -29,6 +29,8 @@ public static class Extensions
     {
         string val = isSit.ToString().ToLower();
         return container
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableJsonConsoleFormat}", "false")
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableFileLogging}", val) //this will be false in SIT production, but to ease troubleshooting we enable it in cross domain test
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableJwtSecurity}", val)
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableUnsecureHttpTraffic}", val)
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableMedlemskabstilknytningsService}", val)
@@ -52,6 +54,23 @@ public static class Extensions
         where T3 : IContainerConfiguration
     {
         return value is null ? builder : builder.WithEnvironment(name, value);
+    }
+
+    public static ContainerBuilder<T, T2, T3> WithEnvironments<T, T2, T3>(this ContainerBuilder<T, T2, T3> builder, IDictionary<string, string>? dictionary)
+        where T : ContainerBuilder<T, T2, T3>
+        where T2 : IContainer
+        where T3 : IContainerConfiguration
+    {
+
+        if (dictionary is not null)
+        {
+            foreach (var item in dictionary)
+            {
+                builder = builder.WithEnvironment(item.Key, item.Value);
+            }
+        }
+
+        return builder;
     }
 
     public static ContainerBuilder<T, T2, T3> WithBindMounts<T, T2, T3>(this ContainerBuilder<T, T2, T3> builder, IEnumerable<string> responseFiles)

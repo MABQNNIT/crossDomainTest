@@ -25,7 +25,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             _endpointProvider = serviceProvider.GetRequiredService<IVisiteringOgStatusEndpointProvider>();
         }
 
-        public async Task<Guid> CreateEnrollment(Guid? tilmeldingIdentifier, CreateEnrollmentRequestDto body)
+        public async Task<Guid> CreateEnrollment(Guid tilmeldingIdentifier, CreateEnrollmentRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -35,7 +35,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             return await Execute(x => x.CreateEnrollmentAsync(civilRegistrationIdentifier, tilmeldingIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<Guid> CreateEnrollment(Guid? tilmeldingIdentifier, Action<CreateEnrollmentRequestDtoWrapper>? action = null)
+        public async Task<Guid> CreateEnrollment(Guid tilmeldingIdentifier, Action<CreateEnrollmentRequestDtoWrapper>? action = null)
         {
             CreateEnrollmentRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateEnrollmentInEnrollmentV1Facade();
             action?.Invoke(input);
@@ -55,6 +55,25 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
              {
                  return new CreateEnrollmentRequestDto(EnrollmentEventDate, ClientCategoryTypeIdentifier, CurrentUnemploymentStatus, EnrollmentDate);
              }
+        }
+
+        public async Task<Guid> CreateEnrollment(CreateEnrollmentRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.CreateEnrollmentAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<Guid> CreateEnrollment(Action<CreateEnrollmentRequestDtoWrapper>? action = null)
+        {
+            CreateEnrollmentRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateEnrollmentInEnrollmentV1Facade();
+            action?.Invoke(input);
+            CreateEnrollmentRequestDto body = input.Build();
+
+            return await CreateEnrollment(body);
         }
 
         public async Task<GetEnrollmentsResponseDto> GetEnrollment(Guid enrollmentId, string tilmeldingId)

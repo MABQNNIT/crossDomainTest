@@ -25,7 +25,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             _endpointProvider = serviceProvider.GetRequiredService<IVisiteringOgStatusEndpointProvider>();
         }
 
-        public async Task<Guid> CreateAbsence(Guid? fravaerIdentifier, CreateAbsenceRequestDto body)
+        public async Task<Guid> CreateAbsence(Guid fravaerIdentifier, CreateAbsenceRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -35,7 +35,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             return await Execute(x => x.CreateAbsenceAsync(civilRegistrationIdentifier, fravaerIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<Guid> CreateAbsence(Guid? fravaerIdentifier, Action<CreateAbsenceRequestDtoWrapper>? action = null)
+        public async Task<Guid> CreateAbsence(Guid fravaerIdentifier, Action<CreateAbsenceRequestDtoWrapper>? action = null)
         {
             CreateAbsenceRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateAbsenceInAbsenceV1Facade();
             action?.Invoke(input);
@@ -57,6 +57,25 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
              {
                  return new CreateAbsenceRequestDto(NotificationDate, AbsenceCauseTypeidentifier, AbsenceComment, AbsenceTypeidentifier, EndDate, StartDate);
              }
+        }
+
+        public async Task<Guid> CreateAbsence(CreateAbsenceRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.CreateAbsenceAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<Guid> CreateAbsence(Action<CreateAbsenceRequestDtoWrapper>? action = null)
+        {
+            CreateAbsenceRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateAbsenceInAbsenceV1Facade();
+            action?.Invoke(input);
+            CreateAbsenceRequestDto body = input.Build();
+
+            return await CreateAbsence(body);
         }
 
         public async Task DeleteAbsence(Guid fravaerIdentifier, string correctionComment)

@@ -6,6 +6,12 @@ namespace Star.CrossDomainTest.Tests
     {
         private static IContainerEnvironment? _environment = null;
 
+        [OneTimeSetUp]
+        public void Init()
+        {
+            _environment = TestExecutor.StartReusableEnvironment(GetEnvironmentBuilder).GetAwaiter().GetResult();
+        }
+
         [Test]
         [JiraIssue("TODO")]
         [Sequential]
@@ -169,20 +175,13 @@ namespace Star.CrossDomainTest.Tests
 
         private async Task BuildPerson(Func<string, string, TestPersonBuilder> getPersonBuilder)
         {
-            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
-
             string jobCenter = "10100";
             string municipality = "101";
             TestPersonBuilder builder = getPersonBuilder(jobCenter, municipality);
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
+            await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, _environment!))
             {
             }
-        }
-
-        private static async Task<IContainerEnvironment> GetEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
-        {
-            return _environment ??= await GetEnvironmentBuilder().StartEnvironment(onAfterDatabaseStartup);
         }
 
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()

@@ -6,6 +6,12 @@ public class KompositTest
 {
     private static IContainerEnvironment? _environment = null;
 
+    [OneTimeSetUp]
+    public void Init()
+    {
+        _environment = TestExecutor.StartReusableEnvironment(GetEnvironmentBuilder).GetAwaiter().GetResult();
+    }
+
     [Test]
     [JiraIssue("TODO")]
     [Sequential]
@@ -13,7 +19,7 @@ public class KompositTest
     {
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
+        await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, _environment!))
         {
             var result = await executor.InKomposit().AsStar().Call(x => x.CodeLists.V1.GetAllCodeLists());
             result.ReturnValue.Should().HaveCountGreaterThan(1); // Antallet af elementer er ikke vigtigt for denne test
@@ -27,16 +33,11 @@ public class KompositTest
     {
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
+        await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, _environment!))
         {
             var result = await executor.InKomposit().AsStar().Call(x => x.CodeLists.V1.GetAllErrorCodeList());
             result.ReturnValue.Should().HaveCountGreaterThan(1); // Antallet af elementer er ikke vigtigt for denne test
         }
-    }
-
-    private static async Task<IContainerEnvironment> GetEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
-    {
-        return _environment ??= await GetEnvironmentBuilder().StartEnvironment(onAfterDatabaseStartup);
     }
 
     private static IContainerEnvironmentBuilder GetEnvironmentBuilder()

@@ -6,13 +6,19 @@ namespace Star.CrossDomainTest.Tests
     {
         private static IContainerEnvironment? _environment = null;
 
+        [OneTimeSetUp]
+        public void Init()
+        {
+            _environment = TestExecutor.StartReusableEnvironment(GetEnvironmentBuilder).GetAwaiter().GetResult();
+        }
+
         [Test]
         [JiraIssue("TODO")]
         public async Task BorgerindsatsSimpleTest()
         {
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
+            await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, _environment!))
             {
                 await executor.InBorgerindsats().AsStar().Call(x => x.CodeLists.V1.GetCodeLists());
             }
@@ -22,7 +28,7 @@ namespace Star.CrossDomainTest.Tests
         public async Task BorgerindsatsDefaultCreatePlanTest()
         {
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager().WithPersonCategory(PersonCategoryTypeCodeList.Jobklar);
-            await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
+            await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, _environment!))
             {
                 await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
             }
@@ -33,7 +39,7 @@ namespace Star.CrossDomainTest.Tests
         {
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
+            await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, _environment!))
             {
                 await executor.InBorgerindsats().AsStar().Call(x => x.Aktivitet.V1.CreateAktivitet());
             }
@@ -44,7 +50,7 @@ namespace Star.CrossDomainTest.Tests
         {
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
+            await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, _environment!))
             {
                 var updateGuid = await executor.InBorgerindsats().AsStar().Call(x => x.Aktivitet.V1.CreateAktivitet());
                 await executor.InBorgerindsats().AsStar().Call(x => x.Aktivitet.V1.UpdateAktivitet(updateGuid.ReturnValue));
@@ -56,7 +62,7 @@ namespace Star.CrossDomainTest.Tests
         {
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
+            await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, _environment!))
             {
                 await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsforloeb(null));
             }
@@ -67,7 +73,7 @@ namespace Star.CrossDomainTest.Tests
         {
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
+            await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, _environment!))
             {
                 var rehabProcess = await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsforloeb(null));
                 await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsdokument(rehabProcess.ReturnValue, null));
@@ -79,7 +85,7 @@ namespace Star.CrossDomainTest.Tests
         {
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
+            await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, _environment!))
             {
                 var rehabProcess = await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsforloeb(null));
                 var rehabDocument = await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsdokument(rehabProcess.ReturnValue, null));
@@ -92,7 +98,7 @@ namespace Star.CrossDomainTest.Tests
         {
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
+            await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, _environment!))
             {
                 var rehabProcess = await executor.InBorgerindsats().AsStar().Call(x => x.Integrationslov.V1.CreateIntegrationslovsdata());
             }
@@ -103,7 +109,7 @@ namespace Star.CrossDomainTest.Tests
         {
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
+            await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, _environment!))
             {
                 var rehabProcess = await executor.InBorgerindsats().AsStar().Call(x => x.KravTilJobsoegning.V1.CreateKravTilJobsoegning());
             }
@@ -118,12 +124,6 @@ namespace Star.CrossDomainTest.Tests
                 await disposable.DisposeAsync();
             }
         }
-
-        private static async Task<IContainerEnvironment> GetEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
-        {
-            return _environment ??= await GetEnvironmentBuilder().StartEnvironment(onAfterDatabaseStartup);
-        }
-
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()

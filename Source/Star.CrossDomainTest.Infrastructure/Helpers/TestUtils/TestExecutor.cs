@@ -56,7 +56,7 @@ public class TestExecutor : IAsyncDisposable
     /// Use this property when you need to call into other APIs what need current environment as argument.
     /// </summary>
     public IContainerEnvironment Environment { get; }
-    
+
     /// <summary>
     /// This property container the test person/citizen that the test is running on behalf of.
     /// If your test does not need any TestPerson you can use the TestPersonBuilder.NoTestPerson method.
@@ -68,7 +68,7 @@ public class TestExecutor : IAsyncDisposable
     /// This property gives you access to the service provider that is used to resolve dependencies in the test.
     /// </summary>
     public IServiceProvider ServiceProvider { get; }
-    
+
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
@@ -111,17 +111,20 @@ public class TestExecutor : IAsyncDisposable
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
         IContainerEnvironment environment = await environmentBuilder.StartEnvironment(OnAfterDatabaseStartup);
-        TestPerson testPerson = await builder.Build(environment);
-
-        return new TestExecutor(environment, testPerson);
+        return await CreateFromExistingEnvironmentInternal(environment, builder, doDisposeEnvironment: true);
     }
 
-    //TODO: Add documentation (Søby)
-    public static async Task<TestExecutor> Create(TestPersonBuilder builder, Func<Func<IContainerEnvironment, Task>, Task<IContainerEnvironment>> getEnvironment)
+
+    public static Task<TestExecutor> CreateFromExistingEnvironment(TestPersonBuilder builder, IContainerEnvironment environment)
     {
-        IContainerEnvironment environment = await getEnvironment(OnAfterDatabaseStartup);
+        return CreateFromExistingEnvironmentInternal(environment, builder, doDisposeEnvironment: false);
+    }
+
+    private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, TestPersonBuilder builder, bool doDisposeEnvironment)
+    {
         TestPerson testPerson = await builder.Build(environment);
-        return new TestExecutor(environment, testPerson, false);
+
+        return new TestExecutor(environment, testPerson, doDisposeEnvironment);
     }
 
     //TODO: move to a separate helper class
@@ -450,8 +453,8 @@ public class TestExecutor : IAsyncDisposable
         await SaveContainerLogs(Environment);
 
         //lets ensure that Guid.Empty has not been used - eg. as MetaDataJson correlation id
-        var faultedItems = await Environment.DatabaseServer.Container.GetExtendedEventWrapper().GetExtendedEvents(x=> x.SqlText is not null && x.SqlText.Contains(Guid.Empty.ToString()));
-        
+        var faultedItems = await Environment.DatabaseServer.Container.GetExtendedEventWrapper().GetExtendedEvents(x => x.SqlText is not null && x.SqlText.Contains(Guid.Empty.ToString()));
+
         //TODO: include below assert when we have fixed issues with Guid.Empty
         //Assert.AreEqual(0, faultedItems.Count, "Guid.Empty has been used in sql which seems suspicious");
 
@@ -507,5 +510,10 @@ public class TestExecutor : IAsyncDisposable
         });
 
         return _context;
+    }
+
+    public static async Task<IContainerEnvironment?> StartReusableEnvironment(Func<IContainerEnvironmentBuilder> getEnvironmentBuilder)
+    {
+        return await getEnvironmentBuilder().StartEnvironment(OnAfterDatabaseStartup);
     }
 }

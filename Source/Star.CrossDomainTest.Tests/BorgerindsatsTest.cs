@@ -121,10 +121,10 @@ namespace Star.CrossDomainTest.Tests
 
         private static async Task<IContainerEnvironment> GetEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
         {
-            return _environment ??= await GetEnvironmentBuilder2().StartEnvironment(onAfterDatabaseStartup);
+            return _environment ??= await GetEnvironmentBuilder().StartEnvironment(onAfterDatabaseStartup);
         }
 
-        private static IContainerEnvironmentBuilder GetEnvironmentBuilder2()
+        private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithBorgerindsats();

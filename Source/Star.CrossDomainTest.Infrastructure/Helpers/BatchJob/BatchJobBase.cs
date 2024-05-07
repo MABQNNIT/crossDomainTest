@@ -26,7 +26,7 @@ public abstract class BatchJobBase : IBatchJob
         BuildBatchJobContainerDelegate? buildContainer = GetBatchJobContainer(environment);
         if (buildContainer is null)
         {
-            throw new ArgumentException($"Container for batchjob '{Name}' not added to environmentbuilder");
+            throw new ArgumentException($"Container for batchjob '{Name}' not added to {nameof(ContainerEnvironmentBuilder)}");
         }
 
         await using (IContainer container = buildContainer(Name, CorrelationId))

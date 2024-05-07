@@ -1131,12 +1131,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 //.WithImage($"jobsearch-batchjobrunner:latest")
                 .WithName(GetName($"jobsearch-batchjobs-{batchJobName.ToLower()}"))
                 .WithCleanUp(DoCleanUp)
+                .AddLogConfiguration("jobsearch-batchjobrunner")
+                .AddBatchjobFeatures()
                 .WithNetwork(_network)
                 .AddEventBrokerPublisherConfiguration(GetName)
                 .WithEnvironment("ConnectionStrings__UserConnectionString",
                     _containerEnvironment.JobSearch.Database!.GetConnectionString(IsLocalHost))
                 .WithEnvironment("CorrelationId", correlationId.ToString())
-                .WithEntrypoint("dotnet", "Star.JobSearch.Cv.BatchJobRunner.dll", "/name", batchJobName)
+                .WithEntrypoint("dotnet", "Star.JobSearch.Cv.BatchJobRunner.dll", "--name=" + batchJobName)
                 .WithEnvironment("BatchLogServiceGateway__CertificateFileName", "/https/clientcert.pfx")
                 .WithEnvironment("BatchLogServiceGateway__CertificatePassword", Constants.StarClientCert.Password)
                 .WithResourceMapping(cert.RawData, "/https/clientcert.pfx")
@@ -1350,10 +1352,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 .WithDependency(WithRabbitMq, _builtDependencies)
                 .DependsOnExpression(() => _containerEnvironment.EksterneData.StagingDatabase)
                 .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
-                .WithImage(
-                    $"starplatform.azurecr.io/eksternedata-eventpublisher:{_containerEnvironment.EksterneData.ImageVersion}")
+                .WithImage($"starplatform.azurecr.io/eksternedata-eventpublisher:{_containerEnvironment.EksterneData.ImageVersion}")
                 .WithName(GetName($"eksternedata-batchjobs-{batchJobName.ToLower()}"))
                 .WithCleanUp(DoCleanUp)
+                .AddLogConfiguration("eksternedata-eventpublisher")
+                .AddBatchjobFeatures()
                 .WithNetwork(_network)
                 .AddEventBrokerPublisherConfiguration(GetName)
                 .WithEnvironment("BiStaging",
@@ -1361,7 +1364,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 .WithEnvironment("ConnectionStrings__BiStaging",
                     _containerEnvironment.EksterneData.StagingDatabase!.GetConnectionString(IsLocalHost))
                 .WithEnvironment("CorrelationId", correlationId.ToString())
-                .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJobName)
+                .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll")
+                .WithCommand("--name=BorgerstamdataOpdateretEventV2")
                 .Build();
 
         _containerEnvironment.EksterneData = _containerEnvironment.EksterneData with

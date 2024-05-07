@@ -7,7 +7,7 @@ public abstract class ReusableEnvironmentBase
     [OneTimeSetUp]
     public void OneTimeSetUp()
     {
-        Environment = TestExecutor.StartReusableEnvironment(GetEnvironmentBuilder).GetAwaiter().GetResult();
+        Environment = TestExecutor.StartReusableEnvironment(GetEnvironmentBuilder()).GetAwaiter().GetResult();
     }
 
     [OneTimeTearDown]

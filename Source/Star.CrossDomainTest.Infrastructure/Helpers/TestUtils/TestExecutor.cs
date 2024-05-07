@@ -110,10 +110,9 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
-        IContainerEnvironment environment = await environmentBuilder.StartEnvironment(OnAfterDatabaseStartup);
+        IContainerEnvironment environment = await StartReusableEnvironment(environmentBuilder);
         return await CreateFromExistingEnvironmentInternal(environment, builder, doDisposeEnvironment: true);
     }
-
 
     public static Task<TestExecutor> CreateFromExistingEnvironment(TestPersonBuilder builder, IContainerEnvironment environment)
     {
@@ -512,8 +511,8 @@ public class TestExecutor : IAsyncDisposable
         return _context;
     }
 
-    public static async Task<IContainerEnvironment?> StartReusableEnvironment(Func<IContainerEnvironmentBuilder> getEnvironmentBuilder)
+    public static async Task<IContainerEnvironment> StartReusableEnvironment(IContainerEnvironmentBuilder environmentBuilder)
     {
-        return await getEnvironmentBuilder().StartEnvironment(OnAfterDatabaseStartup);
+        return await environmentBuilder.StartEnvironment(OnAfterDatabaseStartup);
     }
 }

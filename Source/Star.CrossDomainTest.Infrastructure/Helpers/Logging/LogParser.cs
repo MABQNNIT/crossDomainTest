@@ -30,11 +30,11 @@ internal static class LogParser
                 }
 
                 currentSeverity = SeverityMap[match.Groups[1].Value];
+                builder.AppendLine(line.Substring(6)); // De første 6 tegn er reserveret til severity fx "fail: ". Alt efter de første 6 tegn er en del af 
             }
-
-            if (line.Length >= 6) // De første 6 tegn er reserveret til severity fx "fail: ". Alt efter de første 6 tegn er en del af 
+            else
             {
-                builder.AppendLine(line.Substring(6));
+                builder.AppendLine(line.TrimStart());
             }
         }
 

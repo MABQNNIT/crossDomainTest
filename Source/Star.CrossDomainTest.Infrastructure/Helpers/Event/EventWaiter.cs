@@ -77,7 +77,11 @@ internal class EventWaiter
             var match = EventConsumeIgnoredRegex.Match(line);
             if (match.Success)
             {
-                return match.Groups[2].Value.Equals(messageId.ToString(), StringComparison.InvariantCultureIgnoreCase);
+                bool isIgnored = match.Groups[2].Value.Equals(messageId.ToString(), StringComparison.InvariantCultureIgnoreCase);
+                if (isIgnored)
+                {
+                    return true;
+                }
             }
         }
 
@@ -99,19 +103,15 @@ internal class EventWaiter
 
     private bool HasMessageConsumptionStarted(LogEntry logEntry, Guid messageId)
     {
-        string[] lines = logEntry.Message.GetLines();
-
-        if (lines.Length < 2)
+        foreach (var line in logEntry.Message.GetLines())
         {
-            return false;
-        }
-
-        var match = EventConsumeStartedRegex.Match(lines[1]);
-        if (match.Success)
-        {
-            string json = match.Groups[1].Value;
-            EventMetadata metadata = JsonSerializer.Deserialize<EventMetadata>(json) ?? throw new Exception("Unable to deserialize");
-            return metadata.MessageId == messageId;
+            var match = EventConsumeStartedRegex.Match(line);
+            if (match.Success)
+            {
+                string json = match.Groups[1].Value;
+                EventMetadata metadata = JsonSerializer.Deserialize<EventMetadata>(json) ?? throw new Exception("Unable to deserialize");
+                return metadata.MessageId == messageId;
+            }
         }
 
         return false;
@@ -119,22 +119,21 @@ internal class EventWaiter
 
     private bool HasMessageConsumptionCompletedSuccessfully(LogEntry logEntry, Guid messageId)
     {
-        string[] lines = logEntry.Message.GetLines();
-
-        if (lines.Length < 2)
+        foreach (var line in logEntry.Message.GetLines())
         {
-            return false;
+            System.Text.RegularExpressions.Match match = EventConsumeEndedRegex.Match(line);
+            if (match.Success)
+            {
+                string json = match.Groups[1].Value;
+                EventMetadata metadata = JsonSerializer.Deserialize<EventMetadata>(json) ?? throw new Exception("Unable to deserialize");
+                if (metadata.MessageId == messageId)
+                {
+                    return true;
+                }
+            }
         }
 
-        System.Text.RegularExpressions.Match match = EventConsumeEndedRegex.Match(lines[1]);
-        if (!match.Success)
-        {
-            return false;
-        }
-
-        string json = match.Groups[1].Value;
-        EventMetadata metadata = JsonSerializer.Deserialize<EventMetadata>(json) ?? throw new Exception("Unable to deserialize");
-        return metadata.MessageId == messageId;
+        return false;
     }
 
     private bool HasMessageConsumptionFailed(LogEntry logEntry, Guid messageId, out string errorMessage)
@@ -142,21 +141,19 @@ internal class EventWaiter
         errorMessage = string.Empty;
         string[] lines = logEntry.Message.GetLines();
 
-        if (lines.Length < 2)
+        foreach (var line in lines)
         {
-            return false;
-        }
-
-        System.Text.RegularExpressions.Match match = EventConsumeFailedPattern.Match(lines[1]);
-        if (match.Success)
-        {
-            string json = match.Groups[1].Value;
-            EventMetadata metadata = JsonSerializer.Deserialize<EventMetadata>(json) ?? throw new Exception("Unable to deserialize");
-
-            if (metadata.MessageId == messageId)
+            System.Text.RegularExpressions.Match match = EventConsumeFailedPattern.Match(line);
+            if (match.Success)
             {
-                errorMessage = match.Groups[2].Value + Environment.NewLine + string.Join(Environment.NewLine, lines.Skip(2));
-                return true;
+                string json = match.Groups[1].Value;
+                EventMetadata metadata = JsonSerializer.Deserialize<EventMetadata>(json) ?? throw new Exception("Unable to deserialize");
+
+                if (metadata.MessageId == messageId)
+                {
+                    errorMessage = match.Groups[2].Value + Environment.NewLine + string.Join(Environment.NewLine, lines);
+                    return true;
+                }
             }
         }
 

@@ -1126,9 +1126,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             new ContainerBuilder()
                 .WithDependency(WithRabbitMq, _builtDependencies)
                 .WithDependency(WithProfileData, _builtDependencies)
-                .WithImage(
-                    $"starplatform.azurecr.io/jobsearch-batchjobrunner:{_containerEnvironment.EksterneData.ImageVersion}")
-                //.WithImage($"jobsearch-batchjobrunner:latest")
+                .WithImage($"starplatform.azurecr.io/jobsearch-batchjobrunner:{_containerEnvironment.JobSearch.ImageVersion}")
                 .WithName(GetName($"jobsearch-batchjobs-{batchJobName.ToLower()}"))
                 .WithCleanUp(DoCleanUp)
                 .AddLogConfiguration("jobsearch-batchjobrunner")
@@ -1384,8 +1382,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         };
         var databaseFiles =
             new DatabaseFiles(
-                $"starplatform.azurecr.io/staging_dwh-db:{ContainerEnvironment.ImageVersionGithub}",  //BUG: This must be hardcoded to the latest github version untill azure devops publishes images
-                                                                                                      //$"starplatform.azurecr.io/staging_dwh-db:{_containerEnvironment.EksterneData.ImageVersion}",
+                $"starplatform.azurecr.io/eksternedata-staging_dwh-db:{_containerEnvironment.EksterneData.ImageVersion}",
                 databaseName, "Staging_DWH.mdf", "Staging_DWH_log.ldf", credentialSet);
 
         _dataFilesList.Add(databaseFiles);

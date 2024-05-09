@@ -2,7 +2,7 @@
 
 namespace Star.CrossDomainTest.Tests
 {
-    public class PersonaTest : ReusableEnvironmentBase
+    public class PersonaTest : ReusableEnvironmentTestBase
     {
         [Test]
         [JiraIssue("TODO")]
@@ -162,7 +162,7 @@ namespace Star.CrossDomainTest.Tests
             string municipality = "101";
             TestPersonBuilder builder = getPersonBuilder(jobCenter, municipality);
 
-            await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment!))
+            await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment))
             {
             }
         }

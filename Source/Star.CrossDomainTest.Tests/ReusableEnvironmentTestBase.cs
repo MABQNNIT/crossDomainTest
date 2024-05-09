@@ -1,6 +1,6 @@
 ﻿namespace Star.CrossDomainTest.Tests;
 
-public abstract class ReusableEnvironmentBase
+public abstract class ReusableEnvironmentTestBase
 {
     protected IContainerEnvironment? Environment { get; private set; } = null;
 

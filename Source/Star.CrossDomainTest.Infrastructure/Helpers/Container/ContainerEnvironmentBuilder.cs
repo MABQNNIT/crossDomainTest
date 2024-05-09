@@ -1111,7 +1111,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 $"starplatform.azurecr.io/jobsearch-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.JobSearch.ImageVersion}",
                 //ImageName: $"jobsearch-{x.GetValueForDockerImage()}-eventreceiver:latest",
                 "jobsearch",
-                "ConnectionStrings__UserConnectionString",
+                "ConnectionStrings__JobSearchUserConnectionString", //BUG: when jobsearch image is updated to 2024-2, this should be updated as well --> ConnectionStrings__UserConnectionString
                 _containerEnvironment.JobSearch.Database,
                 map[x]
             ));

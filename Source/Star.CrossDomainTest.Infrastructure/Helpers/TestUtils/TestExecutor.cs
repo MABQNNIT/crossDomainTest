@@ -114,8 +114,13 @@ public class TestExecutor : IAsyncDisposable
         return await CreateFromExistingEnvironmentInternal(environment, builder, doDisposeEnvironment: true);
     }
 
-    public static Task<TestExecutor> CreateFromExistingEnvironment(TestPersonBuilder builder, IContainerEnvironment environment)
+    public static Task<TestExecutor> CreateFromExistingEnvironment(TestPersonBuilder builder, IContainerEnvironment? environment)
     {
+        if (environment is null)
+        {
+            throw new ArgumentNullException(nameof(environment));
+        }
+
         return CreateFromExistingEnvironmentInternal(environment, builder, doDisposeEnvironment: false);
     }
 

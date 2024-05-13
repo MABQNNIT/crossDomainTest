@@ -39,6 +39,15 @@ public static class Extensions
             .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true");
     }
 
+    public static T AddBatchjobFeatures<T, T2, T3>(this ContainerBuilder<T, T2, T3> container)
+        where T : ContainerBuilder<T, T2, T3>
+        where T2 : IContainer
+        where T3 : IContainerConfiguration
+    {
+        return container
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableReportingToBatchLogService}", "false");
+    }
+
     public static string GetValueForDockerImage(this StarApplication application)
     {
         return application switch

@@ -2,10 +2,8 @@
 
 namespace Star.CrossDomainTest.Tests
 {
-    public class PersonaTest
+    public class PersonaTest : ReusableEnvironmentTestBase
     {
-        private static IContainerEnvironment? _environment = null;
-
         [Test]
         [JiraIssue("TODO")]
         [Sequential]
@@ -158,34 +156,18 @@ namespace Star.CrossDomainTest.Tests
             return BuildPerson(TestPersonBuilder.DataCatalog.GetOvergangsydelsesmodtager);
         }
 
-        [OneTimeTearDown]
-        public async Task OneTimeTearDown()
-        {
-            if (_environment is IAsyncDisposable disposable)
-            {
-                await disposable.DisposeAsync();
-            }
-        }
-
         private async Task BuildPerson(Func<string, string, TestPersonBuilder> getPersonBuilder)
         {
-            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
-
             string jobCenter = "10100";
             string municipality = "101";
             TestPersonBuilder builder = getPersonBuilder(jobCenter, municipality);
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
+            await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment))
             {
             }
         }
 
-        private async static Task<IContainerEnvironment> GetEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
-        {
-            return _environment ??= await GetEnvironmentBuilder().StartEnvironment(onAfterDatabaseStartup);
-        }
-
-        private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
+        protected override IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
                 .WithJobSearch()

@@ -2,18 +2,15 @@
 
 namespace Star.CrossDomainTest.Tests.Komposit;
 
-public class KompositTest
+public class KompositTest : ReusableEnvironmentTestBase
 {
-    private static IContainerEnvironment? _environment = null;
-
     [Test]
     [JiraIssue("TODO")]
-    [Sequential]
     public async Task Komposit_GetAllCodeLists_ExpectSuccess()
     {
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
+        await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment))
         {
             var result = await executor.InKomposit().AsStar().Call(x => x.CodeLists.V1.GetAllCodeLists());
             result.ReturnValue.Should().HaveCountGreaterThan(1); // Antallet af elementer er ikke vigtigt for denne test
@@ -22,24 +19,18 @@ public class KompositTest
 
     [Test]
     [JiraIssue("TODO")]
-    [Sequential]
     public async Task Komposit_GetAllErrorCodes_ExpectSuccess()
     {
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, GetEnvironment))
+        await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment))
         {
             var result = await executor.InKomposit().AsStar().Call(x => x.CodeLists.V1.GetAllErrorCodeList());
             result.ReturnValue.Should().HaveCountGreaterThan(1); // Antallet af elementer er ikke vigtigt for denne test
         }
     }
 
-    private static async Task<IContainerEnvironment> GetEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
-    {
-        return _environment ??= await GetEnvironmentBuilder().StartEnvironment(onAfterDatabaseStartup);
-    }
-
-    private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
+    protected override IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
         return ContainerEnvironmentBuilderFactory.Create()
             .WithKomposit()
@@ -54,14 +45,4 @@ public class KompositTest
             .WithBorgerindsats()
             .WithMatch();
     }
-
-    [OneTimeTearDown]
-    public async Task OneTimeTearDown()
-    {
-        if (_environment is IAsyncDisposable disposable)
-        {
-            await disposable.DisposeAsync();
-        }
-    }
 }
-

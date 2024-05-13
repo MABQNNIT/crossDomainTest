@@ -1111,7 +1111,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 $"starplatform.azurecr.io/jobsearch-{x.GetValueForDockerImage()}-eventreceiver:{_containerEnvironment.JobSearch.ImageVersion}",
                 //ImageName: $"jobsearch-{x.GetValueForDockerImage()}-eventreceiver:latest",
                 "jobsearch",
-                "ConnectionStrings__UserConnectionString",
+                "ConnectionStrings__JobSearchUserConnectionString", //BUG: when jobsearch image is updated to 2024-2, this should be updated as well --> ConnectionStrings__UserConnectionString
                 _containerEnvironment.JobSearch.Database,
                 map[x]
             ));
@@ -1126,17 +1126,17 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             new ContainerBuilder()
                 .WithDependency(WithRabbitMq, _builtDependencies)
                 .WithDependency(WithProfileData, _builtDependencies)
-                .WithImage(
-                    $"starplatform.azurecr.io/jobsearch-batchjobrunner:{_containerEnvironment.EksterneData.ImageVersion}")
-                //.WithImage($"jobsearch-batchjobrunner:latest")
+                .WithImage($"starplatform.azurecr.io/jobsearch-batchjobrunner:{_containerEnvironment.JobSearch.ImageVersion}")
                 .WithName(GetName($"jobsearch-batchjobs-{batchJobName.ToLower()}"))
                 .WithCleanUp(DoCleanUp)
+                .AddLogConfiguration("jobsearch-batchjobrunner")
+                .AddBatchjobFeatures()
                 .WithNetwork(_network)
                 .AddEventBrokerPublisherConfiguration(GetName)
                 .WithEnvironment("ConnectionStrings__UserConnectionString",
                     _containerEnvironment.JobSearch.Database!.GetConnectionString(IsLocalHost))
                 .WithEnvironment("CorrelationId", correlationId.ToString())
-                .WithEntrypoint("dotnet", "Star.JobSearch.Cv.BatchJobRunner.dll", "/name", batchJobName)
+                .WithEntrypoint("dotnet", "Star.JobSearch.Cv.BatchJobRunner.dll", "--name=" + batchJobName)
                 .WithEnvironment("BatchLogServiceGateway__CertificateFileName", "/https/clientcert.pfx")
                 .WithEnvironment("BatchLogServiceGateway__CertificatePassword", Constants.StarClientCert.Password)
                 .WithResourceMapping(cert.RawData, "/https/clientcert.pfx")
@@ -1350,10 +1350,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 .WithDependency(WithRabbitMq, _builtDependencies)
                 .DependsOnExpression(() => _containerEnvironment.EksterneData.StagingDatabase)
                 .DependsOnExpression(() => _containerEnvironment.EventBroker.RabbitMq)
-                .WithImage(
-                    $"starplatform.azurecr.io/eksternedata-eventpublisher:{_containerEnvironment.EksterneData.ImageVersion}")
+                .WithImage($"starplatform.azurecr.io/eksternedata-eventpublisher:{_containerEnvironment.EksterneData.ImageVersion}")
                 .WithName(GetName($"eksternedata-batchjobs-{batchJobName.ToLower()}"))
                 .WithCleanUp(DoCleanUp)
+                .AddLogConfiguration("eksternedata-eventpublisher")
+                .AddBatchjobFeatures()
                 .WithNetwork(_network)
                 .AddEventBrokerPublisherConfiguration(GetName)
                 .WithEnvironment("BiStaging",
@@ -1361,7 +1362,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 .WithEnvironment("ConnectionStrings__BiStaging",
                     _containerEnvironment.EksterneData.StagingDatabase!.GetConnectionString(IsLocalHost))
                 .WithEnvironment("CorrelationId", correlationId.ToString())
-                .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll", "/name", batchJobName)
+                .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll")
+                .WithCommand("--name=BorgerstamdataOpdateretEventV2")
                 .Build();
 
         _containerEnvironment.EksterneData = _containerEnvironment.EksterneData with
@@ -1380,8 +1382,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         };
         var databaseFiles =
             new DatabaseFiles(
-                $"starplatform.azurecr.io/staging_dwh-db:{ContainerEnvironment.ImageVersionGithub}",  //BUG: This must be hardcoded to the latest github version untill azure devops publishes images
-                                                                                                      //$"starplatform.azurecr.io/staging_dwh-db:{_containerEnvironment.EksterneData.ImageVersion}",
+                $"starplatform.azurecr.io/eksternedata-staging_dwh-db:{_containerEnvironment.EksterneData.ImageVersion}",
                 databaseName, "Staging_DWH.mdf", "Staging_DWH_log.ldf", credentialSet);
 
         _dataFilesList.Add(databaseFiles);

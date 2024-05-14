@@ -23,12 +23,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         SecretTaxo = "FIG58wIi2zq2VD93",
         SecretYdelsesudstilling = "FIG58wIi2zq2VD94",
         SecretEksterneData = "FIG58wIi2zq2VD96";
-    private readonly IList<StarApplication> _applications = new List<StarApplication>();
+    private readonly List<StarApplication> _applications = new();
     private readonly HashSet<string> _builtDependencies = new();
     private readonly ContainerEnvironment _containerEnvironment = new();
     private readonly List<IContainer> _containers = new();
-    private readonly IList<DatabaseSeed> _databaseSeeds = new List<DatabaseSeed>();
-    private readonly IList<DatabaseFiles> _dataFilesList = new List<DatabaseFiles>();
+    private readonly List<DatabaseSeed> _databaseSeeds = new();
+    private readonly List<DatabaseFiles> _dataFilesList = new();
     private readonly List<Action<IEnumerable<StarApplication>>> _eventReceiverActions = new();
     private readonly INetwork _network;
     private readonly IVolume _sslTrustStore;
@@ -2004,7 +2004,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("identityserverbackend"));
         var starLoginPort = PortManager.Instance.GetIncrementedWebAppPort(GetName("star-login-ui"));
 
-
         var container = new WebApiBuilderSit(port)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
@@ -2064,21 +2063,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var container = new ContainerBuilder()
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
             .WithImage($"starplatform.azurecr.io/identityserverseeder:{_containerEnvironment.IdentityServer.ImageVersion}")
-            .WithName(GetName($"{GetName("identityserverbackend")}-seeder"))
+            .WithName(GetName("identityserverseeder"))
             .WithEnvironment("ConnectionStrings__UserConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__DeployConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
-            //.WithEnvironment("DomainSecrets__taxonomysecret", SecretTaxo)
-            //.WithEnvironment("DomainSecrets__ydelsesudstillingdomainsecret", SecretYdelsesudstilling)
-            //.WithEnvironment("DomainSecrets__eksternedatadomainsecret", SecretEksterneData)
-
-            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__Secret", "SecretFromAzureKeyvault")
-            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__RedirectUri", https://taxonomyadmin-t12.star.localhost/bff/signin-oidc)
-            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__PostLogoutRedirectUri", https://taxonomyadmin-t12.star.localhost/bff/signout-callback-oidc)
-            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__BackChannelLogoutUri", https://taxonomyadmin-t12.star.localhost/bff/duendebff/backchannel)
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__Taxonomy__Secret", SecretTaxo)
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__Ydelsesudstilling__Secret", SecretYdelsesudstilling)
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__EksterneData__Secret", SecretEksterneData)
-
             .WithEnvironment("IdentityStoreOptions__UpdateIdentityServerConfiguration", "true")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__RedirectUri",
                 _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/bff/signin-oidc")

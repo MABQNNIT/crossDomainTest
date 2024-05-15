@@ -4,6 +4,8 @@ using NUnit.Framework;
 using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
+using Star.AuthAccessEngine.CodeLists;
+using Star.AuthAccessEngine.CrossDomainTest;
 using Star.CrossDomainTest.Infrastructure.Facades;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation_ext;
@@ -31,6 +33,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext;
 using Star.CrossDomainTest.Infrastructure.Helpers.Cpr;
 using Star.CrossDomainTest.Infrastructure.Helpers.Event;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.EventBroker.Publish.Extensions;
 using Star.Foundation.EventBroker.Shared.Notification;
 using Star.Foundation.Framework.CodeListEnums;
@@ -162,10 +165,36 @@ public class TestExecutor : IAsyncDisposable
                 .AddWebServiceUser(lssUserName, x => x.WithStarApplication(StarApplication.LSS))
                 .AddWebServiceUser(jobCenterClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.JobCenter, "10100", "75100", "53000"))
                 .AddWebServiceUser(unemploymentFundClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.AKasse, "15", "17", "42"))
+            .Build();
+        }
+
+        if (environment.AuthAccessEngine.Database is not null)
+        {
+            var securityContext = new SecurityContextBuilder()
+                .WithCallingAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
+                .WithImpersonatedAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
+                .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
                 .Build();
+
+            var factory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
+            factory.WithIdentityTypeId(IdentityTypeCodeList.System2System)
+                .WithIdentityKey(ExtractGuid(Constants.StarClientCert.SubjectName))
+                .WithDisplayName("System to System Test Identity")
+                .AsActiveIdentity()
+                .WithLastLogon(DateTime.Today.AddMinutes(-30))
+                .WithAccessScope(AccessScopeCodeList.YdelsesudstillingStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.DFDG))
+                    //.WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Taxonomy))
+                    //.WithAccessScope(AccessScopeCodeList.EksternKommunikationBeskedtypeStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.EksterneData))
+                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte());
+            factory.Create(new NullBuilderInput(), securityContext);
         }
 
         return Task.CompletedTask;
+    }
+
+    private class NullBuilderInput : IBuilderInput
+    {
+        public string CivilRegistrationIdentifier => throw new NotSupportedException();
     }
 
     /// <summary>

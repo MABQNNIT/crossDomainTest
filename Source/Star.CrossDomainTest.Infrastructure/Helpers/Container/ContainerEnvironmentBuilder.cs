@@ -1,4 +1,3 @@
-using System.Security.Cryptography.X509Certificates;
 using DotNet.Testcontainers.Images;
 using DotNet.Testcontainers.Networks;
 using DotNet.Testcontainers.Volumes;
@@ -10,6 +9,8 @@ using Star.EksterneData.CrossDomainTest;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.TestFramework.Authorization;
 using Star.VirksomhedsIndsats.CrossDomainTest;
+using System.Security.Cryptography.X509Certificates;
+using Star.Foundation.Framework.Configuration;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
@@ -23,12 +24,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         SecretTaxo = "FIG58wIi2zq2VD93",
         SecretYdelsesudstilling = "FIG58wIi2zq2VD94",
         SecretEksterneData = "FIG58wIi2zq2VD96";
-    private readonly IList<StarApplication> _applications = new List<StarApplication>();
+    private readonly List<StarApplication> _applications = new();
     private readonly HashSet<string> _builtDependencies = new();
     private readonly ContainerEnvironment _containerEnvironment = new();
     private readonly List<IContainer> _containers = new();
-    private readonly IList<DatabaseSeed> _databaseSeeds = new List<DatabaseSeed>();
-    private readonly IList<DatabaseFiles> _dataFilesList = new List<DatabaseFiles>();
+    private readonly List<DatabaseSeed> _databaseSeeds = new();
+    private readonly List<DatabaseFiles> _dataFilesList = new();
     private readonly List<Action<IEnumerable<StarApplication>>> _eventReceiverActions = new();
     private readonly INetwork _network;
     private readonly IVolume _sslTrustStore;
@@ -127,7 +128,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private void WithIdentityServer()
     {
         WithIdentityServerDb();
-        //WithIdentityServerDbSeeder();
+        WithIdentityServerDbSeeder();
         WithIdentityServerWebApi();
     }
 
@@ -526,10 +527,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("apigateway"));
 
         // Define URLs
-        var authorityUrl = _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName("identityserverbackend"));
-        var taxonomyBackendUrl = _containerEnvironment.Taxonomy.ToDockerHttpEndpoint(GetName("taxonomy"));
-        var ydelsesudstillingBackendUrl = _containerEnvironment.Ydelsesudstilling.ToDockerHttpEndpoint(GetName("ydelsesudstilling"));
-        var eksterneDataBackendUrl = _containerEnvironment.EksterneData.ToDockerHttpEndpoint(GetName("eksternedata"));
+        var authorityUrl = _containerEnvironment.IdentityServer.ToDockerHttpEndpoint(GetName("identityserverbackend"));
+        var taxonomyBackendUrl = _containerEnvironment.Taxonomy.ToDockerHttpEndpoint(GetName("taxonomy-webapi"));
+        var ydelsesudstillingBackendUrl = _containerEnvironment.Ydelsesudstilling.ToDockerHttpEndpoint(GetName("ydelsesudstilling-webapi"));
+        var eksterneDataBackendUrl = _containerEnvironment.EksterneData.ToDockerHttpEndpoint(GetName("eksternedata-webapi"));
+        var validIssuer = _containerEnvironment.IdentityServer.GetIssuer();
 
         // Define the builder and add environment variables
         var container = new WebApiBuilderApiGateWay(port)
@@ -544,7 +546,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
             .WithEnvironment("IdentityServerSettings__DiscoveryUrl", authorityUrl)
             .WithEnvironment("IdentityServerSettings__Authority", authorityUrl)
-            .WithEnvironment("IdentityServerSettings__ValidIssuer", authorityUrl)
+            .WithEnvironment("IdentityServerSettings__ValidIssuer", validIssuer)
             .WithEnvironmentIfValueNotNull("YarpProxyAddressesSettings__TaxonomyBackend", taxonomyBackendUrl)
             .WithEnvironment("FeatureManagement__DisableAllRevocationChecks", "true")
             .WithEnvironment("ProviderOptions__CertificateForwardingHeader", "X-Forwarded-Tls-Client-Cert")
@@ -1330,8 +1332,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("ConnectionStrings__UserConnectionString",
-                _containerEnvironment.EksterneData.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__UserConnectionString", _containerEnvironment.EksterneData.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("MedlemskabstilknytningsService__BaseUrl", _containerEnvironment.Medlemskabstilknytning.WebApi!.ToDockerHttpEndpoint())
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -1622,8 +1624,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     public IContainerEnvironmentBuilder WithTaxonomyAdminBff()
     {
         var apiPort = PortManager.Instance.GetIncrementedWebApiPort(GetName("taxonomyadminbff"));
-        var idsPort = PortManager.Instance.GetIncrementedWebApiPort(GetName("identityserverbackend"));
-
+        
         var containerBff = new WebApiBuilderSit(apiPort)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
@@ -1638,7 +1639,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("UI_URL_BROWSER", "https://taxonomy-admin-ui.star.localhost")
             .WithEnvironment("UI_URL_SERVER", "https://taxonomy-admin-ui.star.localhost:3000")
             .WithEnvironment("OpenIdConnectSettings__Authority", $"{_containerEnvironment.IdentityServer.WebApi!.ToDockerHttpsEndpoint()}")
-            .WithEnvironment("OpenIdConnectSettings__ValidIssuer", _containerEnvironment.IdentityServer.ToDockerExternalHttpsEndpoint(idsPort))
+            .WithEnvironment("OpenIdConnectSettings__ValidIssuer", _containerEnvironment.IdentityServer.GetIssuer())
             .WithEnvironment("OpenIdConnectSettings__ClientId", "TaxonomyAdmin")
             .WithEnvironment("OpenIdConnectSettings__ClientSecret", "SecretFromAzureKeyvault")
             .WithEnvironment("TaxonomyAdminBffOptions__IdentityServerBasePath", "/bff/duendebff")
@@ -1673,17 +1674,15 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithDependency(WithRedis, _builtDependencies)
             .WithDependency(WithFullIam, _builtDependencies)
             .WithImage($"starplatform.azurecr.io/taxonomy:{_containerEnvironment.Taxonomy.ImageVersion}")
-            .WithName(GetName("taxonomy"))
+            .WithName(GetName("taxonomy-webapi"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddEventBrokerPublisherConfiguration(GetName)
             .WithEnvironment("ConnectionStrings__UserConnectionString",
                 _containerEnvironment.Taxonomy.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("AppSettings__ConceptUriNameSpace", "http://data.star.dk/esco-star/occupation/")
-            .WithEnvironment("IdentityServer__Authority",
-                _containerEnvironment.IdentityServer.WebApi!.ToDockerHttpsEndpoint())
-            .WithEnvironment("IdentityServer__ValidIssuer",
-                $"{_containerEnvironment.IdentityServer.WebApi!.ToDockerHttpsEndpoint()}")
+            .WithEnvironment("IdentityServer__Authority", _containerEnvironment.IdentityServer.WebApi!.ToDockerHttpEndpoint())
+            .WithEnvironment("IdentityServer__ValidIssuer", $"{_containerEnvironment.IdentityServer.GetIssuer()}")
             .WithEnvironment("IdentityServer__Audience", "taxonomy")
             .WithEnvironment("taxonomysecret", SecretTaxo)
             .WithEnvironment("ydelsesudstillingdomainsecret", SecretYdelsesudstilling)
@@ -1706,7 +1705,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             Database = new DatabaseContext(_containerEnvironment.DatabaseServer, databaseName, credentialSet)
         };
-        
+
         var databaseFiles =
             new DatabaseFiles($"starplatform.azurecr.io/taxonomy-db-thin:latest-stable", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);  //BUG: This image does not follow the pattern of the other images, so it is hardcoded here
         //new DatabaseFiles($"starplatform.azurecr.io/taxonomy-db-thin:{_containerEnvironment.Taxonomy.ImageVersion}", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
@@ -1941,8 +1940,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .AddLogConfiguration("ydelsesudstilling")
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("ConnectionStrings__UserConnectionString",
-                _containerEnvironment.Ydelsesudstilling.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("ConnectionStrings__UserConnectionString", _containerEnvironment.Ydelsesudstilling.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment("IdentityServer__Authority", _containerEnvironment.IdentityServer.WebApi!.ToDockerHttpEndpoint())
+            .WithEnvironment("IdentityServer__ValidIssuer", $"{_containerEnvironment.IdentityServer.GetIssuer()}")
+            .WithEnvironment("IdentityServer__Audience", "ydelsesudstilling")
+            .WithEnvironment("MedlemskabstilknytningsService__BaseUrl", _containerEnvironment.Medlemskabstilknytning.WebApi!.ToDockerHttpEndpoint())
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -2003,21 +2005,18 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("identityserverbackend"));
         var starLoginPort = PortManager.Instance.GetIncrementedWebAppPort(GetName("star-login-ui"));
 
-
         var container = new WebApiBuilderSit(port)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
-            .WithImage($"starplatform.azurecr.io/identityserverbackend:{_containerEnvironment.IdentityServer.ImageVersion}")
+            .WithImage($"starplatform.azurecr.io/identityserver-webapi:{_containerEnvironment.IdentityServer.ImageVersion}")
             .WithName(GetName("identityserverbackend"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .AddLogConfiguration(GetName("identityserverbackend"))
             .WithEnvironment("ConnectionStrings__UserConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__DeployConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost)).WithEnvironment("ConnectionStrings__UserConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("IssuerUri", _containerEnvironment.IdentityServer.ToDockerExternalHttpsEndpoint(port))
-            .WithEnvironment("UserAccessRestService__BaseUrl",
-                _containerEnvironment.AuthAccessEngine.ToDockerHttpsWebServiceUserEndpoint(
-                    GetName("authaccessengine")))
+            .WithEnvironment("IssuerUri", _containerEnvironment.IdentityServer.GetIssuer())
+            .WithEnvironment("UserAccessRestService__BaseUrl", _containerEnvironment.AuthAccessEngine.ToDockerHttpWebServiceUserEndpoint(GetName("authaccessengine")))
             .WithEnvironment("UserAccessRestService__GetAccessScopesPath", "/accessscopes/{subjectSerialNumber}/{organisationCode}/{organisationType}/{domainName}")
             .WithEnvironment("StarLoginBaseUrl", _containerEnvironment.StarLoginUi.ToDockerExternalHttpsEndpoint(starLoginPort)) // updated variable name to "StarLoginSettings__BaseUrl" in 2024.2
             .WithEnvironment("Idps__testidp__Enable", "true")
@@ -2033,7 +2032,10 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .Build();
 
         _containers.Add(container);
-        _containerEnvironment.IdentityServer = _containerEnvironment.IdentityServer with { WebApi = container };
+        _containerEnvironment.IdentityServer = _containerEnvironment.IdentityServer with
+        {
+            WebApi = container
+        };
         return this;
     }
 
@@ -2063,12 +2065,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var container = new ContainerBuilder()
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.Database)
             .WithImage($"starplatform.azurecr.io/identityserverseeder:{_containerEnvironment.IdentityServer.ImageVersion}")
-            .WithName(GetName($"{GetName("identityserverbackend")}-seeder"))
+            .WithName(GetName("identityserverseeder"))
             .WithEnvironment("ConnectionStrings__UserConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__DeployConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("DomainSecrets__taxonomysecret", SecretTaxo)
-            .WithEnvironment("DomainSecrets__ydelsesudstillingdomainsecret", SecretYdelsesudstilling)
-            .WithEnvironment("DomainSecrets__eksternedatadomainsecret", SecretEksterneData)
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__Taxonomy__Secret", SecretTaxo)
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__Ydelsesudstilling__Secret", SecretYdelsesudstilling)
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__EksterneData__Secret", SecretEksterneData)
             .WithEnvironment("IdentityStoreOptions__UpdateIdentityServerConfiguration", "true")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__RedirectUri",
                 _containerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/bff/signin-oidc")
@@ -2099,7 +2101,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithName(GetName("star-login-ui"))
             .WithEnvironment("NODE_ENV", "production")
             .WithEnvironment("PUBLIC_BFF_API_URL", _containerEnvironment.StarLoginUi.ToDockerExternalHttpsEndpoint(port))
-            .WithEnvironment("PUBLIC_IDS_API_URL", _containerEnvironment.IdentityServer.ToDockerExternalHttpsEndpoint(idsPort)) //"https://star.localhost:6001")
+            .WithEnvironment("PUBLIC_IDS_API_URL", _containerEnvironment.IdentityServer.ToDockerExternalHttpEndpoint(idsPort)) //"https://star.localhost:6001")
             .WithEnvironment("HTTPS_PFX_PATH", Constants.LocalPfxPath)
             .WithPortBinding(port, 3000)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
@@ -2224,13 +2226,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     private IContainerEnvironmentBuilder WithMedlemskabstilknytningWebApi()
     {
-        var authorityUrl = _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(GetName("medlemskabstilknytning"));
+        var authorityUrl = _containerEnvironment.IdentityServer.ToDockerHttpEndpoint(GetName("medlemskabstilknytning"));
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("medlemskabstilknytning"));
 
         var container = new WebApiBuilderSit(port)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.Medlemskabstilknytning.Database)
-            .WithImage($"starplatform.azurecr.io/medlemskabstilknytning:{_containerEnvironment.AuthAccessEngine.ImageVersion}")
+            .WithImage($"starplatform.azurecr.io/medlemskabstilknytning-webapi:{_containerEnvironment.Medlemskabstilknytning.ImageVersion}")
             .WithName(GetName("medlemskabstilknytning"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
@@ -2245,7 +2247,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             //.WithEnvironment("RedisOptions__RedisPassword", "authaccessenginepassword")
             //.WithEnvironment("RedisOptions__RedisUserName", "authaccessengine")
             //.WithEnvironment("RedisOptions__RedisPrefix", "authaccessengine")
-            .WithEnvironment("FeatureManagement__EnableMedlemskabstilknytningsService", "false")
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableMedlemskabstilknytningsService}", "false")
             .AddLogConfiguration("medlemskabstilknytning")
 
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
@@ -2253,7 +2255,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .Build();
 
         _containers.Add(container);
-        _containerEnvironment.AuthAccessEngine = _containerEnvironment.AuthAccessEngine with
+        _containerEnvironment.Medlemskabstilknytning = _containerEnvironment.Medlemskabstilknytning with
         {
             WebApi = container
         };
@@ -2314,7 +2316,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private IContainerEnvironmentBuilder WithAuthAccessWebApi()
     {
         var authorityUrl =
-            _containerEnvironment.IdentityServer.ToDockerHttpsEndpoint(
+            _containerEnvironment.IdentityServer.ToDockerHttpEndpoint(
                 GetName("identityserverbackend"));
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("authaccessengine"));
 
@@ -2322,13 +2324,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
             .DependsOnExpression(() => _containerEnvironment.AuthAccessEngine.Database)
-            .WithImage($"starplatform.azurecr.io/authaccessengine:{_containerEnvironment.AuthAccessEngine.ImageVersion}")
+            .WithImage($"starplatform.azurecr.io/authaccessengine-webapi:{_containerEnvironment.AuthAccessEngine.ImageVersion}")
             .WithName(GetName("authaccessengine"))
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
-            .WithEnvironment("ConnectionStrings__UserConnectionString",
-                _containerEnvironment.AuthAccessEngine.Database!.GetConnectionString(IsLocalHost))
-            .WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
+            .WithEnvironment("ConnectionStrings__UserConnectionString", _containerEnvironment.AuthAccessEngine.Database!.GetConnectionString(IsLocalHost))
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableMedlemskabstilknytningsService}", "false") //overwrite this value in AuthAccessEngine
             .WithEnvironment("IdentityServer__Audience", "authaccessengine")
             .WithEnvironment("IdentityServer__Authority", authorityUrl)
             .WithEnvironment("IdentityServer__ValidIssuer", authorityUrl)

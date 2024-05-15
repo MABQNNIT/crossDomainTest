@@ -759,16 +759,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             var sql = item.GetCreateDatabaseScript(files[0], files[1]);
             await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql, MsSqlBuilder.SaCredentials);
 
-            try
-            {
-                var addLoginScriptBytes = await container.ReadFileAsync("/app/AddLogins.sql");
-                var sql2 = Encoding.Default.GetString(addLoginScriptBytes);
-                await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
-            }
-            catch (FileNotFoundException e)
-            {
-                throw; // TODO: We do need this file but not all have implemented it.
-            }
+            var addLoginScriptBytes = await container.ReadFileAsync("/app/AddLogins.sql");
+            var sql2 = Encoding.Default.GetString(addLoginScriptBytes);
+            await _containerEnvironment.DatabaseServer.Container.ExecScriptAsync(sql2, MsSqlBuilder.SaCredentials);
 
             foreach (var user in item.Credentials.GetAllUserNames())
             {
@@ -1039,7 +1032,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithNetwork(_network)
             .AddLogConfiguration("jobsearch")
             .AddEventBrokerPublisherConfiguration(GetName)
-            .WithEnvironment("JobSearchUserConnectionString",
+            .WithEnvironment("JobSearchUserConnectionString", //TODO: change this after 2024-2
                 _containerEnvironment.JobSearch.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__ProfileData",
                 _containerEnvironment.ProfileDataDb!.GetConnectionString(IsLocalHost))
@@ -1062,15 +1055,14 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         };
     }
 
-    private void WithEventReceiver(StarApplication subscriberApplication,
-        Func<StarApplication, StarApplication[], IContainerEnvironmentBuilder> getEventReciever)
+    private void WithEventReceiver(StarApplication subscriberApplication, Func<StarApplication, StarApplication[], IContainerEnvironmentBuilder> getEventReceiver)
     {
         _eventReceiverActions.Add(x =>
         {
             var applications = x.Where(y => y != subscriberApplication).ToList();
             if (applications.Any())
             {
-                getEventReciever.Invoke(x.First(), x.Skip(1).ToArray());
+                getEventReceiver.Invoke(x.First(), x.Skip(1).ToArray());
             }
         });
     }
@@ -1624,7 +1616,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     public IContainerEnvironmentBuilder WithTaxonomyAdminBff()
     {
         var apiPort = PortManager.Instance.GetIncrementedWebApiPort(GetName("taxonomyadminbff"));
-        
+
         var containerBff = new WebApiBuilderSit(apiPort)
             .DependsOnExpression(() => _initContainer)
             .DependsOnExpression(() => _containerEnvironment.IdentityServer.WebApi)
@@ -2000,7 +1992,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     #region IdentityServer
 
-    private IContainerEnvironmentBuilder WithIdentityServerWebApi()
+    private void WithIdentityServerWebApi()
     {
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("identityserverbackend"));
         var starLoginPort = PortManager.Instance.GetIncrementedWebAppPort(GetName("star-login-ui"));
@@ -2036,10 +2028,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             WebApi = container
         };
-        return this;
     }
 
-    private IContainerEnvironmentBuilder WithIdentityServerDb()
+    private void WithIdentityServerDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -2055,10 +2046,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 databaseName, "IdentityServer.mdf", "IdentityServer_log.ldf", credentialSet);
 
         _dataFilesList.Add(databaseFiles);
-        return this;
     }
 
-    private IContainerEnvironmentBuilder WithIdentityServerDbSeeder()
+    private void WithIdentityServerDbSeeder()
     {
         var bffPort = PortManager.Instance.GetIncrementedWebApiPort(GetName("taxonomyadminbff"));
 
@@ -2084,7 +2074,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .Build();
 
         _containers.Add(container);
-        return this;
     }
 
     #endregion
@@ -2178,7 +2167,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     #region Medlemskabstilknytning
 
-    private IContainerEnvironmentBuilder WithMedlemskabstilknytningDb()
+    private void WithMedlemskabstilknytningDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
         const string databaseName = "MedlemskabstilknytningDb";
@@ -2193,7 +2182,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 databaseName, "MedlemskabsTilknytningDb.mdf", "MedlemskabsTilknytningDb_log.ldf", credentialSet);
 
         _dataFilesList.Add(databaseFiles);
-        return this;
     }
 
     private IContainerEnvironmentBuilder WithMedlemskabstilknytningEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
@@ -2224,9 +2212,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return WithEventReceiver(args);
     }
 
-    private IContainerEnvironmentBuilder WithMedlemskabstilknytningWebApi()
+    private void WithMedlemskabstilknytningWebApi()
     {
-        var authorityUrl = _containerEnvironment.IdentityServer.ToDockerHttpEndpoint(GetName("medlemskabstilknytning"));
         var port = PortManager.Instance.GetIncrementedWebApiPort(GetName("medlemskabstilknytning"));
 
         var container = new WebApiBuilderSit(port)
@@ -2237,19 +2224,8 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithCleanUp(DoCleanUp)
             .WithNetwork(_network)
             .WithEnvironment("ConnectionStrings__UserConnectionString", _containerEnvironment.Medlemskabstilknytning.Database!.GetConnectionString(IsLocalHost))
-            //.WithEnvironment("FeatureManagement__EnableUnsecureHttpTraffic", "false")
-            //.WithEnvironment("IdentityServer__Audience", "authaccessengine")
-            //.WithEnvironment("IdentityServer__Authority", authorityUrl)
-            //.WithEnvironment("IdentityServer__ValidIssuer", authorityUrl)
-            //.WithEnvironment("AppSettings__JwtTokenValidationDisabled", "false")
-            //.WithEnvironment("ErrorHandling__ShowDetailsForUnhandledExceptions", "true")
-            //.WithEnvironment("RedisOptions__RedisHosts", $"{GetName("redis")}:6379")
-            //.WithEnvironment("RedisOptions__RedisPassword", "authaccessenginepassword")
-            //.WithEnvironment("RedisOptions__RedisUserName", "authaccessengine")
-            //.WithEnvironment("RedisOptions__RedisPrefix", "authaccessengine")
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableMedlemskabstilknytningsService}", "false")
             .AddLogConfiguration("medlemskabstilknytning")
-
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -2259,13 +2235,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             WebApi = container
         };
-        return this;
     }
     #endregion
 
     #region AuthAccess
 
-    private IContainerEnvironmentBuilder WithAuthAccessDb()
+    private void WithAuthAccessDb()
     {
         UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
 
@@ -2281,7 +2256,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 databaseName, "AuthAccessEngineDb.mdf", "AuthAccessEngineDb_log.ldf", credentialSet);
 
         _dataFilesList.Add(databaseFiles);
-        return this;
     }
 
     private IContainerEnvironmentBuilder WithAuthAccessEngineEventReceiver(StarApplication publisherApplication, params StarApplication[] publisherApplications)
@@ -2313,7 +2287,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     }
 
 
-    private IContainerEnvironmentBuilder WithAuthAccessWebApi()
+    private void WithAuthAccessWebApi()
     {
         var authorityUrl =
             _containerEnvironment.IdentityServer.ToDockerHttpEndpoint(
@@ -2333,14 +2307,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("IdentityServer__Audience", "authaccessengine")
             .WithEnvironment("IdentityServer__Authority", authorityUrl)
             .WithEnvironment("IdentityServer__ValidIssuer", authorityUrl)
-            .WithEnvironment("AppSettings__JwtTokenValidationDisabled", "false")
-            .WithEnvironment("ErrorHandling__ShowDetailsForUnhandledExceptions", "true")
             .WithEnvironment("RedisOptions__RedisHosts", $"{GetName("redis")}:6379")
             .WithEnvironment("RedisOptions__RedisPassword", "authaccessenginepassword")
             .WithEnvironment("RedisOptions__RedisUserName", "authaccessengine")
             .WithEnvironment("RedisOptions__RedisPrefix", "authaccessengine")
             .AddLogConfiguration("authaccess")
-
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
             .Build();
@@ -2350,7 +2321,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         {
             WebApi = container
         };
-        return this;
     }
 
     #endregion

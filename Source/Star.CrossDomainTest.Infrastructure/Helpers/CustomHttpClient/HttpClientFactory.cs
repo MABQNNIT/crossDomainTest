@@ -38,7 +38,7 @@ internal static class HttpClientFactory
     {
         if (DateTime.Now > clientCertificate.NotAfter)
         {
-            throw new CertificateExpiredException($"Client certificate {clientCertificate.Subject} expired on {clientCertificate.NotAfter}");
+            throw new CertificateExpiredException($"Client certificate {clientCertificate.Subject} expired on {clientCertificate.NotAfter}. Reach out to SF to create new ones");
         }
     }
 

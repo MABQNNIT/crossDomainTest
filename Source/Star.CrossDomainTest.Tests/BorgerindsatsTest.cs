@@ -1,4 +1,5 @@
 ﻿using Star.Foundation.WebApiCore.TestSuite.Attributes;
+using static Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats.RehabiliteringsforloebV1Facade;
 
 namespace Star.CrossDomainTest.Tests
 {
@@ -56,7 +57,7 @@ namespace Star.CrossDomainTest.Tests
 
             await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment))
             {
-                await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsforloeb(null));
+                await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsforloeb());
             }
         }
 
@@ -67,8 +68,8 @@ namespace Star.CrossDomainTest.Tests
 
             await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment))
             {
-                var rehabProcess = await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsforloeb(null));
-                await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsdokument(rehabProcess.ReturnValue, null));
+                var rehabProcess = await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsforloeb());
+                await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsdokument(rehabProcess.ReturnValue, (Action<CreateRehabiliteringsdokumentRequestDtoWrapper>)null));
             }
         }
 
@@ -79,8 +80,8 @@ namespace Star.CrossDomainTest.Tests
 
             await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment))
             {
-                var rehabProcess = await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsforloeb(null));
-                var rehabDocument = await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsdokument(rehabProcess.ReturnValue, null));
+                var rehabProcess = await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsforloeb());
+                var rehabDocument = await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsdokument(rehabProcess.ReturnValue, (Action<CreateRehabiliteringsdokumentRequestDtoWrapper>)null));
                 await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.UpdateRehabiliteringsdokument(rehabProcess.ReturnValue,rehabDocument.ReturnValue));
             }
         }

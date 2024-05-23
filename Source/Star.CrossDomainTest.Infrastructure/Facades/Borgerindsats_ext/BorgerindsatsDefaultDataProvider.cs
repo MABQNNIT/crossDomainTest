@@ -286,5 +286,53 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
                 Berigtigelseskommentar = "berigtigelseskommentar"
             };
         }
+
+        public IntegrationslovV1Facade.AfslutKontraktRequestDtoWrapper GetDefaultDataForAfslutSenesteKontraktInIntegrationslovV1Facade()
+        {
+            return new IntegrationslovV1Facade.AfslutKontraktRequestDtoWrapper
+            {
+                Kommentar = "afslutkontraktkommentar",
+                KontraktSlutdato = DateTime.Today
+            };
+        }
+
+        public PlanV2Facade.CreatePlanRequestDtoWrapper GetDefaultDataForCreatePlanMedIdInPlanV2Facade()
+        {
+            Star.Borgerindsats.ClientApi.V2.Plan.MyndighedDto myndighed = new Star.Borgerindsats.ClientApi.V2.Plan.MyndighedDto("101", OrganisationTypeCodeList.AKasse);
+            Star.Borgerindsats.ClientApi.V2.Plan.SagsbehandlerDto sagsbehandler = new Star.Borgerindsats.ClientApi.V2.Plan.SagsbehandlerDto("mock", "mock@gmail.com", "mock", "mock", "00000000", "11223344");
+            Star.Borgerindsats.ClientApi.V2.Plan.AnsvarligMyndighedDto ansvarligMyndighed = new Star.Borgerindsats.ClientApi.V2.Plan.AnsvarligMyndighedDto(myndighed, sagsbehandler);
+            var maal = new CreateMaalDto(EscoStarCodes.Default.AliasIdentifier, "målbeskrivelse", null, EscoStarCodes.Default.ConceptUriDa, MaalKodeTypeCodeList.Disco, 1);
+
+            return new PlanV2Facade.CreatePlanRequestDtoWrapper
+            {
+                Planmaal = new CreatePlanmaalDto(ansvarligMyndighed, new List<CreateMaalDto> { maal }, DateTime.Now, "mock"),
+                PlanType = PlanTypeCodeList.Jobplan,
+                UddannelsesPlan = new UddannelsesplanDto(null, false, "kommentar", null, UddannelsesplanTrinTypeCodeList.Trin1, null, null)
+            };
+        }
+
+        public RehabiliteringsforloebV1Facade.CreateRehabiliteringsdokumentRequestDtoWrapper GetDefaultDataForCreateRehabiliteringsdokumentMedIdInRehabiliteringsforloebV1Facade()
+        {
+            var bytes = new Byte[10];
+            new Random().NextBytes(bytes);
+            return new RehabiliteringsforloebV1Facade.CreateRehabiliteringsdokumentRequestDtoWrapper
+            {
+                Dokumentdata = bytes,
+                DokumentExtensionType = DokumentTypeCodeList.Pdf,
+                RehabiliteringsdokumentType = RehabiliteringsdokumentTypeCodeList.Indstillingsdokument,
+                Titel = "titel"
+            };
+        }
+
+        public RehabiliteringsindstillingV1Facade.CreateRehabiliteringsindstillingDtoWrapper GetDefaultDataForCreateRehabiliteringsindstillingMedIdInRehabiliteringsindstillingV1Facade()
+        {
+            return new RehabiliteringsindstillingV1Facade.CreateRehabiliteringsindstillingDtoWrapper
+            {
+                Formaal = "formål",
+                Indstillingsdato = DateTime.Today,
+                RehabiliteringsindstillingResultatType = RehabiliteringsindstillingResultatTypeCodeList.Ressourceforloeb,
+                VarighedIMaaneder = 3
+            };
+        }
     }
 }

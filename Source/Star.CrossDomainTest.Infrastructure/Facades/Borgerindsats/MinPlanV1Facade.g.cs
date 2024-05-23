@@ -25,7 +25,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             _endpointProvider = serviceProvider.GetRequiredService<IBorgerindsatsEndpointProvider>();
         }
 
-        public async Task<GetMinPlanResponseDto> GetMinPlan(Guid? minPlanVersionId)
+        public async Task<GetMinPlanResponseDto> GetMinPlan(Guid minPlanVersionId)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -41,6 +41,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetMinPlanVersionerAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetMinPlanResponseDto> GetSenesteMinPlan()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetSenesteMinPlanAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task UpdateMinPlan(Guid minPlanVersionId, string aendringskommentar)

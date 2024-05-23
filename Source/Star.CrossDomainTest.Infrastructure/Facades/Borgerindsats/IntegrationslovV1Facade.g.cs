@@ -25,7 +25,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             _endpointProvider = serviceProvider.GetRequiredService<IBorgerindsatsEndpointProvider>();
         }
 
-        public async Task AfslutKontrakt(Guid? integrationslovsdataIdentifier, AfslutKontraktRequestDto body)
+        public async Task AfslutKontrakt(Guid integrationslovsdataIdentifier, AfslutKontraktRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -35,7 +35,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             await Execute(x => x.AfslutKontraktAsync(civilRegistrationIdentifier, integrationslovsdataIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task AfslutKontrakt(Guid? integrationslovsdataIdentifier, Action<AfslutKontraktRequestDtoWrapper>? action = null)
+        public async Task AfslutKontrakt(Guid integrationslovsdataIdentifier, Action<AfslutKontraktRequestDtoWrapper>? action = null)
         {
             AfslutKontraktRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForAfslutKontraktInIntegrationslovV1Facade();
             action?.Invoke(input);
@@ -53,6 +53,25 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
              {
                  return new AfslutKontraktRequestDto(Kommentar, KontraktSlutdato);
              }
+        }
+
+        public async Task AfslutSenesteKontrakt(AfslutKontraktRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.AfslutSenesteKontraktAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task AfslutSenesteKontrakt(Action<AfslutKontraktRequestDtoWrapper>? action = null)
+        {
+            AfslutKontraktRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForAfslutSenesteKontraktInIntegrationslovV1Facade();
+            action?.Invoke(input);
+            AfslutKontraktRequestDto body = input.Build();
+
+            await AfslutSenesteKontrakt(body);
         }
 
         public async Task<Guid> CreateIntegrationslovsdata(CreateIntegrationslovsdataRequestDto body)
@@ -92,13 +111,22 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
              }
         }
 
-        public async Task<GetIntegrationslovsdataResponseDto> GetIntegrationslovsdata(Guid? integrationslovsdataIdentifier)
+        public async Task<GetIntegrationslovsdataResponseDto> GetIntegrationslovsdata(Guid integrationslovsdataIdentifier)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetIntegrationslovsdataAsync(civilRegistrationIdentifier, integrationslovsdataIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetIntegrationslovsdataResponseDto> GetSenesteIntegrationslovsdata()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetSenesteIntegrationslovsdataAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         protected override IntegrationslovClient GetServiceClient(HttpClient httpClient) => new IntegrationslovClient(httpClient);

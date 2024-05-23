@@ -25,23 +25,23 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             _endpointProvider = serviceProvider.GetRequiredService<IBorgerindsatsEndpointProvider>();
         }
 
-        public async Task<Guid> CreateRehabiliteringsdokument(Guid rehabiliteringsforloebId, Guid? dokumentId, CreateRehabiliteringsdokumentRequestDto body)
+        public async Task<Guid> CreateRehabiliteringsdokument(Guid rehabiliteringsforloebId, CreateRehabiliteringsdokumentRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.CreateRehabiliteringsdokumentAsync(civilRegistrationIdentifier, rehabiliteringsforloebId, dokumentId, activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.CreateRehabiliteringsdokumentAsync(civilRegistrationIdentifier, rehabiliteringsforloebId, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<Guid> CreateRehabiliteringsdokument(Guid rehabiliteringsforloebId, Guid? dokumentId, Action<CreateRehabiliteringsdokumentRequestDtoWrapper>? action = null)
+        public async Task<Guid> CreateRehabiliteringsdokument(Guid rehabiliteringsforloebId, Action<CreateRehabiliteringsdokumentRequestDtoWrapper>? action = null)
         {
             CreateRehabiliteringsdokumentRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateRehabiliteringsdokumentInRehabiliteringsforloebV1Facade();
             action?.Invoke(input);
             CreateRehabiliteringsdokumentRequestDto body = input.Build();
 
-            return await CreateRehabiliteringsdokument(rehabiliteringsforloebId, dokumentId, body);
+            return await CreateRehabiliteringsdokument(rehabiliteringsforloebId, body);
         }
 
         public class CreateRehabiliteringsdokumentRequestDtoWrapper
@@ -57,14 +57,43 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
              }
         }
 
-        public async Task<Guid> CreateRehabiliteringsforloeb(Guid? rehabiliteringsforloebId)
+        public async Task<Guid> CreateRehabiliteringsdokumentMedId(Guid rehabiliteringsforloebId, Guid dokumentId, CreateRehabiliteringsdokumentRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.CreateRehabiliteringsforloebAsync(civilRegistrationIdentifier, rehabiliteringsforloebId, activeOrganisation, requestUserMetadata, requestId));
+            return await Execute(x => x.CreateRehabiliteringsdokumentMedIdAsync(civilRegistrationIdentifier, rehabiliteringsforloebId, dokumentId, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<Guid> CreateRehabiliteringsdokumentMedId(Guid rehabiliteringsforloebId, Guid dokumentId, Action<CreateRehabiliteringsdokumentRequestDtoWrapper>? action = null)
+        {
+            CreateRehabiliteringsdokumentRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateRehabiliteringsdokumentMedIdInRehabiliteringsforloebV1Facade();
+            action?.Invoke(input);
+            CreateRehabiliteringsdokumentRequestDto body = input.Build();
+
+            return await CreateRehabiliteringsdokumentMedId(rehabiliteringsforloebId, dokumentId, body);
+        }
+
+        public async Task<Guid> CreateRehabiliteringsforloeb()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.CreateRehabiliteringsforloebAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId));
+        }
+
+        public async Task<Guid> CreateRehabiliteringsforloebMedId(Guid rehabiliteringsforloebId)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.CreateRehabiliteringsforloebMedIdAsync(civilRegistrationIdentifier, rehabiliteringsforloebId, activeOrganisation, requestUserMetadata, requestId));
         }
 
         public async Task DeleteRehabiliteringsdokument(Guid rehabiliteringsforloebId, Guid dokumentId, string berigtigelseskommentar)
@@ -86,13 +115,22 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             return await Execute(x => x.GetRehabiliteringsdokumentAsync(civilRegistrationIdentifier, rehabiliteringsforloebId, dokumentId, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetRehabiliteringsforloebResponseDto> GetRehabiliteringsforloeb(Guid? rehabiliteringsforloebId)
+        public async Task<GetRehabiliteringsforloebResponseDto> GetRehabiliteringsforloeb(Guid rehabiliteringsforloebId)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetRehabiliteringsforloebAsync(civilRegistrationIdentifier, rehabiliteringsforloebId, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetRehabiliteringsforloebResponseDto> GetSenesteRehabiliteringsforloeb()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetSenesteRehabiliteringsforloebAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task UpdateRehabiliteringsdokument(Guid rehabiliteringsforloebId, Guid dokumentId, UpdateRehabiliteringsdokumentRequestDto body)

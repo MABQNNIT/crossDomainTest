@@ -205,6 +205,19 @@ public class TestPersonBuilder
         return this;
     }
 
+    public TestPersonBuilder WithJobCenterAccess(string jobCenter)
+    {
+        var subjectSerialNumberJobCenter = TestExecutor.ExtractGuid(Constants.JobCenterClientCert.SubjectName);
+        InAuthAccessEngine(x => x
+            .WithIdentityTypeId(IdentityTypeCodeList.System2System)
+            .WithIdentityKey(subjectSerialNumberJobCenter)
+            .WithDisplayName("System to System Test Identity")
+            .AsActiveIdentity()
+            .WithLastLogon(DateTime.Today.AddMinutes(-30))
+            .WithAccessAsJobcenter(jobCenter));
+        return this;
+    }
+
     [Description("A-kasse")]
     public TestPersonBuilder WithUnemploymentFund(string unemploymentFund = "42")
     {

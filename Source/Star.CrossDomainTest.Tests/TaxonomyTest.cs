@@ -40,29 +40,25 @@ public class TaxonomyTest
     public async Task Taxonomy_OccupationsAsJobcenter_ShouldAllowReadNotWrite()
     {
         // Arrange
-        const string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
-
+        var gentofte = AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte();
         var environmentBuilder = CreateTaxonomyEnvironment();
-
         var testPerson = TestPersonBuilder.Create()
             .WithCpr("1802970391")
-            .InAuthAccessEngine(x => x.CreateSystem2SystemIdentity(subjectSerialNumber)
-                .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Taxonomy))
-                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte()));
+            .WithJobCenterAccess(gentofte);
 
-        await using (var executor = await TestExecutor.Create(testPerson, environmentBuilder))
-        {
-            // Act
-            await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V1.CreateOccupation());
+        await using var executor = await TestExecutor.Create(testPerson, environmentBuilder);
+        
+        // Write
+        await executor.InTaxonomy().AsJobCenter(gentofte).ExpectErrorCode(4575, x => x.EscoStar.V1.CreateOccupation());
 
-            var gentofte = AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte();
+        //Read
+        await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V1.CreateOccupation());
 
-            await executor.InTaxonomy().AsJobCenter(gentofte).ExpectErrorCode(4575, x => x.EscoStar.V1.GetOccupations());
-            var request = await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V2.GetOccupations());
+        var requestV1 = await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V1.GetOccupations());
+        Assert.Greater(requestV1.ReturnValue.Occupations.Count, 0);
 
-            // Assert
-            Assert.Greater(request.ReturnValue.Occupations.Count, 0);
-        }
+        var requestV2 = await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V2.GetOccupations());
+        Assert.Greater(requestV2.ReturnValue.Occupations.Count, 0);
     }
 
     [Test]
@@ -70,13 +66,15 @@ public class TaxonomyTest
     public async Task Taxonomy_OccupationsAsUnknownOrganisation_ShouldNotAllowAccess()
     {
         // Arrange
-        const string subjectSerialNumber = "cfd06518-68a0-4f9f-8129-fca8064ad2e5"; // subject:SerialNumber for "Modernisering funktionscertifikat.pfx"
+        var subjectSerialNumber = TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
 
         var environmentBuilder = CreateTaxonomyEnvironment();
 
         var testPerson = TestPersonBuilder.Create()
             .InAuthAccessEngine(x => x.CreateSystem2SystemIdentity(subjectSerialNumber)
-                .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR,
+                .WithAccessScope(
+                    AccessScopeCodeList.TaxonomyStarOnlyWrite,
+                    OrganisationTypeCodeList.STAR,
                     Convert.ToString((int)StarApplication.Taxonomy))
                 .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte()));
 
@@ -480,18 +478,18 @@ public class TaxonomyTest
         await using var cmd = conn.CreateCommand();
         cmd.CommandText = $$"""
                             DECLARE @IdentityId INT;
+                            SET @IdentityId = 1;
+                            --INSERT INTO[AuthAccessEngine].[Identity]
+                            --    ([DisplayName], [Active], [LastLogon], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
+                            --VALUES
+                            --    ('{{displayName}}', 1, GETDATE(), GETDATE(), GETDATE(), NEWID(), '{}');
+                            --SET @IdentityId = SCOPE_IDENTITY();
 
-                            INSERT INTO[AuthAccessEngine].[Identity]
-                                ([DisplayName], [Active], [LastLogon], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
-                            VALUES
-                                ('{{displayName}}', 1, GETDATE(), GETDATE(), GETDATE(), NEWID(), '{}');
-                            SET @IdentityId = SCOPE_IDENTITY();
 
-
-                            INSERT INTO[AuthAccessEngine].[IdentityKey]
-                                ([IdentityId], [IdentityTypeId], [KeyValue], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
-                            VALUES
-                                (@IdentityId, 1, '{{subjectSerialNumber}}', GETDATE(), GETDATE(), NEWID(), '{}');
+                            --INSERT INTO[AuthAccessEngine].[IdentityKey]
+                            --    ([IdentityId], [IdentityTypeId], [KeyValue], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])
+                            --VALUES
+                            --    (@IdentityId, 1, '{{subjectSerialNumber}}', GETDATE(), GETDATE(), NEWID(), '{}');
 
                             INSERT INTO[AuthAccessEngine].[UserOrganisation]
                                 ([OrganisationId], [IdentityId], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])

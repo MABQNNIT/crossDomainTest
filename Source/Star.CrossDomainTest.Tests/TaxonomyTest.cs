@@ -66,17 +66,9 @@ public class TaxonomyTest
     public async Task Taxonomy_OccupationsAsUnknownOrganisation_ShouldNotAllowAccess()
     {
         // Arrange
-        var subjectSerialNumber = TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
-
         var environmentBuilder = CreateTaxonomyEnvironment();
 
-        var testPerson = TestPersonBuilder.Create()
-            .InAuthAccessEngine(x => x.CreateSystem2SystemIdentity(subjectSerialNumber)
-                .WithAccessScope(
-                    AccessScopeCodeList.TaxonomyStarOnlyWrite,
-                    OrganisationTypeCodeList.STAR,
-                    Convert.ToString((int)StarApplication.Taxonomy))
-                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte()));
+        var testPerson = TestPersonBuilder.Create();
 
         await using var executor = await TestExecutor.Create(testPerson, environmentBuilder);
         const string unknownCaller = "12345"; // Organisation code that does not exist

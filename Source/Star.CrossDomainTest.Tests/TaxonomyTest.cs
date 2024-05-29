@@ -9,7 +9,6 @@ using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 using System.Data;
 using System.IO;
 using System.Text.Json.Serialization;
-using OrganisationTypeCodeList = Star.Foundation.Framework.CodeListEnums.OrganisationTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests;
 
@@ -27,7 +26,6 @@ public class TaxonomyTest
         var builder = TestPersonBuilder.NoTestPerson();
 
         await using var executor = await TestExecutor.Create(builder, environmentBuilder);
-        await CreateIdentity(executor.Environment);
         var context = await executor.CreateTaxonomyAdminContext();
         var frontPage = await context.GotoFrontPage();
         var loginPage = await frontPage.GotoLogin();
@@ -375,7 +373,7 @@ public class TaxonomyTest
                 LogLevel.Information)).ToList();
         taxonomyLogs.Should().NotBeNull();
 
-        var requestLog = taxonomyLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
+        var requestLog = taxonomyLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestResponseLog");
         requestLog.Should().NotBeNull();
         requestLog?.Url.Path.Should().Be("/v2/EscoStar/occupations");
         requestLog?.Labels.IdempotentHeader.Should().Be(idempotentHeader);

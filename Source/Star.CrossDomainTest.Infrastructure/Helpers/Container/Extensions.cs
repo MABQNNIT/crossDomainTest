@@ -194,4 +194,9 @@ public static class Extensions
             HostName = host
         };
     }
+
+    public static WebApiBuilderBase WithCustomization(this WebApiBuilderBase builder, ContainerEnvironmentName name, IContainerEnvironmentCustomizer customizer)
+    {
+        return customizer.Apply(name, builder);
+    }
 }

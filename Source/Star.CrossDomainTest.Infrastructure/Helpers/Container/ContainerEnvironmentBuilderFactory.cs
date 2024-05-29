@@ -6,4 +6,9 @@ public static class ContainerEnvironmentBuilderFactory
     {
         return new ContainerEnvironmentBuilder();
     }
+
+    public static IContainerEnvironmentBuilder Create(IContainerEnvironmentCustomizer customizer)
+    {
+        return new ContainerEnvironmentBuilder(customizer);
+    }
 }

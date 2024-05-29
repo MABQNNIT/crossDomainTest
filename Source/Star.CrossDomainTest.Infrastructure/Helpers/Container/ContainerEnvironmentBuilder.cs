@@ -33,11 +33,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private readonly List<Action<IEnumerable<StarApplication>>> _eventReceiverActions = new();
     private readonly INetwork _network;
     private readonly IVolume _sslTrustStore;
+    private readonly IContainerEnvironmentCustomizer _webApiCustomizer;
     private bool _disposed;
     private IContainer? _initContainer;
     private bool _networkCreated;
     private bool _sslTrustStoreCreated;
-
+    
     internal ContainerEnvironmentBuilder()
     {
         //For at sikre at alle containers kan kalde hinanden giver vi dem alle et fællesnetværk vi explicit laver her
@@ -62,6 +63,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         var sqlPort = PortManager.Instance.GetIncrementedSqlPort(sqlServerContainerName);
         var sqlContainer = WithSqlServer(sqlPort, sqlServerContainerName);
         _containerEnvironment.DatabaseServer = new DatabaseServer(sqlContainer, sqlPort, sqlServerContainerName);
+        _webApiCustomizer ??= new ContainerEnvironmentCustomizer();
+    }
+
+    internal ContainerEnvironmentBuilder(IContainerEnvironmentCustomizer webApiCustomizer) : this()
+    {
+        _webApiCustomizer = webApiCustomizer;
     }
 
     public async ValueTask DisposeAsync()
@@ -563,6 +570,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("eksternedatadomainsecret", SecretEksterneData)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .WithCustomization(ContainerEnvironmentName.ApiGateway, _webApiCustomizer)
             .Build();
 
         // Update the environment and add the container
@@ -1686,8 +1694,9 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .AddLogConfiguration("taxonomy")
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .WithCustomization(ContainerEnvironmentName.Taxonomy, _webApiCustomizer)
             .Build();
-
+            
         _containers.Add(container);
         _containerEnvironment.Taxonomy = _containerEnvironment.Taxonomy with { WebApi = container };
     }
@@ -2012,7 +2021,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("ConnectionStrings__UserConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("ConnectionStrings__DeployConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost)).WithEnvironment("ConnectionStrings__UserConnectionString", _containerEnvironment.IdentityServer.Database!.GetConnectionString(IsLocalHost))
             .WithEnvironment("IssuerUri", _containerEnvironment.IdentityServer.GetIssuer())
-            .WithEnvironment("UserAccessRestService__BaseUrl", _containerEnvironment.AuthAccessEngine.ToDockerHttpWebServiceUserEndpoint(GetName("authaccessengine")))
+            .WithEnvironment("UserAccessRestService__BaseUrl", AuthAccessEngineEnvironment.ToDockerHttpWebServiceUserEndpoint(GetName("authaccessengine")))
             .WithEnvironment("UserAccessRestService__GetAccessScopesPath", "/accessscopes/{subjectSerialNumber}/{organisationCode}/{organisationType}/{domainName}")
             .WithEnvironment("StarLoginBaseUrl", _containerEnvironment.StarLoginUi.ToDockerExternalHttpsEndpoint(starLoginPort)) // updated variable name to "StarLoginSettings__BaseUrl" in 2024.2
             .WithEnvironment("Idps__testidp__Enable", "true")
@@ -2025,6 +2034,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithEnvironment("Idps__testidp__Protocol", "http")
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .WithCustomization(ContainerEnvironmentName.IdentityServer, _webApiCustomizer)
             .Build();
 
         _containers.Add(container);
@@ -2318,6 +2328,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .AddLogConfiguration("authaccess")
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(_sslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .WithCustomization(ContainerEnvironmentName.AuthAccess, _webApiCustomizer)
             .Build();
 
         _containers.Add(container);

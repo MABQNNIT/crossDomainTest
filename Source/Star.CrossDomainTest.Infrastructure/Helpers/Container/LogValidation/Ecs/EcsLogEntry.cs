@@ -25,6 +25,20 @@ public class EcsLogEntry
 
     public string Message { get; set; }
 
+    // Sometimes the message is an object, but mostly a string, and JsonSerializer
+    // does not allow the property name to be used twice, so manually it is
+    [JsonIgnore]
+    public EcsMessage? EcsMessage
+    {
+        get
+        {
+            var options = new JsonSerializerOptions { PropertyNameCaseInsensitive = true };
+            return Message.StartsWith('{') 
+                ? JsonSerializer.Deserialize<EcsMessage?>(Message, options)
+                : null;
+        }
+    }
+
     public EcsProcess Process { get; set; }
 
     public EcsService Service { get; set; }

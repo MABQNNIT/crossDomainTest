@@ -2,7 +2,7 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-internal class LogFileReader : ILogFileReader
+internal class LogFileReader : ILogReader
 {
     private readonly IContainer _container;
     private readonly IReadOnlyDictionary<string, string> _configurationVariables;

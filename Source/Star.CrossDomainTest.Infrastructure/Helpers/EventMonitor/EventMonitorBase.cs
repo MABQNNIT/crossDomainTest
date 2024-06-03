@@ -24,9 +24,14 @@ internal class EventMonitorBase
     {
         EventConsumedResult handle = await _eventWaiter.WaitForConsumedEventOfType(container, publishedEvent, 20000);
 
+        await Console.Out.WriteLineAsync($"Interceptet event of type {publishedEvent.FullName} in container {container.Name}. {handle.PublishedEvents.Count()} new events published");
+
         foreach (PublishedEvent @event in handle.PublishedEvents)
         {
             IEnumerable<IContainer> listeningContainers = await ResolveListeningContainers(environment, @event);
+
+            await Console.Out.WriteLineAsync($"Published event of type {publishedEvent.FullName}. Listening containers: {string.Join(", ", listeningContainers.Select(x => x.Name))}");
+
             foreach (var listeningContainer in listeningContainers)
             {
                 await WaitForPublishedEvent(listeningContainer, environment, @event);

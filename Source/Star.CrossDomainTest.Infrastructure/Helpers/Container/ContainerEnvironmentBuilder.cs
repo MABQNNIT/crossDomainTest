@@ -7,10 +7,10 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
 using Star.EksterneData.CrossDomainTest;
 using Star.Foundation.Framework.CodeListEnums;
+using Star.Foundation.Framework.Configuration;
 using Star.Foundation.TestFramework.Authorization;
 using Star.VirksomhedsIndsats.CrossDomainTest;
 using System.Security.Cryptography.X509Certificates;
-using Star.Foundation.Framework.Configuration;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;

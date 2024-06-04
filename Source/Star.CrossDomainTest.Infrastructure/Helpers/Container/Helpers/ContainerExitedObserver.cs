@@ -1,6 +1,6 @@
 ﻿using Docker.DotNet;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
 
 internal class ContainerExitedObserver : IDisposable
 {

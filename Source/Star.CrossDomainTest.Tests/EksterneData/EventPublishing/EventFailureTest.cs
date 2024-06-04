@@ -1,4 +1,5 @@
-﻿using Star.Foundation.WebApiCore.TestSuite.Attributes;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing

@@ -1,7 +1,7 @@
 ﻿using System.Net.Http;
 using System.Net.Mime;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
 
 internal class RabbitUsersCreator : IWaitUntil
 {

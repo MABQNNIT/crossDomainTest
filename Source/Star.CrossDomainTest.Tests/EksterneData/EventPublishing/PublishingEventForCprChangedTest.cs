@@ -1,4 +1,5 @@
 ﻿using Star.Borgerindsats.ClientApi.V1.Rehabiliteringsforloeb;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.ClientApi.V3.Cv;

@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json.Linq;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.EksternKommunikation.ClientApi.Shared;
 using Star.EksternKommunikation.ClientApi.V1.Abonnement;
 using Star.EksternKommunikation.ClientApi.V1.Beskedtype;

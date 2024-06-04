@@ -2,6 +2,7 @@
 using Star.Borgerkommunikation.CodeLists;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.EksternKommunikation.Events.Security.V1;
 using Star.Foundation.EventCore;

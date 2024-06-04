@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
 
 public sealed class EventReceiverContainer : DockerContainer
 {

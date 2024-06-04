@@ -1,4 +1,5 @@
-﻿using Star.Foundation.Framework.CodeListEnums;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.EksterneDataTestContext;
 

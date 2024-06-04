@@ -2,7 +2,7 @@
 
 public class PortManager
 {
-    public static readonly PortManager Instance = InitializeAsync().GetAwaiter().GetResult();
+    public static readonly PortManager Instance = InitializeAsync();
     private readonly IDictionary<string, int> _portCounters;
     private readonly IDictionary<string, int> _assignedPorts;
 
@@ -14,53 +14,53 @@ public class PortManager
 
     public int GetIncrementedWireMockPort(string envKey)
     {
-        return GetNextPortAsync("WireMock", envKey).GetAwaiter().GetResult();
+        return GetNextPortAsync("WireMock", envKey);
     }
 
     public int GetIncrementedSqlPort(string envKey)
     {
-        return GetNextPortAsync("Sql", envKey).GetAwaiter().GetResult();
+        return GetNextPortAsync("Sql", envKey);
     }
 
     public int GetIncrementedWebApiPort(string envKey)
     {
-        return GetNextPortAsync("WebApi", envKey).GetAwaiter().GetResult();
+        return GetNextPortAsync("WebApi", envKey);
     }
 
     public int GetIncrementedWebAppPort(string envKey)
     {
-        return GetNextPortAsync("WebApp", envKey).GetAwaiter().GetResult();
+        return GetNextPortAsync("WebApp", envKey);
     }
 
     public int GetIncrementedRabbitMqGuiPort(string envKey)
     {
-        return GetNextPortAsync("RabbitMqGui", envKey).GetAwaiter().GetResult();
+        return GetNextPortAsync("RabbitMqGui", envKey);
     }
 
     public int GetIncrementedRabbitMqServerPort(string envKey)
     {
-        return GetNextPortAsync("RabbitMqServer", envKey).GetAwaiter().GetResult();
+        return GetNextPortAsync("RabbitMqServer", envKey);
     }
 
     public int GetIncrementedRedisPort(string envKey)
     {
-        return GetNextPortAsync("Redis", envKey).GetAwaiter().GetResult();
+        return GetNextPortAsync("Redis", envKey);
     }
 
-    private static async Task<PortManager> InitializeAsync()
+    private static PortManager InitializeAsync()
     {
         Dictionary<string, int> portSeries = new()
-       {
-           { "WireMock", 5000 },
-           { "WebApi", 6000 },
-           { "WebApp", 7000 },
-           { "Sql", 1434 },
-           { "RabbitMqGui", 15673 },
-           { "RabbitMqServer", 5673 },
-           { "Redis", 6379 }
-       };
+        {
+            { "WireMock", 5000 },
+            { "WebApi", 6000 },
+            { "WebApp", 7000 },
+            { "Sql", 1434 },
+            { "RabbitMqGui", 15673 },
+            { "RabbitMqServer", 5673 },
+            { "Redis", 6379 }
+        };
 
-        var usedPorts = await DockerUtil.GetExposedPortNumbers();
+        var usedPorts = DockerUtil.GetExposedPortNumbersAsync().GetAwaiter().GetResult();
 
         foreach (var key in portSeries.Keys.ToList())
         {
@@ -75,13 +75,13 @@ public class PortManager
 
     private readonly object _lock = new();
 
-    private Task<int> GetNextPortAsync(string key, string uniqueKey)
+    private int GetNextPortAsync(string key, string uniqueKey)
     {
         var combinedKey = $"{key}_{uniqueKey}";
 
         if (_assignedPorts.TryGetValue(combinedKey, out var assignedPort))
         {
-            return Task.FromResult(assignedPort);
+            return assignedPort;
         }
 
         lock (_lock)
@@ -96,7 +96,7 @@ public class PortManager
             _assignedPorts[combinedKey] = newPort;
 
             // Perform a check if the new port is already being used by Docker
-            var usedPorts = DockerUtil.GetExposedPortNumbers().Result;
+            var usedPorts = DockerUtil.GetExposedPortNumbersAsync().GetAwaiter().GetResult();
             while (usedPorts.Contains(newPort))
             {
                 newPort++;
@@ -104,7 +104,7 @@ public class PortManager
                 _assignedPorts[combinedKey] = newPort;
             }
 
-            return Task.FromResult(newPort);
+            return newPort;
         }
     }
 }

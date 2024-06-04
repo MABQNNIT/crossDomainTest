@@ -1,5 +1,4 @@
 ﻿using Star.Borgerindsats.CrossDomainTest;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 

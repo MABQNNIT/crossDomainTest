@@ -1,6 +1,4 @@
-﻿using static Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor;
-
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 

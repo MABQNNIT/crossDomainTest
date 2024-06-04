@@ -10,10 +10,10 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
         {
             foreach (var businessDomain in environment.GetBusinessDomains())
             {
-                WebApiContainer? api = businessDomain.GetWebApi().WebApi;
-                if (api != null)
+                WebApiContainer? apiContainer = businessDomain.GetWebApi().WebApi;
+                if (apiContainer != null)
                 {
-                    yield return CreateEndpoint(api, isWebApp: false);
+                    yield return CreateEndpoint(apiContainer, isWebApp: false);
                 }
             }
             if (environment.Lss.WebApp is not null)

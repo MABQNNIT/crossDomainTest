@@ -3,7 +3,7 @@ using Star.EksternKommunikation.Events.Security.V1;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
-namespace Star.CrossDomainTest.Tests;
+namespace Star.CrossDomainTest.Tests.Security;
 
 internal class IamTest
 {

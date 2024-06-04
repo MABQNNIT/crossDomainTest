@@ -14,8 +14,9 @@ using IdentificationTypeCodeList = Star.Foundation.Framework.CodeListEnums.Ident
 using MoedeGruppeTypeCodeList = Star.Kontaktforloeb.ClientApi.Shared.MoedeGruppeTypeCodeList;
 using SamtaleformTypeCodeList = Star.Kontaktforloeb.ClientApi.Shared.SamtaleformTypeCodeList;
 using SamtaleTypeCodeList = Star.Kontaktforloeb.ClientApi.Shared.SamtaleTypeCodeList;
+using EntityTypeCodeList = Star.EksternKommunikation.ClientApi.Shared.EntityTypeCodeList;
 
-namespace Star.CrossDomainTest.Tests;
+namespace Star.CrossDomainTest.Tests.DFDG.EksternKommunikation;
 
 internal class WebserviceBeskederTest
 {
@@ -27,7 +28,7 @@ internal class WebserviceBeskederTest
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
-        const EksternKommunikation.CodeLists.EntityTypeCodeList entityType = EksternKommunikation.CodeLists.EntityTypeCodeList.Cv;
+        const Star.EksternKommunikation.CodeLists.EntityTypeCodeList entityType = Star.EksternKommunikation.CodeLists.EntityTypeCodeList.Cv;
         const string systemName = "System 1";
         const string unemploymentFundId = "15";
 
@@ -202,7 +203,7 @@ internal class WebserviceBeskederTest
             var createRequestAbonnement1 = new SyncAbonnementRequestDto(subscriptions1, systemIdentifier1);
             await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.SyncAbonnementer(createRequestAbonnement1));
 
-            var createUnderretningRequestDto = new CreateUnderretningRequestDto(null, DateTime.Today, null, "Underretning i Tværgående test", null, VisiteringOgStatus.ClientApi.Shared.NUPHTypeCodeList.AfslagEllerOphoerPaaHenvistJob);
+            var createUnderretningRequestDto = new CreateUnderretningRequestDto(null, DateTime.Today, null, "Underretning i Tværgående test", null, Star.VisiteringOgStatus.ClientApi.Shared.NUPHTypeCodeList.AfslagEllerOphoerPaaHenvistJob);
             var handle = await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateUnderretning(createUnderretningRequestDto));
 
             // Act
@@ -286,7 +287,7 @@ internal class WebserviceBeskederTest
             await executor.InCustomMockServer(executor.Environment.Webhooks[0]).ClearRequestLog();
 
             // Act
-            await executor.InKontaktforloeb().AsJobCenter().Call(x => x.Indkaldelse.V1.DeleteIndkaldelse(indkaldelseId, Kontaktforloeb.ClientApi.Shared.AflysningsaarsagTypeCodeList.MyndighedAflyserSamtalen, "Møde ønskes ikke"));
+            await executor.InKontaktforloeb().AsJobCenter().Call(x => x.Indkaldelse.V1.DeleteIndkaldelse(indkaldelseId, Star.Kontaktforloeb.ClientApi.Shared.AflysningsaarsagTypeCodeList.MyndighedAflyserSamtalen, "Møde ønskes ikke"));
 
             // Assert
             await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
@@ -354,7 +355,7 @@ internal class WebserviceBeskederTest
 
     private static async Task TriggerWebhookInvocation(TestExecutor executor, string baseUrl, string webhook)
     {
-        const EksternKommunikation.CodeLists.EntityTypeCodeList externalMessageTypeId = EksternKommunikation.CodeLists.EntityTypeCodeList.Cv;
+        const Star.EksternKommunikation.CodeLists.EntityTypeCodeList externalMessageTypeId = Star.EksternKommunikation.CodeLists.EntityTypeCodeList.Cv;
         const string systemName = "System 1";
         const string unemploymentFundId = "15";
 

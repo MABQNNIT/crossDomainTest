@@ -1,7 +1,8 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
+using ContactGroupTypeCodeList = Star.VisiteringOgStatus.ClientApi.Shared.ContactGroupTypeCodeList;
 
-namespace Star.CrossDomainTest.Tests
+namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 {
     public class PlanTest
     {
@@ -38,13 +39,13 @@ namespace Star.CrossDomainTest.Tests
                 await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
                 await executor.InBorgerindsats().AsStar().Call(x => x.Aktivitet.V1.CreateAktivitet());
                 var visitation = await executor.InVisiteringOgStatus().AsStar().Call(x => x.VisiteringOgStatusStatus.V1.GetPersonVisiteringOgStatusStatus());
-                Assert.AreEqual(VisiteringOgStatus.ClientApi.Shared.ContactGroupTypeCodeList.Fleksjobvisiteret, visitation.ReturnValue.Kontaktgrupper.First().KontaktgruppeType);
+                Assert.AreEqual(ContactGroupTypeCodeList.Fleksjobvisiteret, visitation.ReturnValue.Kontaktgrupper.First().KontaktgruppeType);
 
                 //Kør batchjobbet: DFDG-TASS-HandleFromKG7ToKG10
                 //IBatchJobResult handle = await executor.InBorgerindsats().RunBatchJob(x => x.DFDG-TASS-HandleFromKG7ToKG10);
 
                 visitation = await executor.InVisiteringOgStatus().AsStar().Call(x => x.VisiteringOgStatusStatus.V1.GetPersonVisiteringOgStatusStatus());
-                Assert.AreEqual(VisiteringOgStatus.ClientApi.Shared.ContactGroupTypeCodeList.Fleksjobansat, visitation.ReturnValue.Kontaktgrupper.First().KontaktgruppeType);
+                Assert.AreEqual(ContactGroupTypeCodeList.Fleksjobansat, visitation.ReturnValue.Kontaktgrupper.First().KontaktgruppeType);
             }
         }
 

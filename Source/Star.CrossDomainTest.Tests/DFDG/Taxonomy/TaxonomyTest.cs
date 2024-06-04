@@ -13,8 +13,9 @@ using System.IO;
 using System.Text.Json.Serialization;
 using OrganisationTypeCodeList = Star.Foundation.Framework.CodeListEnums.OrganisationTypeCodeList;
 
-namespace Star.CrossDomainTest.Tests;
+namespace Star.CrossDomainTest.Tests.DFDG.Taxonomy;
 
+//TODO: Reorganize the tests to improve readability
 public class TaxonomyTest
 {
     [Test]

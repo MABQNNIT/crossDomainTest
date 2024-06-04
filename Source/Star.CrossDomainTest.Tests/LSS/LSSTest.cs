@@ -4,7 +4,7 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.ClientApi.Shared;
 
-namespace Star.CrossDomainTest.Tests;
+namespace Star.CrossDomainTest.Tests.LSS;
 
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]

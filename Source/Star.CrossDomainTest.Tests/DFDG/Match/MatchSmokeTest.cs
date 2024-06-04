@@ -1,13 +1,13 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
-namespace Star.CrossDomainTest.Tests
+namespace Star.CrossDomainTest.Tests.DFDG.Match
 {
-    public class KontaktforloebTest
+    public class MatchSmokeTest
     {
         [Test]
         [JiraIssue("TODO")]
-        public async Task KontatkforloebSimpleTest()
+        public async Task MatchSimpleTest()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
@@ -15,14 +15,14 @@ namespace Star.CrossDomainTest.Tests
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
-                await executor.InKontaktforloeb().AsStar().Call(x => x.Frist.V1.GetFrist());
+                await executor.InMatch().AsStar().Call(x => x.CodeLists.V1.GetCodeLists());
             }
         }
 
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
-                .WithKontaktforloeb();
+                .WithMatch();
         }
     }
 }

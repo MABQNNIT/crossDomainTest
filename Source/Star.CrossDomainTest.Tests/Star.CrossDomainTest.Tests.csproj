@@ -230,4 +230,8 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+  <ItemGroup>
+    <Folder Include="JobAg\" />
+    <Folder Include="Vitas\" />
+  </ItemGroup>
 </Project>

@@ -1,7 +1,7 @@
-﻿using Star.Foundation.WebApiCore.TestSuite.Attributes;
-using System.Reflection;
+﻿using System.Reflection;
+using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
-namespace Star.CrossDomainTest.Tests;
+namespace Star.CrossDomainTest.Tests.FrameworkInternal;
 
 public class InternalTests
 {

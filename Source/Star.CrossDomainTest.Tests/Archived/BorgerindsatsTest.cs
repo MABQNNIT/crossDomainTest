@@ -1,22 +1,9 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
-using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
-namespace Star.CrossDomainTest.Tests
+namespace Star.CrossDomainTest.Tests.Archived
 {
     public class BorgerindsatsTest : ReusableEnvironmentTestBase
     {
-        [Test]
-        [JiraIssue("TODO")]
-        public async Task BorgerindsatsSimpleTest()
-        {
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
-
-            await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment))
-            {
-                await executor.InBorgerindsats().AsStar().Call(x => x.CodeLists.V1.GetCodeLists());
-            }
-        }
-
         [Test]
         public async Task BorgerindsatsDefaultCreatePlanTest()
         {
@@ -82,7 +69,7 @@ namespace Star.CrossDomainTest.Tests
             {
                 var rehabProcess = await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsforloeb(null));
                 var rehabDocument = await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsdokument(rehabProcess.ReturnValue, null));
-                await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.UpdateRehabiliteringsdokument(rehabProcess.ReturnValue,rehabDocument.ReturnValue));
+                await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.UpdateRehabiliteringsdokument(rehabProcess.ReturnValue, rehabDocument.ReturnValue));
             }
         }
 
@@ -107,7 +94,7 @@ namespace Star.CrossDomainTest.Tests
                 var rehabProcess = await executor.InBorgerindsats().AsStar().Call(x => x.KravTilJobsoegning.V1.CreateKravTilJobsoegning());
             }
         }
-        
+
         protected override IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()

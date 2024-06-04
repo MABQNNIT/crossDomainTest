@@ -1,5 +1,4 @@
 using Microsoft.Data.SqlClient;
-using Star.AuthAccessEngine.CodeLists;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
@@ -141,15 +140,15 @@ public class TaxonomyTest
         var authAccessLogs = (await executor.Environment.AuthAccessEngine.WebApi!.LogReader.ReadLogLines<EcsLogEntry>(LogLevel.Information)).ToList();
         authAccessLogs.Should().NotBeNull();
 
-        var requestLog = authAccessLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestLog");
+        var requestLog = authAccessLogs.SingleOrDefault(req => req.Labels.MessageType == "RequestStart");
         requestLog.Should().NotBeNull();
         requestLog?.Url.Path.Should().Be("/v1/UserAccessScopes/domain/taxonomy/accessscopes");
 
-        var responseLog = authAccessLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "ResponseLog");
+        var responseLog = authAccessLogs.SingleOrDefault(req => req.Labels.MessageType == "RequestEnd");
         responseLog.Should().NotBeNull();
         responseLog?.Url.Path.Should().Be("/v1/UserAccessScopes/domain/taxonomy/accessscopes");
         responseLog?.Http.RequestId.Should().Be(requestLog?.Http.RequestId);
-        responseLog?.Labels.CorrelationId.Should().Be(requestLog?.Metadata?.CorrelationId);
+        responseLog?.Metadata!.CorrelationId.Should().Be(requestLog?.Metadata!.CorrelationId);
     }
 
 

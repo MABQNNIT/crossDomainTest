@@ -1,5 +1,6 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests;

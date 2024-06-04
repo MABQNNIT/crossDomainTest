@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
+﻿using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext
 {

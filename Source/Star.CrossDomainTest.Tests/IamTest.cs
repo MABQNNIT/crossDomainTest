@@ -1,4 +1,5 @@
-﻿using Star.EksternKommunikation.Events.Security.V1;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+using Star.EksternKommunikation.Events.Security.V1;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 

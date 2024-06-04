@@ -1,6 +1,6 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
 
 internal class LogFileReader : ILogFileReader
 {
@@ -17,7 +17,7 @@ internal class LogFileReader : ILogFileReader
     {
         var logPath = _configurationVariables["LOG_FILE_PATH"];
         _configurationVariables.TryGetValue("LOG_FILE_NAME", out var logFileName);
-        
+
         logPath += logFileName;
 
         if (logPath is null) throw new InvalidOperationException("LOG_FILE_PATH environment variable is not set");
@@ -27,7 +27,7 @@ internal class LogFileReader : ILogFileReader
         var fileBytes = await _container.ReadFileAsync($"/app/starlogs/{fileNameWithoutExtension}{formattedDate}.log");
         return Encoding.UTF8.GetString(fileBytes);
     }
-    
+
     public async Task<IEnumerable<string>> ReadLogLines(params LogLevel[] levels)
     {
         var logPath = _configurationVariables["LOG_FILE_PATH"];
@@ -55,7 +55,7 @@ internal class LogFileReader : ILogFileReader
     public async Task<IEnumerable<T>> ReadLogLines<T>(params LogLevel[] levels)
     {
         var lines = await ReadLogLines(levels);
-        return lines.Select(x=> JsonSerializer.Deserialize<T>(x, GetOptions()))!;
+        return lines.Select(x => JsonSerializer.Deserialize<T>(x, GetOptions()))!;
     }
 
     private static JsonSerializerOptions GetOptions()

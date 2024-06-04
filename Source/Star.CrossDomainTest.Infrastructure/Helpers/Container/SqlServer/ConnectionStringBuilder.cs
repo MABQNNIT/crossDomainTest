@@ -1,4 +1,4 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 
 public static class ConnectionStringBuilder
 {
@@ -15,7 +15,7 @@ public static class ConnectionStringBuilder
 
     public static string GetConnectionString(this DatabaseContext db, bool isLocalhost)
     {
-        return GetConnectionString(db, isLocalhost, x => x.AppCredential);
+        return db.GetConnectionString(isLocalhost, x => x.AppCredential);
     }
 
     public static string GetConnectionString(this DatabaseContext db, bool isLocalhost, Func<UsernamePasswordSet, UsernamePassword?> selector)
@@ -26,7 +26,7 @@ public static class ConnectionStringBuilder
             throw new ArgumentNullException("Cannot identify credentials", nameof(credentials));
         }
 
-        return GetConnectionString(db.Server, db.DatabaseName, isLocalhost, credentials);
+        return db.Server.GetConnectionString(db.DatabaseName, isLocalhost, credentials);
     }
 
     public static string GetConnectionString(this DatabaseServer server, string databaseName, bool isLocalhost, UsernamePassword credentials)

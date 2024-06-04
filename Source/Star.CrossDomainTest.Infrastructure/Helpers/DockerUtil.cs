@@ -11,7 +11,7 @@ internal static class DockerUtil
         return ExecDockerCommandAsync(arguments);
     }
 
-    public static async Task<ICollection<int>> GetExposedPortNumbers()
+    public static async Task<ICollection<int>> GetExposedPortNumbersAsync()
     {
         string arguments = "ps --format \"{{.Ports}}\"";
 

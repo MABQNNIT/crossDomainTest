@@ -1,7 +1,4 @@
-﻿using Star.Foundation.Framework.Cqs.BatchJob;
-using Star.Ydelsesudstilling.ClientApi.V1.Feriedagpenge;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext
 {
     internal class YdelsesudstillingDefaultDataProvider : IYdelsesudstillingDefaultDataProvider
     {

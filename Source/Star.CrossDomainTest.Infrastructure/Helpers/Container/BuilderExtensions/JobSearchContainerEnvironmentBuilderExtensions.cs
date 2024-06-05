@@ -45,13 +45,12 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                 .DependsOnExpression(() => builder.Context.InitContainer)
                 .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{builder.Context.ContainerEnvironment.JobSearch.ImageVersion}")
-                //.WithImage($"jobsearch-webapi:latest")
                 .WithName(builder.Context.GetName("jobsearch-webapi"))
                 .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
                 .WithNetwork(builder.Context.Network)
                 .AddLogConfiguration("jobsearch")
                 .AddEventBrokerPublisherConfiguration(builder.Context.GetName)
-                .WithEnvironment("JobSearchUserConnectionString", //TODO: change this after 2024-2
+                .WithEnvironment("ConnectionStrings__UserConnectionString",
                     builder.Context.ContainerEnvironment.JobSearch.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
                 .WithEnvironment("ConnectionStrings__ProfileData",
                     builder.Context.ContainerEnvironment.ProfileDataDb!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
@@ -75,7 +74,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
         }
 
 
-        private static IContainerEnvironmentBuilder WithJobSearchEventReceiver(IContainerEnvironmentBuilder builder, StarApplication publisherApplication, params StarApplication[] publisherApplications)
+        private static IContainerEnvironmentBuilder WithJobSearchEventReceiver(IContainerEnvironmentBuilder builder, params StarApplication[] publisherApplications)
         {
             var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -106,7 +105,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             }
         };
 
-            var args = ContainerEnvironmentBuilder.Concat(publisherApplication, publisherApplications).Where(map.ContainsKey).Select(x =>
+            var args = publisherApplications.Where(map.ContainsKey).Select(x =>
                 new EventReceiverArgs(
                     x.GetValueForDockerImage(),
                     $"starplatform.azurecr.io/jobsearch-{x.GetValueForDockerImage()}-eventreceiver:{builder.Context.ContainerEnvironment.JobSearch.ImageVersion}",

@@ -44,6 +44,7 @@ public class KompositTest : ReusableEnvironmentTestBase
             .WithVirksomhedsindsats()
             .WithYdelsesudstilling()
             .WithBorgerindsats()
+            .WithTaxonomy()
             .WithMatch();
     }
 }

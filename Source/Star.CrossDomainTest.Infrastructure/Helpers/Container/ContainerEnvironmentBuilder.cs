@@ -209,15 +209,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         await Task.WhenAll(tasks);
         await Context.ContainerEnvironment.DatabaseServer.Container.GetExtendedEventWrapper().StartExtendedEvents();
     }
-
-    internal static IEnumerable<StarApplication> Concat(StarApplication publisherApplication, IEnumerable<StarApplication> publisherApplications)
-    {
-        yield return publisherApplication;
-        foreach (var starApplication in publisherApplications)
-        {
-            yield return starApplication;
-        }
-    }
 }
 
 public record RabbitUser(UsernamePassword Credentials, string Tags, string Configure, string Read, string Write);

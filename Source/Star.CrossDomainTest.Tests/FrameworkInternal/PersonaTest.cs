@@ -3,6 +3,7 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.FrameworkInternal
 {
+    [TestFixture]
     public class PersonaTest : ReusableEnvironmentTestBase
     {
         [Test]

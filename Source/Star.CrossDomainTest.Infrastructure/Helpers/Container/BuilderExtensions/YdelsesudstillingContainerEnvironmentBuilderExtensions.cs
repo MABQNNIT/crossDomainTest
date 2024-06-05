@@ -11,7 +11,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             builder.WithFullIam();
             WithYdelsesudstillingDb(builder);
             WithYdelsesudstillingWebApi(builder);
-            builder.WithEventReceiver(StarApplication.Ydelsesudstilling, (publisher, additionalPublishers) => WithYdelsesudstillingEventReceiver(builder, publisher, additionalPublishers));
+            builder.WithEventReceiver(StarApplication.Ydelsesudstilling, WithYdelsesudstillingEventReceiver);
 
             return builder;
         }
@@ -65,7 +65,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             };
         }
 
-        private static IContainerEnvironmentBuilder WithYdelsesudstillingEventReceiver(IContainerEnvironmentBuilder builder, StarApplication publisherApplication, params StarApplication[] publisherApplications)
+        private static IContainerEnvironmentBuilder WithYdelsesudstillingEventReceiver(IContainerEnvironmentBuilder builder, params StarApplication[] publisherApplications)
         {
             var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
             {
@@ -92,7 +92,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 }
             };
 
-            var args = ContainerEnvironmentBuilder.Concat(publisherApplication, publisherApplications).Where(map.ContainsKey).Select(x =>
+            var args = publisherApplications.Where(map.ContainsKey).Select(x =>
                 new EventReceiverArgs(
                     x.GetValueForDockerImage(),
                     $"starplatform.azurecr.io/ydelsesudstilling-{x.GetValueForDockerImage()}-eventreceiver:{builder.Context.ContainerEnvironment.Ydelsesudstilling.ImageVersion}",

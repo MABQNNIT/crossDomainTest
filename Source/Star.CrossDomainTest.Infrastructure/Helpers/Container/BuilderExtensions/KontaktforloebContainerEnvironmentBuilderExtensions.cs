@@ -62,8 +62,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             };
         }
 
-        private static IContainerEnvironmentBuilder WithKontaktforloebEventReceiver(IContainerEnvironmentBuilder builder, StarApplication publisherApplication,
-            params StarApplication[] publisherApplications)
+        private static IContainerEnvironmentBuilder WithKontaktforloebEventReceiver(IContainerEnvironmentBuilder builder, params StarApplication[] publisherApplications)
         {
             var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -83,7 +82,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             }
         };
 
-            var args = ContainerEnvironmentBuilder.Concat(publisherApplication, publisherApplications).Where(map.ContainsKey).Select(x =>
+            var args = publisherApplications.Where(map.ContainsKey).Select(x =>
                 new EventReceiverArgs(
                     x.GetValueForDockerImage(),
                     $"starplatform.azurecr.io/kontaktforloeb-{x.GetValueForDockerImage()}-eventreceiver:{builder.Context.ContainerEnvironment.Kontaktforloeb.ImageVersion}",

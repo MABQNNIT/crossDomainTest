@@ -75,7 +75,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
         }
 
 
-        private static IContainerEnvironmentBuilder WithBorgerkommunikationEventReceiver(IContainerEnvironmentBuilder builder, StarApplication publisherApplication, params StarApplication[] publisherApplications)
+        private static IContainerEnvironmentBuilder WithBorgerkommunikationEventReceiver(IContainerEnvironmentBuilder builder, params StarApplication[] publisherApplications)
         {
             var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -102,7 +102,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             }
         };
 
-            var args = ContainerEnvironmentBuilder.Concat(publisherApplication, publisherApplications).Where(map.ContainsKey).Select(x =>
+            var args = publisherApplications.Where(map.ContainsKey).Select(x =>
                 new EventReceiverArgs(
                     x.GetValueForDockerImage(),
                     $"starplatform.azurecr.io/borgerkomm-{x.GetValueForDockerImage()}-eventreceiver:{builder.Context.ContainerEnvironment.Borgerkommunikation.ImageVersion}",

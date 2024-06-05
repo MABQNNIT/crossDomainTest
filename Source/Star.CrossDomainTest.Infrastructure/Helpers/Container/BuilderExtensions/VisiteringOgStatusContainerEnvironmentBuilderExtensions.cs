@@ -67,7 +67,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             };
         }
 
-        private static IContainerEnvironmentBuilder WithVisiteringOgStatusEventReceiver(IContainerEnvironmentBuilder builder, StarApplication publisherApplication, params StarApplication[] publisherApplications)
+        private static IContainerEnvironmentBuilder WithVisiteringOgStatusEventReceiver(IContainerEnvironmentBuilder builder, params StarApplication[] publisherApplications)
         {
             var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -87,7 +87,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             }
         };
 
-            var args = ContainerEnvironmentBuilder.Concat(publisherApplication, publisherApplications).Where(map.ContainsKey).Select(x =>
+            var args = publisherApplications.Where(map.ContainsKey).Select(x =>
                 new EventReceiverArgs(
                     x.GetValueForDockerImage(),
                     $"starplatform.azurecr.io/visiteringogstatus-{x.GetValueForDockerImage()}-eventreceiver:{builder.Context.ContainerEnvironment.VisiteringOgStatus.ImageVersion}",

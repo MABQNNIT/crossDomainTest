@@ -29,9 +29,11 @@ internal class IamTest
                     new Organisation
                     {
                         Code = "10100",
-                        Type = (int)OrganisationTypeCodeList.JobCenter
+                        Type = (int)OrganisationTypeCodeList.JobCenter,
+                        AccessRoles = [],
+                        BusinessRoles = []
                     }
-                }
+                },
             };
 
             await executor.InEventBroker().PublishEvent(@event);

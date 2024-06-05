@@ -260,23 +260,14 @@ internal static class ContainerEnvironmentBuilderExtensions
         }
     }
 
-    internal static IEnumerable<StarApplication> Concat(StarApplication publisherApplication, IEnumerable<StarApplication> publisherApplications)
-    {
-        yield return publisherApplication;
-        foreach (var starApplication in publisherApplications)
-        {
-            yield return starApplication;
-        }
-    }
-
-    internal static void WithEventReceiver(this IContainerEnvironmentBuilder builder, StarApplication subscriberApplication, Func<IContainerEnvironmentBuilder, StarApplication, StarApplication[], IContainerEnvironmentBuilder> getEventReceiver)
+    internal static void WithEventReceiver(this IContainerEnvironmentBuilder builder, StarApplication subscriberApplication, Func<IContainerEnvironmentBuilder, StarApplication[], IContainerEnvironmentBuilder> getEventReceiver)
     {
         builder.Context.EventReceiverActions.Add(x =>
         {
             var applications = x.Where(y => y != subscriberApplication).ToList();
             if (applications.Any())
             {
-                getEventReceiver.Invoke(builder, x.First(), x.Skip(1).ToArray());
+                getEventReceiver.Invoke(builder, x.ToArray());
             }
         });
     }
@@ -394,7 +385,7 @@ internal static class ContainerEnvironmentBuilderExtensions
         builder.Context.DataFilesList.Add(databaseFiles);
     }
 
-    private static IContainerEnvironmentBuilder WithMedlemskabstilknytningEventReceiver(this IContainerEnvironmentBuilder builder, StarApplication publisherApplication, params StarApplication[] publisherApplications)
+    private static IContainerEnvironmentBuilder WithMedlemskabstilknytningEventReceiver(this IContainerEnvironmentBuilder builder, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -406,11 +397,11 @@ internal static class ContainerEnvironmentBuilderExtensions
                 }
             }
         };
-
-        var args = Concat(publisherApplication, publisherApplications).Where(map.ContainsKey).Select(x =>
+        
+        var args = publisherApplications.Where(map.ContainsKey).Select(x =>
             new EventReceiverArgs(
                 x.GetValueForDockerImage(),
-                $"starplatform.azurecr.io/medlemskabstilknytning-eventreceiver:{builder.Context.ContainerEnvironment.Medlemskabstilknytning.ImageVersion}",
+                $"starplatform.azurecr.io/medlemskabstilknytning-{x.GetValueForDockerImage()}-eventreceiver:{builder.Context.ContainerEnvironment.Medlemskabstilknytning.ImageVersion}",
                 "medlemskabstilknytning",
                 "ConnectionStrings__UserConnectionString",
                 builder.Context.ContainerEnvironment.Medlemskabstilknytning.Database,
@@ -465,7 +456,7 @@ internal static class ContainerEnvironmentBuilderExtensions
         builder.Context.DataFilesList.Add(databaseFiles);
     }
 
-    private static IContainerEnvironmentBuilder WithAuthAccessEngineEventReceiver(IContainerEnvironmentBuilder builder, StarApplication publisherApplication, params StarApplication[] publisherApplications)
+    private static IContainerEnvironmentBuilder WithAuthAccessEngineEventReceiver(IContainerEnvironmentBuilder builder, params StarApplication[] publisherApplications)
     {
         var map = new Dictionary<StarApplication, Action<EventReceiverContainer>>
         {
@@ -478,7 +469,7 @@ internal static class ContainerEnvironmentBuilderExtensions
             }
         };
 
-        var args = Concat(publisherApplication, publisherApplications).Where(map.ContainsKey).Select(x =>
+        var args = publisherApplications.Where(map.ContainsKey).Select(x =>
             new EventReceiverArgs(
                 x.GetValueForDockerImage(),
                 $"starplatform.azurecr.io/authaccessengine-eksternkomm-eventreceiver:{builder.Context.ContainerEnvironment.AuthAccessEngine.ImageVersion}",

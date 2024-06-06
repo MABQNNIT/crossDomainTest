@@ -211,7 +211,6 @@ public class TaxonomyTest
 
     [Test]
     [JiraIssue("TODO")]
-    [Ignore("CorrelationId is currently not logged correctly")]
     public async Task Taxonomy_should_log_WebsUserAccess()
     {
         // ***** Arrange ***** 
@@ -264,94 +263,70 @@ public class TaxonomyTest
         allCorrelatedLogs.AddRange(identityServiceLogs);
         allCorrelatedLogs.AddRange(authAccessLogs);
 
-        var logWithActiveOrganisation = allCorrelatedLogs.FirstOrDefault(l => l.Labels.XActiveOrganisation != null);
-        logWithActiveOrganisation.Should().NotBeNull();
+        var logWithDataToInspect = allCorrelatedLogs.Find(l => l.EcsMessage?.ActiveOrganisation != null);
+        logWithDataToInspect.Should().NotBeNull();
 
-        var activeUserOrganisation = JsonSerializer.Deserialize<EcsActiveOrganisation>(logWithActiveOrganisation.Labels.XActiveOrganisation);
+        var activeUserOrganisation = logWithDataToInspect!.EcsMessage!.ActiveOrganisation;
         activeUserOrganisation.OrganisationType.Should().Be(5);
         activeUserOrganisation.OrganisationCode.Should().Be("16");
 
-
-        var logWithRequestUserMetadata = allCorrelatedLogs.FirstOrDefault(l => l.Labels.XRequestUserMetadata != null);
-        logWithRequestUserMetadata.Should().NotBeNull();
-
-        var requestUserMetadata = JsonSerializer.Deserialize<EcsRequestUserMetadata>(logWithActiveOrganisation.Labels.XRequestUserMetadata);
+        var requestUserMetadata = logWithDataToInspect.EcsMessage.RequestUserMetadata;
         requestUserMetadata.ActiveOrganisation.OrganisationType.Should().Be(5);
         requestUserMetadata.ActiveOrganisation.OrganisationCode.Should().Be("16");
         requestUserMetadata.UserStructure.UserFullName.Should().Be("identifier");
         requestUserMetadata.UserStructure.UserIdentifier.Should().Be("fullname");
         requestUserMetadata.UserStructure.UserType.Should().Be(2);
 
-        var logsWithCertificate = allCorrelatedLogs.FirstOrDefault(l => l.Labels.Certificate != null);
+        var logsWithCertificate = allCorrelatedLogs.Find(l => l.Labels.Certificate != null);
         logsWithCertificate.Should().NotBeNull();
-        logsWithCertificate.Labels.Certificate.Should().Contain($"SERIALNUMBER=UI:DK-O:G:{subjectSerialNumber}");
+        logsWithCertificate!.Labels.Certificate.Should().Contain($"SERIALNUMBER=UI:DK-O:G:{subjectSerialNumber}");
 
-        var logWithRequestBody = allCorrelatedLogs.FirstOrDefault(l => l.Labels.Body != null);
+        var logWithRequestBody = allCorrelatedLogs.Find(l => !string.IsNullOrEmpty(l.EcsMessage?.RequestBody));
         logWithRequestBody.Should().NotBeNull();
 
-        var loggedRequestBody = JsonSerializer.Deserialize<TaxonomyRequestBody>(logWithRequestBody.Labels.Body);
-        loggedRequestBody.Occupation.ConceptUriDa.Should().Be(conceptUriDaToTest);
+        var loggedRequestBody = JsonSerializer.Deserialize<TaxonomyRequestBody>(logWithRequestBody!.EcsMessage!.RequestBody!);
+        loggedRequestBody!.Occupation.ConceptUriDa.Should().Be(conceptUriDaToTest);
     }
 
     [Test]
     [JiraIssue("TODO")]
-    [Ignore("CorrelationId is currently not logged correctly")]
     public async Task Taxonomy_flow_should_have_same_CorrelationId_all_the_way()
     {
         var environmentBuilder = CreateTaxonomyEnvironmentWithJsonLogs();
 
         var builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
-        {
-            _ = await executor.InTaxonomy()
-                .AsStar(StarApplication.Taxonomy)
-                .Call(x => x.EscoStar.V2.GetOccupations());
+        await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
+        _ = await executor.InTaxonomy()
+            .AsStar(StarApplication.Taxonomy)
+            .Call(x => x.EscoStar.V2.GetOccupations());
 
-            var correlationIdCollector = (ICorrelationIdCollector)executor.ServiceProvider.GetService(typeof(ICorrelationIdCollector))!;
-            var latestCorrelationId = correlationIdCollector.GetLatestCorrelationId().ToString();
+        var correlationIdCollector = (ICorrelationIdCollector)executor.ServiceProvider.GetService(typeof(ICorrelationIdCollector))!;
+        var latestCorrelationId = correlationIdCollector.GetLatestCorrelationId().ToString();
 
-            Console.WriteLine($"GetLatestCorrelationId: {latestCorrelationId}");
+        Console.WriteLine($"GetLatestCorrelationId: {latestCorrelationId}");
 
-            await WriteLog(executor, executor.Environment.ApiGateway);
-            await WriteLog(executor, executor.Environment.Taxonomy);
-            await WriteLog(executor, executor.Environment.IdentityServer);
-            await WriteLog(executor, executor.Environment.AuthAccessEngine);
+        await WriteLog(executor, executor.Environment.ApiGateway);
+        await WriteLog(executor, executor.Environment.Taxonomy);
+        await WriteLog(executor, executor.Environment.IdentityServer);
+        await WriteLog(executor, executor.Environment.AuthAccessEngine);
 
-            // ApiGateway
-            var apiGatewayLogs = (await executor.Environment.ApiGateway.WebApi!.LogReader.ReadLogLines<EcsLogEntry>())
-                .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
-                .ToList();
+        // ApiGateway
+        var apiGatewayLogs = await GetLogs(executor.Environment.ApiGateway.WebApi!, latestCorrelationId);
 
-            apiGatewayLogs.Should().NotBeNullOrEmpty();
+        // Taxonomy
+        var taxonomyLogs = await GetLogs(executor.Environment.Taxonomy.WebApi!, latestCorrelationId);
 
+        // IdentityServer
+        var identityServiceLogs = await GetLogs(executor.Environment.IdentityServer.WebApi!, latestCorrelationId);
 
-            // Taxonomy
-            var taxonomyLogs = (await executor.Environment.Taxonomy.WebApi!.LogReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
-                .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
-                .ToList();
+        // AuthAccessEngine
+        var authAccessLogs = await GetLogs(executor.Environment.AuthAccessEngine.WebApi!, latestCorrelationId);
 
-            taxonomyLogs.Should().NotBeNullOrEmpty();
-
-            // IdentityServer
-            var identityServiceLogs = (await executor.Environment.IdentityServer.WebApi!.LogReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
-                .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
-                .ToList();
-
-            identityServiceLogs.Should().NotBeNullOrEmpty();
-
-            // AuthAccessEngine
-            var authAccessLogs = (await executor.Environment.AuthAccessEngine.WebApi!.LogReader.ReadLogLines<EcsLogEntry>(LogLevel.Information))
-                .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
-                .ToList();
-
-            authAccessLogs.Should().NotBeNullOrEmpty();
-
-            DisplayCorrelationIdsInLogs(apiGatewayLogs, "ApiGateway");
-            DisplayCorrelationIdsInLogs(taxonomyLogs, "Taxonomy");
-            DisplayCorrelationIdsInLogs(identityServiceLogs, "IdentityService");
-            DisplayCorrelationIdsInLogs(authAccessLogs, "AuthAccess");
-        }
+        DisplayCorrelationIdsInLogs(apiGatewayLogs, "ApiGateway");
+        DisplayCorrelationIdsInLogs(taxonomyLogs, "Taxonomy");
+        DisplayCorrelationIdsInLogs(identityServiceLogs, "IdentityService");
+        DisplayCorrelationIdsInLogs(authAccessLogs, "AuthAccess");
     }
 
     [Test]
@@ -415,7 +390,7 @@ public class TaxonomyTest
     private static async Task<List<EcsLogEntry>> GetLogs(WebApiContainer webApi, string latestCorrelationId)
     {
         var logs = (await webApi.LogReader.ReadLogLines<EcsLogEntry>())
-            .Where(logEntry => logEntry.Labels.CorrelationId == latestCorrelationId)
+            .Where(logEntry => logEntry.Metadata?.CorrelationId == latestCorrelationId)
             .ToList();
 
         logs.Should().NotBeNullOrEmpty();
@@ -452,8 +427,8 @@ public class TaxonomyTest
     private static void DisplayCorrelationIdsInLogs(List<EcsLogEntry> logs, string name)
     {
         var correlationIds = logs
-            .DistinctBy(l => l.Labels.CorrelationId)
-            .Select(l => l.Labels.CorrelationId);
+            .DistinctBy(l => l.Metadata!.CorrelationId)
+            .Select(l => l.Metadata!.CorrelationId);
 
         Console.WriteLine($"XCorrelationIds in ({name}): {string.Join(Environment.NewLine, correlationIds)}{Environment.NewLine}--------");
     }

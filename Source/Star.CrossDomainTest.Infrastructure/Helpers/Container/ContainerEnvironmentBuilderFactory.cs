@@ -7,8 +7,8 @@ public static class ContainerEnvironmentBuilderFactory
         return new ContainerEnvironmentBuilder();
     }
 
-    public static IContainerEnvironmentBuilder Create(IContainerEnvironmentCustomizer customizer)
+    public static IContainerEnvironmentBuilder Create(IContainerEnvironmentCustomizations customizations)
     {
-        return new ContainerEnvironmentBuilder(customizer);
+        return new ContainerEnvironmentBuilder(customizations);
     }
 }

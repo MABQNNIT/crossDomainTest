@@ -1,7 +1,7 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;
 using Star.Foundation.Framework.Configuration;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
 
 internal class ConsoleLogReader : ILogReader
 {
@@ -42,7 +42,7 @@ internal class ConsoleLogReader : ILogReader
 
         var logLines = content.Split(separators, StringSplitOptions.RemoveEmptyEntries);
         var serializerOptions = GetOptions();
-        
+
         return logLines.Where(le =>
         {
             if (IsTextEntry(le))

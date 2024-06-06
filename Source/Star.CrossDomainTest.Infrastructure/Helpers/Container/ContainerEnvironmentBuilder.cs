@@ -29,7 +29,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         Context.ContainerEnvironment.DatabaseServer = new DatabaseServer(sqlContainer, sqlPort, sqlServerContainerName);
     }
 
-    public async ValueTask DisposeAsync()
+    internal ContainerEnvironmentBuilder(IContainerEnvironmentCustomizations customizations) : this()
+    {
+        Context.Customizations = customizations;
+    }
+
+        public async ValueTask DisposeAsync()
     {
         if (_disposed)
         {

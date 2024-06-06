@@ -1,4 +1,5 @@
 using Microsoft.Data.SqlClient;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
@@ -435,11 +436,8 @@ public class TaxonomyTest
 
     private static IContainerEnvironmentBuilder CreateTaxonomyEnvironmentWithJsonLogs()
     {
-        var customizer = new ContainerEnvironmentCustomizer();
-        customizer.Add(ContainerEnvironmentName.AuthAccess, ContainerEnvironmentCustomizations.FormatConsoleLoggingAsJson);
-        customizer.Add(ContainerEnvironmentName.IdentityServer, ContainerEnvironmentCustomizations.FormatConsoleLoggingAsJson);
-        customizer.Add(ContainerEnvironmentName.Taxonomy, ContainerEnvironmentCustomizations.FormatConsoleLoggingAsJson);
-        customizer.Add(ContainerEnvironmentName.ApiGateway, ContainerEnvironmentCustomizations.FormatConsoleLoggingAsJson);
+        var customizer = new ContainerEnvironmentCustomizations();
+        customizer.Add(ContainerEnvironmentName.All, ContainerEnvironmentCustomizers.FormatConsoleLoggingAsJson);
         return ContainerEnvironmentBuilderFactory.Create(customizer)
             .WithTaxonomy();
     }
@@ -449,11 +447,6 @@ public class TaxonomyTest
         return ContainerEnvironmentBuilderFactory.Create()
             .WithJobSearch()
             .WithEksterneData();
-    }
-
-    private static string ToIndentedJSon<TEntity>(TEntity infoLogs)
-    {
-        return JsonSerializer.Serialize(infoLogs, new JsonSerializerOptions { WriteIndented = true });
     }
 
     private static void DisplayCorrelationIdsInLogs(List<EcsLogEntry> logs, string name)
@@ -482,22 +475,6 @@ public class TaxonomyTest
         await writer.WriteAsync("]}");
 
         Console.WriteLine(filePath);
-    }
-
-    private static void PrintCorrelationId(List<EcsLogEntry> logs, string name)
-    {
-        Console.WriteLine(name);
-        logs.Where(l => l.Labels.CorrelationId != null).DistinctBy(l => l.Labels.CorrelationId).ToList().ForEach(l => Console.WriteLine(l.Labels.CorrelationId));
-        Console.WriteLine("------------------");
-        Console.WriteLine();
-    }
-
-    private static async Task<List<EcsLogEntry>> GetLogsEcsLogEntries(WebApiContainer webApiContainer, params LogLevel[] logLevels)
-    {
-        if (logLevels.Length == 0)
-            logLevels = new[] { LogLevel.Information };
-
-        return (await webApiContainer.LogReader.ReadLogLines<EcsLogEntry>(logLevels)).ToList();
     }
 
     private static async Task<OccupationDto> CreateOcupation(

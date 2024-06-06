@@ -195,7 +195,7 @@ public static class Extensions
         };
     }
 
-    public static WebApiBuilderBase WithCustomization(this WebApiBuilderBase builder, ContainerEnvironmentName name, IContainerEnvironmentCustomizer customizer)
+    public static WebApiBuilderBase WithCustomization(this WebApiBuilderBase builder, ContainerEnvironmentName name, IContainerEnvironmentCustomizations customizer)
     {
         return customizer.Apply(name, builder);
     }

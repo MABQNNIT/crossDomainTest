@@ -17,6 +17,7 @@
     <PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2024.2.0.51" />
     <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2024.2.33" />
     <PackageReference Include="Star.Foundation.WebApiCore.TestSuite" Version="2024.2.0.126" />
+    <PackageReference Include="Star.Borgerkommunikation.Events" Version="2024.2.0.45" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj" />
@@ -229,5 +230,9 @@
     <None Update="Mappings\Webhook\Success\response.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="JobAg\" />
+    <Folder Include="Vitas\" />
   </ItemGroup>
 </Project>

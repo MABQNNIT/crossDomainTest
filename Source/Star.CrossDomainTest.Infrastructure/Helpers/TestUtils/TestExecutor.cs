@@ -179,17 +179,18 @@ public class TestExecutor : IAsyncDisposable
             .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
             .Build();
 
-        var factory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
-        factory.WithIdentityTypeId(IdentityTypeCodeList.System2System)
-            .WithIdentityKey(ExtractGuid(Constants.StarClientCert.SubjectName))
-            .WithDisplayName("System to System Test Identity")
-            .AsActiveIdentity()
-            .WithLastLogon(DateTime.Today.AddMinutes(-30))
-            .WithAccessScope(AccessScopeCodeList.YdelsesudstillingStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.DFDG))
-            .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Taxonomy))
-            //.WithAccessScope(AccessScopeCodeList.EksternKommunikationBeskedtypeStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.EksterneData))
-            .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte());
-        factory.Create(new NullBuilderInput(), securityContext);
+            var factory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
+            factory.WithIdentityTypeId(IdentityTypeCodeList.System2System)
+                .WithIdentityKey(ExtractGuid(Constants.StarClientCert.SubjectName))
+                .WithDisplayName("System to System Test Identity")
+                .AsActiveIdentity()
+                .WithLastLogon(DateTime.Today.AddMinutes(-30))
+                .WithAccessScope(AccessScopeCodeList.YdelsesudstillingStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.DFDG))
+                .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Taxonomy))
+                .WithAccessScope(AccessScopeCodeList.EksternKommunikationBeskedtypeStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.EksterneData))
+                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte());
+            factory.Create(new NullBuilderInput(), securityContext);
+        }
 
         return Task.CompletedTask;
     }

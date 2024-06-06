@@ -1,0 +1,57 @@
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+using Star.Foundation.WebApiCore.TestSuite.Attributes;
+using Star.JobSearch.ClientApi.V3.Cv;
+using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.EksterneDataTestContext;
+
+namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
+{
+    [TestFixture]
+    public class PublishingEventForAddressUpdatedTest
+    {
+        [Test]
+        [JiraIssue("TODO")]
+        public async Task PublishBorgerstamdataOpdateretEvent_WithAddressChange_ExpectAdressUpdatedAtPersonsCV()
+        {
+            IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
+
+            TestPersonBuilder builder = TestPersonBuilder.Create()
+                .WithJobCenter("10100")
+                .WithPersonName()
+                .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")
+                .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
+                .WithDefaultCv();
+
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+            {
+                // 1. Hent borgers CV og verificér korrekt adresse
+                var cvBeforeUpdate = await executor.InJobSearch().AsJobCenter().Call(x => x.Cv.V3.GetCv());
+                VerifyAddress(cvBeforeUpdate.ReturnValue, "Vermundsgade", "38", "2100", "København Ø");
+
+                // 2. Opdatér adresse i BI og afvikl EventPublisher
+                await executor.InEksterneData().ExecuteDbOperationInStagingAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
+                await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
+
+                // 3. Hent CV igen og verificér at adresse er opdateret
+                var cvAfterUpdate = await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.GetCv());
+                VerifyAddress(cvAfterUpdate.ReturnValue, "Gærtorvet", "1", "1799", "København");
+            }
+        }
+
+        private static void VerifyAddress(GetCvResponseDto cv, string streetName, string streetBuildingIdentifier, string postCodeIdentifier, string districtName)
+        {
+            PersonAddressDto actual = cv.CvProfile.AddressContactInfo;
+            actual.StreetName.Should().Be(streetName);
+            actual.StreetBuildingIdentifier.Should().Be(streetBuildingIdentifier);
+            actual.PostCodeIdentifier.Should().Be(postCodeIdentifier);
+            actual.DistrictName.Should().Be(districtName);
+        }
+
+        private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
+        {
+            return ContainerEnvironmentBuilderFactory.Create()
+                .WithJobSearch()
+                .WithEksterneData()
+                .WithBorgerkommunikation();
+        }
+    }
+}

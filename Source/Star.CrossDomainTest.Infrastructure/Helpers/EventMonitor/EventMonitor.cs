@@ -29,6 +29,9 @@ internal class EventMonitor : EventMonitorBase, IEventMonitor
         foreach (var publishedEvent in publishedEvents)
         {
             IEnumerable<IContainer> listeningContainers = await ResolveListeningContainers(environment, publishedEvent);
+
+            await Console.Out.WriteLineAsync($"Published event of type {publishedEvent.FullName}. Listening containers: {string.Join(", ", listeningContainers.Select(x => x.Name))}");
+
             foreach (var listeningContainer in listeningContainers)
             {
                 await WaitForPublishedEvent(listeningContainer, environment, publishedEvent);

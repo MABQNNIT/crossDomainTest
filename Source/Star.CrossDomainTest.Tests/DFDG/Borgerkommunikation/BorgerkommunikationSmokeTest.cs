@@ -1,0 +1,28 @@
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+using Star.Foundation.WebApiCore.TestSuite.Attributes;
+
+namespace Star.CrossDomainTest.Tests.DFDG.Borgerkommunikation
+{
+    public class BorgerkommunikationSmokeTest
+    {
+        [Test]
+        [JiraIssue("TODO")]
+        public async Task BorgerkommunikationSimpleTest()
+        {
+            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
+
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+            {
+                await executor.InBorgerkommunikation().AsStar().Call(x => x.Jobcentertilknytning.V1.GetJobcentertilknytning());
+            }
+        }
+
+        private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
+        {
+            return ContainerEnvironmentBuilderFactory.Create()
+                .WithBorgerkommunikation();
+        }
+    }
+}

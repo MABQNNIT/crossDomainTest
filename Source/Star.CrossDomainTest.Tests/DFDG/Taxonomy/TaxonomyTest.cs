@@ -1,3 +1,4 @@
+using Docker.DotNet.Models;
 using Microsoft.Data.SqlClient;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
@@ -18,8 +19,42 @@ public class TaxonomyTest
 {
     [Test]
     [JiraIssue("TODO")]
+    [Ignore("Because of an event hook in Star.Foundation on OnRedirectToIdentityProvider http is redirected to https. Will be fixed in 2024-3")]
     public async Task CallTaxonomyAdmin()
     {
+        /* For the flow to run, the following needs to be updated, e.g. using customization as they can break the other tests:
+         * 
+         * WithIdentityServerWebApi:
+         * Issuer should be changed to builder.Context.ContainerEnvironment.IdentityServer.ToDockerExternalHttpEndpoint(port)
+         * .WithEnvironment("StarLoginSettings__BaseUrl", context.ContainerEnvironment.StarLoginUi.ToDockerExternalHttpEndpoint(starLoginPort))
+         * .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableUnsecureHttpTraffic}", "true")
+         * .WithPortBinding(port, 80)
+         * 
+         * WithStarLoginUI:
+         * .WithEnvironment("PUBLIC_BFF_API_URL", builder.Context.ContainerEnvironment.StarLoginUi.ToDockerExternalHttpEndpoint(port))
+         * .WithPortBinding(port, 80)
+         * 
+         * WithTaxonomyAdminUi:
+         * .WithEnvironment("PUBLIC_API_URL", builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpEndpoint(bffPort) + "/bff")
+         * .WithEnvironment("PUBLIC_LOGIN_URL", builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpEndpoint(bffPort) + "/bff/duendebff/login")
+         * .WithEnvironment("BFF_URL", builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpEndpoint(bffPort))
+         * .WithPortBinding(appPort, 80)
+         * 
+         * WithTaxonomyAdminBff:
+         * var appPort = PortManager.Instance.GetIncrementedWebAppPort(context.GetName("taxonomyadmin"));
+         * var idsPort = PortManager.Instance.GetIncrementedWebApiPort(context.GetName("identityserverbackend"));
+         * var authority = context.ContainerEnvironment.IdentityServer.ToDockerHttpEndpoint(context.GetName("identityserverbackend"));
+         * var issuer3 = context.ContainerEnvironment.IdentityServer.ToDockerExternalHttpEndpoint(idsPort);
+         * 
+         * .WithEnvironment("UI_URL_BROWSER", $"http://taxonomy-admin-ui.star.localhost:{appPort}")
+         * .WithEnvironment("UI_URL_SERVER", $"http://taxonomy-admin-ui.star.localhost:{appPort}")
+         * .WithEnvironment("OpenIdConnectSettings__Authority", authority2)
+         * .WithEnvironment("OpenIdConnectSettings__ValidIssuer", issuer3)
+         * .WithEnvironment("TaxonomyAdminBffOptions__TaxonomyServiceUrl", context.ContainerEnvironment.ApiGateway.WebApi!.ToDockerHttpEndpoint())
+         * .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableUnsecureHttpTraffic}", "true")
+         * .WithPortBinding(apiPort, 80)                
+        */
+
         var environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
             .WithTaxonomy()
             .WithStarLogin()

@@ -14,7 +14,8 @@ public class JobnetTest
     [JiraIssue("TODO")]
     public async Task TestJobnet()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create().WithJobnet();
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+            //.WithJobnet();
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))

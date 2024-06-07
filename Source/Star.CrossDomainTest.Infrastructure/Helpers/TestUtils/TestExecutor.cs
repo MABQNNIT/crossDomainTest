@@ -451,14 +451,16 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public async Task<JobnetTestContext> CreateJobnetContext()
     {
-        if (Environment.JobnetApp?.WebApp is null)
-        {
-            throw new InvalidOperationException($"Jobnet is not added to {nameof(ContainerEnvironmentBuilder)}");
-        }
+        //if (Environment.JobnetApp?.WebApp is null)
+        //{
+        //    throw new InvalidOperationException($"Jobnet is not added to {nameof(ContainerEnvironmentBuilder)}");
+        //}
 
         IBrowserContext browserContext = await GetBrowserContext();
         IPage page = await browserContext.NewPageAsync();
-        return new JobnetTestContext(CreateArguments(page, Environment.JobnetApp.WebApp.ToDockerExternalHttpsEndpoint()));
+        string url = "https://jobnetuit5.starplatform.dk/";
+        //string url = Environment.JobnetApp.WebApp.ToDockerExternalHttpsEndpoint();
+        return new JobnetTestContext(CreateArguments(page, url));
     }
 
     /// <summary>

@@ -76,13 +76,22 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             return await CreateEnrollment(body);
         }
 
-        public async Task<GetEnrollmentsResponseDto> GetEnrollment(Guid enrollmentId, string tilmeldingId)
+        public async Task<GetEnrollmentsResponseDto> GetEnrollment(Guid tilmeldingIdentifier)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetEnrollmentAsync(civilRegistrationIdentifier, enrollmentId, tilmeldingId, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetEnrollmentAsync(civilRegistrationIdentifier, tilmeldingIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetEnrollmentHistoryResponseDto> GetEnrollmentHistory()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetEnrollmentHistoryAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetEnrollmentsResponseDto> GetEnrollments()

@@ -36,6 +36,7 @@ public class ContainerEnvironmentBuilderContext
     internal bool NetworkCreated { get; set; }
     internal bool SslTrustStoreCreated { get; set; }
     internal bool IsIamInitialized { get; set; } = false;
+    internal IContainerEnvironmentCustomizations Customizations { get; set; } = new ContainerEnvironmentCustomizations();
 
     internal string GetName(string containerName, bool addDomainSuffix)
     {

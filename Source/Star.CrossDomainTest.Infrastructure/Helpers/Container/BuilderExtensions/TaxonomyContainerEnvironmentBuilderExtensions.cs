@@ -1,4 +1,5 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
+using Star.Foundation.Framework.Configuration;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions
@@ -23,7 +24,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
                 .WithDependency(builder.WithRedis, builder.Context.BuiltDependencies)
                 .WithDependency(builder.WithFullIam, builder.Context.BuiltDependencies)
-                .WithImage($"starplatform.azurecr.io/taxonomy:{builder.Context.ContainerEnvironment.Taxonomy.ImageVersion}")
+                .WithImage($"starplatform.azurecr.io/taxonomy-webapi:{builder.Context.ContainerEnvironment.Taxonomy.ImageVersion}")
                 .WithName(builder.Context.GetName("taxonomy-webapi"))
                 .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
                 .WithNetwork(builder.Context.Network)
@@ -37,9 +38,11 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .WithEnvironment("taxonomysecret", ContainerEnvironmentBuilderContext.SecretTaxo)
                 .WithEnvironment("ydelsesudstillingdomainsecret", ContainerEnvironmentBuilderContext.SecretYdelsesudstilling)
                 .WithEnvironment("eksternedatadomainsecret", ContainerEnvironmentBuilderContext.SecretEksterneData)
+                .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableMedlemskabstilknytningsService}", "false")
                 .AddLogConfiguration("taxonomy")
                 .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
                 .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+                .WithCustomization(ContainerEnvironmentName.Taxonomy, builder.Context.Customizations)
                 .Build();
 
             builder.Context.Containers.Add(container);

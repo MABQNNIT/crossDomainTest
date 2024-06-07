@@ -20,7 +20,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         StarLogger.Instance.MinLogLevel = LogLevel.Warning;
         TestcontainersSettings.Logger = StarLogger.Instance;
 
-        //Init container populere SSL store før andre containers bliver givet det.
+        //Init container populere SSL store fÃ¸r andre containers bliver givet det.
         AddInitContainer();
 
         var sqlServerContainerName = Context.GetName("sql-server");
@@ -29,7 +29,12 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         Context.ContainerEnvironment.DatabaseServer = new DatabaseServer(sqlContainer, sqlPort, sqlServerContainerName);
     }
 
-    public async ValueTask DisposeAsync()
+    internal ContainerEnvironmentBuilder(IContainerEnvironmentCustomizations customizations) : this()
+    {
+        Context.Customizations = customizations;
+    }
+
+        public async ValueTask DisposeAsync()
     {
         if (_disposed)
         {

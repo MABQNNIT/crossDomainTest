@@ -66,6 +66,7 @@ public class EcsLabels
     [JsonPropertyName("Certificate")]
     public string? Certificate { get; set; }
 
+    public string? MessageType { get; set; }
 }
 
 public class EcsActiveOrganisation

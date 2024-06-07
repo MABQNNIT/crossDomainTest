@@ -125,6 +125,7 @@ internal static class ContainerEnvironmentBuilderExtensions
             .WithEnvironment("eksternedatadomainsecret", ContainerEnvironmentBuilderContext.SecretEksterneData)
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .WithCustomization(ContainerEnvironmentName.ApiGateway, builder.Context.Customizations)
             .Build();
 
         // Update the environment and add the container
@@ -313,6 +314,7 @@ internal static class ContainerEnvironmentBuilderExtensions
             .WithEnvironment("Idps__testidp__Protocol", "http")
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .WithCustomization(ContainerEnvironmentName.IdentityServer, builder.Context.Customizations)
             .Build();
 
         builder.Context.Containers.Add(container);
@@ -512,6 +514,7 @@ internal static class ContainerEnvironmentBuilderExtensions
             .AddLogConfiguration("authaccess")
             .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
             .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+            .WithCustomization(ContainerEnvironmentName.AuthAccess, builder.Context.Customizations)
             .Build();
 
         builder.Context.Containers.Add(container);

@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
 {
     public partial class RehabiliteringsforloebV1Facade : ServiceFacadeBase<RehabiliteringsforloebClient>
     {
-        public Task<GetRehabiliteringsforloebResponseDto> GetRehabiliteringsforloeb(string civilRegistrationIdentifier, Guid? rehabiliteringsforloebId)
+        public Task<GetRehabiliteringsforloebResponseDto> GetRehabiliteringsforloeb(string civilRegistrationIdentifier, Guid rehabiliteringsforloebId)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);

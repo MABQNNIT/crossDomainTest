@@ -27,6 +27,26 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 
         [Test]
         [JiraIssue("TODO")]
+        //[TestCaseNumber(72921)]
+        public async Task Citizen_WithPlanAndJobcenterChange_ExpectInactiveMinPlan()
+        {
+            string citizenJobcenter = "10100";
+            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithBorgerkommunikation();
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager().WithJobCenter(citizenJobcenter);
+
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+            {
+                await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
+                var minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
+                Assert.IsTrue(minplanversioner.ReturnValue.MinPlanVersioner.Last().Status.ErValid);
+                await executor.InBorgerkommunikation().AsStar().Call(x => x.Jobcentertilknytning.V1.UpdateJobcentertilknytning());
+                minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
+                Assert.IsFalse(minplanversioner.ReturnValue.MinPlanVersioner.Last().Status.ErValid);
+            }
+        }
+
+        [Test]
+        [JiraIssue("TODO")]
         [Ignore("WIP")]
         //[TestCaseNumber(69802)]
         public async Task Citizen_WithKG7AndFlexjob_ExpectChangeToKG10()

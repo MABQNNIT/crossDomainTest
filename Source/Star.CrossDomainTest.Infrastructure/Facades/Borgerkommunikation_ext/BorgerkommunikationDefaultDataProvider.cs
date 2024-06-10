@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation_ext
+﻿using Star.Borgerkommunikation.ClientApi.V1.Jobcentertilknytning;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation_ext
 {
     internal class BorgerkommunikationDefaultDataProvider : IBorgerkommunikationDefaultDataProvider
     {
@@ -89,7 +91,11 @@
 
         public JobcentertilknytningV1Facade.UpdateJobcentertilknytningRequestDtoWrapper GetDefaultDataForUpdateJobcentertilknytningInJobcentertilknytningV1Facade()
         {
-            throw new NotImplementedException();
+            JobcentertilknytningV1Facade.UpdateJobcentertilknytningRequestDtoWrapper wrapper = new JobcentertilknytningV1Facade.UpdateJobcentertilknytningRequestDtoWrapper
+            {
+                JobcenterKode = 25300
+            };
+            return wrapper;
         }
 
         public PersonkommentarV1Facade.UpdatePersonkommentarRequestDtoWrapper GetDefaultDataForUpdatePersonkommentarInPersonkommentarV1Facade()

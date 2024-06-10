@@ -25,6 +25,34 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy
             _endpointProvider = serviceProvider.GetRequiredService<ITaxonomyEndpointProvider>();
         }
 
+        public async Task CreateHierarchyRelation(CreateHierarchyElementRelationRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.CreateHierarchyRelationAsync(activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task CreateHierarchyRelation(Action<CreateHierarchyElementRelationRequestDtoWrapper>? action = null)
+        {
+            CreateHierarchyElementRelationRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateHierarchyRelationInEscoStarV2Facade();
+            action?.Invoke(input);
+            CreateHierarchyElementRelationRequestDto body = input.Build();
+
+            await CreateHierarchyRelation(body);
+        }
+
+        public class CreateHierarchyElementRelationRequestDtoWrapper
+        {
+             public CreateHierarchyElementRelationDto HierarchyRelation { get; set; }
+
+             public CreateHierarchyElementRelationRequestDto Build()
+             {
+                 return new CreateHierarchyElementRelationRequestDto(HierarchyRelation);
+             }
+        }
+
         public async Task<GetOccupationResponseDto> GetOccupation(string conceptUri)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -66,6 +94,34 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy
              public UpdateAliasRequestDto Build()
              {
                  return new UpdateAliasRequestDto(Alias);
+             }
+        }
+
+        public async Task UpdateHierarchyRelation(UpdateHierarchyElementRelationRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateHierarchyRelationAsync(activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateHierarchyRelation(Action<UpdateHierarchyElementRelationRequestDtoWrapper>? action = null)
+        {
+            UpdateHierarchyElementRelationRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateHierarchyRelationInEscoStarV2Facade();
+            action?.Invoke(input);
+            UpdateHierarchyElementRelationRequestDto body = input.Build();
+
+            await UpdateHierarchyRelation(body);
+        }
+
+        public class UpdateHierarchyElementRelationRequestDtoWrapper
+        {
+             public UpdateHierarchyElementRelationDto HierarchyRelation { get; set; }
+
+             public UpdateHierarchyElementRelationRequestDto Build()
+             {
+                 return new UpdateHierarchyElementRelationRequestDto(HierarchyRelation);
              }
         }
 

@@ -1,9 +1,11 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
 
 public sealed class EventReceiverContainer : DockerContainer
 {
     private readonly EventReceiverConfiguration _configuration;
-    public ILogFileReader LogFileReader => new LogFileReader(this, _configuration.Environments);
+    public ILogReader LogFileReader => new LogFileReader(this, _configuration.Environments);
 
     public EventReceiverContainer(EventReceiverConfiguration configuration, ILogger logger)
         : base(configuration, logger)

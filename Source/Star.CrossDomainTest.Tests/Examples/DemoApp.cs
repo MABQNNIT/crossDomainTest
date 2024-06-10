@@ -2,6 +2,7 @@
 using Star.Borgerkommunikation.CodeLists;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.EksternKommunikation.Events.Security.V1;
 using Star.Foundation.EventCore;
@@ -21,6 +22,7 @@ public class DemoApp
     // - This demo all is not covering all features.
     // - See wiki for more: https://starwiki.atlassian.net/wiki/spaces/MOI/pages/4031283747/Vejledning+i+teknisk+brug+af+Tv+rg+ende+Test+rammev+rk
     [Test]
+    [JiraIssue("TODO")]
     [Epic("123.4")]
     [TestCaseNumber(12345)]
     [Bug(12345)]
@@ -63,6 +65,7 @@ public class DemoApp
     /// This test shows how to stop and restart containers in the test environment. This is ONLY intented for corner case scenarios.
     /// </summary>
     [Test]
+    [JiraIssue("TODO")]
     public async Task Example3_StopAndRestartContainers()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()

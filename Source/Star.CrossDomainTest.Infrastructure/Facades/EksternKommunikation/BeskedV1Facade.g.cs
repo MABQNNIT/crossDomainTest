@@ -59,13 +59,21 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
              }
         }
 
-        public async Task<GetBeskederResponseDto> GetBeskeder(DateTime? startTidspunkt, DateTime? slutTidspunkt, EntityTypeCodeList? entitetstype, int? antalBeskeder)
+        public async Task<GetBeskederResponseDto> GetBeskeder(DateTime? startTidspunkt, DateTime? slutTidspunkt, EntityTypeCodeList? entitetstype, int? sidenummer, int? sideStoerrelse)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetBeskederAsync(civilRegistrationIdentifier, startTidspunkt, slutTidspunkt, entitetstype, antalBeskeder, null, null, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetBeskederAsync(civilRegistrationIdentifier, startTidspunkt, slutTidspunkt, entitetstype, sidenummer, sideStoerrelse, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetBlockedMessagesResponseDto> GetBlokeredeBeskeder(Guid abonnerendeSystemIdentifier)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetBlokeredeBeskederAsync(abonnerendeSystemIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         protected override BeskedClient GetServiceClient(HttpClient httpClient) => new BeskedClient(httpClient);

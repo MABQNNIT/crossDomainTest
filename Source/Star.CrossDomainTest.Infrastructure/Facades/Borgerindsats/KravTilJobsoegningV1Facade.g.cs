@@ -67,7 +67,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             await Execute(x => x.DeleteKravTilJobsoegningAsync(civilRegistrationIdentifier, kravTilJobsoegningId, berigtigelseskommentar, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task<GetKravTilJobsoegningResponseDto> GetKravTilJobsoegning(Guid? kravTilJobsoegningId)
+        public async Task<GetKravTilJobsoegningResponseDto> GetKravTilJobsoegning(Guid kravTilJobsoegningId)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -83,6 +83,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetKravTilJobsoegningHistorikAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetKravTilJobsoegningResponseDto> GetSenesteKravTilJobsoegning()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetSenesteKravTilJobsoegningAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         protected override KravTilJobsoegningClient GetServiceClient(HttpClient httpClient) => new KravTilJobsoegningClient(httpClient);

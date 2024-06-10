@@ -64,6 +64,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
              public DateTime FoersteMoedetid { get; set; }
              public DateTime SidsteMoedetid { get; set; }
              public string Moedetitel { get; set; }
+             public string Moedebeskrivelse { get; set; }
              public int? Fejlkode { get; set; }
              public string FejlendeMetode { get; set; }
              public Boolean DigitaltMoede { get; set; }
@@ -73,7 +74,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 
              public CreateTestMoedeRequestDto Build()
              {
-                 return new CreateTestMoedeRequestDto(AflysningMulig, AntalPladserPrSlot, AntalSagsbehandlerePrSlot, AntalSlots, BorgerKanVaelgeSagsbehandler, DigitaltMoede, FejlendeMetode, Fejlkode, FoersteMoedetid, Jobcenterkode, Moedetitel, OmbookingMulig, PersonligtFremmoede, SamtaleType, SidsteMoedetid, TelefoniskMoede);
+                 return new CreateTestMoedeRequestDto(AflysningMulig, AntalPladserPrSlot, AntalSagsbehandlerePrSlot, AntalSlots, BorgerKanVaelgeSagsbehandler, DigitaltMoede, FejlendeMetode, Fejlkode, FoersteMoedetid, Jobcenterkode, Moedebeskrivelse, Moedetitel, OmbookingMulig, PersonligtFremmoede, SamtaleType, SidsteMoedetid, TelefoniskMoede);
              }
         }
 
@@ -142,6 +143,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
              public DateTime FoersteMoedetid { get; set; }
              public DateTime SidsteMoedetid { get; set; }
              public string Moedetitel { get; set; }
+             public string Moedebeskrivelse { get; set; }
              public int? Fejlkode { get; set; }
              public string FejlendeMetode { get; set; }
              public Boolean DigitaltMoede { get; set; }
@@ -151,7 +153,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 
              public UpdateTestMoedeRequestDto Build()
              {
-                 return new UpdateTestMoedeRequestDto(AflysningMulig, AntalPladserPrSlot, AntalSagsbehandlerePrSlot, AntalSlots, BorgerKanVaelgeSagsbehandler, DigitaltMoede, FejlendeMetode, Fejlkode, FoersteMoedetid, Jobcenterkode, Moedetitel, OmbookingMulig, PersonligtFremmoede, SamtaleType, SidsteMoedetid, TelefoniskMoede);
+                 return new UpdateTestMoedeRequestDto(AflysningMulig, AntalPladserPrSlot, AntalSagsbehandlerePrSlot, AntalSlots, BorgerKanVaelgeSagsbehandler, DigitaltMoede, FejlendeMetode, Fejlkode, FoersteMoedetid, Jobcenterkode, Moedebeskrivelse, Moedetitel, OmbookingMulig, PersonligtFremmoede, SamtaleType, SidsteMoedetid, TelefoniskMoede);
              }
         }
 

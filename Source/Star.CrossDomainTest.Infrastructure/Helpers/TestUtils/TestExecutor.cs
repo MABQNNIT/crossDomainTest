@@ -4,6 +4,8 @@ using NUnit.Framework;
 using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
+using Star.AuthAccessEngine.CodeLists;
+using Star.AuthAccessEngine.CrossDomainTest;
 using Star.CrossDomainTest.Infrastructure.Facades;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation_ext;
@@ -31,6 +33,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext;
 using Star.CrossDomainTest.Infrastructure.Helpers.Cpr;
 using Star.CrossDomainTest.Infrastructure.Helpers.Event;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.EventBroker.Publish.Extensions;
 using Star.Foundation.EventBroker.Shared.Notification;
 using Star.Foundation.Framework.CodeListEnums;
@@ -56,7 +59,7 @@ public class TestExecutor : IAsyncDisposable
     /// Use this property when you need to call into other APIs what need current environment as argument.
     /// </summary>
     public IContainerEnvironment Environment { get; }
-    
+
     /// <summary>
     /// This property container the test person/citizen that the test is running on behalf of.
     /// If your test does not need any TestPerson you can use the TestPersonBuilder.NoTestPerson method.
@@ -68,7 +71,7 @@ public class TestExecutor : IAsyncDisposable
     /// This property gives you access to the service provider that is used to resolve dependencies in the test.
     /// </summary>
     public IServiceProvider ServiceProvider { get; }
-    
+
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
@@ -110,18 +113,25 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
-        IContainerEnvironment environment = await environmentBuilder.StartEnvironment(OnAfterDatabaseStartup);
-        TestPerson testPerson = await builder.Build(environment);
-
-        return new TestExecutor(environment, testPerson);
+        IContainerEnvironment environment = await StartReusableEnvironment(environmentBuilder);
+        return await CreateFromExistingEnvironmentInternal(environment, builder, doDisposeEnvironment: true);
     }
 
-    //TODO: Add documentation (Søby)
-    public static async Task<TestExecutor> Create(TestPersonBuilder builder, Func<Func<IContainerEnvironment, Task>, Task<IContainerEnvironment>> getEnvironment)
+    public static Task<TestExecutor> CreateFromExistingEnvironment(TestPersonBuilder builder, IContainerEnvironment? environment)
     {
-        IContainerEnvironment environment = await getEnvironment(OnAfterDatabaseStartup);
+        if (environment is null)
+        {
+            throw new ArgumentNullException(nameof(environment));
+        }
+
+        return CreateFromExistingEnvironmentInternal(environment, builder, doDisposeEnvironment: false);
+    }
+
+    private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, TestPersonBuilder builder, bool doDisposeEnvironment)
+    {
         TestPerson testPerson = await builder.Build(environment);
-        return new TestExecutor(environment, testPerson, false);
+
+        return new TestExecutor(environment, testPerson, doDisposeEnvironment);
     }
 
     //TODO: move to a separate helper class
@@ -155,10 +165,38 @@ public class TestExecutor : IAsyncDisposable
                 .AddWebServiceUser(lssUserName, x => x.WithStarApplication(StarApplication.LSS))
                 .AddWebServiceUser(jobCenterClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.JobCenter, "10100", "75100", "53000"))
                 .AddWebServiceUser(unemploymentFundClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.AKasse, "15", "17", "42"))
-                .Build();
+            .Build();
         }
 
+        if (environment.AuthAccessEngine.Database is null)
+        {
+            return Task.CompletedTask;
+        }
+
+        var securityContext = new SecurityContextBuilder()
+            .WithCallingAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
+            .WithImpersonatedAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
+            .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
+            .Build();
+
+        var factory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
+        factory.WithIdentityTypeId(IdentityTypeCodeList.System2System)
+            .WithIdentityKey(ExtractGuid(Constants.StarClientCert.SubjectName))
+            .WithDisplayName("System to System Test Identity")
+            .AsActiveIdentity()
+            .WithLastLogon(DateTime.Today.AddMinutes(-30))
+            .WithAccessScope(AccessScopeCodeList.YdelsesudstillingStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.DFDG))
+            .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Taxonomy))
+            .WithAccessScope(AccessScopeCodeList.EksternKommunikationBeskedtypeStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.EksterneData))
+            .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte());
+        factory.Create(new NullBuilderInput(), securityContext);
+
         return Task.CompletedTask;
+    }
+
+    private class NullBuilderInput : IBuilderInput
+    {
+        public string CivilRegistrationIdentifier => throw new NotSupportedException();
     }
 
     /// <summary>
@@ -406,7 +444,7 @@ public class TestExecutor : IAsyncDisposable
 
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
-        return new TaxonomyAdminTestContext(CreateArguments(page, Environment.TaxonomyAdmin.WebApp!.ToDockerExternalHttpsEndpoint()));
+        return new TaxonomyAdminTestContext(CreateArguments(page, Environment.TaxonomyAdmin.WebApp!.ToDockerExternalHttpEndpoint()));
     }
 
     /// <summary>
@@ -450,8 +488,8 @@ public class TestExecutor : IAsyncDisposable
         await SaveContainerLogs(Environment);
 
         //lets ensure that Guid.Empty has not been used - eg. as MetaDataJson correlation id
-        var faultedItems = await Environment.DatabaseServer.Container.GetExtendedEventWrapper().GetExtendedEvents(x=> x.SqlText is not null && x.SqlText.Contains(Guid.Empty.ToString()));
-        
+        var faultedItems = await Environment.DatabaseServer.Container.GetExtendedEventWrapper().GetExtendedEvents(x => x.SqlText is not null && x.SqlText.Contains(Guid.Empty.ToString()));
+
         //TODO: include below assert when we have fixed issues with Guid.Empty
         //Assert.AreEqual(0, faultedItems.Count, "Guid.Empty has been used in sql which seems suspicious");
 
@@ -507,5 +545,10 @@ public class TestExecutor : IAsyncDisposable
         });
 
         return _context;
+    }
+
+    public static async Task<IContainerEnvironment> StartReusableEnvironment(IContainerEnvironmentBuilder environmentBuilder)
+    {
+        return await environmentBuilder.StartEnvironment(OnAfterDatabaseStartup);
     }
 }

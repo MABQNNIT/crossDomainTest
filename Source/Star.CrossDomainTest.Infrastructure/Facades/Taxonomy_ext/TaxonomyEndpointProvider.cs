@@ -1,5 +1,4 @@
 ﻿#nullable disable
-using Star;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy_ext;

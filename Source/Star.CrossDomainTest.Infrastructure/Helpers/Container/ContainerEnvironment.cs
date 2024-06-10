@@ -5,10 +5,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
 {
     //Github and azure devops have slightly different patterns for version naming. Will be equalized over time when github repos move to AzureDevops.
-    internal const string ImageVersionGithub = "latest-stable-2024-1";
-    private const string ImageVersionAzureDevops = "latest-stable-2023.4";
-    private const string ImageVersionJobnet = "latest-stable-2024.2"; //Jobnet runs for now it's own branch pattern
-    private const string ImageVersionTaxonomy = "latest-stable"; //taxonomy will soon be moved to AzureDevops and is for now not aligned with other namings.
+    internal const string ImageVersionGithub = "latest-stable-2024-2";
+    private const string ImageVersionAzureDevops = "2024.2-latest-stable";
 
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; internal set; }
     public IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; } = new List<DockerMockedServer<WebHookMockServerEndpoint>>();
@@ -18,8 +16,8 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; internal set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; internal set; }
 
-    public JobSearchEnvironment JobSearch { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null, null);
-    public EksterneDataEnvironment EksterneData { get; internal set; } = new(ImageVersionGithub, null, null, null, null);
+    public JobSearchEnvironment JobSearch { get; internal set; } = new("latest-stable-nowarn", null, null, null, null, null, null, null);
+    public EksterneDataEnvironment EksterneData { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null);
     public EksternKommunikationEnvironment EksternKommunikation { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null, null, null);
     public BorgerkommunikationEnvironment Borgerkommunikation { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null);
     public VisiteringOgStatusEnvironment VisiteringOgStatus { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null);
@@ -27,17 +25,18 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public BorgerindsatsEnvironment Borgerindsats { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null);
     public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null);
     public MatchEnvironment Match { get; internal set; } = new(ImageVersionGithub, null, null);
-    public KompositEnvironment Komposit { get; internal set; } = new("latest-stable-2024-1-tek-1424", null, null);
+    public KompositEnvironment Komposit { get; internal set; } = new(ImageVersionGithub, null, null);
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null);
     public LssEnvironment Lss { get; internal set; } = new(ImageVersionGithub, null);
-    public JobnetEnvironment JobnetApp { get; internal set; } = new(ImageVersionJobnet, null, null, null);
-    public TaxonomyEnvironment Taxonomy { get; internal set; } = new(ImageVersionTaxonomy, null, null);
+    public JobnetEnvironment JobnetApp { get; internal set; } = new(ImageVersionAzureDevops, null, null, null);
+    public TaxonomyEnvironment Taxonomy { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public IdentityServerEnvironment IdentityServer { get; internal set; } = new(ImageVersionAzureDevops, null, null);
-    public StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; internal set; } = new(ImageVersionAzureDevops, null, null);
+    //public StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public StarLoginUiEnvironment StarLoginUi { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public DatabaseServer DatabaseServer { get; internal set; }
-    public AuthAccessEnvironment AuthAccess { get; internal set; } = new(ImageVersionAzureDevops, null, null);
+    public AuthAccessEngineEnvironment AuthAccessEngine { get; internal set; } = new(ImageVersionAzureDevops, null, null, null);
+    public MedlemskabstilknytningEnvironment Medlemskabstilknytning { get; internal set; } = new(ImageVersionAzureDevops, null, null, null);
     public RedisEnvironment Redis { get; internal set; } = new(ImageVersionAzureDevops, null);
     public ApiGatewayEnvironment ApiGateway { get; internal set; } = new(ImageVersionAzureDevops, null);
     public EventBrokerEnvironment EventBroker { get; internal set; } = new(ImageVersionGithub, null);
@@ -57,19 +56,30 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
         yield return VisiteringOgStatus;
         yield return Ydelsesudstilling;
         yield return Match;
+        yield return Komposit;
+        yield return Medlemskabstilknytning;
     }
 
-    public IReadOnlyCollection<IContainer> Containers { get; internal set; }
-
+    public IReadOnlyCollection<IContainer>? Containers { get; internal set; }
     private readonly string _environmentCode = GenerateRandomSeed();
-    public static string GenerateRandomSeed() => Guid.NewGuid().ToString("D").Substring(0, 4);
+    public static string GenerateRandomSeed() => Guid.NewGuid().ToString("D")[..4];
     public string GetEnvironmentCode() => _environmentCode;
+
+    public IAsyncDisposable? Disposable { get; set; }
 
     public async ValueTask DisposeAsync()
     {
-        foreach (var container in Containers)
+        if (Containers is not null)
         {
-            await container.DisposeAsync();
+            foreach (var container in Containers)
+            {
+                await container.DisposeAsync();
+            }
+        }
+
+        if (Disposable != null)
+        {
+            await Disposable.DisposeAsync();
         }
     }
 }

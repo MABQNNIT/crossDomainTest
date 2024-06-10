@@ -5,24 +5,21 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext.PageObje
 
 public partial class LoginPage : TaxonomyAdminPageObjectBase<LoginPage>
 {
-    private readonly ILocator _nemLoginButton;
-    private readonly ILocator _certLoginButton;
+    private readonly ILocator _testIdpButton;
 
     public LoginPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _nemLoginButton = Arguments.Page.GetByTestId("login-button-nemlogin");
-        _certLoginButton = Arguments.Page.GetByTestId("login-button-cert");
+        _testIdpButton = Arguments.Page.Locator("button").GetByText("Test IDP");
     }
 
     public async Task VerifyButtonsExist()
     {
-        await Assertions.Expect(_nemLoginButton).ToBeVisibleAsync();
-        await Assertions.Expect(_certLoginButton).ToBeVisibleAsync();
+        await Assertions.Expect(_testIdpButton).ToBeVisibleAsync();
     }
 
     public async Task<HomePage> Login()
     {
-        await _certLoginButton.ClickAsync();
+        await _testIdpButton.ClickAsync();
         await Arguments.Page.WaitForNavigationAsync(); // wait for navigation to the home page
 
         return new HomePage(Arguments);

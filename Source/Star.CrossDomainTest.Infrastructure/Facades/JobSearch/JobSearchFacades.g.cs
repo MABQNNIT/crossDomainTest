@@ -20,6 +20,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
             Joboenske = new JoboenskeFacades(testPerson, securityContext, serviceProvider);
             LetAsylCv = new LetAsylCvFacades(testPerson, securityContext, serviceProvider);
             PersonJobSearchStatus = new PersonJobSearchStatusFacades(testPerson, securityContext, serviceProvider);
+            Rejseplan = new RejseplanFacades(testPerson, securityContext, serviceProvider);
         }
 
         public CodeListsFacades CodeLists { get; }
@@ -32,5 +33,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
         public JoboenskeFacades Joboenske { get; }
         public LetAsylCvFacades LetAsylCv { get; }
         public PersonJobSearchStatusFacades PersonJobSearchStatus { get; }
+        public RejseplanFacades Rejseplan { get; }
     }
 }

@@ -205,6 +205,19 @@ public class TestPersonBuilder
         return this;
     }
 
+    public TestPersonBuilder WithJobCenterAccess(string jobCenter)
+    {
+        var subjectSerialNumberJobCenter = TestExecutor.ExtractGuid(Constants.JobCenterClientCert.SubjectName);
+        InAuthAccessEngine(x => x
+            .WithIdentityTypeId(IdentityTypeCodeList.System2System)
+            .WithIdentityKey(subjectSerialNumberJobCenter)
+            .WithDisplayName("System to System Test Identity")
+            .AsActiveIdentity()
+            .WithLastLogon(DateTime.Today.AddMinutes(-30))
+            .WithAccessAsJobcenter(jobCenter));
+        return this;
+    }
+
     [Description("A-kasse")]
     public TestPersonBuilder WithUnemploymentFund(string unemploymentFund = "42")
     {
@@ -313,7 +326,7 @@ public class TestPersonBuilder
         IMatchTestPersonCreator? matchTestPersonCreator = containerEnvironment.Match?.Database is null ? null : new MatchTestPersonCreatorFactory().Create(containerEnvironment.Match.Database.GetConnectionString(true, x => x.DeployCredentials));
         IYdelsesudstillingTestPersonCreator? ydelsesudstillingTestPersonCreator = containerEnvironment.Ydelsesudstilling.Database is null ? null : new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironment.Ydelsesudstilling.Database.GetConnectionString(true, x => x.DeployCredentials));
         IBrokerServicesTestPersonCreator? brokerServicesTestPersonCreator = containerEnvironment.BrokerServicesDb is null ? null : new BrokerServicesTestPersonCreator(containerEnvironment.BrokerServicesDb.GetConnectionString(true));
-        ITestIdentityCreator? testIdentityCreator = containerEnvironment.AuthAccess.Database is null ? null : new TestIdentityCreatorFactory().Create(containerEnvironment.AuthAccess.Database.GetConnectionString(true));
+        ITestIdentityCreator? testIdentityCreator = containerEnvironment.AuthAccessEngine.Database is null ? null : new TestIdentityCreatorFactory().Create(containerEnvironment.AuthAccessEngine.Database.GetConnectionString(true));
 
         Task? CreateTask<T>(T? creator, List<Action<T?>> actions)
             where T : ITestPersonCreator

@@ -1,8 +1,6 @@
 ﻿#nullable disable
-using Star;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
-using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy_ext;
 
@@ -59,5 +57,15 @@ public class TaxonomyDefaultDataProvider : ITaxonomyDefaultDataProvider
                 euescoStatusType: EuEscoStatusTypeCodeList.Opdateret
             )
         };
+    }
+
+    public EscoStarV2Facade.CreateHierarchyElementRelationRequestDtoWrapper GetDefaultDataForCreateHierarchyRelationInEscoStarV2Facade()
+    {
+        throw new NotImplementedException();
+    }
+
+    public EscoStarV2Facade.UpdateHierarchyElementRelationRequestDtoWrapper GetDefaultDataForUpdateHierarchyRelationInEscoStarV2Facade()
+    {
+        throw new NotImplementedException();
     }
 }

@@ -32,7 +32,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
         {
             string citizenJobcenter = "10100";
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithBorgerkommunikation();
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager().WithJobCenter(citizenJobcenter);
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {

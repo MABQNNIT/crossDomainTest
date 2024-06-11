@@ -30,7 +30,6 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
         //[TestCaseNumber(72921)]
         public async Task Citizen_WithPlanAndJobcenterChange_ExpectInactiveMinPlan()
         {
-            string citizenJobcenter = "10100";
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithBorgerkommunikation();
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 

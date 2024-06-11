@@ -30,7 +30,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
                 Guid rehabiliteringsforloebId = Guid.NewGuid();
-                await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsforloeb(rehabiliteringsforloebId));
+                await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsforloebMedId(rehabiliteringsforloebId));
 
                 IServiceCallResult<Guid> serviceCallResult1 = await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.CreateFeriedagpengeperiode());
                 Guid feriedagpengeId = serviceCallResult1.ReturnValue;

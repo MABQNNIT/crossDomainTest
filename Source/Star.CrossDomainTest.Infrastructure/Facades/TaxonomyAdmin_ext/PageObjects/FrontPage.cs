@@ -19,7 +19,7 @@ public partial class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
         return new LoginPage(Arguments);
     }
 
-    [GeneratedRegex("https://star.localhost:\\d+/login")]
+    [GeneratedRegex(@"http://star.localhost:\d+/login")]
     private static partial Regex StarLoginRegex();
 }
 

@@ -25,23 +25,23 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             _endpointProvider = serviceProvider.GetRequiredService<IBorgerindsatsEndpointProvider>();
         }
 
-        public async Task<Guid> CreateRehabiliteringsindstilling(Guid? rehabiliteringsindstillingId, CreateRehabiliteringsindstillingDto body)
+        public async Task<Guid> CreateRehabiliteringsindstilling(CreateRehabiliteringsindstillingDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.CreateRehabiliteringsindstillingAsync(civilRegistrationIdentifier, rehabiliteringsindstillingId, activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.CreateRehabiliteringsindstillingAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<Guid> CreateRehabiliteringsindstilling(Guid? rehabiliteringsindstillingId, Action<CreateRehabiliteringsindstillingDtoWrapper>? action = null)
+        public async Task<Guid> CreateRehabiliteringsindstilling(Action<CreateRehabiliteringsindstillingDtoWrapper>? action = null)
         {
             CreateRehabiliteringsindstillingDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateRehabiliteringsindstillingInRehabiliteringsindstillingV1Facade();
             action?.Invoke(input);
             CreateRehabiliteringsindstillingDto body = input.Build();
 
-            return await CreateRehabiliteringsindstilling(rehabiliteringsindstillingId, body);
+            return await CreateRehabiliteringsindstilling(body);
         }
 
         public class CreateRehabiliteringsindstillingDtoWrapper
@@ -55,6 +55,25 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
              {
                  return new CreateRehabiliteringsindstillingDto(Formaal, Indstillingsdato, RehabiliteringsindstillingResultatType, VarighedIMaaneder);
              }
+        }
+
+        public async Task<Guid> CreateRehabiliteringsindstillingMedId(Guid rehabiliteringsindstillingId, CreateRehabiliteringsindstillingDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.CreateRehabiliteringsindstillingMedIdAsync(civilRegistrationIdentifier, rehabiliteringsindstillingId, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<Guid> CreateRehabiliteringsindstillingMedId(Guid rehabiliteringsindstillingId, Action<CreateRehabiliteringsindstillingDtoWrapper>? action = null)
+        {
+            CreateRehabiliteringsindstillingDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateRehabiliteringsindstillingMedIdInRehabiliteringsindstillingV1Facade();
+            action?.Invoke(input);
+            CreateRehabiliteringsindstillingDto body = input.Build();
+
+            return await CreateRehabiliteringsindstillingMedId(rehabiliteringsindstillingId, body);
         }
 
         public async Task<GetRehabiliteringsindstillingResponseDto> GetRehabiliteringsindstilling(Guid rehabiliteringsindstillingId)

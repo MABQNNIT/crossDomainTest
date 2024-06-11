@@ -25,23 +25,23 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             _endpointProvider = serviceProvider.GetRequiredService<IBorgerindsatsEndpointProvider>();
         }
 
-        public async Task<Guid> CreatePlan(Guid? planversionIdentifier, CreatePlanRequestDto body)
+        public async Task<Guid> CreatePlan(CreatePlanRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.CreatePlanAsync(civilRegistrationIdentifier, planversionIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.CreatePlanAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<Guid> CreatePlan(Guid? planversionIdentifier, Action<CreatePlanRequestDtoWrapper>? action = null)
+        public async Task<Guid> CreatePlan(Action<CreatePlanRequestDtoWrapper>? action = null)
         {
             CreatePlanRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreatePlanInPlanV2Facade();
             action?.Invoke(input);
             CreatePlanRequestDto body = input.Build();
 
-            return await CreatePlan(planversionIdentifier, body);
+            return await CreatePlan(body);
         }
 
         public class CreatePlanRequestDtoWrapper
@@ -56,7 +56,26 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
              }
         }
 
-        public async Task<GetPlanResponseDto> GetPlan(Guid? planversionIdentifier)
+        public async Task<Guid> CreatePlanMedId(Guid planversionIdentifier, CreatePlanRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.CreatePlanMedIdAsync(civilRegistrationIdentifier, planversionIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<Guid> CreatePlanMedId(Guid planversionIdentifier, Action<CreatePlanRequestDtoWrapper>? action = null)
+        {
+            CreatePlanRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreatePlanMedIdInPlanV2Facade();
+            action?.Invoke(input);
+            CreatePlanRequestDto body = input.Build();
+
+            return await CreatePlanMedId(planversionIdentifier, body);
+        }
+
+        public async Task<GetPlanResponseDto> GetPlan(Guid planversionIdentifier)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -72,6 +91,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetPlanVersionerAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetPlanResponseDto> GetSenestePlan()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetSenestePlanAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task UpdateMaalbeskrivelse(Guid planVersionId, Guid maalId, UpdateMaalbeskrivelseRequestDto body)

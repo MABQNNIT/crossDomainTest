@@ -80,7 +80,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
 
              public UpdateJobcenterOplysningerRequestDto Build()
              {
-                 return new UpdateJobcenterOplysningerRequestDto(AdresseStruktur, Faxnummer, Hjemmeside, JobcenterAabningstider, JobcenterIntroduktionstekst, JobcenterNavn, JobcenterTelefontiderSamling, Telefonnummer);
+                 return new UpdateJobcenterOplysningerRequestDto(AdresseStruktur, Faxnummer, Hjemmeside, JobcenterIntroduktionstekst, JobcenterNavn, JobcenterTelefontiderSamling, JobcenterAabningstider, Telefonnummer);
              }
         }
 

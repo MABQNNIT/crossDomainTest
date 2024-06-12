@@ -11,8 +11,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
         public BeskedFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             V1 = new BeskedV1Facade(testPerson, securityContext, serviceProvider);
+            V2 = new BeskedV2Facade(testPerson, securityContext, serviceProvider);
         }
 
         public BeskedV1Facade V1 { get; }
+        public BeskedV2Facade V2 { get; }
     }
 }

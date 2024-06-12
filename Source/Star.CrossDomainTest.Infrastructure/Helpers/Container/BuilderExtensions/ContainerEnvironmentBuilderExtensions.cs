@@ -348,8 +348,8 @@ internal static class ContainerEnvironmentBuilderExtensions
 
         var container = new ContainerBuilder()
             .DependsOnExpression(() => builder.Context.ContainerEnvironment.IdentityServer.Database)
-            .WithImage($"starplatform.azurecr.io/identityserverseeder:{builder.Context.ContainerEnvironment.IdentityServer.ImageVersion}")
-            .WithName(builder.Context.GetName("identityserverseeder"))
+            .WithImage($"starplatform.azurecr.io/identityserver-migration-runner:{builder.Context.ContainerEnvironment.IdentityServer.ImageVersion}")
+            .WithName(builder.Context.GetName("identityserver-migration-runner"))
             .WithEnvironment("ConnectionStrings__UserConnectionString", builder.Context.ContainerEnvironment.IdentityServer.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
             .WithEnvironment("ConnectionStrings__DeployConnectionString", builder.Context.ContainerEnvironment.IdentityServer.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__Taxonomy__Secret", ContainerEnvironmentBuilderContext.SecretTaxo)
@@ -399,7 +399,7 @@ internal static class ContainerEnvironmentBuilderExtensions
                 }
             }
         };
-        
+
         var args = publisherApplications.Where(map.ContainsKey).Select(x =>
             new EventReceiverArgs(
                 x.GetValueForDockerImage(),

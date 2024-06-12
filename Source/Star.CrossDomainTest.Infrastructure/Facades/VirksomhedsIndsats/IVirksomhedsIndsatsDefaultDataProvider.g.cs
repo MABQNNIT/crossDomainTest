@@ -31,14 +31,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         JobAdApprovalV1Facade.CloseJobPostingRequestDtoWrapper GetDefaultDataForCloseJobPostingInJobAdApprovalV1Facade();
         JobAdApprovalV1Facade.FurtherProcessJobPostingRequestDtoWrapper GetDefaultDataForFurtherProcessJobPostingInJobAdApprovalV1Facade();
         JobAdApprovalV1Facade.ParkJobPostingRequestDtoWrapper GetDefaultDataForParkJobPostingInJobAdApprovalV1Facade();
-        JobAdApprovalV2Facade.ApproveJobAdRequestDtoWrapper GetDefaultDataForApproveJobAdInJobAdApprovalV2Facade();
-        JobAdApprovalV2Facade.GetAccumulatedStatisticsRequestDtoWrapper GetDefaultDataForGetAccumulatedStatisticsInJobAdApprovalV2Facade();
-        JobAdApprovalV2Facade.GetCaseworkerStatisticsRequestDtoWrapper GetDefaultDataForGetCaseworkerStatisticsInJobAdApprovalV2Facade();
-        JobAdApprovalV2Facade.GetJobAdApprovalRequestDtoWrapper GetDefaultDataForGetJobAdApprovalInJobAdApprovalV2Facade();
-        JobAdApprovalV2Facade.GetNextJobAdApprovalRequestDtoWrapper GetDefaultDataForGetNextJobAdApprovalInJobAdApprovalV2Facade();
         JobAdApprovalV2Facade.ParkJobAdRequestDtoWrapper GetDefaultDataForParkJobAdInJobAdApprovalV2Facade();
-        JobAdApprovalV2Facade.ProcessJobAdRequestDtoWrapper GetDefaultDataForProcessJobAdInJobAdApprovalV2Facade();
-        JobAdApprovalV2Facade.ReleaseJobAdsRequestDtoWrapper GetDefaultDataForReleaseJobAdsInJobAdApprovalV2Facade();
+        JobAdApprovalV2Facade.StartProcessingRequestDtoWrapper GetDefaultDataForStartProcessingInJobAdApprovalV2Facade();
+        JobAdApprovalV2Facade.UpdateJobAdApprovalStatusRequestDtoWrapper GetDefaultDataForUpdateJobAdApprovalStatusInJobAdApprovalV2Facade();
         JobAdApprovalFurtherProcessingTemplateV1Facade.SaveFurtherProcessingTemplateRequestDtoWrapper GetDefaultDataForSaveFurtherProcessingTemplateInJobAdApprovalFurtherProcessingTemplateV1Facade();
         JobAdApprovalFurtherProcessingTemplateV1Facade.UpdateFurtherProcessingTemplateRequestDtoWrapper GetDefaultDataForUpdateFurtherProcessingTemplateInJobAdApprovalFurtherProcessingTemplateV1Facade();
         JobAdApprovalIllegalWordV1Facade.SaveIllegalWordRequestDtoWrapper GetDefaultDataForSaveIllegalWordInJobAdApprovalIllegalWordV1Facade();

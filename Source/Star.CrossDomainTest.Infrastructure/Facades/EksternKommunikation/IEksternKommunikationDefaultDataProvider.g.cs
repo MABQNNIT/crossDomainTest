@@ -9,11 +9,16 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
         AbonnementV1Facade.CreateAbonnerendeSystemRequestDtoWrapper GetDefaultDataForCreateAbonnerendeSystemInAbonnementV1Facade();
         AbonnementV1Facade.SyncAbonnementRequestDtoWrapper GetDefaultDataForSyncAbonnementerInAbonnementV1Facade();
         AbonnementV1Facade.UpdateAbonnerendeSystemRequestDtoWrapper GetDefaultDataForUpdateAbonnerendeSystemInAbonnementV1Facade();
+        AbonnementV2Facade.CreateSubscriberSystemRequestDtoWrapper GetDefaultDataForCreateSubscriberSystemInAbonnementV2Facade();
+        AbonnementV2Facade.SyncSubscriptionRequestDtoWrapper GetDefaultDataForSyncSubscriptionsInAbonnementV2Facade();
+        AbonnementV2Facade.UpdateSubscriberSystemRequestDtoWrapper GetDefaultDataForUpdateSubscriberSystemInAbonnementV2Facade();
         BeskedV1Facade.GenafsendWebservicebeskederRequestDtoWrapper GetDefaultDataForGenafsendWebservicebeskederInBeskedV1Facade();
+        BeskedV2Facade.ResendMessagesRequestDtoWrapper GetDefaultDataForResendMessagesInBeskedV2Facade();
         BeskedtypeV1Facade.CreateDistributionsstrategiRequestDtoWrapper GetDefaultDataForCreateDistributionsstrategiInBeskedtypeV1Facade();
-        BeskedtypeV1Facade.CreateTilladtSystemAbonnementRequestDtoWrapper GetDefaultDataForCreateTilladtSystemAbonnementInBeskedtypeV1Facade();
         BeskedtypeV1Facade.DeleteDistributionsstrategiRequestDtoWrapper GetDefaultDataForDeleteDistributionsstrategiInBeskedtypeV1Facade();
-        BeskedtypeV1Facade.DeleteTilladtSystemAbonnementRequestDtoWrapper GetDefaultDataForDeleteTilladtSystemAbonnementInBeskedtypeV1Facade();
         BeskedtypeV1Facade.UpdateBeskedtypeRequestDtoWrapper GetDefaultDataForUpdateBeskedtypeInBeskedtypeV1Facade();
+        BeskedtypeV2Facade.CreateDistributionstrategyRequestDtoWrapper GetDefaultDataForCreateDistributionstrategyInBeskedtypeV2Facade();
+        BeskedtypeV2Facade.DeleteDistributionstrategyRequestDtoWrapper GetDefaultDataForDeleteDistributionstrategyInBeskedtypeV2Facade();
+        BeskedtypeV2Facade.UpdateMessagetypeRequestDtoWrapper GetDefaultDataForUpdateMessagetypeInBeskedtypeV2Facade();
     }
 }

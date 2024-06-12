@@ -126,5 +126,30 @@
         {
             throw new NotImplementedException();
         }
+
+        public IllnessRegistrationV1Facade.CreateAdditionalInformationRequestDtoWrapper GetDefaultDataForCreateAdditionalInformationInIllnessRegistrationV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public IllnessRegistrationV1Facade.CreateIllnessRegistrationRequestDtoWrapper GetDefaultDataForCreateIllnessRegistrationInIllnessRegistrationV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public IllnessRegistrationV1Facade.DeleteAdditionalInformationRequestDtoWrapper GetDefaultDataForDeleteAdditionalInformationInIllnessRegistrationV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public IllnessRegistrationV1Facade.UpdateAdditionalInformationRequestDtoWrapper GetDefaultDataForUpdateAdditionalInformationInIllnessRegistrationV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public IllnessRegistrationV1Facade.UpdateIllnessRegistrationRequestDtoWrapper GetDefaultDataForUpdateIllnessRegistrationInIllnessRegistrationV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

@@ -27,22 +27,47 @@
             throw new NotImplementedException();
         }
 
-        public BeskedtypeV1Facade.CreateTilladtSystemAbonnementRequestDtoWrapper GetDefaultDataForCreateTilladtSystemAbonnementInBeskedtypeV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
         public BeskedtypeV1Facade.DeleteDistributionsstrategiRequestDtoWrapper GetDefaultDataForDeleteDistributionsstrategiInBeskedtypeV1Facade()
         {
             throw new NotImplementedException();
         }
 
-        public BeskedtypeV1Facade.DeleteTilladtSystemAbonnementRequestDtoWrapper GetDefaultDataForDeleteTilladtSystemAbonnementInBeskedtypeV1Facade()
+        public BeskedtypeV1Facade.UpdateBeskedtypeRequestDtoWrapper GetDefaultDataForUpdateBeskedtypeInBeskedtypeV1Facade()
         {
             throw new NotImplementedException();
         }
 
-        public BeskedtypeV1Facade.UpdateBeskedtypeRequestDtoWrapper GetDefaultDataForUpdateBeskedtypeInBeskedtypeV1Facade()
+        public AbonnementV2Facade.CreateSubscriberSystemRequestDtoWrapper GetDefaultDataForCreateSubscriberSystemInAbonnementV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public AbonnementV2Facade.SyncSubscriptionRequestDtoWrapper GetDefaultDataForSyncSubscriptionsInAbonnementV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public AbonnementV2Facade.UpdateSubscriberSystemRequestDtoWrapper GetDefaultDataForUpdateSubscriberSystemInAbonnementV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public BeskedV2Facade.ResendMessagesRequestDtoWrapper GetDefaultDataForResendMessagesInBeskedV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public BeskedtypeV2Facade.CreateDistributionstrategyRequestDtoWrapper GetDefaultDataForCreateDistributionstrategyInBeskedtypeV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public BeskedtypeV2Facade.DeleteDistributionstrategyRequestDtoWrapper GetDefaultDataForDeleteDistributionstrategyInBeskedtypeV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public BeskedtypeV2Facade.UpdateMessagetypeRequestDtoWrapper GetDefaultDataForUpdateMessagetypeInBeskedtypeV2Facade()
         {
             throw new NotImplementedException();
         }

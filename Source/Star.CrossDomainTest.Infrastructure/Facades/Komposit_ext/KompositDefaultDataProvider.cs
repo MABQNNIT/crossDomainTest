@@ -10,6 +10,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit_ext
             throw new NotImplementedException();
         }
 
+        public Komposit.EnrollmentV1Facade.CreateEnrollmentRequestDtoWrapper GetDefaultDataForCreateEnrollmentInEnrollmentV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public EmploymentV1Facade.UpdateEmploymentRequestDtoWrapper GetDefaultDataForUpdateEmploymentInEmploymentV1Facade()
         {
             throw new NotImplementedException();

@@ -88,7 +88,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             await Execute(x => x.DeleteAbsenceAsync(civilRegistrationIdentifier, fravaerIdentifier, correctionComment, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task<AbsenceTypeDto> GetAbsence(Guid fravaerIdentifier)
+        public async Task<AbsenceDto> GetAbsence(Guid fravaerIdentifier)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -104,6 +104,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetAbsenceAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetAbsenceHistoryResponseDto> GetAbsenceHistory()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetAbsenceHistoryAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task UpdateAbsence(Guid fravaerIdentifier, UpdateAbsenceRequestDto body)

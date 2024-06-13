@@ -14,9 +14,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             return builder;
         }
 
-
-        #region Match
-
         private static void WithMatchDb(IContainerEnvironmentBuilder builder)
         {
             UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials, MsSqlBuilder.SaCredentials);
@@ -61,10 +58,5 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 WebApi = container
             };
         }
-
-
-
-        #endregion
-
     }
 }

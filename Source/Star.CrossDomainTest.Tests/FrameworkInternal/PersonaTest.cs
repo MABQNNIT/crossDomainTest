@@ -179,8 +179,8 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
                 .WithBorgerkommunikation()
                 .WithEksterneData()
                 .WithVirksomhedsindsats()
-                .WithYdelsesudstilling()
-                .WithMatch();
+                .WithYdelsesudstilling();
+            //.WithMatch();
         }
     }
 }

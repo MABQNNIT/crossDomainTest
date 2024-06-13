@@ -2,11 +2,6 @@
 {
     internal class VirksomhedsIndsatsDefaultDataProvider : IVirksomhedsIndsatsDefaultDataProvider
     {
-        public JobAdApprovalV2Facade.ApproveJobAdRequestDtoWrapper GetDefaultDataForApproveJobAdInJobAdApprovalV2Facade()
-        {
-            throw new NotImplementedException();
-        }
-
         public JobAdApprovalV1Facade.CloseJobPostingRequestDtoWrapper GetDefaultDataForCloseJobPostingInJobAdApprovalV1Facade()
         {
             throw new NotImplementedException();
@@ -72,26 +67,6 @@
             throw new NotImplementedException();
         }
 
-        public JobAdApprovalV2Facade.GetAccumulatedStatisticsRequestDtoWrapper GetDefaultDataForGetAccumulatedStatisticsInJobAdApprovalV2Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public JobAdApprovalV2Facade.GetCaseworkerStatisticsRequestDtoWrapper GetDefaultDataForGetCaseworkerStatisticsInJobAdApprovalV2Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public JobAdApprovalV2Facade.GetJobAdApprovalRequestDtoWrapper GetDefaultDataForGetJobAdApprovalInJobAdApprovalV2Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public JobAdApprovalV2Facade.GetNextJobAdApprovalRequestDtoWrapper GetDefaultDataForGetNextJobAdApprovalInJobAdApprovalV2Facade()
-        {
-            throw new NotImplementedException();
-        }
-
         public CompanyV1Facade.LockCompanyRequestDtoWrapper GetDefaultDataForLockCompanyInCompanyV1Facade()
         {
             throw new NotImplementedException();
@@ -107,17 +82,7 @@
             throw new NotImplementedException();
         }
 
-        public JobAdApprovalV2Facade.ProcessJobAdRequestDtoWrapper GetDefaultDataForProcessJobAdInJobAdApprovalV2Facade()
-        {
-            throw new NotImplementedException();
-        }
-
         public JobAdBatchV1Facade.RegisterActiveBatchJobRequestDtoWrapper GetDefaultDataForRegisterActiveBatchJobInJobAdBatchV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public JobAdApprovalV2Facade.ReleaseJobAdsRequestDtoWrapper GetDefaultDataForReleaseJobAdsInJobAdApprovalV2Facade()
         {
             throw new NotImplementedException();
         }
@@ -167,6 +132,11 @@
             throw new NotImplementedException();
         }
 
+        public JobAdApprovalV2Facade.StartProcessingRequestDtoWrapper GetDefaultDataForStartProcessingInJobAdApprovalV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public CompanyV1Facade.UnlockCompanyRequestDtoWrapper GetDefaultDataForUnlockCompanyInCompanyV1Facade()
         {
             throw new NotImplementedException();
@@ -208,6 +178,11 @@
         }
 
         public JobAdApprovalIllegalWordV1Facade.UpdateIllegalWordRequestDtoWrapper GetDefaultDataForUpdateIllegalWordInJobAdApprovalIllegalWordV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public JobAdApprovalV2Facade.UpdateJobAdApprovalStatusRequestDtoWrapper GetDefaultDataForUpdateJobAdApprovalStatusInJobAdApprovalV2Facade()
         {
             throw new NotImplementedException();
         }

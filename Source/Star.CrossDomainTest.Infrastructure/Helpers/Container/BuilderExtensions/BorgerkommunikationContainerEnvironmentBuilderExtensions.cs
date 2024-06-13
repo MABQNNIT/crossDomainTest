@@ -51,8 +51,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
                 .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                 .DependsOnExpression(() => builder.Context.InitContainer)
-                .WithImage(
-                    $"starplatform.azurecr.io/borgerkommunikation-webapi:{builder.Context.ContainerEnvironment.Borgerkommunikation.ImageVersion}")
+                .WithImage($"starplatform.azurecr.io/borgerkommunikation-webapi:{builder.Context.ContainerEnvironment.Borgerkommunikation.ImageVersion}")
                 //.WithImage($"borgerkommunikation-webapi:latest") //til test lokalt
                 .WithName(builder.Context.GetName("borgerkommunikation-webapi"))
                 .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)

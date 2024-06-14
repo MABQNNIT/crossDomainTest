@@ -151,7 +151,7 @@ public class TestExecutor : IAsyncDisposable
     ///
     /// Update here if new UserGroups are added to the system.
     /// </summary>
-    private static Task OnAfterDatabaseStartup(IContainerEnvironment environment)
+    private static async Task OnAfterDatabaseStartup(IContainerEnvironment environment)
     {
         if (environment.ProfileDataDb is not null)
         {
@@ -160,7 +160,7 @@ public class TestExecutor : IAsyncDisposable
             string unemploymentFundClientCertificateUserName = ExtractGuid(Constants.UnemploymentFundClientCert.SubjectName);
             string lssUserName = Constants.LSSClientCertInfo.SubjectName;
 
-            return new ProfileDataBuilder(environment.ProfileDataDb.GetConnectionString(true))
+            await new ProfileDataBuilder(environment.ProfileDataDb.GetConnectionString(true))
                 .AddWebServiceUser(starClientCertificateUserName, x => x.WithStarApplication(StarApplication.DFDG, StarApplication.Jobnet, StarApplication.Komposit))
                 .AddWebServiceUser(lssUserName, x => x.WithStarApplication(StarApplication.LSS))
                 .AddWebServiceUser(jobCenterClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.JobCenter, "10100", "75100", "53000"))
@@ -185,11 +185,10 @@ public class TestExecutor : IAsyncDisposable
                 .WithAccessScope(AccessScopeCodeList.YdelsesudstillingStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Ydelsesudstilling))
                 .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Taxonomy))
                 .WithAccessScope(AccessScopeCodeList.EksternKommunikationBeskedtypeStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.EksterneData))
-                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte());
-            factory.Create(new NullBuilderInput(), securityContext);
+                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte())
+                .WithAccessAsSTAR(StarApplication.DFDG, AccessRoleCodeList.STAR);
+            await factory.Create(new NullBuilderInput(), securityContext);
         }
-
-        return Task.CompletedTask;
     }
 
     private class NullBuilderInput : IBuilderInput

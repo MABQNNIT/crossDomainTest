@@ -205,6 +205,7 @@ public class TestPersonBuilder
         return this;
     }
 
+    [Description("Jobcenteradgang")]
     public TestPersonBuilder WithJobCenterAccess(string jobCenter)
     {
         var subjectSerialNumberJobCenter = TestExecutor.ExtractGuid(Constants.JobCenterClientCert.SubjectName);

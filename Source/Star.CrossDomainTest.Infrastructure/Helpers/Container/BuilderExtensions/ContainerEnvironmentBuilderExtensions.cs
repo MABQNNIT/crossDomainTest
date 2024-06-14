@@ -356,6 +356,12 @@ internal static class ContainerEnvironmentBuilderExtensions
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__Ydelsesudstilling__Secret", ContainerEnvironmentBuilderContext.SecretYdelsesudstilling)
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__EksterneData__Secret", ContainerEnvironmentBuilderContext.SecretEksterneData)
             .WithEnvironment("IdentityStoreOptions__UpdateIdentityServerConfiguration", "true")
+
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__JobAG__Secret", "FIG58wIi2zq2VD93")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__JobAG__RedirectUri", "https://jobagui.star.localhost/bff/signin-oidc")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__JobAG__PostLogoutRedirectUri", "https://jobagui.star.localhost/bff/signout-callback-oidc")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__JobAG__BackChannelLogoutUri", "http://jobag-ui.svc.cluster.local/bff/duendebff/backchannel")
+
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__RedirectUri",
                 builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/bff/signin-oidc")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__PostLogoutRedirectUri",

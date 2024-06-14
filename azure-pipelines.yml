@@ -12,7 +12,7 @@ schedules:
     displayName: Auto scheduled build
     branches:
       include:
-        - 2024-2/master
+        - 2024-3/master
     always: true
 variables:
   - group: SIG

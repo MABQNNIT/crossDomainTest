@@ -12,7 +12,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
         public async Task Citizen_WithPlanAndResettingInterview_ExpectNewMinPlan()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithKontaktforloeb();
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {

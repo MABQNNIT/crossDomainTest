@@ -1,12 +1,5 @@
 pool: SIT Pipelines
 
-trigger:
-  branches:
-    include:
-      - "*"
-  tags:
-    include:
-      - "*"
 schedules:
   - cron: 0 8,12 * * 1-5
     displayName: Auto scheduled build

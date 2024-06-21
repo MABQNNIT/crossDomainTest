@@ -39,13 +39,13 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
                 await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
                 await executor.InBorgerindsats().AsStar().Call(x => x.Aktivitet.V1.CreateAktivitet());
                 var visitation = await executor.InVisiteringOgStatus().AsStar().Call(x => x.VisiteringOgStatusStatus.V1.GetPersonVisiteringOgStatusStatus());
-                Assert.AreEqual(visitation.ReturnValue.Kontaktgrupper.First().KontaktgruppeType, ContactGroupTypeCodeList.Fleksjobvisiteret);
+                Assert.AreEqual(ContactGroupTypeCodeList.Fleksjobvisiteret, visitation.ReturnValue.Kontaktgrupper.First().KontaktgruppeType);
 
                 //Kør batchjobbet: DFDG-TASS-HandleFromKG7ToKG10
                 //IBatchJobResult handle = await executor.InBorgerindsats().RunBatchJob(x => x.DFDG-TASS-HandleFromKG7ToKG10);
 
                 visitation = await executor.InVisiteringOgStatus().AsStar().Call(x => x.VisiteringOgStatusStatus.V1.GetPersonVisiteringOgStatusStatus());
-                Assert.AreEqual(visitation.ReturnValue.Kontaktgrupper.First().KontaktgruppeType, ContactGroupTypeCodeList.Fleksjobansat);
+                Assert.AreEqual(ContactGroupTypeCodeList.Fleksjobansat, visitation.ReturnValue.Kontaktgrupper.First().KontaktgruppeType);
             }
         }
 

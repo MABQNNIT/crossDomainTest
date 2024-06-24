@@ -10,7 +10,7 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 [Category("UiTest")]
 public class JobnetTest : TestBase
 {
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     public async Task TestJobnet()
     {

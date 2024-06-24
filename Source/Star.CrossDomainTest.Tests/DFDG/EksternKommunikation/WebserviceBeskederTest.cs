@@ -19,7 +19,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.EksternKommunikation;
 
 internal class WebserviceBeskederTest : TestBase
 {
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     public async Task ReceivedEvent_UnemploymentFundSubscription_ExpectMessages()
     {
@@ -48,7 +48,7 @@ internal class WebserviceBeskederTest : TestBase
         }
     }
 
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     public async Task ReceivedEvent_JobcenterSubscriptionSetupWithServices_ExpectMessages()
     {
@@ -89,7 +89,7 @@ internal class WebserviceBeskederTest : TestBase
         }
     }
 
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     public async Task ReceivedEvent_WithKnownCertificate_ExpectWsmMetadataToContainSystemInfo()
     {
@@ -118,7 +118,7 @@ internal class WebserviceBeskederTest : TestBase
         }
     }
 
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     public async Task ReceivedEvent_WithUnknownCertificate_ExpectWsmMetadataToContainDefaultSystemInfo()
     {
@@ -146,7 +146,7 @@ internal class WebserviceBeskederTest : TestBase
         }
     }
 
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     // [TestCaseNumber(49557)]
     public async Task ReceivedWebServiceMessage_JobcenterSubscription_Expect_NuphUddybendeSpoergsmaal_And_NuphUddybendeSvar()
@@ -232,7 +232,7 @@ internal class WebserviceBeskederTest : TestBase
         }
     }
 
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     // [TestCaseNumber(70811)]
     public async Task ReceivedWebServiceMessage_JobcenterSubscription_Expect_Indkaldelse()

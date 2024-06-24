@@ -13,7 +13,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
     [TestFixture]
     public class PublishingEventForCprChangedTest : TestBase
     {
-        [Test, Ignore("test")]
+        [Test]
         [JiraIssue("TODO")]
         // [TestCaseNumber(70109)]
         public async Task PublishBorgerstamdataOpdateretEvent_WithCprChange_ExpectAccessToPersonsCvWithNewCpr()

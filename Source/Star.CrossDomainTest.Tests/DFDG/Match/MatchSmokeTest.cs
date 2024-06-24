@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Match
 {
     public class MatchSmokeTest : TestBase
     {
-        [Test, Ignore("test")]
+        [Test]
         [JiraIssue("TODO")]
         public async Task MatchSimpleTest()
         {

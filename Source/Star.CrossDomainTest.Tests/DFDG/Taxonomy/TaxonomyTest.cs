@@ -70,7 +70,7 @@ public class TaxonomyTest : TestBase
         await loginPage.VerifyButtonsExist();
     }
 
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     public async Task Taxonomy_OccupationsAsJobcenter_ShouldAllowReadNotWrite()
     {
@@ -96,7 +96,7 @@ public class TaxonomyTest : TestBase
         Assert.Greater(requestV2.ReturnValue.Occupations.Count, 0);
     }
 
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     public async Task Taxonomy_OccupationsAsUnknownOrganisation_ShouldNotAllowAccess()
     {
@@ -161,7 +161,7 @@ public class TaxonomyTest : TestBase
         await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
     }
 
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     public async Task Taxonomy_AuthAccess_should_log_HttpRequest()
     {
@@ -190,7 +190,7 @@ public class TaxonomyTest : TestBase
     }
 
 
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     public async Task Taxonomy_IdentityServer_should_log_HttpRequest()
     {
@@ -220,7 +220,7 @@ public class TaxonomyTest : TestBase
         responseLog.Should().NotBeNull();
     }
 
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     public async Task Taxonomy_should_log_HttpRequest()
     {
@@ -244,7 +244,7 @@ public class TaxonomyTest : TestBase
         requestLog!.Http.RequestMethod.Should().Be("GET");
     }
 
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     public async Task Taxonomy_should_log_WebsUserAccess()
     {
@@ -323,7 +323,7 @@ public class TaxonomyTest : TestBase
         loggedRequestBody!.Occupation.ConceptUriDa.Should().Be(conceptUriDaToTest);
     }
 
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     public async Task Taxonomy_flow_should_have_same_CorrelationId_all_the_way()
     {
@@ -364,7 +364,7 @@ public class TaxonomyTest : TestBase
         DisplayCorrelationIdsInLogs(authAccessLogs, "AuthAccess");
     }
 
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     public async Task Taxonomy_ApiGateway_Idempotent_header_should_be_forwarded()
     {

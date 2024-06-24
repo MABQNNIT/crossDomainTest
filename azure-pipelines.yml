@@ -17,6 +17,7 @@ resources:
     - repository: Templates
       type: git
       name: pipelineTemplates
+      ref: refs/heads/wip-implement-snyk-cli
 stages:
   - stage: BuildAndTest
     displayName: Build, Test and Create Artifact

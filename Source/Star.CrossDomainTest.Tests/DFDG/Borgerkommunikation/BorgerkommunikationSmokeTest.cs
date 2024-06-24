@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerkommunikation
 {
     public class BorgerkommunikationSmokeTest : TestBase
     {
-        [Test, Ignore("test")]
+        [Test]
         [JiraIssue("TODO")]
         public async Task BorgerkommunikationSimpleTest()
         {

@@ -9,7 +9,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
     [TestFixture]
     public class PublishingEventForMunicipalityChangedTest : TestBase
     {
-        [Test, Ignore("test")]
+        [Test]
         [JiraIssue("TODO")]
         [TestCase(false)]
         [TestCase(true)]

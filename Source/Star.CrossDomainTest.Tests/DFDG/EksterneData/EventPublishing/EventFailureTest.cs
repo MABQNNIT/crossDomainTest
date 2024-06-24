@@ -8,7 +8,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
     [TestFixture]
     public class EventFailureTest : TestBase
     {
-        [Test, Ignore("test")]
+        [Test]
         [JiraIssue("TODO")]
         public async Task FailedEventTest()
         {

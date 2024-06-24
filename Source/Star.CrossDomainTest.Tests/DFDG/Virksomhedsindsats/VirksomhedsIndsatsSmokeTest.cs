@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Virksomhedsindsats
 {
     public class VirksomhedsIndsatsSmokeTest : TestBase
     {
-        [Test, Ignore("test")]
+        [Test]
         [JiraIssue("TODO")]
         public async Task VirksomhedsIndsatsSimpleTest()
         {

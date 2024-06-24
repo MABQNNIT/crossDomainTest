@@ -11,7 +11,7 @@ namespace Star.CrossDomainTest.Tests.LSS;
 [Category("UiTest")]
 public class LssTest : TestBase
 {
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     public async Task TestLss()
     {
@@ -44,7 +44,7 @@ public class LssTest : TestBase
         }
     }
 
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     public async Task UpdateJobcentertilknytningViaLss()
     {

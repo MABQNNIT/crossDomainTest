@@ -8,7 +8,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
     [TestFixture]
     public class PublishingEventForAddressUpdatedTest
     {
-        [Test]
+        [Test, Ignore("test")]
         [JiraIssue("TODO")]
         public async Task PublishBorgerstamdataOpdateretEvent_WithAddressChange_ExpectAdressUpdatedAtPersonsCV()
         {

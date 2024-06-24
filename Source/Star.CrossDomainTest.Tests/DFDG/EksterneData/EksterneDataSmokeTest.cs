@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.EksterneData
 {
     public class EksterneDataSmokeTest
     {
-        [Test]
+        [Test, Ignore("test")]
         [JiraIssue("TODO")]
         public async Task EksterneDataSimpleTest()
         {

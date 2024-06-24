@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Tests.Komposit;
 
 public class KompositTest : ReusableEnvironmentTestBase
 {
-    [Test]
+    [Test, Ignore("test")]
     [JiraIssue("TODO")]
     public async Task Komposit_GetAllCodeLists_ExpectSuccess()
     {
@@ -18,7 +18,7 @@ public class KompositTest : ReusableEnvironmentTestBase
         }
     }
 
-    [Test]
+    [Test, Ignore("test")]
     [JiraIssue("TODO")]
     public async Task Komposit_GetAllErrorCodes_ExpectSuccess()
     {

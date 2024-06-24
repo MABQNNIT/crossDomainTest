@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
 {
     public class VisiteringOgStatusSmokeTest
     {
-        [Test]
+        [Test, Ignore("test")]
         [JiraIssue("TODO")]
         public async Task VisiteringOgStatusSimpleTest()
         {

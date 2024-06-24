@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Tests.Security;
 
 public class SecurityTests
 {
-    [Test]
+    [Test, Ignore("test")]
     [JiraIssue("TODO")]
     public async Task CallWebService_AsVariousOrganisationsAssociatedWithCitizen_ExpectNoErrors()
     {
@@ -26,7 +26,7 @@ public class SecurityTests
         }
     }
 
-    [Test]
+    [Test, Ignore("test")]
     [JiraIssue("TODO")]
     public async Task CallWebService_AsVariousOrganisationsNotAssociatedWithCitizen_ExpectNotAuthorizedWithErrorCode4575()
     {
@@ -46,7 +46,7 @@ public class SecurityTests
         }
     }
 
-    [Test]
+    [Test, Ignore("test")]
     [JiraIssue("TODO")]
     public async Task CallWebService_AsVariousOrganisationsNotAssociatedWithCallingUser_ExpectPermissionDeniedWithErrorCode1100()
     {

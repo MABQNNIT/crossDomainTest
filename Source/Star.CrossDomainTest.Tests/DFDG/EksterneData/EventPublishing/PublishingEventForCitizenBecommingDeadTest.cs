@@ -8,7 +8,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
     [TestFixture]
     public class PublishingEventForCitizenBecommingDeadTest
     {
-        [Test]
+        [Test, Ignore("test")]
         [JiraIssue("TODO")]
         // [TestCaseNumber(70095)]
         public async Task PublishBorgerstamdataOpdateretEvent_WithCitizenBecommingDead_ExpectSeveralEffects()

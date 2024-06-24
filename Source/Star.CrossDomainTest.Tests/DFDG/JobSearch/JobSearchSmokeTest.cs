@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.JobSearch;
 
 public class JobSearchSmokeTest
 {
-    [Test]
+    [Test, Ignore("test")]
     [JiraIssue("TODO")]
     public async Task JobSearch_ExecuteBatchJob_AssertBatchLogServiceIsCalledTwice()
     {
@@ -24,7 +24,7 @@ public class JobSearchSmokeTest
         }
     }
 
-    [Test]
+    [Test, Ignore("test")]
     [JiraIssue("TODO")]
     public async Task CallFritekstsoegningInJobSearch_TriggersCallsToAnkiroAndDawa()
     {

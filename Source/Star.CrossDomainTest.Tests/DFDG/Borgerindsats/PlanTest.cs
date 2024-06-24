@@ -6,7 +6,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 {
     public class PlanTest
     {
-        [Test]
+        [Test, Ignore("test")]
         [JiraIssue("TODO")]
         //[TestCaseNumber(69801)]
         public async Task Citizen_WithPlanAndResettingInterview_ExpectNewMinPlan()

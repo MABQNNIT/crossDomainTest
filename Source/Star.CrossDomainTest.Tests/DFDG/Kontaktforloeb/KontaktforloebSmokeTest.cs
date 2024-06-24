@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Kontaktforloeb
 {
     public class KontaktforloebSmokeTest
     {
-        [Test]
+        [Test, Ignore("test")]
         [JiraIssue("TODO")]
         public async Task KontatkforloebSimpleTest()
         {

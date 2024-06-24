@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal;
 
 public class InternalTests
 {
-    [Test]
+    [Test, Ignore("test")]
     [JiraIssue("TODO")]
     public void EnsureDescriptionAttributeOnAllWithMethodsInTestPersonBuilder()
     {

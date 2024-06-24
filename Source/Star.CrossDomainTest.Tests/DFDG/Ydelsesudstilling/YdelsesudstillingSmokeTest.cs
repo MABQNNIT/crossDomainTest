@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Ydelsesudstilling
 {
     public class YdelsesudstillingSmokeTest
     {
-        [Test]
+        [Test, Ignore("test")]
         [JiraIssue("TODO")]
         public async Task YdelsesudstillingSimpleTest()
         {

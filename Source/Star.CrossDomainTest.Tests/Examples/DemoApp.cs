@@ -13,7 +13,7 @@ using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.Ekster
 
 namespace Star.CrossDomainTest.Tests.Examples;
 
-public class DemoApp
+public class DemoApp : TestBase
 {
     // - This test is purely for technical demonstration of various features.
     // - Look around in the test suite to discover how the features are used in real business scenarios

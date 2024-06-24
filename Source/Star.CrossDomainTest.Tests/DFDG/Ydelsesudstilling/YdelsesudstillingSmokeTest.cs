@@ -3,7 +3,7 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.Ydelsesudstilling
 {
-    public class YdelsesudstillingSmokeTest
+    public class YdelsesudstillingSmokeTest : TestBase
     {
         [Test, Ignore("test")]
         [JiraIssue("TODO")]

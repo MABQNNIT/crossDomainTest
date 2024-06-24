@@ -3,7 +3,7 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.Virksomhedsindsats
 {
-    public class VirksomhedsIndsatsSmokeTest
+    public class VirksomhedsIndsatsSmokeTest : TestBase
     {
         [Test, Ignore("test")]
         [JiraIssue("TODO")]

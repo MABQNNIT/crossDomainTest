@@ -3,7 +3,7 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.Security;
 
-public class SecurityTests
+public class SecurityTests : TestBase
 {
     [Test, Ignore("test")]
     [JiraIssue("TODO")]

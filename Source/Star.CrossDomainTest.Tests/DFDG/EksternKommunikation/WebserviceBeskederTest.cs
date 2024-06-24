@@ -17,7 +17,7 @@ using SamtaleTypeCodeList = Star.Kontaktforloeb.ClientApi.Shared.SamtaleTypeCode
 
 namespace Star.CrossDomainTest.Tests.DFDG.EksternKommunikation;
 
-internal class WebserviceBeskederTest
+internal class WebserviceBeskederTest : TestBase
 {
     [Test, Ignore("test")]
     [JiraIssue("TODO")]

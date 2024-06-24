@@ -9,7 +9,7 @@ namespace Star.CrossDomainTest.Tests.LSS;
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]
 [Category("UiTest")]
-public class LssTest
+public class LssTest : TestBase
 {
     [Test, Ignore("test")]
     [JiraIssue("TODO")]

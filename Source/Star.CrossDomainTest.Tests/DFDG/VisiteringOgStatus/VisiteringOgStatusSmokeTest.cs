@@ -3,7 +3,7 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
 {
-    public class VisiteringOgStatusSmokeTest
+    public class VisiteringOgStatusSmokeTest : TestBase
     {
         [Test, Ignore("test")]
         [JiraIssue("TODO")]

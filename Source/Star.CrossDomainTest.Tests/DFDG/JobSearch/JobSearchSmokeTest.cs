@@ -3,7 +3,7 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.JobSearch;
 
-public class JobSearchSmokeTest
+public class JobSearchSmokeTest : TestBase
 {
     [Test, Ignore("test")]
     [JiraIssue("TODO")]

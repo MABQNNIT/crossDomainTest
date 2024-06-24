@@ -1,5 +1,6 @@
 ﻿using System.Text;
 using System.Text.RegularExpressions;
+using Star.CrossDomainTest.Infrastructure.Helpers;
 
 namespace Star.CrossDomainTest.Tests
 {
@@ -35,7 +36,7 @@ namespace Star.CrossDomainTest.Tests
         }
 
         [SetUp]
-        public void FilterSetup()
+        public async Task FilterSetup()
         {
             var isAllowed = Regex.IsMatch(
                 TestContext.CurrentContext.Test.FullName,
@@ -44,6 +45,8 @@ namespace Star.CrossDomainTest.Tests
 
             if (isAllowed)
             {
+                // Temporary measure
+                await DockerUtil.ClearUnusedNetworks();
                 return;
             }
 

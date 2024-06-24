@@ -49,7 +49,7 @@ public class DemoApp : TestBase
         }
     }
 
-    [Test]
+    [Test, Ignore("Test does only show syntax for now")]
     public async Task Example2_GuiVerifyCprShownInLss()
     {
         IContainerEnvironmentBuilder environmentBuilder = MyEnvironmentBuilder();

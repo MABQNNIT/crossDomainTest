@@ -15,7 +15,7 @@ using System.Text.Json.Serialization;
 namespace Star.CrossDomainTest.Tests.DFDG.Taxonomy;
 
 //TODO: Reorganize the tests to improve readability
-public class TaxonomyTest
+public class TaxonomyTest : TestBase
 {
     [Test]
     [JiraIssue("TODO")]

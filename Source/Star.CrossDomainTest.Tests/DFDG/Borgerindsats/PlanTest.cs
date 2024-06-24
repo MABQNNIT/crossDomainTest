@@ -4,7 +4,7 @@ using ContactGroupTypeCodeList = Star.VisiteringOgStatus.ClientApi.Shared.Contac
 
 namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 {
-    public class PlanTest
+    public class PlanTest : TestBase
     {
         [Test, Ignore("test")]
         [JiraIssue("TODO")]

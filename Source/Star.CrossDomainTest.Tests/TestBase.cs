@@ -46,11 +46,16 @@ namespace Star.CrossDomainTest.Tests
             if (isAllowed)
             {
                 // Temporary measure
-                await DockerUtil.ClearUnusedNetworks();
+                await CleanupDockerNetworks();
                 return;
             }
 
             Assert.Ignore($"{TestContext.CurrentContext.Test.FullName} is not matched in allowed tests, and is ignored for now.\nTo include, update whitelist in TestBase");
+        }
+
+        protected virtual async Task CleanupDockerNetworks()
+        {
+            await DockerUtil.ClearUnusedNetworks();
         }
     }
 }

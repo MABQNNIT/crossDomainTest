@@ -2,7 +2,7 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
-internal static class DockerUtil
+public static class DockerUtil
 {
     public static Task<string> GetImageShaAsync(string containerName)
     {
@@ -23,6 +23,12 @@ internal static class DockerUtil
             ports.Add(int.Parse(match.Groups[1].Value));
         }
         return ports;
+    }
+
+    public static async Task<string> ClearUnusedNetworks()
+    {
+        var arguments = $"network prune -f";
+        return await ExecDockerCommandAsync(arguments);
     }
 
     private static async Task<string> ExecDockerCommandAsync(string arguments)

@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Tests.Security;
 
 internal class IamTest : TestBase
 {
-    [Test, Ignore("test")]
+    [Test]
     [JiraIssue("TODO")]
     public async Task TestIam()
     {

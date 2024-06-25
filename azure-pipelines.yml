@@ -1,19 +1,7 @@
 pool: SIT Pipelines
 
-trigger:
-  branches:
-    include:
-      - "*"
-  tags:
-    include:
-      - "*"
-schedules:
-  - cron: 0 8,12 * * 1-5
-    displayName: Auto scheduled build
-    branches:
-      include:
-        - 2024-2/master
-    always: true
+trigger: none
+
 variables:
   - group: SIG
   - group: lib-service-connections

@@ -1,15 +1,23 @@
 ﻿using Microsoft.Playwright;
+using NetTopologySuite.Geometries.Utilities;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
 public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
 {
-    private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton;
+    private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton, _logInButton, _contactJobcenter, _registerAsUnemployed, _supportAndHelp;
     public HomePage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _findYourNewJobSearchField = Arguments.Page.GetByTestId("searchcardfield");
+        _findYourNewJobSearchField = Arguments.Page.GetByTestId("input-searchcardfield");
         _searchButton = Arguments.Page.GetByTestId("searchcardfield-btn-desktop");
         _acceptRequiredCookiesButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Kun nødvendige cookies" });
+        _logInButton = Arguments.Page.GetByTestId("btn-frontpage-login");
+        _registerAsUnemployed = Arguments.Page.GetByTestId("link-meld-dig-ledig");
+        _contactJobcenter = Arguments.Page.GetByTestId("link-kontakt-jobcenter");
+        _supportAndHelp = Arguments.Page.GetByTestId("link-support-og-hjaelp");
+
+        //_yourJobnet = Arguments.Page.GetByTestId("link-dit-jobnet");
     }
 
     public Task<FindJobPage> FindYourNewJobSearch(string searchString)
@@ -21,12 +29,28 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
             return new FindJobPage(Arguments);
         });
     }
-
+    public Task<HomePage> LogIn (string cprNumber)
+    {
+        return Execute(async arguments =>
+        {
+            await _logInButton.ClickAsync();
+            await arguments.Page.GetByTestId("input-cpr").FillAsync(cprNumber);
+            await arguments.Page.GetByTestId("btn-frontpage-login").ClickAsync();
+            return new HomePage(Arguments);
+        });
+    }
+    public Task<DitJobnetPage> OpenDitJobnet()
+    {
+        return Execute(async arguments =>
+        {
+            //await _yourJobnet.ClickAsync();
+            return new DitJobnetPage(Arguments);
+        });
+    }
     public Task AcceptCookies()
     {
         if (!Arguments.IsHeadLess)
         {
-            return _acceptRequiredCookiesButton.ClickAsync();
         }
 
         return Task.CompletedTask;

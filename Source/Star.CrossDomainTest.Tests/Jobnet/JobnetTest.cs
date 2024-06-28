@@ -40,9 +40,10 @@ public class JobnetTest
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             HomePage homePage = await context.GotoHomePage();
-            await homePage.LogIn("0101673995");
+            await homePage.LogIn("insert cpr here");
             DitJobnetPage ditJobnetPage = await homePage.OpenDitJobnet();
             DineCvOplysningerPage dineCvOplysningPage = await ditJobnetPage.OpenDineCvOplysninger();
+            await dineCvOplysningPage.GemObligatoriskeDele();
             await Task.Delay(5000);
         }
     }

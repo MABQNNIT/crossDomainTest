@@ -1,5 +1,4 @@
 ﻿using Microsoft.Playwright;
-using NetTopologySuite.Geometries.Utilities;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
@@ -17,7 +16,6 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
         _contactJobcenter = Arguments.Page.GetByTestId("link-kontakt-jobcenter");
         _supportAndHelp = Arguments.Page.GetByTestId("link-support-og-hjaelp");
 
-        //_yourJobnet = Arguments.Page.GetByTestId("link-dit-jobnet");
     }
 
     public Task<FindJobPage> FindYourNewJobSearch(string searchString)
@@ -34,8 +32,9 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
         return Execute(async arguments =>
         {
             await _logInButton.ClickAsync();
-            await arguments.Page.GetByTestId("input-cpr").FillAsync(cprNumber);
-            await arguments.Page.GetByTestId("btn-frontpage-login").ClickAsync();
+            await arguments.Page.GetByName("cprInput").FillAsync(cprNumber);
+            await arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Gem" }).ClickAsync();
+            //await arguments.Page.GetByTestId("input-cpr").FillAsync(cprNumber);
             return new HomePage(Arguments);
         });
     }
@@ -43,7 +42,7 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
     {
         return Execute(async arguments =>
         {
-            //await _yourJobnet.ClickAsync();
+            await arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Dit Jobnet" }).ClickAsync();
             return new DitJobnetPage(Arguments);
         });
     }

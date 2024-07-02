@@ -23,9 +23,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
         BorgerBookingTestSetupV1Facade.CreateTestMoedeRequestDtoWrapper GetDefaultDataForCreateTestMoedeInBorgerBookingTestSetupV1Facade();
         BorgerBookingTestSetupV1Facade.UpdateTestMoedeRequestDtoWrapper GetDefaultDataForUpdateTestMoedeInBorgerBookingTestSetupV1Facade();
         FristV1Facade.CreateFristRequestDtoWrapper GetDefaultDataForCreateFristInFristV1Facade();
-        FristV1Facade.CreateFristRequestDtoWrapper GetDefaultDataForCreateFristInFristV1Facade();
         FristV1Facade.UpdateFristRequestDtoWrapper GetDefaultDataForUpdateFristInFristV1Facade();
-        IndkaldelseV1Facade.CreateIndkaldelseRequestDtoWrapper GetDefaultDataForCreateIndkaldelseInIndkaldelseV1Facade();
         IndkaldelseV1Facade.CreateIndkaldelseRequestDtoWrapper GetDefaultDataForCreateIndkaldelseInIndkaldelseV1Facade();
         IndkaldelseV1Facade.CreateMyndighedsdeltagerRequestDtoWrapper GetDefaultDataForCreateMyndighedsdeltagerInIndkaldelseV1Facade();
         IndkaldelseV1Facade.GetIndkaldelseSoegningRequestDtoWrapper GetDefaultDataForGetSoegningInIndkaldelseV1Facade();

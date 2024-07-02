@@ -11,8 +11,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         public PersonkommentarFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             V1 = new PersonkommentarV1Facade(testPerson, securityContext, serviceProvider);
+            V2 = new PersonkommentarV2Facade(testPerson, securityContext, serviceProvider);
         }
 
         public PersonkommentarV1Facade V1 { get; }
+        public PersonkommentarV2Facade V2 { get; }
     }
 }

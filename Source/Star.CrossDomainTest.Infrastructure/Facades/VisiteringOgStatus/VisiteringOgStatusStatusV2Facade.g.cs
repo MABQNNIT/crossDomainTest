@@ -25,6 +25,34 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             _endpointProvider = serviceProvider.GetRequiredService<IVisiteringOgStatusEndpointProvider>();
         }
 
+        public async Task<GetPersonExemptionsResponseDto> GetPersonExemptions(GetPersonExemptionsRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetPersonExemptionsAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, body));
+        }
+
+        public async Task<GetPersonExemptionsResponseDto> GetPersonExemptions(Action<GetPersonExemptionsRequestDtoWrapper>? action = null)
+        {
+            GetPersonExemptionsRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForGetPersonExemptionsInVisiteringOgStatusStatusV2Facade();
+            action?.Invoke(input);
+            GetPersonExemptionsRequestDto body = input.Build();
+
+            return await GetPersonExemptions(body);
+        }
+
+        public class GetPersonExemptionsRequestDtoWrapper
+        {
+             public DateTime? ExemptionDate { get; set; }
+
+             public GetPersonExemptionsRequestDto Build()
+             {
+                 return new GetPersonExemptionsRequestDto(ExemptionDate);
+             }
+        }
+
         public async Task<GetPersonVisiteringOgStatusStatusResponseDto> GetPersonVisiteringOgStatusStatus()
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;

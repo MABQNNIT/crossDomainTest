@@ -86,6 +86,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
         CvSoegeV1Facade.SearchTextInputDtoWrapper GetDefaultDataForPerformFritekstsoegningInCvSoegeV1Facade();
         CvWorkflowV1Facade.UpdateCvStatusRequestDtoWrapper GetDefaultDataForUpdateCvStatusInCvWorkflowV1Facade();
         CvWorkflowV2Facade.UpdateCvStatusRequestDtoWrapper GetDefaultDataForUpdateCvStatusInCvWorkflowV2Facade();
+        JoblogV1Facade.CreateJoblogOtherEntryRequestDtoWrapper GetDefaultDataForCreateAndenLogningInJoblogV1Facade();
+        JoblogV1Facade.CreateJoblogEntryRequestDtoWrapper GetDefaultDataForCreateJoblogInJoblogV1Facade();
         JoboenskeV1Facade.JoboenskerDtoWrapper GetDefaultDataForCreateJoboenskerInJoboenskeV1Facade();
         JoboenskeV2Facade.JoboenskerDtoWrapper GetDefaultDataForCreateJoboenskerInJoboenskeV2Facade();
         JoboenskeV2Facade.JoboenskeUpdateDtoWrapper GetDefaultDataForUpdateJoboenskeInJoboenskeV2Facade();

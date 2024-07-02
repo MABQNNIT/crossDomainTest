@@ -136,17 +136,17 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
         public class UpdateAbsenceRequestDtoWrapper
         {
-             public AbsenceTypeCodeList AbsenceTypeidentifier { get; set; }
+             public AbsenceTypeCodeList AbsenceTypeIdentifier { get; set; }
              public DateTime StartDate { get; set; }
              public DateTime? EndDate { get; set; }
              public string AbsenceComment { get; set; }
              public DateTime NotificationDate { get; set; }
-             public AbsenceCauseTypeCodeList? AbsenceCauseTypeidentifier { get; set; }
+             public AbsenceCauseTypeCodeList? AbsenceCauseTypeIdentifier { get; set; }
              public string CorrectionComment { get; set; }
 
              public UpdateAbsenceRequestDto Build()
              {
-                 return new UpdateAbsenceRequestDto(NotificationDate, CorrectionComment, AbsenceCauseTypeidentifier, AbsenceComment, AbsenceTypeidentifier, EndDate, StartDate);
+                 return new UpdateAbsenceRequestDto(NotificationDate, CorrectionComment, AbsenceCauseTypeIdentifier, AbsenceComment, AbsenceTypeIdentifier, EndDate, StartDate);
              }
         }
 

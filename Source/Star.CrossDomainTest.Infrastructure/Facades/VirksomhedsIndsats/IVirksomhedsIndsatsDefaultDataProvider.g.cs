@@ -40,6 +40,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         JobAdApprovalIllegalWordV1Facade.UpdateIllegalWordRequestDtoWrapper GetDefaultDataForUpdateIllegalWordInJobAdApprovalIllegalWordV1Facade();
         JobAdBatchV1Facade.RegisterActiveBatchJobRequestDtoWrapper GetDefaultDataForRegisterActiveBatchJobInJobAdBatchV1Facade();
         JobAdBatchV2Facade.CreateActiveBatchJobRequestDtoWrapper GetDefaultDataForCreateActiveBatchJobInJobAdBatchV2Facade();
+        JobAdProcessingV2Facade.ParkJobAdRequestDtoWrapper GetDefaultDataForParkJobAdInJobAdProcessingV2Facade();
+        JobAdProcessingV2Facade.StartProcessingRequestDtoWrapper GetDefaultDataForStartProcessingInJobAdProcessingV2Facade();
+        JobAdProcessingV2Facade.UpdateJobAdApprovalStatusRequestDtoWrapper GetDefaultDataForUpdateJobAdApprovalStatusInJobAdProcessingV2Facade();
         JobannonceV1Facade.CreateOrUpdateJobannonceRequestDtoWrapper GetDefaultDataForCreateJobannonceInJobannonceV1Facade();
         JobannonceV1Facade.SaveJobannonceAsDraftRequestDtoWrapper GetDefaultDataForSaveJobannonceAsDraftInJobannonceV1Facade();
         JobannonceV1Facade.UpdateJobannonceRequestDtoWrapper GetDefaultDataForUpdateJobannonceInJobannonceV1Facade();

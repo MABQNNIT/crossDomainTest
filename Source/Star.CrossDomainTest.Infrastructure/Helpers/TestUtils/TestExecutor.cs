@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Playwright;
 using NUnit.Framework;
 using Polly;
@@ -204,6 +205,7 @@ public class TestExecutor : IAsyncDisposable
     private IServiceProvider BuildServiceProvider(IContainerEnvironment environment)
     {
         IServiceCollection services = new ServiceCollection();
+        AddFeatureManagementDependencies(services);
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
         services.AddSingleton<EventWaiter>();
         services.AddSingleton<IEventMonitor, EventMonitor.EventMonitor>();
@@ -250,6 +252,26 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<ISecurityContextProvider, SecurityContextProvider>();
         SetupDependenciesForLocalEventPublish(environment, services);
         return services.BuildServiceProvider();
+    }
+
+    private static void AddFeatureManagementDependencies(IServiceCollection services)
+    {
+        // Because the check to add APM requests an IFeatureManager, we have to register an IConfiguration
+        // and the feature flags
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection([
+                new KeyValuePair<string, string?>("FeatureManagement__EnableJwtSecurity", "true"),
+                new KeyValuePair<string, string?>("FeatureManagement__EnableUnsecureHttpTraffic", "true"),
+                new KeyValuePair<string, string?>("FeatureManagement__EnableMedlemskabstilknytningsService", "false"),
+                new KeyValuePair<string, string?>("FeatureManagement__EnableJwtTokenValidation", "false"),
+                new KeyValuePair<string, string?>("FeatureManagement__EnableKestrel", "true"),
+                new KeyValuePair<string, string?>("FeatureManagement__EnableJsonConsoleFormat", "false"),
+                new KeyValuePair<string, string?>("FeatureManagement__EnableFileLogging", "true"),
+                new KeyValuePair<string, string?>("FeatureManagement__EnableElasticApm", "false"),
+                new KeyValuePair<string, string?>("FeatureManagement__UseSerilogForKyndryl", "false"),
+            ])
+            .Build();
+        services.AddSingleton<IConfiguration>(configuration);
     }
 
     private void SetupDependenciesForLocalEventPublish(IContainerEnvironment environment, IServiceCollection services)

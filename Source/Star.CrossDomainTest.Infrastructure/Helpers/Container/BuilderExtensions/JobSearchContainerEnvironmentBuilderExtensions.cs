@@ -142,6 +142,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                     .WithResourceMapping(cert.RawData, "/https/clientcert.pfx")
                     .WithEnvironment("BatchLogServiceGateway__EndpointAddress",
                         builder.Context.ContainerEnvironment.Dfdg?.ToDockerHttpsEndpoint() + "/BatchLogWCFtService/2/BatchLogService.svc")
+                    .WithDefaultFeatureFlags()
                     .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
                     .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
                     .Build();

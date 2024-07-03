@@ -88,6 +88,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                     .WithEnvironment("ConnectionStrings__BiStaging",
                         builder.Context.ContainerEnvironment.EksterneData.StagingDatabase!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
                     .WithEnvironment("CorrelationId", correlationId.ToString())
+                    .WithDefaultFeatureFlags()
                     .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll")
                     .WithCommand("--name=BorgerstamdataOpdateretEventV2")
                     .Build();

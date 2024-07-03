@@ -111,4 +111,14 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
     {
         throw new NotImplementedException();
     }
+
+    public JoblogV1Facade.CreateJoblogOtherEntryRequestDtoWrapper GetDefaultDataForCreateAndenLogningInJoblogV1Facade()
+    {
+        throw new NotImplementedException();
+    }
+
+    public JoblogV1Facade.CreateJoblogEntryRequestDtoWrapper GetDefaultDataForCreateJoblogInJoblogV1Facade()
+    {
+        throw new NotImplementedException();
+    }
 }

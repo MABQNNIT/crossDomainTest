@@ -55,38 +55,40 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         public class CreateJobAdRequestDtoWrapper
         {
              public JobAdSetDto JobAd { get; set; }
+             public Guid? Id { get; set; }
 
              public CreateJobAdRequestDto Build()
              {
-                 return new CreateJobAdRequestDto(JobAd);
+                 return new CreateJobAdRequestDto(Id, JobAd);
              }
         }
 
-        public async Task<Guid> CreateTicket(Guid? ticketId, CreateTicketRequestDto body)
+        public async Task<Guid> CreateTicket(CreateTicketRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.CreateTicketAsync(ticketId, activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.CreateTicketAsync(activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<Guid> CreateTicket(Guid? ticketId, Action<CreateTicketRequestDtoWrapper>? action = null)
+        public async Task<Guid> CreateTicket(Action<CreateTicketRequestDtoWrapper>? action = null)
         {
             CreateTicketRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateTicketInJobAdV2Facade();
             action?.Invoke(input);
             CreateTicketRequestDto body = input.Build();
 
-            return await CreateTicket(ticketId, body);
+            return await CreateTicket(body);
         }
 
         public class CreateTicketRequestDtoWrapper
         {
              public Guid JobAdId { get; set; }
+             public Guid? Id { get; set; }
 
              public CreateTicketRequestDto Build()
              {
-                 return new CreateTicketRequestDto(JobAdId);
+                 return new CreateTicketRequestDto(Id, JobAdId);
              }
         }
 
@@ -148,12 +150,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             await Execute(x => x.IncrementViewsAsync(externalIdentifier, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task<SearchJobAdsResponseDto> SearchJobAds(Boolean includeOwnOnly, IEnumerable<int> responsibleJobcenterCodes, Guid? creatorExternalIdentifier, Guid? contactPersonExternalIdentifier, string cvrNumber, string pNumber, string employerName, int? municipalityCode, int? region, IEnumerable<string> conceptUriDas, GodkendelsesstatusTypeCodeList? approvalStatus, IEnumerable<JobannonceEgenskabSoegeTypeCodeList> jobClassifications, DateTime? publicationDateTimeFrom, DateTime? publicationDateTimeTo, DateTime? unpublicationDateTimeFrom, DateTime? unpublicationDateTimeTo, DateTime? updateDateTimeFrom, DateTime? updateDateTimeTo, int? pageNumber, int? pageSize)
+        public async Task<SearchJobAdsResponseDto> SearchJobAds(Boolean includeOwnOnly, IEnumerable<int> responsibleAuthorityCodes, Guid? creatorExternalIdentifier, Guid? contactPersonExternalIdentifier, string cvrNumber, string pNumber, string employerName, int? municipalityCode, int? region, IEnumerable<string> conceptUriDas, GodkendelsesstatusTypeCodeList? approvalStatus, IEnumerable<JobannonceEgenskabSoegeTypeCodeList> jobClassifications, DateTime? publicationDateTimeFrom, DateTime? publicationDateTimeTo, DateTime? unpublicationDateTimeFrom, DateTime? unpublicationDateTimeTo, DateTime? updateDateTimeFrom, DateTime? updateDateTimeTo, string partOfExternalIdentifier, int? pageNumber, int? pageSize)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.SearchJobAdsAsync(includeOwnOnly, responsibleJobcenterCodes, creatorExternalIdentifier, contactPersonExternalIdentifier, cvrNumber, pNumber, employerName, municipalityCode, region, conceptUriDas, approvalStatus, jobClassifications, publicationDateTimeFrom, publicationDateTimeTo, unpublicationDateTimeFrom, unpublicationDateTimeTo, updateDateTimeFrom, updateDateTimeTo, pageNumber, pageSize, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.SearchJobAdsAsync(includeOwnOnly, responsibleAuthorityCodes, creatorExternalIdentifier, contactPersonExternalIdentifier, cvrNumber, pNumber, employerName, municipalityCode, region, conceptUriDas, approvalStatus, jobClassifications, publicationDateTimeFrom, publicationDateTimeTo, unpublicationDateTimeFrom, unpublicationDateTimeTo, updateDateTimeFrom, updateDateTimeTo, partOfExternalIdentifier, pageNumber, pageSize, activeOrganisation, requestUserMetadata));
         }
 
         public async Task UpdateJobAd(Guid id, UpdateJobAdRequestDto body)

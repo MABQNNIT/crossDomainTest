@@ -17,6 +17,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
             CvSoege = new CvSoegeFacades(testPerson, securityContext, serviceProvider);
             CvSoegeService = new CvSoegeServiceFacades(testPerson, securityContext, serviceProvider);
             CvWorkflow = new CvWorkflowFacades(testPerson, securityContext, serviceProvider);
+            Joblog = new JoblogFacades(testPerson, securityContext, serviceProvider);
             Joboenske = new JoboenskeFacades(testPerson, securityContext, serviceProvider);
             LetAsylCv = new LetAsylCvFacades(testPerson, securityContext, serviceProvider);
             PersonJobSearchStatus = new PersonJobSearchStatusFacades(testPerson, securityContext, serviceProvider);
@@ -30,6 +31,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
         public CvSoegeFacades CvSoege { get; }
         public CvSoegeServiceFacades CvSoegeService { get; }
         public CvWorkflowFacades CvWorkflow { get; }
+        public JoblogFacades Joblog { get; }
         public JoboenskeFacades Joboenske { get; }
         public LetAsylCvFacades LetAsylCv { get; }
         public PersonJobSearchStatusFacades PersonJobSearchStatus { get; }

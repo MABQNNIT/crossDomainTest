@@ -25,31 +25,32 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task<CreateContactPersonResponseDto> CreateContactPerson(Guid? id, CreateContactPersonRequestDto body)
+        public async Task<CreateContactPersonResponseDto> CreateContactPerson(CreateContactPersonRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.CreateContactPersonAsync(id, activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.CreateContactPersonAsync(activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<CreateContactPersonResponseDto> CreateContactPerson(Guid? id, Action<CreateContactPersonRequestDtoWrapper>? action = null)
+        public async Task<CreateContactPersonResponseDto> CreateContactPerson(Action<CreateContactPersonRequestDtoWrapper>? action = null)
         {
             CreateContactPersonRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateContactPersonInContactPersonV1Facade();
             action?.Invoke(input);
             CreateContactPersonRequestDto body = input.Build();
 
-            return await CreateContactPerson(id, body);
+            return await CreateContactPerson(body);
         }
 
         public class CreateContactPersonRequestDtoWrapper
         {
              public ContactPersonDto ContactPerson { get; set; }
+             public Guid? Id { get; set; }
 
              public CreateContactPersonRequestDto Build()
              {
-                 return new CreateContactPersonRequestDto(ContactPerson);
+                 return new CreateContactPersonRequestDto(Id, ContactPerson);
              }
         }
 

@@ -113,6 +113,37 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             return await CreateIllnessRegistration(fravaerIdentifier, body);
         }
 
+        public async Task CreateRecovery(Guid absenceIdentifier, CreateRecoveryRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.CreateRecoveryAsync(civilRegistrationIdentifier, absenceIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task CreateRecovery(Guid absenceIdentifier, Action<CreateRecoveryRequestDtoWrapper>? action = null)
+        {
+            CreateRecoveryRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateRecoveryInIllnessRegistrationV1Facade();
+            action?.Invoke(input);
+            CreateRecoveryRequestDto body = input.Build();
+
+            await CreateRecovery(absenceIdentifier, body);
+        }
+
+        public class CreateRecoveryRequestDtoWrapper
+        {
+             public IllnessRegistrationBaseDto IllnessRegistration { get; set; }
+             public EnrollmentDto Enrollment { get; set; }
+             public ContactGroupDto ContactGroup { get; set; }
+
+             public CreateRecoveryRequestDto Build()
+             {
+                 return new CreateRecoveryRequestDto(ContactGroup, IllnessRegistration, Enrollment);
+             }
+        }
+
         public async Task DeleteAdditionalInformation(Guid fravaerIdentifier, DeleteAdditionalInformationRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;

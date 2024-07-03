@@ -18,6 +18,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
             Gaesteadgang = new GaesteadgangFacades(testPerson, securityContext, serviceProvider);
             Jobcentertilknytning = new JobcentertilknytningFacades(testPerson, securityContext, serviceProvider);
             Personkommentar = new PersonkommentarFacades(testPerson, securityContext, serviceProvider);
+            TemporaryAddress = new TemporaryAddressFacades(testPerson, securityContext, serviceProvider);
             Tilkendegivelse = new TilkendegivelseFacades(testPerson, securityContext, serviceProvider);
         }
 
@@ -29,6 +30,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         public GaesteadgangFacades Gaesteadgang { get; }
         public JobcentertilknytningFacades Jobcentertilknytning { get; }
         public PersonkommentarFacades Personkommentar { get; }
+        public TemporaryAddressFacades TemporaryAddress { get; }
         public TilkendegivelseFacades Tilkendegivelse { get; }
     }
 }

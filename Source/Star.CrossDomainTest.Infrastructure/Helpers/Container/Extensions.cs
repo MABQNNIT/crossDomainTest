@@ -199,4 +199,14 @@ public static class Extensions
     {
         return customizer.Apply(name, builder);
     }
+
+    public static ContainerBuilder<T, T2, T3> WithDefaultFeatureFlags<T, T2, T3>(this ContainerBuilder<T, T2, T3> container)
+        where T : ContainerBuilder<T, T2, T3>
+        where T2 : IContainer
+        where T3 : IContainerConfiguration
+    {
+        return container
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableElasticApm}", "false")
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.UseSerilogForKyndryl}", "false");
+    }
 }

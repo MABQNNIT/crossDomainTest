@@ -6,25 +6,27 @@ namespace Star.CrossDomainTest.Tests
 {
     public abstract class TestBase
     {
-        private string? _compiledPattern;
-        private readonly List<string> _allowedTestPatterns =
+        private string? _includedTestsCompiledPattern;
+        private readonly List<string> _includedTestsPatterns =
         [
             @"Star\.CrossDomainTest\.Tests\.Security.*", // All security tests
             @"Star\.CrossDomainTest\.Tests\.FrameworkInternal\.InternalTests.*", // All internal framework tests
             @"Star\.CrossDomainTest\.Tests\.Examples.*", // Demo
+            @"Star\.CrossDomainTest\.Tests\.DFDG\.Borgerindsats.*", // All Borgerindssats tests
+            @"Star\.CrossDomainTest\.Tests\.EksterneData\.EventPublishing.*", // All EksterneData EventPublishing tests
         ];
 
-        private string CompiledPattern => _compiledPattern ??= BuildRegex();
+        private string IncludedTestsPattern => _includedTestsCompiledPattern ??= BuildRegex();
 
         private string BuildRegex()
         {
             var builder = new StringBuilder();
             builder.Append('(');
             
-            for (var i = 0; i < _allowedTestPatterns.Count; i++)
+            for (var i = 0; i < _includedTestsPatterns.Count; i++)
             {
-                builder.Append(_allowedTestPatterns[i]);
-                if (i < _allowedTestPatterns.Count - 1)
+                builder.Append(_includedTestsPatterns[i]);
+                if (i < _includedTestsPatterns.Count - 1)
                 {
                     builder.Append('|');
                 }
@@ -40,7 +42,7 @@ namespace Star.CrossDomainTest.Tests
         {
             var isAllowed = Regex.IsMatch(
                 TestContext.CurrentContext.Test.FullName,
-                CompiledPattern,
+                IncludedTestsPattern,
                 RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
             if (isAllowed)

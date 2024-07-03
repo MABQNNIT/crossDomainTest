@@ -77,6 +77,11 @@
             throw new NotImplementedException();
         }
 
+        public JobAdProcessingV2Facade.ParkJobAdRequestDtoWrapper GetDefaultDataForParkJobAdInJobAdProcessingV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public JobAdApprovalV1Facade.ParkJobPostingRequestDtoWrapper GetDefaultDataForParkJobPostingInJobAdApprovalV1Facade()
         {
             throw new NotImplementedException();
@@ -137,6 +142,11 @@
             throw new NotImplementedException();
         }
 
+        public JobAdProcessingV2Facade.StartProcessingRequestDtoWrapper GetDefaultDataForStartProcessingInJobAdProcessingV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public CompanyV1Facade.UnlockCompanyRequestDtoWrapper GetDefaultDataForUnlockCompanyInCompanyV1Facade()
         {
             throw new NotImplementedException();
@@ -183,6 +193,11 @@
         }
 
         public JobAdApprovalV2Facade.UpdateJobAdApprovalStatusRequestDtoWrapper GetDefaultDataForUpdateJobAdApprovalStatusInJobAdApprovalV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public JobAdProcessingV2Facade.UpdateJobAdApprovalStatusRequestDtoWrapper GetDefaultDataForUpdateJobAdApprovalStatusInJobAdProcessingV2Facade()
         {
             throw new NotImplementedException();
         }

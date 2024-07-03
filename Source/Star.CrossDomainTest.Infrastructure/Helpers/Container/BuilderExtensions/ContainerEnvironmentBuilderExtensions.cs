@@ -181,6 +181,7 @@ internal static class ContainerEnvironmentBuilderExtensions
                 .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
                 .WithEnvironment("ClientCertPassword", cert.PasswordClearText)
                 .WithEnvironments(arg.AdditionalEnvironmentVariables)
+                .WithDefaultFeatureFlags()
                 .WithResourceMapping(cert.RawData, "/https/clientcert.pfx")
                 .Build();
             builder.Context.Containers.Add(container);

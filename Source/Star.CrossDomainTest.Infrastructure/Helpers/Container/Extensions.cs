@@ -205,6 +205,8 @@ public static class Extensions
         where T2 : IContainer
         where T3 : IContainerConfiguration
     {
-        return container.WithEnvironment($"FeatureManagement__{FeatureFlags.EnableElasticApm}", "false");
+        return container
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableElasticApm}", "false")
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.UseSerilogForKyndryl}", "false");
     }
 }

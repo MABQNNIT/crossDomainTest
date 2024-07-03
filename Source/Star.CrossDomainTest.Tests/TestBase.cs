@@ -12,6 +12,8 @@ namespace Star.CrossDomainTest.Tests
             @"Star\.CrossDomainTest\.Tests\.Security.*", // All security tests
             @"Star\.CrossDomainTest\.Tests\.FrameworkInternal\.InternalTests.*", // All internal framework tests
             @"Star\.CrossDomainTest\.Tests\.Examples.*", // Demo
+            @"Star\.CrossDomainTest\.Tests\.DFDG\.Borgerindsats.*", // All Borgerindssats tests
+            @"Star\.CrossDomainTest\.Tests\.EksterneData\.EventPublishing.*", // All EksterneData EventPublishing tests
         ];
 
         private string IncludedTestsPattern => _includedTestsCompiledPattern ??= BuildRegex();

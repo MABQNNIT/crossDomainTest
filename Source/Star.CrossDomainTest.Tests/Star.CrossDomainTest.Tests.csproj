@@ -15,9 +15,9 @@
     </PackageReference>
     <PackageReference Include="Star.EksternKommunikation.Events" Version="2024.3.0.33" />
     <PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2024.3.18" />
-    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2024.3.20" />
-    <PackageReference Include="Star.Foundation.WebApiCore.TestSuite" Version="2024.3.0.71" />
-    <PackageReference Include="Star.Borgerkommunikation.Events" Version="2024.3.0.31" />
+    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2024.3.23" />
+    <PackageReference Include="Star.Foundation.WebApiCore.TestSuite" Version="2024.3.0.74" />
+    <PackageReference Include="Star.Borgerkommunikation.Events" Version="2024.3.0.32" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj" />

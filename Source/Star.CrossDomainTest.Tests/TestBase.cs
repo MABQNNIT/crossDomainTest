@@ -14,6 +14,8 @@ namespace Star.CrossDomainTest.Tests
             @"Star\.CrossDomainTest\.Tests\.Examples.*", // Demo
             @"Star\.CrossDomainTest\.Tests\.DFDG\.Borgerindsats.*", // All Borgerindssats tests
             @"Star\.CrossDomainTest\.Tests\.EksterneData\.EventPublishing.*", // All EksterneData EventPublishing tests
+            @"Star\.CrossDomainTest\.Tests\.DFDG\.Borgerkommunikation", // All Borgerkommunikation tests
+            @"Star.CrossDomainTest.Tests.DFDG.EksternKommunikation", // All EksternKommunikation tests
         ];
 
         private string IncludedTestsPattern => _includedTestsCompiledPattern ??= BuildRegex();

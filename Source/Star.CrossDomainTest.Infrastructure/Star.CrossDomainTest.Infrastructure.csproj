@@ -35,9 +35,9 @@
 		<PackageReference Include="Star.EksterneData.ClientApi" Version="2024.3.25" />
 		<PackageReference Include="Star.EksterneData.CodeLists" Version="2024.3.25" />
 		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2024.3.25" />
-		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2024.3.7" />
-		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2024.3.7" />
-		<PackageReference Include="Star.EksternKommunikation.Events" Version="2024.3.0.33" />
+		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2024.3.8" />
+		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2024.3.8" />
+		<PackageReference Include="Star.EksternKommunikation.Events" Version="2024.3.0.34" />
 		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2024.3.0.74" />
 		<PackageReference Include="Star.Foundation.DynamicText" Version="2024.3.0.74" />
 		<PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2024.3.0.74" />
@@ -58,9 +58,9 @@
 		<PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2024.3.0.41" />
 		<PackageReference Include="Star.VisiteringOgStatus.ClientApi" Version="2024.3.0.60" />
 		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2024.3.0.60" />
-		<PackageReference Include="Star.Ydelsesudstilling.ClientApi" Version="2024.3.24" />
-		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2024.3.24" />
-		<PackageReference Include="Star.Komposit.ClientApi" Version="2024.3.0.25" />
+		<PackageReference Include="Star.Ydelsesudstilling.ClientApi" Version="2024.3.25" />
+		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2024.3.25" />
+		<PackageReference Include="Star.Komposit.ClientApi" Version="2024.3.0.26" />
 		<PackageReference Include="TestContainers" Version="3.8.0" />
 	</ItemGroup>
 	<ItemGroup>

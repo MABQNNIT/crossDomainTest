@@ -1,6 +1,6 @@
-﻿using System.Text;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers;
+using System.Text;
 using System.Text.RegularExpressions;
-using Star.CrossDomainTest.Infrastructure.Helpers;
 
 namespace Star.CrossDomainTest.Tests
 {
@@ -9,6 +9,7 @@ namespace Star.CrossDomainTest.Tests
         private string? _includedTestsCompiledPattern;
         private readonly List<string> _includedTestsPatterns =
         [
+            @".*",
             @"Star\.CrossDomainTest\.Tests\.Security.*", // All security tests
             @"Star\.CrossDomainTest\.Tests\.FrameworkInternal\.InternalTests.*", // All internal framework tests
             @"Star\.CrossDomainTest\.Tests\.Examples.*", // Demo
@@ -24,7 +25,7 @@ namespace Star.CrossDomainTest.Tests
         {
             var builder = new StringBuilder();
             builder.Append('(');
-            
+
             for (var i = 0; i < _includedTestsPatterns.Count; i++)
             {
                 builder.Append(_includedTestsPatterns[i]);
@@ -35,7 +36,7 @@ namespace Star.CrossDomainTest.Tests
             }
 
             builder.Append(')');
-            
+
             return builder.ToString();
         }
 
@@ -54,7 +55,7 @@ namespace Star.CrossDomainTest.Tests
                 return;
             }
 
-            Assert.Ignore($"{TestContext.CurrentContext.Test.FullName} is not matched in allowed tests, and is ignored for now.\nTo include, update whitelist in TestBase");
+            //Assert.Ignore($"{TestContext.CurrentContext.Test.FullName} is not matched in allowed tests, and is ignored for now.\nTo include, update whitelist in TestBase");
         }
 
         protected virtual async Task CleanupDockerNetworks()

@@ -30,7 +30,7 @@ public class JobnetTest
     }
     [Test]
     [JiraIssue("TODO")]
-    public async Task TestJobnet2()
+    public async Task TestJobnetLogin()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
@@ -40,10 +40,29 @@ public class JobnetTest
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             HomePage homePage = await context.GotoHomePage();
-            await homePage.LogIn("insert cpr here");
+            await homePage.LogIn("insert cpr");
+            DitJobnetPage ditJobnetPage = await homePage.OpenDitJobnet();
+            await Task.Delay(5000);
+        }
+    }
+    [Test]
+    [JiraIssue("TODO")]
+    public async Task TestJobnetCvArbejdserfaring()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        //.WithJobnet();
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            JobnetTestContext context = await executor.CreateJobnetContext();
+            HomePage homePage = await context.GotoHomePage();
+            await homePage.LogIn("insert cpr");
             DitJobnetPage ditJobnetPage = await homePage.OpenDitJobnet();
             DineCvOplysningerPage dineCvOplysningPage = await ditJobnetPage.OpenDineCvOplysninger();
-            await dineCvOplysningPage.GemObligatoriskeDele();
+            await dineCvOplysningPage.GemObligatoriskeDele("Bager", "01/2023");
+            await dineCvOplysningPage.RedigerObligatoriskeDele("Kok", "02/2022");
+            await dineCvOplysningPage.SletObligatoriskeDele();
             await Task.Delay(5000);
         }
     }

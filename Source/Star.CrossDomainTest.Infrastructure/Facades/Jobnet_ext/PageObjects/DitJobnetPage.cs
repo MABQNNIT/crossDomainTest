@@ -1,20 +1,22 @@
-﻿using Microsoft.Playwright;
+﻿using MassTransit.Contracts.Conductor;
+using Microsoft.Playwright;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
 public class DitJobnetPage : JobnetPageObjectWithMenuBase<DitJobnetPage>
 {
-    private readonly ILocator _dineCvOplysninger;
+    private readonly ILocator _yourJobnetTopmenu, _yourCvInformation;
     public DitJobnetPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        //_dineCvOplysninger = Arguments.Page.GetByTestId("link-dinecvoplysninger");
-        _dineCvOplysninger = Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Dine CV-oplysninger" });
+        _yourJobnetTopmenu = Arguments.Page.GetByTestId("link-ditjobnet-topmenu");
+        _yourCvInformation = Arguments.Page.GetByTestId("link-dine-cv-oplysninger-sidemenu");
     }
     public Task<DineCvOplysningerPage> OpenDineCvOplysninger()
     {
         return Execute(async arguments =>
         {
-            await _dineCvOplysninger.ClickAsync();
+            await _yourJobnetTopmenu.ClearAsync();
+            await _yourCvInformation.ClickAsync();
             return new DineCvOplysningerPage(Arguments);
         });
     }
@@ -27,4 +29,3 @@ public class DitJobnetPage : JobnetPageObjectWithMenuBase<DitJobnetPage>
         return Task.CompletedTask;
     }
 }
-//_yourJobnet = Arguments.Page.GetByTestId("link-dit-jobnet");

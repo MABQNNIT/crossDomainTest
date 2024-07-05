@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
 public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
 {
-    private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton, _logInButton, _contactJobcenter, _registerAsUnemployed, _supportAndHelp;
+    private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton, _logInButton, _loginSavebutton, _loginRegretButton, _contactJobcenter, _registerAsUnemployed, _supportAndHelp, _cprInputField;
     public HomePage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         _findYourNewJobSearchField = Arguments.Page.GetByTestId("input-searchcardfield");
@@ -15,7 +15,9 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
         _registerAsUnemployed = Arguments.Page.GetByTestId("link-meld-dig-ledig");
         _contactJobcenter = Arguments.Page.GetByTestId("link-kontakt-jobcenter");
         _supportAndHelp = Arguments.Page.GetByTestId("link-support-og-hjaelp");
-
+        _cprInputField = Arguments.Page.GetByTestId("input-indtast-cpr-felt");
+        _loginSavebutton = Arguments.Page.GetByTestId("btn-gem-cpr-login");
+        _loginRegretButton = Arguments.Page.GetByTestId("btn-fortryd-cpr-login");
     }
 
     public Task<FindJobPage> FindYourNewJobSearch(string searchString)
@@ -32,10 +34,13 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
         return Execute(async arguments =>
         {
             await _logInButton.ClickAsync();
-            await arguments.Page.GetByName("cprInput").FillAsync(cprNumber);
-            await arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Gem" }).ClickAsync();
-            //await arguments.Page.GetByTestId("input-cpr").FillAsync(cprNumber);
+            await _cprInputField.FillAsync(cprNumber);
+            await _loginSavebutton.ClickAsync();
             return new HomePage(Arguments);
+
+            //await arguments.Page.GetByName("cprInput").FillAsync(cprNumber);
+            //await arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Gem" }).ClickAsync();
+            //await arguments.Page.GetByTestId("input-cpr").FillAsync(cprNumber);
         });
     }
     public Task<DitJobnetPage> OpenDitJobnet()

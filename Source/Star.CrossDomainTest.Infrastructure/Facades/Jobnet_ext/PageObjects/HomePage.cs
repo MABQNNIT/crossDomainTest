@@ -29,28 +29,31 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
             return new FindJobPage(Arguments);
         });
     }
-    public Task<HomePage> LogIn (string cprNumber)
+    public Task<FindJobLoggedIn> LogIn (string cprNumber)
     {
         return Execute(async arguments =>
         {
             await _logInButton.ClickAsync();
             await _cprInputField.FillAsync(cprNumber);
             await _loginSavebutton.ClickAsync();
-            return new HomePage(Arguments);
+            return new FindJobLoggedIn(Arguments);
 
             //await arguments.Page.GetByName("cprInput").FillAsync(cprNumber);
             //await arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Gem" }).ClickAsync();
             //await arguments.Page.GetByTestId("input-cpr").FillAsync(cprNumber);
         });
     }
-    public Task<DitJobnetPage> OpenDitJobnet()
+
+    public Task<FindJobLoggedIn> OpenFindJobLoggedIn()
     {
         return Execute(async arguments =>
         {
-            await arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Dit Jobnet" }).ClickAsync();
-            return new DitJobnetPage(Arguments);
+            //await 
+            return new FindJobLoggedIn(Arguments);
         });
     }
+
+
     public Task AcceptCookies()
     {
         if (!Arguments.IsHeadLess)

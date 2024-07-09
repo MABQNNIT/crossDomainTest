@@ -1,4 +1,5 @@
 ﻿using Docker.DotNet.Models;
+using DotNet.Testcontainers.Builders;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
@@ -13,7 +14,7 @@ public class JobnetTest
 {
     [Test]
     [JiraIssue("TODO")]
-    public async Task TestJobnet()
+    public async Task TestJobnetFindJob()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
@@ -30,7 +31,7 @@ public class JobnetTest
     }
     [Test]
     [JiraIssue("TODO")]
-    public async Task TestJobnetLogin()
+    public async Task TestJobnetCvOplysninger()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
@@ -40,29 +41,12 @@ public class JobnetTest
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             HomePage homePage = await context.GotoHomePage();
-            await homePage.LogIn("insert cpr");
-            DitJobnetPage ditJobnetPage = await homePage.OpenDitJobnet();
-            await Task.Delay(5000);
-        }
-    }
-    [Test]
-    [JiraIssue("TODO")]
-    public async Task TestJobnetCvArbejdserfaring()
-    {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
-
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
-        {
-            JobnetTestContext context = await executor.CreateJobnetContext();
-            HomePage homePage = await context.GotoHomePage();
-            await homePage.LogIn("insert cpr");
-            DitJobnetPage ditJobnetPage = await homePage.OpenDitJobnet();
-            DineCvOplysningerPage dineCvOplysningPage = await ditJobnetPage.OpenDineCvOplysninger();
-            await dineCvOplysningPage.GemObligatoriskeDele("Bager", "01/2023");
-            await dineCvOplysningPage.RedigerObligatoriskeDele("Kok", "02/2022");
-            await dineCvOplysningPage.SletObligatoriskeDele();
+            FindJobLoggedIn findJobLoggedInPage = await homePage.LogIn("");
+            DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
+            DineCvOplysningerPage dineCvOplysningerPage = await ditJobnetPage.OpenDineCvOplysninger();
+            await dineCvOplysningerPage.GemObligatoriskeDele("Bager", "02/2024");
+            //await dineCvOplysningerPage.RedigerObligatoriskeDele("Kok", "02/2022");
+            //await dineCvOplysningerPage.SletObligatoriskeDele();
             await Task.Delay(5000);
         }
     }

@@ -27,6 +27,30 @@ public class FindJobLoggedIn : JobnetPageObjectWithMenuBase<FindJobLoggedIn>
             return new DitJobnetPage(Arguments);
         });
     }
+    public Task<DitJobnetPage> OpenJoblog()
+    {
+        return Execute(async arguments =>
+        {
+            await _joblogTopmenu.ClickAsync();
+            return new DitJobnetPage(Arguments);
+        });
+    }
+    public Task<DitJobnetPage> OpenGemteJob()
+    {
+        return Execute(async arguments =>
+        {
+            await _savedJobTopmenu.ClickAsync();
+            return new DitJobnetPage(Arguments);
+        });
+    }
+    public Task<DitJobnetPage> OpenFinJob()
+    {
+        return Execute(async arguments =>
+        {
+            await _findJobTopmenu.ClickAsync();
+            return new DitJobnetPage(Arguments);
+        });
+    }
     public Task AcceptCookies()
     {
         if (!Arguments.IsHeadLess)

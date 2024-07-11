@@ -25,7 +25,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             };
 
             var databaseFiles =
-                new DatabaseFiles($"starplatform.azurecr.io/komposit-db:{builder.Context.ContainerEnvironment.Komposit.ImageVersion}",
+                //new DatabaseFiles($"starplatform.azurecr.io/komposit-db:{builder.Context.ContainerEnvironment.Komposit.ImageVersion}",
+                new DatabaseFiles($"starplatform.azurecr.io/komposit-db:2024.3-feature-puppeteer-poc-latest-stable",
                     databaseName, "Komposit.mdf", "Komposit_log.ldf", credentialSet);
             builder.Context.DataFilesList.Add(databaseFiles);
         }
@@ -38,7 +39,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             var container = new WebApiBuilderKyndryl(port)
                 .DependsOnExpression(() => builder.Context.InitContainer)
                 .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
-                .WithImage($"starplatform.azurecr.io/komposit-webapi:{builder.Context.ContainerEnvironment.Komposit.ImageVersion}")
+                //.WithImage($"starplatform.azurecr.io/komposit-webapi:{builder.Context.ContainerEnvironment.Komposit.ImageVersion}")
+                .WithImage($"starplatform.azurecr.io/komposit-webapi:2024.3-feature-puppeteer-poc-latest-stable")
                 .WithName(builder.Context.GetName("komposit-webapi"))
                 .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
                 .WithNetwork(builder.Context.Network)
@@ -50,6 +52,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                     builder.Context.ContainerEnvironment.ProfileDataDb!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
                 .WithEnvironment("ConnectionStrings__UserConnectionString",
                     builder.Context.ContainerEnvironment.Komposit.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
+                .WithEnvironment("Services__PersonStatusService__address", builder.Context.ContainerEnvironment.Dfdg!.ToDockerHttpsEndpoint(true) + "/PjakTassWCFtService/20/PersonStatusService.svc")
                 .WithEnvironment("JobSearch__BaseUrl", "https://" + builder.Context.GetName("jobsearch-webapi"))
                 .WithEnvironment("VisiteringOgStatus__BaseUrl", "https://" + builder.Context.GetName("visiteringogstatus-webapi"))
                 .WithEnvironment("Kontaktforloeb__BaseUrl", "https://" + builder.Context.GetName("kontaktforloeb-webapi"))

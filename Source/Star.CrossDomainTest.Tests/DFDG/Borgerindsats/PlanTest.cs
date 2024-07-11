@@ -32,7 +32,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
         //[TestCaseNumber(11111)]
         public async Task GetPdfWithGetMinPlan()
         {
-            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithKomposit();
+            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithKomposit().WithBorgerkommunikation().WithKontaktforloeb().WithTaxonomy();
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
@@ -75,6 +75,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
+                .WithMockServerDfdg("Simple1")
                 .WithBorgerindsats();
         }
     }

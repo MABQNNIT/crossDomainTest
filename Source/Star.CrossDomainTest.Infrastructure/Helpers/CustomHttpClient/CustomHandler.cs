@@ -16,6 +16,8 @@ internal class CustomHandler : DelegatingHandler
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,
         CancellationToken cancellationToken)
     {
+        request.Headers.Add("X-CorrelationId", Guid.NewGuid().ToString());
+
         var response = await base.SendAsync(request, cancellationToken);
 
         if (response.StatusCode != HttpStatusCode.OK)

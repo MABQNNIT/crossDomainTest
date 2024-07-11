@@ -12,6 +12,7 @@ public class JobnetTest : TestBase
 {
     [Test]
     [JiraIssue("TODO")]
+    [Ignore("Kan ikke køre i pipeline endnu")]
     public async Task TestJobnet()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create().WithJobnet();

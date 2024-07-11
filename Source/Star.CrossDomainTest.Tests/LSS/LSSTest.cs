@@ -13,6 +13,7 @@ public class LssTest : TestBase
 {
     [Test]
     [JiraIssue("TODO")]
+    [Ignore("Kan ikke køre i pipeline endnu")]
     public async Task TestLss()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
@@ -46,6 +47,7 @@ public class LssTest : TestBase
 
     [Test]
     [JiraIssue("TODO")]
+    [Ignore("Kan ikke køre i pipeline endnu")]
     public async Task UpdateJobcentertilknytningViaLss()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

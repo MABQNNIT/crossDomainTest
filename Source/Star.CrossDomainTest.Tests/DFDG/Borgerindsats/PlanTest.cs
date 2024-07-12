@@ -29,7 +29,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 
         [Test]
         [JiraIssue("TODO")]
-        //[TestCaseNumber(11111)]
+        //[TestCaseNumber(73327)]
         public async Task GetPdfWithGetMinPlan()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithKomposit().WithBorgerkommunikation().WithKontaktforloeb().WithTaxonomy();

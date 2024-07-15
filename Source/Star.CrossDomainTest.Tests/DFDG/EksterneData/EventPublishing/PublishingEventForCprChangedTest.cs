@@ -31,6 +31,13 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             {
                 Guid rehabiliteringsforloebId = Guid.NewGuid();
                 await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.CreateRehabiliteringsforloebMedId(rehabiliteringsforloebId));
+                await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
+                await executor.InBorgerindsats().AsStar().Call(x => x.Aktivitet.V1.CreateAktivitet());
+                await executor.InBorgerindsats().AsStar().Call(x => x.KravTilJobsoegning.V1.CreateKravTilJobsoegning());
+                await executor.InKontaktforloeb().AsStar().Call(x => x.AfholdtSamtale.V1.CreateAfholdtSamtale());
+                await executor.InBorgerindsats().AsStar().Call(x => x.Integrationslov.V1.CreateIntegrationslovsdata());
+                var oldMinPlanVersioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
+                var oldMinPlan = executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlan(oldMinPlanVersioner.ReturnValue.MinPlanVersioner.Last().VersionId)).Result.ReturnValue;
 
                 IServiceCallResult<Guid> serviceCallResult1 = await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.CreateFeriedagpengeperiode());
                 Guid feriedagpengeId = serviceCallResult1.ReturnValue;
@@ -85,6 +92,11 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 rehabiliteringsforloeb = await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.GetRehabiliteringsforloeb(newCivilRegistrationIdentifier, rehabiliteringsforloebId));
                 Assert.NotNull(rehabiliteringsforloeb.ReturnValue);
                 await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.UpdateRehabiliteringsforloeb(newCivilRegistrationIdentifier, rehabiliteringsforloebId, updateRehabiliteringsforloeb));
+
+                var newMinPlanVersioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
+                var newMinPlan = executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlan(oldMinPlanVersioner.ReturnValue.MinPlanVersioner.Last().VersionId)).Result.ReturnValue;
+                oldMinPlanVersioner.Should().Be(newMinPlanVersioner);
+                oldMinPlan.Should().Be(newMinPlan);
 
                 // Check kald til JobSearch
                 var cvAfterUpdate = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv(oldCivilRegistrationIdentifier));

@@ -8,8 +8,8 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
     private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton, _logInButton, _loginSavebutton, _loginRegretButton, _contactJobcenter, _registerAsUnemployed, _supportAndHelp, _cprInputField;
     public HomePage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _findYourNewJobSearchField = Arguments.Page.GetByTestId("input-searchcardfield");
-        _searchButton = Arguments.Page.GetByTestId("searchcardfield-btn-desktop");
+        _findYourNewJobSearchField = Arguments.Page.GetByTestId("input-soegefelt-forside");
+        _searchButton = Arguments.Page.GetByTestId("input-soegefelt-forside-knap-desktop");
         _acceptRequiredCookiesButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Kun nødvendige cookies" });
         _logInButton = Arguments.Page.GetByTestId("btn-frontpage-login");
         _registerAsUnemployed = Arguments.Page.GetByTestId("link-meld-dig-ledig");
@@ -25,6 +25,7 @@ public class HomePage : JobnetPageObjectWithMenuBase<HomePage>
         return Execute(async arguments =>
         {
             await _findYourNewJobSearchField.FillAsync(searchString);
+            await Task.Delay(1000);
             await _searchButton.ClickAsync();
             return new FindJobPage(Arguments);
         });

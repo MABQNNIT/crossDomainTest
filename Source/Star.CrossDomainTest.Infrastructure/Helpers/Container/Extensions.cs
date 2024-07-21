@@ -36,6 +36,7 @@ public static class Extensions
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableMedlemskabstilknytningsService}", val)
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableJwtTokenValidation}", val)
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableKestrel}", "true") //always use kestrel in crossdomain tests
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.UseSerilogForKyndryl}", (!isSit).ToString().ToLower())
             .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true");
     }
 

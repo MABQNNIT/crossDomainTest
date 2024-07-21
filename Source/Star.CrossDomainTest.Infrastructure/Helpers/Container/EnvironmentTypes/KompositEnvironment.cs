@@ -7,6 +7,7 @@
             yield break;
         }
 
+        public string ToDockerHttpEndpoint(string name) => new($"http://{name}/");
         public IWebApi GetWebApi() => this;
     }
 }

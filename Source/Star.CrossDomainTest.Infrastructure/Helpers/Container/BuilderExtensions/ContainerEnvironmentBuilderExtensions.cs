@@ -91,6 +91,7 @@ internal static class ContainerEnvironmentBuilderExtensions
         // Define URLs
         var authorityUrl = builder.Context.ContainerEnvironment.IdentityServer.ToDockerHttpEndpoint(builder.Context.GetName("identityserverbackend"));
         var taxonomyBackendUrl = builder.Context.ContainerEnvironment.Taxonomy.ToDockerHttpEndpoint(builder.Context.GetName("taxonomy-webapi"));
+        var kompositBackendUrl = builder.Context.ContainerEnvironment.Komposit.ToDockerHttpEndpoint(builder.Context.GetName("komposit-webapi"));
         var ydelsesudstillingBackendUrl = builder.Context.ContainerEnvironment.Ydelsesudstilling.ToDockerHttpEndpoint(builder.Context.GetName("ydelsesudstilling-webapi"));
         var eksterneDataBackendUrl = builder.Context.ContainerEnvironment.EksterneData.ToDockerHttpEndpoint(builder.Context.GetName("eksternedata-webapi"));
         var validIssuer = builder.Context.ContainerEnvironment.IdentityServer.GetIssuer();
@@ -120,6 +121,8 @@ internal static class ContainerEnvironmentBuilderExtensions
             .WithEnvironment("DomainOptions__Settings__EksterneData__Url", eksterneDataBackendUrl)
             .WithEnvironment("DomainOptions__Settings__Taxonomy__Secret", ContainerEnvironmentBuilderContext.SecretTaxo)
             .WithEnvironment("DomainOptions__Settings__Taxonomy__Url", taxonomyBackendUrl)
+            .WithEnvironment("DomainOptions__Settings__Komposit__Secret", ContainerEnvironmentBuilderContext.SecretKomposit)
+            .WithEnvironment("DomainOptions__Settings__Komposit__Url", kompositBackendUrl)
             .WithEnvironment("taxonomysecret", ContainerEnvironmentBuilderContext.SecretTaxo)
             .WithEnvironment("ydelsesudstillingdomainsecret", ContainerEnvironmentBuilderContext.SecretYdelsesudstilling)
             .WithEnvironment("eksternedatadomainsecret", ContainerEnvironmentBuilderContext.SecretEksterneData)
@@ -353,23 +356,65 @@ internal static class ContainerEnvironmentBuilderExtensions
             .WithName(builder.Context.GetName("identityserver-migration-runner"))
             .WithEnvironment("ConnectionStrings__UserConnectionString", builder.Context.ContainerEnvironment.IdentityServer.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
             .WithEnvironment("ConnectionStrings__DeployConnectionString", builder.Context.ContainerEnvironment.IdentityServer.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__Taxonomy__Secret", ContainerEnvironmentBuilderContext.SecretTaxo)
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__Ydelsesudstilling__Secret", ContainerEnvironmentBuilderContext.SecretYdelsesudstilling)
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__EksterneData__Secret", ContainerEnvironmentBuilderContext.SecretEksterneData)
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__Taxonomy__Secret", ContainerEnvironmentBuilderContext.SecretTaxo)
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__Ydelsesudstilling__Secret", ContainerEnvironmentBuilderContext.SecretYdelsesudstilling)
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__EksterneData__Secret", ContainerEnvironmentBuilderContext.SecretEksterneData)
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__Komposit__Secret", ContainerEnvironmentBuilderContext.SecretKomposit)
+            //.WithEnvironment("IdentityStoreOptions__UpdateIdentityServerConfiguration", "true")
+
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__JobAG__Secret", "FIG58wIi2zq2VD93")
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__JobAG__RedirectUri", "https://jobagui.star.localhost/bff/signin-oidc")
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__JobAG__PostLogoutRedirectUri", "https://jobagui.star.localhost/bff/signout-callback-oidc")
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__JobAG__BackChannelLogoutUri", "http://jobag-ui.svc.cluster.local/bff/duendebff/backchannel")
+
+
+
             .WithEnvironment("IdentityStoreOptions__UpdateIdentityServerConfiguration", "true")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__MedlemskabstilknytningClients__DemoAppWebApiMedlem", "FIG58wIi2zq2VD92")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__taxonomy__ClientName", "API Gateway - Taxonomy")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__taxonomy__ClientSecret", ContainerEnvironmentBuilderContext.SecretTaxo)
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__taxonomy__AccessTokenLifetime", "300")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__ydelsesudstilling__ClientName", "API Gateway - Ydelsesudstilling")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__ydelsesudstilling__ClientSecret", ContainerEnvironmentBuilderContext.SecretYdelsesudstilling)
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__ydelsesudstilling__AccessTokenLifetime", "300")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__eksternedata__ClientName", "API Gateway - Eksterne Data")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__eksternedata__ClientSecret", ContainerEnvironmentBuilderContext.SecretEksterneData)
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__eksternedata__AccessTokenLifetime", "300")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__komposit__ClientName", "API Gateway - KOmposit Data")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__komposit__ClientSecret", ContainerEnvironmentBuilderContext.SecretKomposit)
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__komposit__AccessTokenLifetime", "300")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__TaxonomyAdmin__ClientName", "Taxonomy Admin")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__TaxonomyAdmin__ClientSecret", "SecretFromAzureKeyvault")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__TaxonomyAdmin__EnableImpersonation", "false")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__TaxonomyAdmin__RedirectUri", builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/bff/signin-oidc")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__TaxonomyAdmin__PostLogoutRedirectUri", builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/signout-callback-oidc")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__TaxonomyAdmin__BackChannelLogoutUri", builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/duendebff/backchannel")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__TaxonomyAdmin__AccessTokenLifetime", "900")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__TaxonomyAdmin__SlidingRefreshTokenLifetime", "57600")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__JobAG__ClientName", "Jobnet for Arbejdsgivere")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__JobAG__ClientSecret", "FIG58wIi2zq2VD93")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__JobAG__EnableImpersonation", "false")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__JobAG__RedirectUri", "https://jobag.star.localhost/auth/signin-oidc")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__JobAG__PostLogoutRedirectUri", "https://jobag.star.localhost/auth/signout-callback-oidc")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__JobAG__BackChannelLogoutUri", "https://jobag.star.localhost/auth/duendebff/backchannel")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__JobAG__AccessTokenLifetime", "900")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__JobAG__SlidingRefreshTokenLifetime", "57600")
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__StarLoginDemoApp__ClientName", "STAR-login Demo Application")
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__StarLoginDemoApp__ClientSecret", "20a414ea-7a6a-40da-906b-0d6bcb431340")
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__StarLoginDemoApp__EnableImpersonation", "true")
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__StarLoginDemoApp__RedirectUri", "https://demoapp.star.localhost/bff/signin-oidc")
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__StarLoginDemoApp__PostLogoutRedirectUri", "https://demoapp.star.localhost/bff/duendebff/signout-callback-oidc")
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__StarLoginDemoApp__BackChannelLogoutUri", "https://demoapp.star.localhost/bff/duendebff/backchannel")
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__StarLoginDemoApp__AccessTokenLifetime", "900")
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__StarLoginDemoApp__SlidingRefreshTokenLifetime", "57600")
 
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__JobAG__Secret", "FIG58wIi2zq2VD93")
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__JobAG__RedirectUri", "https://jobagui.star.localhost/bff/signin-oidc")
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__JobAG__PostLogoutRedirectUri", "https://jobagui.star.localhost/bff/signout-callback-oidc")
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__JobAG__BackChannelLogoutUri", "http://jobag-ui.svc.cluster.local/bff/duendebff/backchannel")
 
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__RedirectUri",
-                builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/bff/signin-oidc")
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__PostLogoutRedirectUri",
-                builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/signout-callback-oidc")
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__BackChannelLogoutUri",
-                builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/duendebff/backchannel")
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__Taxonomy__Secret", ContainerEnvironmentBuilderContext.SecretTaxo)
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__RedirectUri",
+            //    builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/bff/signin-oidc")
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__PostLogoutRedirectUri",
+            //    builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/signout-callback-oidc")
+            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__BackChannelLogoutUri",
+            //    builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/duendebff/backchannel")
             .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
             .WithNetwork(builder.Context.Network)
             .Build();

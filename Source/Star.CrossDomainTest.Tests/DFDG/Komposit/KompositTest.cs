@@ -36,6 +36,7 @@ public class KompositTest : ReusableEnvironmentTestBase
     protected override IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
         return ContainerEnvironmentBuilderFactory.Create()
+            .WithMockServerDfdg("Simple1")
             .WithKomposit()
             .WithJobSearch()
             .WithVisiteringOgStatus()

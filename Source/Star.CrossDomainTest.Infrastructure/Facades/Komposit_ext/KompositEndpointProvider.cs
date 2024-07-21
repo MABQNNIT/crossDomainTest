@@ -10,6 +10,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit_ext
         {
             _environment = environment;
         }
-        public string GetEndpoint() => $"https://localhost:{_environment!.Komposit!.WebApi!.GetMappedPublicPort(443)}/";
+        public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/komposit/";
     }
 }

@@ -1,5 +1,4 @@
 ﻿using DotNet.Testcontainers.Images;
-using Star.Foundation.Framework.Configuration;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 
@@ -8,7 +7,7 @@ public class WebApiBuilderBase : ContainerBuilder<WebApiBuilderBase, WebApiConta
     protected WebApiBuilderBase()
         : this(new WebApiConfiguration())
     {
-        DockerResourceConfiguration = Init().DockerResourceConfiguration;        
+        DockerResourceConfiguration = Init().DockerResourceConfiguration;
     }
 
     private WebApiBuilderBase(WebApiConfiguration resourceConfiguration)

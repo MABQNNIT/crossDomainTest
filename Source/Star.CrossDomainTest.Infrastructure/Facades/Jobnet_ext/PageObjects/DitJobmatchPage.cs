@@ -63,16 +63,12 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         _updateTermsOfEmploymentPensionersAndSeniors = Arguments.Page.GetByTestId("input-job-til-efterloennere-seniorer-redigermodal");
         _updateSaveTermsOfEmployment = Arguments.Page.GetByTestId("btn-gem-ansaettelsesbetingelser-redigermodal");
         _updateCancelTermsOfEmployment = Arguments.Page.GetByTestId("btn-fortryd-ansaettelsesbetingelser-redigermodal");
-
     }
-    public async Task JegSoegerJobSom(string Stillingsbetegnelse, string Dato)
+    public async Task JegSoegerJobSom(string Stillingsbetegnelse = "Maskinmester", string Dato = "03/2023")
     {
         await TilfoejJSJS(Stillingsbetegnelse,Dato);
-        await Task.Delay(2000);
         await RedigerJSJS();
-        await Task.Delay(2000);
-        await SletJSJS();
-       
+        await SletJSJS();  
     }
         private async Task TilfoejJSJS(string Stillingsbetegnelse, string Dato)
         {
@@ -103,9 +99,7 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
     public async Task Ansaettelsesbetingelser()
     {
         await UdfyldAnsaettelsesbetingelser();
-        await Task.Delay(2000);
         await RedigerAnsaettelsesbetingelser();
-        await Task.Delay(2000);
     }
         private async Task UdfyldAnsaettelsesbetingelser()
         {

@@ -5,9 +5,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
 public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysningerPage>
 {
-    private readonly ILocator _yourCvInformation, _jobExperienceAccordion, _createStartDateJobExperience, _createCheckboxJobExperience, 
-                              _createSaveAndAddNewJobExperience, _createOccupationFieldJobExperience, _createJobExperience, 
-                              _createCancelJobExperience, _deleteJobExperience, _createSaveJobExperience, _updateSaveJobExperience, 
+    private readonly ILocator _yourCvInformation, _jobExperienceAccordion, _createStartDateJobExperience, _createCheckboxJobExperience,
+                              _createSaveAndAddNewJobExperience, _createOccupationFieldJobExperience, _createJobExperience,
+                              _createCancelJobExperience, _deleteJobExperience, _createSaveJobExperience, _updateSaveJobExperience,
                               _educationAccordion, _updateJobExperience, _updateCancelJobExperience, _updateDeleteJobExperience,
                               _updateOccupationFieldJobExperience, _updateStartDateJobExperience, _createEducation,
                               _deleteEducation, _updateEducation, _createSaveEducation, _createCancelEducation, _createEducationField,
@@ -16,20 +16,11 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
                               _filledOutContactInfoCV, _notFilledOutContactInfoCV, _filledOutEducation, _notFilledOutEducation,
                               _filledOutjobExperience, _notFilledjobExperience;
 
-    //todo: hvor skal denne metode placeres i filstrukturen?
-    private static async Task ClickAndWait(Func<Task> fn, int numberOfClicks, int delayInMs = 500)
-    {
-        for (var i = 0; i < numberOfClicks; i++)
-        {
-            await fn();
-            await Task.Delay(delayInMs);
-        }
-    }
 
     public DineCvOplysningerPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         _yourCvInformation = Arguments.Page.GetByTestId("link-dine-cv-oplysninger-sidemenu");
-        
+
         //arbejdserfaring-accordionen
         _jobExperienceAccordion = Arguments.Page.GetByTestId("btn-arbejdserfaring-accordion");
         _createJobExperience = Arguments.Page.GetByTestId("btn-tilfoej-arbejdserfaring");
@@ -84,87 +75,79 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         _notFilledOutContactInfoCV = Arguments.Page.GetByTestId("text-kontaktinformation-ikke-udfyldt");
     }
 
-    public async Task GemObligatoriskeDele(string stillingsbetegnelse, string startDato) //string uddannelse, string slutdato)
+    public async Task GemObligatoriskeDele(string stillingsbetegnelse = "Bager", string startDato = "02/2024") //string uddannelse, string slutdato)
     {
         await GemArbejdserfaring(stillingsbetegnelse, startDato);
-        await Task.Delay(5000);
         //await GemUddannelse(uddannelse, slutdato);
-        await Task.Delay(5000);
         //await GemKontaktinformaiton();
     }
-        private async Task GemArbejdserfaring (string stillingsbetegnelse, string startDato)
-        {
-            await _jobExperienceAccordion.ClickAsync();
-            await _createJobExperience.ClickAsync();       
-            await _createOccupationFieldJobExperience.FillAsync(stillingsbetegnelse);
-            await _createStartDateJobExperience.FillAsync(startDato);
-            await _createSaveJobExperience.ClickAsync();
-        }
-        private async Task GemUddannelse (string uddannelse, string slutdato)
-        {
-            await _educationAccordion.ClickAsync();
-            await _createEducation.ClickAsync();
-            await _createEducationField.FillAsync(uddannelse);
-            await _createEndDateEducation.FillAsync(slutdato);
-            await _createSaveEducation.ClickAsync();
-        }
-        private async Task GemKontaktinformation()
-        {
+    private async Task GemArbejdserfaring(string stillingsbetegnelse, string startDato)
+    {
+        await _jobExperienceAccordion.ClickAsync();
+        await _createJobExperience.ClickAsync();
+        await _createOccupationFieldJobExperience.FillAsync(stillingsbetegnelse);
+        await _createStartDateJobExperience.FillAsync(startDato);
+        await _createSaveJobExperience.ClickAsync();
+    }
+    private async Task GemUddannelse(string uddannelse, string slutdato)
+    {
+        await _educationAccordion.ClickAsync();
+        await _createEducation.ClickAsync();
+        await _createEducationField.FillAsync(uddannelse);
+        await _createEndDateEducation.FillAsync(slutdato);
+        await _createSaveEducation.ClickAsync();
+    }
+    private async Task GemKontaktinformation()
+    {
         await _contactInfoAccordion.ClickAsync();
-        }
+    }
 
-    public async Task RedigerObligatoriskeDele(string stillingsbetegnelse, string startDato, string uddannelse, string slutdato)
+    public async Task RedigerObligatoriskeDele(string stillingsbetegnelse = "Kok", string startDato = "03/2023")// string uddannelse, string slutdato)
     {
         await RedigerArbejdserfaring(stillingsbetegnelse, startDato);
-        await RedigerUddannelse(uddannelse, slutdato);
-        
+        //await RedigerUddannelse(uddannelse, slutdato);
+
     }
-        private async Task RedigerArbejdserfaring(string stillingsbetegnelse, string startDato)
-        {
-            await _jobExperienceAccordion.ClickAsync();
-            await _updateJobExperience.ClickAsync();
-            await _updateOccupationFieldJobExperience.FillAsync(stillingsbetegnelse);
-            await _updateStartDateJobExperience.FillAsync(startDato);
-            await _updateSaveJobExperience.ClickAsync();
-        }
-        private async Task RedigerUddannelse(string uddannelse, string slutdato)
-        {
-            await _educationAccordion.ClickAsync();
-            await _updateEducation.ClickAsync();
-            await _updateEducationField.FillAsync(uddannelse);
-            await _updateEndDateEducation.FillAsync(slutdato);
-            await _updateSaveEducation.ClickAsync();
-        }
+    private async Task RedigerArbejdserfaring(string stillingsbetegnelse, string startDato)
+    {
+        await _jobExperienceAccordion.ClickAsync();
+        await _updateJobExperience.ClickAsync();
+        await _updateOccupationFieldJobExperience.FillAsync(stillingsbetegnelse);
+        await _updateStartDateJobExperience.FillAsync(startDato);
+        await _updateSaveJobExperience.ClickAsync();
+    }
+    private async Task RedigerUddannelse(string uddannelse, string slutdato)
+    {
+        await _educationAccordion.ClickAsync();
+        await _updateEducation.ClickAsync();
+        await _updateEducationField.FillAsync(uddannelse);
+        await _updateEndDateEducation.FillAsync(slutdato);
+        await _updateSaveEducation.ClickAsync();
+    }
 
     public async Task SletObligatoriskeDele()
     {
         await SletArbejdserfaring();
         await SletUddannelse();
     }
-        private async Task SletArbejdserfaring()
-        {
-            await _jobExperienceAccordion.ClickAsync();
-            await ClickAndWait(
-                () => _deleteJobExperience.ClickAsync(),
-                2
-                );
-            //todo: hvordan valider vi på at det pågældende arbejdserfaring så også er slettet?
-        }
+    private async Task SletArbejdserfaring()
+    {
+        await _jobExperienceAccordion.ClickAsync();
+        await ClickAndWait(() => _deleteJobExperience.ClickAsync());
+        //todo: hvordan valider vi på at det pågældende arbejdserfaring så også er slettet?
+    }
 
-        private async Task SletUddannelse()
-        {
-            await _educationAccordion.ClickAsync();
-            await ClickAndWait(
-                () => _deleteEducation.ClickAsync(),
-                2
-                );
-            //todo: hvordan valider vi på at det pågældende arbejdserfaring så også er slettet?
-        }
+    private async Task SletUddannelse()
+    {
+        await _educationAccordion.ClickAsync();
+        await ClickAndWait(() => _deleteEducation.ClickAsync());
+        //todo: hvordan valider vi på at det pågældende arbejdserfaring så også er slettet?
+    }
 
     private Task UdfyldKontaktinformaiton()
     {
         return Task.CompletedTask;
     }
 
-    
+
 }

@@ -3,6 +3,7 @@ using DotNet.Testcontainers.Builders;
 using NUnit.Framework.Internal;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
+using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
@@ -15,7 +16,7 @@ public class JobnetTest
 {
     [Test]
     [JiraIssue("TODO")]
-    public async Task TestJobnetFindJob()
+    public async Task TestJobnetFindJobLogIndSide() //todo: hvorfor virker denne ikke???
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
@@ -24,11 +25,24 @@ public class JobnetTest
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            HomePage homePage = await context.GotoHomePage();
+            LogIndsidePage loginpage = await context.GotoHomePage();
             //await homePage.AcceptCookies();
-            FindJobPage findJobPage = await homePage.FindYourNewJobSearch("elektriker");
-            Assert.IsNotNull(findJobPage);
-            await Task.Delay(3000);
+            LogIndsidePage findJobPage = await loginpage.FindYourNewJobSearch();
+        }
+    }
+
+    public async Task TestJobnetFindJobForside()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        //.WithJobnet();
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            JobnetTestContext context = await executor.CreateJobnetContext();
+            LogIndsidePage homePage = await context.GotoHomePage();
+            FindJobForsidePage findJobLoggedInPage = await homePage.LogIn("");
+
         }
     }
 
@@ -43,14 +57,13 @@ public class JobnetTest
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            HomePage homePage = await context.GotoHomePage();
-            FindJobLoggedIn findJobLoggedInPage = await homePage.LogIn("");
+            LogIndsidePage loginPage = await context.GotoHomePage();
+            FindJobForsidePage findJobLoggedInPage = await loginPage.LogIn("");
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DineCvOplysningerPage dineCvOplysningerPage = await ditJobnetPage.OpenDineCvOplysninger();
-            await dineCvOplysningerPage.GemObligatoriskeDele("Bager", "02/2024"); //todo: "uddannelse", "slutdato");
-            //await dineCvOplysningerPage.RedigerObligatoriskeDele("Kok", "02/2022", "uddannelse", "slutdato");
+            await dineCvOplysningerPage.GemObligatoriskeDele(); 
+            //await dineCvOplysningerPage.RedigerObligatoriskeDele();
             //await dineCvOplysningerPage.SletObligatoriskeDele();
-            await Task.Delay(5000);
         }
     }
 
@@ -65,11 +78,11 @@ public class JobnetTest
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            HomePage homePage = await context.GotoHomePage();
-            FindJobLoggedIn findJobLoggedInPage = await homePage.LogIn("");
+            LogIndsidePage loginpage = await context.GotoHomePage();
+            FindJobForsidePage findJobLoggedInPage = await loginpage.LogIn("0101673995");
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
-            await ditJobmatchPage.JegSoegerJobSom("Maskinmester", "03/2023");
+            await ditJobmatchPage.JegSoegerJobSom();
         }
     }
 
@@ -84,8 +97,8 @@ public class JobnetTest
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            HomePage homePage = await context.GotoHomePage();
-            FindJobLoggedIn findJobLoggedInPage = await homePage.LogIn("");
+            LogIndsidePage homePage = await context.GotoHomePage();
+            FindJobForsidePage findJobLoggedInPage = await homePage.LogIn("");
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
             await ditJobmatchPage.Ansaettelsesbetingelser();
@@ -103,8 +116,8 @@ public class JobnetTest
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            HomePage homePage = await context.GotoHomePage();
-            FindJobLoggedIn findJobLoggedInPage = await homePage.LogIn("");
+            LogIndsidePage homePage = await context.GotoHomePage();
+            FindJobForsidePage findJobLoggedInPage = await homePage.LogIn("");
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
         }
     }

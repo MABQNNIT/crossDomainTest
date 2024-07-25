@@ -35,6 +35,11 @@ public abstract class ImpersonatedTestContextBase<TFacades> : IImpersonatedTestC
         return new ServiceCallResult(correlationId);
     }
 
+    public async Task ExpectErrorCode(ErrorCode expectedErrorCode, Func<TFacades, Task> body)
+    {
+        await ExpectErrorCode((int)expectedErrorCode, body);
+    }
+
     public async Task ExpectErrorCode(int expectedErrorCode, Func<TFacades, Task> body)
     {
         try

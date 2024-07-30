@@ -21,7 +21,7 @@ internal static class HttpClientFactory
         var httpClientHandler = new HttpClientHandler
         {
             ClientCertificateOptions = ClientCertificateOption.Manual,
-            SslProtocols = SslProtocols.Tls12,
+            SslProtocols = SslProtocols.Tls13,
             PreAuthenticate = true,
             ServerCertificateCustomValidationCallback = (_, _, _, _) => true
         };

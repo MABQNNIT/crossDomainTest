@@ -13,6 +13,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
             Employment = new EmploymentFacades(testPerson, securityContext, serviceProvider);
             Enrollment = new EnrollmentFacades(testPerson, securityContext, serviceProvider);
+            IllnessRegistration = new IllnessRegistrationFacades(testPerson, securityContext, serviceProvider);
             MinPlan = new MinPlanFacades(testPerson, securityContext, serviceProvider);
             Ungeindsats = new UngeindsatsFacades(testPerson, securityContext, serviceProvider);
         }
@@ -20,6 +21,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
         public CodeListsFacades CodeLists { get; }
         public EmploymentFacades Employment { get; }
         public EnrollmentFacades Enrollment { get; }
+        public IllnessRegistrationFacades IllnessRegistration { get; }
         public MinPlanFacades MinPlan { get; }
         public UngeindsatsFacades Ungeindsats { get; }
     }

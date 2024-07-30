@@ -85,12 +85,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
              public AbsenceCauseTypeCodeList? AbsenceCauseType { get; set; }
              public DateTime NotificationDate { get; set; }
              public CurrentUnemploymentStatusTypeCodeList? CurrentUnemploymentStatusType { get; set; }
-             public CompanyDto Company { get; set; }
-             public UpdateEnrollmentTypeDto CancelEnrollmentType { get; set; }
+             public EmployerDto Employer { get; set; }
+             public UpdateEnrollmentTypeDto UpdateEnrollmentType { get; set; }
 
              public CreateIllnessRegistrationRequestDto Build()
              {
-                 return new CreateIllnessRegistrationRequestDto(CancelEnrollmentType, NotificationDate, AbsenceCauseType, AbsenceComment, AbsenceType, CurrentUnemploymentStatusType, EndDate, StartDate, Company);
+                 return new CreateIllnessRegistrationRequestDto(UpdateEnrollmentType, NotificationDate, Employer, AbsenceCauseType, AbsenceComment, AbsenceType, CurrentUnemploymentStatusType, EndDate, StartDate);
              }
         }
 
@@ -113,23 +113,23 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             return await CreateIllnessRegistration(fravaerIdentifier, body);
         }
 
-        public async Task CreateRecovery(Guid absenceIdentifier, CreateRecoveryRequestDto body)
+        public async Task CreateRecovery(Guid fravaerIdentifier, CreateRecoveryRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.CreateRecoveryAsync(civilRegistrationIdentifier, absenceIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.CreateRecoveryAsync(civilRegistrationIdentifier, fravaerIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task CreateRecovery(Guid absenceIdentifier, Action<CreateRecoveryRequestDtoWrapper>? action = null)
+        public async Task CreateRecovery(Guid fravaerIdentifier, Action<CreateRecoveryRequestDtoWrapper>? action = null)
         {
             CreateRecoveryRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateRecoveryInIllnessRegistrationV1Facade();
             action?.Invoke(input);
             CreateRecoveryRequestDto body = input.Build();
 
-            await CreateRecovery(absenceIdentifier, body);
+            await CreateRecovery(fravaerIdentifier, body);
         }
 
         public class CreateRecoveryRequestDtoWrapper
@@ -235,12 +235,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
              public AbsenceCauseTypeCodeList? AbsenceCauseType { get; set; }
              public DateTime NotificationDate { get; set; }
              public CurrentUnemploymentStatusTypeCodeList? CurrentUnemploymentStatusType { get; set; }
-             public CompanyDto Company { get; set; }
-             public UpdateEnrollmentTypeDto CancelEnrollmentType { get; set; }
+             public EmployerDto Employer { get; set; }
+             public UpdateEnrollmentTypeDto UpdateEnrollmentType { get; set; }
 
              public UpdateIllnessRegistrationRequestDto Build()
              {
-                 return new UpdateIllnessRegistrationRequestDto(CancelEnrollmentType, NotificationDate, AbsenceCauseType, AbsenceComment, AbsenceType, CurrentUnemploymentStatusType, EndDate, StartDate, Company);
+                 return new UpdateIllnessRegistrationRequestDto(UpdateEnrollmentType, NotificationDate, Employer, AbsenceCauseType, AbsenceComment, AbsenceType, CurrentUnemploymentStatusType, EndDate, StartDate);
              }
         }
 

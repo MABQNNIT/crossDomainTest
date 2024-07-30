@@ -9,14 +9,14 @@ namespace Star.CrossDomainTest.Tests
         private string? _includedTestsCompiledPattern;
         private readonly List<string> _includedTestsPatterns =
         [
-            @".*",
             @"Star\.CrossDomainTest\.Tests\.Security.*", // All security tests
             @"Star\.CrossDomainTest\.Tests\.FrameworkInternal\.InternalTests.*", // All internal framework tests
             @"Star\.CrossDomainTest\.Tests\.Examples.*", // Demo
             @"Star\.CrossDomainTest\.Tests\.DFDG\.Borgerindsats.*", // All Borgerindssats tests
             @"Star\.CrossDomainTest\.Tests\.EksterneData\.EventPublishing.*", // All EksterneData EventPublishing tests
             @"Star\.CrossDomainTest\.Tests\.DFDG\.Borgerkommunikation", // All Borgerkommunikation tests
-            @"Star.CrossDomainTest.Tests.DFDG.EksternKommunikation", // All EksternKommunikation tests
+            @"Star\.CrossDomainTest\.Tests\.DFDG\.EksternKommunikation", // All EksternKommunikation tests
+            @"Star\.CrossDomainTest\.Tests\.DFDG\.Taxonomy", // All Taxonomy tests
         ];
 
         private string IncludedTestsPattern => _includedTestsCompiledPattern ??= BuildRegex();

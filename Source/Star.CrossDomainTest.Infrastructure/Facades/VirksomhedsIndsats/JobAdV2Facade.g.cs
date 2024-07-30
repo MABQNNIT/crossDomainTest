@@ -63,7 +63,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
              }
         }
 
-        public async Task<Guid> CreateTicket(CreateTicketRequestDto body)
+        public async Task<CreateTicketResponseDto> CreateTicket(CreateTicketRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
@@ -72,7 +72,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             return await Execute(x => x.CreateTicketAsync(activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<Guid> CreateTicket(Action<CreateTicketRequestDtoWrapper>? action = null)
+        public async Task<CreateTicketResponseDto> CreateTicket(Action<CreateTicketRequestDtoWrapper>? action = null)
         {
             CreateTicketRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateTicketInJobAdV2Facade();
             action?.Invoke(input);

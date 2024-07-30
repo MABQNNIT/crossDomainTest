@@ -86,8 +86,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
         CvSoegeV1Facade.SearchTextInputDtoWrapper GetDefaultDataForPerformFritekstsoegningInCvSoegeV1Facade();
         CvWorkflowV1Facade.UpdateCvStatusRequestDtoWrapper GetDefaultDataForUpdateCvStatusInCvWorkflowV1Facade();
         CvWorkflowV2Facade.UpdateCvStatusRequestDtoWrapper GetDefaultDataForUpdateCvStatusInCvWorkflowV2Facade();
-        JoblogV1Facade.CreateJoblogOtherEntryRequestDtoWrapper GetDefaultDataForCreateAndenLogningInJoblogV1Facade();
         JoblogV1Facade.CreateJoblogEntryRequestDtoWrapper GetDefaultDataForCreateJoblogInJoblogV1Facade();
+        JoblogV1Facade.CreateJoblogDocumentRequestDtoWrapper GetDefaultDataForCreateJoblogDocumentInJoblogV1Facade();
+        JoblogV1Facade.CreateJoblogOtherEntryRequestDtoWrapper GetDefaultDataForCreateJoblogOtherEntryInJoblogV1Facade();
+        JoblogV1Facade.SetJobSearchEntryStatusRequestDtoWrapper GetDefaultDataForSetJobSearchEntryStatusInJoblogV1Facade();
+        JoblogV1Facade.SetOtherEntryStatusRequestDtoWrapper GetDefaultDataForSetOtherEntryStatusInJoblogV1Facade();
+        JoblogV1Facade.UpdateJoblogEntryRequestDtoWrapper GetDefaultDataForUpdateJoblogInJoblogV1Facade();
+        JoblogV1Facade.UpdateJoblogDocumentRequestDtoWrapper GetDefaultDataForUpdateJoblogDocumentInJoblogV1Facade();
+        JoblogV1Facade.UpdateJoblogOtherEntryRequestDtoWrapper GetDefaultDataForUpdateJoblogOtherEntryInJoblogV1Facade();
         JoboenskeV1Facade.JoboenskerDtoWrapper GetDefaultDataForCreateJoboenskerInJoboenskeV1Facade();
         JoboenskeV2Facade.JoboenskerDtoWrapper GetDefaultDataForCreateJoboenskerInJoboenskeV2Facade();
         JoboenskeV2Facade.JoboenskeUpdateDtoWrapper GetDefaultDataForUpdateJoboenskeInJoboenskeV2Facade();

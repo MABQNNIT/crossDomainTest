@@ -14,15 +14,13 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithKontaktforloeb();
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
-            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
-            {
-                await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
-                var minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
-                Assert.AreEqual(1, minplanversioner.ReturnValue.MinPlanVersioner.Count());
-                await executor.InKontaktforloeb().AsStar().Call(x => x.AfholdtSamtale.V1.CreateAfholdtSamtale());
-                minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
-                Assert.AreEqual(2, minplanversioner.ReturnValue.MinPlanVersioner.Count());
-            }
+            await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
+            await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
+            var minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
+            Assert.AreEqual(1, minplanversioner.ReturnValue.MinPlanVersioner.Count);
+            await executor.InKontaktforloeb().AsStar().Call(x => x.AfholdtSamtale.V1.CreateAfholdtSamtale());
+            minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
+            Assert.AreEqual(2, minplanversioner.ReturnValue.MinPlanVersioner.Count);
         }
 
         [Test]

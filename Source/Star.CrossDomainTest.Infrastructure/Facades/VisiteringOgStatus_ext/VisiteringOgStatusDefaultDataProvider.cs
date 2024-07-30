@@ -166,5 +166,8 @@
         {
             throw new NotImplementedException();
         }
+
+        public IllnessRecoveryInformationV1Facade.CreateIllnessRecoveryInformationRequestDtoWrapper GetDefaultDataForCreateIllnessInIllnessRecoveryInformationV1Facade()
+            => throw new NotImplementedException();
     }
 }

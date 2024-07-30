@@ -102,23 +102,25 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
     public CvV2Facade.UpdateVolunteeringExperienceRequestDtoWrapper GetDefaultDataForUpdateVolunteeringExperienceInCvV2Facade() => throw new NotImplementedException();
     public CvV3Facade.UpdateVolunteeringExperienceRequestDtoWrapper GetDefaultDataForUpdateVolunteeringExperienceInCvV3Facade() => throw new NotImplementedException();
 
-    public JoboenskeV2Facade.JoboenskerDtoWrapper GetDefaultDataForCreateJoboenskerInJoboenskeV2Facade()
-    {
-        throw new NotImplementedException();
-    }
+    public JoboenskeV2Facade.JoboenskerDtoWrapper GetDefaultDataForCreateJoboenskerInJoboenskeV2Facade() => throw new NotImplementedException();
 
-    public JoboenskeV2Facade.JoboenskeUpdateDtoWrapper GetDefaultDataForUpdateJoboenskeInJoboenskeV2Facade()
-    {
-        throw new NotImplementedException();
-    }
+    public JoboenskeV2Facade.JoboenskeUpdateDtoWrapper GetDefaultDataForUpdateJoboenskeInJoboenskeV2Facade() => throw new NotImplementedException();
 
-    public JoblogV1Facade.CreateJoblogOtherEntryRequestDtoWrapper GetDefaultDataForCreateAndenLogningInJoblogV1Facade()
-    {
-        throw new NotImplementedException();
-    }
+    public JoblogV1Facade.CreateJoblogOtherEntryRequestDtoWrapper GetDefaultDataForCreateAndenLogningInJoblogV1Facade() => throw new NotImplementedException();
 
-    public JoblogV1Facade.CreateJoblogEntryRequestDtoWrapper GetDefaultDataForCreateJoblogInJoblogV1Facade()
-    {
-        throw new NotImplementedException();
-    }
+    public JoblogV1Facade.CreateJoblogEntryRequestDtoWrapper GetDefaultDataForCreateJoblogInJoblogV1Facade() => throw new NotImplementedException();
+
+    public JoblogV1Facade.CreateJoblogDocumentRequestDtoWrapper GetDefaultDataForCreateJoblogDocumentInJoblogV1Facade() => throw new NotImplementedException();
+
+    public JoblogV1Facade.CreateJoblogOtherEntryRequestDtoWrapper GetDefaultDataForCreateJoblogOtherEntryInJoblogV1Facade() => throw new NotImplementedException();
+
+    public JoblogV1Facade.SetJobSearchEntryStatusRequestDtoWrapper GetDefaultDataForSetJobSearchEntryStatusInJoblogV1Facade() => throw new NotImplementedException();
+
+    public JoblogV1Facade.SetOtherEntryStatusRequestDtoWrapper GetDefaultDataForSetOtherEntryStatusInJoblogV1Facade() => throw new NotImplementedException();
+
+    public JoblogV1Facade.UpdateJoblogEntryRequestDtoWrapper GetDefaultDataForUpdateJoblogInJoblogV1Facade() => throw new NotImplementedException();
+
+    public JoblogV1Facade.UpdateJoblogDocumentRequestDtoWrapper GetDefaultDataForUpdateJoblogDocumentInJoblogV1Facade() => throw new NotImplementedException();
+
+    public JoblogV1Facade.UpdateJoblogOtherEntryRequestDtoWrapper GetDefaultDataForUpdateJoblogOtherEntryInJoblogV1Facade() => throw new NotImplementedException();
 }

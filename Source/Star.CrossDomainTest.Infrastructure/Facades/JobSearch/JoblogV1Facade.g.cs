@@ -25,49 +25,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
             _endpointProvider = serviceProvider.GetRequiredService<IJobSearchEndpointProvider>();
         }
 
-        public async Task<Guid> CreateAndenLogning(CreateJoblogOtherEntryRequestDto body)
-        {
-            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            return await Execute(x => x.CreateAndenLogningAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task<Guid> CreateAndenLogning(Action<CreateJoblogOtherEntryRequestDtoWrapper>? action = null)
-        {
-            CreateJoblogOtherEntryRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateAndenLogningInJoblogV1Facade();
-            action?.Invoke(input);
-            CreateJoblogOtherEntryRequestDto body = input.Build();
-
-            return await CreateAndenLogning(body);
-        }
-
-        public class CreateJoblogOtherEntryRequestDtoWrapper
-        {
-             public DateTime CreatedDate { get; set; }
-             public DateTime LastModifiedDate { get; set; }
-             public string Title { get; set; }
-             public string CompanyName { get; set; }
-             public string CompanyAddressStreet { get; set; }
-             public string CompanyPostCode { get; set; }
-             public string CompanyTown { get; set; }
-             public string CompanyCountry { get; set; }
-             public string CompanyContactPerson { get; set; }
-             public string CompanyPhone { get; set; }
-             public string CompanyEmail { get; set; }
-             public string Comment { get; set; }
-             public GeoCoordinateDto GeoCoordinates { get; set; }
-             public JoblogStatusTypeCodeList JobSearchEntryCitizenStatusType { get; set; }
-             public AndenlogningTypeCodeList? OtherEntryType { get; set; }
-
-             public CreateJoblogOtherEntryRequestDto Build()
-             {
-                 return new CreateJoblogOtherEntryRequestDto(CompanyAddressStreet, LastModifiedDate, OtherEntryType, JobSearchEntryCitizenStatusType, CompanyTown, CompanyEmail, GeoCoordinates, Comment, CompanyContactPerson, CompanyCountry, CreatedDate, CompanyPostCode, CompanyPhone, Title, CompanyName);
-             }
-        }
-
         public async Task<Guid> CreateJoblog(CreateJoblogEntryRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -121,6 +78,121 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
              }
         }
 
+        public async Task<Guid> CreateJoblogDocument(Guid joblogIdentifier, CreateJoblogDocumentRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.CreateJoblogDocumentAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<Guid> CreateJoblogDocument(Guid joblogIdentifier, Action<CreateJoblogDocumentRequestDtoWrapper>? action = null)
+        {
+            CreateJoblogDocumentRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateJoblogDocumentInJoblogV1Facade();
+            action?.Invoke(input);
+            CreateJoblogDocumentRequestDto body = input.Build();
+
+            return await CreateJoblogDocument(joblogIdentifier, body);
+        }
+
+        public class CreateJoblogDocumentRequestDtoWrapper
+        {
+             public string DocumentTitle { get; set; }
+             public JoblogDokumentTypeCodeList JoblogDocumentType { get; set; }
+             public DokumentStatusTypeCodeList DocumentStatusType { get; set; }
+             public DokumentTypeCodeList DocumentExtensionType { get; set; }
+             public Byte[] JoblogDocument { get; set; }
+
+             public CreateJoblogDocumentRequestDto Build()
+             {
+                 return new CreateJoblogDocumentRequestDto(DocumentTitle, JoblogDocument, DocumentExtensionType, DocumentStatusType, JoblogDocumentType);
+             }
+        }
+
+        public async Task<Guid> CreateJoblogOtherEntry(CreateJoblogOtherEntryRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.CreateJoblogOtherEntryAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<Guid> CreateJoblogOtherEntry(Action<CreateJoblogOtherEntryRequestDtoWrapper>? action = null)
+        {
+            CreateJoblogOtherEntryRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateJoblogOtherEntryInJoblogV1Facade();
+            action?.Invoke(input);
+            CreateJoblogOtherEntryRequestDto body = input.Build();
+
+            return await CreateJoblogOtherEntry(body);
+        }
+
+        public class CreateJoblogOtherEntryRequestDtoWrapper
+        {
+             public DateTime CreatedDate { get; set; }
+             public DateTime LastModifiedDate { get; set; }
+             public string Title { get; set; }
+             public string CompanyName { get; set; }
+             public string CompanyAddressStreet { get; set; }
+             public string CompanyPostCode { get; set; }
+             public string CompanyTown { get; set; }
+             public string CompanyCountry { get; set; }
+             public string CompanyContactPerson { get; set; }
+             public string CompanyPhone { get; set; }
+             public string CompanyEmail { get; set; }
+             public string Comment { get; set; }
+             public GeoCoordinateDto GeoCoordinates { get; set; }
+             public JoblogStatusTypeCodeList JobSearchEntryCitizenStatusType { get; set; }
+             public AndenlogningTypeCodeList? OtherEntryType { get; set; }
+
+             public CreateJoblogOtherEntryRequestDto Build()
+             {
+                 return new CreateJoblogOtherEntryRequestDto(CompanyAddressStreet, LastModifiedDate, OtherEntryType, JobSearchEntryCitizenStatusType, CompanyTown, CompanyEmail, GeoCoordinates, Comment, CompanyContactPerson, CompanyCountry, CreatedDate, CompanyPostCode, CompanyPhone, Title, CompanyName);
+             }
+        }
+
+        public async Task DeleteJoblog(Guid joblogIdentifier)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.DeleteJoblogAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata, requestId));
+        }
+
+        public async Task DeleteJoblogDocument(Guid dokumentIdentifier)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.DeleteJoblogDocumentAsync(civilRegistrationIdentifier, dokumentIdentifier, activeOrganisation, requestUserMetadata, requestId));
+        }
+
+        public async Task DeleteJoblogOtherEntry(Guid joblogIdentifier)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.DeleteJoblogOtherEntryAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata, requestId));
+        }
+
+        public async Task<GetJoblogEntryResponseDto> GetEntries(DateTime? fraDato, DateTime? tilDato, IEnumerable<JobsoegningsstatusTypeCodeList> jobsoegningsstatuser, Boolean? andenlogning, JoblogStatusTypeCodeList? joblogStatus, string soege)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetEntriesAsync(civilRegistrationIdentifier, fraDato, tilDato, jobsoegningsstatuser, andenlogning, joblogStatus, soege, activeOrganisation, requestUserMetadata));
+        }
+
         public async Task<GetJobSearchEntryResponseDto> GetJoblog(Guid joblogIdentifier)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -130,13 +202,209 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
             return await Execute(x => x.GetJoblogAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetJoblogOtherEntryResponseDto> GetJoblogAndenLogning(Guid joblogIdentifier)
+        public async Task<GetJoblogDocumentResponseDto> GetJoblogDocument(Guid dokumentIdentifier)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetJoblogAndenLogningAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetJoblogDocumentAsync(civilRegistrationIdentifier, dokumentIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetJoblogOtherEntryResponseDto> GetJoblogOtherEntry(Guid joblogIdentifier)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetJoblogOtherEntryAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task SetJobSearchEntryStatus(Guid joblogIdentifier, SetJobSearchEntryStatusRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.SetJobSearchEntryStatusAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task SetJobSearchEntryStatus(Guid joblogIdentifier, Action<SetJobSearchEntryStatusRequestDtoWrapper>? action = null)
+        {
+            SetJobSearchEntryStatusRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForSetJobSearchEntryStatusInJoblogV1Facade();
+            action?.Invoke(input);
+            SetJobSearchEntryStatusRequestDto body = input.Build();
+
+            await SetJobSearchEntryStatus(joblogIdentifier, body);
+        }
+
+        public class SetJobSearchEntryStatusRequestDtoWrapper
+        {
+             public JobsoegningsstatusTypeCodeList JobSearchEntryStatus { get; set; }
+
+             public SetJobSearchEntryStatusRequestDto Build()
+             {
+                 return new SetJobSearchEntryStatusRequestDto(JobSearchEntryStatus);
+             }
+        }
+
+        public async Task SetOtherEntryStatus(Guid joblogIdentifier, SetOtherEntryStatusRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.SetOtherEntryStatusAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task SetOtherEntryStatus(Guid joblogIdentifier, Action<SetOtherEntryStatusRequestDtoWrapper>? action = null)
+        {
+            SetOtherEntryStatusRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForSetOtherEntryStatusInJoblogV1Facade();
+            action?.Invoke(input);
+            SetOtherEntryStatusRequestDto body = input.Build();
+
+            await SetOtherEntryStatus(joblogIdentifier, body);
+        }
+
+        public class SetOtherEntryStatusRequestDtoWrapper
+        {
+             public JoblogStatusTypeCodeList OtherEntryStatus { get; set; }
+
+             public SetOtherEntryStatusRequestDto Build()
+             {
+                 return new SetOtherEntryStatusRequestDto(OtherEntryStatus);
+             }
+        }
+
+        public async Task UpdateJoblog(Guid joblogIdentifier, UpdateJoblogEntryRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateJoblogAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateJoblog(Guid joblogIdentifier, Action<UpdateJoblogEntryRequestDtoWrapper>? action = null)
+        {
+            UpdateJoblogEntryRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateJoblogInJoblogV1Facade();
+            action?.Invoke(input);
+            UpdateJoblogEntryRequestDto body = input.Build();
+
+            await UpdateJoblog(joblogIdentifier, body);
+        }
+
+        public class UpdateJoblogEntryRequestDtoWrapper
+        {
+             public DateTime CreatedDate { get; set; }
+             public DateTime LastModifiedDate { get; set; }
+             public string Title { get; set; }
+             public string CompanyName { get; set; }
+             public string CompanyAddressStreet { get; set; }
+             public string CompanyPostCode { get; set; }
+             public string CompanyTown { get; set; }
+             public string CompanyCountry { get; set; }
+             public string CompanyContactPerson { get; set; }
+             public string CompanyPhone { get; set; }
+             public string CompanyEmail { get; set; }
+             public string Comment { get; set; }
+             public GeoCoordinateDto GeoCoordinates { get; set; }
+             public JoblogStatusTypeCodeList JobSearchEntryCitizenStatusType { get; set; }
+             public JobsoegningsstatusTypeCodeList JobSearchStatusType { get; set; }
+             public AnsoegningsomraadeTypeCodeList? CompanyArea { get; set; }
+             public string JobnetJobPosting { get; set; }
+             public KendsskabTilJobTypeCodeList? JobApplicationSource { get; set; }
+             public AnsoegelsesformTypeCodeList? TypeOfSubmission { get; set; }
+             public string TypeOfSubmissionDescription { get; set; }
+             public DateTime? SubmissionDate { get; set; }
+             public DateTime? SubmissionDeadlineDate { get; set; }
+             public JobConditionTypeCodeList? WeeklyWorkTimeType { get; set; }
+             public int? HoursPerWeek { get; set; }
+             public string JobPostingURL { get; set; }
+
+             public UpdateJoblogEntryRequestDto Build()
+             {
+                 return new UpdateJoblogEntryRequestDto(CompanyAddressStreet, LastModifiedDate, SubmissionDate, TypeOfSubmission, TypeOfSubmissionDescription, SubmissionDeadlineDate, WeeklyWorkTimeType, JobSearchEntryCitizenStatusType, CompanyTown, CompanyEmail, GeoCoordinates, JobnetJobPosting, JobPostingURL, JobSearchStatusType, JobApplicationSource, Comment, CompanyContactPerson, CompanyCountry, CreatedDate, CompanyPostCode, CompanyPhone, HoursPerWeek, Title, CompanyName, CompanyArea);
+             }
+        }
+
+        public async Task UpdateJoblogDocument(Guid dokumentIdentifier, UpdateJoblogDocumentRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateJoblogDocumentAsync(civilRegistrationIdentifier, dokumentIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateJoblogDocument(Guid dokumentIdentifier, Action<UpdateJoblogDocumentRequestDtoWrapper>? action = null)
+        {
+            UpdateJoblogDocumentRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateJoblogDocumentInJoblogV1Facade();
+            action?.Invoke(input);
+            UpdateJoblogDocumentRequestDto body = input.Build();
+
+            await UpdateJoblogDocument(dokumentIdentifier, body);
+        }
+
+        public class UpdateJoblogDocumentRequestDtoWrapper
+        {
+             public string DocumentTitle { get; set; }
+             public JoblogDokumentTypeCodeList JoblogDocumentType { get; set; }
+             public DokumentStatusTypeCodeList DocumentStatusType { get; set; }
+             public DokumentTypeCodeList DocumentExtensionType { get; set; }
+             public Byte[] JoblogDocument { get; set; }
+
+             public UpdateJoblogDocumentRequestDto Build()
+             {
+                 return new UpdateJoblogDocumentRequestDto(DocumentTitle, JoblogDocument, DocumentExtensionType, DocumentStatusType, JoblogDocumentType);
+             }
+        }
+
+        public async Task UpdateJoblogOtherEntry(Guid joblogIdentifier, UpdateJoblogOtherEntryRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateJoblogOtherEntryAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateJoblogOtherEntry(Guid joblogIdentifier, Action<UpdateJoblogOtherEntryRequestDtoWrapper>? action = null)
+        {
+            UpdateJoblogOtherEntryRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateJoblogOtherEntryInJoblogV1Facade();
+            action?.Invoke(input);
+            UpdateJoblogOtherEntryRequestDto body = input.Build();
+
+            await UpdateJoblogOtherEntry(joblogIdentifier, body);
+        }
+
+        public class UpdateJoblogOtherEntryRequestDtoWrapper
+        {
+             public DateTime CreatedDate { get; set; }
+             public DateTime LastModifiedDate { get; set; }
+             public string Title { get; set; }
+             public string CompanyName { get; set; }
+             public string CompanyAddressStreet { get; set; }
+             public string CompanyPostCode { get; set; }
+             public string CompanyTown { get; set; }
+             public string CompanyCountry { get; set; }
+             public string CompanyContactPerson { get; set; }
+             public string CompanyPhone { get; set; }
+             public string CompanyEmail { get; set; }
+             public string Comment { get; set; }
+             public GeoCoordinateDto GeoCoordinates { get; set; }
+             public JoblogStatusTypeCodeList JobSearchEntryCitizenStatusType { get; set; }
+             public AndenlogningTypeCodeList? OtherEntryType { get; set; }
+
+             public UpdateJoblogOtherEntryRequestDto Build()
+             {
+                 return new UpdateJoblogOtherEntryRequestDto(CompanyAddressStreet, LastModifiedDate, OtherEntryType, JobSearchEntryCitizenStatusType, CompanyTown, CompanyEmail, GeoCoordinates, Comment, CompanyContactPerson, CompanyCountry, CreatedDate, CompanyPostCode, CompanyPhone, Title, CompanyName);
+             }
         }
 
         protected override JoblogClient GetServiceClient(HttpClient httpClient) => new JoblogClient(httpClient);

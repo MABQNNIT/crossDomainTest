@@ -7,11 +7,6 @@
             throw new NotImplementedException();
         }
 
-        public JobAdBatchV2Facade.CreateActiveBatchJobRequestDtoWrapper GetDefaultDataForCreateActiveBatchJobInJobAdBatchV2Facade()
-        {
-            throw new NotImplementedException();
-        }
-
         public CompanyContactV1Facade.CreateContactRequestDtoWrapper GetDefaultDataForCreateContactInCompanyContactV1Facade()
         {
             throw new NotImplementedException();

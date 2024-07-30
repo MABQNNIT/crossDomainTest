@@ -28,10 +28,14 @@ internal static class HttpClientFactory
 
         httpClientHandler.ClientCertificates.Add(cert);
 
-        return new CustomHttpClient(new CustomHandler(new LoggingHandler(httpClientHandler)))
-        {
-            BaseAddress = new Uri(baseUrl)
-        };
+        var baseAddress = new Uri(baseUrl);
+        var customHandler = new CustomHandler(new LoggingHandler(httpClientHandler));
+
+        // A hack - everything going through /api/ is targeting ApiGateway, and requires no CorrelationId.
+        // Use this until better logic is available or everything has been moved to go through ApiGateway
+        return baseAddress.AbsolutePath.StartsWith("/api/")
+            ? new CustomHttpClient(customHandler) { BaseAddress = baseAddress }
+            : new CustomHttpClient(new CorrelatedHandler(customHandler)) { BaseAddress = baseAddress };
     }
 
     private static void ValidateCertificateIsValid(X509Certificate2 clientCertificate)

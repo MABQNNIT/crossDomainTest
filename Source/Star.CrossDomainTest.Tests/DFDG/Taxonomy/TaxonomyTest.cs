@@ -118,10 +118,10 @@ public class TaxonomyTest : TestBase
 
         // Assert
         Assert.NotNull(exceptionWrite);
-        Assert.AreEqual(ErrorCode.Unauthorized, exceptionWrite?.ErrorCode);
+        Assert.AreEqual((int)ErrorCode.Unauthorized, exceptionWrite?.ErrorCode);
 
         Assert.NotNull(exceptionRead);
-        Assert.AreEqual(ErrorCode.Unauthorized, exceptionRead?.ErrorCode);
+        Assert.AreEqual((int)ErrorCode.Unauthorized, exceptionRead?.ErrorCode);
     }
 
     [Test]

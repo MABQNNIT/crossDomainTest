@@ -25,13 +25,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
             _endpointProvider = serviceProvider.GetRequiredService<IBorgerkommunikationEndpointProvider>();
         }
 
-        public async Task<GetPersonKommunikationStatusResponseDto> GetPersonKommunikationStatus(Boolean? personstatusstruktur, Boolean? personkommentarer, Boolean? gaesteadgang, Boolean? personnummerHistorik, Boolean? adresse, Boolean? temporaryAddress, Boolean? boernUnder18, Boolean? andenaktoerhenvisning, Boolean? personFagprofessionelKontakt)
+        public async Task<GetPersonKommunikationStatusResponseDto> GetPersonKommunikationStatus(Boolean? personstatusstruktur, Boolean? personkommentarer, Boolean? gaesteadgang, Boolean? personnummerHistorik, Boolean? adresse, Boolean? midlertidigAdresse, Boolean? boernUnder18, Boolean? andenaktoerhenvisning, Boolean? personFagprofessionelKontakt)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetPersonKommunikationStatusAsync(civilRegistrationIdentifier, personstatusstruktur, personkommentarer, gaesteadgang, personnummerHistorik, adresse, temporaryAddress, boernUnder18, andenaktoerhenvisning, personFagprofessionelKontakt, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetPersonKommunikationStatusAsync(civilRegistrationIdentifier, personstatusstruktur, personkommentarer, gaesteadgang, personnummerHistorik, adresse, midlertidigAdresse, boernUnder18, andenaktoerhenvisning, personFagprofessionelKontakt, activeOrganisation, requestUserMetadata));
         }
 
         protected override BorgerkommunikationStatusClient GetServiceClient(HttpClient httpClient) => new BorgerkommunikationStatusClient(httpClient);

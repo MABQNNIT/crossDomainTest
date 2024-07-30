@@ -25,7 +25,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
             _endpointProvider = serviceProvider.GetRequiredService<IKompositEndpointProvider>();
         }
 
-        public async Task<Guid> CreateEnrollment(CreateEnrollmentRequestDto body)
+        public async Task<CreateEnrollmentResponseDto> CreateEnrollment(CreateEnrollmentRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -35,7 +35,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
             return await Execute(x => x.CreateEnrollmentAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<Guid> CreateEnrollment(Action<CreateEnrollmentRequestDtoWrapper>? action = null)
+        public async Task<CreateEnrollmentResponseDto> CreateEnrollment(Action<CreateEnrollmentRequestDtoWrapper>? action = null)
         {
             CreateEnrollmentRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateEnrollmentInEnrollmentV1Facade();
             action?.Invoke(input);

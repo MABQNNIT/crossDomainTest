@@ -16,7 +16,6 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
     {
         [Test]
         [JiraIssue("TODO")]
-        [TestCaseNumber(11111)]
         public async Task VisiteringOgStatusSimpleTest()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

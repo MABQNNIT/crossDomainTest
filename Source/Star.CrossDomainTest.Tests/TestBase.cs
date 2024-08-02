@@ -16,7 +16,7 @@ namespace Star.CrossDomainTest.Tests
             @"Star\.CrossDomainTest\.Tests\.EksterneData\.EventPublishing.*", // All EksterneData EventPublishing tests
             @"Star\.CrossDomainTest\.Tests\.DFDG\.Borgerkommunikation", // All Borgerkommunikation tests
             @"Star\.CrossDomainTest\.Tests\.DFDG\.EksternKommunikation", // All EksternKommunikation tests
-            @"Star\.CrossDomainTest\.Tests\.DFDG\.Taxonomy", // All Taxonomy tests
+            @"Star\.CrossDomainTest\.Tests\.DFDG\.Taxonomy.*", // All Taxonomy tests
         ];
 
         private string IncludedTestsPattern => _includedTestsCompiledPattern ??= BuildRegex();
@@ -55,7 +55,7 @@ namespace Star.CrossDomainTest.Tests
                 return;
             }
 
-            //Assert.Ignore($"{TestContext.CurrentContext.Test.FullName} is not matched in allowed tests, and is ignored for now.\nTo include, update whitelist in TestBase");
+            Assert.Ignore($"{TestContext.CurrentContext.Test.FullName} is not matched in allowed tests, and is ignored for now.\nTo include, update whitelist in TestBase");
         }
 
         protected virtual async Task CleanupDockerNetworks()

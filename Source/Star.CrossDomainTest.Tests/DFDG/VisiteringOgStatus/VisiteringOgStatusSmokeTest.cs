@@ -49,15 +49,15 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
 
                 CreateIllnessRegistrationRequestDto illnessRequest =
                     new CreateIllnessRegistrationRequestDto(
-                        cancelEnrollmentType: updateEnrollment,
+                        updateEnrollmentType: updateEnrollment,
                         notificationDate: DateTime.Now.AddDays(-10),
+                        employer: new Star.VisiteringOgStatus.ClientApi.V1.IllnessRegistration.EmployerDto("12345678", "1234567890"),
                         absenceCauseType: Star.VisiteringOgStatus.ClientApi.Shared.AbsenceCauseTypeCodeList.AfslutningEfter60Dage,
                         absenceComment: "En rask sygemelding",
                         absenceType: Star.VisiteringOgStatus.ClientApi.Shared.AbsenceTypeCodeList.SygdomSygemelding,
                         currentUnemploymentStatusType: Star.VisiteringOgStatus.ClientApi.Shared.CurrentUnemploymentStatusTypeCodeList.IkkeLedig,
                         endDate: DateTime.Now.AddDays(10),
-                        startDate: DateTime.Now.AddDays(-10),
-                        company: null
+                        startDate: DateTime.Now.AddDays(-10)
                         );
 
                 var illnessRegistration = await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.IllnessRegistration.V1.CreateIllnessRegistration(illnessRequest));

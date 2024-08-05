@@ -9,7 +9,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
         {
             AfholdtSamtaleV1Facade.CreateAfholdtSamtaleRequestDtoWrapper wrapper = new AfholdtSamtaleV1Facade.CreateAfholdtSamtaleRequestDtoWrapper();
             SagsbehandlerDto sagsbehandler = new SagsbehandlerDto("Doe", "123456789", "Jane", "Line");
-            AnsvarligMyndighedDto ansvarligMyndighed = new AnsvarligMyndighedDto(sagsbehandler, "Jobcenter København", "10100", OrganisationTypeCodeList.JobCenter);
+            AnsvarligMyndighedDto ansvarligMyndighed = new AnsvarligMyndighedDto(sagsbehandler, "10100", "Jobcenter København", OrganisationTypeCodeList.JobCenter);
             List<MoededeltagerDto> deltagere = new();
             wrapper.AfholdtSamtaleIdentifier = Guid.NewGuid();
             wrapper.SamtaleType = SamtaleTypeCodeList.JobSamtale;

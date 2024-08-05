@@ -14,7 +14,7 @@
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <PackageReference Include="Star.EksternKommunikation.Events" Version="2024.3.0.47" />
-    <PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2024.3.42" />
+    <PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2024.3.45" />
     <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2024.3.34" />
     <PackageReference Include="Star.Foundation.WebApiCore.TestSuite" Version="2024.3.0.98" />
     <PackageReference Include="Star.Borgerkommunikation.Events" Version="2024.3.0.53" />

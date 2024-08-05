@@ -49,7 +49,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
              public DateTime StartDate { get; set; }
              public DateTime? EndDate { get; set; }
              public string CoName { get; set; }
-             public AddressePostalDto AddressPostal { get; set; }
+             public AddressPostalDto AddressPostal { get; set; }
 
              public CreateTemporaryAddressRequestDto Build()
              {

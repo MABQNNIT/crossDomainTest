@@ -25,6 +25,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
             _endpointProvider = serviceProvider.GetRequiredService<IEksterneDataEndpointProvider>();
         }
 
+        public async Task<GetEmploymentAreaMunicipalityRelationResponseDto> GetEmploymentAreaMunicipalityRelation()
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetEmploymentAreaMunicipalityRelationAsync(activeOrganisation, requestUserMetadata));
+        }
+
         public async Task<GetPostalDistrictMunicipalityRelationResponseDto> GetPostalDistrictMunicipalityRelation()
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);

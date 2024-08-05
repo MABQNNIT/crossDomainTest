@@ -15,6 +15,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
         ExemptionV1Facade.GetGeneralExemptionsRequestDtoWrapper GetDefaultDataForGetGeneralExemptionsInExemptionV1Facade();
         HelbredsbegraensningV1Facade.CreateHelbredsbegraensningRequestDtoWrapper GetDefaultDataForCreateHelbredsbegraensningInHelbredsbegraensningV1Facade();
         HelbredsbegraensningV1Facade.UpdateHelbredsbegraensningRequestDtoWrapper GetDefaultDataForUpdateHelbredsbegraensningInHelbredsbegraensningV1Facade();
+        IllnessRecoveryInformationV1Facade.CreateIllnessRecoveryInformationRequestDtoWrapper GetDefaultDataForCreateIllnessInIllnessRecoveryInformationV1Facade();
         IllnessRegistrationV1Facade.CreateAdditionalInformationRequestDtoWrapper GetDefaultDataForCreateAdditionalInformationInIllnessRegistrationV1Facade();
         IllnessRegistrationV1Facade.CreateIllnessRegistrationRequestDtoWrapper GetDefaultDataForCreateIllnessRegistrationInIllnessRegistrationV1Facade();
         IllnessRegistrationV1Facade.CreateRecoveryRequestDtoWrapper GetDefaultDataForCreateRecoveryInIllnessRegistrationV1Facade();

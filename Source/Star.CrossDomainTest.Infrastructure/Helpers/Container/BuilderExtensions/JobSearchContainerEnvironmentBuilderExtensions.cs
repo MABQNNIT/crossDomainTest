@@ -62,6 +62,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress",
                     builder.Context.ContainerEnvironment.AnkiroSearch?.Endpoint.GetEndpoint(builder.Context.ContainerEnvironment.AnkiroSearch
                         .ToDockerHttpEndpoint()))
+                .WithEnvironment("Cache__Expiration", "00:00:00")
                 .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
                 .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
                 .Build();

@@ -9,7 +9,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
         {
             AfholdtSamtaleV1Facade.CreateAfholdtSamtaleRequestDtoWrapper wrapper = new AfholdtSamtaleV1Facade.CreateAfholdtSamtaleRequestDtoWrapper();
             SagsbehandlerDto sagsbehandler = new SagsbehandlerDto("Doe", "123456789", "Jane", "Line");
-            AnsvarligMyndighedDto ansvarligMyndighed = new AnsvarligMyndighedDto(sagsbehandler, "10100", "Jobcenter København", OrganisationTypeCodeList.JobCenter);
+            AnsvarligMyndighedDto ansvarligMyndighed = new AnsvarligMyndighedDto(sagsbehandler, "Jobcenter København", "10100", OrganisationTypeCodeList.JobCenter);
             List<MoededeltagerDto> deltagere = new();
             wrapper.AfholdtSamtaleIdentifier = Guid.NewGuid();
             wrapper.SamtaleType = SamtaleTypeCodeList.JobSamtale;
@@ -178,5 +178,17 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
         {
             throw new NotImplementedException();
         }
+
+        public IndkaldelseV2Facade.CreateAuthorityParticipantRequestDtoWrapper GetDefaultDataForCreateAuthorityParticipantInIndkaldelseV2Facade() => throw new NotImplementedException();
+
+        public IndkaldelseV2Facade.CreateBookingRequestDtoWrapper GetDefaultDataForCreateBookingInIndkaldelseV2Facade() => throw new NotImplementedException();
+
+        public IndkaldelseV2Facade.GetBookingSearchRequestDtoWrapper GetDefaultDataForGetBookingSearchInIndkaldelseV2Facade() => throw new NotImplementedException();
+
+        public IndkaldelseV2Facade.SaveParticipationChoiceRequestDtoWrapper GetDefaultDataForSaveParticipationChoiceInIndkaldelseV2Facade() => throw new NotImplementedException();
+
+        public IndkaldelseV2Facade.UpdateAuthorityParticipantRequestDtoWrapper GetDefaultDataForUpdateAuthorityParticipantInIndkaldelseV2Facade() => throw new NotImplementedException();
+
+        public IndkaldelseV2Facade.UpdateBookingRequestDtoWrapper GetDefaultDataForUpdateBookingInIndkaldelseV2Facade() => throw new NotImplementedException();
     }
 }

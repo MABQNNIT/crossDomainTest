@@ -11,4 +11,6 @@ public class EcsMessage
     public EcsActiveOrganisation ActiveOrganisation { get; set; }
     public EcsRequestUserMetadata RequestUserMetadata { get; set; }
     public string? RequestBody { get; set; }
+    public int ErrorCode { get; set; }
+    public string? ErrorMessage { get; set; }
 }

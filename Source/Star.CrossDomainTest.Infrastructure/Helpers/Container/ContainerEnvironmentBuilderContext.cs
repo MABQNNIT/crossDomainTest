@@ -22,7 +22,7 @@ public class ContainerEnvironmentBuilderContext
     internal const string
         SecretTaxo = "FIG58wIi2zq2VD93",
         SecretYdelsesudstilling = "FIG58wIi2zq2VD94",
-        SecretKomposit = "FIG58wIi2zq2VD94",
+        SecretKomposit = "FIG58wIi2zq2VD95",
         SecretEksterneData = "FIG58wIi2zq2VD96";
     internal List<StarApplication> Applications { get; } = new();
     internal HashSet<string> BuiltDependencies { get; } = new();

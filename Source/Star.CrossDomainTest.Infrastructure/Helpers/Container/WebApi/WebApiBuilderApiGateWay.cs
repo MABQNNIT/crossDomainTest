@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 
 public class WebApiBuilderApiGateWay : WebApiBuilderBase
 {

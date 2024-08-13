@@ -37,7 +37,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 
                 // Hent aktivitetstillaegId som skal bruges senere
                 var aktivitetstillaegBefore = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
-                Assert.IsNull(aktivitetstillaegBefore.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato);
+                Assert.That(aktivitetstillaegBefore.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato, Is.Null);
                 Guid aktivitetstillaegId = aktivitetstillaegBefore.ReturnValue.Aktivitetstillaeg.ElementAt(0).AktivitetstillaegId;
 
                 // Opdatér CPR i BI og afvikl EventPublisher
@@ -48,7 +48,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 
                 // Check kald til VisiteringOgStatus
                 var aktivitetstillaegAfter = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg(oldCivilRegistrationIdentifier));
-                Assert.IsNotNull(aktivitetstillaegAfter.ReturnValue.Aktivitetstillaeg);
+                Assert.That(aktivitetstillaegAfter.ReturnValue.Aktivitetstillaeg, Is.Not.Null);
                 UpdateAktivitetstillaegRequestDto updateAktivitetstillaeg = new(true, "kommentar", DateTime.Now.AddYears(-1), DateTime.Today);
                 Assert.ThrowsAsync<ServiceCallFailedException>(async () =>
                 {
@@ -56,12 +56,12 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 });
 
                 aktivitetstillaegAfter = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg(newCivilRegistrationIdentifier));
-                Assert.IsNotNull(aktivitetstillaegAfter.ReturnValue.Aktivitetstillaeg);
+                Assert.That(aktivitetstillaegAfter.ReturnValue.Aktivitetstillaeg, Is.Not.Null);
                 await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.UpdateAktivitetstillaeg(newCivilRegistrationIdentifier, aktivitetstillaegId, updateAktivitetstillaeg));
 
                 // Check kald til Kontaktforloeb
                 var fristAfter = await executor.InKontaktforloeb().AsStar().Call(x => x.Frist.V1.GetFrist(oldCivilRegistrationIdentifier));
-                Assert.IsNotNull(fristAfter.ReturnValue.Frister);
+                Assert.That(fristAfter.ReturnValue.Frister, Is.Not.Null);
                 Guid fristId = fristAfter.ReturnValue.Frister.ElementAt(0).FristId;
                 UpdateFristRequestDto updateFrist = new("Kommentar", null, DateTime.Now.AddDays(10), FriststatusTypeCodeList.AktivFrist);
                 Assert.ThrowsAsync<ServiceCallFailedException>(async () =>
@@ -70,12 +70,12 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 });
 
                 fristAfter = await executor.InKontaktforloeb().AsStar().Call(x => x.Frist.V1.GetFrist(newCivilRegistrationIdentifier));
-                Assert.IsNotNull(fristAfter.ReturnValue.Frister);
+                Assert.That(fristAfter.ReturnValue.Frister, Is.Not.Null);
                 await executor.InKontaktforloeb().AsStar().Call(x => x.Frist.V1.UpdateFrist(newCivilRegistrationIdentifier, fristId, updateFrist));
 
                 // Check kald til Borgerindsats
                 var rehabiliteringsforloeb = await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.GetRehabiliteringsforloeb(oldCivilRegistrationIdentifier, rehabiliteringsforloebId));
-                Assert.NotNull(rehabiliteringsforloeb.ReturnValue);
+                Assert.That(rehabiliteringsforloeb.ReturnValue, Is.Not.Null);
                 UpdateRehabiliteringsforloebRequestDto updateRehabiliteringsforloeb = new("Kommentar", null, Borgerindsats.ClientApi.Shared.RehabiliteringsforloebStatusCodeList.ForloebAfsluttet);
                 Assert.ThrowsAsync<ServiceCallFailedException>(async () =>
                 {
@@ -83,12 +83,12 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 });
 
                 rehabiliteringsforloeb = await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.GetRehabiliteringsforloeb(newCivilRegistrationIdentifier, rehabiliteringsforloebId));
-                Assert.NotNull(rehabiliteringsforloeb.ReturnValue);
+                Assert.That(rehabiliteringsforloeb.ReturnValue, Is.Not.Null);
                 await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.UpdateRehabiliteringsforloeb(newCivilRegistrationIdentifier, rehabiliteringsforloebId, updateRehabiliteringsforloeb));
 
                 // Check kald til JobSearch
                 var cvAfterUpdate = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv(oldCivilRegistrationIdentifier));
-                Assert.NotNull(cvAfterUpdate.ReturnValue);
+                Assert.That(cvAfterUpdate.ReturnValue, Is.Not.Null);
                 CreateCvReferenceRequestDto cvReference = new("Reference titel", new Uri("https://www.test.dk"));
                 Assert.ThrowsAsync<ServiceCallFailedException>(async () =>
                 {
@@ -96,27 +96,27 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 });
 
                 cvAfterUpdate = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv(newCivilRegistrationIdentifier));
-                Assert.NotNull(cvAfterUpdate.ReturnValue);
+                Assert.That(cvAfterUpdate.ReturnValue, Is.Not.Null);
                 await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCvReference(newCivilRegistrationIdentifier, cvReference));
 
                 // Check kald til Ydelsesudstilling
                 var feriedagpengeperiode = await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.GetFeriedagpengeperiode(oldCivilRegistrationIdentifier, DateTime.Today.Year));
-                Assert.NotNull(feriedagpengeperiode.ReturnValue);
+                Assert.That(feriedagpengeperiode.ReturnValue, Is.Not.Null);
                 Assert.ThrowsAsync<ServiceCallFailedException>(async () =>
                 {
                     await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.DeleteFeriedagpengeperiode(oldCivilRegistrationIdentifier, feriedagpengeId));
                 });
 
                 feriedagpengeperiode = await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.GetFeriedagpengeperiode(newCivilRegistrationIdentifier, DateTime.Today.Year));
-                Assert.NotNull(feriedagpengeperiode.ReturnValue);
+                Assert.That(feriedagpengeperiode.ReturnValue, Is.Not.Null);
                 await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.DeleteFeriedagpengeperiode(newCivilRegistrationIdentifier, feriedagpengeId));
 
                 // Check kald til EksternKommunikation
                 var beskeder = await executor.InEksternKommunikation().AsStar().Call(x => x.Besked.V1.GetBeskeder(oldCivilRegistrationIdentifier, DateTime.Now.AddDays(-20), DateTime.Now.AddDays(-10), EksternKommunikation.ClientApi.Shared.EntityTypeCodeList.CvStatus, 10));
-                Assert.NotNull(beskeder.ReturnValue);
+                Assert.That(beskeder.ReturnValue, Is.Not.Null);
 
                 beskeder = await executor.InEksternKommunikation().AsStar().Call(x => x.Besked.V1.GetBeskeder(newCivilRegistrationIdentifier, DateTime.Now.AddDays(-20), DateTime.Now.AddDays(-10), EksternKommunikation.ClientApi.Shared.EntityTypeCodeList.CvStatus, 10));
-                Assert.NotNull(beskeder.ReturnValue);
+                Assert.That(beskeder.ReturnValue, Is.Not.Null);
             }
         }
 

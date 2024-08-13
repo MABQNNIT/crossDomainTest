@@ -115,16 +115,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             return await Execute(x => x.GetTextsAsync(externalGroupIdentifier, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task UpdateMinPlan(Guid minPlanVersionId, string aendringskommentar)
-        {
-            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.UpdateMinPlanAsync(civilRegistrationIdentifier, minPlanVersionId, aendringskommentar, activeOrganisation, requestUserMetadata, requestId));
-        }
-
         public async Task UpdateMinPlan(Guid minPlanVersionId)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -133,6 +123,16 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             string requestId = Guid.NewGuid().ToString();
 
             await Execute(x => x.UpdateMinPlanAsync(civilRegistrationIdentifier, minPlanVersionId, activeOrganisation, requestUserMetadata, requestId));
+        }
+
+        public async Task UpdateMinPlanAsValid(Guid minPlanVersionId, string aendringskommentar)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateMinPlanAsValidAsync(civilRegistrationIdentifier, minPlanVersionId, aendringskommentar, activeOrganisation, requestUserMetadata, requestId));
         }
 
         public async Task<ActionResult> UpdateText(string externalIdentifier, UpdateDynamicTextDto body)

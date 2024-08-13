@@ -92,10 +92,10 @@ public class TaxonomyTest : TestBase
         await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V1.CreateOccupation());
 
         var requestV1 = await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V1.GetOccupations());
-        Assert.Greater(requestV1.ReturnValue.Occupations.Count, 0);
+        Assert.That(requestV1.ReturnValue.Occupations.Count, Is.GreaterThan(0));
 
         var requestV2 = await executor.InTaxonomy().AsJobCenter(gentofte).Call(x => x.EscoStar.V2.GetOccupations());
-        Assert.Greater(requestV2.ReturnValue.Occupations.Count, 0);
+        Assert.That(requestV2.ReturnValue.Occupations.Count, Is.GreaterThan(0));
     }
 
     [Test]
@@ -117,11 +117,11 @@ public class TaxonomyTest : TestBase
             await executor.InTaxonomy().AsJobCenter(unknownCaller).Call(x => x.EscoStar.V2.GetOccupations()));
 
         // Assert
-        Assert.NotNull(exceptionWrite);
-        Assert.AreEqual((int)ErrorCode.Unauthorized, exceptionWrite?.ErrorCode);
+        Assert.That(exceptionWrite, Is.Not.Null);
+        Assert.That((int)ErrorCode.Unauthorized, Is.EqualTo(exceptionWrite?.ErrorCode));
 
-        Assert.NotNull(exceptionRead);
-        Assert.AreEqual((int)ErrorCode.Unauthorized, exceptionRead?.ErrorCode);
+        Assert.That(exceptionRead, Is.Not.Null);
+        Assert.That((int)ErrorCode.Unauthorized, Is.EqualTo(exceptionRead?.ErrorCode));
     }
 
     [Test]

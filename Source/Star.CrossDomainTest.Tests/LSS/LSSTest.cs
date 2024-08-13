@@ -37,8 +37,8 @@ public class LssTest : TestBase
             string driversLicense = await cvPage.ReadDriversLicenseType();
             string jobCenterCode = await cvPage.ReadJobcenterId();
 
-            Assert.AreEqual(executor.TestPerson.CivilRegistrationIdentifier, cpr);
-            Assert.AreEqual("Entesar Vicento Friis-Scheel", name);
+            Assert.That(executor.TestPerson.CivilRegistrationIdentifier, Is.EqualTo(cpr));
+            Assert.That("Entesar Vicento Friis-Scheel", Is.EqualTo(name));
             address.Should().Contain("Købmagergade 52A");
             driversLicense.Should().Be("Stor knallert (AM)");
             jobCenterCode.Should().Be("10100");

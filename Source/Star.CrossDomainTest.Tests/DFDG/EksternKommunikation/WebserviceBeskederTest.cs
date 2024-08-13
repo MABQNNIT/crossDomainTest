@@ -65,7 +65,7 @@ internal class WebserviceBeskederTest : TestBase
         {
             // Arrange
             string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
-            var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName);
+            var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName, "starsub");
             var handle = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
 
             List<SyncAbonnementDto> subscriptions = new List<SyncAbonnementDto>
@@ -172,10 +172,10 @@ internal class WebserviceBeskederTest : TestBase
             string baseUrl0 = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
             string baseUrl1 = executor.Environment.Webhooks[1].ToDockerHttpEndpoint();
 
-            var createRequestSystem0 = new CreateAbonnerendeSystemRequestDto(baseUrl0, clientSystem, systemName0);
+            var createRequestSystem0 = new CreateAbonnerendeSystemRequestDto(baseUrl0, clientSystem, systemName0, "starsub");
             Guid systemIdentifier0 = (await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequestSystem0))).ReturnValue;
 
-            var createRequestSystem1 = new CreateAbonnerendeSystemRequestDto(baseUrl1, clientSystem, systemName1);
+            var createRequestSystem1 = new CreateAbonnerendeSystemRequestDto(baseUrl1, clientSystem, systemName1, "starsub2");
             Guid systemIdentifier1 = (await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequestSystem1))).ReturnValue;
 
             List<SyncAbonnementDto> subscriptions0 = new List<SyncAbonnementDto>
@@ -251,7 +251,7 @@ internal class WebserviceBeskederTest : TestBase
         {
             // Arrange
             string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
-            var createRequestSystem = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName);
+            var createRequestSystem = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName, "starsub");
             Guid systemIdentifier = (await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequestSystem))).ReturnValue;
 
             await CreateSubscription(jobcenterId, EntityTypeCodeList.Indkaldelse, executor, systemIdentifier);
@@ -267,7 +267,7 @@ internal class WebserviceBeskederTest : TestBase
                 x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
 
                 JObject bodyJson = JObject.Parse(x.Requests.Single().Request.Body);
-                Assert.AreEqual((int)IndkaldelseshaendelseTypeCodeList.IndkaldelsesoprettelseellerOpdatering, (int)bodyJson["Body"]["Indkaldelsehaendelsestype"]);
+                Assert.That((int)IndkaldelseshaendelseTypeCodeList.IndkaldelsesoprettelseellerOpdatering, Is.EqualTo((int)bodyJson["Body"]["Indkaldelsehaendelsestype"]));
 
                 AssertMetadataInIndkaldelseWsbSentToJobcenter(executor, bodyJson, jobcenterId, indkaldelseId, ChangeTypeCodeList.Create);
             });
@@ -286,7 +286,7 @@ internal class WebserviceBeskederTest : TestBase
                 x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
 
                 JObject bodyJson = JObject.Parse(x.Requests.Single().Request.Body);
-                Assert.AreEqual((int)IndkaldelseshaendelseTypeCodeList.Aflyst, (int)bodyJson["Body"]["Indkaldelsehaendelsestype"]);
+                Assert.That((int)IndkaldelseshaendelseTypeCodeList.Aflyst, Is.EqualTo((int)bodyJson["Body"]["Indkaldelsehaendelsestype"]));
 
                 AssertMetadataInIndkaldelseWsbSentToJobcenter(executor, bodyJson, jobcenterId, indkaldelseId, ChangeTypeCodeList.Delete);
             });
@@ -296,18 +296,18 @@ internal class WebserviceBeskederTest : TestBase
     private static void AssertMetadataInIndkaldelseWsbSentToJobcenter(TestExecutor executor, JObject bodyJson, string jobcenterId, Guid indkaldelseId, ChangeTypeCodeList changetype)
     {
         JObject metadataJson = (JObject)bodyJson["Metadata"];
-        Assert.AreEqual((int)OrganisationTypeCodeList.JobCenter, (int)metadataJson["Oprindelse"]["RegistrerendeMyndighed"]["OrganisationType"]);
-        Assert.AreEqual(jobcenterId, metadataJson["Oprindelse"]["RegistrerendeMyndighed"]["OrganisationKode"].ToString());
-        Assert.AreEqual((int)ClientSystemTypeCodeList.Andet, (int)metadataJson["Oprindelse"]["SystemId"]);
-        Assert.AreEqual(ClientSystemTypeCodeList.Andet.ToString(), metadataJson["Oprindelse"]["Systemnavn"].ToString());
-        Assert.AreEqual((int)EntityTypeCodeList.Indkaldelse, (int)metadataJson["EntitetstypeId"]);
-        Assert.AreEqual(EntityTypeCodeList.Indkaldelse.ToString(), metadataJson["EntitetstypeNavn"].ToString());
-        Assert.AreEqual(indkaldelseId, new Guid(metadataJson["EksternIdentifier"].ToString()));
-        Assert.AreEqual(executor.TestPerson.CivilRegistrationIdentifier, metadataJson["Identifikation"].ToString());
-        Assert.AreEqual((int)IdentificationTypeCodeList.CPR, (int)metadataJson["IdentifikationstypeId"]);
-        Assert.AreEqual(IdentificationTypeCodeList.CPR.ToString(), metadataJson["IdentifikationstypeNavn"].ToString());
-        Assert.AreEqual((int)changetype, (int)metadataJson["AendringstypeId"]);
-        Assert.AreEqual(changetype.ToString(), metadataJson["AendringstypeNavn"].ToString());
+        Assert.That((int)OrganisationTypeCodeList.JobCenter, Is.EqualTo((int)metadataJson["Oprindelse"]["RegistrerendeMyndighed"]["OrganisationType"]));
+        Assert.That(jobcenterId, Is.EqualTo(metadataJson["Oprindelse"]["RegistrerendeMyndighed"]["OrganisationKode"].ToString()));
+        Assert.That((int)ClientSystemTypeCodeList.Andet, Is.EqualTo((int)metadataJson["Oprindelse"]["SystemId"]));
+        Assert.That(ClientSystemTypeCodeList.Andet.ToString(), Is.EqualTo(metadataJson["Oprindelse"]["Systemnavn"].ToString()));
+        Assert.That((int)EntityTypeCodeList.Indkaldelse, Is.EqualTo((int)metadataJson["EntitetstypeId"]));
+        Assert.That(EntityTypeCodeList.Indkaldelse.ToString(), Is.EqualTo(metadataJson["EntitetstypeNavn"].ToString()));
+        Assert.That(indkaldelseId, Is.EqualTo(new Guid(metadataJson["EksternIdentifier"].ToString())));
+        Assert.That(executor.TestPerson.CivilRegistrationIdentifier, Is.EqualTo(metadataJson["Identifikation"].ToString()));
+        Assert.That((int)IdentificationTypeCodeList.CPR, Is.EqualTo((int)metadataJson["IdentifikationstypeId"]));
+        Assert.That(IdentificationTypeCodeList.CPR.ToString(), Is.EqualTo(metadataJson["IdentifikationstypeNavn"].ToString()));
+        Assert.That((int)changetype, Is.EqualTo((int)metadataJson["AendringstypeId"]));
+        Assert.That(changetype.ToString(), Is.EqualTo(metadataJson["AendringstypeNavn"].ToString()));
     }
 
     private static async Task<Guid> CreateIndkaldelse(TestExecutor executor)

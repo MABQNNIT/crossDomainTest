@@ -46,10 +46,10 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         _updateStartDateJobExperience = updateStartDatePickerParentDiv.Locator("input[type='text']");
 
         //Uddannelse-accordionen
-        _educationAccordion = Arguments.Page.GetByTestId("btn-uddannelse-accordion");
-        _createEducation = Arguments.Page.GetByTestId("btn-tilfoej-uddannelse");
-        _deleteEducation = Arguments.Page.GetByTestId("btn-slet-uddannelse");
-        _updateEducation = Arguments.Page.GetByTestId("btn-rediger-uddannelse");
+        _educationAccordion = Arguments.Page.GetByTestId("btn-uddannelse-accordion"); //tjek
+        _createEducation = Arguments.Page.GetByTestId("btn-tilfoej-uddannelse"); //tjek
+        _deleteEducation = Arguments.Page.GetByTestId("btn-slet-uddannelse"); //tjek
+        _updateEducation = Arguments.Page.GetByTestId("btn-rediger-uddannelse"); //tjek
         //todo: sæt id'er på i jobnetkode
         _filledOutEducation = Arguments.Page.GetByTestId("text-uddannelse-udfyldt");
         _notFilledOutEducation = Arguments.Page.GetByTestId("text-uddannelse-ikke-udfyldt");
@@ -75,10 +75,11 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         _notFilledOutContactInfoCV = Arguments.Page.GetByTestId("text-kontaktinformation-ikke-udfyldt");
     }
 
-    public async Task GemObligatoriskeDele(string stillingsbetegnelse = "Bager", string startDato = "02/2024") //string uddannelse, string slutdato)
+    public async Task GemObligatoriskeDele(string stillingsbetegnelse = "Bager", string startDato = "02/2024", 
+        string uddannelse = "Pædagog", string slutdato = "04/2022")
     {
         await GemArbejdserfaring(stillingsbetegnelse, startDato);
-        //await GemUddannelse(uddannelse, slutdato);
+        await GemUddannelse(uddannelse, slutdato);
         //await GemKontaktinformaiton();
     }
     private async Task GemArbejdserfaring(string stillingsbetegnelse, string startDato)
@@ -94,18 +95,20 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         await _educationAccordion.ClickAsync();
         await _createEducation.ClickAsync();
         await _createEducationField.FillAsync(uddannelse);
+        await _createEducationField.PressAsync("Enter");
         await _createEndDateEducation.FillAsync(slutdato);
         await _createSaveEducation.ClickAsync();
     }
     private async Task GemKontaktinformation()
     {
         await _contactInfoAccordion.ClickAsync();
+        
     }
 
-    public async Task RedigerObligatoriskeDele(string stillingsbetegnelse = "Kok", string startDato = "03/2023")// string uddannelse, string slutdato)
+    public async Task RedigerObligatoriskeDele(string stillingsbetegnelse = "Kok", string startDato = "03/2023", string uddannelse = "Jura", string slutdato = "06/2023")
     {
         await RedigerArbejdserfaring(stillingsbetegnelse, startDato);
-        //await RedigerUddannelse(uddannelse, slutdato);
+        await RedigerUddannelse(uddannelse, slutdato);
 
     }
     private async Task RedigerArbejdserfaring(string stillingsbetegnelse, string startDato)

@@ -15,15 +15,6 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
                                _updateFormOfEmploymentTimeLimited, _updateTermsOfEmployment, _updateSaveTermsOfEmployment,
                                _updateCancelTermsOfEmployment, _updateSaveOccupationJSJS, _updateCancelOccupationJSJS,
                                _updateTermsOfEmploymentPensionersAndSeniors;
-    
-    private static async Task ClickAndWait(Func<Task> fn, int numberOfClicks, int delayInMs = 500)
-    {
-        for (var i = 0; i < numberOfClicks; i++)
-        {
-            await fn();
-            await Task.Delay(delayInMs);
-        }
-    }
 
     public DitJobmatchPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {

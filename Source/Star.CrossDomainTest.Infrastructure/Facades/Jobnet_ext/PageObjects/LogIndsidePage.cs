@@ -1,4 +1,5 @@
 ﻿using Microsoft.Playwright;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
@@ -19,13 +20,13 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         _loginRegretButton = Arguments.Page.GetByTestId("btn-fortryd-cpr-login");
     }
 
-    public Task<LogIndsidePage> FindYourNewJobSearch(string searchString = "elektriker")
+    public Task<FindJobPage> FindYourNewJobSearch(string searchString = "elektriker")
     {
         return Execute(async arguments =>
         {
             await _findYourNewJobSearchField.FillAsync(searchString);
             await _searchButton.ClickAsync();
-            return new LogIndsidePage(Arguments);
+            return new FindJobPage(Arguments);
         });
     }
     public Task<FindJobForsidePage> LogIn (string cprNumber)

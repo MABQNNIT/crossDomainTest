@@ -16,7 +16,7 @@ public class JobnetTest
 {
     [Test]
     [JiraIssue("TODO")]
-    public async Task TestJobnetFindJobLogIndSide() //todo: hvorfor virker denne ikke???
+    public async Task TestJobnetFindJobLogIndSide() 
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
@@ -27,7 +27,7 @@ public class JobnetTest
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginpage = await context.GotoHomePage();
             //await homePage.AcceptCookies();
-            LogIndsidePage findJobPage = await loginpage.FindYourNewJobSearch();
+            FindJobPage findJobPage = await loginpage.FindYourNewJobSearch();
         }
     }
 
@@ -41,8 +41,7 @@ public class JobnetTest
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage homePage = await context.GotoHomePage();
-            FindJobForsidePage findJobLoggedInPage = await homePage.LogIn("");
-
+            FindJobForsidePage findJobLoggedInPage = await homePage.LogIn("0101673995");
         }
     }
 
@@ -79,7 +78,7 @@ public class JobnetTest
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginpage = await context.GotoHomePage();
-            FindJobForsidePage findJobLoggedInPage = await loginpage.LogIn("0101673995");
+            FindJobForsidePage findJobLoggedInPage = await loginpage.LogIn("");
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
             await ditJobmatchPage.JegSoegerJobSom();

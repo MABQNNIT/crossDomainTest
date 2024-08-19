@@ -47,11 +47,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
         {
              public string Navn { get; set; }
              public string BaseUrl { get; set; }
+             public string Emailadresse { get; set; }
              public ClientSystemTypeCodeList EjersystemType { get; set; }
 
              public CreateAbonnerendeSystemRequestDto Build()
              {
-                 return new CreateAbonnerendeSystemRequestDto(BaseUrl, EjersystemType, Navn);
+                 return new CreateAbonnerendeSystemRequestDto(BaseUrl, EjersystemType, Emailadresse, Navn);
              }
         }
 
@@ -139,10 +140,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
         {
              public string Navn { get; set; }
              public string BaseUrl { get; set; }
+             public string Emailadresse { get; set; }
 
              public UpdateAbonnerendeSystemRequestDto Build()
              {
-                 return new UpdateAbonnerendeSystemRequestDto(BaseUrl, Navn);
+                 return new UpdateAbonnerendeSystemRequestDto(BaseUrl, Emailadresse, Navn);
              }
         }
 

@@ -4,8 +4,7 @@ public sealed class WebAppContainer : DockerContainer
 {
     private readonly WebAppConfiguration _configuration;
 
-    public WebAppContainer(WebAppConfiguration configuration, ILogger logger)
-        : base(configuration, logger)
+    public WebAppContainer(WebAppConfiguration configuration) : base(configuration)
     {
         _configuration = configuration;
     }

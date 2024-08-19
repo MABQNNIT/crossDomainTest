@@ -17,10 +17,10 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
             await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
             await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
             var minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
-            Assert.AreEqual(1, minplanversioner.ReturnValue.MinPlanVersioner.Count);
+            Assert.That(1, Is.EqualTo(minplanversioner.ReturnValue.MinPlanVersioner.Count));
             await executor.InKontaktforloeb().AsStar().Call(x => x.AfholdtSamtale.V1.CreateAfholdtSamtale());
             minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
-            Assert.AreEqual(2, minplanversioner.ReturnValue.MinPlanVersioner.Count);
+            Assert.That(2, Is.EqualTo(minplanversioner.ReturnValue.MinPlanVersioner.Count));
         }
 
         [Test]
@@ -36,12 +36,12 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
             {
                 await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
                 var minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
-                Assert.AreEqual(1, minplanversioner.ReturnValue.MinPlanVersioner.Count());
+                Assert.That(minplanversioner.ReturnValue.MinPlanVersioner.Count(), Is.EqualTo(1));
 
                 Guid planId = minplanversioner.ReturnValue.MinPlanVersioner.Single().VersionId;
                 var pdf = await executor.InKomposit().AsStar().Call(x => x.MinPlan.V1.GetMinPlan(planId, true));
-                Assert.IsNotNull(pdf.ReturnValue.MinPlanPdf.Base64Binary, "Base64Binary is null");
-                Assert.IsTrue(pdf.ReturnValue.MinPlanPdf.Base64Binary.Length > 10, "Base64Binary is too short");
+                Assert.That(pdf.ReturnValue.MinPlanPdf.Base64Binary, Is.Not.Null, "Base64Binary is null");
+                Assert.That(pdf.ReturnValue.MinPlanPdf.Base64Binary.Length > 10, Is.True, "Base64Binary is too short");
             }
         }
 
@@ -59,13 +59,13 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
                 await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
                 await executor.InBorgerindsats().AsStar().Call(x => x.Aktivitet.V1.CreateAktivitet());
                 var visitation = await executor.InVisiteringOgStatus().AsStar().Call(x => x.VisiteringOgStatusStatus.V1.GetPersonVisiteringOgStatusStatus());
-                Assert.AreEqual(ContactGroupTypeCodeList.Fleksjobvisiteret, visitation.ReturnValue.Kontaktgrupper.First().KontaktgruppeType);
+                Assert.That(ContactGroupTypeCodeList.Fleksjobvisiteret, Is.EqualTo(visitation.ReturnValue.Kontaktgrupper.First().KontaktgruppeType));
 
                 //Kør batchjobbet: DFDG-TASS-HandleFromKG7ToKG10
                 //IBatchJobResult handle = await executor.InBorgerindsats().RunBatchJob(x => x.DFDG-TASS-HandleFromKG7ToKG10);
 
                 visitation = await executor.InVisiteringOgStatus().AsStar().Call(x => x.VisiteringOgStatusStatus.V1.GetPersonVisiteringOgStatusStatus());
-                Assert.AreEqual(ContactGroupTypeCodeList.Fleksjobansat, visitation.ReturnValue.Kontaktgrupper.First().KontaktgruppeType);
+                Assert.That(ContactGroupTypeCodeList.Fleksjobansat, Is.EqualTo(visitation.ReturnValue.Kontaktgrupper.First().KontaktgruppeType));
             }
         }
 

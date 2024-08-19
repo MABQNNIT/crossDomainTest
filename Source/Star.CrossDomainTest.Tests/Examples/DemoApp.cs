@@ -201,7 +201,7 @@ public class DemoApp : TestBase
                    .Call(x => x.CodeLists.V1
                        .GetCodeLists()); //Select the exact web service method to call and verify return code indicates success
 
-        Assert.AreNotEqual(0, result1.ReturnValue.Count);
+        Assert.That(0, Is.Not.EqualTo(result1.ReturnValue.Count));
 
         // If you expect an error to occur you can use this syntax
         await executor
@@ -218,7 +218,7 @@ public class DemoApp : TestBase
         CvPage cvPage = await statusPage.VisCv();
 
         string cpr = await cvPage.ReadCprNumber();
-        Assert.AreEqual(executor.TestPerson.CivilRegistrationIdentifier, cpr);
+        Assert.That(executor.TestPerson.CivilRegistrationIdentifier, Is.EqualTo(cpr));
     }
 
     private static IContainerEnvironmentBuilder MyEnvironmentBuilder()

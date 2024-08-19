@@ -3,7 +3,7 @@ pool: SIT Pipelines
 trigger: none
 
 schedules:
-  - cron: '*/45 6-17 * * 1-5'
+  - cron: '0 6-17 * * 1-5'
     displayName: Auto scheduled build
     branches:
       include:

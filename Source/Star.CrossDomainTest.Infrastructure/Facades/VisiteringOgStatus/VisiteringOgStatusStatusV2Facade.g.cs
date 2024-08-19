@@ -30,8 +30,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.GetPersonExemptionsAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, body));
+            return await Execute(x => x.GetPersonExemptionsAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
         public async Task<GetPersonExemptionsResponseDto> GetPersonExemptions(Action<GetPersonExemptionsRequestDtoWrapper>? action = null)

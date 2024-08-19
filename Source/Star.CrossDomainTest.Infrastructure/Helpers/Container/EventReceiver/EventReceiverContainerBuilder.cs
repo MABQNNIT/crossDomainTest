@@ -1,4 +1,5 @@
 ﻿using DotNet.Testcontainers.Images;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
 
@@ -12,7 +13,9 @@ public sealed class EventReceiverContainerBuilder : ContainerBuilder<EventReceiv
 
     protected override EventReceiverContainerBuilder Init()
     {
-        return base.Init().WithImagePullPolicy(imagePullPolicy: PullPolicy.Always);
+        return base.Init()
+            .WithImagePullPolicy(imagePullPolicy: PullPolicy.Always)
+            .WithLogger(StarLogger.Instance);
     }
 
     private EventReceiverContainerBuilder(EventReceiverConfiguration resourceConfiguration)
@@ -26,7 +29,7 @@ public sealed class EventReceiverContainerBuilder : ContainerBuilder<EventReceiv
     public override EventReceiverContainer Build()
     {
         Validate();
-        return new EventReceiverContainer(DockerResourceConfiguration, TestcontainersSettings.Logger);
+        return new EventReceiverContainer(DockerResourceConfiguration);
     }
 
     protected override EventReceiverContainerBuilder Clone(IResourceConfiguration<CreateContainerParameters> resourceConfiguration)

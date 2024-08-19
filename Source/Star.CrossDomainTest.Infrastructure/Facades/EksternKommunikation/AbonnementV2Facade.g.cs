@@ -47,11 +47,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
         {
              public string Name { get; set; }
              public string BaseUrl { get; set; }
+             public string EmailAddress { get; set; }
              public ClientSystemTypeCodeList ClientSystemType { get; set; }
 
              public CreateSubscriberSystemRequestDto Build()
              {
-                 return new CreateSubscriberSystemRequestDto(BaseUrl, ClientSystemType, Name);
+                 return new CreateSubscriberSystemRequestDto(BaseUrl, ClientSystemType, EmailAddress, Name);
              }
         }
 
@@ -139,10 +140,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
         {
              public string Name { get; set; }
              public string BaseUrl { get; set; }
+             public string EmailAddress { get; set; }
 
              public UpdateSubscriberSystemRequestDto Build()
              {
-                 return new UpdateSubscriberSystemRequestDto(BaseUrl, Name);
+                 return new UpdateSubscriberSystemRequestDto(BaseUrl, EmailAddress, Name);
              }
         }
 

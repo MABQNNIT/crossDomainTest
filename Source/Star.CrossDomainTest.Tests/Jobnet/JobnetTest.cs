@@ -24,7 +24,7 @@ public class JobnetTest : TestBase
             HomePage homePage = await context.GotoHomePage();
             await homePage.AcceptCookies();
             FindJobPage findJobPage = await homePage.FindYourNewJobSearch("elektriker");
-            Assert.IsNotNull(findJobPage);
+            Assert.That(findJobPage, Is.Not.Null);
         }
     }
 }

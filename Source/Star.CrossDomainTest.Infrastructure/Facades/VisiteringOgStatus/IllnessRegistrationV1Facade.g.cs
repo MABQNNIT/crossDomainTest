@@ -87,30 +87,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
              public CurrentUnemploymentStatusTypeCodeList? CurrentUnemploymentStatusType { get; set; }
              public EmployerDto Employer { get; set; }
              public UpdateEnrollmentTypeDto UpdateEnrollmentType { get; set; }
+             public Guid? AbsenceIdentifier { get; set; }
 
              public CreateIllnessRegistrationRequestDto Build()
              {
-                 return new CreateIllnessRegistrationRequestDto(UpdateEnrollmentType, NotificationDate, Employer, AbsenceCauseType, AbsenceComment, AbsenceType, CurrentUnemploymentStatusType, EndDate, StartDate);
+                 return new CreateIllnessRegistrationRequestDto(UpdateEnrollmentType, NotificationDate, Employer, AbsenceIdentifier, AbsenceCauseType, AbsenceComment, AbsenceType, CurrentUnemploymentStatusType, EndDate, StartDate);
              }
-        }
-
-        public async Task<Guid> CreateIllnessRegistration(Guid fravaerIdentifier, CreateIllnessRegistrationRequestDto body)
-        {
-            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            return await Execute(x => x.CreateIllnessRegistrationAsync(civilRegistrationIdentifier, fravaerIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task<Guid> CreateIllnessRegistration(Guid fravaerIdentifier, Action<CreateIllnessRegistrationRequestDtoWrapper>? action = null)
-        {
-            CreateIllnessRegistrationRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateIllnessRegistrationInIllnessRegistrationV1Facade();
-            action?.Invoke(input);
-            CreateIllnessRegistrationRequestDto body = input.Build();
-
-            return await CreateIllnessRegistration(fravaerIdentifier, body);
         }
 
         public async Task CreateRecovery(Guid fravaerIdentifier, CreateRecoveryRequestDto body)

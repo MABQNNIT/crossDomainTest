@@ -186,6 +186,7 @@ public class TestExecutor : IAsyncDisposable
                 .WithAccessScope(AccessScopeCodeList.YdelsesudstillingStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Ydelsesudstilling))
                 .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Taxonomy))
                 .WithAccessScope(AccessScopeCodeList.EksternKommunikationBeskedtypeStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.EksterneData))
+                .WithAccessScope(AccessScopeCodeList.KompositMinplanRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Komposit))
                 .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte())
                 .WithAccessAsSTAR(StarApplication.DFDG, AccessRoleCodeList.STAR)
                 .WithAccessAsSTAR(StarApplication.Komposit, AccessRoleCodeList.STAR);

@@ -234,7 +234,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
         public PlanV2Facade.CreatePlanRequestDtoWrapper GetDefaultDataForCreatePlanInPlanV2Facade()
         {
             PlanV2Facade.CreatePlanRequestDtoWrapper wrapper = new PlanV2Facade.CreatePlanRequestDtoWrapper();
-            Star.Borgerindsats.ClientApi.V2.Plan.MyndighedDto myndighed = new Star.Borgerindsats.ClientApi.V2.Plan.MyndighedDto("101", OrganisationTypeCodeList.AKasse);
+            Star.Borgerindsats.ClientApi.V2.Plan.MyndighedDto myndighed = new Star.Borgerindsats.ClientApi.V2.Plan.MyndighedDto("10100", OrganisationTypeCodeList.JobCenter);
             Star.Borgerindsats.ClientApi.V2.Plan.SagsbehandlerDto sagsbehandler = new Star.Borgerindsats.ClientApi.V2.Plan.SagsbehandlerDto("mock", "mock@gmail.com", "mock", "mock", "00000000", "11223344");
             Star.Borgerindsats.ClientApi.V2.Plan.AnsvarligMyndighedDto ansvarligMyndighed = new Star.Borgerindsats.ClientApi.V2.Plan.AnsvarligMyndighedDto(myndighed, sagsbehandler);
             CreateMaalDto maal = new CreateMaalDto(EscoStarCodes.Default.AliasIdentifier, "målbeskrivelse", null, EscoStarCodes.Default.ConceptUriDa, MaalKodeTypeCodeList.EscoStar, 1);

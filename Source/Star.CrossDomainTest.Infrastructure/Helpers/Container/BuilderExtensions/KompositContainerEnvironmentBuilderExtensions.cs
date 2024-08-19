@@ -8,6 +8,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
         public static IContainerEnvironmentBuilder WithKomposit(this IContainerEnvironmentBuilder builder)
         {
             builder.Context.Applications.Add(StarApplication.Komposit);
+            builder.WithFullIam();
             WithKompositDb(builder);
             WithKompositWebApi(builder);
 
@@ -35,7 +36,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
         {
             var port = PortManager.Instance.GetIncrementedWebApiPort(builder.Context.GetName("komposit-webapi"));
 
-            var container = new WebApiBuilderKyndryl(port)
+            var container = new WebApiBuilderSit(port)
                 .DependsOnExpression(() => builder.Context.InitContainer)
                 .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                 .WithImage($"starplatform.azurecr.io/komposit-webapi:{builder.Context.ContainerEnvironment.Komposit.ImageVersion}")
@@ -50,6 +51,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                     builder.Context.ContainerEnvironment.ProfileDataDb!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
                 .WithEnvironment("ConnectionStrings__UserConnectionString",
                     builder.Context.ContainerEnvironment.Komposit.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
+                .WithEnvironment("Services__PersonStatusService__address", builder.Context.ContainerEnvironment.Dfdg!.ToDockerHttpsEndpoint(true) + "/PjakTassWCFtService/20/PersonStatusService.svc")
+                .WithEnvironment("Services__CodeListService__address", builder.Context.ContainerEnvironment.Dfdg!.ToDockerHttpsEndpoint(true) + "/PjakTassWCFtService/5/CodeListService.svc")
                 .WithEnvironment("JobSearch__BaseUrl", "https://" + builder.Context.GetName("jobsearch-webapi"))
                 .WithEnvironment("VisiteringOgStatus__BaseUrl", "https://" + builder.Context.GetName("visiteringogstatus-webapi"))
                 .WithEnvironment("Kontaktforloeb__BaseUrl", "https://" + builder.Context.GetName("kontaktforloeb-webapi"))
@@ -59,8 +62,13 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .WithEnvironment("Virksomhedsindsats__BaseUrl", "https://" + builder.Context.GetName("virksomhedsindsats-webapi"))
                 .WithEnvironment("Ydelsesudstilling__BaseUrl", "https://" + builder.Context.GetName("apigateway") + "/api/ydelsesudstilling/")
                 .WithEnvironment("Taxonomy__BaseUrl", "https://" + builder.Context.GetName("apigateway") + "/api/taxonomy/")
+                //.WithEnvironment("PUPPETEER_EXECUTABLE_PATH", "/usr/bin/chromium-browser")
                 .WithEnvironment("Borgerindsats__BaseUrl", "https://" + builder.Context.GetName("borgerindsats-webapi"))
                 .WithEnvironment("Match__BaseUrl", "https://" + builder.Context.GetName("match-webapi"))
+                .WithEnvironment("IdentityServer__Authority", builder.Context.ContainerEnvironment.IdentityServer.WebApi!.ToDockerHttpEndpoint())
+                .WithEnvironment("IdentityServer__ValidIssuer", $"{builder.Context.ContainerEnvironment.IdentityServer.GetIssuer()}")
+                .WithEnvironment("IdentityServer__Audience", "ydelsesudstilling")
+                .WithEnvironment("MedlemskabstilknytningsService__BaseUrl", builder.Context.ContainerEnvironment.Medlemskabstilknytning.WebApi!.ToDockerHttpEndpoint())
                 .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
                 .WithResourceMapping(GetStarCertificate(), "/https/clientcert.pfx")
                 .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)

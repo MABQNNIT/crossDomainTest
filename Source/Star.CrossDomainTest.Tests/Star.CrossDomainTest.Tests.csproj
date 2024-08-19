@@ -71,6 +71,12 @@
     <None Update="Mappings\Dfdg\Simple1\CodeListService_5_GetCountryTypeIdentifierCodeList.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Mappings\Dfdg\Simple1\CodeListService_5_GetAMUCodeList.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Update="Mappings\Dfdg\Simple1\CodeListService_5_GetDUNCodeList.xml">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Mappings\Dfdg\Simple1\CodeListService_5_GetCurrentUnemploymentStatusTypeIdentifierCodeList.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

@@ -25,6 +25,28 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 
         [Test]
         [JiraIssue("TODO")]
+        [Ignore("Testen fejler på, at der ikke findes stillingsbetegnelser i Taxonomy. Vi skal have fundet en løsning")]
+        //[TestCaseNumber(73327)]
+        public async Task GetPdfWithGetMinPlan()
+        {
+            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithKomposit().WithBorgerkommunikation().WithKontaktforloeb().WithTaxonomy();
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+            {
+                await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
+                var minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
+                Assert.That(minplanversioner.ReturnValue.MinPlanVersioner.Count(), Is.EqualTo(1));
+
+                Guid planId = minplanversioner.ReturnValue.MinPlanVersioner.Single().VersionId;
+                var pdf = await executor.InKomposit().AsStar().Call(x => x.MinPlan.V1.GetMinPlan(planId, true));
+                Assert.That(pdf.ReturnValue.MinPlanPdf.Base64Binary, Is.Not.Null, "Base64Binary is null");
+                Assert.That(pdf.ReturnValue.MinPlanPdf.Base64Binary.Length > 10, Is.True, "Base64Binary is too short");
+            }
+        }
+
+        [Test]
+        [JiraIssue("TODO")]
         [Ignore("WIP")]
         //[TestCaseNumber(69802)]
         public async Task Citizen_WithKG7AndFlexjob_ExpectChangeToKG10()
@@ -50,6 +72,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
+                .WithMockServerDfdg("Simple1")
                 .WithBorgerindsats();
         }
     }

@@ -7,7 +7,6 @@ public class KompositTest : ReusableEnvironmentTestBase
 {
     [Test]
     [JiraIssue("TODO")]
-    [Ignore("TODO: Fix senere")]
     public async Task Komposit_GetAllCodeLists_ExpectSuccess()
     {
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
@@ -21,7 +20,6 @@ public class KompositTest : ReusableEnvironmentTestBase
 
     [Test]
     [JiraIssue("TODO")]
-    [Ignore("TODO: Fix senere")]
     public async Task Komposit_GetAllErrorCodes_ExpectSuccess()
     {
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();

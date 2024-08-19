@@ -41,7 +41,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .DependsOnExpression(() => builder.Context.InitContainer)
                 .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                 .WithImage($"starplatform.azurecr.io/komposit-webapi:{builder.Context.ContainerEnvironment.Komposit.ImageVersion}")
-                //.WithImage($"starplatform.azurecr.io/komposit-webapi:2024.3-feature-puppeteer-poc-latest-stable")
                 //.WithImage($"komposit-webapi:latest")
                 .WithName(builder.Context.GetName("komposit-webapi"))
                 .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
@@ -64,11 +63,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .WithEnvironment("EksterneData__BaseUrl", "https://" + builder.Context.GetName("apigateway") + "/api/eksternedata/")
                 .WithEnvironment("Virksomhedsindsats__BaseUrl", "https://" + builder.Context.GetName("virksomhedsindsats-webapi"))
                 .WithEnvironment("Ydelsesudstilling__BaseUrl", "https://" + builder.Context.GetName("apigateway") + "/api/ydelsesudstilling/")
-
-                .WithEnvironment("Taxonomy__BaseUrl", "http://" + builder.Context.GetName("taxonomy-webapi"))
-
+                .WithEnvironment("Taxonomy__BaseUrl", "https://" + builder.Context.GetName("apigateway") + "/api/taxonomy/")
                 //.WithEnvironment("PUPPETEER_EXECUTABLE_PATH", "/usr/bin/chromium-browser")
-
                 .WithEnvironment("Borgerindsats__BaseUrl", "https://" + builder.Context.GetName("borgerindsats-webapi"))
                 .WithEnvironment("Match__BaseUrl", "https://" + builder.Context.GetName("match-webapi"))
                 .WithEnvironment("IdentityServer__Authority", builder.Context.ContainerEnvironment.IdentityServer.WebApi!.ToDockerHttpEndpoint())

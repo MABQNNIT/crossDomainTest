@@ -25,7 +25,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 
         [Test]
         [JiraIssue("TODO")]
-        [Ignore("Skal fixes senere")]
+        [Ignore("Testen fejler på, at der ikke findes stillingsbetegnelser i Taxonomy. Vi skal have fundet en løsning")]
         //[TestCaseNumber(73327)]
         public async Task GetPdfWithGetMinPlan()
         {

@@ -17,6 +17,7 @@ namespace Star.CrossDomainTest.Tests
             @"Star\.CrossDomainTest\.Tests\.DFDG\.Borgerkommunikation", // All Borgerkommunikation tests
             @"Star\.CrossDomainTest\.Tests\.DFDG\.EksternKommunikation", // All EksternKommunikation tests
             @"Star\.CrossDomainTest\.Tests\.DFDG\.Taxonomy.*", // All Taxonomy tests
+            @"Star\.CrossDomainTest\.Tests\.Komposit.*", // All Taxonomy tests
         ];
 
         private string IncludedTestsPattern => _includedTestsCompiledPattern ??= BuildRegex();

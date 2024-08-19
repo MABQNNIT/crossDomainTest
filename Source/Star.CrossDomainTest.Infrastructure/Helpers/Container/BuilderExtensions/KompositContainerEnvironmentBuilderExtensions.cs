@@ -26,8 +26,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             };
 
             var databaseFiles =
-                //new DatabaseFiles($"starplatform.azurecr.io/komposit-db:{builder.Context.ContainerEnvironment.Komposit.ImageVersion}",
-                new DatabaseFiles($"starplatform.azurecr.io/komposit-db:2024.3-feature-puppeteer-poc-latest-stable",
+                new DatabaseFiles($"starplatform.azurecr.io/komposit-db:{builder.Context.ContainerEnvironment.Komposit.ImageVersion}",
                     databaseName, "Komposit.mdf", "Komposit_log.ldf", credentialSet);
             builder.Context.DataFilesList.Add(databaseFiles);
         }
@@ -41,7 +40,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .DependsOnExpression(() => builder.Context.InitContainer)
                 .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                 .WithImage($"starplatform.azurecr.io/komposit-webapi:{builder.Context.ContainerEnvironment.Komposit.ImageVersion}")
-                //.WithImage($"komposit-webapi:latest")
                 .WithName(builder.Context.GetName("komposit-webapi"))
                 .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
                 .WithNetwork(builder.Context.Network)

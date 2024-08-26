@@ -16,7 +16,7 @@ public class JobnetTest
 {
     [Test]
     [JiraIssue("TODO")]
-    public async Task TestJobnetFindJobLogIndSide() 
+    public async Task TestJobnetFindJob() 
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
@@ -57,13 +57,14 @@ public class JobnetTest
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginPage = await context.GotoHomePage();
-            FindJobForsidePage findJobLoggedInPage = await loginPage.LogIn("");
+            FindJobForsidePage findJobLoggedInPage = await loginPage.LogIn("0101673995");
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DineCvOplysningerPage dineCvOplysningerPage = await ditJobnetPage.OpenDineCvOplysninger();
             await dineCvOplysningerPage.GemObligatoriskeDele();
-            //await dineCvOplysningerPage.RedigerObligatoriskeDele();
-            //await dineCvOplysningerPage.SletObligatoriskeDele();
-            //await dineCvOplysningerPage.TjekCvStatus();
+            await dineCvOplysningerPage.RedigerObligatoriskeDele();
+            await dineCvOplysningerPage.TjekAccordionStatus();
+            await dineCvOplysningerPage.TjekCvStatus();
+            await dineCvOplysningerPage.SletObligatoriskeDele();
         }
     }
 

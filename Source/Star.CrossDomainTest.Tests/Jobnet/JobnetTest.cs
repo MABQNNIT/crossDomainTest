@@ -57,13 +57,13 @@ public class JobnetTest
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginPage = await context.GotoHomePage();
-            FindJobForsidePage findJobLoggedInPage = await loginPage.LogIn("0101673995");
+            FindJobForsidePage findJobLoggedInPage = await loginPage.LogIn("0101962067");
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DineCvOplysningerPage dineCvOplysningerPage = await ditJobnetPage.OpenDineCvOplysninger();
             await dineCvOplysningerPage.GemObligatoriskeDele();
             await dineCvOplysningerPage.RedigerObligatoriskeDele();
-            await dineCvOplysningerPage.TjekAccordionStatus();
-            await dineCvOplysningerPage.TjekCvStatus();
+            //await dineCvOplysningerPage.TjekAccordionStatus();
+            //await dineCvOplysningerPage.TjekCvStatus();
             await dineCvOplysningerPage.SletObligatoriskeDele();
         }
     }

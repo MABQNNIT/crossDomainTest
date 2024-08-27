@@ -131,7 +131,6 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
     }
     private async Task RedigerArbejdserfaring(string stillingsbetegnelse, string startDato)
     {
-        //await _jobExperienceAccordion.ClickAsync();
         await _updateJobExperience.ClickAsync();
         await _updateOccupationFieldJobExperience.FillAsync(stillingsbetegnelse);
         await _updateOccupationFieldJobExperience.PressAsync("Enter");
@@ -140,7 +139,6 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
     }
     private async Task RedigerUddannelse(string uddannelse, string slutdato)
     {
-        //await _educationAccordion.ClickAsync();
         await _updateEducation.ClickAsync();
         await _updateEducationField.FillAsync(uddannelse);
         await _updateEducationField.PressAsync("Enter");
@@ -170,11 +168,6 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         await _filledOutContactInfoCV.IsVisibleAsync();
     }
 
-    public async Task TjekCvStatus()
-    {
-        await _CvStatusOk.IsVisibleAsync();
-    }
-
     public async Task SletObligatoriskeDele()
     {
         await SletArbejdserfaring();
@@ -182,15 +175,26 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
     }
     private async Task SletArbejdserfaring()
     {
-        await _jobExperienceAccordion.ClickAsync();
         await ClickAndWait(() => _deleteJobExperience.ClickAsync());
         //todo: hvordan valider vi på at det pågældende arbejdserfaring så også er slettet?
     }
 
     private async Task SletUddannelse()
     {
-        await _educationAccordion.ClickAsync();
         await ClickAndWait(() => _deleteEducation.ClickAsync());
         //todo: hvordan valider vi på at det pågældende arbejdserfaring så også er slettet?
     }
+    
+    //hvordan implementer jeg det her i min kode?? todo
+    private async Task<string> GetTextByTestId(string testId)
+    {
+        ILocator locator = _CvStatusOk.Page.GetByTestId(testId);
+        string text = await locator.InnerTextAsync();
+        return text.Trim();
+    }
+    public Task<string> TjekCvStatus()
+    {
+        return GetTextByTestId("text-cvstatus-klar-til-godkendelse");
+    }
+
 }

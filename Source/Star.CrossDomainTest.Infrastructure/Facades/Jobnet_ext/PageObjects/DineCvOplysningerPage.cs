@@ -27,9 +27,8 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         _createJobExperience = Arguments.Page.GetByTestId("btn-tilfoej-arbejdserfaring");
         _deleteJobExperience = Arguments.Page.GetByTestId("btn-slet-arbejdserfaring");
         _updateJobExperience = Arguments.Page.GetByTestId("btn-rediger-arbejdserfaring");
-        //todo: sæt id'er på i jobnetkode
-        _filledOutjobExperience = Arguments.Page.GetByTestId("text-arbejdserfaring-udfyldt");
-        _notFilledjobExperience = Arguments.Page.GetByTestId("text-arbejdserfaring-ikke-udfyldt");
+        _filledOutjobExperience = Arguments.Page.GetByTestId("text-arbejdserfaring-udfyldt");//tjek
+        _notFilledjobExperience = Arguments.Page.GetByTestId("text-arbejdserfaring-ikke-udfyldt");//tjek
         //tilføj-modal
         _createSaveJobExperience = Arguments.Page.GetByTestId("btn-gem-arbejdserfaring-tilfoejmodal");
         _createCancelJobExperience = Arguments.Page.GetByTestId("btn-fortryd-arbejdserfaring-tilfoejmodal");
@@ -56,9 +55,8 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         _createEducation = Arguments.Page.GetByTestId("btn-tilfoej-uddannelse"); //tjek
         _deleteEducation = Arguments.Page.GetByTestId("btn-slet-uddannelse"); //tjek
         _updateEducation = Arguments.Page.GetByTestId("btn-rediger-uddannelse"); //tjek
-        //todo: sæt id'er på i jobnetkode
-        _filledOutEducation = Arguments.Page.GetByTestId("text-uddannelse-udfyldt");
-        _notFilledOutEducation = Arguments.Page.GetByTestId("text-uddannelse-ikke-udfyldt");
+        _filledOutEducation = Arguments.Page.GetByTestId("text-uddannelse-udfyldt"); //tjek
+        _notFilledOutEducation = Arguments.Page.GetByTestId("text-uddannelse-ikke-udfyldt"); //tjek
         //tilføj-modal
         _createSaveEducation = Arguments.Page.GetByTestId("btn-gem-uddannelse-tilfoejmodal"); //tjek
         _createCancelEducation = Arguments.Page.GetByTestId("btn-fortryd-uddannelse-tilfoejmodal"); //tjek
@@ -86,10 +84,9 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         _updateEndDateEducation = updateEndDatePickerParentDiv.Locator("input[type='text']");
 
         //kontaktinformation-accordionen
-        //todo: sæt id'er på i jobnetkode
         _contactInfoAccordion = Arguments.Page.GetByTestId("btn-cv-kontaktinformation-accordion"); //tjek
-        _filledOutContactInfoCV = Arguments.Page.GetByTestId("text-kontaktinformation-udfyldt");
-        _notFilledOutContactInfoCV = Arguments.Page.GetByTestId("text-kontaktinformation-ikke-udfyldt");
+        _filledOutContactInfoCV = Arguments.Page.GetByTestId("text-kontaktinformation-udfyldt"); //tjek
+        _notFilledOutContactInfoCV = Arguments.Page.GetByTestId("text-kontaktinformation-ikke-udfyldt");//tjek
 
         //CV status
         _CvStatusOk = Arguments.Page.GetByTestId("text-cvstatus-klar-til-godkendelse");//tjek
@@ -146,27 +143,6 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         await _updateEndDateEducation.PressAsync("Enter");
         await _updateSaveEducation.ClickAsync();
     }
-    public async Task TjekAccordionStatus()
-    {
-        await ArbejdserfaringUdfyldt();
-        await UddannelseUdfyldt();
-        await KontaktinformationUdfyldt();
-    }
-    private async Task ArbejdserfaringUdfyldt()
-    {
-        await _jobExperienceAccordion.ClickAsync();
-        await _filledOutjobExperience.IsVisibleAsync();
-    }
-    private async Task UddannelseUdfyldt()
-    {
-        await _educationAccordion.ClickAsync();
-        await _filledOutEducation.IsVisibleAsync();
-    }
-    private async Task KontaktinformationUdfyldt()
-    {
-        await _contactInfoAccordion.ClickAsync();
-        await _filledOutContactInfoCV.IsVisibleAsync();
-    }
 
     public async Task SletObligatoriskeDele()
     {
@@ -196,5 +172,36 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
     {
         return GetTextByTestId("text-cvstatus-klar-til-godkendelse");
     }
+    public  Task<string> TjekArbejdserfaringStatus()
+    {
+        return GetTextByTestId("text-arbejdserfaring-udfyldt");
+    }
+    public Task<string> TjekUddannelseStatus()
+    {
+        return GetTextByTestId("text-uddannelse-udfyldt");
+    }
+    public Task<string> TjekKontaktinformationStatus()
+    {
+        return GetTextByTestId("text-kontaktinformation-udfyldt");
+    }
 
+    /*     await ArbejdserfaringUdfyldt();
+         await UddannelseUdfyldt();
+         await KontaktinformationUdfyldt(); 
+     }
+     private async Task ArbejdserfaringUdfyldt()
+     {
+         await _jobExperienceAccordion.ClickAsync();
+         await _filledOutjobExperience.IsVisibleAsync();
+     }
+     private async Task UddannelseUdfyldt()
+     {
+         await _educationAccordion.ClickAsync();
+         await _filledOutEducation.IsVisibleAsync();
+     }
+     private async Task KontaktinformationUdfyldt()
+     {
+         await _contactInfoAccordion.ClickAsync();
+         await _filledOutContactInfoCV.IsVisibleAsync();
+     } */
 }

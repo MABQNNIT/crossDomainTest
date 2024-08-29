@@ -19,7 +19,8 @@ namespace Star.CrossDomainTest.Tests
             @"Star\.CrossDomainTest\.Tests\.DFDG\.Taxonomy.*", // All Taxonomy tests
             @"Star\.CrossDomainTest\.Tests\.DFDG\.EksterneData.*",
             @"Star\.CrossDomainTest\.Tests\.DFDG\.JobSearch.*",
-            @"Star\.CrossDomainTest\.Tests\.Komposit.*", // All Taxonomy tests
+            @"Star\.CrossDomainTest\.Tests\.Komposit.*",
+            "TestJobnetCvOplysninger",
         ];
 
         private string IncludedTestsPattern => _includedTestsCompiledPattern ??= BuildRegex();

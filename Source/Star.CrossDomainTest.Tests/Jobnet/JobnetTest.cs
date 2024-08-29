@@ -31,6 +31,8 @@ public class JobnetTest : TestBase
         }
     }
 
+    [Test, Ignore("Not running")]
+    [JiraIssue("TODO")]
     public async Task TestJobnetFindJobForside()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
@@ -46,7 +48,7 @@ public class JobnetTest : TestBase
     }
 
     [Test]
-    [JiraIssue("TODO")]
+    [JiraIssue("JOBS-6465")]
     public async Task TestJobnetCvOplysninger()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
@@ -70,7 +72,7 @@ public class JobnetTest : TestBase
         }
     }
 
-    [Test]
+    [Test, Ignore("Not running")]
     [JiraIssue("TODO")]
     public async Task TestDitJobmatchJSJS()
     {
@@ -89,7 +91,7 @@ public class JobnetTest : TestBase
         }
     }
 
-    [Test]
+    [Test, Ignore("Not running")]
     [JiraIssue("TODO")]
     public async Task TestDitJobmatchAnsaettelsesbetingelser()
     {
@@ -108,7 +110,7 @@ public class JobnetTest : TestBase
         }
     }
 
-    [Test]
+    [Test, Ignore("Not running")]
     [JiraIssue("TODO")]
     public async Task TestJobnetLogInd()
     {

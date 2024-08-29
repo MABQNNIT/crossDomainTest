@@ -25,40 +25,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             _endpointProvider = serviceProvider.GetRequiredService<IVisiteringOgStatusEndpointProvider>();
         }
 
-        public async Task<Guid> CreateAbsence(Guid fravaerIdentifier, CreateAbsenceRequestDto body)
-        {
-            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            return await Execute(x => x.CreateAbsenceAsync(civilRegistrationIdentifier, fravaerIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task<Guid> CreateAbsence(Guid fravaerIdentifier, Action<CreateAbsenceRequestDtoWrapper>? action = null)
-        {
-            CreateAbsenceRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateAbsenceInAbsenceV1Facade();
-            action?.Invoke(input);
-            CreateAbsenceRequestDto body = input.Build();
-
-            return await CreateAbsence(fravaerIdentifier, body);
-        }
-
-        public class CreateAbsenceRequestDtoWrapper
-        {
-             public AbsenceTypeCodeList AbsenceTypeidentifier { get; set; }
-             public DateTime StartDate { get; set; }
-             public DateTime? EndDate { get; set; }
-             public string AbsenceComment { get; set; }
-             public DateTime NotificationDate { get; set; }
-             public AbsenceCauseTypeCodeList? AbsenceCauseTypeidentifier { get; set; }
-
-             public CreateAbsenceRequestDto Build()
-             {
-                 return new CreateAbsenceRequestDto(NotificationDate, AbsenceCauseTypeidentifier, AbsenceComment, AbsenceTypeidentifier, EndDate, StartDate);
-             }
-        }
-
         public async Task<Guid> CreateAbsence(CreateAbsenceRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -78,6 +44,22 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             return await CreateAbsence(body);
         }
 
+        public class CreateAbsenceRequestDtoWrapper
+        {
+             public Guid? AbsenceIdentifier { get; set; }
+             public AbsenceTypeCodeList AbsenceTypeidentifier { get; set; }
+             public DateTime StartDate { get; set; }
+             public DateTime? EndDate { get; set; }
+             public string AbsenceComment { get; set; }
+             public DateTime NotificationDate { get; set; }
+             public AbsenceCauseTypeCodeList? AbsenceCauseTypeidentifier { get; set; }
+
+             public CreateAbsenceRequestDto Build()
+             {
+                 return new CreateAbsenceRequestDto(NotificationDate, AbsenceCauseTypeidentifier, AbsenceComment, AbsenceTypeidentifier, AbsenceIdentifier, EndDate, StartDate);
+             }
+        }
+
         public async Task DeleteAbsence(Guid fravaerIdentifier, string correctionComment)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -88,7 +70,16 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             await Execute(x => x.DeleteAbsenceAsync(civilRegistrationIdentifier, fravaerIdentifier, correctionComment, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task<AbsenceTypeDto> GetAbsence(Guid fravaerIdentifier)
+        public async Task<GetAbsenceResponseDto> GetAbsence()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetAbsenceAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<AbsenceDto> GetAbsence(Guid fravaerIdentifier)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -97,13 +88,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             return await Execute(x => x.GetAbsenceAsync(civilRegistrationIdentifier, fravaerIdentifier, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetAbsenceResponseDto> GetAbsence()
+        public async Task<GetAbsenceHistoryResponseDto> GetAbsenceHistory()
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetAbsenceAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetAbsenceHistoryAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task UpdateAbsence(Guid fravaerIdentifier, UpdateAbsenceRequestDto body)
@@ -127,17 +118,17 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
         public class UpdateAbsenceRequestDtoWrapper
         {
-             public AbsenceTypeCodeList AbsenceTypeidentifier { get; set; }
+             public AbsenceTypeCodeList AbsenceTypeIdentifier { get; set; }
              public DateTime StartDate { get; set; }
              public DateTime? EndDate { get; set; }
              public string AbsenceComment { get; set; }
              public DateTime NotificationDate { get; set; }
-             public AbsenceCauseTypeCodeList? AbsenceCauseTypeidentifier { get; set; }
+             public AbsenceCauseTypeCodeList? AbsenceCauseTypeIdentifier { get; set; }
              public string CorrectionComment { get; set; }
 
              public UpdateAbsenceRequestDto Build()
              {
-                 return new UpdateAbsenceRequestDto(NotificationDate, CorrectionComment, AbsenceCauseTypeidentifier, AbsenceComment, AbsenceTypeidentifier, EndDate, StartDate);
+                 return new UpdateAbsenceRequestDto(NotificationDate, CorrectionComment, AbsenceCauseTypeIdentifier, AbsenceComment, AbsenceTypeIdentifier, EndDate, StartDate);
              }
         }
 

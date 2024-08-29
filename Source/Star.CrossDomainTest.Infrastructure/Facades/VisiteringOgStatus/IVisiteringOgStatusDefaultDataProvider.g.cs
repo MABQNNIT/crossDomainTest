@@ -12,8 +12,16 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
         AktivitetstillaegV1Facade.UpdateAktivitetstillaegRequestDtoWrapper GetDefaultDataForUpdateAktivitetstillaegInAktivitetstillaegV1Facade();
         EnrollmentV1Facade.CreateEnrollmentRequestDtoWrapper GetDefaultDataForCreateEnrollmentInEnrollmentV1Facade();
         EnrollmentV1Facade.UpdateEnrollmentRequestDtoWrapper GetDefaultDataForUpdateEnrollmentInEnrollmentV1Facade();
+        ExemptionV1Facade.GetGeneralExemptionsRequestDtoWrapper GetDefaultDataForGetGeneralExemptionsInExemptionV1Facade();
         HelbredsbegraensningV1Facade.CreateHelbredsbegraensningRequestDtoWrapper GetDefaultDataForCreateHelbredsbegraensningInHelbredsbegraensningV1Facade();
         HelbredsbegraensningV1Facade.UpdateHelbredsbegraensningRequestDtoWrapper GetDefaultDataForUpdateHelbredsbegraensningInHelbredsbegraensningV1Facade();
+        IllnessRecoveryInformationV1Facade.CreateIllnessRecoveryInformationRequestDtoWrapper GetDefaultDataForCreateIllnessInIllnessRecoveryInformationV1Facade();
+        IllnessRegistrationV1Facade.CreateAdditionalInformationRequestDtoWrapper GetDefaultDataForCreateAdditionalInformationInIllnessRegistrationV1Facade();
+        IllnessRegistrationV1Facade.CreateIllnessRegistrationRequestDtoWrapper GetDefaultDataForCreateIllnessRegistrationInIllnessRegistrationV1Facade();
+        IllnessRegistrationV1Facade.CreateRecoveryRequestDtoWrapper GetDefaultDataForCreateRecoveryInIllnessRegistrationV1Facade();
+        IllnessRegistrationV1Facade.DeleteAdditionalInformationRequestDtoWrapper GetDefaultDataForDeleteAdditionalInformationInIllnessRegistrationV1Facade();
+        IllnessRegistrationV1Facade.UpdateAdditionalInformationRequestDtoWrapper GetDefaultDataForUpdateAdditionalInformationInIllnessRegistrationV1Facade();
+        IllnessRegistrationV1Facade.UpdateIllnessRegistrationRequestDtoWrapper GetDefaultDataForUpdateIllnessRegistrationInIllnessRegistrationV1Facade();
         PersonVisiteringV1Facade.CreateKontaktgruppeRequestDtoWrapper GetDefaultDataForCreateKontaktgruppeInPersonVisiteringV1Facade();
         PersonVisiteringV1Facade.CreatePersonkategoriRequestDtoWrapper GetDefaultDataForCreatePersonkategoriInPersonVisiteringV1Facade();
         PersonVisiteringV1Facade.UpdateKontaktgruppeRequestDtoWrapper GetDefaultDataForUpdateKontaktgruppeInPersonVisiteringV1Facade();
@@ -31,5 +39,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
         UnderretningV1Facade.UpdateUnderretningRequestDtoWrapper GetDefaultDataForUpdateUnderretningInUnderretningV1Facade();
         UnderretningV1Facade.UpdateUnderretningSvarRequestDtoWrapper GetDefaultDataForUpdateUnderretningSvarInUnderretningV1Facade();
         UnemploymentEnrollmentV1Facade.CreateTilmeldingRequestDtoWrapper GetDefaultDataForCreateUnemploymentEnrollmentInUnemploymentEnrollmentV1Facade();
+        VisiteringOgStatusStatusV2Facade.GetPersonExemptionsRequestDtoWrapper GetDefaultDataForGetPersonExemptionsInVisiteringOgStatusStatusV2Facade();
     }
 }

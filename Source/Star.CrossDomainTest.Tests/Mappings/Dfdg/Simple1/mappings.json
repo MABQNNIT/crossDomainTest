@@ -150,6 +150,24 @@
         "method": "POST",
         "bodyPatterns": [
           {
+            "contains": "AMUCodeListRequest"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/xml;charset=utf-8"
+        },
+        "bodyFileName": "CodeListService_5_GetAMUCodeList.xml"
+      }
+    },
+    {
+      "request": {
+        "url": "/PjakTassWCFtService/5/CodeListService.svc",
+        "method": "POST",
+        "bodyPatterns": [
+          {
             "contains": "GetCauseTypeIdentifierCodeList"
           }
         ]
@@ -304,6 +322,24 @@
           "Content-Type": "text/xml;charset=utf-8"
         },
         "bodyFileName": "CodeListService_5_GetCurrentUnemploymentStatusTypeIdentifierCodeList.xml"
+      }
+    },
+    {
+      "request": {
+        "url": "/PjakTassWCFtService/5/CodeListService.svc",
+        "method": "POST",
+        "bodyPatterns": [
+          {
+            "contains": "DUNCodeListRequest"
+          }
+        ]
+      },
+      "response": {
+        "status": 200,
+        "headers": {
+          "Content-Type": "text/xml;charset=utf-8"
+        },
+        "bodyFileName": "CodeListService_5_GetDUNCodeList.xml"
       }
     },
     {

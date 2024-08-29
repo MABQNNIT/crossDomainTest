@@ -7,7 +7,7 @@ using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.Ekster
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {
     [TestFixture]
-    public class CascadingEventsTest
+    public class CascadingEventsTest : TestBase
     {
         [Test]
         [JiraIssue("TODO")]

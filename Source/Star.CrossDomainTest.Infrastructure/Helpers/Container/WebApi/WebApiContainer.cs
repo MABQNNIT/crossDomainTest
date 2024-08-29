@@ -7,8 +7,7 @@ public sealed class WebApiContainer : DockerContainer
     private readonly WebApiConfiguration _configuration;
     public ILogReader LogReader => new ConsoleLogReader(this, _configuration.Environments);
 
-    public WebApiContainer(WebApiConfiguration configuration, ILogger logger)
-        : base(configuration, logger)
+    public WebApiContainer(WebApiConfiguration configuration) : base(configuration)
     {
         _configuration = configuration;
     }

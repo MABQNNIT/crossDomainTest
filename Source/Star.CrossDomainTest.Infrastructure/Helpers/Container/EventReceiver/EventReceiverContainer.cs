@@ -7,8 +7,8 @@ public sealed class EventReceiverContainer : DockerContainer
     private readonly EventReceiverConfiguration _configuration;
     public ILogReader LogFileReader => new LogFileReader(this, _configuration.Environments);
 
-    public EventReceiverContainer(EventReceiverConfiguration configuration, ILogger logger)
-        : base(configuration, logger)
+    public EventReceiverContainer(EventReceiverConfiguration configuration)
+        : base(configuration)
     {
         _configuration = configuration;
     }

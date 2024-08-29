@@ -7,6 +7,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
     public interface IEksterneDataDefaultDataProvider
     {
         BorgerstamdataV1Facade.UpdateBorgerstamdataRequestDtoWrapper GetDefaultDataForUpdateBorgerstamdataInBorgerstamdataV1Facade();
+        JobcenterV1Facade.CreateSubJobcenterRequestDtoWrapper GetDefaultDataForCreateSubJobcenterInJobcenterV1Facade();
         JobcenterV1Facade.UpdateJobcenterOplysningerRequestDtoWrapper GetDefaultDataForUpdateJobcenterOplysningerInJobcenterV1Facade();
         JobcenterV1Facade.UpdateVirksomhedscenterRequestDtoWrapper GetDefaultDataForUpdateVirksomhedscenterInJobcenterV1Facade();
     }

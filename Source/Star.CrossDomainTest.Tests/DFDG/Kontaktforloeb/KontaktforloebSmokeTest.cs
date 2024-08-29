@@ -3,7 +3,7 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.Kontaktforloeb
 {
-    public class KontaktforloebSmokeTest
+    public class KontaktforloebSmokeTest : TestBase
     {
         [Test]
         [JiraIssue("TODO")]

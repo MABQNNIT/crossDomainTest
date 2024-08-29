@@ -3,7 +3,7 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.Borgerkommunikation
 {
-    public class BorgerkommunikationSmokeTest
+    public class BorgerkommunikationSmokeTest : TestBase
     {
         [Test]
         [JiraIssue("TODO")]

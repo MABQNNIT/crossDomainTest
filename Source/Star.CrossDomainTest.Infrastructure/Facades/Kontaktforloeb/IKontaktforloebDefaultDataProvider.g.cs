@@ -30,6 +30,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
         IndkaldelseV1Facade.SaveDeltagelsesvalgRequestDtoWrapper GetDefaultDataForSaveDeltagelsesvalgInIndkaldelseV1Facade();
         IndkaldelseV1Facade.UpdateIndkaldelseRequestDtoWrapper GetDefaultDataForUpdateIndkaldelseInIndkaldelseV1Facade();
         IndkaldelseV1Facade.UpdateMyndighedsdeltagerRequestDtoWrapper GetDefaultDataForUpdateMyndighedsdeltagerInIndkaldelseV1Facade();
+        IndkaldelseV2Facade.CreateAuthorityParticipantRequestDtoWrapper GetDefaultDataForCreateAuthorityParticipantInIndkaldelseV2Facade();
+        IndkaldelseV2Facade.CreateBookingRequestDtoWrapper GetDefaultDataForCreateBookingInIndkaldelseV2Facade();
+        IndkaldelseV2Facade.GetBookingSearchRequestDtoWrapper GetDefaultDataForGetBookingSearchInIndkaldelseV2Facade();
+        IndkaldelseV2Facade.SaveParticipationChoiceRequestDtoWrapper GetDefaultDataForSaveParticipationChoiceInIndkaldelseV2Facade();
+        IndkaldelseV2Facade.UpdateAuthorityParticipantRequestDtoWrapper GetDefaultDataForUpdateAuthorityParticipantInIndkaldelseV2Facade();
+        IndkaldelseV2Facade.UpdateBookingRequestDtoWrapper GetDefaultDataForUpdateBookingInIndkaldelseV2Facade();
         JobnetBookingV1Facade.CreateBookingRequestDtoWrapper GetDefaultDataForCreateBookingInJobnetBookingV1Facade();
         JobnetBookingV1Facade.CreateFejlmeldingRequestDtoWrapper GetDefaultDataForCreateFejlmeldingInJobnetBookingV1Facade();
         JobnetBookingV1Facade.CreateOmbookingRequestDtoWrapper GetDefaultDataForCreateOmbookingInJobnetBookingV1Facade();

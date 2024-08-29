@@ -126,5 +126,48 @@
         {
             throw new NotImplementedException();
         }
+
+        public IllnessRegistrationV1Facade.CreateAdditionalInformationRequestDtoWrapper GetDefaultDataForCreateAdditionalInformationInIllnessRegistrationV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public IllnessRegistrationV1Facade.CreateIllnessRegistrationRequestDtoWrapper GetDefaultDataForCreateIllnessRegistrationInIllnessRegistrationV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public IllnessRegistrationV1Facade.DeleteAdditionalInformationRequestDtoWrapper GetDefaultDataForDeleteAdditionalInformationInIllnessRegistrationV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public IllnessRegistrationV1Facade.UpdateAdditionalInformationRequestDtoWrapper GetDefaultDataForUpdateAdditionalInformationInIllnessRegistrationV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public IllnessRegistrationV1Facade.UpdateIllnessRegistrationRequestDtoWrapper GetDefaultDataForUpdateIllnessRegistrationInIllnessRegistrationV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public ExemptionV1Facade.GetGeneralExemptionsRequestDtoWrapper GetDefaultDataForGetGeneralExemptionsInExemptionV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public IllnessRegistrationV1Facade.CreateRecoveryRequestDtoWrapper GetDefaultDataForCreateRecoveryInIllnessRegistrationV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public VisiteringOgStatusStatusV2Facade.GetPersonExemptionsRequestDtoWrapper GetDefaultDataForGetPersonExemptionsInVisiteringOgStatusStatusV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public IllnessRecoveryInformationV1Facade.CreateIllnessRecoveryInformationRequestDtoWrapper GetDefaultDataForCreateIllnessInIllnessRecoveryInformationV1Facade()
+            => throw new NotImplementedException();
     }
 }

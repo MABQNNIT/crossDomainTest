@@ -113,20 +113,20 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy
             return await Execute(x => x.GetOccupationsAsync(activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetSpecialEscoStarHierarkiResponseDto> GetSpecialEscoStarHierarki(string hierarkielementId, int hierarkiType)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetSpecialEscoStarHierarkiAsync(hierarkielementId, hierarkiType, activeOrganisation, requestUserMetadata));
-        }
-
         public async Task<GetSpecialEscoStarHierarkiResponseDto> GetSpecialEscoStarHierarki(int hierarkiType)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetSpecialEscoStarHierarkiAsync(hierarkiType, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetSpecialEscoStarHierarkiResponseDto> GetSpecialEscoStarHierarkiWithElementId(int hierarkiType, string hierarkielementId)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetSpecialEscoStarHierarkiWithElementIdAsync(hierarkiType, hierarkielementId, activeOrganisation, requestUserMetadata));
         }
 
         public async Task UpdateAlias(UpdateAliasRequestDto body)

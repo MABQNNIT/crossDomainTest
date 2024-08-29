@@ -12,7 +12,7 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]
 [Category("UiTest")]
-public class JobnetTest
+public class JobnetTest : TestBase
 {
     [Test]
     [JiraIssue("TODO")]

@@ -3,7 +3,7 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.FrameworkInternal;
 
-public class InternalTests
+public class InternalTests : TestBase
 {
     [Test]
     [JiraIssue("TODO")]

@@ -41,13 +41,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             return await Execute(x => x.GetCompanyLoginsAsync(activeOrganisation, requestUserMetadata));
         }
 
-        public async Task UpdateCompanyLogin(string cvrNumber)
+        public async Task SetCompanyLogin(string cvrNumber)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.UpdateCompanyLoginAsync(cvrNumber, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.SetCompanyLoginAsync(cvrNumber, activeOrganisation, requestUserMetadata, requestId));
         }
 
         protected override CompanyLoginClient GetServiceClient(HttpClient httpClient) => new CompanyLoginClient(httpClient);

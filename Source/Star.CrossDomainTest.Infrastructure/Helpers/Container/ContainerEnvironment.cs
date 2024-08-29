@@ -5,8 +5,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
 {
     //Github and azure devops have slightly different patterns for version naming. Will be equalized over time when github repos move to AzureDevops.
-    internal const string ImageVersionGithub = "latest-stable-2024-2";
-    private const string ImageVersionAzureDevops = "2024.2-latest-stable";
+    internal const string ImageVersionGithub = "latest-stable-2024-3";
+    private const string ImageVersionAzureDevops = "2024.3-latest-stable";
 
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; internal set; }
     public IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; } = new List<DockerMockedServer<WebHookMockServerEndpoint>>();
@@ -16,17 +16,17 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; internal set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; internal set; }
 
-    public JobSearchEnvironment JobSearch { get; internal set; } = new("latest-stable-nowarn", null, null, null, null, null, null, null);
+    public JobSearchEnvironment JobSearch { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null, null);
     public EksterneDataEnvironment EksterneData { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null);
-    public EksternKommunikationEnvironment EksternKommunikation { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null, null, null);
+    public EksternKommunikationEnvironment EksternKommunikation { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null, null, null, null);
     public BorgerkommunikationEnvironment Borgerkommunikation { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null);
     public VisiteringOgStatusEnvironment VisiteringOgStatus { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null);
-    public KontaktforloebEnvironment Kontaktforloeb { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null);
+    public KontaktforloebEnvironment Kontaktforloeb { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null);
     public BorgerindsatsEnvironment Borgerindsats { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null);
     public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null);
-    public MatchEnvironment Match { get; internal set; } = new(ImageVersionGithub, null, null);
-    public KompositEnvironment Komposit { get; internal set; } = new(ImageVersionGithub, null, null);
-    public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null);
+    public MatchEnvironment Match { get; internal set; } = new("latest-stable-2024-2", null, null);
+    public KompositEnvironment Komposit { get; internal set; } = new(ImageVersionAzureDevops, null, null);
+    public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null, null);
     public LssEnvironment Lss { get; internal set; } = new(ImageVersionGithub, null);
     public JobnetEnvironment JobnetApp { get; internal set; } = new(ImageVersionAzureDevops, null, null, null);
     public TaxonomyEnvironment Taxonomy { get; internal set; } = new(ImageVersionAzureDevops, null, null);

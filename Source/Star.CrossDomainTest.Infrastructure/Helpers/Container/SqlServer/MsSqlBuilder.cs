@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 
 public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer, MsSqlConfiguration>
 {
@@ -22,7 +24,14 @@ public sealed class MsSqlBuilder : ContainerBuilder<MsSqlBuilder, MsSqlContainer
     public override MsSqlContainer Build()
     {
         Validate();
-        return new MsSqlContainer(DockerResourceConfiguration, TestcontainersSettings.Logger);
+        return new MsSqlContainer(DockerResourceConfiguration);
+    }
+
+    protected override MsSqlBuilder Init()
+    {
+        return base
+            .Init()
+            .WithLogger(StarLogger.Instance);
     }
 
     protected override MsSqlBuilder Clone(IResourceConfiguration<CreateContainerParameters> resourceConfiguration)

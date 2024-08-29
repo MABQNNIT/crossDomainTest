@@ -7,6 +7,11 @@
             throw new NotImplementedException();
         }
 
+        public AndenAktoerHenvisningV2Facade.AfslutHenvisningRequestDtoWrapper GetDefaultDataForAfslutHenvisningInAndenAktoerHenvisningV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public FagprofessionelKontaktV1Facade.CreateFagprofessionelKontaktForBorgerRequestDtoWrapper GetDefaultDataForCreateFagprofessionelKontaktForBorgerInFagprofessionelKontaktV1Facade()
         {
             throw new NotImplementedException();
@@ -42,7 +47,27 @@
             throw new NotImplementedException();
         }
 
+        public AndenAktoerHenvisningV2Facade.CreateHenvisningRequestDtoWrapper GetDefaultDataForCreateHenvisningInAndenAktoerHenvisningV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public AndenAktoerHenvisningV2Facade.CreateHenvisningRequestDtoWrapper GetDefaultDataForCreateHenvisningMedIdentifierInAndenAktoerHenvisningV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public PersonkommentarV1Facade.CreatePersonkommentarRequestDtoWrapper GetDefaultDataForCreatePersonkommentarInPersonkommentarV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonkommentarV2Facade.CreatePersonkommentarRequestDtoWrapper GetDefaultDataForCreatePersonkommentarInPersonkommentarV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public TemporaryAddressV1Facade.CreateTemporaryAddressRequestDtoWrapper GetDefaultDataForCreateTemporaryAddressInTemporaryAddressV1Facade()
         {
             throw new NotImplementedException();
         }
@@ -67,6 +92,11 @@
             throw new NotImplementedException();
         }
 
+        public AndenAktoerHenvisningV2Facade.SkiftAndenAktoerRequestDtoWrapper GetDefaultDataForSkiftAndenAktoerInAndenAktoerHenvisningV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public FagprofessionelKontaktV1Facade.UpdateFagprofessionelKontaktForBorgerRequestDtoWrapper GetDefaultDataForUpdateFagprofessionelKontaktForBorgerInFagprofessionelKontaktV1Facade()
         {
             throw new NotImplementedException();
@@ -87,6 +117,11 @@
             throw new NotImplementedException();
         }
 
+        public AndenAktoerHenvisningV2Facade.UpdateHenvisningRequestDtoWrapper GetDefaultDataForUpdateHenvisningInAndenAktoerHenvisningV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public JobcentertilknytningV1Facade.UpdateJobcentertilknytningRequestDtoWrapper GetDefaultDataForUpdateJobcentertilknytningInJobcentertilknytningV1Facade()
         {
             throw new NotImplementedException();
@@ -97,7 +132,17 @@
             throw new NotImplementedException();
         }
 
+        public PersonkommentarV2Facade.UpdatePersonkommentarRequestDtoWrapper GetDefaultDataForUpdatePersonkommentarInPersonkommentarV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public PersonkommentarV1Facade.UpdatePersonkommentarRequestDtoWrapper GetDefaultDataForUpdatePersonkommentarLegacyInPersonkommentarV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonkommentarV2Facade.UpdatePersonkommentarRequestDtoWrapper GetDefaultDataForUpdatePersonkommentarLegacyInPersonkommentarV2Facade()
         {
             throw new NotImplementedException();
         }

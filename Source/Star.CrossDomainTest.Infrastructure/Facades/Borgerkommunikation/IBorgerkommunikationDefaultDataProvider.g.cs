@@ -10,6 +10,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         AndenAktoerHenvisningV1Facade.CreateHenvisningRequestDtoWrapper GetDefaultDataForCreateHenvisningInAndenAktoerHenvisningV1Facade();
         AndenAktoerHenvisningV1Facade.SkiftAndenAktoerRequestDtoWrapper GetDefaultDataForSkiftAndenAktoerInAndenAktoerHenvisningV1Facade();
         AndenAktoerHenvisningV1Facade.UpdateHenvisningRequestDtoWrapper GetDefaultDataForUpdateHenvisningInAndenAktoerHenvisningV1Facade();
+        AndenAktoerHenvisningV2Facade.AfslutHenvisningRequestDtoWrapper GetDefaultDataForAfslutHenvisningInAndenAktoerHenvisningV2Facade();
+        AndenAktoerHenvisningV2Facade.CreateHenvisningRequestDtoWrapper GetDefaultDataForCreateHenvisningInAndenAktoerHenvisningV2Facade();
+        AndenAktoerHenvisningV2Facade.CreateHenvisningRequestDtoWrapper GetDefaultDataForCreateHenvisningMedIdentifierInAndenAktoerHenvisningV2Facade();
+        AndenAktoerHenvisningV2Facade.SkiftAndenAktoerRequestDtoWrapper GetDefaultDataForSkiftAndenAktoerInAndenAktoerHenvisningV2Facade();
+        AndenAktoerHenvisningV2Facade.UpdateHenvisningRequestDtoWrapper GetDefaultDataForUpdateHenvisningInAndenAktoerHenvisningV2Facade();
         BorgerFlytteV1Facade.CreateFraflytningsbekraeftelseRequestDtoWrapper GetDefaultDataForCreateFraflytningsbekraeftelseInBorgerFlytteV1Facade();
         BorgerFlytteV1Facade.CreateTilflytningsbekraeftelseRequestDtoWrapper GetDefaultDataForCreateTilflytningsbekraeftelseInBorgerFlytteV1Facade();
         FagprofessionelKontaktV1Facade.CreateFagprofessionelKontaktRequestDtoWrapper GetDefaultDataForCreateFagprofessionelKontaktInFagprofessionelKontaktV1Facade();
@@ -25,6 +30,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         PersonkommentarV1Facade.CreatePersonkommentarRequestDtoWrapper GetDefaultDataForCreatePersonkommentarInPersonkommentarV1Facade();
         PersonkommentarV1Facade.UpdatePersonkommentarRequestDtoWrapper GetDefaultDataForUpdatePersonkommentarInPersonkommentarV1Facade();
         PersonkommentarV1Facade.UpdatePersonkommentarRequestDtoWrapper GetDefaultDataForUpdatePersonkommentarLegacyInPersonkommentarV1Facade();
+        PersonkommentarV2Facade.CreatePersonkommentarRequestDtoWrapper GetDefaultDataForCreatePersonkommentarInPersonkommentarV2Facade();
+        PersonkommentarV2Facade.UpdatePersonkommentarRequestDtoWrapper GetDefaultDataForUpdatePersonkommentarInPersonkommentarV2Facade();
+        PersonkommentarV2Facade.UpdatePersonkommentarRequestDtoWrapper GetDefaultDataForUpdatePersonkommentarLegacyInPersonkommentarV2Facade();
+        TemporaryAddressV1Facade.CreateTemporaryAddressRequestDtoWrapper GetDefaultDataForCreateTemporaryAddressInTemporaryAddressV1Facade();
         TilkendegivelseV1Facade.CreateTilkendegivelseRequestDtoWrapper GetDefaultDataForCreateTilkendegivelseInTilkendegivelseV1Facade();
     }
 }

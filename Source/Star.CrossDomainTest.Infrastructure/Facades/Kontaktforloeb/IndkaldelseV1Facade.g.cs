@@ -224,6 +224,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 
         public class GetIndkaldelseSoegningRequestDtoWrapper
         {
+             public Guid? GruppemoedeIdentifier { get; set; }
              public DateTime? TidligsteMoedestarttidspunkt { get; set; }
              public DateTime? SenesteMoedestarttidspunkt { get; set; }
              public SamtaleformTypeCodeList? SamtaleformType { get; set; }
@@ -234,7 +235,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 
              public GetIndkaldelseSoegningRequestDto Build()
              {
-                 return new GetIndkaldelseSoegningRequestDto(AfholdendeSagsbehandlerEksterntId, InkluderAflysteIndkaldelser, MoedeGruppeType, SamtaleformType, SamtaleType, SenesteMoedestarttidspunkt, TidligsteMoedestarttidspunkt);
+                 return new GetIndkaldelseSoegningRequestDto(AfholdendeSagsbehandlerEksterntId, GruppemoedeIdentifier, InkluderAflysteIndkaldelser, MoedeGruppeType, SamtaleformType, SamtaleType, SenesteMoedestarttidspunkt, TidligsteMoedestarttidspunkt);
              }
         }
 

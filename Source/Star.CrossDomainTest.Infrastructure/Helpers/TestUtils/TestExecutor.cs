@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Playwright;
 using NUnit.Framework;
 using Polly;
@@ -151,7 +152,7 @@ public class TestExecutor : IAsyncDisposable
     ///
     /// Update here if new UserGroups are added to the system.
     /// </summary>
-    private static Task OnAfterDatabaseStartup(IContainerEnvironment environment)
+    private static async Task OnAfterDatabaseStartup(IContainerEnvironment environment)
     {
         if (environment.ProfileDataDb is not null)
         {
@@ -160,7 +161,7 @@ public class TestExecutor : IAsyncDisposable
             string unemploymentFundClientCertificateUserName = ExtractGuid(Constants.UnemploymentFundClientCert.SubjectName);
             string lssUserName = Constants.LSSClientCertInfo.SubjectName;
 
-            return new ProfileDataBuilder(environment.ProfileDataDb.GetConnectionString(true))
+            await new ProfileDataBuilder(environment.ProfileDataDb.GetConnectionString(true))
                 .AddWebServiceUser(starClientCertificateUserName, x => x.WithStarApplication(StarApplication.DFDG, StarApplication.Jobnet, StarApplication.Komposit))
                 .AddWebServiceUser(lssUserName, x => x.WithStarApplication(StarApplication.LSS))
                 .AddWebServiceUser(jobCenterClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.JobCenter, "10100", "75100", "53000"))
@@ -168,30 +169,29 @@ public class TestExecutor : IAsyncDisposable
             .Build();
         }
 
-        if (environment.AuthAccessEngine.Database is null)
+        if (environment.AuthAccessEngine.Database is not null)
         {
-            return Task.CompletedTask;
+            var securityContext = new SecurityContextBuilder()
+                .WithCallingAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
+                .WithImpersonatedAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
+                .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
+                .Build();
+
+            var factory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
+            factory.WithIdentityTypeId(IdentityTypeCodeList.System2System)
+                .WithIdentityKey(ExtractGuid(Constants.StarClientCert.SubjectName))
+                .WithDisplayName("System to System Test Identity")
+                .AsActiveIdentity()
+                .WithLastLogon(DateTime.Today.AddMinutes(-30))
+                .WithAccessScope(AccessScopeCodeList.YdelsesudstillingStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Ydelsesudstilling))
+                .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Taxonomy))
+                .WithAccessScope(AccessScopeCodeList.EksternKommunikationBeskedtypeStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.EksterneData))
+                .WithAccessScope(AccessScopeCodeList.KompositMinplanRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Komposit))
+                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte())
+                .WithAccessAsSTAR(StarApplication.DFDG, AccessRoleCodeList.STAR)
+                .WithAccessAsSTAR(StarApplication.Komposit, AccessRoleCodeList.STAR);
+            await factory.Create(new NullBuilderInput(), securityContext);
         }
-
-        var securityContext = new SecurityContextBuilder()
-            .WithCallingAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
-            .WithImpersonatedAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
-            .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
-            .Build();
-
-        var factory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
-        factory.WithIdentityTypeId(IdentityTypeCodeList.System2System)
-            .WithIdentityKey(ExtractGuid(Constants.StarClientCert.SubjectName))
-            .WithDisplayName("System to System Test Identity")
-            .AsActiveIdentity()
-            .WithLastLogon(DateTime.Today.AddMinutes(-30))
-            .WithAccessScope(AccessScopeCodeList.YdelsesudstillingStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.DFDG))
-            .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Taxonomy))
-            .WithAccessScope(AccessScopeCodeList.EksternKommunikationBeskedtypeStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.EksterneData))
-            .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte());
-        factory.Create(new NullBuilderInput(), securityContext);
-
-        return Task.CompletedTask;
     }
 
     private class NullBuilderInput : IBuilderInput
@@ -206,6 +206,7 @@ public class TestExecutor : IAsyncDisposable
     private IServiceProvider BuildServiceProvider(IContainerEnvironment environment)
     {
         IServiceCollection services = new ServiceCollection();
+        AddFeatureManagementDependencies(services);
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
         services.AddSingleton<EventWaiter>();
         services.AddSingleton<IEventMonitor, EventMonitor.EventMonitor>();
@@ -252,6 +253,26 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<ISecurityContextProvider, SecurityContextProvider>();
         SetupDependenciesForLocalEventPublish(environment, services);
         return services.BuildServiceProvider();
+    }
+
+    private static void AddFeatureManagementDependencies(IServiceCollection services)
+    {
+        // Because the check to add APM requests an IFeatureManager, we have to register an IConfiguration
+        // and the feature flags
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection([
+                new KeyValuePair<string, string?>("FeatureManagement__EnableJwtSecurity", "true"),
+                new KeyValuePair<string, string?>("FeatureManagement__EnableUnsecureHttpTraffic", "true"),
+                new KeyValuePair<string, string?>("FeatureManagement__EnableMedlemskabstilknytningsService", "false"),
+                new KeyValuePair<string, string?>("FeatureManagement__EnableJwtTokenValidation", "false"),
+                new KeyValuePair<string, string?>("FeatureManagement__EnableKestrel", "true"),
+                new KeyValuePair<string, string?>("FeatureManagement__EnableJsonConsoleFormat", "false"),
+                new KeyValuePair<string, string?>("FeatureManagement__EnableFileLogging", "true"),
+                new KeyValuePair<string, string?>("FeatureManagement__EnableElasticApm", "false"),
+                new KeyValuePair<string, string?>("FeatureManagement__UseSerilogForKyndryl", "false"),
+            ])
+            .Build();
+        services.AddSingleton<IConfiguration>(configuration);
     }
 
     private void SetupDependenciesForLocalEventPublish(IContainerEnvironment environment, IServiceCollection services)

@@ -25,123 +25,36 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task ApproveJobAd(Guid jobAd, ApproveJobAdRequestDto body)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.ApproveJobAdAsync(jobAd, activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task ApproveJobAd(Guid jobAd, Action<ApproveJobAdRequestDtoWrapper>? action = null)
-        {
-            ApproveJobAdRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForApproveJobAdInJobAdApprovalV2Facade();
-            action?.Invoke(input);
-            ApproveJobAdRequestDto body = input.Build();
-
-            await ApproveJobAd(jobAd, body);
-        }
-
-        public class ApproveJobAdRequestDtoWrapper
-        {
-             public Guid Caseworker { get; set; }
-
-             public ApproveJobAdRequestDto Build()
-             {
-                 return new ApproveJobAdRequestDto(Caseworker);
-             }
-        }
-
-        public async Task<GetAccumulatedStatisticsResponseDto> GetAccumulatedStatistics(GetAccumulatedStatisticsRequestDto body)
+        public async Task<GetAccumulatedStatisticsResponseDto> GetAccumulatedStatistics(int daysSince)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetAccumulatedStatisticsAsync(activeOrganisation, requestUserMetadata, body));
+            return await Execute(x => x.GetAccumulatedStatisticsAsync(daysSince, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetAccumulatedStatisticsResponseDto> GetAccumulatedStatistics(Action<GetAccumulatedStatisticsRequestDtoWrapper>? action = null)
-        {
-            GetAccumulatedStatisticsRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForGetAccumulatedStatisticsInJobAdApprovalV2Facade();
-            action?.Invoke(input);
-            GetAccumulatedStatisticsRequestDto body = input.Build();
-
-            return await GetAccumulatedStatistics(body);
-        }
-
-        public class GetAccumulatedStatisticsRequestDtoWrapper
-        {
-             public int DaysSince { get; set; }
-
-             public GetAccumulatedStatisticsRequestDto Build()
-             {
-                 return new GetAccumulatedStatisticsRequestDto(DaysSince);
-             }
-        }
-
-        public async Task<GetCaseworkerStatisticsResponseDto> GetCaseworkerStatistics(GetCaseworkerStatisticsRequestDto body)
+        public async Task<GetAwaitingJobAdsResponseDto> GetAwaitingJobAds()
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetCaseworkerStatisticsAsync(activeOrganisation, requestUserMetadata, body));
+            return await Execute(x => x.GetAwaitingJobAdsAsync(activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetCaseworkerStatisticsResponseDto> GetCaseworkerStatistics(Action<GetCaseworkerStatisticsRequestDtoWrapper>? action = null)
-        {
-            GetCaseworkerStatisticsRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForGetCaseworkerStatisticsInJobAdApprovalV2Facade();
-            action?.Invoke(input);
-            GetCaseworkerStatisticsRequestDto body = input.Build();
-
-            return await GetCaseworkerStatistics(body);
-        }
-
-        public class GetCaseworkerStatisticsRequestDtoWrapper
-        {
-             public int DaysSince { get; set; }
-
-             public GetCaseworkerStatisticsRequestDto Build()
-             {
-                 return new GetCaseworkerStatisticsRequestDto(DaysSince);
-             }
-        }
-
-        public async Task<GetIndividualStatisticsResponseDto> GetIndividualStatistics(Guid caseworker, int daysSince)
+        public async Task<GetCaseworkerStatisticsResponseDto> GetCaseworkerStatistics(int daysSince)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetIndividualStatisticsAsync(caseworker, daysSince, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetCaseworkerStatisticsAsync(daysSince, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetJobAdApprovalResponseDto> GetJobAdApproval(Guid jobAdId, GetJobAdApprovalRequestDto body)
+        public async Task<GetIndividualStatisticsResponseDto> GetIndividualStatistics(Guid caseworkerId, int daysSince)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetJobAdApprovalAsync(jobAdId, activeOrganisation, requestUserMetadata, body));
-        }
-
-        public async Task<GetJobAdApprovalResponseDto> GetJobAdApproval(Guid jobAdId, Action<GetJobAdApprovalRequestDtoWrapper>? action = null)
-        {
-            GetJobAdApprovalRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForGetJobAdApprovalInJobAdApprovalV2Facade();
-            action?.Invoke(input);
-            GetJobAdApprovalRequestDto body = input.Build();
-
-            return await GetJobAdApproval(jobAdId, body);
-        }
-
-        public class GetJobAdApprovalRequestDtoWrapper
-        {
-             public Guid Caseworker { get; set; }
-             public Boolean BeingEdited { get; set; }
-             public Boolean TakeLock { get; set; }
-
-             public GetJobAdApprovalRequestDto Build()
-             {
-                 return new GetJobAdApprovalRequestDto(BeingEdited, Caseworker, TakeLock);
-             }
+            return await Execute(x => x.GetIndividualStatisticsAsync(caseworkerId, daysSince, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetJobAdDuplicatesResponseDto> GetJobAdDuplicates(Guid jobAdId)
@@ -150,50 +63,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetJobAdDuplicatesAsync(jobAdId, activeOrganisation, requestUserMetadata));
-        }
-
-        public async Task<GetJobAdsWaitingForApprovalCountResponseDto> GetJobAdsWaitingForApprovalCount()
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetJobAdsWaitingForApprovalCountAsync(activeOrganisation, requestUserMetadata));
-        }
-
-        public async Task<GetNextJobAdApprovalResponseDto> GetNextJobAdApproval(GetNextJobAdApprovalRequestDto body)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetNextJobAdApprovalAsync(activeOrganisation, requestUserMetadata, body));
-        }
-
-        public async Task<GetNextJobAdApprovalResponseDto> GetNextJobAdApproval(Action<GetNextJobAdApprovalRequestDtoWrapper>? action = null)
-        {
-            GetNextJobAdApprovalRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForGetNextJobAdApprovalInJobAdApprovalV2Facade();
-            action?.Invoke(input);
-            GetNextJobAdApprovalRequestDto body = input.Build();
-
-            return await GetNextJobAdApproval(body);
-        }
-
-        public class GetNextJobAdApprovalRequestDtoWrapper
-        {
-             public Guid Caseworker { get; set; }
-             public Boolean TakeLock { get; set; }
-
-             public GetNextJobAdApprovalRequestDto Build()
-             {
-                 return new GetNextJobAdApprovalRequestDto(Caseworker, TakeLock);
-             }
-        }
-
-        public async Task<GetPreviousJobAdBodyResponseDto> GetPreviousJobAdBody(Guid jobAdId)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetPreviousJobAdBodyAsync(jobAdId, activeOrganisation, requestUserMetadata));
         }
 
         public async Task ParkJobAd(Guid jobAdId, ParkJobAdRequestDto body)
@@ -216,74 +85,73 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 
         public class ParkJobAdRequestDtoWrapper
         {
-             public JobAdApprovalDto JobAdApproval { get; set; }
-             public Guid Caseworker { get; set; }
+             public CaseworkerDto Caseworker { get; set; }
              public int MinutesToPark { get; set; }
              public string Comment { get; set; }
 
              public ParkJobAdRequestDto Build()
              {
-                 return new ParkJobAdRequestDto(JobAdApproval, Comment, MinutesToPark, Caseworker);
+                 return new ParkJobAdRequestDto(Caseworker, Comment, MinutesToPark);
              }
         }
 
-        public async Task ProcessJobAd(Guid jobAdId, ProcessJobAdRequestDto body)
+        public async Task StartProcessing(Guid jobAdId, StartProcessingRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.ProcessJobAdAsync(jobAdId, activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.StartProcessingAsync(jobAdId, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task ProcessJobAd(Guid jobAdId, Action<ProcessJobAdRequestDtoWrapper>? action = null)
+        public async Task StartProcessing(Guid jobAdId, Action<StartProcessingRequestDtoWrapper>? action = null)
         {
-            ProcessJobAdRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForProcessJobAdInJobAdApprovalV2Facade();
+            StartProcessingRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForStartProcessingInJobAdApprovalV2Facade();
             action?.Invoke(input);
-            ProcessJobAdRequestDto body = input.Build();
+            StartProcessingRequestDto body = input.Build();
 
-            await ProcessJobAd(jobAdId, body);
+            await StartProcessing(jobAdId, body);
         }
 
-        public class ProcessJobAdRequestDtoWrapper
+        public class StartProcessingRequestDtoWrapper
         {
-             public JobAdApprovalDto JobAdApproval { get; set; }
-             public Guid Caseworker { get; set; }
+             public CaseworkerDto Caseworker { get; set; }
+             public Boolean TakeOverProcessing { get; set; }
+
+             public StartProcessingRequestDto Build()
+             {
+                 return new StartProcessingRequestDto(Caseworker, TakeOverProcessing);
+             }
+        }
+
+        public async Task UpdateJobAdApprovalStatus(Guid jobAdId, UpdateJobAdApprovalStatusRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateJobAdApprovalStatusAsync(jobAdId, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateJobAdApprovalStatus(Guid jobAdId, Action<UpdateJobAdApprovalStatusRequestDtoWrapper>? action = null)
+        {
+            UpdateJobAdApprovalStatusRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateJobAdApprovalStatusInJobAdApprovalV2Facade();
+            action?.Invoke(input);
+            UpdateJobAdApprovalStatusRequestDto body = input.Build();
+
+            await UpdateJobAdApprovalStatus(jobAdId, body);
+        }
+
+        public class UpdateJobAdApprovalStatusRequestDtoWrapper
+        {
+             public GodkendelsesstatusTypeCodeList ApprovalStatus { get; set; }
+             public CaseworkerDto Caseworker { get; set; }
              public string Comment { get; set; }
              public string EmailBody { get; set; }
-             public Boolean ImmediateApprove { get; set; }
 
-             public ProcessJobAdRequestDto Build()
+             public UpdateJobAdApprovalStatusRequestDto Build()
              {
-                 return new ProcessJobAdRequestDto(EmailBody, JobAdApproval, Comment, Caseworker, ImmediateApprove);
-             }
-        }
-
-        public async Task ReleaseJobAds(ReleaseJobAdsRequestDto body)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.ReleaseJobAdsAsync(activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task ReleaseJobAds(Action<ReleaseJobAdsRequestDtoWrapper>? action = null)
-        {
-            ReleaseJobAdsRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForReleaseJobAdsInJobAdApprovalV2Facade();
-            action?.Invoke(input);
-            ReleaseJobAdsRequestDto body = input.Build();
-
-            await ReleaseJobAds(body);
-        }
-
-        public class ReleaseJobAdsRequestDtoWrapper
-        {
-             public Guid Caseworker { get; set; }
-
-             public ReleaseJobAdsRequestDto Build()
-             {
-                 return new ReleaseJobAdsRequestDto(Caseworker);
+                 return new UpdateJobAdApprovalStatusRequestDto(Caseworker, EmailBody, ApprovalStatus, Comment);
              }
         }
 

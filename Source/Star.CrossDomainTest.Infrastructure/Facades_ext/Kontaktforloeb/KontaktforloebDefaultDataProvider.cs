@@ -178,5 +178,17 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
         {
             throw new NotImplementedException();
         }
+
+        public IndkaldelseV2Facade.CreateAuthorityParticipantRequestDtoWrapper GetDefaultDataForCreateAuthorityParticipantInIndkaldelseV2Facade() => throw new NotImplementedException();
+
+        public IndkaldelseV2Facade.CreateBookingRequestDtoWrapper GetDefaultDataForCreateBookingInIndkaldelseV2Facade() => throw new NotImplementedException();
+
+        public IndkaldelseV2Facade.GetBookingSearchRequestDtoWrapper GetDefaultDataForGetBookingSearchInIndkaldelseV2Facade() => throw new NotImplementedException();
+
+        public IndkaldelseV2Facade.SaveParticipationChoiceRequestDtoWrapper GetDefaultDataForSaveParticipationChoiceInIndkaldelseV2Facade() => throw new NotImplementedException();
+
+        public IndkaldelseV2Facade.UpdateAuthorityParticipantRequestDtoWrapper GetDefaultDataForUpdateAuthorityParticipantInIndkaldelseV2Facade() => throw new NotImplementedException();
+
+        public IndkaldelseV2Facade.UpdateBookingRequestDtoWrapper GetDefaultDataForUpdateBookingInIndkaldelseV2Facade() => throw new NotImplementedException();
     }
 }

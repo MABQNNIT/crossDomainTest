@@ -3,7 +3,7 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.EksterneData
 {
-    public class EksterneDataSmokeTest
+    public class EksterneDataSmokeTest : TestBase
     {
         [Test]
         [JiraIssue("TODO")]

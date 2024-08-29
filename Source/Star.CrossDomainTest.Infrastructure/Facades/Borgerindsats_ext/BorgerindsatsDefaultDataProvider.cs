@@ -234,11 +234,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
         public PlanV2Facade.CreatePlanRequestDtoWrapper GetDefaultDataForCreatePlanInPlanV2Facade()
         {
             PlanV2Facade.CreatePlanRequestDtoWrapper wrapper = new PlanV2Facade.CreatePlanRequestDtoWrapper();
-            Star.Borgerindsats.ClientApi.V2.Plan.MyndighedDto myndighed = new Star.Borgerindsats.ClientApi.V2.Plan.MyndighedDto("101", OrganisationTypeCodeList.AKasse);
+            Star.Borgerindsats.ClientApi.V2.Plan.MyndighedDto myndighed = new Star.Borgerindsats.ClientApi.V2.Plan.MyndighedDto("10100", OrganisationTypeCodeList.JobCenter);
             Star.Borgerindsats.ClientApi.V2.Plan.SagsbehandlerDto sagsbehandler = new Star.Borgerindsats.ClientApi.V2.Plan.SagsbehandlerDto("mock", "mock@gmail.com", "mock", "mock", "00000000", "11223344");
             Star.Borgerindsats.ClientApi.V2.Plan.AnsvarligMyndighedDto ansvarligMyndighed = new Star.Borgerindsats.ClientApi.V2.Plan.AnsvarligMyndighedDto(myndighed, sagsbehandler);
-            CreateMaalDto maal = new CreateMaalDto(EscoStarCodes.Default.AliasIdentifier, "målbeskrivelse", null, EscoStarCodes.Default.ConceptUriDa, MaalKodeTypeCodeList.Disco, 1);
-            CreatePlanmaalDto planmaal = new CreatePlanmaalDto(ansvarligMyndighed, new List<CreateMaalDto> { maal }, DateTime.Now, "mock");
+            CreateMaalDto maal = new CreateMaalDto(EscoStarCodes.Default.AliasIdentifier, "målbeskrivelse", null, EscoStarCodes.Default.ConceptUriDa, MaalKodeTypeCodeList.EscoStar, 1);
+            CreatePlanmaalDto planmaal = new CreatePlanmaalDto(ansvarligMyndighed, new List<CreateMaalDto> { maal }, DateTime.Now, null);
             wrapper.PlanType = PlanTypeCodeList.Jobplan;
             wrapper.Planmaal = planmaal;
             return wrapper;
@@ -333,6 +333,126 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
                 RehabiliteringsindstillingResultatType = RehabiliteringsindstillingResultatTypeCodeList.Ressourceforloeb,
                 VarighedIMaaneder = 3
             };
+        }
+
+        public AktivitetV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInAktivitetV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public AktivitetV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInAktivitetV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public AsylovergivelseV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInAsylovergivelseV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public AsylovergivelseV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInAsylovergivelseV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public BorgerindsatsStatusV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInBorgerindsatsStatusV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public BorgerindsatsStatusV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInBorgerindsatsStatusV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public Borgerindsats.CodeListsV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInCodeListsV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public Borgerindsats.CodeListsV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInCodeListsV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public IntegrationslovV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInIntegrationslovV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public IntegrationslovV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInIntegrationslovV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public KravTilJobsoegningV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInKravTilJobsoegningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public KravTilJobsoegningV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInKravTilJobsoegningV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public LetasylIntegrationslovV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInLetasylIntegrationslovV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public LetasylIntegrationslovV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInLetasylIntegrationslovV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public MinPlanV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInMinPlanV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public MinPlanV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInMinPlanV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PlanV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInPlanV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PlanV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInPlanV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PlanV2Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInPlanV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PlanV2Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInPlanV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public RehabiliteringsforloebV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInRehabiliteringsforloebV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public RehabiliteringsforloebV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInRehabiliteringsforloebV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public RehabiliteringsindstillingV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInRehabiliteringsindstillingV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public RehabiliteringsindstillingV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInRehabiliteringsindstillingV1Facade()
+        {
+            throw new NotImplementedException();
         }
     }
 }

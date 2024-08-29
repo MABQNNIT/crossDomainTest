@@ -1,6 +1,6 @@
 ﻿namespace Star.CrossDomainTest.Tests;
 
-public abstract class ReusableEnvironmentTestBase
+public abstract class ReusableEnvironmentTestBase : TestBase
 {
     protected IContainerEnvironment? Environment { get; private set; } = null;
 
@@ -17,6 +17,12 @@ public abstract class ReusableEnvironmentTestBase
         {
             await disposable.DisposeAsync();
         }
+    }
+
+    protected override Task CleanupDockerNetworks()
+    {
+        // Do not cleanup networks in reusable environment
+        return Task.CompletedTask;
     }
 
     protected abstract IContainerEnvironmentBuilder GetEnvironmentBuilder();

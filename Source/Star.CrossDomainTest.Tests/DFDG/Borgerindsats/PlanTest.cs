@@ -4,7 +4,7 @@ using ContactGroupTypeCodeList = Star.VisiteringOgStatus.ClientApi.Shared.Contac
 
 namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 {
-    public class PlanTest
+    public class PlanTest : TestBase
     {
         [Test]
         [JiraIssue("TODO")]
@@ -14,14 +14,34 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithKontaktforloeb();
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
+            await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
+            await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
+            var minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
+            Assert.That(1, Is.EqualTo(minplanversioner.ReturnValue.MinPlanVersioner.Count));
+            await executor.InKontaktforloeb().AsStar().Call(x => x.AfholdtSamtale.V1.CreateAfholdtSamtale());
+            minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
+            Assert.That(2, Is.EqualTo(minplanversioner.ReturnValue.MinPlanVersioner.Count));
+        }
+
+        [Test]
+        [JiraIssue("TODO")]
+        [Ignore("Testen fejler på, at der ikke findes stillingsbetegnelser i Taxonomy. Vi skal have fundet en løsning")]
+        //[TestCaseNumber(73327)]
+        public async Task GetPdfWithGetMinPlan()
+        {
+            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithKomposit().WithBorgerkommunikation().WithKontaktforloeb().WithTaxonomy();
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
                 await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
                 var minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
-                Assert.AreEqual(1, minplanversioner.ReturnValue.MinPlanVersioner.Count());
-                await executor.InKontaktforloeb().AsStar().Call(x => x.AfholdtSamtale.V1.CreateAfholdtSamtale());
-                minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
-                Assert.AreEqual(2, minplanversioner.ReturnValue.MinPlanVersioner.Count());
+                Assert.That(minplanversioner.ReturnValue.MinPlanVersioner.Count(), Is.EqualTo(1));
+
+                Guid planId = minplanversioner.ReturnValue.MinPlanVersioner.Single().VersionId;
+                var pdf = await executor.InKomposit().AsStar().Call(x => x.MinPlan.V1.GetMinPlan(planId, true));
+                Assert.That(pdf.ReturnValue.MinPlanPdf.Base64Binary, Is.Not.Null, "Base64Binary is null");
+                Assert.That(pdf.ReturnValue.MinPlanPdf.Base64Binary.Length > 10, Is.True, "Base64Binary is too short");
             }
         }
 
@@ -39,19 +59,20 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
                 await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
                 await executor.InBorgerindsats().AsStar().Call(x => x.Aktivitet.V1.CreateAktivitet());
                 var visitation = await executor.InVisiteringOgStatus().AsStar().Call(x => x.VisiteringOgStatusStatus.V1.GetPersonVisiteringOgStatusStatus());
-                Assert.AreEqual(ContactGroupTypeCodeList.Fleksjobvisiteret, visitation.ReturnValue.Kontaktgrupper.First().KontaktgruppeType);
+                Assert.That(ContactGroupTypeCodeList.Fleksjobvisiteret, Is.EqualTo(visitation.ReturnValue.Kontaktgrupper.First().KontaktgruppeType));
 
                 //Kør batchjobbet: DFDG-TASS-HandleFromKG7ToKG10
                 //IBatchJobResult handle = await executor.InBorgerindsats().RunBatchJob(x => x.DFDG-TASS-HandleFromKG7ToKG10);
 
                 visitation = await executor.InVisiteringOgStatus().AsStar().Call(x => x.VisiteringOgStatusStatus.V1.GetPersonVisiteringOgStatusStatus());
-                Assert.AreEqual(ContactGroupTypeCodeList.Fleksjobansat, visitation.ReturnValue.Kontaktgrupper.First().KontaktgruppeType);
+                Assert.That(ContactGroupTypeCodeList.Fleksjobansat, Is.EqualTo(visitation.ReturnValue.Kontaktgrupper.First().KontaktgruppeType));
             }
         }
 
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
+                .WithMockServerDfdg("Simple1")
                 .WithBorgerindsats();
         }
     }

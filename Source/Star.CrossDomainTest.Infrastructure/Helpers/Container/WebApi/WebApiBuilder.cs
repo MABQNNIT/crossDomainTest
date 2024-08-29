@@ -1,11 +1,12 @@
 ﻿using DotNet.Testcontainers.Images;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
+using Star.Foundation.Framework.Configuration;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 
 public class WebApiBuilderBase : ContainerBuilder<WebApiBuilderBase, WebApiContainer, WebApiConfiguration>
 {
-    protected WebApiBuilderBase()
-        : this(new WebApiConfiguration())
+    protected WebApiBuilderBase() : this(new WebApiConfiguration())
     {
         DockerResourceConfiguration = Init().DockerResourceConfiguration;
     }
@@ -21,7 +22,7 @@ public class WebApiBuilderBase : ContainerBuilder<WebApiBuilderBase, WebApiConta
     public override WebApiContainer Build()
     {
         Validate();
-        return new WebApiContainer(DockerResourceConfiguration, TestcontainersSettings.Logger);
+        return new WebApiContainer(DockerResourceConfiguration);
     }
 
     protected override WebApiBuilderBase Init()
@@ -33,6 +34,8 @@ public class WebApiBuilderBase : ContainerBuilder<WebApiBuilderBase, WebApiConta
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Path", Constants.LocalPfxPath)
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", Constants.LocalPfxPassword)
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
+            .WithDefaultFeatureFlags()
+            .WithLogger(StarLogger.Instance)
             .WithExposedPort(443)
             .WithImagePullPolicy(imagePullPolicy: PullPolicy.Always)
             .WithWaitStrategy(Wait.ForUnixContainer().AddCustomWaitStrategy(new MicrosoftHostingLifeTimeWaitStrategy()));

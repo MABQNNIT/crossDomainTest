@@ -1,0 +1,76 @@
+﻿#nullable enable
+#pragma warning disable CS8618 //Non-nullable property
+using Microsoft.Extensions.DependencyInjection;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+using Star.Foundation.Framework.Security;
+using Star.Komposit.ClientApi.Shared;
+using Star.Komposit.ClientApi.V1.IllnessRegistration;
+using System;
+using System.Collections.Generic;
+using System.Net.Http;
+using System.Threading.Tasks;
+using System.CodeDom.Compiler;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
+{
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
+    public partial class IllnessRegistrationV1Facade : ServiceFacadeBase<IllnessRegistrationClient>
+    {
+        private readonly IKompositDefaultDataProvider _defaultDataProvider;
+        private readonly IKompositEndpointProvider _endpointProvider;
+
+        public IllnessRegistrationV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        {
+            _defaultDataProvider = serviceProvider.GetRequiredService<IKompositDefaultDataProvider>();
+            _endpointProvider = serviceProvider.GetRequiredService<IKompositEndpointProvider>();
+        }
+
+        public async Task CreateRecovery(Guid fravaerIdentifier, CreateRecoveryRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.CreateRecoveryAsync(civilRegistrationIdentifier, fravaerIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task CreateRecovery(Guid fravaerIdentifier, Action<CreateRecoveryRequestDtoWrapper>? action = null)
+        {
+            CreateRecoveryRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateRecoveryInIllnessRegistrationV1Facade();
+            action?.Invoke(input);
+            CreateRecoveryRequestDto body = input.Build();
+
+            await CreateRecovery(fravaerIdentifier, body);
+        }
+
+        public class CreateRecoveryRequestDtoWrapper
+        {
+             public IllnessRegistrationBaseDto IllnessRegistration { get; set; }
+             public EnrollmentDto Enrollment { get; set; }
+             public ContactGroupDto ContactGroup { get; set; }
+
+             public CreateRecoveryRequestDto Build()
+             {
+                 return new CreateRecoveryRequestDto(ContactGroup, IllnessRegistration, Enrollment);
+             }
+        }
+
+        protected override IllnessRegistrationClient GetServiceClient(HttpClient httpClient) => new IllnessRegistrationClient(httpClient);
+
+        protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
+
+        private static ActiveOrganisationDto CreateActiveOrganisation(ISecurityContext securityContext)
+        {
+            return new ActiveOrganisationDto(securityContext.ImpersonatedAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.ImpersonatedAuthority.OrganisationType);
+        }
+
+        private static RequestUserMetadataDto CreateRequestUserMetadata(ISecurityContext securityContext)
+        {
+            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.CallingAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.CallingAuthority.OrganisationType);
+            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Caller.CallerType, securityContext.Caller.Email, securityContext.Caller.Identifier, securityContext.Caller.FullName);
+            return new RequestUserMetadataDto(DateTime.Now, requestOrganisationStructure, requestUserStructure);
+        }
+    }
+}
+#pragma warning restore CS8618 //Non-nullable property

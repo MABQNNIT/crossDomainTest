@@ -18,7 +18,6 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         Context = new ContainerEnvironmentBuilderContext();
 
         StarLogger.Instance.MinLogLevel = LogLevel.Warning;
-        TestcontainersSettings.Logger = StarLogger.Instance;
 
         //Init container populere SSL store før andre containers bliver givet det.
         AddInitContainer();
@@ -34,7 +33,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         Context.Customizations = customizations;
     }
 
-        public async ValueTask DisposeAsync()
+    public async ValueTask DisposeAsync()
     {
         if (_disposed)
         {

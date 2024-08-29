@@ -2,8 +2,7 @@
 
 public sealed class MsSqlContainer : DockerContainer
 {
-    public MsSqlContainer(MsSqlConfiguration configuration, ILogger logger)
-        : base(configuration, logger)
+    public MsSqlContainer(MsSqlConfiguration configuration) : base(configuration)
     {
     }
 

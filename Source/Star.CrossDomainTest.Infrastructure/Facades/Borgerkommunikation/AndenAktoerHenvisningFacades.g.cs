@@ -11,8 +11,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         public AndenAktoerHenvisningFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             V1 = new AndenAktoerHenvisningV1Facade(testPerson, securityContext, serviceProvider);
+            V2 = new AndenAktoerHenvisningV2Facade(testPerson, securityContext, serviceProvider);
         }
 
         public AndenAktoerHenvisningV1Facade V1 { get; }
+        public AndenAktoerHenvisningV2Facade V2 { get; }
     }
 }

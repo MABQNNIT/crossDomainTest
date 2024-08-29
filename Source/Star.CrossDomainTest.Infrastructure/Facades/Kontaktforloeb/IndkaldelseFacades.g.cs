@@ -11,8 +11,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
         public IndkaldelseFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             V1 = new IndkaldelseV1Facade(testPerson, securityContext, serviceProvider);
+            V2 = new IndkaldelseV2Facade(testPerson, securityContext, serviceProvider);
         }
 
         public IndkaldelseV1Facade V1 { get; }
+        public IndkaldelseV2Facade V2 { get; }
     }
 }

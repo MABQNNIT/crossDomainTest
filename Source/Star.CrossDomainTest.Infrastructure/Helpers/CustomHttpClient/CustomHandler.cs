@@ -5,7 +5,7 @@ using System.Net.Http;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.CustomHttpClient;
 
-internal class CustomHandler : DelegatingHandler
+internal class CustomHandler : DelegatingHandler, ICustomHandler
 {
     public CustomHandler(HttpMessageHandler inner) : base(inner)
     {
@@ -13,8 +13,7 @@ internal class CustomHandler : DelegatingHandler
 
     public Guid? CorrelationId { get; private set; }
 
-    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,
-        CancellationToken cancellationToken)
+    protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
         var response = await base.SendAsync(request, cancellationToken);
 

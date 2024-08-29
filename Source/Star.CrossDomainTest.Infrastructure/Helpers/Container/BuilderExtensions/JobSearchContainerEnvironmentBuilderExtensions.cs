@@ -62,6 +62,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress",
                     builder.Context.ContainerEnvironment.AnkiroSearch?.Endpoint.GetEndpoint(builder.Context.ContainerEnvironment.AnkiroSearch
                         .ToDockerHttpEndpoint()))
+                .WithEnvironment("Cache__Expiration", "00:00:00")
                 .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
                 .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
                 .Build();
@@ -111,7 +112,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                     $"starplatform.azurecr.io/jobsearch-{x.GetValueForDockerImage()}-eventreceiver:{builder.Context.ContainerEnvironment.JobSearch.ImageVersion}",
                     //ImageName: $"jobsearch-{x.GetValueForDockerImage()}-eventreceiver:latest",
                     "jobsearch",
-                    "ConnectionStrings__JobSearchUserConnectionString", //BUG: when jobsearch image is updated to 2024-2, this should be updated as well --> ConnectionStrings__UserConnectionString
+                    "ConnectionStrings__UserConnectionString",
                     builder.Context.ContainerEnvironment.JobSearch.Database,
                     map[x]
                 ));
@@ -136,12 +137,13 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                     .WithEnvironment("ConnectionStrings__UserConnectionString",
                         builder.Context.ContainerEnvironment.JobSearch.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
                     .WithEnvironment("CorrelationId", correlationId.ToString())
-                    .WithEntrypoint("dotnet", "Star.JobSearch.Cv.BatchJobRunner.dll", "--name=" + batchJobName)
+                    .WithEntrypoint("dotnet", "Star.JobSearch.BatchJobRunner.dll", "--name=" + batchJobName)
                     .WithEnvironment("BatchLogServiceGateway__CertificateFileName", "/https/clientcert.pfx")
                     .WithEnvironment("BatchLogServiceGateway__CertificatePassword", Constants.StarClientCert.Password)
                     .WithResourceMapping(cert.RawData, "/https/clientcert.pfx")
                     .WithEnvironment("BatchLogServiceGateway__EndpointAddress",
                         builder.Context.ContainerEnvironment.Dfdg?.ToDockerHttpsEndpoint() + "/BatchLogWCFtService/2/BatchLogService.svc")
+                    .WithDefaultFeatureFlags()
                     .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
                     .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
                     .Build();

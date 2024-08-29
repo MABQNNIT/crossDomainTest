@@ -60,8 +60,11 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             };
 
             var databaseFiles =
-                new DatabaseFiles($"starplatform.azurecr.io/taxonomy-db-thin:latest-stable", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);  //BUG: This image does not follow the pattern of the other images, so it is hardcoded here
-                                                                                                                                                                //new DatabaseFiles($"starplatform.azurecr.io/taxonomy-db-thin:{Variables._containerEnvironment.Taxonomy.ImageVersion}", databaseName, "Taxonomy.mdf", "Taxonomy_log.ldf", credentialSet);
+                new DatabaseFiles(
+                    $"starplatform.azurecr.io/taxonomy-db:{builder.Context.ContainerEnvironment.Taxonomy.ImageVersion}",
+                    databaseName,
+                    "Taxonomy.mdf",
+                    "Taxonomy_log.ldf", credentialSet);
             builder.Context.DataFilesList.Add(databaseFiles);
         }
 

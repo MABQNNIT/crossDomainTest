@@ -25,44 +25,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task CreateActiveBatchJob(CreateActiveBatchJobRequestDto body)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.CreateActiveBatchJobAsync(activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task CreateActiveBatchJob(Action<CreateActiveBatchJobRequestDtoWrapper>? action = null)
-        {
-            CreateActiveBatchJobRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateActiveBatchJobInJobAdBatchV2Facade();
-            action?.Invoke(input);
-            CreateActiveBatchJobRequestDto body = input.Build();
-
-            await CreateActiveBatchJob(body);
-        }
-
-        public class CreateActiveBatchJobRequestDtoWrapper
-        {
-             public string Name { get; set; }
-             public int? StaleThresholdSeconds { get; set; }
-
-             public CreateActiveBatchJobRequestDto Build()
-             {
-                 return new CreateActiveBatchJobRequestDto(Name, StaleThresholdSeconds);
-             }
-        }
-
-        public async Task DeleteActiveBatchJob(string name)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.DeleteActiveBatchJobAsync(name, activeOrganisation, requestUserMetadata, requestId));
-        }
-
         public async Task DeleteIndexEvent(Guid id)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);

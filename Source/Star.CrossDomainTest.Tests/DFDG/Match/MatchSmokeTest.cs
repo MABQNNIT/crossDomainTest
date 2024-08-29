@@ -3,7 +3,7 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.Match
 {
-    public class MatchSmokeTest
+    public class MatchSmokeTest : TestBase
     {
         [Test]
         [JiraIssue("TODO")]

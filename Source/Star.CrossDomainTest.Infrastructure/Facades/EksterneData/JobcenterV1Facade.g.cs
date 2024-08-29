@@ -25,6 +25,41 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
             _endpointProvider = serviceProvider.GetRequiredService<IEksterneDataEndpointProvider>();
         }
 
+        public async Task<int> CreateSubJobcenter(int jobcenterKode, CreateSubJobcenterRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.CreateSubJobcenterAsync(jobcenterKode, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<int> CreateSubJobcenter(int jobcenterKode, Action<CreateSubJobcenterRequestDtoWrapper>? action = null)
+        {
+            CreateSubJobcenterRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateSubJobcenterInJobcenterV1Facade();
+            action?.Invoke(input);
+            CreateSubJobcenterRequestDto body = input.Build();
+
+            return await CreateSubJobcenter(jobcenterKode, body);
+        }
+
+        public class CreateSubJobcenterRequestDtoWrapper
+        {
+             public string JobcenterNavn { get; set; }
+             public string Telefonnummer { get; set; }
+             public string Faxnummer { get; set; }
+             public string Hjemmeside { get; set; }
+             public JobcenterAdresseDto AdresseStruktur { get; set; }
+             public ICollection<JobcenterAabningstiderDto> JobcenterAabningstider { get; set; }
+             public ICollection<JobcenterTelefontiderDto> JobcenterTelefontiderSamling { get; set; }
+             public string JobcenterIntroduktionstekst { get; set; }
+
+             public CreateSubJobcenterRequestDto Build()
+             {
+                 return new CreateSubJobcenterRequestDto(AdresseStruktur, Faxnummer, Hjemmeside, JobcenterIntroduktionstekst, JobcenterNavn, JobcenterTelefontiderSamling, JobcenterAabningstider, Telefonnummer);
+             }
+        }
+
         public async Task<GetJobcenterCodeListResponseDto> GetJobcenterCodeList()
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);

@@ -7,7 +7,7 @@ using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.Ekster
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {
     [TestFixture]
-    public class PublishingEventForMunicipalityChangedTest
+    public class PublishingEventForMunicipalityChangedTest : TestBase
     {
         [Test]
         [JiraIssue("TODO")]
@@ -42,14 +42,14 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             {
                 // Check at alt er sat korrekt op
                 var jobcentertilknytningBefore = await executor.InBorgerkommunikation().AsStar().Call(x => x.Jobcentertilknytning.V1.GetJobcentertilknytning());
-                Assert.AreEqual(10101, jobcentertilknytningBefore.ReturnValue.Jobcentertilknytning.JobcenterKode);
+                Assert.That(10101, Is.EqualTo(jobcentertilknytningBefore.ReturnValue.Jobcentertilknytning.JobcenterKode));
 
                 var henvisningerBefore = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetAndenAktoerHenvisninger());
-                Assert.AreEqual(1, henvisningerBefore.ReturnValue.Henvisninger.Count());
-                Assert.AreEqual(andenAktoerInitialSlutDato, henvisningerBefore.ReturnValue.Henvisninger.ElementAt(0).SlutDato);
+                Assert.That(1, Is.EqualTo(henvisningerBefore.ReturnValue.Henvisninger.Count));
+                Assert.That(andenAktoerInitialSlutDato, Is.EqualTo(henvisningerBefore.ReturnValue.Henvisninger.ElementAt(0).SlutDato));
 
                 var indkaldelserBefore = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V1.GetIndkaldelser());
-                Assert.AreEqual(1, indkaldelserBefore.ReturnValue.Indkaldelser.Count());
+                Assert.That(1, Is.EqualTo(indkaldelserBefore.ReturnValue.Indkaldelser.Count));
 
                 // Act
                 if (newJobcenterHasPulledCitizen)
@@ -59,14 +59,14 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 
                     // Assert
                     var jobcentertilknytningForPulledCitizen = await executor.InBorgerkommunikation().AsStar().Call(x => x.Jobcentertilknytning.V1.GetJobcentertilknytning());
-                    Assert.AreEqual(newJobcenter, jobcentertilknytningForPulledCitizen.ReturnValue.Jobcentertilknytning.JobcenterKode);
+                    Assert.That(newJobcenter, Is.EqualTo(jobcentertilknytningForPulledCitizen.ReturnValue.Jobcentertilknytning.JobcenterKode));
 
                     var henvisningerForPulledCitizen = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetAndenAktoerHenvisninger());
-                    Assert.AreEqual(1, henvisningerForPulledCitizen.ReturnValue.Henvisninger.Count());
-                    Assert.AreEqual(andenAktoerInitialSlutDato, henvisningerForPulledCitizen.ReturnValue.Henvisninger.ElementAt(0).SlutDato);
+                    Assert.That(1, Is.EqualTo(henvisningerForPulledCitizen.ReturnValue.Henvisninger.Count));
+                    Assert.That(andenAktoerInitialSlutDato, Is.EqualTo(henvisningerForPulledCitizen.ReturnValue.Henvisninger.ElementAt(0).SlutDato));
 
                     var indkaldelserForPulledCitizen = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V1.GetIndkaldelser());
-                    Assert.AreEqual(1, indkaldelserForPulledCitizen.ReturnValue.Indkaldelser.Count());
+                    Assert.That(1, Is.EqualTo(indkaldelserForPulledCitizen.ReturnValue.Indkaldelser.Count));
                 }
 
                 // Act
@@ -77,14 +77,14 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 // Afvent at alle events er håndteret også de videresendte events fra Borgerkommunikation
                 // Assert
                 var jobcentertilknytningAfter = await executor.InBorgerkommunikation().AsStar().Call(x => x.Jobcentertilknytning.V1.GetJobcentertilknytning());
-                Assert.AreEqual(newJobcenter, jobcentertilknytningAfter.ReturnValue.Jobcentertilknytning.JobcenterKode);
+                Assert.That(newJobcenter, Is.EqualTo(jobcentertilknytningAfter.ReturnValue.Jobcentertilknytning.JobcenterKode));
 
                 var henvisningerAfter = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetAndenAktoerHenvisninger());
-                Assert.AreEqual(1, henvisningerAfter.ReturnValue.Henvisninger.Count());
-                Assert.AreEqual(DateTime.Today, henvisningerAfter.ReturnValue.Henvisninger.ElementAt(0).SlutDato);
+                Assert.That(1, Is.EqualTo(henvisningerAfter.ReturnValue.Henvisninger.Count));
+                Assert.That(DateTime.Today, Is.EqualTo(henvisningerAfter.ReturnValue.Henvisninger.ElementAt(0).SlutDato));
 
                 var indkaldelserAfter = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V1.GetIndkaldelser());
-                Assert.AreEqual(0, indkaldelserAfter.ReturnValue.Indkaldelser.Count());
+                Assert.That(0, Is.EqualTo(indkaldelserAfter.ReturnValue.Indkaldelser.Count));
             }
         }
 

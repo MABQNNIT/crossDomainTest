@@ -33,12 +33,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
             return await Execute(x => x.GetUddannelsesinstitutionAsync(institutionsnummer, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetAllUddannelsesinstitutionerResponseDto> GetUddannelsesinstitution()
+        public async Task<GetAllUddannelsesinstitutionerResponseDto> GetUddannelsesinstitutioner()
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetUddannelsesinstitutionAsync(activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetUddannelsesinstitutionerAsync(activeOrganisation, requestUserMetadata));
         }
 
         protected override UddannelsesinstitutionClient GetServiceClient(HttpClient httpClient) => new UddannelsesinstitutionClient(httpClient);

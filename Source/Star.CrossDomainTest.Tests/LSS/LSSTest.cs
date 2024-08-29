@@ -9,10 +9,11 @@ namespace Star.CrossDomainTest.Tests.LSS;
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]
 [Category("UiTest")]
-public class LssTest
+public class LssTest : TestBase
 {
     [Test]
     [JiraIssue("TODO")]
+    [Ignore("Kan ikke køre i pipeline endnu")]
     public async Task TestLss()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
@@ -36,8 +37,8 @@ public class LssTest
             string driversLicense = await cvPage.ReadDriversLicenseType();
             string jobCenterCode = await cvPage.ReadJobcenterId();
 
-            Assert.AreEqual(executor.TestPerson.CivilRegistrationIdentifier, cpr);
-            Assert.AreEqual("Entesar Vicento Friis-Scheel", name);
+            Assert.That(executor.TestPerson.CivilRegistrationIdentifier, Is.EqualTo(cpr));
+            Assert.That("Entesar Vicento Friis-Scheel", Is.EqualTo(name));
             address.Should().Contain("Købmagergade 52A");
             driversLicense.Should().Be("Stor knallert (AM)");
             jobCenterCode.Should().Be("10100");
@@ -46,6 +47,7 @@ public class LssTest
 
     [Test]
     [JiraIssue("TODO")]
+    [Ignore("Kan ikke køre i pipeline endnu")]
     public async Task UpdateJobcentertilknytningViaLss()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

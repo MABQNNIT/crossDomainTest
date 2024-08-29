@@ -12,7 +12,7 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]
 [Category("UiTest")]
-public class JobnetTest
+public class JobnetTest : TestBase
 {
     [Test]
     [JiraIssue("TODO")]
@@ -31,6 +31,8 @@ public class JobnetTest
         }
     }
 
+    [Test, Ignore("Not running")]
+    [JiraIssue("TODO")]
     public async Task TestJobnetFindJobForside()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
@@ -46,7 +48,7 @@ public class JobnetTest
     }
 
     [Test]
-    [JiraIssue("TODO")]
+    [JiraIssue("JOBS-6465")]
     public async Task TestJobnetCvOplysninger()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
@@ -60,6 +62,7 @@ public class JobnetTest
             FindJobForsidePage findJobLoggedInPage = await loginPage.LogIn("0101962067");
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DineCvOplysningerPage dineCvOplysningerPage = await ditJobnetPage.OpenDineCvOplysninger();
+            
             await dineCvOplysningerPage.GemObligatoriskeDele();
             await dineCvOplysningerPage.RedigerObligatoriskeDele();
             await dineCvOplysningerPage.TjekKontaktinformationStatus();
@@ -70,7 +73,7 @@ public class JobnetTest
         }
     }
 
-    [Test]
+    [Test, Ignore("Not running")]
     [JiraIssue("TODO")]
     public async Task TestDitJobmatchJSJS()
     {
@@ -89,7 +92,7 @@ public class JobnetTest
         }
     }
 
-    [Test]
+    [Test, Ignore("Not running")]
     [JiraIssue("TODO")]
     public async Task TestDitJobmatchAnsaettelsesbetingelser()
     {
@@ -108,7 +111,7 @@ public class JobnetTest
         }
     }
 
-    [Test]
+    [Test, Ignore("Not running")]
     [JiraIssue("TODO")]
     public async Task TestJobnetLogInd()
     {

@@ -5,7 +5,7 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.Security;
 
-internal class IamTest
+internal class IamTest : TestBase
 {
     [Test]
     [JiraIssue("TODO")]

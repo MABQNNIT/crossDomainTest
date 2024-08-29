@@ -36,6 +36,7 @@ public static class Extensions
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableMedlemskabstilknytningsService}", val)
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableJwtTokenValidation}", val)
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableKestrel}", "true") //always use kestrel in crossdomain tests
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.UseSerilogForKyndryl}", (!isSit).ToString().ToLower())
             .WithEnvironment("FeatureManagement__ShowMicrosoftPersonallyIdentifiableInformationInLogs", "true");
     }
 
@@ -198,5 +199,15 @@ public static class Extensions
     public static WebApiBuilderBase WithCustomization(this WebApiBuilderBase builder, ContainerEnvironmentName name, IContainerEnvironmentCustomizations customizer)
     {
         return customizer.Apply(name, builder);
+    }
+
+    public static ContainerBuilder<T, T2, T3> WithDefaultFeatureFlags<T, T2, T3>(this ContainerBuilder<T, T2, T3> container)
+        where T : ContainerBuilder<T, T2, T3>
+        where T2 : IContainer
+        where T3 : IContainerConfiguration
+    {
+        return container
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableElasticApm}", "false")
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.UseSerilogForKyndryl}", "false");
     }
 }

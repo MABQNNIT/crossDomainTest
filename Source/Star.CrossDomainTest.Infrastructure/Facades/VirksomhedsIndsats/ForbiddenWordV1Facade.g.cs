@@ -25,31 +25,32 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task CreateForbiddenWord(CreateForbiddenWordRequestDto body)
+        public async Task<CreateForbiddenWordResponseDto> CreateForbiddenWord(CreateForbiddenWordRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.CreateForbiddenWordAsync(activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.CreateForbiddenWordAsync(activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task CreateForbiddenWord(Action<CreateForbiddenWordRequestDtoWrapper>? action = null)
+        public async Task<CreateForbiddenWordResponseDto> CreateForbiddenWord(Action<CreateForbiddenWordRequestDtoWrapper>? action = null)
         {
             CreateForbiddenWordRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateForbiddenWordInForbiddenWordV1Facade();
             action?.Invoke(input);
             CreateForbiddenWordRequestDto body = input.Build();
 
-            await CreateForbiddenWord(body);
+            return await CreateForbiddenWord(body);
         }
 
         public class CreateForbiddenWordRequestDtoWrapper
         {
              public string Word { get; set; }
+             public Guid? Id { get; set; }
 
              public CreateForbiddenWordRequestDto Build()
              {
-                 return new CreateForbiddenWordRequestDto(Word);
+                 return new CreateForbiddenWordRequestDto(Id, Word);
              }
         }
 

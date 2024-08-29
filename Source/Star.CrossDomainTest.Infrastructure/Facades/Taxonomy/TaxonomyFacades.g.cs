@@ -12,9 +12,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy
         {
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
             EscoStar = new EscoStarFacades(testPerson, securityContext, serviceProvider);
+            Qualifications = new QualificationsFacades(testPerson, securityContext, serviceProvider);
         }
 
         public CodeListsFacades CodeLists { get; }
         public EscoStarFacades EscoStar { get; }
+        public QualificationsFacades Qualifications { get; }
     }
 }

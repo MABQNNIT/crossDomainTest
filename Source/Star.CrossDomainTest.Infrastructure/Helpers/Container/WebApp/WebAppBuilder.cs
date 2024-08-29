@@ -1,4 +1,5 @@
 ﻿using DotNet.Testcontainers.Images;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApp;
 
@@ -21,7 +22,7 @@ public sealed class WebAppBuilder : ContainerBuilder<WebAppBuilder, WebAppContai
     public override WebAppContainer Build()
     {
         Validate();
-        return new WebAppContainer(DockerResourceConfiguration, TestcontainersSettings.Logger);
+        return new WebAppContainer(DockerResourceConfiguration);
     }
 
     protected override WebAppBuilder Init()
@@ -34,6 +35,7 @@ public sealed class WebAppBuilder : ContainerBuilder<WebAppBuilder, WebAppContai
             .WithEnvironment("ASPNETCORE_Kestrel__Certificates__Default__Password", Constants.LocalPfxPassword)
             .WithEnvironment("ASPNETCORE_URLS", "http://+:80;https://+:443")
             .WithEnvironment("CertificateSettings__AllowedIssuers__0", "CN=STARDFDG-CA, DC=int, DC=startest, DC=dk")
+            .WithLogger(StarLogger.Instance)
             .WithImagePullPolicy(imagePullPolicy: PullPolicy.Always)
             .WithExposedPort(443)
             //Consider a wait strategy for react application

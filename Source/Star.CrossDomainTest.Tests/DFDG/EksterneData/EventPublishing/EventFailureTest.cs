@@ -6,7 +6,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {
 
     [TestFixture]
-    public class EventFailureTest
+    public class EventFailureTest : TestBase
     {
         [Test]
         [JiraIssue("TODO")]

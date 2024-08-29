@@ -4,15 +4,18 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.CustomHttpClient;
 
 internal class CustomHttpClient : HttpClient
 {
-    private readonly CustomHandler _handler;
+    private readonly ICustomHandler? _handler;
 
-    public CustomHttpClient(CustomHandler handler) : base(handler)
+    public CustomHttpClient(DelegatingHandler handler) : base(handler)
     {
-        _handler = handler;
+        if (handler is ICustomHandler)
+        {
+            _handler = handler as ICustomHandler;
+        }
     }
 
     public Guid? GetCorrelationId()
     {
-        return _handler.CorrelationId;
+        return _handler?.CorrelationId;
     }
 }

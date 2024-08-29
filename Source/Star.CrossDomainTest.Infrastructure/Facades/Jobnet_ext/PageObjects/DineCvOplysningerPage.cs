@@ -60,13 +60,11 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         //tilføj-modal
         _createSaveEducation = Arguments.Page.GetByTestId("btn-gem-uddannelse-tilfoejmodal"); //tjek
         _createCancelEducation = Arguments.Page.GetByTestId("btn-fortryd-uddannelse-tilfoejmodal"); //tjek
-        //_createEducationField = Arguments.Page.GetByTestId("input-uddannelse-tilfoejmodal"); //tjek todo
-        var createEducationField = Arguments.Page.Locator("div[data-testid='input-uddannelse-tilfoejmodal']");
+        //_createEducationField = Arguments.Page.GetByTestId("input-tilfoej-uddannelse-type"); //tjek
+        var createEducationField = Arguments.Page.Locator("div[data-testid='input-tilfoej-uddannelse-type']");
         _createEducationField = createEducationField.Locator("input[type='text']");
-        //_createEducationLevel = Arguments.Page.GetByTestId("input-uddannelsesniveau-tilfoejmodal"); //tjek
-        //var createEducationLevel = Arguments.Page.Locator("select[data-testid='input-uddannelsesniveau-tilfoejmodal']");
-        //_createEducationLevel = createEducationLevel.Locator("input[type='select']");
-        _createEducationLevel = Arguments.Page.Locator("[testid='input-uddannelsesniveau-tilfoejmodal']");
+        //_createEducationLevel = Arguments.Page.GetByTestId("input-tilfoej-uddannelse-level"); //tjek
+        _createEducationLevel = Arguments.Page.Locator("[testid='input-tilfoej-uddannelse-level']"); //tjek
             _createEducationLevel.FocusAsync();
             _createEducationLevel.SelectOptionAsync(new[] { "1" });
         _createSaveAndAddNewEducation = Arguments.Page.GetByTestId("btn-gem-og-tilfoej-ny-uddannelse-tilfoejmodal"); //tjek
@@ -76,10 +74,10 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         _updateSaveEducation = Arguments.Page.GetByTestId("btn-gem-uddannelse-redigermodal"); //tjek
         _updateCancelEducation = Arguments.Page.GetByTestId("btn-fortryd-uddannelse-redigermodal"); //tjek
         _updateDeleteEducation = Arguments.Page.GetByTestId("btn-slet-uddannelse-redigermodal"); //tjek
-        //_updateEducationField = Arguments.Page.GetByTestId("input-uddannelse-tilfoejmodal"); //todo skal rettes til når jobs-7053 er done
-        var updateEducationField = Arguments.Page.Locator("div[data-testid='input-uddannelse-tilfoejmodal']");
+        //_updateEducationField = Arguments.Page.GetByTestId("input-rediger-uddannelse-type"); //tjek
+        var updateEducationField = Arguments.Page.Locator("div[data-testid='input-rediger-uddannelse-type']"); //tjek
         _updateEducationField = updateEducationField.Locator("input[type='text']");
-        _updateEducationLevel = Arguments.Page.GetByTestId("input-uddannelseniveau-redigermodal");
+        _updateEducationLevel = Arguments.Page.GetByTestId("input-uddannelseniveau-redigermodal"); //todo
         var updateEndDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-uddannelse-slutdato-tilfoejmodal']");
         _updateEndDateEducation = updateEndDatePickerParentDiv.Locator("input[type='text']");
 

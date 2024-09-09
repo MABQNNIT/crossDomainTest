@@ -62,7 +62,6 @@ public class JobnetTest : TestBase
             FindJobForsidePage findJobLoggedInPage = await loginPage.LogIn("0101962067");
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DineCvOplysningerPage dineCvOplysningerPage = await ditJobnetPage.OpenDineCvOplysninger();
-            
             await dineCvOplysningerPage.GemObligatoriskeDele();
             await dineCvOplysningerPage.RedigerObligatoriskeDele();
             await dineCvOplysningerPage.TjekKontaktinformationStatus();

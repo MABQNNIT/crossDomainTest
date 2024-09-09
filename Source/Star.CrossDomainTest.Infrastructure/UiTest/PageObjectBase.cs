@@ -40,6 +40,15 @@ public abstract class PageObjectBase<T> where T : PageObjectBase<T>
         }
     }
 
+    protected async Task ClickAndWait(Func<Task> fn, int numberOfClicks = 2, int delayInMs = 500)
+    {
+        for (var i = 0; i < numberOfClicks; i++)
+        {
+            await fn();
+            await Task.Delay(delayInMs);
+        }
+    }
+
     protected abstract string ExpectedTitleFragment { get; }
 
     public virtual async Task Goto()

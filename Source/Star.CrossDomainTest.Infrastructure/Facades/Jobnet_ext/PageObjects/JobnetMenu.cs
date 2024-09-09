@@ -16,4 +16,4 @@ public class JobnetMenu : JobnetPageObjectBase<JobnetMenu>
         //await _findJobMenuItem.ClickAsync();
         //return new FindJobPage(Arguments);
     }
-}
+} 

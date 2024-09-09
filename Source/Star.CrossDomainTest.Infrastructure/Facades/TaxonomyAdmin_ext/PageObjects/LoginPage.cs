@@ -17,12 +17,12 @@ public partial class LoginPage : TaxonomyAdminPageObjectBase<LoginPage>
         await Assertions.Expect(_testIdpButton).ToBeVisibleAsync();
     }
 
-    public async Task<HomePage> Login()
+    public async Task<LogIndsidePage> Login()
     {
         await _testIdpButton.ClickAsync();
         await Arguments.Page.WaitForNavigationAsync(); // wait for navigation to the home page
 
-        return new HomePage(Arguments);
+        return new LogIndsidePage(Arguments);
     }
 
 

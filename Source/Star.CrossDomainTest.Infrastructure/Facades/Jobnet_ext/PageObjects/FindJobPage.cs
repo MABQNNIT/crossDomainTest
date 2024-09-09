@@ -1,8 +1,18 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
+﻿using Microsoft.Playwright;
+using Star.CrossDomainTest.Infrastructure.UiTest;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
 public class FindJobPage : JobnetPageObjectWithMenuBase<FindJobPage>
 {
-    public FindJobPage(UiTestArguments args) : base(args)
+    private readonly ILocator _searchfieldOccupationOrFirm, _searchfieldCityOrArea, _searchButton;
+
+    public FindJobPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
+        _searchfieldOccupationOrFirm = Arguments.Page.GetByTestId("");
+        _searchfieldCityOrArea = Arguments.Page.GetByTestId("");
+        _searchButton = Arguments.Page.GetByTestId("");
     }
 }
+
+   

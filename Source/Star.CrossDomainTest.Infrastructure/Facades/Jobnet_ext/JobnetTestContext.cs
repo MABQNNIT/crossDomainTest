@@ -8,9 +8,9 @@ public class JobnetTestContext : UiTestContextBase
     {
     }
 
-    public async Task<HomePage> GotoHomePage()
+    public async Task<LogIndsidePage> GotoHomePage()
     {
-        HomePage fe = new HomePage(Arguments);
+        LogIndsidePage fe = new LogIndsidePage(Arguments);
         await fe.Goto();
         return fe;
     }

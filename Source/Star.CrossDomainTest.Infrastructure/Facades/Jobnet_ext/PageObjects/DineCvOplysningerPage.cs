@@ -34,7 +34,6 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         _createCancelJobExperience = Arguments.Page.GetByTestId("btn-fortryd-arbejdserfaring-tilfoejmodal");
         var createOccupationFieldJobExperience = Arguments.Page.Locator("div[data-testid='input-tilfoej-stillingsbetegnelse-occupation']");
         _createOccupationFieldJobExperience = createOccupationFieldJobExperience.Locator("input[type='text']");
-
         _createCheckboxJobExperience = Arguments.Page.GetByTestId("input-checkbox-tilfoejmodal");
         _createSaveAndAddNewJobExperience = Arguments.Page.GetByTestId("btn-gem-og-tilfoej-ny-tilfoejmodal");
         var createStartDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-tilfoej-stillingsbetegnelse-startDate']");

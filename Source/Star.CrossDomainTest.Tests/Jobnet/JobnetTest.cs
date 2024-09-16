@@ -59,7 +59,7 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginPage = await context.GotoHomePage();
-            FindJobForsidePage findJobLoggedInPage = await loginPage.LogIn("0101962067");
+            FindJobForsidePage findJobLoggedInPage = await loginPage.LogIn("");
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DineCvOplysningerPage dineCvOplysningerPage = await ditJobnetPage.OpenDineCvOplysninger();
             await dineCvOplysningerPage.GemObligatoriskeDele();

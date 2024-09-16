@@ -14,7 +14,7 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
                                _updateStartOfEmploymentFast, _updateStartOfEmploymentAgreement, _updateFormOfEmploymentPermanent,
                                _updateFormOfEmploymentTimeLimited, _updateTermsOfEmployment, _updateSaveTermsOfEmployment,
                                _updateCancelTermsOfEmployment, _updateSaveOccupationJSJS, _updateCancelOccupationJSJS,
-                               _updateTermsOfEmploymentPensionersAndSeniors;
+                               _updateTermsOfEmploymentPensionersAndSeniors, _updateLatestYearOfWorkExperience;
 
     public DitJobmatchPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
@@ -22,22 +22,23 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         _createOccupationJSJS = Arguments.Page.GetByTestId("btn-tilfoej-jsjs");
         _updateOccupationJSJS = Arguments.Page.GetByTestId("btn-rediger-jsjs"); 
         _deleteOccupationJSJS = Arguments.Page.GetByTestId("btn-slet-jsjs"); 
-        // skal slet funktionaliteten ikke laves som på CV'et? _confirmDeleteYesJSJS = Arguments.Page.GetByTestId("btn-");
+        // slet funktionaliteten skal laves som på CV'et_confirmDeleteYesJSJS = Arguments.Page.GetByTestId("btn-");
         //rediger-modal
-        _updateEducationWithinSubjectYes = Arguments.Page.GetByTestId("link-uddannelse-ja-jsjs-redigermodal");//todo i jobnet
-        _updateEducationWithinSubjectNo = Arguments.Page.GetByTestId("link-uddannelse-nej-jsjs-redigermodal");//todo i jobnet
-        _updateExperienceWithinSubjectYes = Arguments.Page.GetByTestId("link-erfaring-ja-jsjs-redigermodal");//todo i jobnet
-        _updateExperienceWithinSubjectNo = Arguments.Page.GetByTestId("link-erfaring-nej-jsjs-redigermodal");//todo i jobnet
-        _updateSaveOccupationJSJS = Arguments.Page.GetByTestId("btn-gem-jsjs-redigermodal"); 
-        _updateCancelOccupationJSJS = Arguments.Page.GetByTestId("btn-fortryd-jsjs-redigermodal"); 
+        _updateEducationWithinSubjectYes = Arguments.Page.GetByTestId("input-rediger-jsjs-hasEducation-ja");
+        _updateEducationWithinSubjectNo = Arguments.Page.GetByTestId("input-rediger-jsjs-hasEducation-nej");
+        _updateExperienceWithinSubjectYes = Arguments.Page.GetByTestId("input-rediger-jsjs-hasWorkExperience-ja");
+        _updateExperienceWithinSubjectNo = Arguments.Page.GetByTestId("input-rediger-jsjs-hasWorkExperience-nej");
+        _updateLatestYearOfWorkExperience = Arguments.Page.GetByTestId("input-rediger-jsjs-yearLastUsed"); //todo
+        _updateSaveOccupationJSJS = Arguments.Page.GetByTestId("btn-gem-jsjs-redigermodal");
+        _updateCancelOccupationJSJS = Arguments.Page.GetByTestId("btn-fortryd-jsjs-redigermodal");
         //tilføj-model
-        _createOccupationField = Arguments.Page.GetByTestId("input-stillingsbetegnelse-jsjs-tilfoejmodal"); 
-        _createEducationWithinSubjectYes = Arguments.Page.GetByTestId("input-uddannelse-ja-jsjs-tilfoejmodal"); //todo i jobnet
-        _createEducationWithinSubjectNo = Arguments.Page.GetByTestId("input-uddannelse-nej-jsjs-tilfoejmodal");//todo i jobnet
-        _createExperienceWithinSubjectYes = Arguments.Page.GetByTestId("link-erfaring-ja-jsjs-tilfoejmodal");//todo i jobnet
-        _createExperienceWithinSubjectNo = Arguments.Page.GetByTestId("link-erfaring-nej-jsjs-tilfoejmodal");//todo i jobnet
-        _createExperienceTime = Arguments.Page.GetByTestId("input-arbejdserfaring-tid-jsjs-tilfoejmodal");//todo i jobnet
-        _createLatestYearOfWorkExperience = Arguments.Page.GetByTestId("input-senest-arbejdserfaring-tid-jsjs-tilfoejmodal");//todo i jobnet
+        _createOccupationField = Arguments.Page.GetByTestId("input-tilfoej-jsjs-stillingsbetegnelse"); 
+        _createEducationWithinSubjectYes = Arguments.Page.GetByTestId("input-tilfoej-jsjs-hasEducation-ja");
+        _createEducationWithinSubjectNo = Arguments.Page.GetByTestId("input-tilfoej-jsjs-hasEducation-nej");
+        _createExperienceWithinSubjectYes = Arguments.Page.GetByTestId("input-tilfoej-jsjs-hasWorkExperience-ja");
+        _createExperienceWithinSubjectNo = Arguments.Page.GetByTestId("input-tilfoej-jsjs-hasWorkExperience-nej");
+        _createExperienceTime = Arguments.Page.GetByTestId("input-arbejdserfaring-tid-jsjs-tilfoejmodal");//todo 
+        _createLatestYearOfWorkExperience = Arguments.Page.GetByTestId("input-tilfoej-jsjs-yearLastUsed");
         _createSaveOccupationJSJS = Arguments.Page.GetByTestId("btn-gem-jsjs-tilfoejmodal"); 
         _createCancelOccupationJSJS = Arguments.Page.GetByTestId("btn-fortryd-jsjs-tilfoejmodal"); 
 

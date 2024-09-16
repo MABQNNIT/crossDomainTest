@@ -72,8 +72,8 @@ public class JobnetTest : TestBase
         }
     }
 
-    [Test, Ignore("Not running")]
-    [JiraIssue("TODO")]
+    [Test]
+    [JiraIssue("JOBS-6524")]
     public async Task TestDitJobmatchJSJS()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
@@ -84,7 +84,7 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginpage = await context.GotoHomePage();
-            FindJobForsidePage findJobLoggedInPage = await loginpage.LogIn("");
+            FindJobForsidePage findJobLoggedInPage = await loginpage.LogIn("0101962067");
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
             await ditJobmatchPage.JegSoegerJobSom();
@@ -92,7 +92,7 @@ public class JobnetTest : TestBase
     }
 
     [Test, Ignore("Not running")]
-    [JiraIssue("TODO")]
+    [JiraIssue("jobs-6525")]
     public async Task TestDitJobmatchAnsaettelsesbetingelser()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();

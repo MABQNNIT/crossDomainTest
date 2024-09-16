@@ -50,36 +50,36 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         _updateStartDateJobExperience = updateStartDatePickerParentDiv.Locator("input[type='text']");
 
         //Uddannelse-accordionen
-        _educationAccordion = Arguments.Page.GetByTestId("btn-uddannelse-accordion"); 
-        _createEducation = Arguments.Page.GetByTestId("btn-tilfoej-uddannelse"); 
-        _deleteEducation = Arguments.Page.GetByTestId("btn-slet-uddannelse"); 
-        _updateEducation = Arguments.Page.GetByTestId("btn-rediger-uddannelse"); 
-        _filledOutEducation = Arguments.Page.GetByTestId("text-uddannelse-udfyldt"); 
-        _notFilledOutEducation = Arguments.Page.GetByTestId("text-uddannelse-ikke-udfyldt"); 
+        _educationAccordion = Arguments.Page.GetByTestId("btn-uddannelse-accordion");
+        _createEducation = Arguments.Page.GetByTestId("btn-tilfoej-uddannelse");
+        _deleteEducation = Arguments.Page.GetByTestId("btn-slet-uddannelse");
+        _updateEducation = Arguments.Page.GetByTestId("btn-rediger-uddannelse");
+        _filledOutEducation = Arguments.Page.GetByTestId("text-uddannelse-udfyldt");
+        _notFilledOutEducation = Arguments.Page.GetByTestId("text-uddannelse-ikke-udfyldt");
         //tilføj-modal
-        _createSaveEducation = Arguments.Page.GetByTestId("btn-gem-uddannelse-tilfoejmodal"); 
-        _createCancelEducation = Arguments.Page.GetByTestId("btn-fortryd-uddannelse-tilfoejmodal"); 
+        _createSaveEducation = Arguments.Page.GetByTestId("btn-gem-uddannelse-tilfoejmodal");
+        _createCancelEducation = Arguments.Page.GetByTestId("btn-fortryd-uddannelse-tilfoejmodal");
         var createEducationField = Arguments.Page.Locator("div[data-testid='input-tilfoej-uddannelse-type']");
         _createEducationField = createEducationField.Locator("input[type='text']");
-        _createEducationLevel = Arguments.Page.Locator("[testid='input-tilfoej-uddannelse-level']"); 
-            _createEducationLevel.FocusAsync();
-            _createEducationLevel.SelectOptionAsync(new[] { "1" });
-        _createSaveAndAddNewEducation = Arguments.Page.GetByTestId("btn-gem-og-tilfoej-ny-uddannelse-tilfoejmodal"); 
+        _createEducationLevel = Arguments.Page.Locator("[testid='input-tilfoej-uddannelse-level']");
+        _createEducationLevel.FocusAsync();
+        _createEducationLevel.SelectOptionAsync(new[] { "1" });
+        _createSaveAndAddNewEducation = Arguments.Page.GetByTestId("btn-gem-og-tilfoej-ny-uddannelse-tilfoejmodal");
         var createEndDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-tilfoej-uddannelse-enddate']");
         _createEndDateEducation = createEndDatePickerParentDiv.Locator("input[type='text']");
         //rediger-modal
-        _updateSaveEducation = Arguments.Page.GetByTestId("btn-gem-uddannelse-redigermodal"); 
-        _updateCancelEducation = Arguments.Page.GetByTestId("btn-fortryd-uddannelse-redigermodal"); 
-        _updateDeleteEducation = Arguments.Page.GetByTestId("btn-slet-uddannelse-redigermodal"); 
-        var updateEducationField = Arguments.Page.Locator("div[data-testid='input-rediger-uddannelse-type']"); 
+        _updateSaveEducation = Arguments.Page.GetByTestId("btn-gem-uddannelse-redigermodal");
+        _updateCancelEducation = Arguments.Page.GetByTestId("btn-fortryd-uddannelse-redigermodal");
+        _updateDeleteEducation = Arguments.Page.GetByTestId("btn-slet-uddannelse-redigermodal");
+        var updateEducationField = Arguments.Page.Locator("div[data-testid='input-rediger-uddannelse-type']");
         _updateEducationField = updateEducationField.Locator("input[type='text']");
-        _updateEducationLevel = Arguments.Page.GetByTestId("input-rediger-uddannelse-level"); 
+        _updateEducationLevel = Arguments.Page.GetByTestId("input-rediger-uddannelse-level");
         var updateEndDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-rediger-uddannelse-enddate']");
         _updateEndDateEducation = updateEndDatePickerParentDiv.Locator("input[type='text']");
 
         //kontaktinformation-accordionen
-        _contactInfoAccordion = Arguments.Page.GetByTestId("btn-cv-kontaktinformation-accordion"); 
-        _filledOutContactInfoCV = Arguments.Page.GetByTestId("text-kontaktinformation-udfyldt"); 
+        _contactInfoAccordion = Arguments.Page.GetByTestId("btn-cv-kontaktinformation-accordion");
+        _filledOutContactInfoCV = Arguments.Page.GetByTestId("text-kontaktinformation-udfyldt");
         _notFilledOutContactInfoCV = Arguments.Page.GetByTestId("text-kontaktinformation-ikke-udfyldt");
 
         //CV status
@@ -114,7 +114,7 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         await _createSaveEducation.ClickAsync();
     }
 
-    public async Task RedigerObligatoriskeDele(string stillingsbetegnelse = "Kok", string startDato = "03/2023", 
+    public async Task RedigerObligatoriskeDele(string stillingsbetegnelse = "Kok", string startDato = "03/2023",
         string uddannelse = "Jura", string slutdato = "2023")
     {
         await RedigerArbejdserfaring(stillingsbetegnelse, startDato);
@@ -152,7 +152,7 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
     {
         await ClickAndWait(() => _deleteEducation.ClickAsync());
     }
-    
+
     private async Task<string> GetTextByTestId(string testId)
     {
         ILocator locator = _cvStatusOk.Page.GetByTestId(testId);
@@ -163,9 +163,9 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
     {
         return GetTextByTestId("text-cvstatus-klar-til-godkendelse");
         //return GetTextByTestId("text - cvstatus - ej - godkendt");
-        
+
     }
-    public  Task<string> TjekArbejdserfaringStatus()
+    public Task<string> TjekArbejdserfaringStatus()
     {
         return GetTextByTestId("text-arbejdserfaring-udfyldt");
     }

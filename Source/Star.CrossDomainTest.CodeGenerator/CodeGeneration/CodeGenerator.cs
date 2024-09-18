@@ -59,6 +59,8 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
             builder.AppendLine($"    public interface I{catalogName}DefaultDataProvider");
             builder.AppendLine("    {");
 
+            HashSet<string> usedMethodNames = new HashSet<string>();
+
             foreach (var service in services.OrderBy(x => x.Name).ThenBy(x => x.Version))
             {
                 foreach (var operation in service.Operations.OrderBy(x => x.Name))
@@ -68,7 +70,14 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
                     if (bodyArgument != null)
                     {
                         string bodyArgumentTypeName = bodyArgument.Type.Format() + "Wrapper";
-                        builder.AppendLine($"        {service.Name}V{service.Version}Facade.{bodyArgumentTypeName} GetDefaultDataFor{operation.Name}In{service.Name}V{service.Version}Facade();");
+                        string methodName = $"GetDefaultDataFor{operation.Name}In{service.Name}V{service.Version}Facade";
+
+                        if (!usedMethodNames.Contains(methodName))
+                        {
+                            builder.AppendLine($"        {service.Name}V{service.Version}Facade.{bodyArgumentTypeName} {methodName}();");
+                        }
+
+                        usedMethodNames.Add(methodName);
                     }
                 }
             }

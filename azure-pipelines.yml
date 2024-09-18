@@ -38,4 +38,5 @@ stages:
           DotnetSDKContainerVersion: "8.0"
           ContainerRegistry: starplatform ACR
           TimeoutInMinutes: 120
-          UITestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
+          # Insert when Playwright tests are ready
+          #UITestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj

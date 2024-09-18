@@ -5,8 +5,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
 {
     //Github and azure devops have slightly different patterns for version naming. Will be equalized over time when github repos move to AzureDevops.
-    internal const string ImageVersionGithub = "latest-stable-2024-3";
-    private const string ImageVersionAzureDevops = "2024.3-latest-stable";
+    internal const string ImageVersionGithub = "latest-stable-2024-4";
+    private const string ImageVersionAzureDevops = "2024.4-latest-stable";
 
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; internal set; }
     public IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; } = new List<DockerMockedServer<WebHookMockServerEndpoint>>();

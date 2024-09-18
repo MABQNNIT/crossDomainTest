@@ -167,7 +167,14 @@
             throw new NotImplementedException();
         }
 
-        public IllnessRecoveryInformationV1Facade.CreateIllnessRecoveryInformationRequestDtoWrapper GetDefaultDataForCreateIllnessInIllnessRecoveryInformationV1Facade()
-            => throw new NotImplementedException();
+        IllnessRecoveryInformationV1Facade.IllnessRecoveryInformationCreateIllnessRequestDtoWrapper IVisiteringOgStatusDefaultDataProvider.GetDefaultDataForCreateIllnessInIllnessRecoveryInformationV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public IllnessRecoveryInformationV1Facade.IllnessRecoveryInformationRequestDtoWrapper GetDefaultDataForCreateRecoveryInIllnessRecoveryInformationV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

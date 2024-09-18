@@ -123,6 +123,44 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
             return await Execute(x => x.GetCvRestrictedAccessToAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task<GetEuresCountrySelectionsReponseDto> GetEuresCountrySelection()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetEuresCountrySelectionAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task UpdateEuresCountrySelection(UpdateEuresSelectionsRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateEuresCountrySelectionAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateEuresCountrySelection(Action<UpdateEuresSelectionsRequestDtoWrapper>? action = null)
+        {
+            UpdateEuresSelectionsRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateEuresCountrySelectionInCvPresentationV1Facade();
+            action?.Invoke(input);
+            UpdateEuresSelectionsRequestDto body = input.Build();
+
+            await UpdateEuresCountrySelection(body);
+        }
+
+        public class UpdateEuresSelectionsRequestDtoWrapper
+        {
+             public ICollection<UpdateEuresSelectionDto> EuresCountrySelections { get; set; }
+
+             public UpdateEuresSelectionsRequestDto Build()
+             {
+                 return new UpdateEuresSelectionsRequestDto(EuresCountrySelections);
+             }
+        }
+
         protected override CvPresentationClient GetServiceClient(HttpClient httpClient) => new CvPresentationClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();

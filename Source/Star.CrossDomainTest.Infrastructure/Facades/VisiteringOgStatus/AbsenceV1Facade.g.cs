@@ -56,7 +56,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
              public CreateAbsenceRequestDto Build()
              {
-                 return new CreateAbsenceRequestDto(NotificationDate, AbsenceCauseTypeidentifier, AbsenceComment, AbsenceTypeidentifier, AbsenceIdentifier, EndDate, StartDate);
+                 return new CreateAbsenceRequestDto(NotificationDate, AbsenceIdentifier, AbsenceCauseTypeidentifier, AbsenceComment, AbsenceTypeidentifier, EndDate, StartDate);
              }
         }
 

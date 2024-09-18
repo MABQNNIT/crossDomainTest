@@ -193,13 +193,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
             return await Execute(x => x.GetEntriesAsync(civilRegistrationIdentifier, fraDato, tilDato, jobsoegningsstatuser, andenlogning, joblogStatus, soege, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetJobSearchEntryResponseDto> GetJoblog(Guid joblogIdentifier)
+        public async Task<GetHistoryJoblogResponseDto> GetEntriesHistory()
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetJoblogAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetEntriesHistoryAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetJoblogDocumentResponseDto> GetJoblogDocument(Guid dokumentIdentifier)
@@ -211,6 +211,24 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
             return await Execute(x => x.GetJoblogDocumentAsync(civilRegistrationIdentifier, dokumentIdentifier, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task<GetJobSearchEntryResponseDto> GetJoblogJobsearch(Guid joblogIdentifier)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetJoblogJobsearchAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetMaximalDistanceInKmResponseDto> GetJoblogMaximumDistanceInKm(DateTime? fraTidspunkt)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetJoblogMaximumDistanceInKmAsync(civilRegistrationIdentifier, fraTidspunkt, activeOrganisation, requestUserMetadata));
+        }
+
         public async Task<GetJoblogOtherEntryResponseDto> GetJoblogOtherEntry(Guid joblogIdentifier)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -218,6 +236,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetJoblogOtherEntryAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetOccupationFromJobSearchResponseDto> GetOccupationsFromJobSearchEntries(DateTime? fromDate)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetOccupationsFromJobSearchEntriesAsync(civilRegistrationIdentifier, fromDate, activeOrganisation, requestUserMetadata));
         }
 
         public async Task SetJobSearchEntryStatus(Guid joblogIdentifier, SetJobSearchEntryStatusRequestDto body)

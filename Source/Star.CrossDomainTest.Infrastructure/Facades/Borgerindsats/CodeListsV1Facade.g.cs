@@ -25,53 +25,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             _endpointProvider = serviceProvider.GetRequiredService<IBorgerindsatsEndpointProvider>();
         }
 
-        public async Task<Guid> CreateText(CreateDynamicTextDto body)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            return await Execute(x => x.CreateTextAsync(activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task<Guid> CreateText(Action<CreateDynamicTextDtoWrapper>? action = null)
-        {
-            CreateDynamicTextDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateTextInCodeListsV1Facade();
-            action?.Invoke(input);
-            CreateDynamicTextDto body = input.Build();
-
-            return await CreateText(body);
-        }
-
-        public class CreateDynamicTextDtoWrapper
-        {
-             public string Text { get; set; }
-             public string DisplayText { get; set; }
-             public Guid? GroupExternalIdentifier { get; set; }
-
-             public CreateDynamicTextDto Build()
-             {
-                 return new CreateDynamicTextDto(DisplayText, GroupExternalIdentifier, Text);
-             }
-        }
-
-        public async Task<ActionResult> DeleteText(Guid externalIdentifier)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            return await Execute(x => x.DeleteTextAsync(externalIdentifier, activeOrganisation, requestUserMetadata, requestId));
-        }
-
-        public async Task<ICollection<GetDynamicTextGroupDto>> GetAllGroups()
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetAllGroupsAsync(activeOrganisation, requestUserMetadata));
-        }
-
         public async Task<CodeListDto> GetCodeList(string name)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -94,53 +47,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetErrorCodeListAsync(activeOrganisation, requestUserMetadata));
-        }
-
-        public async Task<GetDynamicTextDto> GetText(Guid externalIdentifier)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetTextAsync(externalIdentifier, activeOrganisation, requestUserMetadata));
-        }
-
-        public async Task<ICollection<GetDynamicTextDto>> GetTexts(Guid? externalGroupIdentifier)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetTextsAsync(externalGroupIdentifier, activeOrganisation, requestUserMetadata));
-        }
-
-        public async Task<ActionResult> UpdateText(string externalIdentifier, UpdateDynamicTextDto body)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            return await Execute(x => x.UpdateTextAsync(externalIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task<ActionResult> UpdateText(string externalIdentifier, Action<UpdateDynamicTextDtoWrapper>? action = null)
-        {
-            UpdateDynamicTextDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateTextInCodeListsV1Facade();
-            action?.Invoke(input);
-            UpdateDynamicTextDto body = input.Build();
-
-            return await UpdateText(externalIdentifier, body);
-        }
-
-        public class UpdateDynamicTextDtoWrapper
-        {
-             public Guid ExternalIdentifier { get; set; }
-             public string Text { get; set; }
-             public string DisplayText { get; set; }
-             public Guid? GroupExternalIdentifier { get; set; }
-
-             public UpdateDynamicTextDto Build()
-             {
-                 return new UpdateDynamicTextDto(DisplayText, ExternalIdentifier, GroupExternalIdentifier, Text);
-             }
         }
 
         protected override CodeListsClient GetServiceClient(HttpClient httpClient) => new CodeListsClient(httpClient);

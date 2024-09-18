@@ -46,6 +46,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
 
         public class CreateEnrollmentRequestDtoWrapper
         {
+             public Guid? EnrollmentIdentifier { get; set; }
              public ClientCategoryTypeCodeList ClientCategoryTypeIdentifier { get; set; }
              public DateTime EnrollmentDate { get; set; }
              public CurrentUnemploymentStatusTypeCodeList CurrentUnemploymentStatusTypeIdentifier { get; set; }
@@ -54,7 +55,45 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
 
              public CreateEnrollmentRequestDto Build()
              {
-                 return new CreateEnrollmentRequestDto(BusinessEventDate, JobTargets, ClientCategoryTypeIdentifier, CurrentUnemploymentStatusTypeIdentifier, EnrollmentDate);
+                 return new CreateEnrollmentRequestDto(BusinessEventDate, JobTargets, ClientCategoryTypeIdentifier, CurrentUnemploymentStatusTypeIdentifier, EnrollmentIdentifier, EnrollmentDate);
+             }
+        }
+
+        public async Task<CreateEnrollmentResponseDto> EnrollAndBook(EnrollAndBookRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.EnrollAndBookAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<CreateEnrollmentResponseDto> EnrollAndBook(Action<EnrollAndBookRequestDtoWrapper>? action = null)
+        {
+            EnrollAndBookRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForEnrollAndBookInEnrollmentV1Facade();
+            action?.Invoke(input);
+            EnrollAndBookRequestDto body = input.Build();
+
+            return await EnrollAndBook(body);
+        }
+
+        public class EnrollAndBookRequestDtoWrapper
+        {
+             public Guid? EnrollmentIdentifier { get; set; }
+             public ClientCategoryTypeCodeList ClientCategoryTypeIdentifier { get; set; }
+             public DateTime EnrollmentDate { get; set; }
+             public CurrentUnemploymentStatusTypeCodeList CurrentUnemploymentStatusTypeIdentifier { get; set; }
+             public DateTime? BusinessEventDate { get; set; }
+             public ICollection<JobTargetDto> JobTargets { get; set; }
+             public DateTime BookingStartTime { get; set; }
+             public Guid InterviewOptionIdentifier { get; set; }
+             public string CaseWorkerIdentifier { get; set; }
+             public SamtaleformTypeCodeList InterviewFormTypeId { get; set; }
+
+             public EnrollAndBookRequestDto Build()
+             {
+                 return new EnrollAndBookRequestDto(BusinessEventDate, JobTargets, ClientCategoryTypeIdentifier, CurrentUnemploymentStatusTypeIdentifier, BookingStartTime, InterviewOptionIdentifier, CaseWorkerIdentifier, InterviewFormTypeId, EnrollmentIdentifier, EnrollmentDate);
              }
         }
 

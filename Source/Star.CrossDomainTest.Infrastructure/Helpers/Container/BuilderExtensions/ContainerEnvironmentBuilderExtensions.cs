@@ -72,7 +72,7 @@ internal static class ContainerEnvironmentBuilderExtensions
             .WithName(builder.Context.GetName("redis"))
             .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
             .WithNetwork(builder.Context.Network)
-            .WithImage("starplatform.azurecr.io/redis:7.2.2-alpine3.18")
+            .WithImage("starplatform.azurecr.io/redis:7.2.1")
             .WithPortBinding(redisPort, 6379)
             .WithWaitStrategy(Wait.ForUnixContainer())
             .WithResourceMapping(GetRedisStartupbash(), "/start_redis.sh")

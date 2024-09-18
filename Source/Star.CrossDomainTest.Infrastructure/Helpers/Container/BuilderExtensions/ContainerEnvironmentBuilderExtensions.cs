@@ -3,6 +3,7 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Configuration;
 using System.Security.Cryptography.X509Certificates;
+using DotNet.Testcontainers.Images;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
@@ -72,7 +73,7 @@ internal static class ContainerEnvironmentBuilderExtensions
             .WithName(builder.Context.GetName("redis"))
             .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
             .WithNetwork(builder.Context.Network)
-            .WithImage("starplatform.azurecr.io/redis:7.2.2-alpine3.18")
+            .WithImage("starplatform.azurecr.io/redis:7.2.1")
             .WithPortBinding(redisPort, 6379)
             .WithWaitStrategy(Wait.ForUnixContainer())
             .WithResourceMapping(GetRedisStartupbash(), "/start_redis.sh")
@@ -417,6 +418,7 @@ internal static class ContainerEnvironmentBuilderExtensions
             //    builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/duendebff/backchannel")
             .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
             .WithNetwork(builder.Context.Network)
+            .WithImagePullPolicy(PullPolicy.Always)
             .Build();
 
         builder.Context.Containers.Add(container);

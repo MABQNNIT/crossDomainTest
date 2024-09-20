@@ -91,7 +91,7 @@ public class JobnetTest : TestBase
         }
     }
 
-    [Test, Ignore("Not running")]
+    [Test]
     [JiraIssue("jobs-6525")]
     public async Task TestDitJobmatchAnsaettelsesbetingelser()
     {
@@ -103,7 +103,7 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage homePage = await context.GotoHomePage();
-            FindJobForsidePage findJobLoggedInPage = await homePage.LogIn("");
+            FindJobForsidePage findJobLoggedInPage = await homePage.LogIn("0101962067");
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
             await ditJobmatchPage.Ansaettelsesbetingelser();

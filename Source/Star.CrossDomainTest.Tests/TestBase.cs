@@ -21,6 +21,8 @@ namespace Star.CrossDomainTest.Tests
             @"Star\.CrossDomainTest\.Tests\.DFDG\.JobSearch.*",
             @"Star\.CrossDomainTest\.Tests\.Komposit.*",
             "TestJobnetCvOplysninger",
+            "TestDitJobmatchJSJS",
+            "TestDitJobmatchAnsaettelsesbetingelser",
         ];
 
         private string IncludedTestsPattern => _includedTestsCompiledPattern ??= BuildRegex();

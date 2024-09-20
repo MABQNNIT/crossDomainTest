@@ -9,7 +9,7 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
                                /*_confirmDeleteOkJSJS,*/ _updateEducationWithinSubjectYes, _updateEducationWithinSubjectNo,
                                _updateExperienceWithinSubjectYes, _updateExperienceWithinSubjectNo, _createOccupationField,
                                _createEducationWithinSubjectYes, _createEducationWithinSubjectNo, _createExperienceWithinSubjectYes,
-                               _createExperienceWithinSubjectNo, _createExperienceTime, _createLatestYearOfWorkExperience, _createSaveOccupationJSJS,
+                               _createExperienceWithinSubjectNo, _createExperienceYearOfExperienc, _createLatestYearOfWorkExperience, _createSaveOccupationJSJS,
                                _createCancelOccupationJSJS, _updateTermsOfEmploymentOrdinary, _updateWorkingHoursFulltime, _updateWorkingHoursParttime,
                                _updateStartOfEmploymentFast, _updateStartOfEmploymentAgreement, _updateFormOfEmploymentPermanent,
                                _updateFormOfEmploymentTimeLimited, _updateTermsOfEmployment, _updateSaveTermsOfEmployment,
@@ -32,12 +32,13 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         _updateSaveOccupationJSJS = Arguments.Page.GetByTestId("btn-gem-jsjs-redigermodal");
         _updateCancelOccupationJSJS = Arguments.Page.GetByTestId("btn-fortryd-jsjs-redigermodal");
         //tilføj-model
-        _createOccupationField = Arguments.Page.GetByTestId("input-tilfoej-jsjs-stillingsbetegnelse");
+        var createOccupationField = Arguments.Page.Locator("div[data-testid='input-tilfoej-jsjs-stillingsbetegnelse']");
+            _createOccupationField = createOccupationField.Locator("input[type='text']");
         _createEducationWithinSubjectYes = Arguments.Page.GetByTestId("input-tilfoej-jsjs-hasEducation-ja");
         _createEducationWithinSubjectNo = Arguments.Page.GetByTestId("input-tilfoej-jsjs-hasEducation-nej");
         _createExperienceWithinSubjectYes = Arguments.Page.GetByTestId("input-tilfoej-jsjs-hasWorkExperience-ja");
         _createExperienceWithinSubjectNo = Arguments.Page.GetByTestId("input-tilfoej-jsjs-hasWorkExperience-nej");
-        _createExperienceTime = Arguments.Page.GetByTestId("input-arbejdserfaring-tid-jsjs-tilfoejmodal");//todo 
+        _createExperienceYearOfExperienc = Arguments.Page.GetByTestId("input-tilfoej-jsjs-yearsOfExperience");
         _createLatestYearOfWorkExperience = Arguments.Page.GetByTestId("input-tilfoej-jsjs-yearLastUsed");
         _createSaveOccupationJSJS = Arguments.Page.GetByTestId("btn-gem-jsjs-tilfoejmodal");
         _createCancelOccupationJSJS = Arguments.Page.GetByTestId("btn-fortryd-jsjs-tilfoejmodal");
@@ -56,18 +57,19 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         _updateSaveTermsOfEmployment = Arguments.Page.GetByTestId("btn-gem-ansaettelsesbetingelser-redigermodal");
         _updateCancelTermsOfEmployment = Arguments.Page.GetByTestId("btn-fortryd-ansaettelsesbetingelser-redigermodal");
     }
-    public async Task JegSoegerJobSom(string Stillingsbetegnelse = "Maskinmester", string Dato = "03/2023")
+    public async Task JegSoegerJobSom(string Stillingsbetegnelse = "Maskinmester", string DatoLaengdeAr = "2", string Dato = "2023")
     {
-        await TilfoejJSJS(Stillingsbetegnelse, Dato);
+        await TilfoejJSJS(Stillingsbetegnelse, DatoLaengdeAr, Dato);
         await RedigerJSJS();
         await SletJSJS();
     }
-    private async Task TilfoejJSJS(string Stillingsbetegnelse, string Dato)
+    private async Task TilfoejJSJS(string Stillingsbetegnelse, string DatoLaengdeAr, string Dato)
     {
         await _createOccupationJSJS.ClickAsync();
         await _createOccupationField.FillAsync(Stillingsbetegnelse);
         await _createEducationWithinSubjectYes.ClickAsync();
         await _createExperienceWithinSubjectYes.ClickAsync();
+        await _createExperienceYearOfExperienc.FillAsync(DatoLaengdeAr);
         await _createLatestYearOfWorkExperience.FillAsync(Dato);
         await _createSaveOccupationJSJS.ClickAsync();
     }

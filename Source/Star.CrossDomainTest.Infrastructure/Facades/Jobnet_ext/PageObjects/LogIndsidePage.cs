@@ -4,7 +4,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
 public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
 {
-    private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton, _logInButton, _loginSavebutton, _loginRegretButton, _contactJobcenter, _registerAsUnemployed, _supportAndHelp, _cprInputField;
+    private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton, _logInButton, _loginSavebutton, 
+        _loginRegretButton, _contactJobcenter, _registerAsUnemployed, _supportAndHelp, _cprInputField;
     public LogIndsidePage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         _findYourNewJobSearchField = Arguments.Page.GetByTestId("input-soegefelt-logindside");

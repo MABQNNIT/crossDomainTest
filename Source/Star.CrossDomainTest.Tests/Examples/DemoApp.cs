@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Star.Borgerkommunikation.CodeLists;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
@@ -13,6 +14,7 @@ using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.Ekster
 
 namespace Star.CrossDomainTest.Tests.Examples;
 
+[Owner(Team.Faellesteknisk)]
 public class DemoApp : TestBase
 {
     // - This test is purely for technical demonstration of various features.

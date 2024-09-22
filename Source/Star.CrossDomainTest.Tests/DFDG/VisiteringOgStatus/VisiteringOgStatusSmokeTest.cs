@@ -1,17 +1,12 @@
-﻿using FluentAssertions.Common;
+﻿using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
-using Star.EksternKommunikation.ClientApi.V1.Abonnement;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
-using Star.JobSearch.DomainModel.Ankiro;
-using Star.VisiteringOgStatus.BusinessLogic.Features.Commands.IllnessRegistration.CreateIllnessRegistration;
 using Star.VisiteringOgStatus.ClientApi.V1.Absence;
 using Star.VisiteringOgStatus.ClientApi.V1.IllnessRegistration;
-using Star.VisiteringOgStatus.ClientApi.V1.PersonVisitering;
-using Star.VisiteringOgStatus.ClientApi.V2.VisiteringOgStatusStatus;
-using Star.VisiteringOgStatus.DomainModel.Models.Occupation;
 
 namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
 {
+    [Owner(Team.Kontaktforloeb)]
     public class VisiteringOgStatusSmokeTest : TestBase
     {
         [Test]

@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json.Linq;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.EksternKommunikation.ClientApi.Shared;
 using Star.EksternKommunikation.ClientApi.V1.Abonnement;
@@ -17,7 +18,8 @@ using SamtaleTypeCodeList = Star.Kontaktforloeb.ClientApi.Shared.SamtaleTypeCode
 
 namespace Star.CrossDomainTest.Tests.DFDG.EksternKommunikation;
 
-internal class WebserviceBeskederTest : TestBase
+[Owner(Team.Kontaktforloeb)]
+public class WebserviceBeskederTest : TestBase
 {
     [Test]
     [JiraIssue("TODO")]

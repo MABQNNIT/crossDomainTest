@@ -7,8 +7,8 @@ public class ValgAfLogIndPage : JobnetPageObjectWithMenuBase<LogIndsidePage>
     private readonly ILocator _nemLogInButton, _certifikatLogIndButton;
     public ValgAfLogIndPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _nemLogInButton = Arguments.Page.GetByTestId("btn-login-button-nemlogin");
-        _certifikatLogIndButton = Arguments.Page.GetByTestId("");
+        _nemLogInButton = Arguments.Page.GetByTestId("btn-login-nemlogin");
+        _certifikatLogIndButton = Arguments.Page.GetByTestId("btn-login-certifikat");
 
     }
 

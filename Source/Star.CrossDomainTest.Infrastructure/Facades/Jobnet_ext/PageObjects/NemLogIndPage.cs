@@ -18,6 +18,9 @@ public class NemLogIndPage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         return Execute(async arguments =>
         {
             await _testLogin.ClickAsync();
+            await _userIdField.ClickAsync();
+            await _passwordField.ClickAsync();
+            await _logOnButton.ClickAsync();
             return new FindJobPage(Arguments);
         });
     }

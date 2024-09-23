@@ -87,11 +87,14 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         _cvStatusNotApproved = Arguments.Page.GetByTestId("text-cvstatus-ej-godkendt");
     }
 
-    public async Task GemObligatoriskeDele(string stillingsbetegnelse = "Bager", string startDato = "02/2024",
+    public Task GemObligatoriskeDele(string stillingsbetegnelse = "Bager", string startDato = "02/2024",
         string uddannelse = "Pædagog", string slutdato = "2022")
     {
-        await GemArbejdserfaring(stillingsbetegnelse, startDato);
-        await GemUddannelse(uddannelse, slutdato);
+        return Execute(async arguments =>
+        {
+            await GemArbejdserfaring(stillingsbetegnelse, startDato);
+            await GemUddannelse(uddannelse, slutdato);
+        });
     }
     private async Task GemArbejdserfaring(string stillingsbetegnelse, string startDato)
     {
@@ -114,11 +117,14 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         await _createSaveEducation.ClickAsync();
     }
 
-    public async Task RedigerObligatoriskeDele(string stillingsbetegnelse = "Kok", string startDato = "03/2023",
+    public Task RedigerObligatoriskeDele(string stillingsbetegnelse = "Kok", string startDato = "03/2023",
         string uddannelse = "Jura", string slutdato = "2023")
     {
-        await RedigerArbejdserfaring(stillingsbetegnelse, startDato);
-        await RedigerUddannelse(uddannelse, slutdato);
+        return Execute(async arguments =>
+        {
+            await RedigerArbejdserfaring(stillingsbetegnelse, startDato);
+            await RedigerUddannelse(uddannelse, slutdato);
+        });
     }
     private async Task RedigerArbejdserfaring(string stillingsbetegnelse, string startDato)
     {
@@ -138,10 +144,14 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         await _updateSaveEducation.ClickAsync();
     }
 
-    public async Task SletObligatoriskeDele()
+    public Task SletObligatoriskeDele()
     {
-        await SletArbejdserfaring();
-        await SletUddannelse();
+        return Execute(async arguments =>
+        {
+            await SletArbejdserfaring();
+            await SletUddannelse();
+        });
+
     }
     private async Task SletArbejdserfaring()
     {

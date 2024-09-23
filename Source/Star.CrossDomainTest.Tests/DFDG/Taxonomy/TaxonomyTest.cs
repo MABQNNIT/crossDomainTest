@@ -20,7 +20,8 @@ public class TaxonomyTest : TestBase
 {
     [Test]
     [JiraIssue("TODO")]
-    [Ignore("Because of an event hook in Star.Foundation on OnRedirectToIdentityProvider http is redirected to https. Will be fixed in 2024-3")]
+    [Category("UiTest")]
+    [Ignore("Because of an event hook in Star.Foundation on OnRedirectToIdentityProvider http is redirected to https. Needs to be fixed")]
     public async Task CallTaxonomyAdmin()
     {
         /* For the flow to run, the following needs to be updated, e.g. using customization as they can break the other tests:

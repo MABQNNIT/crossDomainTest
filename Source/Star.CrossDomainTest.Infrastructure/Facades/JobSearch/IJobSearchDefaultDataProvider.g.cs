@@ -82,6 +82,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
         CvV3Facade.UpdateVolunteeringExperienceRequestDtoWrapper GetDefaultDataForUpdateVolunteeringExperienceInCvV3Facade();
         CvPresentationV1Facade.CreateCvRestrictedAccessToRequestDtoWrapper GetDefaultDataForCreateCvRestrictedAccessToInCvPresentationV1Facade();
         CvPresentationV1Facade.DeleteCvRestrictedAccessToRequestDtoWrapper GetDefaultDataForDeleteCvRestrictedAccessToInCvPresentationV1Facade();
+        CvPresentationV1Facade.UpdateEuresSelectionsRequestDtoWrapper GetDefaultDataForUpdateEuresCountrySelectionInCvPresentationV1Facade();
         CvSoegeV1Facade.SearchTextInputDtoWrapper GetDefaultDataForFritekstsoegningInCvSoegeV1Facade();
         CvSoegeV1Facade.SearchTextInputDtoWrapper GetDefaultDataForPerformFritekstsoegningInCvSoegeV1Facade();
         CvWorkflowV1Facade.UpdateCvStatusRequestDtoWrapper GetDefaultDataForUpdateCvStatusInCvWorkflowV1Facade();

@@ -21,6 +21,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         CompanyProductionUnitV1Facade.UpdateProductionUnitRequestDtoWrapper GetDefaultDataForUpdateProductionUnitInCompanyProductionUnitV1Facade();
         ContactPersonV1Facade.CreateContactPersonRequestDtoWrapper GetDefaultDataForCreateContactPersonInContactPersonV1Facade();
         ContactPersonV1Facade.UpdateContactPersonRequestDtoWrapper GetDefaultDataForUpdateContactPersonInContactPersonV1Facade();
+        DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade();
+        DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade();
         EmailTemplateV1Facade.CreateEmailTemplateRequestDtoWrapper GetDefaultDataForCreateEmailTemplateInEmailTemplateV1Facade();
         EmailTemplateV1Facade.UpdateEmailTemplateRequestDtoWrapper GetDefaultDataForUpdateEmailTemplateInEmailTemplateV1Facade();
         ForbiddenWordV1Facade.CreateForbiddenWordRequestDtoWrapper GetDefaultDataForCreateForbiddenWordInForbiddenWordV1Facade();

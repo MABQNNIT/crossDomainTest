@@ -39,7 +39,14 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
-                var createAbsenceRequest = new CreateAbsenceRequestDto(notificationDate: DateTime.Now, (Star.VisiteringOgStatus.ClientApi.Shared.AbsenceCauseTypeCodeList?)AbsenceCauseTypeCodeList.Ikke_relevant, "Kommentar på mindst 20 tegn", (Star.VisiteringOgStatus.ClientApi.Shared.AbsenceTypeCodeList)AbsenceTypeCodeList.Sorgorlov, Guid.NewGuid(), DateTime.Now.AddDays(14), DateTime.Now);
+                var createAbsenceRequest = new CreateAbsenceRequestDto(
+                    notificationDate: DateTime.Now,
+                    absenceIdentifier: Guid.NewGuid(),
+                    (Star.VisiteringOgStatus.ClientApi.Shared.AbsenceCauseTypeCodeList?)AbsenceCauseTypeCodeList.Ikke_relevant,
+                    "Kommentar på mindst 20 tegn",
+                    (Star.VisiteringOgStatus.ClientApi.Shared.AbsenceTypeCodeList)AbsenceTypeCodeList.Sorgorlov,
+                    DateTime.Now.AddDays(14),
+                    DateTime.Now);
                 await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Absence.V1.CreateAbsence(createAbsenceRequest));
 
                 UpdateEnrollmentTypeDto updateEnrollment = new UpdateEnrollmentTypeDto(

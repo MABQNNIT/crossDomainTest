@@ -1,10 +1,6 @@
-﻿using Docker.DotNet.Models;
-using DotNet.Testcontainers.Builders;
-using NUnit.Framework.Internal;
+﻿using NUnit.Framework.Internal;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
-using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext.PageObjects;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.Jobnet;
@@ -47,7 +43,7 @@ public class JobnetTest : TestBase
         }
     }
 
-    [Test]
+    [Test, Ignore("Playwright issues")]
     [JiraIssue("JOBS-6465")]
     public async Task TestJobnetCvOplysninger()
     {

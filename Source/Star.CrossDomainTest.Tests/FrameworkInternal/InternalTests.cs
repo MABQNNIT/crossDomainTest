@@ -1,5 +1,6 @@
-﻿using System.Reflection;
+﻿using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
+using System.Reflection;
 
 namespace Star.CrossDomainTest.Tests.FrameworkInternal;
 
@@ -7,6 +8,7 @@ public class InternalTests : TestBase
 {
     [Test]
     [JiraIssue("TODO")]
+    [Owner(Team.Faellesteknisk)]
     public void EnsureDescriptionAttributeOnAllWithMethodsInTestPersonBuilder()
     {
         var methodsMissingADescription = typeof(TestPersonBuilder)

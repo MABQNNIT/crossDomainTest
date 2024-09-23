@@ -1,4 +1,5 @@
 using Microsoft.Data.SqlClient;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
@@ -16,6 +17,7 @@ using System.Text.Json.Serialization;
 namespace Star.CrossDomainTest.Tests.DFDG.Taxonomy;
 
 //TODO: Reorganize the tests to improve readability
+[Owner(Team.Jobsoegning)]
 public class TaxonomyTest : TestBase
 {
     [Test]
@@ -153,7 +155,7 @@ public class TaxonomyTest : TestBase
 
         await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x =>
             x.EscoStar.V2.UpdateOccupation(new Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar.UpdateOccupationRequestDto(updateOccupationDto)));
-        
+
         // 4. Try to create another job application in JobSearch, but expect it to fail
         await executor.InJobSearch().AsCitizen().ExpectErrorCode(
             ErrorCode.ConceptUriDaExpired,
@@ -547,7 +549,7 @@ VALUES
         TestExecutor testExecutor)
     {
         var createOccupationDto = GetV1CreateOccupationDto();
-        var createResponse =  await testExecutor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V1.CreateOccupation(new CreateOccupationRequestDto(createOccupationDto)));
+        var createResponse = await testExecutor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V1.CreateOccupation(new CreateOccupationRequestDto(createOccupationDto)));
         var createAliasDto = new CreateAliasDto(
             alternativeLabelDa: "Helikopterpilot",
             conceptUriDa: createResponse.ReturnValue.ConceptUriDa,

@@ -4,38 +4,42 @@ trigger: none
 pr: none
 
 schedules:
-  - cron: '0 6-17 * * 1-5'
-    displayName: Auto scheduled build
-    branches:
-      include:
-        - 2024-4/master
-    always: true
+- cron: '30 6-17 * * 1-5'
+  displayName: Auto scheduled build
+  branches:
+    include:
+    - 2024-4/master
+  always: true
 variables:
-  - group: SIG
-  - group: lib-service-connections
-  - name: ProjectVersion
-    value: ""
+- group: SIG
+- group: lib-service-connections
+- name: ProjectVersion
+  value: ""
+
 resources:
   repositories:
-    - repository: Templates
-      type: git
-      name: pipelineTemplates
-      ref: refs/heads/2024-3/tek/1491-green-pipeline
+  - repository: Templates
+    type: git
+    name: pipelineTemplates
+    ref: refs/heads/2024-4/tek/2431-exclude-ui
+
 stages:
-  - stage: BuildAndTest
-    displayName: Build, Test and Create Artifact
-    jobs:
-      - template: Jobs/Dotnet/BuildAndTest.yml@Templates
-        parameters:
-          Project: crossDomainTest
-          BuildSolutionPath: Source/Star.CrossDomainTest.sln
-          IntTestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
-          IgnoreIntegrationTestFail: false
-          SnykOrganization: starplatform
-          SnykAllowIssues: false
-          ProjectFilePath: Source/Star.CrossDomainTest.sln
-          SonarProjectKey: starplatform_crossdomaintest
-          SonarProjectName: crossDomainTest
-          DotnetSDKContainerVersion: "8.0"
-          ContainerRegistry: starplatform ACR
-          TimeoutInMinutes: 180
+- stage: BuildAndTest
+  displayName: Build, Test and Create Artifact
+  jobs:
+  - template: Jobs/Dotnet/BuildAndTest.yml@Templates
+    parameters:
+      Project: crossDomainTest
+      BuildSolutionPath: Source/Star.CrossDomainTest.sln
+      IntTestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
+      IgnoreIntegrationTestFail: false
+      SnykOrganization: starplatform
+      SnykAllowIssues: false
+      ProjectFilePath: Source/Star.CrossDomainTest.sln
+      SonarProjectKey: starplatform_crossdomaintest
+      SonarProjectName: crossDomainTest
+      DotnetSDKContainerVersion: "8.0"
+      ContainerRegistry: starplatform ACR
+      TimeoutInMinutes: 120
+      # Insert when Playwright tests are ready
+      #UITestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj

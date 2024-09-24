@@ -1,13 +1,14 @@
 pool: SIT Pipelines
 
 trigger: none
+pr: none
 
 schedules:
   - cron: '0 6-17 * * 1-5'
     displayName: Auto scheduled build
     branches:
       include:
-        - 2024-4/master
+        - 2024-3/master
     always: true
 variables:
   - group: SIG

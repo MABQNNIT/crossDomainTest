@@ -20,27 +20,24 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         _loginRegretButton = Arguments.Page.GetByTestId("btn-fortryd-cpr-login");
     }
 
-    public Task<FindJobPage> FindYourNewJobSearch(string searchString = "elektriker")
+    public Task<FindJobForsidePage> LogIn()
+    {
+        return Execute(async arguments =>
+        {
+            await _logInButton.ClickAsync();
+            //await _cprInputField.FillAsync(cprNumber);
+            //await _loginSavebutton.ClickAsync();
+            return new FindJobForsidePage(Arguments);
+        });
+    }
+
+    public Task<FindJobPage> FindYourNewJob(string searchString = "elektriker")
     {
         return Execute(async arguments =>
         {
             await _findYourNewJobSearchField.FillAsync(searchString);
             await _searchButton.ClickAsync();
             return new FindJobPage(Arguments);
-        });
-    }
-    public Task<FindJobForsidePage> LogIn (string cprNumber)
-    {
-        return Execute(async arguments =>
-        {
-            await _logInButton.ClickAsync();
-            await _cprInputField.FillAsync(cprNumber);
-            await _loginSavebutton.ClickAsync();
-            return new FindJobForsidePage(Arguments);
-
-            //await arguments.Page.GetByName("cprInput").FillAsync(cprNumber);
-            //await arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Gem" }).ClickAsync();
-            //await arguments.Page.GetByTestId("input-cpr").FillAsync(cprNumber);
         });
     }
 

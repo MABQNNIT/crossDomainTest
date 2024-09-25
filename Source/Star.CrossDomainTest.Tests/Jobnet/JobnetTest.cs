@@ -6,6 +6,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
+using System.Composition;
 
 namespace Star.CrossDomainTest.Tests.Jobnet;
 
@@ -27,7 +28,7 @@ public class JobnetTest : TestBase
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginpage = await context.GotoHomePage();
             //await homePage.AcceptCookies();
-            FindJobPage findJobPage = await loginpage.FindYourNewJobSearch();
+            FindJobPage findJobPage = await loginpage.FindYourNewJob();
         }
     }
 
@@ -42,8 +43,8 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            LogIndsidePage homePage = await context.GotoHomePage();
-            FindJobForsidePage findJobLoggedInPage = await homePage.LogIn("");
+            LogIndsidePage loginPage = await context.GotoHomePage();
+            LogIndsidePage findJobLoggedInPage = await loginPage.LogIn();
         }
     }
 
@@ -59,8 +60,9 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginPage = await context.GotoHomePage();
-            FindJobForsidePage findJobLoggedInPage = await loginPage.LogIn("");
-            DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
+            await loginPage.LogIn();
+            FindJobForsidePage findJobForsidePage =  
+            DitJobnetPage ditJobnetPage = await loginPage.OpenDitJobnet();
             DineCvOplysningerPage dineCvOplysningerPage = await ditJobnetPage.OpenDineCvOplysninger();
             await dineCvOplysningerPage.GemObligatoriskeDele();
             await dineCvOplysningerPage.RedigerObligatoriskeDele();
@@ -83,8 +85,8 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            LogIndsidePage loginpage = await context.GotoHomePage();
-            FindJobForsidePage findJobLoggedInPage = await loginpage.LogIn("0101962067");
+            LogIndsidePage loginPage = await context.GotoHomePage();
+            LogIndsidePage findJobLoggedInPage = await loginPage.LogIn();
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
             await ditJobmatchPage.JegSoegerJobSom();
@@ -102,8 +104,8 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            LogIndsidePage homePage = await context.GotoHomePage();
-            FindJobForsidePage findJobLoggedInPage = await homePage.LogIn("0101962067");
+            LogIndsidePage loginPage = await context.GotoHomePage();
+            LogIndsidePage findJobLoggedInPage = await loginPage.LogIn();
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
             await ditJobmatchPage.Ansaettelsesbetingelser();
@@ -121,8 +123,8 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            LogIndsidePage homePage = await context.GotoHomePage();
-            FindJobForsidePage findJobLoggedInPage = await homePage.LogIn("");
+            LogIndsidePage loginPage = await context.GotoHomePage();
+            LogIndsidePage findJobLoggedInPage = await loginPage.LogIn();
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
         }
     }

@@ -2,7 +2,7 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
-public class ValgAfLogIndPage : JobnetPageObjectWithMenuBase<LogIndsidePage>
+public class ValgAfLogIndPage : JobnetPageObjectWithMenuBase<ValgAfLogIndPage>
 {
     private readonly ILocator _nemLogInButton, _certifikatLogIndButton;
     public ValgAfLogIndPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
@@ -12,12 +12,8 @@ public class ValgAfLogIndPage : JobnetPageObjectWithMenuBase<LogIndsidePage>
 
     }
 
-    public Task<FindJobPage> FindYourNewJobSearch()
+    public async Task LogIndMedNemLogin()
     {
-        return Execute(async arguments =>
-        {
-            await _nemLogInButton.ClickAsync();
-            return new FindJobPage(Arguments);
-        });
+        await _nemLogInButton.ClickAsync();
     }
 }

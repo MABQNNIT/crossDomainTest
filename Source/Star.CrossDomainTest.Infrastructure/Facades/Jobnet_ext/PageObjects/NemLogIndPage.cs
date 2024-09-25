@@ -1,27 +1,39 @@
 ﻿using Microsoft.Playwright;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
-public class NemLogIndPage : JobnetPageObjectWithMenuBase<LogIndsidePage>
+public class NemLogIndPage : JobnetPageObjectWithMenuBase<NemLogIndPage>
 {
     private readonly ILocator _testLogin, _userIdField, _passwordField, _logOnButton;
+
+    // Constructor to initialize locators and base class
     public NemLogIndPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _testLogin = Arguments.Page.GetByTestId("btn-test-login");
-        _userIdField = Arguments.Page.GetByTestId("input-bruger-id");
-        _passwordField = Arguments.Page.GetByTestId("input-adgangskode");
-        _logOnButton = Arguments.Page.GetByTestId("btn-log-på");
+        var page = uiTestArguments.Page;
+
+        _testLogin = page.GetByRole(AriaRole.Link, new PageGetByRoleOptions { Name = "Test login" });
+        _userIdField = page.Locator("#MitIDSimulator_InputUsername");
+        _passwordField = page.Locator("#MitIDSimulator_InputPassword");
+        _logOnButton = page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Log on" });
     }
 
-    public Task<FindJobPage> FindYourNewJobSearch()
+    // Method to click on the "Test login" link
+    public async Task OpenTestLogin()
     {
-        return Execute(async arguments =>
-        {
-            await _testLogin.ClickAsync();
-            await _userIdField.ClickAsync();
-            await _passwordField.ClickAsync();
-            await _logOnButton.ClickAsync();
-            return new FindJobPage(Arguments);
-        });
+        await _testLogin.ClickAsync();
+    }
+
+    // Method to fill in credentials
+    public async Task UdfyldloginOplysninger(string username, string password)
+    {
+        await _userIdField.FillAsync(username);
+        await _passwordField.FillAsync(password);
+    }
+
+    // Method to click on the log on button
+    public async Task SubmitLogInd()
+    {
+        await _logOnButton.ClickAsync();
     }
 }

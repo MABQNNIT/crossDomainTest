@@ -7,9 +7,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
 public class HjaelpOgSupportPage : JobnetPageObjectWithMenuBase<DineCvOplysningerPage>
 {
-    private readonly ILocator 
-
-
     public HjaelpOgSupportPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
     } 

@@ -25,10 +25,10 @@ public class NemLogIndPage : JobnetPageObjectWithMenuBase<NemLogIndPage>
     }
 
     // Method to fill in credentials
-    public async Task UdfyldloginOplysninger(string username, string password)
+    public async Task UdfyldloginOplysninger(TestUser user)
     {
-        await _userIdField.FillAsync(username);
-        await _passwordField.FillAsync(password);
+        await _userIdField.FillAsync(user.Username);
+        await _passwordField.FillAsync(user.Password);
     }
 
     // Method to click on the log on button

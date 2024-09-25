@@ -2,6 +2,8 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
+public record TestUser(string Username, string Password);
+
 public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
 {
     private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton, _logInButton, _loginSavebutton,
@@ -20,13 +22,13 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         _loginRegretButton = Arguments.Page.GetByTestId("btn-fortryd-cpr-login");
     }
 
-    public async Task<FindJobForsidePage> LogInAs(string username, string password)
+    public async Task<FindJobForsidePage> LogInAs(TestUser user)
     {
         await _logInButton.ClickAsync();
         ValgAfLogIndPage valgAfLogIndPage = new (Arguments);
         await valgAfLogIndPage.LogIndMedNemLogin();
         NemLogIndPage nemLogIndPage = new (Arguments);
-        await nemLogIndPage.UdfyldloginOplysninger(username, password);
+        await nemLogIndPage.UdfyldloginOplysninger(user);
 
         return new FindJobForsidePage(Arguments);
     }

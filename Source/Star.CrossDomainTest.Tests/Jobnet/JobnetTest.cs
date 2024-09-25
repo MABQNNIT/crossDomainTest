@@ -26,7 +26,7 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            LogIndsidePage loginpage = await context.GotoHomePage();
+            LogIndsidePage loginpage = await context.GotoLoginSide();
             //await homePage.AcceptCookies();
             FindJobPage findJobPage = await loginpage.FindYourNewJob();
         }
@@ -43,8 +43,8 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            LogIndsidePage loginPage = await context.GotoHomePage();
-            LogIndsidePage findJobLoggedInPage = await loginPage.LogIn();
+            LogIndsidePage loginPage = await context.GotoLoginSide();
+            LogIndsidePage findJobLoggedInPage = await loginPage.LogInAs();
         }
     }
 
@@ -59,8 +59,9 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            LogIndsidePage loginPage = await context.GotoHomePage();
-            await loginPage.LogIn();
+            LogIndsidePage loginPage = await context.GotoLoginSide();
+            await loginPage.LogInAs();
+
             FindJobForsidePage findJobForsidePage =  
             DitJobnetPage ditJobnetPage = await loginPage.OpenDitJobnet();
             DineCvOplysningerPage dineCvOplysningerPage = await ditJobnetPage.OpenDineCvOplysninger();
@@ -85,8 +86,8 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            LogIndsidePage loginPage = await context.GotoHomePage();
-            LogIndsidePage findJobLoggedInPage = await loginPage.LogIn();
+            LogIndsidePage loginPage = await context.GotoLoginSide();
+            LogIndsidePage findJobLoggedInPage = await loginPage.LogInAs();
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
             await ditJobmatchPage.JegSoegerJobSom();
@@ -104,8 +105,8 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            LogIndsidePage loginPage = await context.GotoHomePage();
-            LogIndsidePage findJobLoggedInPage = await loginPage.LogIn();
+            LogIndsidePage loginPage = await context.GotoLoginSide();
+            LogIndsidePage findJobLoggedInPage = await loginPage.LogInAs();
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
             await ditJobmatchPage.Ansaettelsesbetingelser();
@@ -123,8 +124,8 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            LogIndsidePage loginPage = await context.GotoHomePage();
-            LogIndsidePage findJobLoggedInPage = await loginPage.LogIn();
+            LogIndsidePage loginPage = await context.GotoLoginSide();
+            LogIndsidePage findJobLoggedInPage = await loginPage.LogInAs();
             DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
         }
     }

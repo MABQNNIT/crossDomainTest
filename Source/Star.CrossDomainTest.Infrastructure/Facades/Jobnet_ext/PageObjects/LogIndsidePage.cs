@@ -4,7 +4,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
 public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
 {
-    private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton, _logInButton, _loginSavebutton, 
+    private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton, _logInButton, _loginSavebutton,
         _loginRegretButton, _contactJobcenter, _registerAsUnemployed, _supportAndHelp, _cprInputField;
     public LogIndsidePage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
@@ -20,15 +20,15 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         _loginRegretButton = Arguments.Page.GetByTestId("btn-fortryd-cpr-login");
     }
 
-    public Task<FindJobForsidePage> LogIn()
+    public async Task<FindJobForsidePage> LogInAs(string username, string password)
     {
-        return Execute(async arguments =>
-        {
-            await _logInButton.ClickAsync();
-            //await _cprInputField.FillAsync(cprNumber);
-            //await _loginSavebutton.ClickAsync();
-            return new FindJobForsidePage(Arguments);
-        });
+        await _logInButton.ClickAsync();
+        ValgAfLogIndPage valgAfLogIndPage = new (Arguments);
+        await valgAfLogIndPage.LogIndMedNemLogin();
+        NemLogIndPage nemLogIndPage = new (Arguments);
+        await nemLogIndPage.UdfyldloginOplysninger(username, password);
+
+        return new FindJobForsidePage(Arguments);
     }
 
     public Task<FindJobPage> FindYourNewJob(string searchString = "elektriker")

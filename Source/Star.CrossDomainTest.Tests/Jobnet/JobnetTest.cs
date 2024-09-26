@@ -11,7 +11,7 @@ public class JobnetTest : TestBase
 {
     [Test]
     [JiraIssue("TODO")]
-    public async Task TestJobnetFindJob() 
+    public async Task TestJobnetFindJob()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
@@ -62,7 +62,8 @@ public class JobnetTest : TestBase
             await dineCvOplysningerPage.TjekKontaktinformationStatus();
             await dineCvOplysningerPage.TjekArbejdserfaringStatus();
             await dineCvOplysningerPage.TjekUddannelseStatus();
-            await dineCvOplysningerPage.TjekCvStatus();
+            string text = await dineCvOplysningerPage.TjekCvStatus();
+            Assert.That(text.Equals("godkendt"));
             await dineCvOplysningerPage.SletObligatoriskeDele();
         }
     }

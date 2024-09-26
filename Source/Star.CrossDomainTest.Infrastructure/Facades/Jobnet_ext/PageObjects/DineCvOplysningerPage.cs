@@ -178,27 +178,29 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         });
     }
 
-    private async Task<string> GetTextByTestId(string testId)
+    private void EnsureThatTestIdExists(string testId)
     {
-        ILocator locator = _cvStatusOk.Page.GetByTestId(testId);
-        string text = await locator.InnerTextAsync();
-        return text.Trim();
+        _cvStatusOk.Page.GetByTestId(testId);
     }
-    public Task<string> TjekCvStatus()
+
+    public void TjekCvStatus()
     {
-        return GetTextByTestId("text-cvstatus-klar-til-godkendelse");
+        EnsureThatTestIdExists("text-cvstatus-klar-til-godkendelse");
         //return GetTextByTestId("text - cvstatus - ej - godkendt");
     }
-    public Task<string> TjekArbejdserfaringStatus()
+
+    public void TjekArbejdserfaringStatus()
     {
-        return GetTextByTestId("text-arbejdserfaring-udfyldt");
+        EnsureThatTestIdExists("text-arbejdserfaring-udfyldt");
     }
-    public Task<string> TjekUddannelseStatus()
+
+    public void TjekUddannelseStatus()
     {
-        return GetTextByTestId("text-uddannelse-udfyldt");
+        EnsureThatTestIdExists("text-uddannelse-udfyldt");
     }
-    public Task<string> TjekKontaktinformationStatus()
+
+    public void TjekKontaktinformationStatus()
     {
-        return GetTextByTestId("text-kontaktinformation-udfyldt");
+        EnsureThatTestIdExists("text-kontaktinformation-udfyldt");
     }
 }

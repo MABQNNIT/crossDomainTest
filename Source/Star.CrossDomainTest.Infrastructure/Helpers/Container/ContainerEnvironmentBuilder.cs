@@ -19,7 +19,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         StarLogger.Instance.MinLogLevel = LogLevel.Warning;
 
-        //Init container populere SSL store fÃ¸r andre containers bliver givet det.
+        //Init container populere SSL store før andre containers bliver givet det.
         AddInitContainer();
 
         var sqlServerContainerName = Context.GetName("sql-server");
@@ -142,7 +142,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     {
         var container = new MsSqlBuilder()
             .WithNetwork(Context.Network)
-            .WithImage("mcr.microsoft.com/mssql/server:2017-CU31-ubuntu-18.04")
+            .WithImage("mcr.microsoft.com/mssql/server:2022-CU12-ubuntu-22.04")
             .WithName(sqlServerContainerName)
             .WithContainerName(sqlServerContainerName)
             .WithExternalPort(port)
@@ -193,7 +193,11 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             {
                 var sourceFileBytes = await container.ReadFileAsync($"/app/{file}");
                 var destinationDataFilePath = $"/var/opt/mssql/data/{file}";
-                await Context.ContainerEnvironment.DatabaseServer.Container.CopyAsync(sourceFileBytes, destinationDataFilePath);
+                await Context.ContainerEnvironment.DatabaseServer.Container.CopyAsync(
+                    sourceFileBytes,
+                    destinationDataFilePath,
+                    // Allow file write access for SQL Server to automatically upgrade from SQL Server 2017 to 2022 format
+                    Unix.FileMode777);
             }
 
             var sql = item.GetCreateDatabaseScript(files[0], files[1]);

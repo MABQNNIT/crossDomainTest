@@ -54,7 +54,7 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobForsidePage findJobForsidePage = await loginPage.LogInAs(TestUsers.John);
+            FindJobForsidePage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
             DitJobnetPage ditJobnetPage = await findJobForsidePage.OpenDitJobnet();
             DineCvOplysningerPage dineCvOplysningerPage = await ditJobnetPage.OpenDineCvOplysninger();
             await dineCvOplysningerPage.GemObligatoriskeDele();
@@ -79,10 +79,10 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            //LogIndsidePage findJobLoggedInPage = await loginPage.LogInAs();
-            //DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
-            //DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
-            //await ditJobmatchPage.JegSoegerJobSom();
+            FindJobForsidePage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
+            DitJobnetPage ditJobnetPage = await findJobForsidePage.OpenDitJobnet();
+            DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
+            await ditJobmatchPage.JegSoegerJobSom();
         }
     }
 
@@ -98,10 +98,10 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            //LogIndsidePage findJobLoggedInPage = await loginPage.LogInAs();
-            //DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
-            //DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
-            //await ditJobmatchPage.Ansaettelsesbetingelser();
+            FindJobForsidePage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
+            DitJobnetPage ditJobnetPage = await findJobForsidePage.OpenDitJobnet();
+            DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
+            await ditJobmatchPage.Ansaettelsesbetingelser();
         }
     }
 
@@ -117,8 +117,7 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            //LogIndsidePage findJobLoggedInPage = await loginPage.LogInAs();
-            //DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
+            FindJobForsidePage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
         }
     }
 }

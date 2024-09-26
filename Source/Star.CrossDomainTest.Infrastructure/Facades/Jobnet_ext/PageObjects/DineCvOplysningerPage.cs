@@ -1,7 +1,4 @@
-﻿using Microsoft.AspNetCore.Components.Forms;
-using Microsoft.Playwright;
-using static System.Net.Mime.MediaTypeNames;
-using System.Net.NetworkInformation;
+﻿using Microsoft.Playwright;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
@@ -38,7 +35,7 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         _createOccupationFieldJobExperience = createOccupationFieldJobExperience.Locator("input[type='text']");
         _createCheckboxJobExperience = Arguments.Page.GetByTestId("input-checkbox-tilfoejmodal");
         _createSaveAndAddNewJobExperience = Arguments.Page.GetByTestId("btn-gem-og-tilfoej-ny-tilfoejmodal");
-        var createStartDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-tilfoej-stillingsbetegnelse-startDate']");
+        var createStartDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-tilfoej-stillingsbetegnelse-dateGroup-startDate']");
         _createStartDateJobExperience = createStartDatePickerParentDiv.Locator("input[type='text']");
         //rediger-modal
         _updateSaveJobExperience = Arguments.Page.GetByTestId("btn-gem-arbejdserfaring-redigermodal");
@@ -96,25 +93,31 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
             await GemUddannelse(uddannelse, slutdato);
         });
     }
-    private async Task GemArbejdserfaring(string stillingsbetegnelse, string startDato)
+    private Task GemArbejdserfaring(string stillingsbetegnelse, string startDato)
     {
-        await _jobExperienceAccordion.ClickAsync();
-        await _createJobExperience.ClickAsync();
-        await _createOccupationFieldJobExperience.FillAsync(stillingsbetegnelse);
-        await _createOccupationFieldJobExperience.PressAsync("Enter");
-        await _createStartDateJobExperience.FillAsync(startDato);
-        await _createSaveJobExperience.ClickAsync();
+        return Execute(async arguments =>
+        {
+            await _jobExperienceAccordion.ClickAsync();
+            await _createJobExperience.ClickAsync();
+            await _createOccupationFieldJobExperience.FillAsync(stillingsbetegnelse);
+            await _createOccupationFieldJobExperience.PressAsync("Enter");
+            await _createStartDateJobExperience.FillAsync(startDato);
+            await _createSaveJobExperience.ClickAsync();
+        });
     }
-    private async Task GemUddannelse(string uddannelse, string slutdato)
+    private Task GemUddannelse(string uddannelse, string slutdato)
     {
-        await _educationAccordion.ClickAsync();
-        await _createEducation.ClickAsync();
-        await _createEducationField.FillAsync(uddannelse);
-        await _createEducationField.PressAsync("Enter");
-        await _createEducationLevel.ClickAsync();
-        await _createEndDateEducation.FillAsync(slutdato);
-        await _createEndDateEducation.PressAsync("Enter");
-        await _createSaveEducation.ClickAsync();
+        return Execute(async arguments =>
+        {
+            await _educationAccordion.ClickAsync();
+            await _createEducation.ClickAsync();
+            await _createEducationField.FillAsync(uddannelse);
+            await _createEducationField.PressAsync("Enter");
+            await _createEducationLevel.ClickAsync();
+            await _createEndDateEducation.FillAsync(slutdato);
+            await _createEndDateEducation.PressAsync("Enter");
+            await _createSaveEducation.ClickAsync();
+        });
     }
 
     public Task RedigerObligatoriskeDele(string stillingsbetegnelse = "Kok", string startDato = "03/2023",
@@ -126,22 +129,28 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
             await RedigerUddannelse(uddannelse, slutdato);
         });
     }
-    private async Task RedigerArbejdserfaring(string stillingsbetegnelse, string startDato)
+    private Task RedigerArbejdserfaring(string stillingsbetegnelse, string startDato)
     {
-        await _updateJobExperience.ClickAsync();
-        await _updateOccupationFieldJobExperience.FillAsync(stillingsbetegnelse);
-        await _updateOccupationFieldJobExperience.PressAsync("Enter");
-        await _updateStartDateJobExperience.FillAsync(startDato);
-        await _updateSaveJobExperience.ClickAsync();
+        return Execute(async arguments =>
+        {
+            await _updateJobExperience.ClickAsync();
+            await _updateOccupationFieldJobExperience.FillAsync(stillingsbetegnelse);
+            await _updateOccupationFieldJobExperience.PressAsync("Enter");
+            await _updateStartDateJobExperience.FillAsync(startDato);
+            await _updateSaveJobExperience.ClickAsync();
+        });
     }
-    private async Task RedigerUddannelse(string uddannelse, string slutdato)
+    private Task RedigerUddannelse(string uddannelse, string slutdato)
     {
-        await _updateEducation.ClickAsync();
-        await _updateEducationField.FillAsync(uddannelse);
-        await _updateEducationField.PressAsync("Enter");
-        await _updateEndDateEducation.FillAsync(slutdato);
-        await _updateEndDateEducation.PressAsync("Enter");
-        await _updateSaveEducation.ClickAsync();
+        return Execute(async arguments =>
+        {
+            await _updateEducation.ClickAsync();
+            await _updateEducationField.FillAsync(uddannelse);
+            await _updateEducationField.PressAsync("Enter");
+            await _updateEndDateEducation.FillAsync(slutdato);
+            await _updateEndDateEducation.PressAsync("Enter");
+            await _updateSaveEducation.ClickAsync();
+        });
     }
 
     public Task SletObligatoriskeDele()
@@ -151,16 +160,22 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
             await SletArbejdserfaring();
             await SletUddannelse();
         });
-
-    }
-    private async Task SletArbejdserfaring()
-    {
-        await ClickAndWait(() => _deleteJobExperience.ClickAsync());
     }
 
-    private async Task SletUddannelse()
+    private Task SletArbejdserfaring()
     {
-        await ClickAndWait(() => _deleteEducation.ClickAsync());
+        return Execute(async arguments =>
+        {
+            await ClickAndWait(() => _deleteJobExperience.ClickAsync());
+        });
+    }
+
+    private Task SletUddannelse()
+    {
+        return Execute(async arguments =>
+        {
+            await ClickAndWait(() => _deleteEducation.ClickAsync());
+        });
     }
 
     private async Task<string> GetTextByTestId(string testId)
@@ -173,7 +188,6 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
     {
         return GetTextByTestId("text-cvstatus-klar-til-godkendelse");
         //return GetTextByTestId("text - cvstatus - ej - godkendt");
-
     }
     public Task<string> TjekArbejdserfaringStatus()
     {

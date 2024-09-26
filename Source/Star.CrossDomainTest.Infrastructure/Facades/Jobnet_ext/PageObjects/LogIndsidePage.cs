@@ -28,7 +28,9 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         ValgAfLogIndPage valgAfLogIndPage = new (Arguments);
         await valgAfLogIndPage.LogIndMedNemLogin();
         NemLogIndPage nemLogIndPage = new (Arguments);
+        await nemLogIndPage.OpenTestLogin();
         await nemLogIndPage.UdfyldloginOplysninger(user);
+        await nemLogIndPage.SubmitLogInd();
 
         return new FindJobForsidePage(Arguments);
     }

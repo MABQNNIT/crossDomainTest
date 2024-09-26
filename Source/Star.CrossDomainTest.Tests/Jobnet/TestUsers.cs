@@ -6,5 +6,5 @@ public static class TestUsers
 {
     public static readonly TestUser 
         Titina = new TestUser("Titina2911", "Test1234"),
-        John = new TestUser("John", "Test1234");
+        Tore = new TestUser("Tore28590", "Test1234");
 }

@@ -57,56 +57,82 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         _updateSaveTermsOfEmployment = Arguments.Page.GetByTestId("btn-gem-ansaettelsesbetingelser-redigermodal");
         _updateCancelTermsOfEmployment = Arguments.Page.GetByTestId("btn-fortryd-ansaettelsesbetingelser-redigermodal");
     }
-    public async Task JegSoegerJobSom(string Stillingsbetegnelse = "Maskinmester", string DatoLaengdeAr = "2", string Dato = "2023")
+
+    public Task JegSoegerJobSom(string Stillingsbetegnelse = "Maskinmester", string DatoLaengdeAr = "2", string Dato = "2023")
     {
-        await TilfoejJSJS(Stillingsbetegnelse, DatoLaengdeAr, Dato);
-        await RedigerJSJS();
-        await SletJSJS();
-    }
-    private async Task TilfoejJSJS(string Stillingsbetegnelse, string DatoLaengdeAr, string Dato)
-    {
-        await _createOccupationJSJS.ClickAsync();
-        await _createOccupationField.FillAsync(Stillingsbetegnelse);
-        await _createEducationWithinSubjectYes.ClickAsync();
-        await _createExperienceWithinSubjectYes.ClickAsync();
-        await _createExperienceYearOfExperienc.FillAsync(DatoLaengdeAr);
-        await _createLatestYearOfWorkExperience.FillAsync(Dato);
-        await _createSaveOccupationJSJS.ClickAsync();
-    }
-    private async Task RedigerJSJS()
-    {
-        await _updateOccupationJSJS.ClickAsync();
-        await _updateEducationWithinSubjectNo.ClickAsync();
-        await _updateExperienceWithinSubjectNo.ClickAsync();
-        await _updateSaveOccupationJSJS.ClickAsync();
+        return Execute(async arguments =>
+        {
+            await TilfoejJSJS(Stillingsbetegnelse, DatoLaengdeAr, Dato);
+            await RedigerJSJS();
+            await SletJSJS();
+        });
     }
 
-    private async Task SletJSJS()
+    private Task TilfoejJSJS(string Stillingsbetegnelse, string DatoLaengdeAr, string Dato)
     {
-        await ClickAndWait(() => _deleteOccupationJSJS.ClickAsync());
+        return Execute(async arguments =>
+        {
+            await _createOccupationJSJS.ClickAsync();
+            await _createOccupationField.FillAsync(Stillingsbetegnelse);
+            await _createEducationWithinSubjectYes.ClickAsync();
+            await _createExperienceWithinSubjectYes.ClickAsync();
+            await _createExperienceYearOfExperienc.FillAsync(DatoLaengdeAr);
+            await _createLatestYearOfWorkExperience.FillAsync(Dato);
+            await _createSaveOccupationJSJS.ClickAsync();
+        });
     }
 
-    public async Task Ansaettelsesbetingelser()
+    private Task RedigerJSJS()
     {
-        await UdfyldAnsaettelsesbetingelser();
-        await RedigerAnsaettelsesbetingelser();
+        return Execute(async arguments =>
+        {
+            await _updateOccupationJSJS.ClickAsync();
+            await _updateEducationWithinSubjectNo.ClickAsync();
+            await _updateExperienceWithinSubjectNo.ClickAsync();
+            await _updateSaveOccupationJSJS.ClickAsync();
+        });
     }
-    private async Task UdfyldAnsaettelsesbetingelser()
+
+    private Task SletJSJS()
     {
-        await _updateTermsOfEmployment.ClickAsync();
-        await _updateWorkingHoursFulltime.ClickAsync();
-        await _updateStartOfEmploymentFast.ClickAsync();
-        await _updateFormOfEmploymentPermanent.ClickAsync();
-        await _updateTermsOfEmploymentOrdinary.ClickAsync();
-        await _updateSaveTermsOfEmployment.ClickAsync();
+        return Execute(async arguments =>
+        {
+            await ClickAndWait(() => _deleteOccupationJSJS.ClickAsync());
+        });
     }
-    private async Task RedigerAnsaettelsesbetingelser()
+
+    public Task Ansaettelsesbetingelser()
     {
-        await _updateTermsOfEmployment.ClickAsync();
-        await _updateWorkingHoursParttime.ClickAsync();
-        await _updateStartOfEmploymentAgreement.ClickAsync();
-        await _updateFormOfEmploymentTimeLimited.ClickAsync();
-        await _updateTermsOfEmploymentPensionersAndSeniors.ClickAsync();
-        await _updateSaveTermsOfEmployment.ClickAsync();
+        return Execute(async arguments =>
+        {
+            await UdfyldAnsaettelsesbetingelser();
+            await RedigerAnsaettelsesbetingelser();
+        });
+    }
+
+    private Task UdfyldAnsaettelsesbetingelser()
+    {
+        return Execute(async arguments =>
+        {
+            await _updateTermsOfEmployment.ClickAsync();
+            await _updateWorkingHoursFulltime.ClickAsync();
+            await _updateStartOfEmploymentFast.ClickAsync();
+            await _updateFormOfEmploymentPermanent.ClickAsync();
+            await _updateTermsOfEmploymentOrdinary.ClickAsync();
+            await _updateSaveTermsOfEmployment.ClickAsync();
+        });
+    }
+
+    private Task RedigerAnsaettelsesbetingelser()
+    {
+        return Execute(async arguments =>
+        {
+            await _updateTermsOfEmployment.ClickAsync();
+            await _updateWorkingHoursParttime.ClickAsync();
+            await _updateStartOfEmploymentAgreement.ClickAsync();
+            await _updateFormOfEmploymentTimeLimited.ClickAsync();
+            await _updateTermsOfEmploymentPensionersAndSeniors.ClickAsync();
+            await _updateSaveTermsOfEmployment.ClickAsync();
+        });
     }
 }

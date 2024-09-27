@@ -6,6 +6,7 @@ public class FindJobForsidePage : JobnetPageObjectWithMenuBase<FindJobForsidePag
 {
     private readonly ILocator _yourJobnetTopmenu, _joblogTopmenu, _savedJobTopmenu, _findJobTopmenu,
         _findYourNewJobSearchFieldFrontpage, _searchButtonFrontpage;
+
     public FindJobForsidePage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         //topmenu-punkter:
@@ -19,6 +20,7 @@ public class FindJobForsidePage : JobnetPageObjectWithMenuBase<FindJobForsidePag
         _searchButtonFrontpage = Arguments.Page.GetByTestId("input-soegknap-forside");
 
     }
+
     public Task<DitJobnetPage> OpenDitJobnet()
     {
         return Execute(async arguments =>
@@ -27,6 +29,7 @@ public class FindJobForsidePage : JobnetPageObjectWithMenuBase<FindJobForsidePag
             return new DitJobnetPage(Arguments);
         });
     }
+
     public Task<DitJobnetPage> OpenJoblog()
     {
         return Execute(async arguments =>
@@ -35,6 +38,7 @@ public class FindJobForsidePage : JobnetPageObjectWithMenuBase<FindJobForsidePag
             return new DitJobnetPage(Arguments);
         });
     }
+
     public Task<DitJobnetPage> OpenGemteJob()
     {
         return Execute(async arguments =>
@@ -43,6 +47,7 @@ public class FindJobForsidePage : JobnetPageObjectWithMenuBase<FindJobForsidePag
             return new DitJobnetPage(Arguments);
         });
     }
+
     public Task<DitJobnetPage> OpenFinJob()
     {
         return Execute(async arguments =>
@@ -51,6 +56,7 @@ public class FindJobForsidePage : JobnetPageObjectWithMenuBase<FindJobForsidePag
             return new DitJobnetPage(Arguments);
         });
     }
+
     public Task AcceptCookies()
     {
         if (!Arguments.IsHeadLess)

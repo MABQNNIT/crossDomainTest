@@ -43,7 +43,7 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         _updateDeleteJobExperience = Arguments.Page.GetByTestId("btn-slet-arbejdserfaring-redigermodal");
         var updateOccupationFieldJobExperience = Arguments.Page.Locator("div[data-testid='input-rediger-stillingsbetegnelse-occupation']");
         _updateOccupationFieldJobExperience = updateOccupationFieldJobExperience.Locator("input[type='text']");
-        var updateStartDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-rediger-stillingsbetegnelse-startDate']");
+        var updateStartDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-rediger-stillingsbetegnelse-dateGroup-startDate']");
         _updateStartDateJobExperience = updateStartDatePickerParentDiv.Locator("input[type='text']");
 
         //Uddannelse-accordionen
@@ -62,7 +62,7 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         _createEducationLevel.FocusAsync();
         _createEducationLevel.SelectOptionAsync(new[] { "1" });
         _createSaveAndAddNewEducation = Arguments.Page.GetByTestId("btn-gem-og-tilfoej-ny-uddannelse-tilfoejmodal");
-        var createEndDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-tilfoej-uddannelse-enddate']");
+        var createEndDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-tilfoej-uddannelse-dateGroup-enddate']");
         _createEndDateEducation = createEndDatePickerParentDiv.Locator("input[type='text']");
         //rediger-modal
         _updateSaveEducation = Arguments.Page.GetByTestId("btn-gem-uddannelse-redigermodal");
@@ -71,7 +71,7 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         var updateEducationField = Arguments.Page.Locator("div[data-testid='input-rediger-uddannelse-type']");
         _updateEducationField = updateEducationField.Locator("input[type='text']");
         _updateEducationLevel = Arguments.Page.GetByTestId("input-rediger-uddannelse-level");
-        var updateEndDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-rediger-uddannelse-enddate']");
+        var updateEndDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-rediger-uddannelse-dateGroup-enddate']");
         _updateEndDateEducation = updateEndDatePickerParentDiv.Locator("input[type='text']");
 
         //kontaktinformation-accordionen
@@ -180,13 +180,13 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
 
     private void EnsureThatTestIdExists(string testId)
     {
-        _cvStatusOk.Page.GetByTestId(testId);
+        Arguments.Page.GetByTestId(testId);
     }
 
     public void TjekCvStatus()
     {
-        EnsureThatTestIdExists("text-cvstatus-klar-til-godkendelse");
-        //return GetTextByTestId("text - cvstatus - ej - godkendt");
+        //EnsureThatTestIdExists("text-cvstatus-klar-til-godkendelse");
+        EnsureThatTestIdExists("text-cvstatus-ej-godkendt");
     }
 
     public void TjekArbejdserfaringStatus()

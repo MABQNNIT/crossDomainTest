@@ -1,5 +1,4 @@
-﻿using NUnit.Framework.Internal;
-using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
+﻿using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
@@ -44,6 +43,7 @@ public class JobnetTest : TestBase
     }
 
     [Test, Ignore("Playwright issues")]
+    //[Test]
     [JiraIssue("JOBS-6465")]
     public async Task TestJobnetCvOplysninger()
     {
@@ -60,10 +60,10 @@ public class JobnetTest : TestBase
             DineCvOplysningerPage dineCvOplysningerPage = await ditJobnetPage.OpenDineCvOplysninger();
             await dineCvOplysningerPage.GemObligatoriskeDele();
             await dineCvOplysningerPage.RedigerObligatoriskeDele();
-            dineCvOplysningerPage.TjekKontaktinformationStatus();
-            dineCvOplysningerPage.TjekArbejdserfaringStatus();
-            dineCvOplysningerPage.TjekUddannelseStatus();
-            dineCvOplysningerPage.TjekCvStatus();
+            await dineCvOplysningerPage.TjekKontaktinformationStatus();
+            await dineCvOplysningerPage.TjekArbejdserfaringStatus();
+            await dineCvOplysningerPage.TjekUddannelseStatus();
+            await dineCvOplysningerPage.TjekCvStatus();
             await dineCvOplysningerPage.SletObligatoriskeDele();
         }
     }

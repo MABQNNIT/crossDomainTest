@@ -76,7 +76,7 @@ public class TestExecutor : IAsyncDisposable
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
-    private const bool IsHeadLess = true;
+    private const bool IsHeadLess = false;
     private readonly bool _doDisposeEnvironment;
 
     /// <summary>

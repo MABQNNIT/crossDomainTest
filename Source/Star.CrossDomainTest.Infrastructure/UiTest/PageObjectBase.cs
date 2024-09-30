@@ -12,10 +12,19 @@ public abstract class PageObjectBase<T> where T : PageObjectBase<T>
     protected UiTestArguments Arguments { get; }
 
     protected PageObjectBase(UiTestArguments arguments)
-    {
+    { 
         Arguments = arguments;
     }
 
+    /// <summary>
+    /// This method ensures that we wait for any side effects (e.g. messages on the eventbroker).
+    /// Use: when you trigger a function that writes data. 
+    /// No need to use: then you trigger a readonly function
+    /// </summary>
+    /// <typeparam name="TPage"></typeparam>
+    /// <param name="pageAction"></param>
+    /// <param name="waitForEventsToComplete"></param>
+    /// <returns></returns>
     protected async Task<TPage> Execute<TPage>(Func<UiTestArguments, Task<TPage>> pageAction, bool waitForEventsToComplete = true) where TPage : PageObjectBase<TPage>
     {
         IEventMonitor eventMonitor = Arguments.TestExecutor.ServiceProvider.GetRequiredService<IEventMonitor>();
@@ -29,6 +38,11 @@ public abstract class PageObjectBase<T> where T : PageObjectBase<T>
         return page;
     }
 
+    /// <summary>
+    /// This method ensures that we wait for any side effects (e.g. messages on the eventbroker).
+    /// Use: when you trigger a function that writes data. 
+    /// No need to use: then you trigger a readonly function
+    /// </summary>
     protected async Task Execute(Func<UiTestArguments, Task> pageAction, bool waitForEventsToComplete = true)
     {
         IEventMonitor eventMonitor = Arguments.TestExecutor.ServiceProvider.GetRequiredService<IEventMonitor>();

@@ -61,10 +61,10 @@ public class JobnetTest : TestBase
             DineCvOplysningerPage dineCvOplysningerPage = await ditJobnetPage.OpenDineCvOplysninger();
             await dineCvOplysningerPage.GemObligatoriskeDele();
             await dineCvOplysningerPage.RedigerObligatoriskeDele();
-            dineCvOplysningerPage.TjekKontaktinformationStatus();
-            dineCvOplysningerPage.TjekArbejdserfaringStatus();
-            dineCvOplysningerPage.TjekUddannelseStatus();
-            dineCvOplysningerPage.TjekCvStatus();
+            await dineCvOplysningerPage.TjekKontaktinformationStatus();
+            await dineCvOplysningerPage.TjekArbejdserfaringStatus();
+            await dineCvOplysningerPage.TjekUddannelseStatus();
+            await dineCvOplysningerPage.TjekCvStatus();
             await dineCvOplysningerPage.SletObligatoriskeDele();
         }
     }

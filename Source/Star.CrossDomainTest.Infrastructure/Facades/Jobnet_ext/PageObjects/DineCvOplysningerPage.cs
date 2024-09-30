@@ -1,4 +1,6 @@
 ﻿using Microsoft.Playwright;
+using static System.Net.Mime.MediaTypeNames;
+using System.Net.NetworkInformation;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
@@ -178,30 +180,20 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         });
     }
 
-    private void EnsureThatTestIdExists(string testId)
+    public Task TjekCvStatus()
     {
-        Arguments.Page.GetByTestId(testId);
+        return Arguments.Page.EnsureThatTestIdExists("text-cvstatus-klar-til-godkendelse");
     }
-
-    public void TjekCvStatus()
+    public Task TjekArbejdserfaringStatus()
     {
-        //EnsureThatTestIdExists("text-cvstatus-klar-til-godkendelse");
-        //EnsureThatTestIdExists("text-cvstatus-ej-godkendt");
-        EnsureThatTestIdExists("ostehaps");
+        return Arguments.Page.EnsureThatTestIdExists("text-arbejdserfaring-udfyldt");
     }
-
-    public void TjekArbejdserfaringStatus()
+    public Task TjekUddannelseStatus()
     {
-        EnsureThatTestIdExists("text-arbejdserfaring-udfyldt");
+        return Arguments.Page.EnsureThatTestIdExists("text-uddannelse-udfyldt");
     }
-
-    public void TjekUddannelseStatus()
+    public Task TjekKontaktinformationStatus()
     {
-        EnsureThatTestIdExists("text-uddannelse-udfyldt");
-    }
-
-    public void TjekKontaktinformationStatus()
-    {
-        EnsureThatTestIdExists("text-kontaktinformation-udfyldt");
+        return Arguments.Page.EnsureThatTestIdExists("text-kontaktinformation-udfyldt");
     }
 }

@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+﻿using Microsoft.Playwright;
+using System.Reflection;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -28,5 +29,14 @@ internal static class Extensions
     internal static string[] GetLines(this string input)
     {
         return input.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
+    }
+
+    public static async Task EnsureThatTestIdExists(this IPage page, string testId)
+    {
+        var element = page.GetByTestId(testId);
+        if (await element.CountAsync() == 0 || !await element.IsVisibleAsync())
+        {
+            throw new Exception($"Element with testId '{testId}' not found or not visible.");
+        }
     }
 }

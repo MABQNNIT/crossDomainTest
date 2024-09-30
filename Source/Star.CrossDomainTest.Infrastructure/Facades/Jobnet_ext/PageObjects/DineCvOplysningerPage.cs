@@ -186,7 +186,8 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
     public void TjekCvStatus()
     {
         //EnsureThatTestIdExists("text-cvstatus-klar-til-godkendelse");
-        EnsureThatTestIdExists("text-cvstatus-ej-godkendt");
+        //EnsureThatTestIdExists("text-cvstatus-ej-godkendt");
+        EnsureThatTestIdExists("ostehaps");
     }
 
     public void TjekArbejdserfaringStatus()

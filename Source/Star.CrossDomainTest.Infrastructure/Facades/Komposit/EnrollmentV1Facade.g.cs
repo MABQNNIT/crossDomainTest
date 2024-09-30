@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.CodeDom.Compiler;
+using Star.Foundation.Framework.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
 {
@@ -46,6 +47,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
 
         public class CreateEnrollmentRequestDtoWrapper
         {
+             public Guid? EnrollmentIdentifier { get; set; }
              public ClientCategoryTypeCodeList ClientCategoryTypeIdentifier { get; set; }
              public DateTime EnrollmentDate { get; set; }
              public CurrentUnemploymentStatusTypeCodeList CurrentUnemploymentStatusTypeIdentifier { get; set; }
@@ -54,7 +56,45 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
 
              public CreateEnrollmentRequestDto Build()
              {
-                 return new CreateEnrollmentRequestDto(BusinessEventDate, JobTargets, ClientCategoryTypeIdentifier, CurrentUnemploymentStatusTypeIdentifier, EnrollmentDate);
+                 return new CreateEnrollmentRequestDto(BusinessEventDate, JobTargets, ClientCategoryTypeIdentifier, CurrentUnemploymentStatusTypeIdentifier, EnrollmentIdentifier, EnrollmentDate);
+             }
+        }
+
+        public async Task<CreateEnrollmentResponseDto> EnrollAndBook(EnrollAndBookRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.EnrollAndBookAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<CreateEnrollmentResponseDto> EnrollAndBook(Action<EnrollAndBookRequestDtoWrapper>? action = null)
+        {
+            EnrollAndBookRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForEnrollAndBookInEnrollmentV1Facade();
+            action?.Invoke(input);
+            EnrollAndBookRequestDto body = input.Build();
+
+            return await EnrollAndBook(body);
+        }
+
+        public class EnrollAndBookRequestDtoWrapper
+        {
+             public Guid? EnrollmentIdentifier { get; set; }
+             public ClientCategoryTypeCodeList ClientCategoryTypeIdentifier { get; set; }
+             public DateTime EnrollmentDate { get; set; }
+             public CurrentUnemploymentStatusTypeCodeList CurrentUnemploymentStatusTypeIdentifier { get; set; }
+             public DateTime? BusinessEventDate { get; set; }
+             public ICollection<JobTargetDto> JobTargets { get; set; }
+             public DateTime BookingStartTime { get; set; }
+             public Guid InterviewOptionIdentifier { get; set; }
+             public string CaseWorkerIdentifier { get; set; }
+             public SamtaleformTypeCodeList InterviewFormTypeId { get; set; }
+
+             public EnrollAndBookRequestDto Build()
+             {
+                 return new EnrollAndBookRequestDto(BusinessEventDate, JobTargets, ClientCategoryTypeIdentifier, CurrentUnemploymentStatusTypeIdentifier, BookingStartTime, InterviewOptionIdentifier, CaseWorkerIdentifier, InterviewFormTypeId, EnrollmentIdentifier, EnrollmentDate);
              }
         }
 
@@ -64,13 +104,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
 
         private static ActiveOrganisationDto CreateActiveOrganisation(ISecurityContext securityContext)
         {
-            return new ActiveOrganisationDto(securityContext.ImpersonatedAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.ImpersonatedAuthority.OrganisationType);
+            return new ActiveOrganisationDto(securityContext.Actor.Authority.OrganisationCode, (OrganisationTypeCodeList)securityContext.Actor.Authority.OrganisationType);
         }
 
         private static RequestUserMetadataDto CreateRequestUserMetadata(ISecurityContext securityContext)
         {
-            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.CallingAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.CallingAuthority.OrganisationType);
-            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Caller.CallerType, securityContext.Caller.Email, securityContext.Caller.Identifier, securityContext.Caller.FullName);
+            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.GetOriginalActor().Authority.OrganisationCode, (OrganisationTypeCodeList)securityContext.GetOriginalActor().Authority.OrganisationType);
+            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Actor.Caller.CallerType, securityContext.Actor.Caller.Email, securityContext.Actor.Caller.Identifier, securityContext.Actor.Caller.FullName);
             return new RequestUserMetadataDto(DateTime.Now, requestOrganisationStructure, requestUserStructure);
         }
     }

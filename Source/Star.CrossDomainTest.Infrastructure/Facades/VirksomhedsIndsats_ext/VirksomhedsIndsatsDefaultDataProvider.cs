@@ -52,6 +52,11 @@
             throw new NotImplementedException();
         }
 
+        public DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public JobAdV2Facade.CreateTicketRequestDtoWrapper GetDefaultDataForCreateTicketInJobAdV2Facade()
         {
             throw new NotImplementedException();
@@ -228,6 +233,11 @@
         }
 
         public CompanyProductionUnitV1Facade.UpdateProductionUnitRequestDtoWrapper GetDefaultDataForUpdateProductionUnitInCompanyProductionUnitV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade()
         {
             throw new NotImplementedException();
         }

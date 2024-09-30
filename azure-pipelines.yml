@@ -1,6 +1,7 @@
 pool: SIT Pipelines
 
 trigger: none
+pr: none
 
 schedules:
   - cron: '0 6-17 * * 1-5'
@@ -19,7 +20,7 @@ resources:
     - repository: Templates
       type: git
       name: pipelineTemplates
-      ref: refs/heads/2024-3/tek/1491-green-pipeline
+      ref: refs/heads/2024-4/tek/2431-exclude-ui
 stages:
   - stage: BuildAndTest
     displayName: Build, Test and Create Artifact
@@ -37,4 +38,6 @@ stages:
           SonarProjectName: crossDomainTest
           DotnetSDKContainerVersion: "8.0"
           ContainerRegistry: starplatform ACR
-          TimeoutInMinutes: 180
+          TimeoutInMinutes: 120
+          # Insert when Playwright tests are ready
+          #UITestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj

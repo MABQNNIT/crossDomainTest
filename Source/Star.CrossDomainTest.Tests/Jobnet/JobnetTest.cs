@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
+﻿using NUnit.Framework.Internal;
+using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
@@ -42,7 +43,7 @@ public class JobnetTest : TestBase
         }
     }
 
-    [Test]
+    [Test, Ignore("Playwright issues")]
     [JiraIssue("JOBS-6465")]
     public async Task TestJobnetCvOplysninger()
     {

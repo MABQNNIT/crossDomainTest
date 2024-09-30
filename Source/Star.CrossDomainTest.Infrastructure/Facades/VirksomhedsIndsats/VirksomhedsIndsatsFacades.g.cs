@@ -17,6 +17,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             CompanyLoginInfo = new CompanyLoginInfoFacades(testPerson, securityContext, serviceProvider);
             CompanyProductionUnit = new CompanyProductionUnitFacades(testPerson, securityContext, serviceProvider);
             ContactPerson = new ContactPersonFacades(testPerson, securityContext, serviceProvider);
+            DynamicText = new DynamicTextFacades(testPerson, securityContext, serviceProvider);
             EmailTemplate = new EmailTemplateFacades(testPerson, securityContext, serviceProvider);
             FindJob = new FindJobFacades(testPerson, securityContext, serviceProvider);
             ForbiddenWord = new ForbiddenWordFacades(testPerson, securityContext, serviceProvider);
@@ -40,6 +41,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         public CompanyLoginInfoFacades CompanyLoginInfo { get; }
         public CompanyProductionUnitFacades CompanyProductionUnit { get; }
         public ContactPersonFacades ContactPerson { get; }
+        public DynamicTextFacades DynamicText { get; }
         public EmailTemplateFacades EmailTemplate { get; }
         public FindJobFacades FindJob { get; }
         public ForbiddenWordFacades ForbiddenWord { get; }

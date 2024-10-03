@@ -1,5 +1,4 @@
-﻿using Star.AuthAccessEngine.CodeLists;
-using Star.AuthAccessEngine.CrossDomainTest;
+﻿using Star.AuthAccessEngine.CrossDomainTest;
 using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CodeLists;
 using Star.Borgerkommunikation.CrossDomainTest;
@@ -210,7 +209,7 @@ public class TestPersonBuilder
     {
         var subjectSerialNumberJobCenter = TestExecutor.ExtractGuid(Constants.JobCenterClientCert.SubjectName);
         InAuthAccessEngine(x => x
-            .WithIdentityTypeId(IdentityTypeCodeList.System2System)
+            .WithSystem2SystemUser(true)
             .WithIdentityKey(subjectSerialNumberJobCenter)
             .WithDisplayName("System to System Test Identity")
             .AsActiveIdentity()
@@ -299,7 +298,7 @@ public class TestPersonBuilder
     public TestPersonBuilder WithSystem2SystemIdentity(string subjectserialnumber = null)
     {
         _testIdentityCreatorActions.Add(creator => creator?
-            .WithIdentityTypeId(IdentityTypeCodeList.System2System)
+            .WithSystem2SystemUser(true)
             .WithIdentityKey(subjectserialnumber ?? Guid.NewGuid().ToString("D"))
             .WithDisplayName("System to System Test Identity")
             .AsActiveIdentity()

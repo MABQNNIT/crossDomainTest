@@ -178,9 +178,11 @@ public class TestExecutor : IAsyncDisposable
                 .Build();
 
             var factory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
-            factory.WithIdentityTypeId(IdentityTypeCodeList.System2System)
+            factory
                 .WithIdentityKey(ExtractGuid(Constants.StarClientCert.SubjectName))
-                .WithDisplayName("System to System Test Identity")
+                .WithSystem2SystemUser(true)
+                .WithAccessAsJobcenter("10100", "75100", "53000")
+                .WithAccessAsUnemploymentFund("15", "17", "42")
                 .AsActiveIdentity()
                 .WithLastLogon(DateTime.Today.AddMinutes(-30))
                 .WithAccessScope(AccessScopeCodeList.YdelsesudstillingStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Ydelsesudstilling))

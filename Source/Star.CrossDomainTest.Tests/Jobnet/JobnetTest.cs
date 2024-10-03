@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
+﻿using Star.CrossDomainTest.Infrastructure.Attributes;
+using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
@@ -7,6 +8,7 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]
 [Category("UiTest")]
+[Owner(Team.Jobsoegning)]
 public class JobnetTest : TestBase
 {
     [Test]
@@ -122,5 +124,5 @@ public class JobnetTest : TestBase
 
         }
     }
- 
+
 }

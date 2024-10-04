@@ -1,4 +1,6 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using NUnit.Framework.Internal;
+using Star.CrossDomainTest.Infrastructure.Attributes;
+using Star.Foundation.Framework.Extensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using System.Reflection;
 
@@ -9,7 +11,7 @@ public class InternalTests : TestBase
     [Test]
     [JiraIssue("TODO")]
     [Owner(Team.Faellesteknisk)]
-    public void EnsureDescriptionAttributeOnAllWithMethodsInTestPersonBuilder()
+    public void VerifyDescriptionAttributeOnAllWithMethodsInTestPersonBuilder()
     {
         var methodsMissingADescription = typeof(TestPersonBuilder)
             .GetMethods()
@@ -22,6 +24,39 @@ public class InternalTests : TestBase
         {
             string errorMsg = $"Please add a [DescriptionAttribute] to these public With-methods in {nameof(TestPersonBuilder)}: " + string.Join(", ", methodsMissingADescription);
             Assert.Fail(errorMsg);
+        }
+    }
+
+    [Test]
+    [JiraIssue("TODO")]
+    [Owner(Team.Faellesteknisk)]
+    public void VerifyAllTestMethodsHaveAnOwner()
+    {
+        IEnumerable<Type> testClasses = GetType().Assembly.GetExportedTypes()
+            .Where(x => x.DescendsFrom<TestBase>())
+            .Where(x => !x.IsAbstract)
+            .ToArray();
+
+        var temp = testClasses.First(x => x.Name == "PersonaTest");
+
+        List<Type> nonComplientClasses = new List<Type>();
+
+        foreach (Type testClass in testClasses)
+        {
+            if (!testClass.HasCustomAttribute<OwnerAttribute>())
+            {
+                var publicMethods = testClass.GetMethods(BindingFlags.Public | BindingFlags.Instance | BindingFlags.DeclaredOnly);
+                if (publicMethods.Any(x => !x.HasCustomAttribute<OwnerAttribute>()))
+                {
+                    nonComplientClasses.Add(testClass);
+                }
+            }
+        }
+
+        if (nonComplientClasses.Any())
+        {
+            string message = $"Owner-less testmethods found in the following classes: {Environment.NewLine}{string.Join(Environment.NewLine, nonComplientClasses.Select(x => x.FullName))}";
+            Assert.Fail(message);
         }
     }
 }

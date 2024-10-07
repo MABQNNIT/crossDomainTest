@@ -37,12 +37,18 @@ public abstract class ServiceFacadeBase<TService>
         }
 
         TService service = GetServiceClient(httpClient);
-        TResponse response = await expression(service);
-
-        Guid? correlationId = httpClient.GetCorrelationId();
-        if (correlationId.HasValue)
+        TResponse response;
+        try
         {
-            collector.AddCorrelationId(correlationId.Value);
+            response = await expression(service);
+        }
+        finally
+        {
+            Guid? correlationId = httpClient.GetCorrelationId();
+            if (correlationId.HasValue)
+            {
+                collector.AddCorrelationId(correlationId.Value);
+            }
         }
 
         return response;

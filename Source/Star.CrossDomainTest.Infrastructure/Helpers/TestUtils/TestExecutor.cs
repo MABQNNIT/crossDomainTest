@@ -177,20 +177,23 @@ public class TestExecutor : IAsyncDisposable
                 .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
                 .Build();
 
-            var factory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
-            factory.WithIdentityTypeId(IdentityTypeCodeList.System2System)
+            var starIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
+            starIdentityFactory.WithIdentityTypeId(IdentityTypeCodeList.System2System)
                 .WithIdentityKey(ExtractGuid(Constants.StarClientCert.SubjectName))
-                .WithDisplayName("System to System Test Identity")
+                .WithDisplayName("System to System Star Test Identity")
                 .AsActiveIdentity()
                 .WithLastLogon(DateTime.Today.AddMinutes(-30))
-                .WithAccessScope(AccessScopeCodeList.YdelsesudstillingStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Ydelsesudstilling))
-                .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Taxonomy))
-                .WithAccessScope(AccessScopeCodeList.EksternKommunikationBeskedtypeStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.EksterneData))
-                .WithAccessScope(AccessScopeCodeList.KompositMinplanRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Komposit))
-                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte())
-                .WithAccessAsSTAR(StarApplication.DFDG, AccessRoleCodeList.STAR)
-                .WithAccessAsSTAR(StarApplication.Komposit, AccessRoleCodeList.STAR);
-            await factory.Create(new NullBuilderInput(), securityContext);
+                .WithStarAccess();
+            await starIdentityFactory.Create(new NullBuilderInput(), securityContext);
+
+            var gentofteIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
+            gentofteIdentityFactory.WithIdentityTypeId(IdentityTypeCodeList.System2System)
+                .WithIdentityKey(ExtractGuid(Constants.JobCenterClientCert.SubjectName))
+                .WithDisplayName("System to System Gentofte Test Identity")
+                .AsActiveIdentity()
+                .WithLastLogon(DateTime.Today.AddMinutes(-30))
+                .WithJobcenterGentofteAccess();
+            await gentofteIdentityFactory.Create(new NullBuilderInput(), securityContext);
         }
     }
 

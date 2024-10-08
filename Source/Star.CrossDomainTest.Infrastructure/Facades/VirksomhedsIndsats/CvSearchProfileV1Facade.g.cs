@@ -4,7 +4,7 @@ using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using Star.VirksomhedsIndsats.ClientApi.Shared;
-using Star.VirksomhedsIndsats.ClientApi.V1.EmailTemplate;
+using Star.VirksomhedsIndsats.ClientApi.V1.CvSearchProfile;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
@@ -15,99 +15,100 @@ using Star.Foundation.Framework.Extensions;
 namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public partial class EmailTemplateV1Facade : ServiceFacadeBase<EmailTemplateClient>
+    public partial class CvSearchProfileV1Facade : ServiceFacadeBase<CvSearchProfileClient>
     {
         private readonly IVirksomhedsIndsatsDefaultDataProvider _defaultDataProvider;
         private readonly IVirksomhedsIndsatsEndpointProvider _endpointProvider;
 
-        public EmailTemplateV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        public CvSearchProfileV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
         {
             _defaultDataProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsDefaultDataProvider>();
             _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
         }
 
-        public async Task CreateEmailTemplate(CreateEmailTemplateRequestDto body)
+        public async Task<CreateCvSearchProfileResponseDto> CreateCvSearchProfile(CreateCvSearchProfileRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.CreateEmailTemplateAsync(activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.CreateCvSearchProfileAsync(activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task CreateEmailTemplate(Action<CreateEmailTemplateRequestDtoWrapper>? action = null)
+        public async Task<CreateCvSearchProfileResponseDto> CreateCvSearchProfile(Action<CreateCvSearchProfileRequestDtoWrapper>? action = null)
         {
-            CreateEmailTemplateRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateEmailTemplateInEmailTemplateV1Facade();
+            CreateCvSearchProfileRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateCvSearchProfileInCvSearchProfileV1Facade();
             action?.Invoke(input);
-            CreateEmailTemplateRequestDto body = input.Build();
+            CreateCvSearchProfileRequestDto body = input.Build();
 
-            await CreateEmailTemplate(body);
+            return await CreateCvSearchProfile(body);
         }
 
-        public class CreateEmailTemplateRequestDtoWrapper
+        public class CreateCvSearchProfileRequestDtoWrapper
         {
-             public EmailTemplateDto EmailTemplate { get; set; }
+             public CvSearchProfileSetDto CvSearchProfile { get; set; }
+             public Guid? Id { get; set; }
 
-             public CreateEmailTemplateRequestDto Build()
+             public CreateCvSearchProfileRequestDto Build()
              {
-                 return new CreateEmailTemplateRequestDto(EmailTemplate);
+                 return new CreateCvSearchProfileRequestDto(CvSearchProfile, Id);
              }
         }
 
-        public async Task DeleteEmailTemplate(Guid id)
+        public async Task DeleteCvSearchProfile(Guid externalIdentifier)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.DeleteEmailTemplateAsync(id, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.DeleteCvSearchProfileAsync(externalIdentifier, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task<GetEmailTemplateResponseDto> GetEmailTemplate(Guid id)
+        public async Task<GetCvSearchProfileResponseDto> GetCvSearchProfile(Guid externalIdentifier)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetEmailTemplateAsync(id, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetCvSearchProfileAsync(externalIdentifier, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetEmailTemplatesResponseDto> GetEmailTemplates()
+        public async Task<GetCvSearchProfilesResponseDto> GetCvSearchProfiles(Guid contactPersonId)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetEmailTemplatesAsync(activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetCvSearchProfilesAsync(contactPersonId, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task UpdateEmailTemplate(Guid id, UpdateEmailTemplateRequestDto body)
+        public async Task UpdateCvSearchProfile(Guid externalIdentifier, UpdateCvSearchProfileRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.UpdateEmailTemplateAsync(id, activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.UpdateCvSearchProfileAsync(externalIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task UpdateEmailTemplate(Guid id, Action<UpdateEmailTemplateRequestDtoWrapper>? action = null)
+        public async Task UpdateCvSearchProfile(Guid externalIdentifier, Action<UpdateCvSearchProfileRequestDtoWrapper>? action = null)
         {
-            UpdateEmailTemplateRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateEmailTemplateInEmailTemplateV1Facade();
+            UpdateCvSearchProfileRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateCvSearchProfileInCvSearchProfileV1Facade();
             action?.Invoke(input);
-            UpdateEmailTemplateRequestDto body = input.Build();
+            UpdateCvSearchProfileRequestDto body = input.Build();
 
-            await UpdateEmailTemplate(id, body);
+            await UpdateCvSearchProfile(externalIdentifier, body);
         }
 
-        public class UpdateEmailTemplateRequestDtoWrapper
+        public class UpdateCvSearchProfileRequestDtoWrapper
         {
-             public EmailTemplateDto EmailTemplate { get; set; }
+             public CvSearchProfileSetDto CvSearchProfile { get; set; }
 
-             public UpdateEmailTemplateRequestDto Build()
+             public UpdateCvSearchProfileRequestDto Build()
              {
-                 return new UpdateEmailTemplateRequestDto(EmailTemplate);
+                 return new UpdateCvSearchProfileRequestDto(CvSearchProfile);
              }
         }
 
-        protected override EmailTemplateClient GetServiceClient(HttpClient httpClient) => new EmailTemplateClient(httpClient);
+        protected override CvSearchProfileClient GetServiceClient(HttpClient httpClient) => new CvSearchProfileClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
 

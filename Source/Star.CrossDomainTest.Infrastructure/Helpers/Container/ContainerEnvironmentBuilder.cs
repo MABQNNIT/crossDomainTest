@@ -1,5 +1,4 @@
 using DotNet.Testcontainers.Images;
-using Microsoft.Data.SqlClient;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
 using Star.Foundation.TestFramework.Authorization;
@@ -162,51 +161,13 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return container;
     }
 
-    private class TableItem
-    {
-        public TableItem(string schema, string table)
-        {
-            Schema = schema;
-            Table = table;
-        }
-
-        public string Schema { get; }
-        public string Table { get; }
-    }
 
     private static async Task SeedDatabases(IEnumerable<DatabaseSeed> databaseSeeds)
     {
         foreach (var databaseSeed in databaseSeeds)
         {
             var connectionString = databaseSeed.Database.GetConnectionString(true);
-
-            if (databaseSeed.Database.DatabaseName == "VirksomhedsIndsats")
-            {
-                var tables = GetTables(connectionString).ToList();
-            }
-
             await databaseSeed.InsertData(connectionString, new TestDataSecurityContext());
-        }
-    }
-
-    private static IEnumerable<TableItem> GetTables(string connectionString)
-    {
-        using (SqlConnection connection = new SqlConnection(connectionString))
-        {
-            connection.Open();
-            using (SqlCommand command = new SqlCommand("select schema_name(SCHEMA_ID) [Schema], name from  sys.tables order by 1, 2", connection))
-            {
-                using (var reader = command.ExecuteReader())
-                {
-                    while (reader.Read())
-                    {
-                        string schema = (string)reader["Schema"];
-                        string name = (string)reader["name"];
-
-                        yield return new TableItem(schema, name);
-                    }
-                }
-            }
         }
     }
 

@@ -125,4 +125,9 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
     public JoblogV1Facade.UpdateJoblogOtherEntryRequestDtoWrapper GetDefaultDataForUpdateJoblogOtherEntryInJoblogV1Facade() => throw new NotImplementedException();
 
     public CvPresentationV1Facade.UpdateEuresSelectionsRequestDtoWrapper GetDefaultDataForUpdateEuresCountrySelectionInCvPresentationV1Facade() => throw new NotImplementedException();
+
+    public JoblogV1Facade.JoblogPersonsFilterRequestDtoWrapper GetDefaultDataForGetJoblogPersonsInJoblogV1Facade()
+    {
+        throw new NotImplementedException();
+    }
 }

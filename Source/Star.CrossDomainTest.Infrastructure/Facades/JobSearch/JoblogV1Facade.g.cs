@@ -239,6 +239,49 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
             return await Execute(x => x.GetJoblogOtherEntryAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task<GetJoblogPersonsResponseDto> GetJoblogPersons(JoblogPersonsFilterRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.GetJoblogPersonsAsync(activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<GetJoblogPersonsResponseDto> GetJoblogPersons(Action<JoblogPersonsFilterRequestDtoWrapper>? action = null)
+        {
+            JoblogPersonsFilterRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForGetJoblogPersonsInJoblogV1Facade();
+            action?.Invoke(input);
+            JoblogPersonsFilterRequestDto body = input.Build();
+
+            return await GetJoblogPersons(body);
+        }
+
+        public class JoblogPersonsFilterRequestDtoWrapper
+        {
+             public DateTime StartDate { get; set; }
+             public DateTime EndDate { get; set; }
+             public ICollection<JoblogMaalgruppeTypeCodeList> TargetGroups { get; set; }
+             public int? MinActiveJoblogs { get; set; }
+             public int? MaxActiveJoblogs { get; set; }
+             public int? MinZipCodes { get; set; }
+             public int? MaxZipCodes { get; set; }
+             public int? MinDaysWithJoblogRequired { get; set; }
+             public int? MaxDaysWithJoblogRequired { get; set; }
+             public int? UnemploymentFundBranchCode { get; set; }
+             public ICollection<KendsskabTilJobTypeCodeList> JobApplicationSourceTypes { get; set; }
+             public int? MaxJobApplications { get; set; }
+             public int? MaxJobCvs { get; set; }
+             public PagingOptionsDto PagingOptions { get; set; }
+             public JoblogTravelTimeFilterDto TravelTime { get; set; }
+             public JoblogDistanceFilterDto Distance { get; set; }
+
+             public JoblogPersonsFilterRequestDto Build()
+             {
+                 return new JoblogPersonsFilterRequestDto(Distance, UnemploymentFundBranchCode, TargetGroups, JobApplicationSourceTypes, MaxActiveJoblogs, MaxJobApplications, MaxZipCodes, MaxDaysWithJoblogRequired, MaxJobCvs, MinActiveJoblogs, MinZipCodes, MinDaysWithJoblogRequired, TravelTime, PagingOptions, EndDate, StartDate);
+             }
+        }
+
         public async Task<GetOccupationFromJobSearchResponseDto> GetOccupationsFromJobSearchEntries(DateTime? fromDate)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;

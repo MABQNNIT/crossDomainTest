@@ -375,7 +375,7 @@ public class TaxonomyTest : TestBase
         var gentofte = AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte();
 
         await using var executor = await TestExecutor.Create(builder, environmentBuilder);
-        await executor.InTaxonomy().AsJobCenter(gentofte).ExpectErrorCode(ErrorCode.Unauthorized, x => x.EscoStar.V2.GetOccupations());
+        await executor.InTaxonomy().AsCitizen().ExpectErrorCode(ErrorCode.Unauthorized, x => x.EscoStar.V2.GetOccupations());
 
         var identityLogs = (await GetLogs(executor.Environment.IdentityServer.WebApi!, LogLevel.Error))
             .Where(l => l.Message.Contains("Status: 401")).ToList();

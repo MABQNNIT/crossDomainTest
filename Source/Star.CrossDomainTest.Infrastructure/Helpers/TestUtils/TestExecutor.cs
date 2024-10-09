@@ -181,18 +181,22 @@ public class TestExecutor : IAsyncDisposable
             factory
                 .WithIdentityKey(ExtractGuid(Constants.StarClientCert.SubjectName))
                 .WithSystem2SystemUser(true)
-                .WithAccessAsJobcenter("10100", "75100", "53000")
-                .WithAccessAsUnemploymentFund("15", "17", "42")
                 .AsActiveIdentity()
                 .WithLastLogon(DateTime.Today.AddMinutes(-30))
-                .WithAccessScope(AccessScopeCodeList.YdelsesudstillingStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Ydelsesudstilling))
-                .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Taxonomy))
-                .WithAccessScope(AccessScopeCodeList.EksternKommunikationBeskedtypeStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.EksterneData))
-                .WithAccessScope(AccessScopeCodeList.KompositMinplanRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Komposit))
-                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte())
-                .WithAccessAsSTAR(StarApplication.DFDG, AccessRoleCodeList.STAR)
-                .WithAccessAsSTAR(StarApplication.Komposit, AccessRoleCodeList.STAR);
+                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte(), "10100", "75100", "53000")
+                .WithAccessAsUnemploymentFund("15", "17", "42")
+                .WithStarAccess();
             await factory.Create(new NullBuilderInput(), securityContext);
+
+            var jobcenterIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
+            jobcenterIdentityFactory
+                .WithSystem2SystemUser(true)
+                .WithIdentityKey(ExtractGuid(Constants.JobCenterClientCert.SubjectName))
+                .WithDisplayName("System to System Jobcenter Test Identity")
+                .AsActiveIdentity()
+                .WithLastLogon(DateTime.Today.AddMinutes(-30))
+                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte());
+            await jobcenterIdentityFactory.Create(new NullBuilderInput(), securityContext);
         }
     }
 
@@ -319,7 +323,9 @@ public class TestExecutor : IAsyncDisposable
 
         string path = Path.Combine(System.Environment.CurrentDirectory, $"log_{containerEnvironment.GetEnvironmentCode()}.txt");
         await Console.Out.WriteLineAsync("Saving logs to file: " + path);
-        await File.WriteAllTextAsync(path, sb.ToString());
+        string fullLog = sb.ToString();
+        await Console.Out.WriteLineAsync(fullLog);
+        await File.WriteAllTextAsync(path, fullLog);
     }
 
     /// <summary>

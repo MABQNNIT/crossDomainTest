@@ -133,6 +133,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
             .WithCleanUp(DoCleanUp)
             .WithNetwork(Context.Network)
             .WithVolumeMount(Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
+            .WithImagePullPolicy(PullPolicy.Always)
             .Build();
 
         Context.Containers.Add(Context.InitContainer);
@@ -182,7 +183,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
                 .WithName(name)
                 .WithImage(item.ImageName)
                 .WithCleanUp(DoCleanUp)
-                .WithImagePullPolicy(imagePullPolicy: PullPolicy.Always)
+                .WithImagePullPolicy(PullPolicy.Always)
                 .Build();
 
             await container.StartAsync();

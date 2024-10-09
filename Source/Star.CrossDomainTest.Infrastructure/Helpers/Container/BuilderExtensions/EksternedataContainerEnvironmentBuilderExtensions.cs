@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
+﻿using DotNet.Testcontainers.Images;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
 using Star.EksterneData.CrossDomainTest;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
@@ -91,6 +92,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                     .WithDefaultFeatureFlags()
                     .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll")
                     .WithCommand("--name=BorgerstamdataOpdateretEventV2")
+                    .WithImagePullPolicy(PullPolicy.Always)
                     .Build();
 
             builder.Context.ContainerEnvironment.EksterneData = builder.Context.ContainerEnvironment.EksterneData with

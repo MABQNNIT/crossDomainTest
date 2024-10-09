@@ -12,7 +12,7 @@ namespace Star.CrossDomainTest.Tests.LSS;
 [Category("UiTest")]
 [Owner(Team.Plan)]
 public class LssTest : TestBase
-{
+{   
     [Test]
     [JiraIssue("TODO")]
     [Ignore("Kan ikke køre i pipeline endnu")]

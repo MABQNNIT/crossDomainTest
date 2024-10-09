@@ -17,11 +17,13 @@ internal static class HttpClientFactory
         ValidateCertificateIsValid(cert);
 
         ServicePointManager.Expect100Continue = true;
+        var isWindows10 = Environment.OSVersion.Platform == PlatformID.Win32NT
+            && Environment.OSVersion.Version.Major == 10;
 
         var httpClientHandler = new HttpClientHandler
         {
             ClientCertificateOptions = ClientCertificateOption.Manual,
-            SslProtocols = SslProtocols.Tls13,
+            SslProtocols = isWindows10 ? SslProtocols.Tls12 : SslProtocols.Tls13,
             PreAuthenticate = true,
             ServerCertificateCustomValidationCallback = (_, _, _, _) => true
         };

@@ -27,7 +27,16 @@ internal class CustomHandler : DelegatingHandler, ICustomHandler
                 //TODO: sometimes the content is empty (eg. on not authorized. Should that be handled? 
                 var errorDetails = JsonSerializer.Deserialize<ErrorDetails>(content,
                     new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
-                throw new ServiceCallFailedException(endpoint, errorDetails.ErrorCode, errorDetails.ErrorMessage,
+
+                if (Guid.TryParse(errorDetails.CorrelationId, out var correlationId))
+                {
+                    CorrelationId = correlationId;
+                }
+
+                throw new ServiceCallFailedException(
+                    endpoint,
+                    errorDetails.ErrorCode,
+                    errorDetails.ErrorMessage,
                     errorDetails.Details);
             }
             catch (Exception ex)
@@ -52,15 +61,17 @@ internal class CustomHandler : DelegatingHandler, ICustomHandler
 
     private class ErrorDetails
     {
-        public ErrorDetails(int errorCode, string errorMessage, string details)
+        public ErrorDetails(int errorCode, string errorMessage, string details, string? correlationId)
         {
             ErrorCode = errorCode;
             ErrorMessage = errorMessage;
             Details = details;
+            CorrelationId = correlationId;
         }
 
         public int ErrorCode { get; }
         public string ErrorMessage { get; }
         public string Details { get; }
+        public string? CorrelationId { get; }
     }
 }

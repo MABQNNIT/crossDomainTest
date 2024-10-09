@@ -3,6 +3,7 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Configuration;
 using System.Security.Cryptography.X509Certificates;
+using DotNet.Testcontainers.Images;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
@@ -417,6 +418,7 @@ internal static class ContainerEnvironmentBuilderExtensions
             //    builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/duendebff/backchannel")
             .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
             .WithNetwork(builder.Context.Network)
+            .WithImagePullPolicy(PullPolicy.Always)
             .Build();
 
         builder.Context.Containers.Add(container);

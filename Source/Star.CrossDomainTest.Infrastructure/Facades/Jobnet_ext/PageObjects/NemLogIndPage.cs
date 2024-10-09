@@ -1,5 +1,4 @@
 ﻿using Microsoft.Playwright;
-using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 

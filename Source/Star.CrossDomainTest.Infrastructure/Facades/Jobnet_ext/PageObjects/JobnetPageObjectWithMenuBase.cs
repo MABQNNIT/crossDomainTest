@@ -7,5 +7,6 @@ public abstract class JobnetPageObjectWithMenuBase<T> : JobnetPageObjectBase<T> 
     protected JobnetPageObjectWithMenuBase(UiTestArguments args) : base(args)
     {
         Menu = new JobnetMenu(args);
+
     }
 }

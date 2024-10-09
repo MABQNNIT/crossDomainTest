@@ -1,5 +1,4 @@
 ﻿using Microsoft.Playwright;
-using Star.Ydelsesudstilling.ClientApi.V1.Arbejdsmarkedsbalance;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 

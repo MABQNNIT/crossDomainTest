@@ -107,15 +107,26 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
         public class UpdateEnrollmentRequestDtoWrapper
         {
-             public CurrentUnemploymentStatusTypeCodeList? CurrentUnemploymentStatus { get; set; }
+             public CurrentUnemploymentStatusTypeCodeList? CurrentUnemploymentStatusType { get; set; }
+             public ClientCategoryTypeCodeList? ClientCategoryType { get; set; }
              public UpdateEnrollmentTypeDto UpdateEnrollmentType { get; set; }
              public DateTime? EnrollmentEventDate { get; set; }
              public string CorrectionComment { get; set; }
 
              public UpdateEnrollmentRequestDto Build()
              {
-                 return new UpdateEnrollmentRequestDto(UpdateEnrollmentType, CorrectionComment, EnrollmentEventDate, CurrentUnemploymentStatus);
+                 return new UpdateEnrollmentRequestDto(UpdateEnrollmentType, CorrectionComment, EnrollmentEventDate, ClientCategoryType, CurrentUnemploymentStatusType);
              }
+        }
+
+        public async Task UpdateJobnetFlag()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateJobnetFlagAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId));
         }
 
         protected override EnrollmentClient GetServiceClient(HttpClient httpClient) => new EnrollmentClient(httpClient);

@@ -11,8 +11,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
         public MatchFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
+            JobannonceKlassificering = new JobannonceKlassificeringFacades(testPerson, securityContext, serviceProvider);
         }
 
         public CodeListsFacades CodeLists { get; }
+        public JobannonceKlassificeringFacades JobannonceKlassificering { get; }
     }
 }

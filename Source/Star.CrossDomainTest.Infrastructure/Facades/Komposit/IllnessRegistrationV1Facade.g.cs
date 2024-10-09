@@ -26,23 +26,23 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
             _endpointProvider = serviceProvider.GetRequiredService<IKompositEndpointProvider>();
         }
 
-        public async Task CreateRecovery(Guid fravaerIdentifier, CreateRecoveryRequestDto body)
+        public async Task<CreateRecoveryResponseDto> CreateRecovery(Guid fravaerIdentifier, CreateRecoveryRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.CreateRecoveryAsync(civilRegistrationIdentifier, fravaerIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.CreateRecoveryAsync(civilRegistrationIdentifier, fravaerIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task CreateRecovery(Guid fravaerIdentifier, Action<CreateRecoveryRequestDtoWrapper>? action = null)
+        public async Task<CreateRecoveryResponseDto> CreateRecovery(Guid fravaerIdentifier, Action<CreateRecoveryRequestDtoWrapper>? action = null)
         {
             CreateRecoveryRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateRecoveryInIllnessRegistrationV1Facade();
             action?.Invoke(input);
             CreateRecoveryRequestDto body = input.Build();
 
-            await CreateRecovery(fravaerIdentifier, body);
+            return await CreateRecovery(fravaerIdentifier, body);
         }
 
         public class CreateRecoveryRequestDtoWrapper

@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
+﻿using DotNet.Testcontainers.Images;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
 using Star.Foundation.Framework.CodeListEnums;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
@@ -150,6 +151,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                     .WithDefaultFeatureFlags()
                     .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
                     .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
+                    .WithImagePullPolicy(PullPolicy.Always)
                     .Build();
 
             builder.Context.ContainerEnvironment.JobSearch = builder.Context.ContainerEnvironment.JobSearch with

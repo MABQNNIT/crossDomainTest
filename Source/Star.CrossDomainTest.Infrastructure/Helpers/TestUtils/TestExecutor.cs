@@ -329,7 +329,9 @@ public class TestExecutor : IAsyncDisposable
 
         string path = Path.Combine(System.Environment.CurrentDirectory, $"log_{containerEnvironment.GetEnvironmentCode()}.txt");
         await Console.Out.WriteLineAsync("Saving logs to file: " + path);
-        await File.WriteAllTextAsync(path, sb.ToString());
+        string fullLog = sb.ToString();
+        await Console.Out.WriteLineAsync(fullLog);
+        await File.WriteAllTextAsync(path, fullLog);
     }
 
     /// <summary>

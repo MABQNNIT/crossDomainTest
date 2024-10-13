@@ -177,22 +177,32 @@ public class TestExecutor : IAsyncDisposable
                 .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
                 .Build();
 
-            var factory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
-            factory
+            var starIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
+            starIdentityFactory
                 .WithIdentityKey(ExtractGuid(Constants.StarClientCert.SubjectName))
                 .WithSystem2SystemUser(true)
-                .WithAccessAsJobcenter("10100", "75100", "53000")
-                .WithAccessAsUnemploymentFund("15", "17", "42")
+                .AsActiveIdentity()
+                .WithAccessRoleStar()
+                .WithLastLogon(DateTime.Today.AddMinutes(-30));
+            await starIdentityFactory.Create(new NullBuilderInput(), securityContext);
+
+            var jobcenterIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
+            jobcenterIdentityFactory
+                .WithIdentityKey(ExtractGuid(Constants.JobCenterClientCert.SubjectName))
+                .WithSystem2SystemUser(true)
                 .AsActiveIdentity()
                 .WithLastLogon(DateTime.Today.AddMinutes(-30))
-                .WithAccessScope(AccessScopeCodeList.YdelsesudstillingStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Ydelsesudstilling))
-                .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Taxonomy))
-                .WithAccessScope(AccessScopeCodeList.EksternKommunikationBeskedtypeStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.EksterneData))
-                .WithAccessScope(AccessScopeCodeList.KompositMinplanRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Komposit))
-                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte())
-                .WithAccessAsSTAR(StarApplication.DFDG, AccessRoleCodeList.STAR)
-                .WithAccessAsSTAR(StarApplication.Komposit, AccessRoleCodeList.STAR);
-            await factory.Create(new NullBuilderInput(), securityContext);
+                .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, ["10100", "75100", "53000", "15700"]);
+            await jobcenterIdentityFactory.Create(new NullBuilderInput(), securityContext);
+
+            var unemploymentFundIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
+            unemploymentFundIdentityFactory
+                .WithIdentityKey(ExtractGuid(Constants.UnemploymentFundClientCert.SubjectName))
+                .WithSystem2SystemUser(true)
+                .AsActiveIdentity()
+                .WithLastLogon(DateTime.Today.AddMinutes(-30))
+                .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, ["15", "17", "42"]);
+            await unemploymentFundIdentityFactory.Create(new NullBuilderInput(), securityContext);
         }
     }
 

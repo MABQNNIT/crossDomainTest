@@ -14,7 +14,7 @@
     <ProjectReference Include="..\Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="2024.4.52" />
+    <PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="2024.4.54" />
     <PackageReference Include="Star.Foundation.Framework" Version="2024.4.41" />
     <PackageReference Include="Star.Foundation.Security" Version="2024.4.41" />
     <PackageReference Include="Star.Foundation.DataAccess" Version="2024.4.41" />

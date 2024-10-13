@@ -10,6 +10,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
         public static IContainerEnvironmentBuilder WithJobSearch(this IContainerEnvironmentBuilder builder)
         {
             builder.Context.Applications.Add(StarApplication.JobSearch);
+            builder.WithFullIam();
             WithJobSearchDb(builder);
             WithJobSearchWebApi(builder);
             builder.WithEventReceiver(StarApplication.JobSearch, WithJobSearchEventReceiver);
@@ -41,7 +42,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
         {
             var port = PortManager.Instance.GetIncrementedWebApiPort(builder.Context.GetName("jobsearch-webapi"));
 
-            var container = new WebApiBuilderKyndryl(port)
+            var container = new WebApiBuilderSit(port)
                 .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
                 .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                 .DependsOnExpression(() => builder.Context.InitContainer)
@@ -53,8 +54,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .AddEventBrokerPublisherConfiguration(builder.Context.GetName)
                 .WithEnvironment("ConnectionStrings__UserConnectionString",
                     builder.Context.ContainerEnvironment.JobSearch.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
-                .WithEnvironment("ConnectionStrings__ProfileData",
-                    builder.Context.ContainerEnvironment.ProfileDataDb!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
                 .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint",
                     builder.Context.ContainerEnvironment.Dawa?.Endpoint.GetEndpoint(builder.Context.ContainerEnvironment.Dawa.ToDockerHttpEndpoint()))
                 .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress",
@@ -63,6 +62,11 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress",
                     builder.Context.ContainerEnvironment.AnkiroSearch?.Endpoint.GetEndpoint(builder.Context.ContainerEnvironment.AnkiroSearch
                         .ToDockerHttpEndpoint()))
+                .WithEnvironment("IdentityServer__Authority", builder.Context.ContainerEnvironment.IdentityServer.WebApi!.ToDockerHttpEndpoint())
+                .WithEnvironment("IdentityServer__ValidIssuer", $"{builder.Context.ContainerEnvironment.IdentityServer.GetIssuer()}")
+                .WithEnvironment("MedlemskabstilknytningsService__BaseUrl", builder.Context.ContainerEnvironment.Medlemskabstilknytning.WebApi!.ToDockerHttpEndpoint())
+                .WithEnvironment("IdentityServer__ClientId", "JobSearchMedlem")
+                .WithEnvironment("IdentityServer__ClientSecret", "FIG58wIi2zq2VD93")
                 .WithEnvironment("Cache__Expiration", "00:00:00")
                 .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
                 .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)

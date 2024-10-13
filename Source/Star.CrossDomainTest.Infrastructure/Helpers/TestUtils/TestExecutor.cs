@@ -177,26 +177,32 @@ public class TestExecutor : IAsyncDisposable
                 .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
                 .Build();
 
-            var factory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
-            factory
+            var starIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
+            starIdentityFactory
                 .WithIdentityKey(ExtractGuid(Constants.StarClientCert.SubjectName))
                 .WithSystem2SystemUser(true)
                 .AsActiveIdentity()
-                .WithLastLogon(DateTime.Today.AddMinutes(-30))
-                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte(), "10100", "75100", "53000")
-                .WithAccessAsUnemploymentFund("15", "17", "42")
-                .WithStarAccess();
-            await factory.Create(new NullBuilderInput(), securityContext);
+                .WithAccessRoleStar()
+                .WithLastLogon(DateTime.Today.AddMinutes(-30));
+            await starIdentityFactory.Create(new NullBuilderInput(), securityContext);
 
             var jobcenterIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
             jobcenterIdentityFactory
-                .WithSystem2SystemUser(true)
                 .WithIdentityKey(ExtractGuid(Constants.JobCenterClientCert.SubjectName))
-                .WithDisplayName("System to System Jobcenter Test Identity")
+                .WithSystem2SystemUser(true)
                 .AsActiveIdentity()
                 .WithLastLogon(DateTime.Today.AddMinutes(-30))
-                .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte());
+                .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, ["10100", "75100", "53000", "15700"]);
             await jobcenterIdentityFactory.Create(new NullBuilderInput(), securityContext);
+
+            var unemploymentFundIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
+            unemploymentFundIdentityFactory
+                .WithIdentityKey(ExtractGuid(Constants.UnemploymentFundClientCert.SubjectName))
+                .WithSystem2SystemUser(true)
+                .AsActiveIdentity()
+                .WithLastLogon(DateTime.Today.AddMinutes(-30))
+                .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, ["15", "17", "42"]);
+            await unemploymentFundIdentityFactory.Create(new NullBuilderInput(), securityContext);
         }
     }
 

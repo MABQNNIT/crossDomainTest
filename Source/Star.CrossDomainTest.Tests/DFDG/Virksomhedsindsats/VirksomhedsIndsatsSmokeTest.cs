@@ -9,7 +9,6 @@ namespace Star.CrossDomainTest.Tests.DFDG.Virksomhedsindsats
     {
         [Test]
         [JiraIssue("TODO")]
-        [Ignore("TODO: Fix senere")]
         public async Task VirksomhedsIndsatsSimpleTest()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

@@ -4,6 +4,7 @@ using System.Reflection;
 
 namespace Star.CrossDomainTest.Tests
 {
+    [TestFixture]
     public abstract class TestBase
     {
         [SetUp]

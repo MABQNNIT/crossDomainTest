@@ -6,6 +6,10 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
 public static class AccessScopesHelper
 {
+    public static ITestIdentityCreator WithJobcenterGentofteAccess(this ITestIdentityCreator source) =>
+        source
+            .WithAccessAsJobcenter(AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte());
+
     public static ITestIdentityCreator WithStarAccess(this ITestIdentityCreator source) =>
         source
         .WithAccessScope(AccessScopeCodeList.TaxonomyStarOnlyWrite, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Taxonomy))

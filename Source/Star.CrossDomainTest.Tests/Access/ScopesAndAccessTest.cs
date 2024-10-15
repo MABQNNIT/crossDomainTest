@@ -14,7 +14,7 @@ public class ScopesAndAccessTest : ReusableEnvironmentTestBase
     {
         var builder = TestPersonBuilder.NoTestPerson();
         await using TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment);
-
+        
         // Execute test action
         try
         {

@@ -27,8 +27,15 @@ public static class DockerUtil
 
     public static async Task<string> ClearUnusedNetworks()
     {
-        var arguments = $"network prune -f";
-        return await ExecDockerCommandAsync(arguments);
+        try
+        {
+            var arguments = $"network prune -f --filter until={DateTime.Now.AddHours(-1):s}";
+            return await ExecDockerCommandAsync(arguments);
+        }
+        catch (Exception)
+        {
+            return "Already pruning";
+        }
     }
 
     private static async Task<string> ExecDockerCommandAsync(string arguments)

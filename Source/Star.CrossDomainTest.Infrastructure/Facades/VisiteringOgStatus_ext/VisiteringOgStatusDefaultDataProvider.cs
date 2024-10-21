@@ -152,11 +152,6 @@
             throw new NotImplementedException();
         }
 
-        public ExemptionV1Facade.GetGeneralExemptionsRequestDtoWrapper GetDefaultDataForGetGeneralExemptionsInExemptionV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
         public IllnessRegistrationV1Facade.CreateRecoveryRequestDtoWrapper GetDefaultDataForCreateRecoveryInIllnessRegistrationV1Facade()
         {
             throw new NotImplementedException();

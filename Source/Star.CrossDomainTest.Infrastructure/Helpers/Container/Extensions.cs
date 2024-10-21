@@ -186,11 +186,10 @@ public static class Extensions
             .WithEnvironment("RabbitMq__PrefetchCount", "1");
     }
 
-    public static RabbitMqConfiguration GetRabbitMqConfiguration(string host, ushort? port = null)
+    public static RabbitMqConfiguration GetRabbitMqConfiguration(string host)
     {
         return new RabbitMqConfiguration
         {
-            PortNumber = port,
             VirtualHost = "/",
             HostName = host
         };

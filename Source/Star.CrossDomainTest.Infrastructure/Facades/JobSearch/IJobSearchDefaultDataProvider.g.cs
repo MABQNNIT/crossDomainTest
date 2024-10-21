@@ -91,6 +91,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
         JoblogV1Facade.CreateJoblogDocumentRequestDtoWrapper GetDefaultDataForCreateJoblogDocumentInJoblogV1Facade();
         JoblogV1Facade.CreateJoblogOtherEntryRequestDtoWrapper GetDefaultDataForCreateJoblogOtherEntryInJoblogV1Facade();
         JoblogV1Facade.JoblogPersonsFilterRequestDtoWrapper GetDefaultDataForGetJoblogPersonsInJoblogV1Facade();
+        JoblogV1Facade.SetJobSearchEntryJobSearchStatusRequestDtoWrapper GetDefaultDataForSetJobSearchEntryJobSearchStatusInJoblogV1Facade();
         JoblogV1Facade.SetJobSearchEntryStatusRequestDtoWrapper GetDefaultDataForSetJobSearchEntryStatusInJoblogV1Facade();
         JoblogV1Facade.SetOtherEntryStatusRequestDtoWrapper GetDefaultDataForSetOtherEntryStatusInJoblogV1Facade();
         JoblogV1Facade.UpdateJoblogEntryRequestDtoWrapper GetDefaultDataForUpdateJoblogInJoblogV1Facade();

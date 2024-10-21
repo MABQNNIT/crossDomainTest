@@ -182,7 +182,7 @@ public class TestExecutor : IAsyncDisposable
                 .WithIdentityKey(ExtractGuid(Constants.StarClientCert.SubjectName))
                 .WithSystem2SystemUser(true)
                 .AsActiveIdentity()
-                .WithAccessRoleStar()
+                .WithStarAccess()
                 .WithLastLogon(DateTime.Today.AddMinutes(-30));
             await starIdentityFactory.Create(new NullBuilderInput(), securityContext);
 
@@ -192,7 +192,10 @@ public class TestExecutor : IAsyncDisposable
                 .WithSystem2SystemUser(true)
                 .AsActiveIdentity()
                 .WithLastLogon(DateTime.Today.AddMinutes(-30))
-                .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, ["10100", "75100", "53000", "15700"]);
+                .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, "10100")
+                .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, "75100")
+                .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, "53000")
+                .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, "15700");
             await jobcenterIdentityFactory.Create(new NullBuilderInput(), securityContext);
 
             var unemploymentFundIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
@@ -201,7 +204,9 @@ public class TestExecutor : IAsyncDisposable
                 .WithSystem2SystemUser(true)
                 .AsActiveIdentity()
                 .WithLastLogon(DateTime.Today.AddMinutes(-30))
-                .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, ["15", "17", "42"]);
+                .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, "15")
+                .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, "17")
+                .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, "42");
             await unemploymentFundIdentityFactory.Create(new NullBuilderInput(), securityContext);
         }
     }
@@ -292,13 +297,13 @@ public class TestExecutor : IAsyncDisposable
         if (environment.EventBroker.RabbitMq is not null)
         {
             //add event publishing dependencies
-            var config = Container.Extensions.GetRabbitMqConfiguration("localhost", environment.EventBroker.RabbitMq.GetMappedPublicPort(5672));
+            var config = Container.Extensions.GetRabbitMqConfiguration("localhost");
             services.AddScoped<IIdentificationProvider, IdentificationProvider>();
             services.AddScoped<ICertificateSerialNumberResolver, CertificateSerialNumberResolver>();
             services.AddScoped<ICorrelationIdProvider, CorrelationIdProvider>();
             services.AddScoped<IEventMessageLogger, StarStructuredEventMessageLogger>();
             services.AddFeatures(options => { options.AddPipelineExtension(new EventBrokerPublisherPipelineExtension()); }, new[] { GetType().Assembly });
-            services.AddEventPublisher(eventPublisherOptions => { eventPublisherOptions.LogOutgoingEventMessages = true; }, options => options.Application = StarApplication.Uspecificeret, config);
+            services.AddEventPublisher(options => options.Application = StarApplication.Uspecificeret, config);
             services.AddScoped<INotificationWriter, NotificationWriterAndReader>();
             services.AddTransient(x => (INotificationReader)x.GetRequiredService<INotificationWriter>());
         }

@@ -26,32 +26,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             _endpointProvider = serviceProvider.GetRequiredService<IVisiteringOgStatusEndpointProvider>();
         }
 
-        public async Task<GetGeneralExemptionsResponseDto> GetGeneralExemptions(GetGeneralExemptionsRequestDto body)
+        public async Task<GetGeneralExemptionsResponseDto> GetGeneralExemptions(ContactGroupTypeCodeList? contactGroupType, IEnumerable<AbsenceTypeCodeList> absences)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetGeneralExemptionsAsync(activeOrganisation, requestUserMetadata, body));
-        }
-
-        public async Task<GetGeneralExemptionsResponseDto> GetGeneralExemptions(Action<GetGeneralExemptionsRequestDtoWrapper>? action = null)
-        {
-            GetGeneralExemptionsRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForGetGeneralExemptionsInExemptionV1Facade();
-            action?.Invoke(input);
-            GetGeneralExemptionsRequestDto body = input.Build();
-
-            return await GetGeneralExemptions(body);
-        }
-
-        public class GetGeneralExemptionsRequestDtoWrapper
-        {
-             public ContactGroupTypeCodeList? ContactGroupType { get; set; }
-             public ICollection<AbsenceTypeCodeList> Absences { get; set; }
-
-             public GetGeneralExemptionsRequestDto Build()
-             {
-                 return new GetGeneralExemptionsRequestDto(Absences, ContactGroupType);
-             }
+            return await Execute(x => x.GetGeneralExemptionsAsync(contactGroupType, absences, activeOrganisation, requestUserMetadata));
         }
 
         protected override ExemptionClient GetServiceClient(HttpClient httpClient) => new ExemptionClient(httpClient);

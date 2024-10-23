@@ -1,6 +1,5 @@
 ﻿using Docker.DotNet.Models;
 using Microsoft.Playwright;
-using MongoDB.Bson.IO;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
@@ -11,7 +10,8 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
                                 _createJoblogCompanyCity, _createJoblogSearchStatusNotApplied, _createJoblogSearchStatusApplied, _createJoblogSearchStatusInterview,
                                 _createJoblogSearchStatusCompleted, _createJoblogApplicationTypePostedPosition, _createJoblogApplicationTypeUnsolicited,
                                 _createJoblogApplicationTypeNetwork, _createJoblogAppliedDigital, _createJoblogAppliedPersonal, _createJoblogAppliedByPhone,
-                                _createJoblogCancel, _createJoblogSave;
+                                _createJoblogCancel, _createJoblogSave, _createlogOtherEntryDescription, _createlogOtherEntryName, _createlogOtherEntryPostalCode,
+                                _createlogOtherEntryCity;
 
     public JoblogPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
@@ -46,5 +46,13 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         _createJoblogAppliedPersonal = Arguments.Page.GetByTestId("input-opret-joblog-applicationFormTypeApplied-Personligt");
         _createJoblogAppliedByPhone = Arguments.Page.GetByTestId("input-opret-joblog-applicationFormTypeApplied-Telefon");
 
+        //Tilføj anden aktivitet
+
+            //Hvilken slags aktivitet er det?
+        _createlogOtherEntryDescription = Arguments.Page.GetByTestId("input-opret-anden-aktivitet-description");
+            //Om aktiviteten
+        _createlogOtherEntryName = Arguments.Page.GetByTestId("input-opret-anden-aktivitet-name");
+        _createlogOtherEntryPostalCode = Arguments.Page.GetByTestId("input-opret-anden-aktivitet-postal-code-and-city-postalCode");
+        _createlogOtherEntryCity = Arguments.Page.GetByTestId("input-opret-anden-aktivitet-postal-code-and-city-city");
     }
 }

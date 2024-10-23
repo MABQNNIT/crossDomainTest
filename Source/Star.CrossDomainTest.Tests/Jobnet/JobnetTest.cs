@@ -45,7 +45,8 @@ public class JobnetTest : TestBase
         }
     }
 
-    [Test, Ignore("Playwright issues")]
+    //[Test, Ignore("Playwright issues")]
+    [Test]
     [JiraIssue("JOBS-6465")]
     public async Task TestJobnetCvOplysninger()
     {
@@ -110,8 +111,8 @@ public class JobnetTest : TestBase
         }
     }
 
-    [Test, Ignore("Not running")]
-    //[Test]
+    //[Test, Ignore("Not running")]
+    [Test]
     [JiraIssue("TODO")]
     public async Task TestJobnetLogIndOgLogUd()
     {
@@ -127,5 +128,8 @@ public class JobnetTest : TestBase
             await loginPage.Menu.LogUd();
         }
     }
-
+    /*var v = await executor.InJobSearch().AsJobCenter("10100").Call(x => x.Cv.V2.GetCvAsPdf());
+    var pdf = v.ReturnValue.CvAsPdf.PdfData;
+    var v2 = await executor.InBorgerindsats().AsUnemploymentFund().Call(x => x.MinPlan.V1.GetMinPlan(Guid.Empty));
+    //v2.ReturnValue.MinPlanVersion.PlanVersionHaendelsestyper.*/
 }

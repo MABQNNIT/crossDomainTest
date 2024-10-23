@@ -7,8 +7,9 @@ public record TestUser(string Username, string Password);
 public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
 {
     private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton, _logInButton, _loginSavebutton,
-        _loginRegretButton, _contactJobcenter, _registerAsUnemployed, _supportAndHelp, _cprInputField;
-    public LogIndsidePage(UiTestArguments uiTestArguments) : base(uiTestArguments)
+                              _loginRegretButton, _contactJobcenter, _registerAsUnemployed, _supportAndHelp, _cprInputField;
+
+    public LogIndsidePage(UiTestArguments uiTestArguments) : base(uiTestArguments)  
     {
         _findYourNewJobSearchField = Arguments.Page.GetByTestId("input-soegefelt-logindside");
         _searchButton = Arguments.Page.GetByTestId("btn-soegknap-logindside");

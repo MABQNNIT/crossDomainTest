@@ -12,7 +12,6 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 public class JobnetTest : TestBase
 {
     [Test, Ignore("Not running")]
-    //[Test]
     [JiraIssue("TODO")]
     public async Task TestJobnetFindJob()
     {

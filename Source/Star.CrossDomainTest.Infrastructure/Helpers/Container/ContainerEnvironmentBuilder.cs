@@ -101,7 +101,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
     private async Task StartContainersAndObserveExitAsync()
     {
         var cancellationTokenSource = new CancellationTokenSource();
-        using var containerExitedObserver = ContainerExitedObserver.Start(Context.Containers, cancellationTokenSource);
+        await using var containerExitedObserver = ContainerExitedObserver.Start(Context.Containers, cancellationTokenSource);
 
         foreach (var eventReceiverAction in Context.EventReceiverActions)
         {

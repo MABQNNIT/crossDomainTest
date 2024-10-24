@@ -31,19 +31,19 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         //tilføj-modal
         _createSaveJobExperience = Arguments.Page.GetByTestId("btn-gem-arbejdserfaring-tilfoejmodal");
         _createCancelJobExperience = Arguments.Page.GetByTestId("btn-fortryd-arbejdserfaring-tilfoejmodal");
-        var createOccupationFieldJobExperience = Arguments.Page.Locator("div[data-testid='input-tilfoej-stillingsbetegnelse-occupation']");
+        var createOccupationFieldJobExperience = Arguments.Page.Locator("div[data-testid='input-tilfoej-arbejdserfaring-occupation']");
         _createOccupationFieldJobExperience = createOccupationFieldJobExperience.Locator("input[type='text']");
         _createCheckboxJobExperience = Arguments.Page.GetByTestId("input-checkbox-tilfoejmodal");
         _createSaveAndAddNewJobExperience = Arguments.Page.GetByTestId("btn-gem-og-tilfoej-ny-tilfoejmodal");
-        var createStartDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-tilfoej-stillingsbetegnelse-dateGroup-startDate']");
+        var createStartDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-tilfoej-arbejdserfaring-dateGroup-startDate']");
         _createStartDateJobExperience = createStartDatePickerParentDiv.Locator("input[type='text']");
         //rediger-modal
         _updateSaveJobExperience = Arguments.Page.GetByTestId("btn-gem-arbejdserfaring-redigermodal");
         _updateCancelJobExperience = Arguments.Page.GetByTestId("btn-fortryd-arbejdserfaring-redigermodal");
         _updateDeleteJobExperience = Arguments.Page.GetByTestId("btn-slet-arbejdserfaring-redigermodal");
-        var updateOccupationFieldJobExperience = Arguments.Page.Locator("div[data-testid='input-rediger-stillingsbetegnelse-occupation']");
+        var updateOccupationFieldJobExperience = Arguments.Page.Locator("div[data-testid='input-rediger-arbejdserfaring-occupation']");
         _updateOccupationFieldJobExperience = updateOccupationFieldJobExperience.Locator("input[type='text']");
-        var updateStartDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-rediger-stillingsbetegnelse-dateGroup-startDate']");
+        var updateStartDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-rediger-arbejdserfaring-dateGroup-startDate']");
         _updateStartDateJobExperience = updateStartDatePickerParentDiv.Locator("input[type='text']");
 
         //Uddannelse-accordionen

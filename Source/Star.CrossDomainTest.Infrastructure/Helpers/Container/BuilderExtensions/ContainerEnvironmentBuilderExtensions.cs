@@ -559,10 +559,12 @@ internal static class ContainerEnvironmentBuilderExtensions
             .DependsOnExpression(() => builder.Context.InitContainer)
             .DependsOnExpression(() => builder.Context.ContainerEnvironment.IdentityServer.WebApi)
             .DependsOnExpression(() => builder.Context.ContainerEnvironment.AuthAccessEngine.Database)
+            .DependsOnExpression(() => builder.Context.ContainerEnvironment.EventBroker.RabbitMq)
             .WithImage($"starplatform.azurecr.io/authaccessengine-webapi:{builder.Context.ContainerEnvironment.AuthAccessEngine.ImageVersion}")
             .WithName(builder.Context.GetName("authaccessengine"))
             .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
             .WithNetwork(builder.Context.Network)
+            .AddEventBrokerPublisherConfiguration(builder.Context.GetName)
             .WithEnvironment("ConnectionStrings__UserConnectionString", builder.Context.ContainerEnvironment.AuthAccessEngine.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableMedlemskabstilknytningsService}", "false") //overwrite this value in AuthAccessEngine
             .WithEnvironment("IdentityServer__Audience", "authaccessengine")

@@ -46,6 +46,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
                 .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                 .DependsOnExpression(() => builder.Context.InitContainer)
+                .DependsOnExpression(() => builder.Context.ContainerEnvironment.EventBroker.RabbitMq)
                 .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{builder.Context.ContainerEnvironment.JobSearch.ImageVersion}")
                 .WithName(builder.Context.GetName("jobsearch-webapi"))
                 .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)

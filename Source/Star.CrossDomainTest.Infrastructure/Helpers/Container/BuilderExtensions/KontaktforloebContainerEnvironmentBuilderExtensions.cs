@@ -1,4 +1,5 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
+using System.Runtime.ConstrainedExecution;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions
@@ -51,6 +52,9 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                     builder.Context.ContainerEnvironment.Kontaktforloeb.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
                 .WithEnvironment("ConnectionStrings__ProfileData",
                     builder.Context.ContainerEnvironment.ProfileDataDb!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
+                .WithEnvironment("DFDGCertInfo__CertificateFileName", "/https/clientcert.pfx")
+                .WithEnvironment("DFDGCertInfo__CertificatePassword", Constants.StarClientCert.Password)
+                .WithResourceMapping(GetStarCertificate(), "/https/clientcert.pfx")
                 .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
                 .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
                 .Build();

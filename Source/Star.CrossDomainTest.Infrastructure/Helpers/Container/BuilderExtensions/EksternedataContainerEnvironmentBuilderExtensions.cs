@@ -84,6 +84,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                     .AddBatchjobFeatures()
                     .WithNetwork(builder.Context.Network)
                     .AddEventBrokerPublisherConfiguration(builder.Context.GetName)
+                    .WithEnvironment("BatchLogServiceGateway__CertificateFileName", "/https/clientcert.pfx")
+                    .WithEnvironment("BatchLogServiceGateway__CertificatePassword", Constants.StarClientCert.Password)
                     .WithEnvironment("BiStaging",
                         builder.Context.ContainerEnvironment.EksterneData.StagingDatabase!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
                     .WithEnvironment("ConnectionStrings__BiStaging",

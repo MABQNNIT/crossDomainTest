@@ -208,6 +208,8 @@ public static class Extensions
     {
         return container
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableElasticApm}", "false")
-            .WithEnvironment($"FeatureManagement__{FeatureFlags.UseSerilogForKyndryl}", "false");
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.UseSerilogForKyndryl}", "false")
+            .WithEnvironment("FeatureManagement__EnableJsonConsoleFormat", "true")
+            .WithEnvironment("FeatureManagement__EnableFileLogging", "false");
     }
 }

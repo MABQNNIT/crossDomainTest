@@ -130,22 +130,8 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         });
     }
 
-    public Task OpretAndenAktivitet(string aktivitetsbeskrivelse = "kursus", string aktivitetsnavn = "drageflyver", string postnummer = "8250", 
-                                    string by = "Egaa")
-    {
-        return Execute(async arguments =>
-        {
-            await _createLogOtherEntry.ClickAsync();
-            await _createlogOtherEntryDescription.FillAsync(aktivitetsbeskrivelse);
-            await _createlogOtherEntryName.FillAsync(aktivitetsnavn);
-            await _createlogOtherEntryPostalCode.FillAsync(postnummer);
-            await _createlogOtherEntryCity.FillAsync(by);
-            await _createLogOtherEntrySave.ClickAsync();
-        });
-    }
-
     public Task RedigerJoblog(string stilling = "bager", string dato = "22-6-2023", string timer = "10", string virksomhedsnavn = "Build a bear",
-                string postnummer = "2300", string by = "Amager")
+               string postnummer = "2300", string by = "Amager")
     {
         return Execute(async arguments =>
         {
@@ -162,6 +148,51 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             await _updateJoblogApplicationTypeUnsolicited.ClickAsync();
             await _updateJoblogAppliedPersonal.ClickAsync();
             await _updateJoblogSave.ClickAsync();
+        });
+    }
+    public Task SletJobblog()
+    {
+        return Execute(async arguments =>
+        {
+            await _JoblogCardEdit.ClickAsync();
+            await ClickAndWait(() => _updateJoblogDelete.ClickAsync());
+        });
+    }
+
+    public Task OpretAndenAktivitet(string aktivitetsbeskrivelse = "kursus", string aktivitetsnavn = "drageflyver", string postnummer = "8250", 
+                                    string by = "Egaa")
+    {
+        return Execute(async arguments =>
+        {
+            await _createLogOtherEntry.ClickAsync();
+            await _createlogOtherEntryDescription.FillAsync(aktivitetsbeskrivelse);
+            await _createlogOtherEntryName.FillAsync(aktivitetsnavn);
+            await _createlogOtherEntryPostalCode.FillAsync(postnummer);
+            await _createlogOtherEntryCity.FillAsync(by);
+            await _createLogOtherEntrySave.ClickAsync();
+        });
+    }
+
+    public Task RedigerAndenAktivitet(string aktivitetsbeskrivelse = "aktivitet", string aktivitetsnavn = "vandkandeføre", string postnummer = "2300",
+                                      string by = "københavn s")
+    {
+        return Execute(async arguments =>
+        {
+            await _JoblogCardEdit.ClickAsync();
+            await _updatelogOtherEntryDescription.FillAsync(aktivitetsbeskrivelse);
+            await _updatelogOtherEntryName.FillAsync(aktivitetsnavn);
+            await _updatelogOtherEntryPostalCode.FillAsync(postnummer);
+            await _updatelogOtherEntryCity.FillAsync(by);
+            await _createLogOtherEntrySave.ClickAsync();
+        });
+    }
+
+    public Task SletAndenAktivitet()
+    {
+        return Execute(async arguments =>
+        {
+            await _JoblogCardEdit.ClickAsync();
+            await ClickAndWait(() => _updateLogOtherEntryDelete.ClickAsync());
         });
     }
 }

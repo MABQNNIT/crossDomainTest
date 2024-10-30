@@ -46,6 +46,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
 
             var container = new WebApiBuilderSit(port)
                 .DependsOnExpression(() => builder.Context.InitContainer)
+                .DependsOnExpression(() => builder.Context.ContainerEnvironment.EventBroker.RabbitMq)
                 .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
                 .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                 .WithImage(

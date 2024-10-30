@@ -40,6 +40,7 @@ using Star.Foundation.EventBroker.Shared.Notification;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Cqs.Decorators.EventBrokerPublisher;
 using Star.Foundation.Framework.DependencyInjection;
+using Star.Foundation.Framework.EventBroker;
 using Star.Foundation.Framework.Logging;
 using Star.Foundation.Framework.Utilities.Correlation;
 using System.Net.Http;
@@ -298,6 +299,7 @@ public class TestExecutor : IAsyncDisposable
         {
             //add event publishing dependencies
             var config = Container.Extensions.GetRabbitMqConfiguration("localhost");
+            config.Port = environment.EventBroker.RabbitMq.GetMappedPublicPort(5672);
             services.AddScoped<IIdentificationProvider, IdentificationProvider>();
             services.AddScoped<ICertificateSerialNumberResolver, CertificateSerialNumberResolver>();
             services.AddScoped<ICorrelationIdProvider, CorrelationIdProvider>();

@@ -72,7 +72,6 @@ public class JobnetTest : TestBase
     }
 
     [Test, Ignore("Not running")]
-    //[Test]
     [JiraIssue("JOBS-6524")]
     public async Task TestDitJobmatchJSJS()
     {
@@ -92,7 +91,6 @@ public class JobnetTest : TestBase
     }
 
     [Test, Ignore("Not running")]
-    //[Test]
     [JiraIssue("jobs-6525")]
     public async Task TestDitJobmatchAnsaettelsesbetingelser()
     {

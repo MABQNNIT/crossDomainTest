@@ -191,7 +191,9 @@ public static class Extensions
         return new RabbitMqConfiguration
         {
             VirtualHost = "/",
-            HostName = host
+            HostName = host,
+            //Password = Constants.RabbitMqPublisherUser.Password,
+            //UserName = Constants.RabbitMqPublisherUser.UserName
         };
     }
 

@@ -3,7 +3,7 @@ using Star.Foundation.Framework.Security;
 using System;
 using System.CodeDom.Compiler;
 
-namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
+namespace Star.CrossDomainTest.Infrastructure.Facades.Match
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
     public partial class JobannonceFacades

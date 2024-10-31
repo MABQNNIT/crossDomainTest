@@ -1,9 +1,11 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+﻿using Star.CrossDomainTest.Infrastructure.Attributes;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.FrameworkInternal
 {
     [TestFixture]
+    [Owner(Team.Faellesteknisk)]
     public class PersonaTest : ReusableEnvironmentTestBase
     {
         [Test]

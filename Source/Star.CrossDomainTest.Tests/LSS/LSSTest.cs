@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
+﻿using Star.CrossDomainTest.Infrastructure.Attributes;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
@@ -9,6 +10,7 @@ namespace Star.CrossDomainTest.Tests.LSS;
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]
 [Category("UiTest")]
+[Owner(Team.Plan)]
 public class LssTest : TestBase
 {   
     [Test]

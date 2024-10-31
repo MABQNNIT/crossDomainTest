@@ -1,4 +1,5 @@
 ﻿using Star.Borgerkommunikation.ClientApi.V1.Jobcentertilknytning;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
@@ -7,6 +8,7 @@ using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.Ekster
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {
     [TestFixture]
+    [Owner(Team.Plan)]
     public class PublishingEventForMunicipalityChangedTest : TestBase
     {
         [Test]

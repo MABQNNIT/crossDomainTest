@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Star.Borgerkommunikation.CodeLists;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
@@ -13,6 +14,7 @@ using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.Ekster
 
 namespace Star.CrossDomainTest.Tests.Examples;
 
+[Owner(Team.Faellesteknisk)]
 public class DemoApp : TestBase
 {
     // - This test is purely for technical demonstration of various features.
@@ -37,16 +39,15 @@ public class DemoApp : TestBase
         TestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true);
 
         // Create environment with above data and wait for it to be ready. The TestExecutor will manage the execution.
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
-        {
-            await CallDfdgWebService(executor);
+        await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
 
-            await ManualInsertEventsIntoEventBroker(executor);
-            await RunBatchJob(executor);
-            await LogFileInspection(executor);
-            await ExecuteSql(executor);
-            await VerifyIndirectCallsToCustomMock(executor);
-        }
+        await CallDfdgWebService(executor);
+
+        await ManualInsertEventsIntoEventBroker(executor);
+        await RunBatchJob(executor);
+        await LogFileInspection(executor);
+        await ExecuteSql(executor);
+        await VerifyIndirectCallsToCustomMock(executor);
     }
 
     [Test, Ignore("Test does only show syntax for now")]
@@ -152,7 +153,7 @@ public class DemoApp : TestBase
         //Publish the event in the event broker.
         //Remember to ensure that an event subscriber that listens to the event is started.
         //Otherwise the event will be lost in RabbitMq.
-        IActionCompletedResult result = await executor.InEventBroker().PublishEvent(evt);
+        _ = await executor.InEventBroker().PublishEvent(evt);
     }
 
     /// <param name="doReturnPerson">This argument is only to demonstrate that the TestPersonBuilder can also execute test cases with no persons involved</param>
@@ -206,7 +207,7 @@ public class DemoApp : TestBase
         // If you expect an error to occur you can use this syntax
         await executor
             .InJobSearch()
-            .AsCitizen()
+            .AsCitizen(StarApplication.JobSearch)
             .ExpectErrorCode(2002, x => x.CvWorkflow.V1.UpdateCvStatus());
     }
 

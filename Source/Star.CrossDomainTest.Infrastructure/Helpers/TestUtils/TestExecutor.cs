@@ -40,6 +40,7 @@ using Star.Foundation.EventBroker.Shared.Notification;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Cqs.Decorators.EventBrokerPublisher;
 using Star.Foundation.Framework.DependencyInjection;
+using Star.Foundation.Framework.EventBroker;
 using Star.Foundation.Framework.Logging;
 using Star.Foundation.Framework.Utilities.Correlation;
 using System.Net.Http;
@@ -76,7 +77,7 @@ public class TestExecutor : IAsyncDisposable
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
-    private const bool IsHeadLess = true;
+    private const bool IsHeadLess = false;
     private readonly bool _doDisposeEnvironment;
 
     /// <summary>
@@ -178,22 +179,36 @@ public class TestExecutor : IAsyncDisposable
                 .Build();
 
             var starIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
-            starIdentityFactory.WithIdentityTypeId(IdentityTypeCodeList.System2System)
+            starIdentityFactory
                 .WithIdentityKey(ExtractGuid(Constants.StarClientCert.SubjectName))
-                .WithDisplayName("System to System Star Test Identity")
+                .WithSystem2SystemUser(true)
                 .AsActiveIdentity()
-                .WithLastLogon(DateTime.Today.AddMinutes(-30))
-                .WithStarAccess();
+                .WithStarAccess()
+                .WithLastLogon(DateTime.Today.AddMinutes(-30));
             await starIdentityFactory.Create(new NullBuilderInput(), securityContext);
 
-            var gentofteIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
-            gentofteIdentityFactory.WithIdentityTypeId(IdentityTypeCodeList.System2System)
+            var jobcenterIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
+            jobcenterIdentityFactory
                 .WithIdentityKey(ExtractGuid(Constants.JobCenterClientCert.SubjectName))
-                .WithDisplayName("System to System Gentofte Test Identity")
+                .WithSystem2SystemUser(true)
                 .AsActiveIdentity()
                 .WithLastLogon(DateTime.Today.AddMinutes(-30))
-                .WithJobcenterGentofteAccess();
-            await gentofteIdentityFactory.Create(new NullBuilderInput(), securityContext);
+                .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, "10100")
+                .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, "75100")
+                .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, "53000")
+                .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, "15700");
+            await jobcenterIdentityFactory.Create(new NullBuilderInput(), securityContext);
+
+            var unemploymentFundIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
+            unemploymentFundIdentityFactory
+                .WithIdentityKey(ExtractGuid(Constants.UnemploymentFundClientCert.SubjectName))
+                .WithSystem2SystemUser(true)
+                .AsActiveIdentity()
+                .WithLastLogon(DateTime.Today.AddMinutes(-30))
+                .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, "15")
+                .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, "17")
+                .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, "42");
+            await unemploymentFundIdentityFactory.Create(new NullBuilderInput(), securityContext);
         }
     }
 
@@ -283,13 +298,14 @@ public class TestExecutor : IAsyncDisposable
         if (environment.EventBroker.RabbitMq is not null)
         {
             //add event publishing dependencies
-            var config = Container.Extensions.GetRabbitMqConfiguration("localhost", environment.EventBroker.RabbitMq.GetMappedPublicPort(5672));
+            var config = Container.Extensions.GetRabbitMqConfiguration("localhost");
+            config.Port = environment.EventBroker.RabbitMq.GetMappedPublicPort(5672);
             services.AddScoped<IIdentificationProvider, IdentificationProvider>();
             services.AddScoped<ICertificateSerialNumberResolver, CertificateSerialNumberResolver>();
             services.AddScoped<ICorrelationIdProvider, CorrelationIdProvider>();
             services.AddScoped<IEventMessageLogger, StarStructuredEventMessageLogger>();
             services.AddFeatures(options => { options.AddPipelineExtension(new EventBrokerPublisherPipelineExtension()); }, new[] { GetType().Assembly });
-            services.AddEventPublisher(eventPublisherOptions => { eventPublisherOptions.LogOutgoingEventMessages = true; }, options => options.Application = StarApplication.Uspecificeret, config);
+            services.AddEventPublisher(options => options.Application = StarApplication.Uspecificeret, config);
             services.AddScoped<INotificationWriter, NotificationWriterAndReader>();
             services.AddTransient(x => (INotificationReader)x.GetRequiredService<INotificationWriter>());
         }

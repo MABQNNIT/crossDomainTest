@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+﻿using Star.CrossDomainTest.Infrastructure.Attributes;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.EksternKommunikation.Events.Security.V1;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
@@ -9,6 +10,7 @@ internal class IamTest : TestBase
 {
     [Test]
     [JiraIssue("TODO")]
+    [Owner(Team.Faellesteknisk)]
     public async Task TestIam()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
@@ -8,7 +9,7 @@ namespace Star.CrossDomainTest.Tests.Access;
 [TestFixture]
 public class ScopesAndAccessTest : ReusableEnvironmentTestBase
 {
-    [TestCaseSource(typeof(TaxonomyAccessTestSource), nameof(TaxonomyAccessTestSource.TaxonomyTestCases))]
+    [TestCaseSource(typeof(TaxonomyAccessTestSource), nameof(TaxonomyAccessTestSource.TaxonomyTestCases)), Owner(Team.Jobsoegning)]
     public async Task TestAccessAndScopes(ScopesAndAccessTestData data)
     {
         var builder = TestPersonBuilder.NoTestPerson();

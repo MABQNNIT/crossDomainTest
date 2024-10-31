@@ -20,6 +20,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit_ext
             throw new NotImplementedException();
         }
 
+        public Komposit.EnrollmentV1Facade.EnrollAndBookRequestDtoWrapper GetDefaultDataForEnrollAndBookInEnrollmentV1Facade() => throw new NotImplementedException();
+
+        public Komposit.IllnessRegistrationV1Facade.CreateRecoveryAndBookRequestDtoWrapper GetDefaultDataForReportIllnessRecoveryAndBookInIllnessRegistrationV1Facade() => throw new NotImplementedException();
+
         public EmploymentV1Facade.UpdateEmploymentRequestDtoWrapper GetDefaultDataForUpdateEmploymentInEmploymentV1Facade() => throw new NotImplementedException();
     }
 }

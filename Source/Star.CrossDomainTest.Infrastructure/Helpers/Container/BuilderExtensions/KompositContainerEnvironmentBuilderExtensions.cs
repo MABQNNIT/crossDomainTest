@@ -59,7 +59,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .WithEnvironment("EksternKommunikation__BaseUrl", "https://" + builder.Context.GetName("eksternkommunikation-webapi"))
                 .WithEnvironment("Borgerkommunikation__BaseUrl", "https://" + builder.Context.GetName("borgerkommunikation-webapi"))
                 .WithEnvironment("EksterneData__BaseUrl", "https://" + builder.Context.GetName("apigateway") + "/api/eksternedata/")
-                .WithEnvironment("Virksomhedsindsats__BaseUrl", "https://" + builder.Context.GetName("virksomhedsindsats-webapi"))
+                .WithEnvironment("Virksomhedsindsats__BaseUrl", "https://" + builder.Context.GetName("apigateway") + "/api/virksomhedsindsats/")
                 .WithEnvironment("Ydelsesudstilling__BaseUrl", "https://" + builder.Context.GetName("apigateway") + "/api/ydelsesudstilling/")
                 .WithEnvironment("Taxonomy__BaseUrl", "https://" + builder.Context.GetName("apigateway") + "/api/taxonomy/")
                 //.WithEnvironment("PUPPETEER_EXECUTABLE_PATH", "/usr/bin/chromium-browser")

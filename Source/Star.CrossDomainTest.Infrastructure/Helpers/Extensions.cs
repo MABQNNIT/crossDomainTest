@@ -1,4 +1,8 @@
-﻿using System.Reflection;
+﻿using Microsoft.Playwright;
+using Star.AuthAccessEngine.CodeLists;
+using Star.AuthAccessEngine.CrossDomainTest;
+using Star.Foundation.Framework.CodeListEnums;
+using System.Reflection;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
@@ -28,5 +32,34 @@ internal static class Extensions
     internal static string[] GetLines(this string input)
     {
         return input.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
+    }
+
+    public static async Task EnsureThatTestIdExists(this IPage page, string testId)
+    {
+        var element = page.GetByTestId(testId);
+        if (await element.CountAsync() == 0 || !await element.IsVisibleAsync())
+        {
+            throw new Exception($"Element with testId '{testId}' not found or not visible.");
+        }
+    }
+
+    public static ITestIdentityCreator WithAccessRoleStar(this ITestIdentityCreator creator)
+    {
+        foreach (StarApplication starApplication in Enum.GetValues<StarApplication>())
+        {
+            creator = creator.WithAccessRole(AccessRoleCodeList.STAR, OrganisationTypeCodeList.STAR, ((int)starApplication).ToString());
+        }
+
+        return creator;
+    }
+
+    public static ITestIdentityCreator WithAccessRole(this ITestIdentityCreator creator, AccessRoleCodeList accessRole, OrganisationTypeCodeList organisationType, IEnumerable<string> organisationCodes)
+    {
+        foreach (string organisationCode in organisationCodes)
+        {
+            creator = creator.WithAccessRole(accessRole, organisationType, organisationCode);
+        }
+
+        return creator;
     }
 }

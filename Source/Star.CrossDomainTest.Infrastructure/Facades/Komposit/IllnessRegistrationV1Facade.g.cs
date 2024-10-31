@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.CodeDom.Compiler;
+using Star.Foundation.Framework.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
 {
@@ -25,23 +26,23 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
             _endpointProvider = serviceProvider.GetRequiredService<IKompositEndpointProvider>();
         }
 
-        public async Task CreateRecovery(Guid fravaerIdentifier, CreateRecoveryRequestDto body)
+        public async Task<CreateRecoveryResponseDto> CreateRecovery(Guid fravaerIdentifier, CreateRecoveryRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.CreateRecoveryAsync(civilRegistrationIdentifier, fravaerIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.CreateRecoveryAsync(civilRegistrationIdentifier, fravaerIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task CreateRecovery(Guid fravaerIdentifier, Action<CreateRecoveryRequestDtoWrapper>? action = null)
+        public async Task<CreateRecoveryResponseDto> CreateRecovery(Guid fravaerIdentifier, Action<CreateRecoveryRequestDtoWrapper>? action = null)
         {
             CreateRecoveryRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateRecoveryInIllnessRegistrationV1Facade();
             action?.Invoke(input);
             CreateRecoveryRequestDto body = input.Build();
 
-            await CreateRecovery(fravaerIdentifier, body);
+            return await CreateRecovery(fravaerIdentifier, body);
         }
 
         public class CreateRecoveryRequestDtoWrapper
@@ -56,19 +57,52 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
              }
         }
 
+        public async Task<ReportIllnessRecoveryAndBookResponseDto> ReportIllnessRecoveryAndBook(Guid fravaerIdentifier, CreateRecoveryAndBookRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.ReportIllnessRecoveryAndBookAsync(civilRegistrationIdentifier, fravaerIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<ReportIllnessRecoveryAndBookResponseDto> ReportIllnessRecoveryAndBook(Guid fravaerIdentifier, Action<CreateRecoveryAndBookRequestDtoWrapper>? action = null)
+        {
+            CreateRecoveryAndBookRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForReportIllnessRecoveryAndBookInIllnessRegistrationV1Facade();
+            action?.Invoke(input);
+            CreateRecoveryAndBookRequestDto body = input.Build();
+
+            return await ReportIllnessRecoveryAndBook(fravaerIdentifier, body);
+        }
+
+        public class CreateRecoveryAndBookRequestDtoWrapper
+        {
+             public Guid IllnessIdentifier { get; set; }
+             public InterviewContactTypeIdentifierType InterviewContactType { get; set; }
+             public DateTime BookingStartTime { get; set; }
+             public Guid InterviewOptionID { get; set; }
+             public string CaseWorkerIdentifier { get; set; }
+
+             public CreateRecoveryAndBookRequestDto Build()
+             {
+                 return new CreateRecoveryAndBookRequestDto(IllnessIdentifier, BookingStartTime, InterviewOptionID, CaseWorkerIdentifier, InterviewContactType);
+             }
+        }
+
         protected override IllnessRegistrationClient GetServiceClient(HttpClient httpClient) => new IllnessRegistrationClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
 
         private static ActiveOrganisationDto CreateActiveOrganisation(ISecurityContext securityContext)
         {
-            return new ActiveOrganisationDto(securityContext.ImpersonatedAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.ImpersonatedAuthority.OrganisationType);
+            return new ActiveOrganisationDto(securityContext.Actor.Authority.OrganisationCode, (OrganisationTypeCodeList)securityContext.Actor.Authority.OrganisationType);
         }
 
         private static RequestUserMetadataDto CreateRequestUserMetadata(ISecurityContext securityContext)
         {
-            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.CallingAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.CallingAuthority.OrganisationType);
-            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Caller.CallerType, securityContext.Caller.Email, securityContext.Caller.Identifier, securityContext.Caller.FullName);
+            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.GetOriginalActor().Authority.OrganisationCode, (OrganisationTypeCodeList)securityContext.GetOriginalActor().Authority.OrganisationType);
+            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Actor.Caller.CallerType, securityContext.Actor.Caller.Email, securityContext.Actor.Caller.Identifier, securityContext.Actor.Caller.FullName);
             return new RequestUserMetadataDto(DateTime.Now, requestOrganisationStructure, requestUserStructure);
         }
     }

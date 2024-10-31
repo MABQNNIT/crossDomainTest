@@ -1,3 +1,4 @@
+using Docker.DotNet;
 using DotNet.Testcontainers.Images;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
@@ -162,6 +163,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         return container;
     }
 
+
     private static async Task SeedDatabases(IEnumerable<DatabaseSeed> databaseSeeds)
     {
         foreach (var databaseSeed in databaseSeeds)
@@ -173,7 +175,7 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
     private async Task StartDatabaseServer(IEnumerable<DatabaseFiles> dataFilesList)
     {
-        await Context.ContainerEnvironment.DatabaseServer.Container.StartAsync();
+        await StartDatabaseServer();
 
         IEnumerable<Task> tasks = dataFilesList.Select(async item =>
         {
@@ -217,6 +219,27 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
 
         await Task.WhenAll(tasks);
         await Context.ContainerEnvironment.DatabaseServer.Container.GetExtendedEventWrapper().StartExtendedEvents();
+    }
+
+    private async Task StartDatabaseServer()
+    {
+        const int maxRetries = 3;
+
+        for (int i = 0; i < maxRetries; i++)
+        {
+            try
+            {
+                await Context.ContainerEnvironment.DatabaseServer.Container.StartAsync();
+                return;
+            }
+            catch (DockerApiException)
+            {
+                if (i >= maxRetries - 1)
+                {
+                    throw;
+                }
+            }
+        }
     }
 }
 

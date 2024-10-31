@@ -10,6 +10,7 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.CodeDom.Compiler;
+using Star.Foundation.Framework.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 {
@@ -106,15 +107,26 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
         public class UpdateEnrollmentRequestDtoWrapper
         {
-             public CurrentUnemploymentStatusTypeCodeList? CurrentUnemploymentStatus { get; set; }
+             public CurrentUnemploymentStatusTypeCodeList? CurrentUnemploymentStatusType { get; set; }
+             public ClientCategoryTypeCodeList? ClientCategoryType { get; set; }
              public UpdateEnrollmentTypeDto UpdateEnrollmentType { get; set; }
              public DateTime? EnrollmentEventDate { get; set; }
              public string CorrectionComment { get; set; }
 
              public UpdateEnrollmentRequestDto Build()
              {
-                 return new UpdateEnrollmentRequestDto(UpdateEnrollmentType, CorrectionComment, EnrollmentEventDate, CurrentUnemploymentStatus);
+                 return new UpdateEnrollmentRequestDto(UpdateEnrollmentType, CorrectionComment, EnrollmentEventDate, ClientCategoryType, CurrentUnemploymentStatusType);
              }
+        }
+
+        public async Task UpdateJobnetFlag()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateJobnetFlagAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId));
         }
 
         protected override EnrollmentClient GetServiceClient(HttpClient httpClient) => new EnrollmentClient(httpClient);
@@ -123,13 +135,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
         private static ActiveOrganisationDto CreateActiveOrganisation(ISecurityContext securityContext)
         {
-            return new ActiveOrganisationDto(securityContext.ImpersonatedAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.ImpersonatedAuthority.OrganisationType);
+            return new ActiveOrganisationDto(securityContext.Actor.Authority.OrganisationCode, (OrganisationTypeCodeList)securityContext.Actor.Authority.OrganisationType);
         }
 
         private static RequestUserMetadataDto CreateRequestUserMetadata(ISecurityContext securityContext)
         {
-            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.CallingAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.CallingAuthority.OrganisationType);
-            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Caller.CallerType, securityContext.Caller.Email, securityContext.Caller.Identifier, securityContext.Caller.FullName);
+            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.GetOriginalActor().Authority.OrganisationCode, (OrganisationTypeCodeList)securityContext.GetOriginalActor().Authority.OrganisationType);
+            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Actor.Caller.CallerType, securityContext.Actor.Caller.Email, securityContext.Actor.Caller.Identifier, securityContext.Actor.Caller.FullName);
             return new RequestUserMetadataDto(DateTime.Now, requestOrganisationStructure, requestUserStructure);
         }
     }

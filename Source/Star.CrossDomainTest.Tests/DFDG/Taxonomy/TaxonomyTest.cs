@@ -1,4 +1,5 @@
 using Microsoft.Data.SqlClient;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
@@ -16,6 +17,7 @@ using System.Text.Json.Serialization;
 namespace Star.CrossDomainTest.Tests.DFDG.Taxonomy;
 
 //TODO: Reorganize the tests to improve readability
+[Owner(Team.Jobsoegning)]
 public class TaxonomyTest : TestBase
 {
     [Test]
@@ -142,7 +144,7 @@ public class TaxonomyTest : TestBase
             x.EscoStar.V2.GetOccupation(testUri));
 
         // 2. Create job application in JobSearch
-        await executor.InJobSearch().AsCitizen().Call(x =>
+        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x =>
             x.Joboenske.V1.CreateJoboensker(handle.ReturnValue.Occupation.ConceptUriDa));
 
         // 3. Deactivate occupation in Taxonomy
@@ -153,9 +155,9 @@ public class TaxonomyTest : TestBase
 
         await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x =>
             x.EscoStar.V2.UpdateOccupation(new Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar.UpdateOccupationRequestDto(updateOccupationDto)));
-        
+
         // 4. Try to create another job application in JobSearch, but expect it to fail
-        await executor.InJobSearch().AsCitizen().ExpectErrorCode(
+        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).ExpectErrorCode(
             ErrorCode.ConceptUriDaExpired,
             x => x.Joboenske.V1.CreateJoboensker(handle.ReturnValue.Occupation.ConceptUriDa));
     }
@@ -232,7 +234,7 @@ public class TaxonomyTest : TestBase
         var taxonomyLogs = await GetLogs(executor.Environment.Taxonomy.WebApi!, LogLevel.Information);
         taxonomyLogs.Should().NotBeNull();
 
-        var requestLog = taxonomyLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestResponseLog");
+        var requestLog = taxonomyLogs.SingleOrDefault(req => req.Event?.Action == "RequestResponseLog");
         requestLog.Should().NotBeNull();
         requestLog!.Url.Path.Should().Be("/v2/EscoStar/occupations");
         requestLog!.Http.RequestMethod.Should().Be("GET");
@@ -358,7 +360,7 @@ public class TaxonomyTest : TestBase
             .Call(x => x.EscoStar.V2.GetOccupations(idempotentHeader));
         var taxonomyLogs = await GetLogs(executor.Environment.Taxonomy.WebApi!, LogLevel.Information);
 
-        var requestLog = taxonomyLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestResponseLog");
+        var requestLog = taxonomyLogs.SingleOrDefault(req => req.Event?.Action == "RequestResponseLog");
         requestLog.Should().NotBeNull();
         requestLog?.Url.Path.Should().Be("/v2/EscoStar/occupations");
         requestLog?.Labels.IdempotentHeader.Should().Be(idempotentHeader);
@@ -547,7 +549,7 @@ VALUES
         TestExecutor testExecutor)
     {
         var createOccupationDto = GetV1CreateOccupationDto();
-        var createResponse =  await testExecutor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V1.CreateOccupation(new CreateOccupationRequestDto(createOccupationDto)));
+        var createResponse = await testExecutor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V1.CreateOccupation(new CreateOccupationRequestDto(createOccupationDto)));
         var createAliasDto = new CreateAliasDto(
             alternativeLabelDa: "Helikopterpilot",
             conceptUriDa: createResponse.ReturnValue.ConceptUriDa,

@@ -1,8 +1,10 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+﻿using Star.CrossDomainTest.Infrastructure.Attributes;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.Komposit;
 
+[Owner(Team.Plan)]
 public class KompositTest : ReusableEnvironmentTestBase
 {
     [Test]
@@ -11,11 +13,10 @@ public class KompositTest : ReusableEnvironmentTestBase
     {
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment))
-        {
-            var result = await executor.InKomposit().AsStar().Call(x => x.CodeLists.V1.GetAllCodeLists());
-            result.ReturnValue.Should().HaveCountGreaterThan(1); // Antallet af elementer er ikke vigtigt for denne test
-        }
+        await using TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment);
+
+        var result = await executor.InKomposit().AsStar().Call(x => x.CodeLists.V1.GetAllCodeLists());
+        result.ReturnValue.Should().HaveCountGreaterThan(1); // Antallet af elementer er ikke vigtigt for denne test
     }
 
     [Test]

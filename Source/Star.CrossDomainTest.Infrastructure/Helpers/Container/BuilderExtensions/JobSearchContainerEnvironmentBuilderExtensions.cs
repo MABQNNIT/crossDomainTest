@@ -62,6 +62,10 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress",
                     builder.Context.ContainerEnvironment.AnkiroSearch?.Endpoint.GetEndpoint(builder.Context.ContainerEnvironment.AnkiroSearch
                         .ToDockerHttpEndpoint()))
+                .WithEnvironment("LetAsylCertInfo__CertificateFileName", "/https/clientcert.pfx")
+                .WithEnvironment("LetAsylCertInfo__CertificatePassword", Constants.StarClientCert.Password)
+                .WithEnvironment("DFDGCertInfo__CertificateFileName", "/https/clientcert.pfx")
+                .WithEnvironment("DFDGCertInfo__CertificatePassword", Constants.StarClientCert.Password)
                 .WithEnvironment("IdentityServer__Authority", builder.Context.ContainerEnvironment.IdentityServer.WebApi!.ToDockerHttpEndpoint())
                 .WithEnvironment("IdentityServer__ValidIssuer", $"{builder.Context.ContainerEnvironment.IdentityServer.GetIssuer()}")
                 .WithEnvironment("MedlemskabstilknytningsService__BaseUrl", builder.Context.ContainerEnvironment.Medlemskabstilknytning.WebApi!.ToDockerHttpEndpoint())
@@ -132,7 +136,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 new ContainerBuilder()
                     .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
                     .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
-                    .WithImage($"starplatform.azurecr.io/jobsearch-batchjobrunner:{builder.Context.ContainerEnvironment.JobSearch.ImageVersion}")
+                    .WithImage($"starplatform.azurecr.io/jobsearch-batch-job-runner:{builder.Context.ContainerEnvironment.JobSearch.ImageVersion}")
                     .WithName(builder.Context.GetName($"jobsearch-batchjobs-{batchJobName.ToLower()}"))
                     .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
                     .AddLogConfiguration("jobsearch-batchjobrunner")

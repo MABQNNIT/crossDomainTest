@@ -56,13 +56,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
              }
         }
 
-        public async Task<ActionResult> DeleteText(Guid externalIdentifier)
+        public async Task DeleteText(Guid externalIdentifier)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.DeleteTextAsync(externalIdentifier, activeOrganisation, requestUserMetadata, requestId));
+            await Execute(x => x.DeleteTextAsync(externalIdentifier, activeOrganisation, requestUserMetadata, requestId));
         }
 
         public async Task<ICollection<GetDynamicTextGroupDto>> GetAllGroups()
@@ -89,22 +89,22 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             return await Execute(x => x.GetTextsAsync(externalGroupIdentifier, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<ActionResult> UpdateText(string externalIdentifier, UpdateDynamicTextDto body)
+        public async Task UpdateText(string externalIdentifier, UpdateDynamicTextDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.UpdateTextAsync(externalIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+            await Execute(x => x.UpdateTextAsync(externalIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<ActionResult> UpdateText(string externalIdentifier, Action<UpdateDynamicTextDtoWrapper>? action = null)
+        public async Task UpdateText(string externalIdentifier, Action<UpdateDynamicTextDtoWrapper>? action = null)
         {
             UpdateDynamicTextDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateTextInDynamicTextV1Facade();
             action?.Invoke(input);
             UpdateDynamicTextDto body = input.Build();
 
-            return await UpdateText(externalIdentifier, body);
+            await UpdateText(externalIdentifier, body);
         }
 
         public class UpdateDynamicTextDtoWrapper

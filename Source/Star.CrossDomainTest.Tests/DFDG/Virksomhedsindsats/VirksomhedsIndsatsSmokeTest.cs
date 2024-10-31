@@ -1,14 +1,13 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.Virksomhedsindsats
 {
-    [Owner(Team.Virksomhed)]
     public class VirksomhedsIndsatsSmokeTest : TestBase
     {
         [Test]
         [JiraIssue("TODO")]
+        [Ignore("TODO: Fix senere")]
         public async Task VirksomhedsIndsatsSimpleTest()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

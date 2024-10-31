@@ -1,11 +1,9 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using ContactGroupTypeCodeList = Star.VisiteringOgStatus.ClientApi.Shared.ContactGroupTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 {
-    [Owner(Team.Plan)]
     public class PlanTest : TestBase
     {
         [Test]

@@ -8,7 +8,6 @@
         {
             _environment = environment;
         }
-
-        public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/virksomhedsindsats/";
+        public string GetEndpoint() => $"https://localhost:{_environment!.VirksomhedsIndsats!.WebApi!.GetMappedPublicPort(443)}/";
     }
 }

@@ -10,7 +10,6 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.CodeDom.Compiler;
-using Star.Foundation.Framework.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
 {
@@ -194,13 +193,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
             return await Execute(x => x.GetEntriesAsync(civilRegistrationIdentifier, fraDato, tilDato, jobsoegningsstatuser, andenlogning, joblogStatus, soege, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetHistoryJoblogResponseDto> GetEntriesHistory()
+        public async Task<GetJobSearchEntryResponseDto> GetJoblog(Guid joblogIdentifier)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetEntriesHistoryAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetJoblogAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetJoblogDocumentResponseDto> GetJoblogDocument(Guid dokumentIdentifier)
@@ -212,24 +211,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
             return await Execute(x => x.GetJoblogDocumentAsync(civilRegistrationIdentifier, dokumentIdentifier, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetJobSearchEntryResponseDto> GetJoblogJobsearch(Guid joblogIdentifier)
-        {
-            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetJoblogJobsearchAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata));
-        }
-
-        public async Task<GetMaximalDistanceInKmResponseDto> GetJoblogMaximumDistanceInKm(DateTime? fraTidspunkt)
-        {
-            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetJoblogMaximumDistanceInKmAsync(civilRegistrationIdentifier, fraTidspunkt, activeOrganisation, requestUserMetadata));
-        }
-
         public async Task<GetJoblogOtherEntryResponseDto> GetJoblogOtherEntry(Guid joblogIdentifier)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -237,87 +218,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetJoblogOtherEntryAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata));
-        }
-
-        public async Task<GetJoblogPersonsResponseDto> GetJoblogPersons(JoblogPersonsFilterRequestDto body)
-        {
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            return await Execute(x => x.GetJoblogPersonsAsync(activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task<GetJoblogPersonsResponseDto> GetJoblogPersons(Action<JoblogPersonsFilterRequestDtoWrapper>? action = null)
-        {
-            JoblogPersonsFilterRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForGetJoblogPersonsInJoblogV1Facade();
-            action?.Invoke(input);
-            JoblogPersonsFilterRequestDto body = input.Build();
-
-            return await GetJoblogPersons(body);
-        }
-
-        public class JoblogPersonsFilterRequestDtoWrapper
-        {
-             public DateTime StartDate { get; set; }
-             public DateTime EndDate { get; set; }
-             public ICollection<JoblogMaalgruppeTypeCodeList> TargetGroups { get; set; }
-             public int? MinActiveJoblogs { get; set; }
-             public int? MaxActiveJoblogs { get; set; }
-             public int? MinZipCodes { get; set; }
-             public int? MaxZipCodes { get; set; }
-             public int? MinDaysWithJoblogRequired { get; set; }
-             public int? MaxDaysWithJoblogRequired { get; set; }
-             public int? UnemploymentFundBranchCode { get; set; }
-             public ICollection<KendsskabTilJobTypeCodeList> JobApplicationSourceTypes { get; set; }
-             public int? MaxJobApplications { get; set; }
-             public int? MaxJobCvs { get; set; }
-             public PagingOptionsDto PagingOptions { get; set; }
-             public JoblogTravelTimeFilterDto TravelTime { get; set; }
-             public JoblogDistanceFilterDto Distance { get; set; }
-
-             public JoblogPersonsFilterRequestDto Build()
-             {
-                 return new JoblogPersonsFilterRequestDto(Distance, UnemploymentFundBranchCode, TargetGroups, JobApplicationSourceTypes, MaxActiveJoblogs, MaxJobApplications, MaxZipCodes, MaxDaysWithJoblogRequired, MaxJobCvs, MinActiveJoblogs, MinZipCodes, MinDaysWithJoblogRequired, TravelTime, PagingOptions, EndDate, StartDate);
-             }
-        }
-
-        public async Task<GetOccupationFromJobSearchResponseDto> GetOccupationsFromJobSearchEntries(DateTime? fromDate)
-        {
-            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-
-            return await Execute(x => x.GetOccupationsFromJobSearchEntriesAsync(civilRegistrationIdentifier, fromDate, activeOrganisation, requestUserMetadata));
-        }
-
-        public async Task SetJobSearchEntryJobSearchStatus(Guid joblogIdentifier, SetJobSearchEntryJobSearchStatusRequestDto body)
-        {
-            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.SetJobSearchEntryJobSearchStatusAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task SetJobSearchEntryJobSearchStatus(Guid joblogIdentifier, Action<SetJobSearchEntryJobSearchStatusRequestDtoWrapper>? action = null)
-        {
-            SetJobSearchEntryJobSearchStatusRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForSetJobSearchEntryJobSearchStatusInJoblogV1Facade();
-            action?.Invoke(input);
-            SetJobSearchEntryJobSearchStatusRequestDto body = input.Build();
-
-            await SetJobSearchEntryJobSearchStatus(joblogIdentifier, body);
-        }
-
-        public class SetJobSearchEntryJobSearchStatusRequestDtoWrapper
-        {
-             public JobsoegningsstatusTypeCodeList JobSearchEntryStatus { get; set; }
-
-             public SetJobSearchEntryJobSearchStatusRequestDto Build()
-             {
-                 return new SetJobSearchEntryJobSearchStatusRequestDto(JobSearchEntryStatus);
-             }
         }
 
         public async Task SetJobSearchEntryStatus(Guid joblogIdentifier, SetJobSearchEntryStatusRequestDto body)
@@ -341,11 +241,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
 
         public class SetJobSearchEntryStatusRequestDtoWrapper
         {
-             public JoblogStatusTypeCodeList Status { get; set; }
+             public JobsoegningsstatusTypeCodeList JobSearchEntryStatus { get; set; }
 
              public SetJobSearchEntryStatusRequestDto Build()
              {
-                 return new SetJobSearchEntryStatusRequestDto(Status);
+                 return new SetJobSearchEntryStatusRequestDto(JobSearchEntryStatus);
              }
         }
 
@@ -513,13 +413,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
 
         private static ActiveOrganisationDto CreateActiveOrganisation(ISecurityContext securityContext)
         {
-            return new ActiveOrganisationDto(securityContext.Actor.Authority.OrganisationCode, (OrganisationTypeCodeList)securityContext.Actor.Authority.OrganisationType);
+            return new ActiveOrganisationDto(securityContext.ImpersonatedAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.ImpersonatedAuthority.OrganisationType);
         }
 
         private static RequestUserMetadataDto CreateRequestUserMetadata(ISecurityContext securityContext)
         {
-            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.GetOriginalActor().Authority.OrganisationCode, (OrganisationTypeCodeList)securityContext.GetOriginalActor().Authority.OrganisationType);
-            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Actor.Caller.CallerType, securityContext.Actor.Caller.Email, securityContext.Actor.Caller.Identifier, securityContext.Actor.Caller.FullName);
+            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.CallingAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.CallingAuthority.OrganisationType);
+            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Caller.CallerType, securityContext.Caller.Email, securityContext.Caller.Identifier, securityContext.Caller.FullName);
             return new RequestUserMetadataDto(DateTime.Now, requestOrganisationStructure, requestUserStructure);
         }
     }

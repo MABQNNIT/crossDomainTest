@@ -27,7 +27,7 @@ public abstract class ServiceFacadeBase<TService>
     {
         using IServiceScope scope = ServiceProvider.CreateScope();
         ICorrelationIdCollector collector = scope.ServiceProvider.GetRequiredService<ICorrelationIdCollector>();
-        IClientCertificate clientCert = ClientCertificateFactory.Create(SecurityContext.Actor.Authority.OrganisationType);
+        IClientCertificate clientCert = ClientCertificateFactory.Create(SecurityContext.ImpersonatedAuthority.OrganisationType);
 
         CustomHttpClient.CustomHttpClient httpClient = HttpClientFactory.Create(GetEndpoint(), clientCert);
 

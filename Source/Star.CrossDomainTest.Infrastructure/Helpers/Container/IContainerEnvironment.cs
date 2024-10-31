@@ -31,7 +31,6 @@ public interface IContainerEnvironment
     DatabaseContext? ProfileDataDb { get; }
     DatabaseContext? BrokerServicesDb { get; }
     AuthAccessEngineEnvironment AuthAccessEngine { get; }
-    MedlemskabstilknytningEnvironment Medlemskabstilknytning { get; }
     IdentityServerEnvironment IdentityServer { get; }
     //StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; }
     StarLoginUiEnvironment StarLoginUi { get; }

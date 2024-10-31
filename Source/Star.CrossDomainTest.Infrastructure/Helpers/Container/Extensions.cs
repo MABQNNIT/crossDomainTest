@@ -186,14 +186,13 @@ public static class Extensions
             .WithEnvironment("RabbitMq__PrefetchCount", "1");
     }
 
-    public static RabbitMqConfiguration GetRabbitMqConfiguration(string host)
+    public static RabbitMqConfiguration GetRabbitMqConfiguration(string host, ushort? port = null)
     {
         return new RabbitMqConfiguration
         {
+            PortNumber = port,
             VirtualHost = "/",
-            HostName = host,
-            //Password = Constants.RabbitMqPublisherUser.Password,
-            //UserName = Constants.RabbitMqPublisherUser.UserName
+            HostName = host
         };
     }
 
@@ -209,8 +208,6 @@ public static class Extensions
     {
         return container
             .WithEnvironment($"FeatureManagement__{FeatureFlags.EnableElasticApm}", "false")
-            .WithEnvironment($"FeatureManagement__{FeatureFlags.UseSerilogForKyndryl}", "false")
-            .WithEnvironment("FeatureManagement__EnableJsonConsoleFormat", "true")
-            .WithEnvironment("FeatureManagement__EnableFileLogging", "false");
+            .WithEnvironment($"FeatureManagement__{FeatureFlags.UseSerilogForKyndryl}", "false");
     }
 }

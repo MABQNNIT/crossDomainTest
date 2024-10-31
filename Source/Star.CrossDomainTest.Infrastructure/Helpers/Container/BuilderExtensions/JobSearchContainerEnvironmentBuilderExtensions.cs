@@ -10,7 +10,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
         public static IContainerEnvironmentBuilder WithJobSearch(this IContainerEnvironmentBuilder builder)
         {
             builder.Context.Applications.Add(StarApplication.JobSearch);
-            builder.WithFullIam();
             WithJobSearchDb(builder);
             WithJobSearchWebApi(builder);
             builder.WithEventReceiver(StarApplication.JobSearch, WithJobSearchEventReceiver);
@@ -42,11 +41,10 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
         {
             var port = PortManager.Instance.GetIncrementedWebApiPort(builder.Context.GetName("jobsearch-webapi"));
 
-            var container = new WebApiBuilderSit(port)
+            var container = new WebApiBuilderKyndryl(port)
                 .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
                 .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                 .DependsOnExpression(() => builder.Context.InitContainer)
-                .DependsOnExpression(() => builder.Context.ContainerEnvironment.EventBroker.RabbitMq)
                 .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{builder.Context.ContainerEnvironment.JobSearch.ImageVersion}")
                 .WithName(builder.Context.GetName("jobsearch-webapi"))
                 .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
@@ -55,6 +53,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .AddEventBrokerPublisherConfiguration(builder.Context.GetName)
                 .WithEnvironment("ConnectionStrings__UserConnectionString",
                     builder.Context.ContainerEnvironment.JobSearch.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
+                .WithEnvironment("ConnectionStrings__ProfileData",
+                    builder.Context.ContainerEnvironment.ProfileDataDb!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
                 .WithEnvironmentIfValueNotNull("DawaClientOptions:PostalCodesEndpoint",
                     builder.Context.ContainerEnvironment.Dawa?.Endpoint.GetEndpoint(builder.Context.ContainerEnvironment.Dawa.ToDockerHttpEndpoint()))
                 .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:ManagementWebServiceAddress",
@@ -63,17 +63,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .WithEnvironmentIfValueNotNull("AnkiroIndexingOptions:SearchWebServiceAddress",
                     builder.Context.ContainerEnvironment.AnkiroSearch?.Endpoint.GetEndpoint(builder.Context.ContainerEnvironment.AnkiroSearch
                         .ToDockerHttpEndpoint()))
-                .WithEnvironment("LetAsylCertInfo__CertificateFileName", "/https/clientcert.pfx")
-                .WithEnvironment("LetAsylCertInfo__CertificatePassword", Constants.StarClientCert.Password)
-                .WithEnvironment("DFDGCertInfo__CertificateFileName", "/https/clientcert.pfx")
-                .WithEnvironment("DFDGCertInfo__CertificatePassword", Constants.StarClientCert.Password)
-                .WithEnvironment("IdentityServer__Authority", builder.Context.ContainerEnvironment.IdentityServer.WebApi!.ToDockerHttpEndpoint())
-                .WithEnvironment("IdentityServer__ValidIssuer", $"{builder.Context.ContainerEnvironment.IdentityServer.GetIssuer()}")
-                .WithEnvironment("MedlemskabstilknytningsService__BaseUrl", builder.Context.ContainerEnvironment.Medlemskabstilknytning.WebApi!.ToDockerHttpEndpoint())
-                .WithEnvironment("IdentityServer__ClientId", "JobSearchMedlem")
-                .WithEnvironment("IdentityServer__ClientSecret", "FIG58wIi2zq2VD93")
-                .WithEnvironment("DFDGCertInfo__CertificateFileName", "/https/clientcert.pfx")
-                .WithEnvironment("DFDGCertInfo__CertificatePassword", Constants.StarClientCert.Password)
                 .WithEnvironment("Cache__Expiration", "00:00:00")
                 .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
                 .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
@@ -139,10 +128,10 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 new ContainerBuilder()
                     .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
                     .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
-                    .WithImage($"starplatform.azurecr.io/jobsearch-batch-job-runner:{builder.Context.ContainerEnvironment.JobSearch.ImageVersion}")
-                    .WithName(builder.Context.GetName($"jobsearch-batch-jobs-{batchJobName.ToLower()}"))
+                    .WithImage($"starplatform.azurecr.io/jobsearch-batchjobrunner:{builder.Context.ContainerEnvironment.JobSearch.ImageVersion}")
+                    .WithName(builder.Context.GetName($"jobsearch-batchjobs-{batchJobName.ToLower()}"))
                     .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
-                    .AddLogConfiguration("jobsearch-batch-job-runner")
+                    .AddLogConfiguration("jobsearch-batchjobrunner")
                     .AddBatchjobFeatures()
                     .WithNetwork(builder.Context.Network)
                     .AddEventBrokerPublisherConfiguration(builder.Context.GetName)

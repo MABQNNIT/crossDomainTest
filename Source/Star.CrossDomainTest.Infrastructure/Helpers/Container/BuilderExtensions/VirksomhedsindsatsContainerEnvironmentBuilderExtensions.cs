@@ -9,7 +9,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
         public static IContainerEnvironmentBuilder WithVirksomhedsindsats(this IContainerEnvironmentBuilder builder)
         {
             builder.Context.Applications.Add(StarApplication.Virksomhedsindsats);
-            builder.WithFullIam();
             WithVirksomhedsIndsatsDb(builder);
             WithVirksomhedsIndsatsWebApi(builder);
             builder.WithEventReceiver(StarApplication.Virksomhedsindsats, WithVirksomhedsIndsatsEventReceiver);
@@ -44,10 +43,9 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
         {
             var port = PortManager.Instance.GetIncrementedWebApiPort(builder.Context.GetName("virksomhedsindsats-webapi"));
 
-            var container = new WebApiBuilderSit(port)
-                .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
+            var container = new WebApiBuilderKyndryl(port)
                 .DependsOnExpression(() => builder.Context.InitContainer)
-                .DependsOnExpression(() => builder.Context.ContainerEnvironment.EventBroker.RabbitMq)
+                .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
                 .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                 .WithImage(
                     $"starplatform.azurecr.io/virksomhedsindsats-webapi:{builder.Context.ContainerEnvironment.VirksomhedsIndsats.ImageVersion}")
@@ -60,11 +58,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                     builder.Context.ContainerEnvironment.VirksomhedsIndsats.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
                 .WithEnvironment("ConnectionStrings__ProfileData",
                     builder.Context.ContainerEnvironment.ProfileDataDb!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
-                .WithEnvironment("IdentityServer__Authority", builder.Context.ContainerEnvironment.IdentityServer.WebApi!.ToDockerHttpEndpoint())
-                .WithEnvironment("IdentityServer__ValidIssuer", $"{builder.Context.ContainerEnvironment.IdentityServer.GetIssuer()}")
-                .WithEnvironment("MedlemskabstilknytningsService__BaseUrl", builder.Context.ContainerEnvironment.Medlemskabstilknytning.WebApi!.ToDockerHttpEndpoint())
-                .WithEnvironment("IdentityServer__ClientId", "VirksomhedsindsatsMedlem")
-                .WithEnvironment("IdentityServer__ClientSecret", "FIG58wIi2zq2VD94")
                 .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
                 .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
                 .Build();

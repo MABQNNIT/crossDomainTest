@@ -82,7 +82,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
         CvV3Facade.UpdateVolunteeringExperienceRequestDtoWrapper GetDefaultDataForUpdateVolunteeringExperienceInCvV3Facade();
         CvPresentationV1Facade.CreateCvRestrictedAccessToRequestDtoWrapper GetDefaultDataForCreateCvRestrictedAccessToInCvPresentationV1Facade();
         CvPresentationV1Facade.DeleteCvRestrictedAccessToRequestDtoWrapper GetDefaultDataForDeleteCvRestrictedAccessToInCvPresentationV1Facade();
-        CvPresentationV1Facade.UpdateEuresSelectionsRequestDtoWrapper GetDefaultDataForUpdateEuresCountrySelectionInCvPresentationV1Facade();
         CvSoegeV1Facade.SearchTextInputDtoWrapper GetDefaultDataForFritekstsoegningInCvSoegeV1Facade();
         CvSoegeV1Facade.SearchTextInputDtoWrapper GetDefaultDataForPerformFritekstsoegningInCvSoegeV1Facade();
         CvWorkflowV1Facade.UpdateCvStatusRequestDtoWrapper GetDefaultDataForUpdateCvStatusInCvWorkflowV1Facade();
@@ -90,8 +89,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
         JoblogV1Facade.CreateJoblogEntryRequestDtoWrapper GetDefaultDataForCreateJoblogInJoblogV1Facade();
         JoblogV1Facade.CreateJoblogDocumentRequestDtoWrapper GetDefaultDataForCreateJoblogDocumentInJoblogV1Facade();
         JoblogV1Facade.CreateJoblogOtherEntryRequestDtoWrapper GetDefaultDataForCreateJoblogOtherEntryInJoblogV1Facade();
-        JoblogV1Facade.JoblogPersonsFilterRequestDtoWrapper GetDefaultDataForGetJoblogPersonsInJoblogV1Facade();
-        JoblogV1Facade.SetJobSearchEntryJobSearchStatusRequestDtoWrapper GetDefaultDataForSetJobSearchEntryJobSearchStatusInJoblogV1Facade();
         JoblogV1Facade.SetJobSearchEntryStatusRequestDtoWrapper GetDefaultDataForSetJobSearchEntryStatusInJoblogV1Facade();
         JoblogV1Facade.SetOtherEntryStatusRequestDtoWrapper GetDefaultDataForSetOtherEntryStatusInJoblogV1Facade();
         JoblogV1Facade.UpdateJoblogEntryRequestDtoWrapper GetDefaultDataForUpdateJoblogInJoblogV1Facade();

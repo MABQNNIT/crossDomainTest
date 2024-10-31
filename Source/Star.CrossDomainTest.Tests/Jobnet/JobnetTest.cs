@@ -1,5 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
-using NUnit.Framework.Internal;
+﻿using NUnit.Framework.Internal;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
@@ -9,12 +8,11 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]
 [Category("UiTest")]
-[Owner(Team.Jobsoegning)]
 public class JobnetTest : TestBase
 {
-    [Test, Ignore("Not running")]
+    [Test]
     [JiraIssue("TODO")]
-    public async Task TestJobnetFindJob()
+    public async Task TestJobnetFindJob() 
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
@@ -23,9 +21,9 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            LogIndsidePage loginpage = await context.GotoLoginSide();
+            LogIndsidePage loginpage = await context.GotoHomePage();
             //await homePage.AcceptCookies();
-            FindJobPage findJobPage = await loginpage.FindYourNewJob();
+            FindJobPage findJobPage = await loginpage.FindYourNewJobSearch();
         }
     }
 
@@ -40,13 +38,12 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            LogIndsidePage loginPage = await context.GotoLoginSide();
-            //LogIndsidePage findJobLoggedInPage = await loginPage.LogInAs();
+            LogIndsidePage homePage = await context.GotoHomePage();
+            FindJobForsidePage findJobLoggedInPage = await homePage.LogIn("");
         }
     }
 
-    //[Test, Ignore("Playwright issues")]
-    [Test]
+    [Test, Ignore("Playwright issues")]
     [JiraIssue("JOBS-6465")]
     public async Task TestJobnetCvOplysninger()
     {
@@ -57,9 +54,9 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobForsidePage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
-            DitJobnetPage ditJobnetPage = await findJobForsidePage.Menu.OpenDitJobnet();
+            LogIndsidePage loginPage = await context.GotoHomePage();
+            FindJobForsidePage findJobLoggedInPage = await loginPage.LogIn("0101962067");
+            DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DineCvOplysningerPage dineCvOplysningerPage = await ditJobnetPage.OpenDineCvOplysninger();
             await dineCvOplysningerPage.GemObligatoriskeDele();
             await dineCvOplysningerPage.RedigerObligatoriskeDele();
@@ -72,7 +69,7 @@ public class JobnetTest : TestBase
     }
 
     [Test, Ignore("Not running")]
-    [JiraIssue("JOBS-6524")]
+    [JiraIssue("TODO")]
     public async Task TestDitJobmatchJSJS()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
@@ -82,16 +79,16 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobForsidePage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
-            DitJobnetPage ditJobnetPage = await findJobForsidePage.Menu.OpenDitJobnet();
+            LogIndsidePage loginpage = await context.GotoHomePage();
+            FindJobForsidePage findJobLoggedInPage = await loginpage.LogIn("");
+            DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
             await ditJobmatchPage.JegSoegerJobSom();
         }
     }
 
     [Test, Ignore("Not running")]
-    [JiraIssue("jobs-6525")]
+    [JiraIssue("TODO")]
     public async Task TestDitJobmatchAnsaettelsesbetingelser()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
@@ -101,18 +98,17 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobForsidePage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
-            DitJobnetPage ditJobnetPage = await findJobForsidePage.Menu.OpenDitJobnet();
+            LogIndsidePage homePage = await context.GotoHomePage();
+            FindJobForsidePage findJobLoggedInPage = await homePage.LogIn("");
+            DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
             await ditJobmatchPage.Ansaettelsesbetingelser();
         }
     }
 
-    //[Test, Ignore("Not running")]
-    [Test]
+    [Test, Ignore("Not running")]
     [JiraIssue("TODO")]
-    public async Task TestJobnetLogIndOgLogUd()
+    public async Task TestJobnetLogInd()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
@@ -121,9 +117,9 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
-            LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobForsidePage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
-            await loginPage.Menu.LogUd();
+            LogIndsidePage homePage = await context.GotoHomePage();
+            FindJobForsidePage findJobLoggedInPage = await homePage.LogIn("");
+            DitJobnetPage ditJobnetPage = await findJobLoggedInPage.OpenDitJobnet();
         }
     }
 }

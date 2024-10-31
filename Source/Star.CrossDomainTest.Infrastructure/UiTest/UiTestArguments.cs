@@ -4,6 +4,7 @@ using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 namespace Star.CrossDomainTest.Infrastructure.UiTest;
 
 /// <summary>
+/// 
 /// </summary>
 /// <param name="TestExecutor"></param>
 /// <param name="Playwright"></param>

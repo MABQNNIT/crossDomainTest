@@ -1,10 +1,8 @@
-using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.JobSearch;
 
-[Owner(Team.Jobsoegning)]
 public class JobSearchSmokeTest : TestBase
 {
     [Test]

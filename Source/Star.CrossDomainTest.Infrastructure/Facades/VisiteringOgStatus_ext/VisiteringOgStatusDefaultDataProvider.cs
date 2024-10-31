@@ -152,6 +152,11 @@
             throw new NotImplementedException();
         }
 
+        public ExemptionV1Facade.GetGeneralExemptionsRequestDtoWrapper GetDefaultDataForGetGeneralExemptionsInExemptionV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public IllnessRegistrationV1Facade.CreateRecoveryRequestDtoWrapper GetDefaultDataForCreateRecoveryInIllnessRegistrationV1Facade()
         {
             throw new NotImplementedException();
@@ -162,14 +167,7 @@
             throw new NotImplementedException();
         }
 
-        IllnessRecoveryInformationV1Facade.IllnessRecoveryInformationCreateIllnessRequestDtoWrapper IVisiteringOgStatusDefaultDataProvider.GetDefaultDataForCreateIllnessInIllnessRecoveryInformationV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public IllnessRecoveryInformationV1Facade.IllnessRecoveryInformationRequestDtoWrapper GetDefaultDataForCreateRecoveryInIllnessRecoveryInformationV1Facade()
-        {
-            throw new NotImplementedException();
-        }
+        public IllnessRecoveryInformationV1Facade.CreateIllnessRecoveryInformationRequestDtoWrapper GetDefaultDataForCreateIllnessInIllnessRecoveryInformationV1Facade()
+            => throw new NotImplementedException();
     }
 }

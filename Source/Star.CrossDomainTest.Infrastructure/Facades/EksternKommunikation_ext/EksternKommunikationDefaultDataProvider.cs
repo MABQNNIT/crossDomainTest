@@ -71,20 +71,5 @@
         {
             throw new NotImplementedException();
         }
-
-        public AbonnementV3Facade.CreateSubscriberSystemRequestDtoWrapper GetDefaultDataForCreateSubscriberSystemInAbonnementV3Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public AbonnementV3Facade.SyncSubscriptionRequestDtoWrapper GetDefaultDataForSyncSubscriptionsInAbonnementV3Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public AbonnementV3Facade.UpdateSubscriberSystemRequestDtoWrapper GetDefaultDataForUpdateSubscriberSystemInAbonnementV3Facade()
-        {
-            throw new NotImplementedException();
-        }
     }
 }

@@ -6,13 +6,13 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public partial class DynamicTextFacades
+    public partial class FindJobFacades
     {
-        public DynamicTextFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        public FindJobFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
-            V1 = new DynamicTextV1Facade(testPerson, securityContext, serviceProvider);
+            V1 = new FindJobV1Facade(testPerson, securityContext, serviceProvider);
         }
 
-        public DynamicTextV1Facade V1 { get; }
+        public FindJobV1Facade V1 { get; }
     }
 }

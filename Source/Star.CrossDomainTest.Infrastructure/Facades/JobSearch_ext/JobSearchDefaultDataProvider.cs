@@ -32,7 +32,6 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
             DriverLicenseType = DriverLicenseTypeCodeList.AM
         };
     }
-
     public CvV2Facade.CreateEducationRequestDtoWrapper GetDefaultDataForCreateEducationInCvV2Facade() => throw new NotImplementedException();
     public CvV3Facade.CreateEducationRequestDtoWrapper GetDefaultDataForCreateEducationInCvV3Facade() => throw new NotImplementedException();
     public CvV2Facade.CreateEverydayLifeInfoRequestDtoWrapper GetDefaultDataForCreateEverydayLifeInfoInCvV2Facade() => new CvV2Facade.CreateEverydayLifeInfoRequestDtoWrapper { Description = "My everyday life" };
@@ -124,10 +123,4 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
     public JoblogV1Facade.UpdateJoblogDocumentRequestDtoWrapper GetDefaultDataForUpdateJoblogDocumentInJoblogV1Facade() => throw new NotImplementedException();
 
     public JoblogV1Facade.UpdateJoblogOtherEntryRequestDtoWrapper GetDefaultDataForUpdateJoblogOtherEntryInJoblogV1Facade() => throw new NotImplementedException();
-
-    public CvPresentationV1Facade.UpdateEuresSelectionsRequestDtoWrapper GetDefaultDataForUpdateEuresCountrySelectionInCvPresentationV1Facade() => throw new NotImplementedException();
-
-    public JoblogV1Facade.JoblogPersonsFilterRequestDtoWrapper GetDefaultDataForGetJoblogPersonsInJoblogV1Facade() => throw new NotImplementedException();
-
-    public JoblogV1Facade.SetJobSearchEntryJobSearchStatusRequestDtoWrapper GetDefaultDataForSetJobSearchEntryJobSearchStatusInJoblogV1Facade() => throw new NotImplementedException();
 }

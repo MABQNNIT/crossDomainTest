@@ -12,9 +12,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
         AbonnementV2Facade.CreateSubscriberSystemRequestDtoWrapper GetDefaultDataForCreateSubscriberSystemInAbonnementV2Facade();
         AbonnementV2Facade.SyncSubscriptionRequestDtoWrapper GetDefaultDataForSyncSubscriptionsInAbonnementV2Facade();
         AbonnementV2Facade.UpdateSubscriberSystemRequestDtoWrapper GetDefaultDataForUpdateSubscriberSystemInAbonnementV2Facade();
-        AbonnementV3Facade.CreateSubscriberSystemRequestDtoWrapper GetDefaultDataForCreateSubscriberSystemInAbonnementV3Facade();
-        AbonnementV3Facade.SyncSubscriptionRequestDtoWrapper GetDefaultDataForSyncSubscriptionsInAbonnementV3Facade();
-        AbonnementV3Facade.UpdateSubscriberSystemRequestDtoWrapper GetDefaultDataForUpdateSubscriberSystemInAbonnementV3Facade();
         BeskedV1Facade.GenafsendWebservicebeskederRequestDtoWrapper GetDefaultDataForGenafsendWebservicebeskederInBeskedV1Facade();
         BeskedV2Facade.ResendMessagesRequestDtoWrapper GetDefaultDataForResendMessagesInBeskedV2Facade();
         BeskedtypeV1Facade.CreateDistributionsstrategiRequestDtoWrapper GetDefaultDataForCreateDistributionsstrategiInBeskedtypeV1Facade();

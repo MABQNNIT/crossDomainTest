@@ -1,11 +1,8 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
-using Star.Foundation.Framework.ErrorHandling;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.Security;
 
-[Owner(Team.Plan)]
 public class SecurityTests : TestBase
 {
     [Test]
@@ -19,13 +16,14 @@ public class SecurityTests : TestBase
             .WithUnemploymentFund()
             .WithExternalOperatorRun();
 
-        await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
-
-        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
-        await executor.InJobSearch().AsStar().Call(x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
-        await executor.InJobSearch().AsJobCenter().Call(x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
-        await executor.InJobSearch().AsUnemploymentFund().Call(x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
-        await executor.InJobSearch().AsExternalOperator().Call(x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            await executor.InJobSearch().AsCitizen().Call(x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
+            await executor.InJobSearch().AsStar().Call(x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
+            await executor.InJobSearch().AsJobCenter().Call(x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
+            await executor.InJobSearch().AsUnemploymentFund().Call(x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
+            await executor.InJobSearch().AsExtermalOperator().Call(x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
+        }
     }
 
     [Test]
@@ -39,17 +37,18 @@ public class SecurityTests : TestBase
             .WithUnemploymentFund()
             .WithExternalOperatorRun();
 
-        await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
-
-        const int expectedErrorCode = 4575;
-        await executor.InJobSearch().AsJobCenter("75100").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
-        await executor.InJobSearch().AsUnemploymentFund("17").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
-        await executor.InJobSearch().AsExternalOperator("00000000", "10100").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            const int expectedErrorCode = 4575;
+            await executor.InJobSearch().AsJobCenter("75100").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
+            await executor.InJobSearch().AsUnemploymentFund("17").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
+            await executor.InJobSearch().AsExtermalOperator("00000000", "10100").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
+        }
     }
 
     [Test]
     [JiraIssue("TODO")]
-    public async Task CallWebService_AsVariousOrganisationsNotAssociatedWithCallingUser_ExpectPermissionDeniedWithErrorCode4575()
+    public async Task CallWebService_AsVariousOrganisationsNotAssociatedWithCallingUser_ExpectPermissionDeniedWithErrorCode1100()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
@@ -58,13 +57,14 @@ public class SecurityTests : TestBase
             .WithUnemploymentFund()
             .WithExternalOperatorRun();
 
-        await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
-
-        const int expectedErrorCode = ExceptionHelper.Code.NOT_AUTHORIZED;
-        await executor.InJobSearch().AsStar(StarApplication.EOeS).ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
-        await executor.InJobSearch().AsJobCenter("47900").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
-        await executor.InJobSearch().AsUnemploymentFund("95").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
-        await executor.InJobSearch().AsExternalOperator("12345678", "47900").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            const int expectedErrorCode = 1100;
+            await executor.InJobSearch().AsStar(StarApplication.EOeS).ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
+            await executor.InJobSearch().AsJobCenter("47900").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
+            await executor.InJobSearch().AsUnemploymentFund("95").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
+            await executor.InJobSearch().AsExtermalOperator("12345678", "47900").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
+        }
     }
 
     private IContainerEnvironmentBuilder GetEnvironmentBuilder()

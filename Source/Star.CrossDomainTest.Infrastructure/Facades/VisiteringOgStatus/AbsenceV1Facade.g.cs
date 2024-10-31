@@ -10,7 +10,6 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.CodeDom.Compiler;
-using Star.Foundation.Framework.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 {
@@ -57,7 +56,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
              public CreateAbsenceRequestDto Build()
              {
-                 return new CreateAbsenceRequestDto(NotificationDate, AbsenceIdentifier, AbsenceCauseTypeidentifier, AbsenceComment, AbsenceTypeidentifier, EndDate, StartDate);
+                 return new CreateAbsenceRequestDto(NotificationDate, AbsenceCauseTypeidentifier, AbsenceComment, AbsenceTypeidentifier, AbsenceIdentifier, EndDate, StartDate);
              }
         }
 
@@ -139,13 +138,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
         private static ActiveOrganisationDto CreateActiveOrganisation(ISecurityContext securityContext)
         {
-            return new ActiveOrganisationDto(securityContext.Actor.Authority.OrganisationCode, (OrganisationTypeCodeList)securityContext.Actor.Authority.OrganisationType);
+            return new ActiveOrganisationDto(securityContext.ImpersonatedAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.ImpersonatedAuthority.OrganisationType);
         }
 
         private static RequestUserMetadataDto CreateRequestUserMetadata(ISecurityContext securityContext)
         {
-            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.GetOriginalActor().Authority.OrganisationCode, (OrganisationTypeCodeList)securityContext.GetOriginalActor().Authority.OrganisationType);
-            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Actor.Caller.CallerType, securityContext.Actor.Caller.Email, securityContext.Actor.Caller.Identifier, securityContext.Actor.Caller.FullName);
+            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.CallingAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.CallingAuthority.OrganisationType);
+            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Caller.CallerType, securityContext.Caller.Email, securityContext.Caller.Identifier, securityContext.Caller.FullName);
             return new RequestUserMetadataDto(DateTime.Now, requestOrganisationStructure, requestUserStructure);
         }
     }

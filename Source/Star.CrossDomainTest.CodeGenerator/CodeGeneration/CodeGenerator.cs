@@ -59,8 +59,6 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
             builder.AppendLine($"    public interface I{catalogName}DefaultDataProvider");
             builder.AppendLine("    {");
 
-            HashSet<string> usedMethodNames = new HashSet<string>();
-
             foreach (var service in services.OrderBy(x => x.Name).ThenBy(x => x.Version))
             {
                 foreach (var operation in service.Operations.OrderBy(x => x.Name))
@@ -70,14 +68,7 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
                     if (bodyArgument != null)
                     {
                         string bodyArgumentTypeName = bodyArgument.Type.Format() + "Wrapper";
-                        string methodName = $"GetDefaultDataFor{operation.Name}In{service.Name}V{service.Version}Facade";
-
-                        if (!usedMethodNames.Contains(methodName))
-                        {
-                            builder.AppendLine($"        {service.Name}V{service.Version}Facade.{bodyArgumentTypeName} {methodName}();");
-                        }
-
-                        usedMethodNames.Add(methodName);
+                        builder.AppendLine($"        {service.Name}V{service.Version}Facade.{bodyArgumentTypeName} GetDefaultDataFor{operation.Name}In{service.Name}V{service.Version}Facade();");
                     }
                 }
             }
@@ -106,7 +97,6 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
             builder.AppendLine("using System.Net.Http;");
             builder.AppendLine("using System.Threading.Tasks;");
             builder.AppendLine("using System.CodeDom.Compiler;");
-            builder.AppendLine("using Star.Foundation.Framework.Extensions;");
             builder.AppendLine();
             builder.AppendLine($"namespace Star.CrossDomainTest.Infrastructure.Facades.{catalogName}");
             builder.AppendLine("{");
@@ -219,13 +209,13 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
 
             builder.AppendLine("        private static ActiveOrganisationDto CreateActiveOrganisation(ISecurityContext securityContext)");
             builder.AppendLine("        {");
-            builder.AppendLine("            return new ActiveOrganisationDto(securityContext.Actor.Authority.OrganisationCode, (OrganisationTypeCodeList)securityContext.Actor.Authority.OrganisationType);");
+            builder.AppendLine("            return new ActiveOrganisationDto(securityContext.ImpersonatedAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.ImpersonatedAuthority.OrganisationType);");
             builder.AppendLine("        }");
             builder.AppendLine();
             builder.AppendLine("        private static RequestUserMetadataDto CreateRequestUserMetadata(ISecurityContext securityContext)");
             builder.AppendLine("        {");
-            builder.AppendLine("            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.GetOriginalActor().Authority.OrganisationCode, (OrganisationTypeCodeList)securityContext.GetOriginalActor().Authority.OrganisationType);");
-            builder.AppendLine("            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Actor.Caller.CallerType, securityContext.Actor.Caller.Email, securityContext.Actor.Caller.Identifier, securityContext.Actor.Caller.FullName);");
+            builder.AppendLine("            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.CallingAuthority.OrganisationCode, (OrganisationTypeCodeList)securityContext.CallingAuthority.OrganisationType);");
+            builder.AppendLine("            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Caller.CallerType, securityContext.Caller.Email, securityContext.Caller.Identifier, securityContext.Caller.FullName);");
             builder.AppendLine("            return new RequestUserMetadataDto(DateTime.Now, requestOrganisationStructure, requestUserStructure);");
             builder.AppendLine("        }");
             builder.AppendLine("    }");

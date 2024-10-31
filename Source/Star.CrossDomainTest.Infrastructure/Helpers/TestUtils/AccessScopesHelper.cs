@@ -17,6 +17,5 @@ public static class AccessScopesHelper
         .WithAccessScope(AccessScopeCodeList.EksternKommunikationBeskedtypeStarOnlyRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.EksterneData))
         .WithAccessScope(AccessScopeCodeList.KompositMinplanRead, OrganisationTypeCodeList.STAR, Convert.ToString((int)StarApplication.Komposit))
         .WithAccessAsSTAR(StarApplication.DFDG, AccessRoleCodeList.STAR)
-        .WithAccessAsSTAR(StarApplication.Komposit, AccessRoleCodeList.STAR)
-        .WithAccessAsSTAR(StarApplication.JobSearch, AccessRoleCodeList.STAR);
+        .WithAccessAsSTAR(StarApplication.Komposit, AccessRoleCodeList.STAR);
 }

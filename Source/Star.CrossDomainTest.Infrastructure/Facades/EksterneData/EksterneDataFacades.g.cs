@@ -10,7 +10,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
     {
         public EksterneDataFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
-            AsylData = new AsylDataFacades(testPerson, securityContext, serviceProvider);
             Borgerstamdata = new BorgerstamdataFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
             CountryInformation = new CountryInformationFacades(testPerson, securityContext, serviceProvider);
@@ -22,7 +21,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
             UnemploymentFund = new UnemploymentFundFacades(testPerson, securityContext, serviceProvider);
         }
 
-        public AsylDataFacades AsylData { get; }
         public BorgerstamdataFacades Borgerstamdata { get; }
         public CodeListsFacades CodeLists { get; }
         public CountryInformationFacades CountryInformation { get; }

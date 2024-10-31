@@ -1,5 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.EksterneDataTestContext;
@@ -7,7 +6,6 @@ using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.Ekster
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {
     [TestFixture]
-    [Owner(Team.Plan)]
     public class PublishingEventForCitizenBecommingDeadTest : TestBase
     {
         [Test]
@@ -44,52 +42,53 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithPersonName()
                 .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø");
 
-            await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+            {
+                await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.CreateCv());
 
-            await executor.InJobSearch().AsStar().Call(x => x.Cv.V3.CreateCv());
+                // Check at alt er sat korrekt op
+                var henvisningerBefore = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetAndenAktoerHenvisninger());
+                Assert.That(1, Is.EqualTo(henvisningerBefore.ReturnValue.Henvisninger.Count));
+                Assert.That(andenAktoerInitialSlutDato, Is.EqualTo(henvisningerBefore.ReturnValue.Henvisninger.ElementAt(0).SlutDato));
 
-            // Check at alt er sat korrekt op
-            var henvisningerBefore = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetAndenAktoerHenvisninger());
-            Assert.That(1, Is.EqualTo(henvisningerBefore.ReturnValue.Henvisninger.Count));
-            Assert.That(andenAktoerInitialSlutDato, Is.EqualTo(henvisningerBefore.ReturnValue.Henvisninger.ElementAt(0).SlutDato));
+                var aktivitetstillaegBefore = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
+                Assert.That(aktivitetstillaegBefore.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato, Is.Null);
 
-            var aktivitetstillaegBefore = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
-            Assert.That(aktivitetstillaegBefore.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato, Is.Null);
+                var indkaldelserBefore = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V1.GetIndkaldelser());
+                Assert.That(1, Is.EqualTo(indkaldelserBefore.ReturnValue.Indkaldelser.Count));
 
-            var indkaldelserBefore = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V1.GetIndkaldelser());
-            Assert.That(1, Is.EqualTo(indkaldelserBefore.ReturnValue.Indkaldelser.Count));
+                var fristBefore = await executor.InKontaktforloeb().AsStar().Call(x => x.Frist.V1.GetFrist());
+                Assert.That(Kontaktforloeb.ClientApi.Shared.FriststatusTypeCodeList.AktivFrist, Is.EqualTo(fristBefore.ReturnValue.Frister.ElementAt(0).FriststatusType));
 
-            var fristBefore = await executor.InKontaktforloeb().AsStar().Call(x => x.Frist.V1.GetFrist());
-            Assert.That(Kontaktforloeb.ClientApi.Shared.FriststatusTypeCodeList.AktivFrist, Is.EqualTo(fristBefore.ReturnValue.Frister.ElementAt(0).FriststatusType));
+                var cvBefore = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
+                Assert.That(cvBefore.ReturnValue.CvCoreInfo.IsActive, Is.True);
 
-            var cvBefore = await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.Cv.V3.GetCv());
-            Assert.That(cvBefore.ReturnValue.CvCoreInfo.IsActive, Is.True);
+                // Act
 
-            // Act
+                // Giv borger status død i BI og afvikl EventPublisher
+                await executor.InEksterneData().ExecuteDbOperationInStagingAsync(InsertCitizenBecommingDead);
+                await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 
-            // Giv borger status død i BI og afvikl EventPublisher
-            await executor.InEksterneData().ExecuteDbOperationInStagingAsync(InsertCitizenBecommingDead);
-            await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
+                // Assert
 
-            // Assert
+                var henvisningerAfter = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetAndenAktoerHenvisninger());
+                Assert.That(1, Is.EqualTo(henvisningerAfter.ReturnValue.Henvisninger.Count));
+                Assert.That(DateTime.Today, Is.EqualTo(henvisningerAfter.ReturnValue.Henvisninger.ElementAt(0).SlutDato));
 
-            var henvisningerAfter = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetAndenAktoerHenvisninger());
-            Assert.That(1, Is.EqualTo(henvisningerAfter.ReturnValue.Henvisninger.Count));
-            Assert.That(DateTime.Today, Is.EqualTo(henvisningerAfter.ReturnValue.Henvisninger.ElementAt(0).SlutDato));
+                var aktivitetstillaegAfter = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
+                Assert.That(1, Is.EqualTo(aktivitetstillaegAfter.ReturnValue.Aktivitetstillaeg.Count));
+                Assert.That(DateTime.Today, Is.EqualTo(aktivitetstillaegAfter.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato.Value.Date));
 
-            var aktivitetstillaegAfter = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
-            Assert.That(1, Is.EqualTo(aktivitetstillaegAfter.ReturnValue.Aktivitetstillaeg.Count));
-            Assert.That(DateTime.Today, Is.EqualTo(aktivitetstillaegAfter.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato.Value.Date));
+                var indkaldelserAfter = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V1.GetIndkaldelser());
+                Assert.That(0, Is.EqualTo(indkaldelserAfter.ReturnValue.Indkaldelser.Count));
 
-            var indkaldelserAfter = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V1.GetIndkaldelser());
-            Assert.That(0, Is.EqualTo(indkaldelserAfter.ReturnValue.Indkaldelser.Count));
+                var fristAfter = await executor.InKontaktforloeb().AsStar().Call(x => x.Frist.V1.GetFrist());
+                Assert.That(Kontaktforloeb.ClientApi.Shared.FriststatusTypeCodeList.AdministrativtLukketFrist, Is.EqualTo(fristAfter.ReturnValue.Frister.ElementAt(0).FriststatusType));
 
-            var fristAfter = await executor.InKontaktforloeb().AsStar().Call(x => x.Frist.V1.GetFrist());
-            Assert.That(Kontaktforloeb.ClientApi.Shared.FriststatusTypeCodeList.AdministrativtLukketFrist, Is.EqualTo(fristAfter.ReturnValue.Frister.ElementAt(0).FriststatusType));
-
-            await executor.InJobSearch().RunBatchJob(x => x.HandleDeceasedPersons);
-            var cvAfter = await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.Cv.V3.GetCv());
-            Assert.That(cvAfter.ReturnValue.CvCoreInfo.IsActive, Is.False);
+                await executor.InJobSearch().RunBatchJob(x => x.HandleDeceasedPersons);
+                var cvAfter = await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.GetCv());
+                Assert.That(cvAfter.ReturnValue.CvCoreInfo.IsActive, Is.False);
+            }
         }
 
         private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()

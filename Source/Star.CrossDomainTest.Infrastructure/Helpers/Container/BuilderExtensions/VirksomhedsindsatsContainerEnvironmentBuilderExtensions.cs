@@ -45,9 +45,9 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             var port = PortManager.Instance.GetIncrementedWebApiPort(builder.Context.GetName("virksomhedsindsats-webapi"));
 
             var container = new WebApiBuilderSit(port)
+                .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
                 .DependsOnExpression(() => builder.Context.InitContainer)
                 .DependsOnExpression(() => builder.Context.ContainerEnvironment.EventBroker.RabbitMq)
-                .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
                 .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                 .WithImage(
                     $"starplatform.azurecr.io/virksomhedsindsats-webapi:{builder.Context.ContainerEnvironment.VirksomhedsIndsats.ImageVersion}")

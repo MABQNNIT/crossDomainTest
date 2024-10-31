@@ -39,7 +39,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         return Create(TestPerson, securityContext, ServiceProvider);
     }
 
-    public T AsExtermalOperator(string cvr = "12345678", string? jobCenterCode = null)
+    public T AsExternalOperator(string cvr = "12345678", string? jobCenterCode = null)
     {
         ISecurityContext securityContext = new SecurityContextBuilder()
             .WithCallingAuthority(OrganisationTypeCodeList.AndenAktoer, cvr)

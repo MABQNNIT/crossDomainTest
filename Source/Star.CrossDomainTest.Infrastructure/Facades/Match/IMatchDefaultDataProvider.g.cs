@@ -6,6 +6,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
     public interface IMatchDefaultDataProvider
     {
+        JobannonceV1Facade.GetJobAdSearchRequestDtoWrapper GetDefaultDataForGetJobAdsInJobannonceV1Facade();
         JobannonceKlassificeringV1Facade.JobAdClassificationDtoWrapper GetDefaultDataForCreateJobAdClassificationInJobannonceKlassificeringV1Facade();
         PersonJobAdV1Facade.CreateViewedJobAdDtoWrapper GetDefaultDataForCreateViewedJobAdInPersonJobAdV1Facade();
     }

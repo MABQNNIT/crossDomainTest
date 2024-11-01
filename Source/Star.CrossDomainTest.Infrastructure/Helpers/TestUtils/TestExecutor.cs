@@ -207,7 +207,8 @@ public class TestExecutor : IAsyncDisposable
                 .WithLastLogon(DateTime.Today.AddMinutes(-30))
                 .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, "15")
                 .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, "17")
-                .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, "42");
+                .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, "42")
+                .WithAccessScope(AccessScopeCodeList.KompositTilmeldingWrite, OrganisationTypeCodeList.AKasse, "15");
             await unemploymentFundIdentityFactory.Create(new NullBuilderInput(), securityContext);
         }
     }

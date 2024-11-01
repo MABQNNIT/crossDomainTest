@@ -26,6 +26,56 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
             _endpointProvider = serviceProvider.GetRequiredService<IMatchEndpointProvider>();
         }
 
+        public async Task<GetJobAdSearchResponseDto> GetJobAds(GetJobAdSearchRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.GetJobAdsAsync(activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<GetJobAdSearchResponseDto> GetJobAds(Action<GetJobAdSearchRequestDtoWrapper>? action = null)
+        {
+            GetJobAdSearchRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForGetJobAdsInJobannonceV1Facade();
+            action?.Invoke(input);
+            GetJobAdSearchRequestDto body = input.Build();
+
+            return await GetJobAds(body);
+        }
+
+        public class GetJobAdSearchRequestDtoWrapper
+        {
+             public int Offset { get; set; }
+             public int Count { get; set; }
+             public string SearchString { get; set; }
+             public SortTypeCodeList SortValue { get; set; }
+             public ICollection<string> IdsToExclude { get; set; }
+             public AnkiroSearchCodeList HotJob { get; set; }
+             public int? WorkHourMin { get; set; }
+             public int? WorkHourMax { get; set; }
+             public ICollection<RegionTypeCodeList> Regions { get; set; }
+             public ICollection<int> Countries { get; set; }
+             public ICollection<PostalDistrictTypeCodeList> PostalCodes { get; set; }
+             public ICollection<string> OccupationAreas { get; set; }
+             public ICollection<string> OccupationGroups { get; set; }
+             public ICollection<string> Occupations { get; set; }
+             public ICollection<string> AliasIdentifiers { get; set; }
+             public AnkiroSearchCodeList EmploymentType { get; set; }
+             public AnkiroSearchCodeList WorkHours { get; set; }
+             public ICollection<JobTypeCodeList> JobAnnouncementType { get; set; }
+             public AnkiroSearchCodeList Handicap { get; set; }
+             public DistanceSearchDto DistanceSearch { get; set; }
+             public AnkiroSearchProfileTypeCodeList SearchProfile { get; set; }
+             public Boolean SearchWithSimilarOccupations { get; set; }
+             public Boolean WorkPlaceNotStatic { get; set; }
+
+             public GetJobAdSearchRequestDto Build()
+             {
+                 return new GetJobAdSearchRequestDto(DistanceSearch, AliasIdentifiers, OccupationAreas, Occupations, WorkHours, OccupationGroups, Handicap, WorkHourMax, HotJob, WorkPlaceNotStatic, JobAnnouncementType, Countries, WorkHourMin, PostalCodes, Regions, Count, Offset, SearchProfile, SearchString, SearchWithSimilarOccupations, SortValue, EmploymentType, IdsToExclude);
+             }
+        }
+
         public async Task<GetJobAdUrlDto> GetJobAdUrl(string jobAdExternalIdentifier)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);

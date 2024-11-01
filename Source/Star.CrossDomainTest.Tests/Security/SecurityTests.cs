@@ -41,7 +41,7 @@ public class SecurityTests : TestBase
 
         await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
 
-        const int expectedErrorCode = 4575;
+        const int expectedErrorCode = ExceptionHelper.Code.NOT_AUTHORIZED;
         await executor.InJobSearch().AsJobCenter("75100").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
         await executor.InJobSearch().AsUnemploymentFund("17").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
         await executor.InJobSearch().AsExternalOperator("00000000", "10100").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());

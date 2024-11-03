@@ -9,6 +9,22 @@ public class JobSearchSmokeTest : TestBase
 {
     [Test]
     [JiraIssue("TODO")]
+    public async Task JobSearchSimpleTest()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+            .WithJobSearch();
+
+        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            var result = await executor.InJobSearch().AsStar().Call(x => x.CodeLists.V1.GetCodeLists());
+        }
+    }
+
+
+    [Test]
+    [JiraIssue("TODO")]
     [Ignore("TODO: Fix senere")]
     public async Task JobSearch_ExecuteBatchJob_AssertBatchLogServiceIsCalledTwice()
     {

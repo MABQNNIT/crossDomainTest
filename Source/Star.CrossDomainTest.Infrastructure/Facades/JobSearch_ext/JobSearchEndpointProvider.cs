@@ -8,5 +8,6 @@ public class JobSearchEndpointProvider : IJobSearchEndpointProvider
     {
         _environment = environment;
     }
+
     public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/jobsearch/";
 }

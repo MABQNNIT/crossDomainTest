@@ -11,5 +11,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
         EnrollmentV1Facade.CreateEnrollmentRequestDtoWrapper GetDefaultDataForCreateEnrollmentInEnrollmentV1Facade();
         EnrollmentV1Facade.EnrollAndBookRequestDtoWrapper GetDefaultDataForEnrollAndBookInEnrollmentV1Facade();
         IllnessRegistrationV1Facade.CreateRecoveryRequestDtoWrapper GetDefaultDataForCreateRecoveryInIllnessRegistrationV1Facade();
+        IllnessRegistrationV1Facade.CreateRecoveryAndBookRequestDtoWrapper GetDefaultDataForReportIllnessRecoveryAndBookInIllnessRegistrationV1Facade();
     }
 }

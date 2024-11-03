@@ -107,7 +107,7 @@ var analysis = new
                 gval.ErrorMessage,
                 Test = gval.AutomatedTestName,
                 BuildId = gval.Build!.Id,
-                LinkToBuild = gval.Build!.Url,
+                LinkToBuild = GetBuildResultUrl(gval.Build!.Id),
                 TestRunId = gval.TestRun.Id,
                 StackTrace = g.Key.Contains("Docker") ? gval.StackTrace : (string)null
             })
@@ -117,7 +117,7 @@ var analysis = new
     FailingBuilds = groupedByBuilds.ToDictionary(g => g.Key, g => new
     {
         FailedTests = g.Count(),
-        LinkToBuild = g.First().Build!.Url,
+        LinkToBuild = GetBuildResultUrl(g.First().Build!.Id),
         ErrorMessages = g.Select(s => new { s.ErrorMessage, Test = s.AutomatedTestName })
     })
 };
@@ -170,3 +170,5 @@ static async Task<T?> Query<T>(HttpClient client, Uri uri, JsonSerializerOptions
 
     return result;
 }
+
+static string GetBuildResultUrl(string buildId) => "https://dev.azure.com/STARPLATFORM/STAR/_build/results?buildId=" + buildId;

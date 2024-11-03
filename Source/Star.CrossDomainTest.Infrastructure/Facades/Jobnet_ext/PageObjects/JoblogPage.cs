@@ -5,18 +5,25 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
 public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
 {
-    private readonly ILocator _createJoblog, _createLogOtherActivities, _createJoblogOccupation, _createJoblogSubmissionDeadline, _createJoblogWorktimeFulltime,
+    private readonly ILocator _createJoblog, _createLogOtherEntry, _createJoblogOccupation, _createJoblogSubmissionDeadline, _createJoblogWorktimeFulltime,
                                 _createJoblogWorktimeParttime, _createJoblogParttimeHoursPerWeek, _createJoblogCompanyname, _createJoblogCompanyPostalCode,
                                 _createJoblogCompanyCity, _createJoblogSearchStatusNotApplied, _createJoblogSearchStatusApplied, _createJoblogSearchStatusInterview,
                                 _createJoblogSearchStatusCompleted, _createJoblogApplicationTypePostedPosition, _createJoblogApplicationTypeUnsolicited,
                                 _createJoblogApplicationTypeNetwork, _createJoblogAppliedDigital, _createJoblogAppliedPersonal, _createJoblogAppliedByPhone,
                                 _createJoblogCancel, _createJoblogSave, _createlogOtherEntryDescription, _createlogOtherEntryName, _createlogOtherEntryPostalCode,
-                                _createlogOtherEntryCity;
+                                _createlogOtherEntryCity, _createLogOtherEntryCancel, _createLogOtherEntrySave, _updateLogOtherEntryDelete, _updateJoblogCancel,
+                                _updateJoblogSave, _updateJoblogDelete, _updateJoblogOccupation, _updateJoblogSubmissionDeadline, _updateJoblogWorktimeFulltime,
+                                _updateJoblogWorktimeParttime, _updateJoblogParttimeHoursPerWeek, _updateJoblogCompanyname, _updateJoblogCompanyPostalCode,
+                                _updateJoblogCompanyCity, _updateJoblogSearchStatusNotApplied, _updateJoblogSearchStatusApplied, _updateJoblogSearchStatusInterview,
+                                _updateJoblogSearchStatusCompleted, _updateJoblogApplicationTypePostedPosition, _updateJoblogApplicationTypeUnsolicited, 
+                                _updateJoblogApplicationTypeNetwork, _updateJoblogAppliedDigital, _updateJoblogAppliedPersonal, _updateJoblogAppliedByPhone,
+                                _updatelogOtherEntryDescription, _updatelogOtherEntryName, _updatelogOtherEntryPostalCode, _updatelogOtherEntryCity, _JoblogCardEdit,
+                                _joblogCardMarkAsClosed, _joblogCardStatusNotApplied, _joblogCardStatusApplied, _joblogCardStatusInterview;
 
     public JoblogPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         _createJoblog = Arguments.Page.GetByTestId("btn-opret-joblog");
-        _createLogOtherActivities = Arguments.Page.GetByTestId("btn-opret-anden-aktvitet");
+        _createLogOtherEntry = Arguments.Page.GetByTestId("btn-opret-anden-aktvitet");
 
         //tilføj joblog
         _createJoblogCancel = Arguments.Page.GetByTestId("btn-opret-joblog-fortryd");
@@ -46,13 +53,146 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         _createJoblogAppliedPersonal = Arguments.Page.GetByTestId("input-opret-joblog-applicationFormTypeApplied-Personligt");
         _createJoblogAppliedByPhone = Arguments.Page.GetByTestId("input-opret-joblog-applicationFormTypeApplied-Telefon");
 
-        //Tilføj anden aktivitet
+        //rediger joblog
+        _updateJoblogCancel = Arguments.Page.GetByTestId("btn-rediger-joblog-fortryd");
+        _updateJoblogSave = Arguments.Page.GetByTestId("btn-rediger-joblog-gem");
+        _updateJoblogDelete = Arguments.Page.GetByTestId("btn-rediger-joblog-slet");
+            //Om jobbet
+        _updateJoblogOccupation = Arguments.Page.GetByTestId("input-rediger-joblog-occupation");
+        _updateJoblogSubmissionDeadline = Arguments.Page.GetByTestId("input-rediger-joblog-submissionDeadline");
+        _updateJoblogWorktimeFulltime = Arguments.Page.GetByTestId("input-rediger-joblog-jobType-Fuldtid");
+        _updateJoblogWorktimeParttime = Arguments.Page.GetByTestId("input-rediger-joblog-jobType-Deltid");
+        _updateJoblogParttimeHoursPerWeek = Arguments.Page.GetByTestId("input-rediger-joblog-hoursPerWeek");
+            //Om arbejdspladsen
+        _updateJoblogCompanyname = Arguments.Page.GetByTestId("input-rediger-joblog-name");
+        _updateJoblogCompanyPostalCode = Arguments.Page.GetByTestId("input-rediger-joblog-postal-code-and-city-companyPostalCode");
+        _updateJoblogCompanyCity = Arguments.Page.GetByTestId("input-rediger-joblog-postal-code-and-city-companyCity");
+            //Om din jobsøgning
+                //Hvor langt er du med at søge dette job?
+        _updateJoblogSearchStatusNotApplied = Arguments.Page.GetByTestId("input-rediger-joblog-searchStatus-IkkeSoegt");
+        _updateJoblogSearchStatusApplied = Arguments.Page.GetByTestId("input-rediger-joblog-searchStatus-Soegt");
+        _updateJoblogSearchStatusInterview = Arguments.Page.GetByTestId("input-rediger-joblog-searchStatus-Samtale");
+        _updateJoblogSearchStatusCompleted = Arguments.Page.GetByTestId("");
+                //Hvordan fandt du jobbet?
+        _updateJoblogApplicationTypePostedPosition = Arguments.Page.GetByTestId("input-rediger-joblog-applicationFormTypeFound-OpslaaetStilling");
+        _updateJoblogApplicationTypeUnsolicited = Arguments.Page.GetByTestId("input-rediger-joblog-applicationFormTypeFound-Uopfordret");
+        _updateJoblogApplicationTypeNetwork = Arguments.Page.GetByTestId("input-rediger-joblog-applicationFormTypeFound-GennemNetvaerk");
+                //Hvordan søgte du jobbet?
+        _updateJoblogAppliedDigital = Arguments.Page.GetByTestId("input-rediger-joblog-applicationFormTypeApplied-Digitalt");
+        _updateJoblogAppliedPersonal = Arguments.Page.GetByTestId("input-rediger-joblog-applicationFormTypeApplied-Personligt");
+        _updateJoblogAppliedByPhone = Arguments.Page.GetByTestId("input-rediger-joblog-applicationFormTypeApplied-Telefon");
 
+        //Anden aktivitet
+        _createLogOtherEntryCancel = Arguments.Page.GetByTestId("btn-anden-aktivitet-fortryd");
+        _createLogOtherEntrySave = Arguments.Page.GetByTestId("btn-anden-aktivitet-gem");
+        _updateLogOtherEntryDelete = Arguments.Page.GetByTestId("btn-anden-aktivitet-slet");
+        //tilføj anden aktivitet    
             //Hvilken slags aktivitet er det?
         _createlogOtherEntryDescription = Arguments.Page.GetByTestId("input-opret-anden-aktivitet-description");
             //Om aktiviteten
         _createlogOtherEntryName = Arguments.Page.GetByTestId("input-opret-anden-aktivitet-name");
         _createlogOtherEntryPostalCode = Arguments.Page.GetByTestId("input-opret-anden-aktivitet-postal-code-and-city-postalCode");
         _createlogOtherEntryCity = Arguments.Page.GetByTestId("input-opret-anden-aktivitet-postal-code-and-city-city");
+        
+        //rediger anden aktivitet  
+            //Hvilken slags aktivitet er det?
+        _updatelogOtherEntryDescription = Arguments.Page.GetByTestId("input-rediger-anden-aktivitet-description");
+            //Om aktiviteten
+        _updatelogOtherEntryName = Arguments.Page.GetByTestId("input-rediger-anden-aktivitet-name");
+        _updatelogOtherEntryPostalCode = Arguments.Page.GetByTestId("input-rediger-anden-aktivitet-postal-code-and-city-postalCode");
+        _updatelogOtherEntryCity = Arguments.Page.GetByTestId("input-rediger-anden-aktivitet-postal-code-and-city-city");
+
+        //joblog card
+        _JoblogCardEdit = Arguments.Page.GetByTestId("btn-joblogcard-rediger");
+        _joblogCardMarkAsClosed = Arguments.Page.GetByTestId("input-joblogcard-status-afsluttet");
+        _joblogCardStatusNotApplied = Arguments.Page.GetByTestId("input-joblogcard-status-ikke-søgt");
+        _joblogCardStatusApplied = Arguments.Page.GetByTestId("input-joblogcard-status-søgt");
+        _joblogCardStatusInterview = Arguments.Page.GetByTestId("input-joblogcard-status-samtale");
+    }
+
+    public Task OpretJoblog(string stilling = "bager", string dato = "25-10-2024", string virksomhedsnavn = "Novo", string postnummer = "8000",
+                            string by = "Aarhus")
+    {
+        return Execute(async arguments =>
+        {
+            await _createJoblog.ClickAsync();
+            await _createJoblogOccupation.FillAsync(stilling);
+            await _updateJoblogOccupation.PressAsync("Enter");
+            await _createJoblogSubmissionDeadline.FillAsync(dato);
+            await _createJoblogWorktimeFulltime.ClickAsync();
+            await _createJoblogCompanyname.FillAsync(virksomhedsnavn);
+            await _createJoblogCompanyPostalCode.FillAsync(postnummer);
+            await _createJoblogCompanyCity.FillAsync(by);
+            await _createJoblogSearchStatusApplied.ClickAsync();
+            await _createJoblogApplicationTypePostedPosition.ClickAsync();
+            await _updateJoblogAppliedDigital.ClickAsync();
+            await _createJoblogSave.ClickAsync();
+        });
+    }
+
+    public Task RedigerJoblog(string stilling = "bager", string dato = "22-6-2023", string timer = "10", string virksomhedsnavn = "Build a bear",
+               string postnummer = "2300", string by = "Amager")
+    {
+        return Execute(async arguments =>
+        {
+            await _JoblogCardEdit.ClickAsync();
+            await _updateJoblogOccupation.FillAsync(stilling);
+            await _updateJoblogOccupation.PressAsync("Enter");
+            await _updateJoblogSubmissionDeadline.FillAsync(dato);
+            await _updateJoblogWorktimeParttime.ClickAsync();
+            await _updateJoblogParttimeHoursPerWeek.FillAsync(timer);
+            await _updateJoblogCompanyname.FillAsync(virksomhedsnavn);
+            await _updateJoblogCompanyPostalCode.FillAsync(postnummer);
+            await _updateJoblogCompanyCity.FillAsync(by);
+            await _updateJoblogSearchStatusNotApplied.ClickAsync();
+            await _updateJoblogApplicationTypeUnsolicited.ClickAsync();
+            await _updateJoblogAppliedPersonal.ClickAsync();
+            await _updateJoblogSave.ClickAsync();
+        });
+    }
+    public Task SletJobblog()
+    {
+        return Execute(async arguments =>
+        {
+            await _JoblogCardEdit.ClickAsync();
+            await ClickAndWait(() => _updateJoblogDelete.ClickAsync());
+        });
+    }
+
+    public Task OpretAndenAktivitet(string aktivitetsbeskrivelse = "kursus", string aktivitetsnavn = "drageflyver", string postnummer = "8250", 
+                                    string by = "Egaa")
+    {
+        return Execute(async arguments =>
+        {
+            await _createLogOtherEntry.ClickAsync();
+            await _createlogOtherEntryDescription.FillAsync(aktivitetsbeskrivelse);
+            await _createlogOtherEntryName.FillAsync(aktivitetsnavn);
+            await _createlogOtherEntryPostalCode.FillAsync(postnummer);
+            await _createlogOtherEntryCity.FillAsync(by);
+            await _createLogOtherEntrySave.ClickAsync();
+        });
+    }
+
+    public Task RedigerAndenAktivitet(string aktivitetsbeskrivelse = "aktivitet", string aktivitetsnavn = "vandkandeføre", string postnummer = "2300",
+                                      string by = "københavn s")
+    {
+        return Execute(async arguments =>
+        {
+            await _JoblogCardEdit.ClickAsync();
+            await _updatelogOtherEntryDescription.FillAsync(aktivitetsbeskrivelse);
+            await _updatelogOtherEntryName.FillAsync(aktivitetsnavn);
+            await _updatelogOtherEntryPostalCode.FillAsync(postnummer);
+            await _updatelogOtherEntryCity.FillAsync(by);
+            await _createLogOtherEntrySave.ClickAsync();
+        });
+    }
+
+    public Task SletAndenAktivitet()
+    {
+        return Execute(async arguments =>
+        {
+            await _JoblogCardEdit.ClickAsync();
+            await ClickAndWait(() => _updateLogOtherEntryDelete.ClickAsync());
+        });
     }
 }

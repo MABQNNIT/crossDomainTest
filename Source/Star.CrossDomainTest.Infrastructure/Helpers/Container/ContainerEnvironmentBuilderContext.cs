@@ -25,7 +25,10 @@ public class ContainerEnvironmentBuilderContext
         SecretKomposit = "FIG58wIi2zq2VD95",
         SecretEksterneData = "FIG58wIi2zq2VD96",
         SecretJobSearch = "FIG58wIi2zq2VD97",
-        SecretVirksomhedsindsats = "FIG58wIi2zq2VD98";
+        SecretVirksomhedsindsats = "FIG58wIi2zq2VD98",
+        SecretMatch = "FIG58wIi2zq2VD99",
+        SecretKontaktforloeb = "FIG58wIi2zq2VD100",
+        SecretEksternKommunikation = "FIG58wIi2zq2VD101";
 
     internal List<StarApplication> Applications { get; } = new();
     internal HashSet<string> BuiltDependencies { get; } = new();

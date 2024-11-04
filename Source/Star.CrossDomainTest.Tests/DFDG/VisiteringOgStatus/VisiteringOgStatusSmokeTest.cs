@@ -17,9 +17,11 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
 
             TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
-            await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
-
-            await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
+            await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+            {
+                await executor.InVisiteringOgStatus().AsStar().Call(x => x.CodeLists.V1.GetCodeLists());
+                await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
+            }
         }
 
         [Test]

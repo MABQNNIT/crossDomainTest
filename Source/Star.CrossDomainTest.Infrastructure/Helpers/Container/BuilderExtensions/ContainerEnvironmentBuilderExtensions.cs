@@ -1,9 +1,9 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
+﻿using DotNet.Testcontainers.Images;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Configuration;
 using System.Security.Cryptography.X509Certificates;
-using DotNet.Testcontainers.Images;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
@@ -96,7 +96,10 @@ internal static class ContainerEnvironmentBuilderExtensions
         var ydelsesudstillingBackendUrl = builder.Context.ContainerEnvironment.Ydelsesudstilling.ToDockerHttpEndpoint(builder.Context.GetName("ydelsesudstilling-webapi"));
         var eksterneDataBackendUrl = builder.Context.ContainerEnvironment.EksterneData.ToDockerHttpEndpoint(builder.Context.GetName("eksternedata-webapi"));
         var jobSearchBackendUrl = builder.Context.ContainerEnvironment.JobSearch.ToDockerHttpEndpoint(builder.Context.GetName("jobsearch-webapi"));
-        var virksomhedsindsatsBackendUrl = builder.Context.ContainerEnvironment.JobSearch.ToDockerHttpEndpoint(builder.Context.GetName("virksomhedsindsats-webapi"));
+        var matchBackendUrl = builder.Context.ContainerEnvironment.Match.ToDockerHttpEndpoint(builder.Context.GetName("match-webapi"));
+        var kontaktforloebBackendUrl = builder.Context.ContainerEnvironment.Kontaktforloeb.ToDockerHttpEndpoint(builder.Context.GetName("kontaktforloeb-webapi"));
+        var virksomhedsindsatsBackendUrl = builder.Context.ContainerEnvironment.VirksomhedsIndsats.ToDockerHttpEndpoint(builder.Context.GetName("virksomhedsindsats-webapi"));
+        var eksternKommunikationBackendUrl = builder.Context.ContainerEnvironment.VirksomhedsIndsats.ToDockerHttpEndpoint(builder.Context.GetName("eksternkommunikation-webapi"));
         var validIssuer = builder.Context.ContainerEnvironment.IdentityServer.GetIssuer();
 
         // Define the builder and add environment variables
@@ -126,6 +129,12 @@ internal static class ContainerEnvironmentBuilderExtensions
             .WithEnvironment("DomainOptions__Settings__Taxonomy__Url", taxonomyBackendUrl)
             .WithEnvironment("DomainOptions__Settings__Komposit__Secret", ContainerEnvironmentBuilderContext.SecretKomposit)
             .WithEnvironment("DomainOptions__Settings__Komposit__Url", kompositBackendUrl)
+            .WithEnvironment("DomainOptions__Settings__Match__Secret", ContainerEnvironmentBuilderContext.SecretMatch)
+            .WithEnvironment("DomainOptions__Settings__Match__Url", matchBackendUrl)
+            .WithEnvironment("DomainOptions__Settings__Kontaktforloeb__Secret", ContainerEnvironmentBuilderContext.SecretKontaktforloeb)
+            .WithEnvironment("DomainOptions__Settings__Kontaktforloeb__Url", kontaktforloebBackendUrl)
+            .WithEnvironment("DomainOptions__Settings__EksternKommunikation__Secret", ContainerEnvironmentBuilderContext.SecretEksternKommunikation)
+            .WithEnvironment("DomainOptions__Settings__EksternKommunikation__Url", eksternKommunikationBackendUrl)
             .WithEnvironment("DomainOptions__Settings__JobSearch__Secret", ContainerEnvironmentBuilderContext.SecretJobSearch)
             .WithEnvironment("DomainOptions__Settings__JobSearch__Url", jobSearchBackendUrl)
             .WithEnvironment("DomainOptions__Settings__Virksomhedsindsats__Secret", ContainerEnvironmentBuilderContext.SecretVirksomhedsindsats)
@@ -365,8 +374,11 @@ internal static class ContainerEnvironmentBuilderExtensions
             .WithEnvironment("ConnectionStrings__DeployConnectionString", builder.Context.ContainerEnvironment.IdentityServer.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
             .WithEnvironment("IdentityStoreOptions__UpdateIdentityServerConfiguration", "true")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__MedlemskabstilknytningClients__DemoAppWebApiMedlem", "FIG58wIi2zq2VD92")
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__MedlemskabstilknytningClients__JobSearchMedlem", "FIG58wIi2zq2VD93")
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__MedlemskabstilknytningClients__VirksomhedsindsatsMedlem", "FIG58wIi2zq2VD94")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__MedlemskabstilknytningClients__JobSearchMedlem", ContainerEnvironmentBuilderContext.SecretJobSearch)
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__MedlemskabstilknytningClients__VirksomhedsindsatsMedlem", ContainerEnvironmentBuilderContext.SecretVirksomhedsindsats)
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__MedlemskabstilknytningClients__MatchMedlem", ContainerEnvironmentBuilderContext.SecretMatch)
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__MedlemskabstilknytningClients__KontaktforloebMedlem", ContainerEnvironmentBuilderContext.SecretKontaktforloeb)
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__MedlemskabstilknytningClients__EksternKommunikationMedlem", ContainerEnvironmentBuilderContext.SecretEksternKommunikation)
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__taxonomy__ClientName", "API Gateway - Taxonomy")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__taxonomy__ClientSecret", ContainerEnvironmentBuilderContext.SecretTaxo)
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__taxonomy__AccessTokenLifetime", "300")
@@ -378,15 +390,22 @@ internal static class ContainerEnvironmentBuilderExtensions
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__eksternedata__AccessTokenLifetime", "300")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__komposit__ClientName", "API Gateway - KOmposit Data")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__komposit__ClientSecret", ContainerEnvironmentBuilderContext.SecretKomposit)
-
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__komposit__AccessTokenLifetime", "300")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__jobsearch__ClientName", "API Gateway - JobSearch")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__jobsearch__ClientSecret", ContainerEnvironmentBuilderContext.SecretJobSearch)
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__jobsearch__AccessTokenLifetime", "300")
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__virksomhedsindsats__ClientName", "API Gateway - JobSearch")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__virksomhedsindsats__ClientName", "API Gateway - Virksomhedsindsats")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__virksomhedsindsats__ClientSecret", ContainerEnvironmentBuilderContext.SecretVirksomhedsindsats)
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__virksomhedsindsats__AccessTokenLifetime", "300")
-
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__komposit__AccessTokenLifetime", "300")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__match__ClientName", "API Gateway - Match")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__match__ClientSecret", ContainerEnvironmentBuilderContext.SecretMatch)
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__match__AccessTokenLifetime", "300")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__kontaktforloeb__ClientName", "API Gateway - Kontaktforloeb")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__kontaktforloeb__ClientSecret", ContainerEnvironmentBuilderContext.SecretKontaktforloeb)
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__kontaktforloeb__AccessTokenLifetime", "300")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__eksternkommunikation__ClientName", "API Gateway - EksternKommunikation")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__eksternkommunikation__ClientSecret", ContainerEnvironmentBuilderContext.SecretEksternKommunikation)
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__eksternkommunikation__AccessTokenLifetime", "300")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__TaxonomyAdmin__ClientName", "Taxonomy Admin")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__TaxonomyAdmin__ClientSecret", "SecretFromAzureKeyvault")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__TaxonomyAdmin__EnableImpersonation", "false")
@@ -403,22 +422,6 @@ internal static class ContainerEnvironmentBuilderExtensions
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__JobAG__BackChannelLogoutUri", "https://jobag.star.localhost/auth/duendebff/backchannel")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__JobAG__AccessTokenLifetime", "900")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__JobAG__SlidingRefreshTokenLifetime", "57600")
-            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__StarLoginDemoApp__ClientName", "STAR-login Demo Application")
-            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__StarLoginDemoApp__ClientSecret", "20a414ea-7a6a-40da-906b-0d6bcb431340")
-            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__StarLoginDemoApp__EnableImpersonation", "true")
-            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__StarLoginDemoApp__RedirectUri", "https://demoapp.star.localhost/bff/signin-oidc")
-            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__StarLoginDemoApp__PostLogoutRedirectUri", "https://demoapp.star.localhost/bff/duendebff/signout-callback-oidc")
-            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__StarLoginDemoApp__BackChannelLogoutUri", "https://demoapp.star.localhost/bff/duendebff/backchannel")
-            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__StarLoginDemoApp__AccessTokenLifetime", "900")
-            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__StarLoginDemoApp__SlidingRefreshTokenLifetime", "57600")
-
-
-            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__RedirectUri",
-            //    builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/bff/signin-oidc")
-            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__PostLogoutRedirectUri",
-            //    builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/signout-callback-oidc")
-            //.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__TaxonomyAdmin__BackChannelLogoutUri",
-            //    builder.Context.ContainerEnvironment.TaxonomyAdmin.ToDockerExternalHttpsEndpoint(bffPort) + "/duendebff/backchannel")
             .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
             .WithNetwork(builder.Context.Network)
             .WithImagePullPolicy(PullPolicy.Always)

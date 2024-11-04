@@ -8,6 +8,6 @@
         {
             _environment = environment;
         }
-        public string GetEndpoint() => $"https://localhost:{_environment!.Kontaktforloeb!.WebApi!.GetMappedPublicPort(443)}/";
+        public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/kontaktforloeb/";
     }
 }

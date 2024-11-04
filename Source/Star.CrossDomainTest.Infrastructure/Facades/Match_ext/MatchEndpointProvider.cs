@@ -10,6 +10,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match_ext
         {
             _environment = environment;
         }
-        public string GetEndpoint() => $"https://localhost:{_environment!.Match!.WebApi!.GetMappedPublicPort(443)}/";
+
+        public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/match/";
     }
 }

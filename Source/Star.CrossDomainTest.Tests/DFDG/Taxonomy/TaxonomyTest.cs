@@ -352,9 +352,7 @@ public class TaxonomyTest : TestBase
         var builder = TestPersonBuilder.NoTestPerson();
 
         await using var executor = await TestExecutor.Create(builder, environmentBuilder);
-        var subjectSerialNumber =
-            TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
-
+        
         _ = await executor.InTaxonomy()
             .AsStar(StarApplication.Taxonomy)
             .Call(x => x.EscoStar.V2.GetOccupations(idempotentHeader));
@@ -372,23 +370,22 @@ public class TaxonomyTest : TestBase
     {
         var environmentBuilder = CreateTaxonomyEnvironmentWithJsonLogs();
         var builder = TestPersonBuilder.NoTestPerson();
-        var gentofte = AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte();
-
+        
         await using var executor = await TestExecutor.Create(builder, environmentBuilder);
         await executor.InTaxonomy().AsCitizen().ExpectErrorCode(ExceptionHelper.Code.NOT_AUTHORIZED, x => x.EscoStar.V2.GetOccupations());
 
         var identityLogs = (await GetLogs(executor.Environment.IdentityServer.WebApi!, LogLevel.Error))
             .Where(l => l.Message.Contains("Status: 401")).ToList();
-        identityLogs.Count.Should().BeGreaterThan(0);
+        identityLogs.Should().NotBeEmpty("unauthorized should be logged in IdentityServerBackend");
 
         const string errorMessage = "You are not authorized to execute the operation";
         var authAccessLogs = (await GetLogs(executor.Environment.AuthAccessEngine.WebApi!, LogLevel.Error))
             .Where(l => l.EcsMessage?.ErrorMessage?.Contains(errorMessage) ?? false).ToList();
-        authAccessLogs.Count.Should().BeGreaterThan(0);
+        authAccessLogs.Should().NotBeEmpty("unauthorized should be logged in AuthAccessEngine");
 
         var apiGatewayLogs = (await GetLogs(executor.Environment.ApiGateway.WebApi!, LogLevel.Error))
             .Where(l => l.Message.Contains(errorMessage)).ToList();
-        apiGatewayLogs.Count.Should().BeGreaterThan(0);
+        apiGatewayLogs.Should().NotBeEmpty("unauthorized should be logged in ApiGateway");
     }
 
     private static async Task<List<EcsLogEntry>> GetLogs(WebApiContainer webApi, params LogLevel[] logLevels)
@@ -396,7 +393,7 @@ public class TaxonomyTest : TestBase
         var logs = (await webApi.LogReader.ReadLogLines<EcsLogEntry>(logLevels))
             .ToList();
 
-        logs.Should().NotBeNullOrEmpty();
+        logs.Should().NotBeNullOrEmpty($"Container {webApi.Name} should have some logs with these log levels: {string.Join(", ", logLevels)}");
         return logs;
     }
 
@@ -443,7 +440,6 @@ public class TaxonomyTest : TestBase
 
     private static async Task WriteLog(TestExecutor executor, IWebApi webApi)
     {
-        var environmentCode = executor.Environment.GetEnvironmentCode();
         var logLines = await webApi.WebApi!.LogReader.ReadLogRaw();
         var logText = string.Join(',', logLines);
         var filename = $"{webApi.WebApi.Name}.log";

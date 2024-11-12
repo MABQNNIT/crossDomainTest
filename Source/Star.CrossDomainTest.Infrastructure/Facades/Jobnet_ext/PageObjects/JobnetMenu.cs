@@ -37,12 +37,12 @@ public class JobnetMenu : JobnetPageObjectBase<JobnetMenu>
         });
     }
 
-    public Task<DitJobnetPage> OpenJoblog()
+    public Task<JoblogPage> OpenJoblog()
     {
         return Execute(async arguments =>
         {
             await _joblogTopmenu.ClickAsync();
-            return new DitJobnetPage(Arguments);
+            return new JoblogPage(Arguments);
         });
     }
 

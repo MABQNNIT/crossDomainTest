@@ -4,10 +4,9 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.Virksomhedsindsats
 {
-    [Owner(Team.Virksomhed)]
     public class VirksomhedsIndsatsSmokeTest : TestBase
     {
-        [Test]
+        [Test, Owner(Team.Virksomhed)]
         [JiraIssue("TODO")]
         public async Task VirksomhedsIndsatsSimpleTest()
         {

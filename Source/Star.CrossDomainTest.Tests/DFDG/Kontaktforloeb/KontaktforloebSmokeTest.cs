@@ -4,10 +4,9 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.Kontaktforloeb
 {
-    [Owner(Team.Kontaktforloeb)]
     public class KontaktforloebSmokeTest : TestBase
     {
-        [Test]
+        [Test, Owner(Team.Kontaktforloeb)]
         [JiraIssue("TODO")]
         public async Task KontatkforloebSimpleTest()
         {

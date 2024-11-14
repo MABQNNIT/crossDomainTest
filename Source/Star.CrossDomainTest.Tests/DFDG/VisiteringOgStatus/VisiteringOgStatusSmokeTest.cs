@@ -6,10 +6,9 @@ using Star.VisiteringOgStatus.ClientApi.V1.IllnessRegistration;
 
 namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
 {
-    [Owner(Team.Kontaktforloeb)]
     public class VisiteringOgStatusSmokeTest : TestBase
     {
-        [Test]
+        [Test, Owner(Team.Kontaktforloeb)]
         [JiraIssue("TODO")]
         public async Task VisiteringOgStatusSimpleTest()
         {
@@ -24,7 +23,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
             }
         }
 
-        [Test]
+        [Test, Owner(Team.Kontaktforloeb)]
         [JiraIssue("TODO")]
         public async Task CreateIllnessRegistration()
         {

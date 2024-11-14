@@ -4,10 +4,9 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.EksternKommunikation
 {
-    [Owner(Team.Jobsoegning)]
     public class EksternKommunikationSmokeTest : TestBase
     {
-        [Test]
+        [Test, Owner(Team.Jobsoegning)]
         [JiraIssue("TODO")]
         public async Task EksternKommunikationSimpleTest()
         {

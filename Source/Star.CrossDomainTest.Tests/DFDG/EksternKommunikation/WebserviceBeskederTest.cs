@@ -18,10 +18,9 @@ using SamtaleTypeCodeList = Star.Kontaktforloeb.ClientApi.Shared.SamtaleTypeCode
 
 namespace Star.CrossDomainTest.Tests.DFDG.EksternKommunikation;
 
-[Owner(Team.Kontaktforloeb)]
 public class WebserviceBeskederTest : TestBase
 {
-    [Test]
+    [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("TODO")]
     public async Task ReceivedEvent_UnemploymentFundSubscription_ExpectMessages()
     {
@@ -49,7 +48,7 @@ public class WebserviceBeskederTest : TestBase
         });
     }
 
-    [Test]
+    [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("TODO")]
     public async Task ReceivedEvent_JobcenterSubscriptionSetupWithServices_ExpectMessages()
     {
@@ -89,7 +88,7 @@ public class WebserviceBeskederTest : TestBase
         });
     }
 
-    [Test]
+    [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("TODO")]
     [Ignore("Does not return expected SystemId")]
     public async Task ReceivedEvent_WithKnownCertificate_ExpectWsmMetadataToContainSystemInfo()
@@ -119,7 +118,7 @@ public class WebserviceBeskederTest : TestBase
         }
     }
 
-    [Test]
+    [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("TODO")]
     public async Task ReceivedEvent_WithUnknownCertificate_ExpectWsmMetadataToContainDefaultSystemInfo()
     {
@@ -146,7 +145,7 @@ public class WebserviceBeskederTest : TestBase
         });
     }
 
-    [Test]
+    [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("TODO")]
     // [TestCaseNumber(49557)]
     public async Task ReceivedWebServiceMessage_JobcenterSubscription_Expect_NuphUddybendeSpoergsmaal_And_NuphUddybendeSvar()
@@ -232,7 +231,7 @@ public class WebserviceBeskederTest : TestBase
         }
     }
 
-    [Test]
+    [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("TODO")]
     // [TestCaseNumber(70811)]
     public async Task ReceivedWebServiceMessage_JobcenterSubscription_Expect_Indkaldelse()

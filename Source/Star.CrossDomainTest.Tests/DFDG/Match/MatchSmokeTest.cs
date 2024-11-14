@@ -4,10 +4,9 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.Match
 {
-    [Owner(Team.Jobsoegning)]
     public class MatchSmokeTest : TestBase
     {
-        [Test]
+        [Test, Owner(Team.Jobsoegning)]
         [JiraIssue("TODO")]
         public async Task MatchSimpleTest()
         {

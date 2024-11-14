@@ -12,10 +12,9 @@ using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.Ekster
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 {
     [TestFixture]
-    [Owner(Team.Plan)]
     public class PublishingEventForCprChangedTest : TestBase
     {
-        [Test]
+        [Test, Owner(Team.Plan)]
         [JiraIssue("TODO")]
         // [TestCaseNumber(70109)]
         public async Task PublishBorgerstamdataOpdateretEvent_WithCprChange_ExpectAccessToPersonsCvWithNewCpr()

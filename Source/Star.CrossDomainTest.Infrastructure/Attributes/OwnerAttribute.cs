@@ -3,7 +3,8 @@ using System.Diagnostics;
 
 namespace Star.CrossDomainTest.Infrastructure.Attributes
 {
-    [AttributeUsage(AttributeTargets.Method | AttributeTargets.Class, AllowMultiple = false)]
+    // Target has to be method or Azure DevOps cannot figure out displaying owner on test results
+    [AttributeUsage(AttributeTargets.Method, AllowMultiple = false)]
     [DebuggerDisplay("{Team}")]
     public class OwnerAttribute : PropertyAttribute
     {

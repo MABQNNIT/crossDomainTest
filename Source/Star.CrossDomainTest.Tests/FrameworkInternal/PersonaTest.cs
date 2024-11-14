@@ -5,10 +5,9 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 namespace Star.CrossDomainTest.Tests.FrameworkInternal
 {
     [TestFixture]
-    [Owner(Team.Faellesteknisk)]
     public class PersonaTest : ReusableEnvironmentTestBase
     {
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetDagpengeModtager_ExpectNoError()
@@ -16,7 +15,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetDagpengeModtager);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetKontanthjaelpsmodtager_ExpectNoError()
@@ -24,7 +23,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetKontanthjaelpsmodtagerIkkeVisiteret_ExpectNoError()
@@ -32,7 +31,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtagerIkkeVisiteret);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetKontanthjaelpsModtagerAktivitetsparat_ExpectNoError()
@@ -40,7 +39,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetKontanthjaelpsModtagerAktivitetsparat);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetSygedagpengemodtager_ExpectNoError()
@@ -48,7 +47,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetSygedagpengemodtagerFraLedighed);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetDagpengemodtagerMedForsoeg_ExpectNoError()
@@ -56,7 +55,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetDagpengemodtagerMedForsoeg);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetSygedagpengemodtagerFraBeskaeftigelse_ExpectNoError()
@@ -64,7 +63,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetSygedagpengemodtagerFraBeskaeftigelse);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetSelvforsoergende_ExpectNoError()
@@ -72,7 +71,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetSelvforsoergende);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetIndvandrereOmfattetAfIntroduktionsforloebet_ExpectNoError()
@@ -80,7 +79,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetIndvandrereOmfattetAfIntroduktionsforloebet);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetBeskaeftigede_ExpectNoError()
@@ -88,7 +87,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetBeskaeftigede);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetHjemrejseydelsesmodtager_ExpectNoError()
@@ -96,7 +95,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetHjemrejseydelsesmodtager);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetFleksJobAnsat_ExpectNoError()
@@ -104,7 +103,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetFleksJobAnsat);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetFleksJobVisiteret_ExpectNoError()
@@ -112,7 +111,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetFleksJobVisiteret);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetUddannelseshjaelpModtager_ExpectNoError()
@@ -120,7 +119,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetUddannelseshjaelpModtager);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetJobParatKontakthjaelpsmodtager_ExpectNoError()
@@ -128,7 +127,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetJobParatKontakthjaelpsmodtager);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetUdenYdelse_ExpectNoError()
@@ -136,7 +135,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetUdenYdelse);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetRevalidering_ExpectNoError()
@@ -144,7 +143,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetRevalidering);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetForRevalidering_ExpectNoError()
@@ -152,7 +151,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetForRevalidering);
         }
 
-        [Test]
+        [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
         public Task PersonaTest_GetOvergangsydelsesmodtager_ExpectNoError()

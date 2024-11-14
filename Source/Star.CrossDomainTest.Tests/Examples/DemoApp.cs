@@ -14,7 +14,6 @@ using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.Ekster
 
 namespace Star.CrossDomainTest.Tests.Examples;
 
-[Owner(Team.Faellesteknisk)]
 public class DemoApp : TestBase
 {
     // - This test is purely for technical demonstration of various features.
@@ -23,7 +22,7 @@ public class DemoApp : TestBase
     // - Below is only to DEMO features - not to be a reference of recommended test-practice.
     // - This demo all is not covering all features.
     // - See wiki for more: https://starwiki.atlassian.net/wiki/spaces/MOI/pages/4031283747/Vejledning+i+teknisk+brug+af+Tv+rg+ende+Test+rammev+rk
-    [Test]
+    [Test, Owner(Team.Faellesteknisk)]
     [JiraIssue("TODO")]
     [Epic("123.4")]
     [TestCaseNumber(12345)]
@@ -50,7 +49,7 @@ public class DemoApp : TestBase
         await VerifyIndirectCallsToCustomMock(executor);
     }
 
-    [Test, Ignore("Test does only show syntax for now")]
+    [Test, Owner(Team.Faellesteknisk), Ignore("Test does only show syntax for now")]
     public async Task Example2_GuiVerifyCprShownInLss()
     {
         IContainerEnvironmentBuilder environmentBuilder = MyEnvironmentBuilder();
@@ -65,7 +64,7 @@ public class DemoApp : TestBase
     /// <summary>
     /// This test shows how to stop and restart containers in the test environment. This is ONLY intented for corner case scenarios.
     /// </summary>
-    [Test]
+    [Test, Owner(Team.Faellesteknisk)]
     [JiraIssue("TODO")]
     public async Task Example3_StopAndRestartContainers()
     {

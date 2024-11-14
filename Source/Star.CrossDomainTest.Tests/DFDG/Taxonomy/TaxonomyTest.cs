@@ -17,10 +17,9 @@ using System.Text.Json.Serialization;
 namespace Star.CrossDomainTest.Tests.DFDG.Taxonomy;
 
 //TODO: Reorganize the tests to improve readability
-[Owner(Team.Jobsoegning)]
 public class TaxonomyTest : TestBase
 {
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     [Category("UiTest")]
     [Ignore("Because of an event hook in Star.Foundation on OnRedirectToIdentityProvider http is redirected to https. Needs to be fixed")]
@@ -74,7 +73,7 @@ public class TaxonomyTest : TestBase
         await loginPage.VerifyButtonsExist();
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     [Ignore("TODO: Fix senere")]
     public async Task Taxonomy_OccupationsAsJobcenter_ShouldAllowReadNotWrite()
@@ -101,7 +100,7 @@ public class TaxonomyTest : TestBase
         Assert.That(requestV2.ReturnValue.Occupations.Count, Is.GreaterThan(0));
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task Taxonomy_OccupationsAsUnknownOrganisation_ShouldNotAllowAccess()
     {
@@ -127,7 +126,7 @@ public class TaxonomyTest : TestBase
         Assert.That(ExceptionHelper.Code.NOT_AUTHORIZED, Is.EqualTo(exceptionRead?.ErrorCode));
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task Taxonomy_Occupation_updates_are_registered_in_JobSearch()
     {
@@ -162,7 +161,7 @@ public class TaxonomyTest : TestBase
             x => x.Joboenske.V1.CreateJoboensker(handle.ReturnValue.Occupation.ConceptUriDa));
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task Taxonomy_AuthAccess_should_log_HttpRequest()
     {
@@ -190,7 +189,7 @@ public class TaxonomyTest : TestBase
     }
 
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task Taxonomy_IdentityServer_should_log_HttpRequest()
     {
@@ -218,7 +217,7 @@ public class TaxonomyTest : TestBase
         responseLog.Should().NotBeNull();
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task Taxonomy_should_log_HttpRequest()
     {
@@ -240,7 +239,7 @@ public class TaxonomyTest : TestBase
         requestLog!.Http.RequestMethod.Should().Be("GET");
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     [Ignore("TODO: Fix senere")]
     public async Task Taxonomy_should_log_WebsUserAccess()
@@ -308,7 +307,7 @@ public class TaxonomyTest : TestBase
         loggedRequestBody!.Occupation.ConceptUriDa.Should().Be(conceptUriDaToTest);
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task Taxonomy_flow_should_have_same_CorrelationId_all_the_way()
     {
@@ -342,7 +341,7 @@ public class TaxonomyTest : TestBase
         DisplayCorrelationIdsInLogs(authAccessLogs, "AuthAccess");
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task Taxonomy_ApiGateway_Idempotent_header_should_be_forwarded()
     {
@@ -364,7 +363,7 @@ public class TaxonomyTest : TestBase
         requestLog?.Labels.IdempotentHeader.Should().Be(idempotentHeader);
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task Taxonomy_should_log_userAccess_denied()
     {

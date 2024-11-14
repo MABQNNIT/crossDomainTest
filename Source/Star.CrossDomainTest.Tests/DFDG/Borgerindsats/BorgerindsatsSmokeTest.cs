@@ -4,10 +4,9 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 {
-    [Owner(Team.Plan)]
     public class BorgerindsatsSmokeTest : ReusableEnvironmentTestBase
     {
-        [Test]
+        [Test, Owner(Team.Plan)]
         [JiraIssue("TODO")]
         public async Task BorgerindsatsSimpleTest()
         {

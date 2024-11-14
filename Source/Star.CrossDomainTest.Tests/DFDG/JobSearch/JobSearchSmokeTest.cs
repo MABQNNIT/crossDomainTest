@@ -4,10 +4,9 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.JobSearch;
 
-[Owner(Team.Jobsoegning)]
 public class JobSearchSmokeTest : TestBase
 {
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task JobSearchSimpleTest()
     {
@@ -23,7 +22,7 @@ public class JobSearchSmokeTest : TestBase
     }
 
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     [Ignore("TODO: Fix senere")]
     public async Task JobSearch_ExecuteBatchJob_AssertBatchLogServiceIsCalledTwice()
@@ -43,7 +42,7 @@ public class JobSearchSmokeTest : TestBase
         }
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task CallFritekstsoegningInJobSearch_TriggersCallsToAnkiroAndDawa()
     {

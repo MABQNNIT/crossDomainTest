@@ -5,10 +5,9 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.Security;
 
-[Owner(Team.Plan)]
 public class SecurityTests : TestBase
 {
-    [Test]
+    [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     public async Task CallWebService_AsVariousOrganisationsAssociatedWithCitizen_ExpectNoErrors()
     {
@@ -28,7 +27,7 @@ public class SecurityTests : TestBase
         await executor.InJobSearch().AsExternalOperator().Call(x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
     }
 
-    [Test]
+    [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     public async Task CallWebService_AsVariousOrganisationsNotAssociatedWithCitizen_ExpectNotAuthorizedWithErrorCode4575()
     {
@@ -47,7 +46,7 @@ public class SecurityTests : TestBase
         await executor.InJobSearch().AsExternalOperator("00000000", "10100").ExpectErrorCode(expectedErrorCode, x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
     }
 
-    [Test]
+    [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     public async Task CallWebService_AsVariousOrganisationsNotAssociatedWithCallingUser_ExpectPermissionDeniedWithErrorCode4575()
     {

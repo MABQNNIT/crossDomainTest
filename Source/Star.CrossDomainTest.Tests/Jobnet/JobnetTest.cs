@@ -45,7 +45,7 @@ public class JobnetTest : TestBase
     }
 
     [Test, Ignore("Playwright issues")]
-    //[Test]
+    //[Test, Owner(Team.Jobsoegning)]
     [JiraIssue("JOBS-6465")]
     public async Task TestJobnetCvOplysninger()
     {

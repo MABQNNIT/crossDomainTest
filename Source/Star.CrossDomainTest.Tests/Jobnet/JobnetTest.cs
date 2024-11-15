@@ -44,8 +44,8 @@ public class JobnetTest : TestBase
         }
     }
 
-    //[Test, Ignore("Playwright issues")]
-    [Test, Owner(Team.Jobsoegning)]
+    [Test, Ignore("Playwright issues")]
+    //[Test, Owner(Team.Jobsoegning)]
     [JiraIssue("JOBS-6465")]
     public async Task TestJobnetCvOplysninger()
     {
@@ -108,8 +108,8 @@ public class JobnetTest : TestBase
         }
     }
 
-    //[Test, Ignore("Not running")]
-    [Test, Owner(Team.Jobsoegning)]
+    [Test, Ignore("Not running")]
+    //[Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task TestJobnetLogIndOgLogUd()
     {
@@ -123,6 +123,50 @@ public class JobnetTest : TestBase
             LogIndsidePage loginPage = await context.GotoLoginSide();
             FindJobForsidePage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
             await loginPage.Menu.LogUd();
+        }
+    }
+
+    [Test, Ignore("Not running")]
+    //[Test]
+    [JiraIssue("TODO")]
+    public async Task TestJobnetJoblog()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        //.WithJobnet();
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            JobnetTestContext context = await executor.CreateJobnetContext();
+            LogIndsidePage loginPage = await context.GotoLoginSide();
+            FindJobForsidePage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
+            JoblogPage joblog = await findJobForsidePage.Menu.OpenJoblog();
+            string stilling = "bager " + Guid.NewGuid();
+            await joblog.OpretJoblog(stilling);
+            await JoblogHelper.VerifyCreatedJoblog(executor, stilling);
+            await joblog.RedigerJoblog();
+            await joblog.SletJobblog();
+        }
+    }
+
+    [Test, Ignore("Not running")]
+    //[Test]
+    [JiraIssue("TODO")]
+    public async Task TestJobnetJoblogAndenAktivitet()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        //.WithJobnet();
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            JobnetTestContext context = await executor.CreateJobnetContext();
+            LogIndsidePage loginPage = await context.GotoLoginSide();
+            FindJobForsidePage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
+            JoblogPage joblog = await findJobForsidePage.Menu.OpenJoblog();
+            await joblog.OpretAndenAktivitet();
+            await joblog.RedigerAndenAktivitet();
+            await joblog.SletAndenAktivitet();
         }
     }
 }

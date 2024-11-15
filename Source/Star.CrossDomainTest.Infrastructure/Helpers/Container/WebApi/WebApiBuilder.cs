@@ -1,6 +1,5 @@
 ﻿using DotNet.Testcontainers.Images;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
-using Star.Foundation.Framework.Configuration;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 

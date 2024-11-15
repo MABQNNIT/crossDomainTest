@@ -18,10 +18,9 @@ using SamtaleTypeCodeList = Star.Kontaktforloeb.ClientApi.Shared.SamtaleTypeCode
 
 namespace Star.CrossDomainTest.Tests.DFDG.EksternKommunikation;
 
-[Owner(Team.Kontaktforloeb)]
 public class WebserviceBeskederTest : TestBase
 {
-    [Test]
+    [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("TODO")]
     public async Task ReceivedEvent_UnemploymentFundSubscription_ExpectMessages()
     {
@@ -33,24 +32,23 @@ public class WebserviceBeskederTest : TestBase
         const string systemName = "System 1";
         const string unemploymentFundId = "15";
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
-        {
-            string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
-            await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription((int)entityType, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, baseUrl);
-            await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription((int)entityType, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, "/webhook");
-            await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
-            await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
+        await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
 
-            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
-            {
-                x.Requests.Count.Should().Be(1);
-                x.Requests.Single().WasMatched.Should().BeTrue();
-                x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
-            });
-        }
+        string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
+        await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription((int)entityType, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, baseUrl);
+        await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription((int)entityType, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, "/webhook");
+        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.Cv.V3.CreateCv());
+        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.Cv.V3.CreateDriversLicense());
+
+        await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
+        {
+            x.Requests.Count.Should().Be(1);
+            x.Requests.Single().WasMatched.Should().BeTrue();
+            x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
+        });
     }
 
-    [Test]
+    [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("TODO")]
     public async Task ReceivedEvent_JobcenterSubscriptionSetupWithServices_ExpectMessages()
     {
@@ -63,35 +61,34 @@ public class WebserviceBeskederTest : TestBase
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager(jobCenter: jobcenterId, municipality: "530");
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
-        {
-            // Arrange
-            string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
-            var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName, "starsub");
-            var handle = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
+        await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
 
-            List<SyncAbonnementDto> subscriptions = new List<SyncAbonnementDto>
+        // Arrange
+        string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
+        var createRequest1 = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName, "starsub");
+        var handle = await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequest1));
+
+        List<SyncAbonnementDto> subscriptions = new List<SyncAbonnementDto>
                 {
                     new (entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
                 };
-            var createRequest4 = new SyncAbonnementRequestDto(subscriptions, handle.ReturnValue);
-            await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.SyncAbonnementer(createRequest4));
+        var createRequest4 = new SyncAbonnementRequestDto(subscriptions, handle.ReturnValue);
+        await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.SyncAbonnementer(createRequest4));
 
-            // Act
-            await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
-            await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
+        // Act
+        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.Cv.V3.CreateCv());
+        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.Cv.V3.CreateDriversLicense());
 
-            // Assert
-            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
-            {
-                x.Requests.Count.Should().Be(1);
-                x.Requests.Single().WasMatched.Should().BeTrue();
-                x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
-            });
-        }
+        // Assert
+        await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
+        {
+            x.Requests.Count.Should().Be(1);
+            x.Requests.Single().WasMatched.Should().BeTrue();
+            x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
+        });
     }
 
-    [Test]
+    [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("TODO")]
     [Ignore("Does not return expected SystemId")]
     public async Task ReceivedEvent_WithKnownCertificate_ExpectWsmMetadataToContainSystemInfo()
@@ -121,7 +118,7 @@ public class WebserviceBeskederTest : TestBase
         }
     }
 
-    [Test]
+    [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("TODO")]
     public async Task ReceivedEvent_WithUnknownCertificate_ExpectWsmMetadataToContainDefaultSystemInfo()
     {
@@ -134,22 +131,21 @@ public class WebserviceBeskederTest : TestBase
             .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
             .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Now.AddDays(-10), null);
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
-        {
-            string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
-            await TriggerWebhookInvocation(executor, baseUrl, "/webhook");
+        await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
 
-            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
-            {
-                var wsm = JsonSerializer.Deserialize<WebServiceMessageModel>(x.Requests.Single().Request.Body)!;
-                var defaultClientSystemType = Foundation.Framework.CodeListEnums.ClientSystemTypeCodeList.Andet;
-                wsm.Metadata!.Oprindelse!.SystemId.Should().Be((int)defaultClientSystemType);
-                wsm.Metadata.Oprindelse.Systemnavn.Should().Be(defaultClientSystemType.ToString());
-            });
-        }
+        string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
+        await TriggerWebhookInvocation(executor, baseUrl, "/webhook");
+
+        await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
+        {
+            var wsm = JsonSerializer.Deserialize<WebServiceMessageModel>(x.Requests.Single().Request.Body)!;
+            var defaultClientSystemType = Foundation.Framework.CodeListEnums.ClientSystemTypeCodeList.Andet;
+            wsm.Metadata!.Oprindelse!.SystemId.Should().Be((int)defaultClientSystemType);
+            wsm.Metadata.Oprindelse.Systemnavn.Should().Be(defaultClientSystemType.ToString());
+        });
     }
 
-    [Test]
+    [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("TODO")]
     // [TestCaseNumber(49557)]
     public async Task ReceivedWebServiceMessage_JobcenterSubscription_Expect_NuphUddybendeSpoergsmaal_And_NuphUddybendeSvar()
@@ -235,7 +231,7 @@ public class WebserviceBeskederTest : TestBase
         }
     }
 
-    [Test]
+    [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("TODO")]
     // [TestCaseNumber(70811)]
     public async Task ReceivedWebServiceMessage_JobcenterSubscription_Expect_Indkaldelse()
@@ -249,50 +245,49 @@ public class WebserviceBeskederTest : TestBase
 
         TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(jobCenter: jobcenterId, municipality: "530");
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
+
+        // Arrange
+        string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
+        var createRequestSystem = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName, "starsub");
+        Guid systemIdentifier = (await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequestSystem))).ReturnValue;
+
+        await CreateSubscription(jobcenterId, EntityTypeCodeList.Indkaldelse, executor, systemIdentifier);
+
+        // Act
+        Guid indkaldelseId = await CreateIndkaldelse(executor);
+
+        // Assert
+        await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
         {
-            // Arrange
-            string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
-            var createRequestSystem = new CreateAbonnerendeSystemRequestDto(baseUrl, clientSystem, systemName, "starsub");
-            Guid systemIdentifier = (await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.CreateAbonnerendeSystem(createRequestSystem))).ReturnValue;
+            x.Requests.Count.Should().Be(1);
+            x.Requests.Single().WasMatched.Should().BeTrue();
+            x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
 
-            await CreateSubscription(jobcenterId, EntityTypeCodeList.Indkaldelse, executor, systemIdentifier);
+            JObject bodyJson = JObject.Parse(x.Requests.Single().Request.Body);
+            Assert.That((int)IndkaldelseshaendelseTypeCodeList.IndkaldelsesoprettelseellerOpdatering, Is.EqualTo((int)bodyJson["Body"]["Indkaldelsehaendelsestype"]));
 
-            // Act
-            Guid indkaldelseId = await CreateIndkaldelse(executor);
+            AssertMetadataInIndkaldelseWsbSentToJobcenter(executor, bodyJson, jobcenterId, indkaldelseId, ChangeTypeCodeList.Create);
+        });
 
-            // Assert
-            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
-            {
-                x.Requests.Count.Should().Be(1);
-                x.Requests.Single().WasMatched.Should().BeTrue();
-                x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
+        // Arrange
+        await executor.InCustomMockServer(executor.Environment.Webhooks[0]).ClearRequestLog();
 
-                JObject bodyJson = JObject.Parse(x.Requests.Single().Request.Body);
-                Assert.That((int)IndkaldelseshaendelseTypeCodeList.IndkaldelsesoprettelseellerOpdatering, Is.EqualTo((int)bodyJson["Body"]["Indkaldelsehaendelsestype"]));
+        // Act
+        await executor.InKontaktforloeb().AsJobCenter().Call(x => x.Indkaldelse.V1.DeleteIndkaldelse(indkaldelseId, Star.Kontaktforloeb.ClientApi.Shared.AflysningsaarsagTypeCodeList.MyndighedAflyserSamtalen, "Møde ønskes ikke"));
 
-                AssertMetadataInIndkaldelseWsbSentToJobcenter(executor, bodyJson, jobcenterId, indkaldelseId, ChangeTypeCodeList.Create);
-            });
+        // Assert
+        await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
+        {
+            x.Requests.Count.Should().Be(1);
+            x.Requests.Single().WasMatched.Should().BeTrue();
+            x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
 
-            // Arrange
-            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).ClearRequestLog();
+            JObject bodyJson = JObject.Parse(x.Requests.Single().Request.Body);
+            Assert.That((int)IndkaldelseshaendelseTypeCodeList.Aflyst, Is.EqualTo((int)bodyJson["Body"]["Indkaldelsehaendelsestype"]));
 
-            // Act
-            await executor.InKontaktforloeb().AsJobCenter().Call(x => x.Indkaldelse.V1.DeleteIndkaldelse(indkaldelseId, Star.Kontaktforloeb.ClientApi.Shared.AflysningsaarsagTypeCodeList.MyndighedAflyserSamtalen, "Møde ønskes ikke"));
-
-            // Assert
-            await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
-            {
-                x.Requests.Count.Should().Be(1);
-                x.Requests.Single().WasMatched.Should().BeTrue();
-                x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
-
-                JObject bodyJson = JObject.Parse(x.Requests.Single().Request.Body);
-                Assert.That((int)IndkaldelseshaendelseTypeCodeList.Aflyst, Is.EqualTo((int)bodyJson["Body"]["Indkaldelsehaendelsestype"]));
-
-                AssertMetadataInIndkaldelseWsbSentToJobcenter(executor, bodyJson, jobcenterId, indkaldelseId, ChangeTypeCodeList.Delete);
-            });
-        }
+            AssertMetadataInIndkaldelseWsbSentToJobcenter(executor, bodyJson, jobcenterId, indkaldelseId, ChangeTypeCodeList.Delete);
+        });
     }
 
     private static void AssertMetadataInIndkaldelseWsbSentToJobcenter(TestExecutor executor, JObject bodyJson, string jobcenterId, Guid indkaldelseId, ChangeTypeCodeList changetype)
@@ -350,8 +345,8 @@ public class WebserviceBeskederTest : TestBase
         await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription((int)externalMessageTypeId, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, baseUrl);
         await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription((int)externalMessageTypeId, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, webhook);
 
-        await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateCv());
-        await executor.InJobSearch().AsCitizen().Call(x => x.Cv.V3.CreateDriversLicense());
+        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.Cv.V3.CreateCv());
+        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.Cv.V3.CreateDriversLicense());
     }
 
     private static IContainerEnvironmentBuilder GetEnvironmentWithJobSearch()

@@ -32,6 +32,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
 
             var databaseFiles =
                 new DatabaseFiles(
+                    //$"visiteringogstatus-db:latest",
                     $"starplatform.azurecr.io/visiteringogstatus-db:{builder.Context.ContainerEnvironment.VisiteringOgStatus.ImageVersion}",
                     databaseName, "VisiteringOgStatus.mdf", "VisiteringOgStatus_log.ldf", credentialSet);
             builder.Context.DataFilesList.Add(databaseFiles);
@@ -42,8 +43,9 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             var port = PortManager.Instance.GetIncrementedWebApiPort(builder.Context.GetName("visiteringogstatus-webapi"));
 
             var container = new WebApiBuilderKyndryl(port)
-                .DependsOnExpression(() => builder.Context.InitContainer)
                 .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
+                .DependsOnExpression(() => builder.Context.InitContainer)
+                .DependsOnExpression(() => builder.Context.ContainerEnvironment.EventBroker.RabbitMq)
                 .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                 .WithImage(
                     $"starplatform.azurecr.io/visiteringogstatus-webapi:{builder.Context.ContainerEnvironment.VisiteringOgStatus.ImageVersion}")

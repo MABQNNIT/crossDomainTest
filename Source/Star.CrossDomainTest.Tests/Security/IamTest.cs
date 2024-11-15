@@ -8,9 +8,8 @@ namespace Star.CrossDomainTest.Tests.Security;
 
 internal class IamTest : TestBase
 {
-    [Test]
+    [Test, Owner(Team.Faellesteknisk)]
     [JiraIssue("TODO")]
-    [Owner(Team.Faellesteknisk)]
     public async Task TestIam()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

@@ -291,6 +291,35 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
             return await Execute(x => x.GetOccupationsFromJobSearchEntriesAsync(civilRegistrationIdentifier, fromDate, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task SetJobSearchEntryJobSearchStatus(Guid joblogIdentifier, SetJobSearchEntryJobSearchStatusRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.SetJobSearchEntryJobSearchStatusAsync(civilRegistrationIdentifier, joblogIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task SetJobSearchEntryJobSearchStatus(Guid joblogIdentifier, Action<SetJobSearchEntryJobSearchStatusRequestDtoWrapper>? action = null)
+        {
+            SetJobSearchEntryJobSearchStatusRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForSetJobSearchEntryJobSearchStatusInJoblogV1Facade();
+            action?.Invoke(input);
+            SetJobSearchEntryJobSearchStatusRequestDto body = input.Build();
+
+            await SetJobSearchEntryJobSearchStatus(joblogIdentifier, body);
+        }
+
+        public class SetJobSearchEntryJobSearchStatusRequestDtoWrapper
+        {
+             public JobsoegningsstatusTypeCodeList JobSearchEntryStatus { get; set; }
+
+             public SetJobSearchEntryJobSearchStatusRequestDto Build()
+             {
+                 return new SetJobSearchEntryJobSearchStatusRequestDto(JobSearchEntryStatus);
+             }
+        }
+
         public async Task SetJobSearchEntryStatus(Guid joblogIdentifier, SetJobSearchEntryStatusRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -312,11 +341,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
 
         public class SetJobSearchEntryStatusRequestDtoWrapper
         {
-             public JobsoegningsstatusTypeCodeList JobSearchEntryStatus { get; set; }
+             public JoblogStatusTypeCodeList Status { get; set; }
 
              public SetJobSearchEntryStatusRequestDto Build()
              {
-                 return new SetJobSearchEntryStatusRequestDto(JobSearchEntryStatus);
+                 return new SetJobSearchEntryStatusRequestDto(Status);
              }
         }
 

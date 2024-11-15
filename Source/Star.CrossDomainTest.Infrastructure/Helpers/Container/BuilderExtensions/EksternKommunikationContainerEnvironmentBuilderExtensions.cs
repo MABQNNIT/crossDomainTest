@@ -9,6 +9,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
         public static IContainerEnvironmentBuilder WithEksternKommunikation(this IContainerEnvironmentBuilder builder)
         {
             builder.Context.Applications.Add(StarApplication.EksternKommunikation);
+            builder.WithFullIam();
             WithEksternKommunikationDb(builder);
             WithEksternKommunikationWebApi(builder);
             builder.WithEventReceiver(StarApplication.EksternKommunikation, WithEksternKommunikationEventReceiver);
@@ -43,7 +44,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
         {
             var port = PortManager.Instance.GetIncrementedWebApiPort(builder.Context.GetName("eksternkommunikation-webapi"));
 
-            var container = new WebApiBuilderKyndryl(port)
+            var container = new WebApiBuilderSit(port)
                 .DependsOnExpression(() => builder.Context.InitContainer)
                 .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
                 .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
@@ -55,8 +56,12 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .AddLogConfiguration("eksternkommunikation")
                 .WithEnvironment("ConnectionStrings__UserConnectionString",
                     builder.Context.ContainerEnvironment.EksternKommunikation.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
-                .WithEnvironment("ConnectionStrings__ProfileData",
-                    builder.Context.ContainerEnvironment.ProfileDataDb!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
+                .WithEnvironment("IdentityServer__Authority", builder.Context.ContainerEnvironment.IdentityServer.WebApi!.ToDockerHttpEndpoint())
+                .WithEnvironment("IdentityServer__ValidIssuer", $"{builder.Context.ContainerEnvironment.IdentityServer.GetIssuer()}")
+                .WithEnvironment("MedlemskabstilknytningsService__BaseUrl", builder.Context.ContainerEnvironment.Medlemskabstilknytning.WebApi!.ToDockerHttpEndpoint())
+                .WithEnvironment("IdentityServer__ClientId", "EksternKommunikationMedlem")
+                .WithEnvironment("IdentityServer__ClientSecret", ContainerEnvironmentBuilderContext.SecretEksternKommunikation)
+                .WithEnvironment("Cache__Expiration", "00:00:00")
                 .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
                 .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
                 .Build();

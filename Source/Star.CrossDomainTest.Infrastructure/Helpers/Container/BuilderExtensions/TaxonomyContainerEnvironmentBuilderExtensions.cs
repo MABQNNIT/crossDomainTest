@@ -24,6 +24,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
                 .WithDependency(builder.WithRedis, builder.Context.BuiltDependencies)
                 .WithDependency(builder.WithFullIam, builder.Context.BuiltDependencies)
+                .DependsOnExpression(() => builder.Context.ContainerEnvironment.EventBroker.RabbitMq)
                 .WithImage($"starplatform.azurecr.io/taxonomy-webapi:{builder.Context.ContainerEnvironment.Taxonomy.ImageVersion}")
                 .WithName(builder.Context.GetName("taxonomy-webapi"))
                 .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)

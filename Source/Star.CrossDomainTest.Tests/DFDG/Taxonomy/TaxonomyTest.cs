@@ -1,11 +1,11 @@
 using Microsoft.Data.SqlClient;
 using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+using Star.Foundation.Framework.ErrorHandling;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.Taxonomy.Esco.Services.ClientApi.Shared;
 using Star.Taxonomy.Esco.Services.ClientApi.V1.EscoStar;
@@ -17,10 +17,9 @@ using System.Text.Json.Serialization;
 namespace Star.CrossDomainTest.Tests.DFDG.Taxonomy;
 
 //TODO: Reorganize the tests to improve readability
-[Owner(Team.Jobsoegning)]
 public class TaxonomyTest : TestBase
 {
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     [Category("UiTest")]
     [Ignore("Because of an event hook in Star.Foundation on OnRedirectToIdentityProvider http is redirected to https. Needs to be fixed")]
@@ -74,7 +73,7 @@ public class TaxonomyTest : TestBase
         await loginPage.VerifyButtonsExist();
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     [Ignore("TODO: Fix senere")]
     public async Task Taxonomy_OccupationsAsJobcenter_ShouldAllowReadNotWrite()
@@ -89,7 +88,7 @@ public class TaxonomyTest : TestBase
         await using var executor = await TestExecutor.Create(testPerson, environmentBuilder);
 
         // Write
-        await executor.InTaxonomy().AsJobCenter(gentofte).ExpectErrorCode(ErrorCode.Unauthorized, x => x.EscoStar.V1.CreateOccupation());
+        await executor.InTaxonomy().AsJobCenter(gentofte).ExpectErrorCode(ExceptionHelper.Code.NOT_AUTHORIZED, x => x.EscoStar.V1.CreateOccupation());
 
         //Read
         await executor.InTaxonomy().AsStar(StarApplication.Taxonomy).Call(x => x.EscoStar.V1.CreateOccupation());
@@ -101,7 +100,7 @@ public class TaxonomyTest : TestBase
         Assert.That(requestV2.ReturnValue.Occupations.Count, Is.GreaterThan(0));
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task Taxonomy_OccupationsAsUnknownOrganisation_ShouldNotAllowAccess()
     {
@@ -121,13 +120,13 @@ public class TaxonomyTest : TestBase
 
         // Assert
         Assert.That(exceptionWrite, Is.Not.Null);
-        Assert.That((int)ErrorCode.Unauthorized, Is.EqualTo(exceptionWrite?.ErrorCode));
+        Assert.That(ExceptionHelper.Code.NOT_AUTHORIZED, Is.EqualTo(exceptionWrite?.ErrorCode));
 
         Assert.That(exceptionRead, Is.Not.Null);
-        Assert.That((int)ErrorCode.Unauthorized, Is.EqualTo(exceptionRead?.ErrorCode));
+        Assert.That(ExceptionHelper.Code.NOT_AUTHORIZED, Is.EqualTo(exceptionRead?.ErrorCode));
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task Taxonomy_Occupation_updates_are_registered_in_JobSearch()
     {
@@ -144,7 +143,7 @@ public class TaxonomyTest : TestBase
             x.EscoStar.V2.GetOccupation(testUri));
 
         // 2. Create job application in JobSearch
-        await executor.InJobSearch().AsCitizen().Call(x =>
+        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x =>
             x.Joboenske.V1.CreateJoboensker(handle.ReturnValue.Occupation.ConceptUriDa));
 
         // 3. Deactivate occupation in Taxonomy
@@ -157,12 +156,12 @@ public class TaxonomyTest : TestBase
             x.EscoStar.V2.UpdateOccupation(new Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar.UpdateOccupationRequestDto(updateOccupationDto)));
 
         // 4. Try to create another job application in JobSearch, but expect it to fail
-        await executor.InJobSearch().AsCitizen().ExpectErrorCode(
-            ErrorCode.ConceptUriDaExpired,
+        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).ExpectErrorCode(
+            ExceptionHelper.Code.ConceptUriDaErUdloebet,
             x => x.Joboenske.V1.CreateJoboensker(handle.ReturnValue.Occupation.ConceptUriDa));
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task Taxonomy_AuthAccess_should_log_HttpRequest()
     {
@@ -190,7 +189,7 @@ public class TaxonomyTest : TestBase
     }
 
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task Taxonomy_IdentityServer_should_log_HttpRequest()
     {
@@ -218,7 +217,7 @@ public class TaxonomyTest : TestBase
         responseLog.Should().NotBeNull();
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task Taxonomy_should_log_HttpRequest()
     {
@@ -234,13 +233,13 @@ public class TaxonomyTest : TestBase
         var taxonomyLogs = await GetLogs(executor.Environment.Taxonomy.WebApi!, LogLevel.Information);
         taxonomyLogs.Should().NotBeNull();
 
-        var requestLog = taxonomyLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestResponseLog");
+        var requestLog = taxonomyLogs.SingleOrDefault(req => req.Event?.Action == "RequestResponseLog");
         requestLog.Should().NotBeNull();
         requestLog!.Url.Path.Should().Be("/v2/EscoStar/occupations");
         requestLog!.Http.RequestMethod.Should().Be("GET");
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     [Ignore("TODO: Fix senere")]
     public async Task Taxonomy_should_log_WebsUserAccess()
@@ -308,7 +307,7 @@ public class TaxonomyTest : TestBase
         loggedRequestBody!.Occupation.ConceptUriDa.Should().Be(conceptUriDaToTest);
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task Taxonomy_flow_should_have_same_CorrelationId_all_the_way()
     {
@@ -342,7 +341,7 @@ public class TaxonomyTest : TestBase
         DisplayCorrelationIdsInLogs(authAccessLogs, "AuthAccess");
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task Taxonomy_ApiGateway_Idempotent_header_should_be_forwarded()
     {
@@ -352,43 +351,40 @@ public class TaxonomyTest : TestBase
         var builder = TestPersonBuilder.NoTestPerson();
 
         await using var executor = await TestExecutor.Create(builder, environmentBuilder);
-        var subjectSerialNumber =
-            TestExecutor.ExtractGuid(Constants.StarClientCert.SubjectName);
-
+        
         _ = await executor.InTaxonomy()
             .AsStar(StarApplication.Taxonomy)
             .Call(x => x.EscoStar.V2.GetOccupations(idempotentHeader));
         var taxonomyLogs = await GetLogs(executor.Environment.Taxonomy.WebApi!, LogLevel.Information);
 
-        var requestLog = taxonomyLogs.SingleOrDefault(req => req.Metadata?.EventId?.Name == "RequestResponseLog");
+        var requestLog = taxonomyLogs.SingleOrDefault(req => req.Event?.Action == "RequestResponseLog");
         requestLog.Should().NotBeNull();
         requestLog?.Url.Path.Should().Be("/v2/EscoStar/occupations");
         requestLog?.Labels.IdempotentHeader.Should().Be(idempotentHeader);
     }
 
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task Taxonomy_should_log_userAccess_denied()
     {
         var environmentBuilder = CreateTaxonomyEnvironmentWithJsonLogs();
         var builder = TestPersonBuilder.NoTestPerson();
-        var gentofte = AuthAccessHelper.GetOrganisationCodeForJobcenterGentofte();
-
+        
         await using var executor = await TestExecutor.Create(builder, environmentBuilder);
-        await executor.InTaxonomy().AsCitizen().ExpectErrorCode(ErrorCode.Unauthorized, x => x.EscoStar.V2.GetOccupations());
+        await executor.InTaxonomy().AsCitizen().ExpectErrorCode(ExceptionHelper.Code.NOT_AUTHORIZED, x => x.EscoStar.V2.GetOccupations());
 
         var identityLogs = (await GetLogs(executor.Environment.IdentityServer.WebApi!, LogLevel.Error))
             .Where(l => l.Message.Contains("Status: 401")).ToList();
-        identityLogs.Count.Should().BeGreaterThan(0);
+        identityLogs.Should().NotBeEmpty("unauthorized should be logged in IdentityServerBackend");
 
         const string errorMessage = "You are not authorized to execute the operation";
         var authAccessLogs = (await GetLogs(executor.Environment.AuthAccessEngine.WebApi!, LogLevel.Error))
             .Where(l => l.EcsMessage?.ErrorMessage?.Contains(errorMessage) ?? false).ToList();
-        authAccessLogs.Count.Should().BeGreaterThan(0);
+        authAccessLogs.Should().NotBeEmpty("unauthorized should be logged in AuthAccessEngine");
 
         var apiGatewayLogs = (await GetLogs(executor.Environment.ApiGateway.WebApi!, LogLevel.Error))
             .Where(l => l.Message.Contains(errorMessage)).ToList();
-        apiGatewayLogs.Count.Should().BeGreaterThan(0);
+        apiGatewayLogs.Should().NotBeEmpty("unauthorized should be logged in ApiGateway");
     }
 
     private static async Task<List<EcsLogEntry>> GetLogs(WebApiContainer webApi, params LogLevel[] logLevels)
@@ -396,7 +392,7 @@ public class TaxonomyTest : TestBase
         var logs = (await webApi.LogReader.ReadLogLines<EcsLogEntry>(logLevels))
             .ToList();
 
-        logs.Should().NotBeNullOrEmpty();
+        logs.Should().NotBeNullOrEmpty($"Container {webApi.Name} should have some logs with these log levels: {string.Join(", ", logLevels)}");
         return logs;
     }
 
@@ -443,7 +439,6 @@ public class TaxonomyTest : TestBase
 
     private static async Task WriteLog(TestExecutor executor, IWebApi webApi)
     {
-        var environmentCode = executor.Environment.GetEnvironmentCode();
         var logLines = await webApi.WebApi!.LogReader.ReadLogRaw();
         var logText = string.Join(',', logLines);
         var filename = $"{webApi.WebApi.Name}.log";

@@ -1,6 +1,7 @@
 ﻿using DotNet.Testcontainers.Images;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
 using Star.EksterneData.CrossDomainTest;
+using System.Runtime.ConstrainedExecution;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions
@@ -49,6 +50,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             var container = new WebApiBuilderSit(port)
                 .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
                 .DependsOnExpression(() => builder.Context.InitContainer)
+                .DependsOnExpression(() => builder.Context.ContainerEnvironment.EventBroker.RabbitMq)
                 .WithImage($"starplatform.azurecr.io/eksternedata-webapi:{builder.Context.ContainerEnvironment.EksterneData.ImageVersion}")
                 .WithName(builder.Context.GetName("eksternedata-webapi"))
                 .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
@@ -84,6 +86,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                     .AddBatchjobFeatures()
                     .WithNetwork(builder.Context.Network)
                     .AddEventBrokerPublisherConfiguration(builder.Context.GetName)
+                    .WithEnvironment("BatchLogServiceGateway__CertificateFileName", "/https/clientcert.pfx")
+                    .WithEnvironment("BatchLogServiceGateway__CertificatePassword", Constants.StarClientCert.Password)
                     .WithEnvironment("BiStaging",
                         builder.Context.ContainerEnvironment.EksterneData.StagingDatabase!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
                     .WithEnvironment("ConnectionStrings__BiStaging",
@@ -91,6 +95,9 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                     .WithEnvironment("CorrelationId", correlationId.ToString())
                     .WithDefaultFeatureFlags()
                     .WithEntrypoint("dotnet", "Star.EksterneData.EventPublisher.dll")
+                    .WithEnvironment("BatchLogServiceGateway__CertificateFileName", "/https/clientcert.pfx")
+                    .WithEnvironment("BatchLogServiceGateway__CertificatePassword", Constants.StarClientCert.Password)
+                    .WithResourceMapping(GetStarCertificate(), "/https/clientcert.pfx")
                     .WithCommand("--name=BorgerstamdataOpdateretEventV2")
                     .WithImagePullPolicy(PullPolicy.Always)
                     .Build();

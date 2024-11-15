@@ -4,10 +4,9 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.EksterneData
 {
-    [Owner(Team.Plan)]
     public class EksterneDataSmokeTest : TestBase
     {
-        [Test]
+        [Test, Owner(Team.Plan)]
         [JiraIssue("TODO")]
         public async Task EksterneDataSimpleTest()
         {

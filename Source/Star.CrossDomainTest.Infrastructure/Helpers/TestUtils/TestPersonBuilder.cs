@@ -39,6 +39,7 @@ public class TestPersonBuilder
     private readonly List<Action<IYdelsesudstillingTestPersonCreator?>> _ydelsesudstillingTestPersonCreatorActions = new();
     private readonly List<Action<IBrokerServicesTestPersonCreator?>> _brokerServicesTestPersonCreatorActions = new();
     private readonly List<Action<ITestIdentityCreator?>> _testIdentityCreatorActions = new();
+    private readonly List<Action<IMedlemskabstilknytningTestPersonCreator?>> _medlemskabstilknytningTestPersonCreatorActions = new();
 
     private TestPersonBuilder()
     {
@@ -183,6 +184,7 @@ public class TestPersonBuilder
         DateTime endDateToInsert = endDate ?? DateTime.Today.AddDays(1);
         _brokerServicesTestPersonCreatorActions.Add(creator => creator?.WithExternalOperatorRun(cvr, "1234567890", jobCenterCode, startDateToInsert, endDateToInsert));
         InBorgerkommunikation(creator => creator?.WithExternalOperatorRun(cvr, jobCenterCode, startDateToInsert, endDateToInsert));
+        _medlemskabstilknytningTestPersonCreatorActions.Add(creator => creator?.WithExternalOperator(jobCenterCode, startDate, endDate, cvr));
 
         return this;
     }
@@ -201,6 +203,7 @@ public class TestPersonBuilder
         _borgerindsatsTestPersonCreatorActions.Add(creator => creator?.WithJobCenter(jobCenter));
         _virksomhedsIndsatsTestPersonCreatorActions.Add(creator => creator?.WithJobCenter(int.Parse(jobCenter)));
         _ydelsesudstillingTestPersonCreatorActions.Add(creator => creator?.WithJobCenter(int.Parse(jobCenter)));
+        _medlemskabstilknytningTestPersonCreatorActions.Add(creator => creator?.WithJobCenter(int.Parse(jobCenter)));
         return this;
     }
 
@@ -238,6 +241,7 @@ public class TestPersonBuilder
         _ydelsesudstillingTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(int.Parse(unemploymentFund), startDate, endDate));
         _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.InUnemploymentFund(int.Parse(unemploymentFund)));
         _borgerindsatsTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(unemploymentFund, startDate, endDate));
+        _medlemskabstilknytningTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(unemploymentFund, startDate, endDate));
 
         return this;
     }
@@ -327,6 +331,7 @@ public class TestPersonBuilder
         IYdelsesudstillingTestPersonCreator? ydelsesudstillingTestPersonCreator = containerEnvironment.Ydelsesudstilling.Database is null ? null : new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironment.Ydelsesudstilling.Database.GetConnectionString(true, x => x.DeployCredentials));
         IBrokerServicesTestPersonCreator? brokerServicesTestPersonCreator = containerEnvironment.BrokerServicesDb is null ? null : new BrokerServicesTestPersonCreator(containerEnvironment.BrokerServicesDb.GetConnectionString(true));
         ITestIdentityCreator? testIdentityCreator = containerEnvironment.AuthAccessEngine.Database is null ? null : new TestIdentityCreatorFactory().Create(containerEnvironment.AuthAccessEngine.Database.GetConnectionString(true));
+        IMedlemskabstilknytningTestPersonCreator medlemskabstilknytningTestPersonCreator = containerEnvironment.AuthAccessEngine.Database is null ? null : new MedlemskabstilknytningTestPersonCreator(containerEnvironment.Medlemskabstilknytning.Database.GetConnectionString(true));
 
         Task? CreateTask<T>(T? creator, List<Action<T?>> actions)
             where T : ITestPersonCreator
@@ -348,7 +353,7 @@ public class TestPersonBuilder
             CreateTask(matchTestPersonCreator, _matchTestPersonCreatorActions),
             CreateTask(ydelsesudstillingTestPersonCreator, _ydelsesudstillingTestPersonCreatorActions),
             CreateTask(brokerServicesTestPersonCreator, _brokerServicesTestPersonCreatorActions),
-            CreateTask(testIdentityCreator, _testIdentityCreatorActions)
+            CreateTask(medlemskabstilknytningTestPersonCreator, _medlemskabstilknytningTestPersonCreatorActions)
         };
 
         await Task.WhenAll(tasks.Where(x => x is not null).Select(x => x!));

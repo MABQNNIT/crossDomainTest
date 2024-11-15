@@ -24,7 +24,7 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public KontaktforloebEnvironment Kontaktforloeb { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null);
     public BorgerindsatsEnvironment Borgerindsats { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null);
     public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null, null);
-    public MatchEnvironment Match { get; internal set; } = new("latest-stable-2024-2", null, null);
+    public MatchEnvironment Match { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public KompositEnvironment Komposit { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null, null);
     public LssEnvironment Lss { get; internal set; } = new(ImageVersionGithub, null);

@@ -5,10 +5,9 @@ using ContactGroupTypeCodeList = Star.VisiteringOgStatus.ClientApi.Shared.Contac
 
 namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 {
-    [Owner(Team.Plan)]
     public class PlanTest : TestBase
     {
-        [Test]
+        [Test, Owner(Team.Plan)]
         [JiraIssue("TODO")]
         //[TestCaseNumber(69801)]
         public async Task Citizen_WithPlanAndResettingInterview_ExpectNewMinPlan()
@@ -25,7 +24,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
             Assert.That(2, Is.EqualTo(minplanversioner.ReturnValue.MinPlanVersioner.Count));
         }
 
-        [Test]
+        [Test, Owner(Team.Plan)]
         [JiraIssue("TODO")]
         [Ignore("Testen fejler på, at der ikke findes stillingsbetegnelser i Taxonomy. Vi skal have fundet en løsning")]
         //[TestCaseNumber(73327)]
@@ -47,7 +46,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
             }
         }
 
-        [Test]
+        [Test, Owner(Team.Plan)]
         [JiraIssue("TODO")]
         [Ignore("WIP")]
         //[TestCaseNumber(69802)]

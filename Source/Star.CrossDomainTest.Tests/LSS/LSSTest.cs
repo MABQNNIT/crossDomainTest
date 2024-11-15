@@ -10,10 +10,9 @@ namespace Star.CrossDomainTest.Tests.LSS;
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]
 [Category("UiTest")]
-[Owner(Team.Plan)]
 public class LssTest : TestBase
 {   
-    [Test]
+    [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     [Ignore("Kan ikke køre i pipeline endnu")]
     public async Task TestLss()
@@ -47,7 +46,7 @@ public class LssTest : TestBase
         }
     }
 
-    [Test]
+    [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     [Ignore("Kan ikke køre i pipeline endnu")]
     public async Task UpdateJobcentertilknytningViaLss()

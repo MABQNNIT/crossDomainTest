@@ -4,10 +4,9 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.Ydelsesudstilling
 {
-    [Owner(Team.Plan)]
     public class YdelsesudstillingSmokeTest : TestBase
     {
-        [Test]
+        [Test, Owner(Team.Plan)]
         [JiraIssue("TODO")]
         public async Task YdelsesudstillingSimpleTest()
         {

@@ -43,3 +43,112 @@ stages:
       TimeoutInMinutes: 120
       # Insert when Playwright tests are ready
       #UITestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
+  
+  - job: Notify
+    displayName: Notify owners on failed tests
+    dependsOn: BuildAndTest
+    condition: failed('BuildAndTest')
+    steps:
+    - pwsh: |
+        # Owners - slack ids can be found in the profile of a user by clicking the 3 vertical dots and clicking 'Copy member ID'
+        # Faellesteknisk: Thomas Vilhelmsen = U070CRTJG3A
+        # General: Thomas Vilhelmsen = U070CRTJG3A, Thomas Søby = U0118A18WPQ, Kasper Birkelund = U03HTBHH519, Morten Christensen = U03JGP25W5N
+        $owners = @{
+          Faellesteknisk = '<@U070CRTJG3A>'
+          Jobsoegning = ''
+          Kontaktforloeb = ''
+          Plan = ''
+          Virksomhed = ''
+          General = '<@U070CRTJG3A> <@U0118A18WPQ> <@U03HTBHH519> <@U03JGP25W5N>'
+        }
+  
+        $PAT = $env:PAT
+        $buildId = "$(Build.BuildId)"
+        $pipelineName = "$(Build.DefinitionName)"
+        
+        $AuthenicationHeader = @{ Authorization = 'Basic ' + [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes(":$($PAT)")) }
+  
+        $parameters = @{
+          Uri = "https://vstmr.dev.azure.com/STARPLATFORM/STAR/_apis/testresults/resultsbybuild?buildId=$buildId&api-version=7.2-preview.1"
+          ContentType = 'application/json'
+          Headers = $AuthenicationHeader
+        }
+  
+        $testResult = Invoke-RestMethod @parameters
+        $failedTests = $testResult.value | Where-Object { $_.outcome -eq 'Failed' }
+        $fieldsBlock = [System.Collections.ArrayList]@()
+        # Block kit fields can only handle 10 items. 2 fields per failed test, so we can display 4 + ellipses or 5
+        # Setting slice to 3 because it is inclusive (0, 1, 2, 3) = 4 tests and then ellipses
+        $slice = If ($failedTests.Count -gt 5) { 3 } Else { $failedTests.Count - 1 }
+        $failedTests[0..$slice] | ForEach-Object {
+          $fieldsBlock.Add(@{ type = 'plain_text'; text = $_.testCaseTitle   }) | Out-Null
+          $fieldsBlock.Add(@{ type = 'plain_text'; text = if ($_.owner) { $_.owner } else { 'N/A' } }) | Out-Null
+        }
+  
+        If ($failedTests.Count -gt 5) {
+          $fieldsBlock.Add(@{ type = 'plain_text'; text = '...'   }) | Out-Null
+          $fieldsBlock.Add(@{ type = 'plain_text'; text = '...' }) | Out-Null
+        }
+
+        $ownerList = $failedTests | Select-Object -Property owner -ExpandProperty owner
+        $ownerMentions = $ownerList | ForEach-Object { $owners[$_] } | Join-String -Separator ' '
+        $ownerMentions += ' ' + $owners['General']
+        
+        $body = @{
+          blocks = @(
+            @{
+        			type = 'divider'
+        		},
+        		@{
+        			type = 'header'
+        			text = @{
+        				type = 'plain_text'
+        				text = "$pipelineName failed a run"
+        			}
+        		},
+        		@{
+        			type = 'section'
+        			fields = @{ type = 'plain_text'; text = 'Test' }, @{ type = 'plain_text'; text = 'Owner' }
+        		},
+            @{
+        			type = 'divider'
+        		},
+        		@{
+        			type = 'section'
+        			fields = $fieldsBlock
+        		},
+            @{
+        			type = 'divider'
+        		},
+            @{
+              type = 'section'
+              text = @{ type = 'mrkdwn'; text = 'To see the entire test result click here' }
+              accessory = @{
+                type = 'button'
+                text = @{ type = 'plain_text'; text = 'Test result' }
+                value = 'test_result'
+                url = "https://dev.azure.com/STARPLATFORM/STAR/_build/results?buildId=$buildId&view=ms.vss-test-web.build-test-results-tab"
+                action_id = "button-action"
+              }
+            },
+            @{
+              type = 'section'
+              text = @{
+                type = 'mrkdwn'
+                text = $ownerMentions
+              }        
+            }
+          )
+        }
+  
+        $parameters = @{
+          Method = 'POST'
+          Uri = 'https://hooks.slack.com/services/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'
+          Body = $body | ConvertTo-Json -Depth 10
+          ContentType = 'application/json'
+        }
+  
+        Invoke-RestMethod @parameters | Out-Null
+      displayName: Notify owners of failed tests
+      env:
+        PAT: $(System.AccessToken)

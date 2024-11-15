@@ -1,6 +1,5 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Attributes;
 using NUnit.Framework.Internal;
-using NUnit.Framework.Internal;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
@@ -12,7 +11,6 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 [Category("UiTest")]
 public class JobnetTest : TestBase
 {
-    [Test, Owner(Team.Jobsoegning), Ignore("Not running")]
     [Test, Owner(Team.Jobsoegning), Ignore("Not running")]
     [JiraIssue("TODO")]
     public async Task TestJobnetFindJob()
@@ -30,7 +28,6 @@ public class JobnetTest : TestBase
         }
     }
 
-    [Test, Owner(Team.Jobsoegning), Ignore("Not running")]
     [Test, Owner(Team.Jobsoegning), Ignore("Not running")]
     [JiraIssue("TODO")]
     public async Task TestJobnetFindJobForside()
@@ -74,7 +71,6 @@ public class JobnetTest : TestBase
     }
 
     [Test, Owner(Team.Jobsoegning), Ignore("Not running")]
-    [Test, Owner(Team.Jobsoegning), Ignore("Not running")]
     [JiraIssue("JOBS-6524")]
     public async Task TestDitJobmatchJSJS()
     {
@@ -93,7 +89,6 @@ public class JobnetTest : TestBase
         }
     }
 
-    [Test, Owner(Team.Jobsoegning), Ignore("Not running")]
     [Test, Owner(Team.Jobsoegning), Ignore("Not running")]
     [JiraIssue("jobs-6525")]
     public async Task TestDitJobmatchAnsaettelsesbetingelser()

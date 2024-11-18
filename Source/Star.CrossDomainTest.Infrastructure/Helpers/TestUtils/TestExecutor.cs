@@ -40,7 +40,6 @@ using Star.Foundation.EventBroker.Shared.Notification;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Cqs.Decorators.EventBrokerPublisher;
 using Star.Foundation.Framework.DependencyInjection;
-using Star.Foundation.Framework.EventBroker;
 using Star.Foundation.Framework.Logging;
 using Star.Foundation.Framework.Utilities.Correlation;
 using System.Net.Http;

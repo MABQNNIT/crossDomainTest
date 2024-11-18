@@ -90,7 +90,7 @@ stages:
           $fieldsBlock.Add(@{ type = 'plain_text'; text = '...' }) | Out-Null
         }
 
-        $ownerList = $failedTests | Select-Object -Property owner -ExpandProperty owner
+        $ownerList = $failedTests | Select-Object -Property owner -ExpandProperty owner | Sort-Object | Get-Unique
         $ownerMentions = $ownerList | ForEach-Object { $owners[$_] } | Join-String -Separator ' '
         $ownerMentions += ' ' + $owners['General']
         

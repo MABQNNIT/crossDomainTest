@@ -120,7 +120,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         _joblogCardStatusInterview = Arguments.Page.GetByTestId("input-joblogcard-status-samtale");
     }
 
-    public Task OpretJoblog(string stilling = "bager", string dato = "25-10-2024", string virksomhedsnavn = "Novo", string postnummer = "8000",
+    public Task OpretJoblogObligatoriskeFelter(string stilling = "bager", string dato = "25-10-2024", string virksomhedsnavn = "Novo", string postnummer = "8000",
                             string by = "Aarhus")
     {
         return Execute(async arguments =>
@@ -140,7 +140,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         });
     }
 
-    public Task RedigerJoblog(string stilling = "bager", string dato = "22-6-2023", string timer = "10", string virksomhedsnavn = "Build a bear",
+    public Task RedigerJoblogObligatoriskeFelter(string stilling = "bager", string dato = "22-6-2023", string timer = "10", string virksomhedsnavn = "Build a bear",
                string postnummer = "2300", string by = "Amager")
     {
         return Execute(async arguments =>
@@ -204,5 +204,10 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             await _joblogCardEdit.ClickAsync();
             await ClickAndWait(() => _updateLogOtherEntryDelete.ClickAsync());
         });
+    }
+
+    public Task Rejsetidsberegner()
+    {
+
     }
 }

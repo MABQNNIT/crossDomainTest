@@ -142,9 +142,10 @@ public class JobnetTest : TestBase
             FindJobForsidePage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
             JoblogPage joblog = await findJobForsidePage.Menu.OpenJoblog();
             string stilling = "bager " + Guid.NewGuid();
-            await joblog.OpretJoblog(stilling);
+            await joblog.OpretJoblogObligatoriskeFelter(stilling);
+            await joblog.Rejsetidsberegner();
             await JoblogHelper.VerifyCreatedJoblog(executor, stilling);
-            await joblog.RedigerJoblog();
+            await joblog.RedigerJoblogObligatoriskeFelter();
             await joblog.SletJobblog();
         }
     }

@@ -44,8 +44,7 @@ public class JobnetTest : TestBase
         }
     }
 
-    [Test, Ignore("Playwright issues")]
-    //[Test, Owner(Team.Jobsoegning)]
+    [Test, Owner(Team.Jobsoegning), Ignore("Playwright issues")]
     [JiraIssue("JOBS-6465")]
     public async Task TestJobnetCvOplysninger()
     {
@@ -108,8 +107,7 @@ public class JobnetTest : TestBase
         }
     }
 
-    [Test, Ignore("Not running")]
-    //[Test, Owner(Team.Jobsoegning)]
+    [Test, Ignore("Not running"), Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task TestJobnetLogIndOgLogUd()
     {
@@ -126,8 +124,7 @@ public class JobnetTest : TestBase
         }
     }
 
-    [Test, Ignore("Not running")]
-    //[Test]
+    [Test, Ignore("Not running"), Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task TestJobnetJoblog()
     {
@@ -149,8 +146,7 @@ public class JobnetTest : TestBase
         }
     }
 
-    [Test, Ignore("Not running")]
-    //[Test]
+    [Test, Ignore("Not running"), Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task TestJobnetJoblogAndenAktivitet()
     {

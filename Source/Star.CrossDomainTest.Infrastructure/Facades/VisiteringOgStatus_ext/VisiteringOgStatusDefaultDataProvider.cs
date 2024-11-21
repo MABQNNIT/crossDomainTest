@@ -104,7 +104,13 @@
 
         public EnrollmentV1Facade.CreateEnrollmentRequestDtoWrapper GetDefaultDataForCreateEnrollmentInEnrollmentV1Facade()
         {
-            throw new NotImplementedException();
+            EnrollmentV1Facade.CreateEnrollmentRequestDtoWrapper wrapper = new EnrollmentV1Facade.CreateEnrollmentRequestDtoWrapper();
+            wrapper.EnrollmentIdentifier = Guid.NewGuid();
+            wrapper.ClientCategoryTypeIdentifier = Star.VisiteringOgStatus.ClientApi.Shared.ClientCategoryTypeCodeList.Dagpengemodtager;
+            wrapper.EnrollmentDate = DateTime.Now;
+            wrapper.CurrentUnemploymentStatus = Star.VisiteringOgStatus.ClientApi.Shared.CurrentUnemploymentStatusTypeCodeList.FuldLedig;
+            wrapper.EnrollmentEventDate = DateTime.Now;
+            return wrapper;
         }
 
         public EnrollmentV1Facade.UpdateEnrollmentRequestDtoWrapper GetDefaultDataForUpdateEnrollmentInEnrollmentV1Facade()

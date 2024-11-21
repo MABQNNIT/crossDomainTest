@@ -1,7 +1,9 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using Star.Borgerindsats.CodeLists;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using ContactGroupTypeCodeList = Star.VisiteringOgStatus.ClientApi.Shared.ContactGroupTypeCodeList;
+using PlanVersionHaendelsesTypeCodeList = Star.Borgerindsats.ClientApi.Shared.PlanVersionHaendelsesTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 {
@@ -19,9 +21,36 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
             await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
             var minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
             Assert.That(1, Is.EqualTo(minplanversioner.ReturnValue.MinPlanVersioner.Count));
+            Assert.That(PlanVersionHaendelsesTypeCodeList.NyPlan, Is.EqualTo(minplanversioner.ReturnValue.MinPlanVersioner.First().PlanVersionHaendelsestyper.First()));
+
             await executor.InKontaktforloeb().AsStar().Call(x => x.AfholdtSamtale.V1.CreateAfholdtSamtale());
+
             minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
             Assert.That(2, Is.EqualTo(minplanversioner.ReturnValue.MinPlanVersioner.Count));
+            Assert.That(PlanVersionHaendelsesTypeCodeList.NyPlan, Is.EqualTo(minplanversioner.ReturnValue.MinPlanVersioner.First().PlanVersionHaendelsestyper.First()));
+            Assert.That(PlanVersionHaendelsesTypeCodeList.NyAftaleFraJobcenter, Is.EqualTo(minplanversioner.ReturnValue.MinPlanVersioner.Last().PlanVersionHaendelsestyper.First()));
+        }
+
+        [Test, Owner(Team.Plan)]
+        [JiraIssue("TODO")]
+        //[TestCaseNumber(69801)]
+        public async Task Citizen_WithPlanAndEnrollmentAndUnenrollment_ExpectNewMinPlan()
+        {
+            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithVisiteringOgStatus();
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+
+            await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
+            await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
+            var minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
+            Assert.That(1, Is.EqualTo(minplanversioner.ReturnValue.MinPlanVersioner.Count));
+            Assert.That(PlanVersionHaendelsesTypeCodeList.NyPlan, Is.EqualTo(minplanversioner.ReturnValue.MinPlanVersioner.First().PlanVersionHaendelsestyper.First()));
+
+            await executor.InVisiteringOgStatus().AsStar().Call(x => x.Enrollment.V1.CreateEnrollment());
+
+            //minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
+            //Assert.That(2, Is.EqualTo(minplanversioner.ReturnValue.MinPlanVersioner.Count));
+            //Assert.That(PlanVersionHaendelsesTypeCodeList.NyPlan, Is.EqualTo(minplanversioner.ReturnValue.MinPlanVersioner.First().PlanVersionHaendelsestyper.First()));
+            //Assert.That(PlanVersionHaendelsesTypeCodeList.NyAftaleFraJobcenter, Is.EqualTo(minplanversioner.ReturnValue.MinPlanVersioner.Last().PlanVersionHaendelsestyper.First()));
         }
 
         [Test, Owner(Team.Plan)]

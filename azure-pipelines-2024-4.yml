@@ -148,7 +148,14 @@ stages:
           ContentType = 'application/json'
         }
   
-        Invoke-RestMethod @parameters | Out-Null
+        try {
+          Invoke-RestMethod @parameters | Out-Null
+        }
+        catch {
+          Write-Error 'Slack notification failed'
+          $failingBody = $body | ConvertTo-Json -Depth 10
+          Write-Host $failingBody
+        }
       displayName: Notify owners of failed tests
       env:
         PAT: $(System.AccessToken)

@@ -9,6 +9,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
         public static IContainerEnvironmentBuilder WithBorgerkommunikation(this IContainerEnvironmentBuilder builder)
         {
             builder.Context.Applications.Add(StarApplication.Borgerkommunikation);
+            builder.WithFullIam();
             WithBorgerkommunikationDb(builder);
             WithBorgerkommunikationWebApi(builder);
             builder.WithEventReceiver(StarApplication.Borgerkommunikation, WithBorgerkommunikationEventReceiver);
@@ -33,7 +34,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             var databaseFiles =
                 new DatabaseFiles(
                     $"starplatform.azurecr.io/borgerkommunikation-db:{builder.Context.ContainerEnvironment.Borgerkommunikation.ImageVersion}",
-                    databaseName, "BorgerKommunikation.mdf", "BorgerKommunikation_log.ldf", credentialSet);
+                    databaseName, "Borgerkommunikation.mdf", "Borgerkommunikation_log.ldf", credentialSet);
             builder.Context.DataFilesList.Add(databaseFiles);
 
             if (seedDatabase)
@@ -47,7 +48,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
         {
             var port = PortManager.Instance.GetIncrementedWebApiPort(builder.Context.GetName("borgerkommunikation"));
 
-            var container = new WebApiBuilderKyndryl(port)
+            var container = new WebApiBuilderSit(port)
                 .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
                 .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                 .DependsOnExpression(() => builder.Context.InitContainer)
@@ -62,6 +63,12 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                     builder.Context.ContainerEnvironment.Borgerkommunikation.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
                 .WithEnvironment("ConnectionStrings__ProfileData",
                     builder.Context.ContainerEnvironment.ProfileDataDb!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
+                .WithEnvironment("IdentityServer__Authority", builder.Context.ContainerEnvironment.IdentityServer.WebApi!.ToDockerHttpEndpoint())
+                .WithEnvironment("IdentityServer__ValidIssuer", $"{builder.Context.ContainerEnvironment.IdentityServer.GetIssuer()}")
+                .WithEnvironment("MedlemskabstilknytningsService__BaseUrl", builder.Context.ContainerEnvironment.Medlemskabstilknytning.WebApi!.ToDockerHttpEndpoint())
+                .WithEnvironment("IdentityServer__ClientId", "JobSearchMedlem")
+                .WithEnvironment("IdentityServer__ClientSecret", ContainerEnvironmentBuilderContext.SecretBorgerkommunikation)
+                .WithEnvironment("Cache__Expiration", "00:00:00")
                 .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)
                 .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadOnly)
                 .Build();
@@ -104,7 +111,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             var args = publisherApplications.Where(map.ContainsKey).Select(x =>
                 new EventReceiverArgs(
                     x.GetValueForDockerImage(),
-                    $"starplatform.azurecr.io/borgerkomm-{x.GetValueForDockerImage()}-eventreceiver:{builder.Context.ContainerEnvironment.Borgerkommunikation.ImageVersion}",
+                    $"starplatform.azurecr.io/borgerkommunikation-{x.GetValueForDockerImage()}-eventreceiver:{builder.Context.ContainerEnvironment.Borgerkommunikation.ImageVersion}",
                     //ImageName: $"borgerkomm-{x.GetValueForDockerImage()}-eventreceiver:latest",
                     "borgerkomm",
                     "ConnectionStrings__UserConnectionString",

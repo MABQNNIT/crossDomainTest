@@ -24,18 +24,27 @@
 
         public PersonVisiteringV1Facade.CreateKontaktgruppeRequestDtoWrapper GetDefaultDataForCreateKontaktgruppeInPersonVisiteringV1Facade()
         {
-            throw new NotImplementedException();
-        }
+            PersonVisiteringV1Facade.CreateKontaktgruppeRequestDtoWrapper wrapper = new PersonVisiteringV1Facade.CreateKontaktgruppeRequestDtoWrapper();
+            wrapper.ContactGroupIdentifier = null;
+            wrapper.ContactGroupTypeIdentifier = Star.VisiteringOgStatus.ClientApi.Shared.ContactGroupTypeCodeList.Kontanthjaelpsmodtager;
+            wrapper.ContactGroupEventTime = DateTime.Now;
+            wrapper.ContactGroupStartTime = DateTime.Now;
+            wrapper.ContactGroupEndTime = null;
+            return wrapper;
+    }
 
-        public PersonVisiteringV1Facade.CreatePersonkategoriRequestDtoWrapper GetDefaultDataForCreatePersonkategoriInPersonVisiteringV1Facade()
+    public PersonVisiteringV1Facade.CreatePersonkategoriRequestDtoWrapper GetDefaultDataForCreatePersonkategoriInPersonVisiteringV1Facade()
         {
             throw new NotImplementedException();
         }
 
         public PersonVisiteringV1Facade.UpdateKontaktgruppeRequestDtoWrapper GetDefaultDataForUpdateKontaktgruppeInPersonVisiteringV1Facade()
         {
-            throw new NotImplementedException();
-        }
+            PersonVisiteringV1Facade.UpdateKontaktgruppeRequestDtoWrapper wrapper = new PersonVisiteringV1Facade.UpdateKontaktgruppeRequestDtoWrapper();
+            wrapper.ContactGroupEndTime = DateTime.Now;
+            wrapper.CorrectionComment = "Afmeldes";
+            return wrapper;
+         }
 
         public PersonVisiteringV1Facade.UpdatePersonkategoriRequestDtoWrapper GetDefaultDataForUpdatePersonkategoriInPersonVisiteringV1Facade()
         {
@@ -115,10 +124,18 @@
 
         public EnrollmentV1Facade.UpdateEnrollmentRequestDtoWrapper GetDefaultDataForUpdateEnrollmentInEnrollmentV1Facade()
         {
-            throw new NotImplementedException();
-        }
+            EnrollmentV1Facade.UpdateEnrollmentRequestDtoWrapper wrapper = new EnrollmentV1Facade.UpdateEnrollmentRequestDtoWrapper();
+            wrapper.CurrentUnemploymentStatusType = null;
+            wrapper.ClientCategoryType = null;
+            DateTime removalDate = DateTime.Now;
+            Star.VisiteringOgStatus.ClientApi.Shared.CauseTypeCodeList removalCauseTypeId = Star.VisiteringOgStatus.ClientApi.Shared.CauseTypeCodeList.Iarbejde;
+            wrapper.UpdateEnrollmentType = new Star.VisiteringOgStatus.ClientApi.V1.Enrollment.UpdateEnrollmentTypeDto(removalDate, removalCauseTypeId);
+            wrapper.EnrollmentEventDate = null;
+            wrapper.CorrectionComment = null;
+            return wrapper;
+    }
 
-        public ScreeningV1Facade.GetNextGroupOfQuestionsRequestDtoWrapper GetDefaultDataForSaveAnswersAndGetNextGroupOfQuestionsInScreeningV1Facade()
+    public ScreeningV1Facade.GetNextGroupOfQuestionsRequestDtoWrapper GetDefaultDataForSaveAnswersAndGetNextGroupOfQuestionsInScreeningV1Facade()
         {
             throw new NotImplementedException();
         }

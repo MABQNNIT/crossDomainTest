@@ -1,7 +1,9 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using Star.Borgerindsats.CodeLists;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using ContactGroupTypeCodeList = Star.VisiteringOgStatus.ClientApi.Shared.ContactGroupTypeCodeList;
+using PlanVersionHaendelsesTypeCodeList = Star.Borgerindsats.ClientApi.Shared.PlanVersionHaendelsesTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 {
@@ -19,9 +21,47 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
             await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
             var minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
             Assert.That(1, Is.EqualTo(minplanversioner.ReturnValue.MinPlanVersioner.Count));
+            Assert.That(minplanversioner.ReturnValue.MinPlanVersioner.First().PlanVersionHaendelsestyper.First(), Is.EqualTo(PlanVersionHaendelsesTypeCodeList.NyPlan));
+
             await executor.InKontaktforloeb().AsStar().Call(x => x.AfholdtSamtale.V1.CreateAfholdtSamtale());
+
             minplanversioner = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
             Assert.That(2, Is.EqualTo(minplanversioner.ReturnValue.MinPlanVersioner.Count));
+            Assert.That(minplanversioner.ReturnValue.MinPlanVersioner.First().PlanVersionHaendelsestyper.First(), Is.EqualTo(PlanVersionHaendelsesTypeCodeList.NyPlan));
+            Assert.That(minplanversioner.ReturnValue.MinPlanVersioner.Last().PlanVersionHaendelsestyper.First(), Is.EqualTo(PlanVersionHaendelsesTypeCodeList.NyAftaleFraJobcenter));
+        }
+
+        [Test, Owner(Team.Plan)]
+        [JiraIssue("PLAN-6566")]
+        public async Task Citizen_WithPlanAndCloseContactGroup_ExpectErValidFlagSetToFalse()
+        {
+            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithVisiteringOgStatus();
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+
+            await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
+            await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
+
+            var minplanversioner1 = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
+            Assert.That(1, Is.EqualTo(minplanversioner1.ReturnValue.MinPlanVersioner.Count));
+            Assert.That(minplanversioner1.ReturnValue.MinPlanVersioner.Single().PlanVersionHaendelsestyper.Single(), Is.EqualTo(PlanVersionHaendelsesTypeCodeList.NyPlan));
+            Assert.That(minplanversioner1.ReturnValue.MinPlanVersioner.Single().Status.ErValid, Is.True);
+
+            //var contactGroups = await executor.InVisiteringOgStatus().AsStar().Call(x => x.PersonVisitering.V1.GetKontaktgrupper());
+            //var contactGroupId = contactGroups.ReturnValue.Kontaktgrupper.First().KontaktgruppeId;
+            //await executor.InVisiteringOgStatus().AsStar().Call(x => x.PersonVisitering.V1.UpdateKontaktgruppe(contactGroupId));
+            
+            // TODO: Nedenstående linje skal fjernes og ovenstående 3 udkommenterede linjer skal indsættes
+            await executor.InVisiteringOgStatus().AsStar().Call(x => x.PersonVisitering.V1.CreateKontaktgruppe());
+
+            var minplanversioner2 = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
+            Assert.That(1, Is.EqualTo(minplanversioner2.ReturnValue.MinPlanVersioner.Count));
+            Assert.That(minplanversioner2.ReturnValue.MinPlanVersioner.Single().Status.ErValid, Is.False);
+
+            await executor.InVisiteringOgStatus().AsStar().Call(x => x.Enrollment.V1.CreateEnrollment());
+
+            var minplanversioner3 = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
+            Assert.That(1, Is.EqualTo(minplanversioner3.ReturnValue.MinPlanVersioner.Count));
+            Assert.That(minplanversioner3.ReturnValue.MinPlanVersioner.Single().Status.ErValid, Is.False);
         }
 
         [Test, Owner(Team.Plan)]

@@ -38,7 +38,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
 
             var container = new WebApiBuilderSit(port)
                 .DependsOnExpression(() => builder.Context.InitContainer)
-                .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                 .WithImage($"starplatform.azurecr.io/komposit-webapi:{builder.Context.ContainerEnvironment.Komposit.ImageVersion}")
                 .WithName(builder.Context.GetName("komposit-webapi"))
                 .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
@@ -47,8 +46,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .AddEventBrokerPublisherConfiguration(builder.Context.GetName)
                 .WithEnvironment("ClientCertFileName", "/https/clientcert.pfx")
                 .WithEnvironment("ClientCertPassword", Constants.StarClientCert.Password)
-                .WithEnvironment("ConnectionStrings__ProfileData",
-                    builder.Context.ContainerEnvironment.ProfileDataDb!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
                 .WithEnvironment("ConnectionStrings__UserConnectionString",
                     builder.Context.ContainerEnvironment.Komposit.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
                 .WithEnvironment("Services__PersonStatusService__address", builder.Context.ContainerEnvironment.Dfdg!.ToDockerHttpsEndpoint(true) + "/PjakTassWCFtService/20/PersonStatusService.svc")

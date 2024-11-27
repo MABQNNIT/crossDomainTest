@@ -44,7 +44,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
 
             var container = new WebApiBuilderSit(port)
                 .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
-                .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                 .DependsOnExpression(() => builder.Context.InitContainer)
                 .DependsOnExpression(() => builder.Context.ContainerEnvironment.EventBroker.RabbitMq)
                 .WithImage($"starplatform.azurecr.io/jobsearch-webapi:{builder.Context.ContainerEnvironment.JobSearch.ImageVersion}")
@@ -136,7 +135,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             BuildBatchJobContainerDelegate func = (batchJobName, correlationId) =>
                 new ContainerBuilder()
                     .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
-                    .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                     .WithImage($"starplatform.azurecr.io/jobsearch-batch-job-runner:{builder.Context.ContainerEnvironment.JobSearch.ImageVersion}")
                     .WithName(builder.Context.GetName($"jobsearch-batch-jobs-{batchJobName.ToLower()}"))
                     .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)

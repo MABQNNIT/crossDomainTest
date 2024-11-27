@@ -28,7 +28,6 @@ public interface IContainerEnvironment
     JobnetEnvironment? JobnetApp { get; }
     ApiGatewayEnvironment ApiGateway { get; }
     EventBrokerEnvironment EventBroker { get; }
-    DatabaseContext? ProfileDataDb { get; }
     DatabaseContext? BrokerServicesDb { get; }
     AuthAccessEngineEnvironment AuthAccessEngine { get; }
     MedlemskabstilknytningEnvironment Medlemskabstilknytning { get; }

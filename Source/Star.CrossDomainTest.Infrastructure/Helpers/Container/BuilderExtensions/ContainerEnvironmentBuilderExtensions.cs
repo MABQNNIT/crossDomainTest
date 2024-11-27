@@ -47,24 +47,6 @@ internal static class ContainerEnvironmentBuilderExtensions
         builder.WithEventReceiver(StarApplication.Borgerkommunikation, WithMedlemskabstilknytningEventReceiver);
     }
 
-    internal static IContainerEnvironmentBuilder WithProfileData(this IContainerEnvironmentBuilder builder)
-    {
-        UsernamePasswordSet credentialSet = new(MsSqlBuilder.SaCredentials);
-        builder.Context.ContainerEnvironment.ProfileDataDb =
-            new DatabaseContext(builder.Context.ContainerEnvironment.DatabaseServer, "ProfileData", credentialSet);
-        builder.Context.ContainerEnvironment.BrokerServicesDb =
-            new DatabaseContext(builder.Context.ContainerEnvironment.DatabaseServer, "BrokerServices", credentialSet);
-        var databaseFiles1 =
-            new DatabaseFiles($"starplatform.azurecr.io/profiledata-db:{ContainerEnvironment.ImageVersionGithub}",
-                "BrokerServices", "BrokerServices.mdf", "BrokerServices_log.ldf", credentialSet);
-        var databaseFiles2 =
-            new DatabaseFiles($"starplatform.azurecr.io/profiledata-db:{ContainerEnvironment.ImageVersionGithub}",
-                "ProfileData", "ProfileData.mdf", "ProfileData_log.ldf", credentialSet);
-        builder.Context.DataFilesList.Add(databaseFiles1);
-        builder.Context.DataFilesList.Add(databaseFiles2);
-        return builder;
-    }
-
     internal static IContainerEnvironmentBuilder WithRedis(this IContainerEnvironmentBuilder builder)
     {
         var redisPort = PortManager.Instance.GetIncrementedRedisPort(builder.Context.GetName("redis"));

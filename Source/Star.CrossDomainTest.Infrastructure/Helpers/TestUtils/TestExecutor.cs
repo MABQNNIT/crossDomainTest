@@ -146,29 +146,8 @@ public class TestExecutor : IAsyncDisposable
         return guid.ToString();
     }
 
-    /// <summary>
-    /// This method ensures to populate basic WebServiceUsers to the ProfileData database.
-    /// We create users independently of the test actually uses that specific component.
-    ///
-    /// Update here if new UserGroups are added to the system.
-    /// </summary>
     private static async Task OnAfterDatabaseStartup(IContainerEnvironment environment)
     {
-        if (environment.ProfileDataDb is not null)
-        {
-            string starClientCertificateUserName = ExtractGuid(Constants.StarClientCert.SubjectName);
-            string jobCenterClientCertificateUserName = ExtractGuid(Constants.JobCenterClientCert.SubjectName);
-            string unemploymentFundClientCertificateUserName = ExtractGuid(Constants.UnemploymentFundClientCert.SubjectName);
-            string lssUserName = Constants.LSSClientCertInfo.SubjectName;
-
-            await new ProfileDataBuilder(environment.ProfileDataDb.GetConnectionString(true))
-                .AddWebServiceUser(starClientCertificateUserName, x => x.WithStarApplication(StarApplication.DFDG, StarApplication.Jobnet, StarApplication.Komposit))
-                .AddWebServiceUser(lssUserName, x => x.WithStarApplication(StarApplication.LSS))
-                .AddWebServiceUser(jobCenterClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.JobCenter, "10100", "75100", "53000"))
-                .AddWebServiceUser(unemploymentFundClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.AKasse, "15", "17", "42"))
-            .Build();
-        }
-
         if (environment.AuthAccessEngine.Database is not null)
         {
             var securityContext = new SecurityContextBuilder()

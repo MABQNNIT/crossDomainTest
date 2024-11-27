@@ -4,8 +4,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
 internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
 {
-    //Github and azure devops have slightly different patterns for version naming. Will be equalized over time when github repos move to AzureDevops.
-    internal const string ImageVersionGithub = "latest-stable-2024-4";
     private const string ImageVersionAzureDevops = "2025.1-latest-stable";
 
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; internal set; }
@@ -27,7 +25,7 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public MatchEnvironment Match { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public KompositEnvironment Komposit { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null, null);
-    public LssEnvironment Lss { get; internal set; } = new(ImageVersionGithub, null);
+    public LssEnvironment Lss { get; internal set; } = new(ImageVersionAzureDevops, null);
     public JobnetEnvironment JobnetApp { get; internal set; } = new(ImageVersionAzureDevops, null, null, null);
     public TaxonomyEnvironment Taxonomy { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; internal set; } = new(ImageVersionAzureDevops, null, null);
@@ -39,8 +37,7 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public MedlemskabstilknytningEnvironment Medlemskabstilknytning { get; internal set; } = new("2024.4-latest-stable", null, null, null);
     public RedisEnvironment Redis { get; internal set; } = new(ImageVersionAzureDevops, null);
     public ApiGatewayEnvironment ApiGateway { get; internal set; } = new("2024.4-latest-stable", null);
-    public EventBrokerEnvironment EventBroker { get; internal set; } = new(ImageVersionGithub, null);
-    public DatabaseContext? ProfileDataDb { get; internal set; }
+    public EventBrokerEnvironment EventBroker { get; internal set; } = new(null);
     public DatabaseContext? BrokerServicesDb { get; internal set; }
 
     public IEnumerable<IBusinessDomainEnvironment> GetBusinessDomains()

@@ -27,19 +27,19 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public MatchEnvironment Match { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public KompositEnvironment Komposit { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null, null);
-    public LssEnvironment Lss { get; internal set; } = new(ImageVersionGithub, null);
+    public LssEnvironment Lss { get; internal set; } = new(ImageVersionAzureDevops, null);
     public JobnetEnvironment JobnetApp { get; internal set; } = new(ImageVersionAzureDevops, null, null, null);
     public TaxonomyEnvironment Taxonomy { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public TaxonomyAdminEnvironment TaxonomyAdmin { get; internal set; } = new(ImageVersionAzureDevops, null, null);
-    public IdentityServerEnvironment IdentityServer { get; internal set; } = new("2024.4-latest-stable", null, null);
+    public IdentityServerEnvironment IdentityServer { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     //public StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public StarLoginUiEnvironment StarLoginUi { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public DatabaseServer DatabaseServer { get; internal set; }
-    public AuthAccessEngineEnvironment AuthAccessEngine { get; internal set; } = new("2024.4-latest-stable", null, null, null);
-    public MedlemskabstilknytningEnvironment Medlemskabstilknytning { get; internal set; } = new("2024.4-latest-stable", null, null, null);
+    public AuthAccessEngineEnvironment AuthAccessEngine { get; internal set; } = new(ImageVersionAzureDevops, null, null, null);
+    public MedlemskabstilknytningEnvironment Medlemskabstilknytning { get; internal set; } = new(ImageVersionAzureDevops, null, null, null);
     public RedisEnvironment Redis { get; internal set; } = new(ImageVersionAzureDevops, null);
-    public ApiGatewayEnvironment ApiGateway { get; internal set; } = new("2024.4-latest-stable", null);
-    public EventBrokerEnvironment EventBroker { get; internal set; } = new(ImageVersionGithub, null);
+    public ApiGatewayEnvironment ApiGateway { get; internal set; } = new(ImageVersionAzureDevops, null);
+    public EventBrokerEnvironment EventBroker { get; internal set; } = new(null);
     public DatabaseContext? ProfileDataDb { get; internal set; }
     public DatabaseContext? BrokerServicesDb { get; internal set; }
 

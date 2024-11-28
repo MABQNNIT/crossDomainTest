@@ -38,7 +38,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             var container = new WebApiBuilderSit(port)
                 .DependsOnExpression(() => builder.Context.InitContainer)
                 .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
-                .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                 .WithImage($"starplatform.azurecr.io/match-webapi:{builder.Context.ContainerEnvironment.Match.ImageVersion}")
                 .WithName(builder.Context.GetName("match-webapi"))
                 .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)

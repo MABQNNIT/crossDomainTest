@@ -48,9 +48,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             var container = new WebApiBuilderSit(port)
                 .DependsOnExpression(() => builder.Context.InitContainer)
                 .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
-                .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
-                .WithImage(
-                    $"starplatform.azurecr.io/borgerindsats-webapi:{builder.Context.ContainerEnvironment.Borgerindsats.ImageVersion}")
+                .WithImage($"starplatform.azurecr.io/borgerindsats-webapi:{builder.Context.ContainerEnvironment.Borgerindsats.ImageVersion}")
                 .WithName(builder.Context.GetName("borgerindsats-webapi"))
                 .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
                 .WithNetwork(builder.Context.Network)
@@ -58,8 +56,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .AddEventBrokerPublisherConfiguration(builder.Context.GetName)
                 .WithEnvironment("ConnectionStrings__UserConnectionString",
                     builder.Context.ContainerEnvironment.Borgerindsats.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
-                .WithEnvironment("ConnectionStrings__ProfileData",
-                    builder.Context.ContainerEnvironment.ProfileDataDb!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
                 .WithEnvironment("IdentityServer__Authority", builder.Context.ContainerEnvironment.IdentityServer.WebApi!.ToDockerHttpEndpoint())
                 .WithEnvironment("IdentityServer__ValidIssuer", $"{builder.Context.ContainerEnvironment.IdentityServer.GetIssuer()}")
                 .WithEnvironment("MedlemskabstilknytningsService__BaseUrl", builder.Context.ContainerEnvironment.Medlemskabstilknytning.WebApi!.ToDockerHttpEndpoint())

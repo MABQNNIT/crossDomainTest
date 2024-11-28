@@ -41,10 +41,8 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             var container = new WebApiBuilderSit(port)
                 .DependsOnExpression(() => builder.Context.InitContainer)
                 .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
-                .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
                 .DependsOn(builder.Context.ContainerEnvironment.EventBroker.RabbitMq)
-                .WithImage(
-                    $"starplatform.azurecr.io/kontaktforloeb-webapi:{builder.Context.ContainerEnvironment.Kontaktforloeb.ImageVersion}")
+                .WithImage($"starplatform.azurecr.io/kontaktforloeb-webapi:{builder.Context.ContainerEnvironment.Kontaktforloeb.ImageVersion}")
                 .WithName(builder.Context.GetName("kontaktforloeb-webapi"))
                 .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
                 .WithNetwork(builder.Context.Network)

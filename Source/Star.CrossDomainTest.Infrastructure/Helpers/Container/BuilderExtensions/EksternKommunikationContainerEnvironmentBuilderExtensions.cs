@@ -47,9 +47,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
             var container = new WebApiBuilderSit(port)
                 .DependsOnExpression(() => builder.Context.InitContainer)
                 .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
-                .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
-                .WithImage(
-                    $"starplatform.azurecr.io/eksternkommunikation-webapi:{builder.Context.ContainerEnvironment.EksternKommunikation.ImageVersion}")
+                .WithImage($"starplatform.azurecr.io/eksternkommunikation-webapi:{builder.Context.ContainerEnvironment.EksternKommunikation.ImageVersion}")
                 .WithName(builder.Context.GetName("eksternkommunikation-webapi"))
                 .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
                 .WithNetwork(builder.Context.Network)

@@ -47,9 +47,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .WithDependency(builder.WithRabbitMq, builder.Context.BuiltDependencies)
                 .DependsOnExpression(() => builder.Context.InitContainer)
                 .DependsOnExpression(() => builder.Context.ContainerEnvironment.EventBroker.RabbitMq)
-                .WithDependency(builder.WithProfileData, builder.Context.BuiltDependencies)
-                .WithImage(
-                    $"starplatform.azurecr.io/visiteringogstatus-webapi:{builder.Context.ContainerEnvironment.VisiteringOgStatus.ImageVersion}")
+                .WithImage($"starplatform.azurecr.io/visiteringogstatus-webapi:{builder.Context.ContainerEnvironment.VisiteringOgStatus.ImageVersion}")
                 .WithName(builder.Context.GetName("visiteringogstatus-webapi"))
                 .WithCleanUp(ContainerEnvironmentBuilder.DoCleanUp)
                 .WithNetwork(builder.Context.Network)
@@ -57,8 +55,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .AddEventBrokerPublisherConfiguration(builder.Context.GetName)
                 .WithEnvironment("ConnectionStrings__UserConnectionString",
                     builder.Context.ContainerEnvironment.VisiteringOgStatus.Database!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
-                .WithEnvironment("ConnectionStrings__ProfileData",
-                    builder.Context.ContainerEnvironment.ProfileDataDb!.GetConnectionString(ContainerEnvironmentBuilder.IsLocalHost))
                 .WithEnvironment("IdentityServer__Authority", builder.Context.ContainerEnvironment.IdentityServer.WebApi!.ToDockerHttpEndpoint())
                 .WithEnvironment("IdentityServer__ValidIssuer", $"{builder.Context.ContainerEnvironment.IdentityServer.GetIssuer()}")
                 .WithEnvironment("MedlemskabstilknytningsService__BaseUrl", builder.Context.ContainerEnvironment.Medlemskabstilknytning.WebApi!.ToDockerHttpEndpoint())

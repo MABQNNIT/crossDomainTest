@@ -13,7 +13,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
     public class ContactGroupTest : TestBase
     {
         [Test, Owner(Team.Plan)]
-        [JiraIssue("TODO")]
+        [JiraIssue("TEK-3421")]
         public async Task Citizen_CloseContactGroup_ExpectSeveralEffects()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithBorgerindsats().WithKontaktforloeb().WithJobSearch();

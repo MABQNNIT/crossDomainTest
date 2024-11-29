@@ -62,7 +62,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 .WithEnvironment("IdentityServer__Authority", builder.Context.ContainerEnvironment.IdentityServer.WebApi!.ToDockerHttpEndpoint())
                 .WithEnvironment("IdentityServer__ValidIssuer", $"{builder.Context.ContainerEnvironment.IdentityServer.GetIssuer()}")
                 .WithEnvironment("MedlemskabstilknytningsService__BaseUrl", builder.Context.ContainerEnvironment.Medlemskabstilknytning.WebApi!.ToDockerHttpEndpoint())
-                .WithEnvironment("IdentityServer__ClientId", "JobSearchMedlem")
+                .WithEnvironment("IdentityServer__ClientId", "VisiteringOgStatusMedlem")
                 .WithEnvironment("IdentityServer__ClientSecret", ContainerEnvironmentBuilderContext.SecretVisiteringOgStatus)
                 .WithEnvironment("Cache__Expiration", "00:00:00")
                 .WithResourceMapping(GetLocalCertificate(), Constants.LocalPfxPath)

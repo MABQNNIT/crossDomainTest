@@ -14,7 +14,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
     {
         [Test, Owner(Team.Plan)]
         [JiraIssue("TEK-3421")]
-        public async Task Citizen_CloseContactGroup_ExpectSeveralEffects()
+        public async Task Citizen_ChangeContactGroup_ExpectSeveralEffects()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithBorgerindsats().WithKontaktforloeb().WithJobSearch();
 

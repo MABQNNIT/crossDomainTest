@@ -4,7 +4,7 @@ trigger: none
 pr: none
 
 schedules:
-- cron: '30 6-17 * * 1-5'
+- cron: '30 6-17/2 * * 1-5'
   displayName: Auto scheduled build
   branches:
     include:
@@ -75,7 +75,8 @@ stages:
         }
   
         $testResult = Invoke-RestMethod @parameters
-        $failedTests = $testResult.value | Where-Object { $_.outcome -eq 'Failed' }
+        $failedTests = [System.Collections.ArrayList]@()
+        $testResult.value | Where-Object { $_.outcome -ieq 'Failed' } | ForEach-Object { $failedTests.Add($_) }
         $fieldsBlock = [System.Collections.ArrayList]@()
         # Block kit fields can only handle 10 items. 2 fields per failed test, so we can display 4 + ellipses or 5
         # Setting slice to 3 because it is inclusive (0, 1, 2, 3) = 4 tests and then ellipses
@@ -141,14 +142,21 @@ stages:
           )
         }
   
-        $parameters = @{
+        $slackParameters = @{
           Method = 'POST'
           Uri = 'https://hooks.slack.com/services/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'
-          Body = $body | ConvertTo-Json -Depth 10
+          Body = $body | ConvertTo-Json -Depth 10 -Compress
           ContentType = 'application/json'
         }
   
-        Invoke-RestMethod @parameters | Out-Null
+        try {
+          Invoke-RestMethod @slackParameters | Out-Null
+        }
+        catch {
+          Write-Error "Slack notification failed: $($_.Exception.Message)"
+          Write-Host 'Parameters:'
+          $slackParameters.GetEnumerator() | Write-Host
+        }
       displayName: Notify owners of failed tests
       env:
         PAT: $(System.AccessToken)

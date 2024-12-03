@@ -34,20 +34,53 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
     }
 
     public CvV2Facade.CreateEducationRequestDtoWrapper GetDefaultDataForCreateEducationInCvV2Facade() => throw new NotImplementedException();
-    public CvV3Facade.CreateEducationRequestDtoWrapper GetDefaultDataForCreateEducationInCvV3Facade() => throw new NotImplementedException();
+    public CvV3Facade.CreateEducationRequestDtoWrapper GetDefaultDataForCreateEducationInCvV3Facade()
+    {
+        CvV3Facade.CreateEducationRequestDtoWrapper wrapper = new CvV3Facade.CreateEducationRequestDtoWrapper()
+        {
+            Title = "Uddannelse",
+            Description = "Beskrivelse af uddannelse",
+            LocationName = "Danmark",
+            Start = DateTime.Today.AddYears(-6),
+            End = DateTime.Today.AddYears(-3),
+            EducationTypeId = null,
+            EducationLevelType = EducationLevelTypeCodeList.GymnasialeUddannelse
+
+        };
+        return wrapper;
+    }
     public CvV2Facade.CreateEverydayLifeInfoRequestDtoWrapper GetDefaultDataForCreateEverydayLifeInfoInCvV2Facade() => new CvV2Facade.CreateEverydayLifeInfoRequestDtoWrapper { Description = "My everyday life" };
     public CvV3Facade.CreateEverydayLifeInfoRequestDtoWrapper GetDefaultDataForCreateEverydayLifeInfoInCvV3Facade() => throw new NotImplementedException();
     public CvV2Facade.CreateItExperienceRequestDtoWrapper GetDefaultDataForCreateItExperienceInCvV2Facade() => throw new NotImplementedException();
     public CvV3Facade.CreateItExperienceRequestDtoWrapper GetDefaultDataForCreateItExperienceInCvV3Facade() => throw new NotImplementedException();
     public CvV2Facade.CreateJobConditionRequestDtoWrapper GetDefaultDataForCreateJobConditionInCvV2Facade() => throw new NotImplementedException();
-    public CvV3Facade.CreateJobConditionRequestDtoWrapper GetDefaultDataForCreateJobConditionInCvV3Facade() => throw new NotImplementedException();
+    public CvV3Facade.CreateJobConditionRequestDtoWrapper GetDefaultDataForCreateJobConditionInCvV3Facade()
+    {
+        CvV3Facade.CreateJobConditionRequestDtoWrapper wrapper = new CvV3Facade.CreateJobConditionRequestDtoWrapper();
+        wrapper.JobConditionTypeId = JobConditionTypeCodeList.MidlertidigtJob;
+        wrapper.PartTimeMinimumHours = 10;
+        wrapper.PartTimeMaximumHours = 21;
+        return wrapper;
+    }
     public JoboenskeV1Facade.JoboenskerDtoWrapper GetDefaultDataForCreateJoboenskerInJoboenskeV1Facade() => throw new NotImplementedException();
     public CvV2Facade.CreateMotivationForJobRequestDtoWrapper GetDefaultDataForCreateMotivationForJobInCvV2Facade() => throw new NotImplementedException();
     public CvV3Facade.CreateMotivationForJobRequestDtoWrapper GetDefaultDataForCreateMotivationForJobInCvV3Facade() => throw new NotImplementedException();
     public CvV2Facade.CreateOtherExperienceRequestDtoWrapper GetDefaultDataForCreateOtherExperienceInCvV2Facade() => throw new NotImplementedException();
     public CvV3Facade.CreateOtherExperienceRequestDtoWrapper GetDefaultDataForCreateOtherExperienceInCvV3Facade() => throw new NotImplementedException();
     public CvV2Facade.CreatePreviousJobExperienceRequestDtoWrapper GetDefaultDataForCreatePreviousJobExperienceInCvV2Facade() => throw new NotImplementedException();
-    public CvV3Facade.CreatePreviousJobExperienceRequestDtoWrapper GetDefaultDataForCreatePreviousJobExperienceInCvV3Facade() => throw new NotImplementedException();
+    public CvV3Facade.CreatePreviousJobExperienceRequestDtoWrapper GetDefaultDataForCreatePreviousJobExperienceInCvV3Facade()
+    {
+        CvV3Facade.CreatePreviousJobExperienceRequestDtoWrapper wrapper = new CvV3Facade.CreatePreviousJobExperienceRequestDtoWrapper();
+        wrapper.Title = "Tidligere erfaring";
+        wrapper.ConceptUriDa = "http://data.star.dk/esco/occupation/88f9ea64-3b98-4a98-b0a9-dde1208e1768";
+        wrapper.AliasIdentifier = null;
+        wrapper.Employer = "Arbejdsgiver";
+        wrapper.Description = "Spændende job";
+        wrapper.SkillsGained = "Gode skills";
+        wrapper.Start = DateTime.Today.AddYears(-2);
+        wrapper.End = DateTime.Today.AddYears(-1);
+        return wrapper;
+    }
     public CvV2Facade.CreateProfessionalProfileInfoRequestDtoWrapper GetDefaultDataForCreateProfessionalProfileInfoInCvV2Facade() => throw new NotImplementedException();
     public CvV3Facade.CreateProfessionalProfileInfoRequestDtoWrapper GetDefaultDataForCreateProfessionalProfileInfoInCvV3Facade() => throw new NotImplementedException();
     public CvV2Facade.CreateProfilePictureRequestDtoWrapper GetDefaultDataForCreateProfilePictureInCvV2Facade() => throw new NotImplementedException();

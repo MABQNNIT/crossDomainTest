@@ -100,6 +100,9 @@ internal static class ContainerEnvironmentBuilderExtensions
         var kontaktforloebBackendUrl = builder.Context.ContainerEnvironment.Kontaktforloeb.ToDockerHttpEndpoint(builder.Context.GetName("kontaktforloeb-webapi"));
         var virksomhedsindsatsBackendUrl = builder.Context.ContainerEnvironment.VirksomhedsIndsats.ToDockerHttpEndpoint(builder.Context.GetName("virksomhedsindsats-webapi"));
         var eksternKommunikationBackendUrl = builder.Context.ContainerEnvironment.VirksomhedsIndsats.ToDockerHttpEndpoint(builder.Context.GetName("eksternkommunikation-webapi"));
+        var borgerindsatsBackendUrl = builder.Context.ContainerEnvironment.VirksomhedsIndsats.ToDockerHttpEndpoint(builder.Context.GetName("borgerindsats-webapi"));
+        var borgerkommunikationBackendUrl = builder.Context.ContainerEnvironment.VirksomhedsIndsats.ToDockerHttpEndpoint(builder.Context.GetName("borgerkommunikation-webapi"));
+        var visiteringOgStatusBackendUrl = builder.Context.ContainerEnvironment.VirksomhedsIndsats.ToDockerHttpEndpoint(builder.Context.GetName("visiteringogstatus-webapi"));
         var validIssuer = builder.Context.ContainerEnvironment.IdentityServer.GetIssuer();
 
         // Define the builder and add environment variables
@@ -139,6 +142,12 @@ internal static class ContainerEnvironmentBuilderExtensions
             .WithEnvironment("DomainOptions__Settings__JobSearch__Url", jobSearchBackendUrl)
             .WithEnvironment("DomainOptions__Settings__Virksomhedsindsats__Secret", ContainerEnvironmentBuilderContext.SecretVirksomhedsindsats)
             .WithEnvironment("DomainOptions__Settings__Virksomhedsindsats__Url", virksomhedsindsatsBackendUrl)
+            .WithEnvironment("DomainOptions__Settings__Borgerindsats__Secret", ContainerEnvironmentBuilderContext.SecretBorgerindsats)
+            .WithEnvironment("DomainOptions__Settings__Borgerindsats__Url", borgerindsatsBackendUrl)
+            .WithEnvironment("DomainOptions__Settings__Borgerkommunikation__Secret", ContainerEnvironmentBuilderContext.SecretBorgerkommunikation)
+            .WithEnvironment("DomainOptions__Settings__Borgerkommunikation__Url", borgerkommunikationBackendUrl)
+            .WithEnvironment("DomainOptions__Settings__VisiteringOgStatus__Secret", ContainerEnvironmentBuilderContext.SecretVisiteringOgStatus)
+            .WithEnvironment("DomainOptions__Settings__VisiteringOgStatus__Url", visiteringOgStatusBackendUrl)
             .WithEnvironment("taxonomysecret", ContainerEnvironmentBuilderContext.SecretTaxo)
             .WithEnvironment("ydelsesudstillingdomainsecret", ContainerEnvironmentBuilderContext.SecretYdelsesudstilling)
             .WithEnvironment("eksternedatadomainsecret", ContainerEnvironmentBuilderContext.SecretEksterneData)
@@ -379,7 +388,8 @@ internal static class ContainerEnvironmentBuilderExtensions
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__MedlemskabstilknytningClients__MatchMedlem", ContainerEnvironmentBuilderContext.SecretMatch)
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__MedlemskabstilknytningClients__KontaktforloebMedlem", ContainerEnvironmentBuilderContext.SecretKontaktforloeb)
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__MedlemskabstilknytningClients__EksternKommunikationMedlem", ContainerEnvironmentBuilderContext.SecretEksternKommunikation)
-            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__taxonomy__ClientName", "API Gateway - Taxonomy")
+			.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__MedlemskabstilknytningClients__VisiteringOgStatusMedlem", ContainerEnvironmentBuilderContext.SecretVisiteringOgStatus)
+			.WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__taxonomy__ClientName", "API Gateway - Taxonomy")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__taxonomy__ClientSecret", ContainerEnvironmentBuilderContext.SecretTaxo)
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__taxonomy__AccessTokenLifetime", "300")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__ydelsesudstilling__ClientName", "API Gateway - Ydelsesudstilling")
@@ -406,6 +416,15 @@ internal static class ContainerEnvironmentBuilderExtensions
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__eksternkommunikation__ClientName", "API Gateway - EksternKommunikation")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__eksternkommunikation__ClientSecret", ContainerEnvironmentBuilderContext.SecretEksternKommunikation)
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__eksternkommunikation__AccessTokenLifetime", "300")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__borgerindsats__ClientName", "API Gateway - Borgerindsats")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__borgerindsats__ClientSecret", ContainerEnvironmentBuilderContext.SecretBorgerindsats)
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__borgerindsats__AccessTokenLifetime", "300")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__borgerkommunikation__ClientName", "API Gateway - Borgerkommunikation")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__borgerkommunikation__ClientSecret", ContainerEnvironmentBuilderContext.SecretBorgerkommunikation)
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__borgerkommunikation__AccessTokenLifetime", "300")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__visiteringogstatus__ClientName", "API Gateway - VisiteringOgStatus")
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__visiteringogstatus__ClientSecret", ContainerEnvironmentBuilderContext.SecretVisiteringOgStatus)
+            .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__ApigatewayClients__visiteringogstatus__AccessTokenLifetime", "300")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__TaxonomyAdmin__ClientName", "Taxonomy Admin")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__TaxonomyAdmin__ClientSecret", "SecretFromAzureKeyvault")
             .WithEnvironment("IdentityStoreOptions__IdentityServerClientSettings__BffClients__TaxonomyAdmin__EnableImpersonation", "false")

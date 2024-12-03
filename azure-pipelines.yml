@@ -4,7 +4,7 @@ trigger: none
 pr: none
 
 schedules:
-- cron: '0 6-17 * * 1-5'
+- cron: '0 6-17/2 * * 1-5'
   displayName: Auto scheduled build
   branches:
     include:

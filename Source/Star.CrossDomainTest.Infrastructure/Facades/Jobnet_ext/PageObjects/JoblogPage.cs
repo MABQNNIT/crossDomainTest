@@ -10,7 +10,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
                                 _createJoblogSearchStatusCompleted, _createJoblogApplicationTypePostedPosition, _createJoblogApplicationTypeUnsolicited,
                                 _createJoblogApplicationTypeNetwork, _createJoblogAppliedDigital, _createJoblogAppliedPersonal, _createJoblogAppliedByPhone,
                                 _createJoblogCancel, _createJoblogSave, _createlogOtherEntryDescription, _createlogOtherEntryName, _createlogOtherEntryPostalCode,
-                                _createlogOtherEntryCity, _createLogOtherEntryCancel, _createLogOtherEntrySave, _updateLogOtherEntryDelete, _updateJoblogCancel,
+                                _createlogOtherEntryCity, _createLogOtherEntryCancel, _createLogOtherEntrySave, _createJoblogSubmissionDate, _updateLogOtherEntryDelete, _updateJoblogCancel,
                                 _updateJoblogSave, _updateJoblogDelete, _updateJoblogOccupation, _updateJoblogSubmissionDeadline, _updateJoblogWorktimeFulltime,
                                 _updateJoblogWorktimeParttime, _updateJoblogParttimeHoursPerWeek, _updateJoblogCompanyname, _updateJoblogCompanyPostalCode,
                                 _updateJoblogCompanyCity, _updateJoblogSearchStatusNotApplied, _updateJoblogSearchStatusApplied, _updateJoblogSearchStatusInterview,
@@ -29,13 +29,14 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         _createJoblogCancel = Arguments.Page.GetByTestId("btn-opret-joblog-fortryd");
         _createJoblogSave = Arguments.Page.GetByTestId("btn-opret-joblog-gem");
         //Om jobbet
-        //_createJoblogOccupation = Arguments.Page.GetByTestId("input-opret-joblog-occupation");
         var createJoblogOccupation = Arguments.Page.Locator("div[data-testid='input-opret-joblog-occupation']");
         _createJoblogOccupation = createJoblogOccupation.Locator("input[type='text']");
-
         var createJoblogSubmissionDeadline = Arguments.Page.Locator("div[data-testid='input-opret-joblog-submissionDeadline']");
         _createJoblogSubmissionDeadline = createJoblogSubmissionDeadline.Locator("input[type='text']");
+        var createJoblogSubmissionDate = Arguments.Page.Locator("div[data-testid='input-opret-joblog-submissionDate']");
+        _createJoblogSubmissionDate = createJoblogSubmissionDate.Locator("input[type='text']");
 
+        //_createJoblogSubmissionDate = Arguments.Page.GetByTestId("input-opret-joblog-submissionDate");
 
         _createJoblogWorktimeFulltime = Arguments.Page.GetByTestId("input-opret-joblog-jobType-Fuldtid");
         _createJoblogWorktimeParttime = Arguments.Page.GetByTestId("input-opret-joblog-jobType-Deltid");
@@ -44,8 +45,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         _createJoblogCompanyname = Arguments.Page.GetByTestId("input-opret-joblog-name");
         var createJoblogCompanyPostalCode = Arguments.Page.Locator("div[data-testid='input-opret-joblog-virksomhed-postnummer']");
         _createJoblogCompanyPostalCode = createJoblogCompanyPostalCode.Locator("input[type='text']");
-        var createJoblogCompanyCity = Arguments.Page.Locator("div[data-testid='input-opret-joblog-virksomhed-by']");
-        _createJoblogCompanyCity = createJoblogCompanyCity.Locator("input[type='text']");
+        _createJoblogCompanyCity = Arguments.Page.GetByTestId("input-opret-joblog-virksomhed-by");
         //Om din jobsøgning
         //Hvor langt er du med at søge dette job?
         _createJoblogSearchStatusNotApplied = Arguments.Page.GetByTestId("input-opret-joblog-searchStatus-IkkeSoegt");
@@ -70,17 +70,27 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         _updateJoblogSave = Arguments.Page.GetByTestId("btn-rediger-joblog-gem");
         _updateJoblogDelete = Arguments.Page.GetByTestId("btn-rediger-joblog-slet");
         //Om jobbet
-        _updateJoblogOccupation = Arguments.Page.GetByTestId("input-rediger-joblog-occupation");
-        _updateJoblogSubmissionDeadline = Arguments.Page.GetByTestId("input-rediger-joblog-submissionDeadline");
+        var updateJoblogOccupation = Arguments.Page.Locator("div[data-testid='input-rediger-joblog-occupation']");
+        _updateJoblogOccupation = updateJoblogOccupation.Locator("input[type='text']");
+
+        var updateJoblogSubmissionDeadline = Arguments.Page.Locator("div[data-testid='input-rediger-joblog-submissionDeadline']");
+        _updateJoblogSubmissionDeadline = updateJoblogSubmissionDeadline.Locator("input[type='text']");
+
+        //_updateJoblogSubmissionDeadline = Arguments.Page.GetByTestId("input-rediger-joblog-submissionDeadline");
+
+
         _updateJoblogWorktimeFulltime = Arguments.Page.GetByTestId("input-rediger-joblog-jobType-Fuldtid");
         _updateJoblogWorktimeParttime = Arguments.Page.GetByTestId("input-rediger-joblog-jobType-Deltid");
         _updateJoblogParttimeHoursPerWeek = Arguments.Page.GetByTestId("input-rediger-joblog-hoursPerWeek");
         //Om arbejdspladsen
         _updateJoblogCompanyname = Arguments.Page.GetByTestId("input-rediger-joblog-name");
-        var updateJoblogCompanyPostalCode = Arguments.Page.Locator("div[data-testid='input-rediger-joblog-postal-code-and-city-companyPostalCode']");
+        var updateJoblogCompanyPostalCode = Arguments.Page.Locator("div[data-testid='input-opret-joblog-virksomhed-postnummer']");
         _updateJoblogCompanyPostalCode = updateJoblogCompanyPostalCode.Locator("input[type='text']");
-        var updateJoblogCompanyCity = Arguments.Page.Locator("div[data-testid='input-rediger-joblog-postal-code-and-city-companyCity']");
-        _updateJoblogCompanyCity = updateJoblogCompanyCity.Locator("input[type='text']");
+        _updateJoblogCompanyCity = Arguments.Page.GetByTestId("input-opret-joblog-virksomhed-by");
+
+        //var updateJoblogCompanyCity = Arguments.Page.Locator("div[data-testid='input-opret-joblog-virksomhed-by']");
+        //_updateJoblogCompanyCity = updateJoblogCompanyCity.Locator("input[type='text']");
+        
         //Om din jobsøgning
         //Hvor langt er du med at søge dette job?
         _updateJoblogSearchStatusNotApplied = Arguments.Page.GetByTestId("input-rediger-joblog-searchStatus-IkkeSoegt");
@@ -127,13 +137,13 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         //joblog card
         _joblogCardEdit = Arguments.Page.GetByTestId("btn-joblogcard-rediger");
         _joblogCardMarkAsClosed = Arguments.Page.GetByTestId("input-joblogcard-status-afsluttet");
-        _joblogCardStatusNotApplied = Arguments.Page.GetByTestId("input-joblogcard-status-ikke-søgt");
-        _joblogCardStatusApplied = Arguments.Page.GetByTestId("input-joblogcard-status-søgt");
+        _joblogCardStatusNotApplied = Arguments.Page.GetByTestId("input-joblogcard-status-ikke-soegt");
+        _joblogCardStatusApplied = Arguments.Page.GetByTestId("input-joblogcard-status-soegt");
         _joblogCardStatusInterview = Arguments.Page.GetByTestId("input-joblogcard-status-samtale");
     }
 
     public Task OpretJoblogObligatoriskeFelterOgFiler(string stilling = "bager", string dato = "25-10-2024", string virksomhedsnavn = "Novo", string postnummer = "8000",
-                            string by = "aarhus")
+                            string by = "aarhus", string ansøgningsdato = "04-04-2024")
     {
         return Execute(async arguments =>
         {
@@ -147,16 +157,17 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             await _createJoblogCompanyPostalCode.PressAsync("Enter");
             await _createJoblogCompanyCity.FillAsync(by);
             await _createJoblogSearchStatusApplied.ClickAsync();
+            await _createJoblogSubmissionDate.FillAsync(ansøgningsdato);
             await _createJoblogApplicationTypePostedPosition.ClickAsync();
             await _createJoblogAppliedDigital.ClickAsync();
-            await _createJoblogUploadJobAdFilePdf.ClickAsync();
+            /*await _createJoblogUploadJobAdFilePdf.ClickAsync();
             await _createJoblogUploadCvFilePdf.ClickAsync();
-            await _createJoblogUploadJobApplicationFilePdf.ClickAsync();
+            await _createJoblogUploadJobApplicationFilePdf.ClickAsync();*/
             await _createJoblogSave.ClickAsync();
         });
     }
 
-    public Task RedigerJoblogObligatoriskeFelter(string stilling = "bager", string dato = "22-6-2023", string timer = "10", string virksomhedsnavn = "Build a bear",
+    public Task RedigerJoblogObligatoriskeFelter(string stilling = "kok", string dato = "22-6-2023", string timer = "10", string virksomhedsnavn = "Build a bear",
                string postnummer = "2300", string by = "Amager")
     {
         return Execute(async arguments =>

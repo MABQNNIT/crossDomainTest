@@ -84,16 +84,16 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         _cvStatusNotApproved = Arguments.Page.GetByTestId("text-cvstatus-ej-godkendt");
     }
 
-    public Task GemObligatoriskeDele(string stillingsbetegnelse = "Bager", string startDato = "02/2024",
+    public Task OpretObligatoriskeDele(string stillingsbetegnelse = "Bager", string startDato = "02/2024",
         string uddannelse = "Pædagog", string slutdato = "2022")
     {
         return Execute(async arguments =>
         {
-            await GemArbejdserfaring(stillingsbetegnelse, startDato);
-            await GemUddannelse(uddannelse, slutdato);
+            await OpretArbejdserfaring(stillingsbetegnelse, startDato);
+            await OpretUddannelse(uddannelse, slutdato);
         });
     }
-    private Task GemArbejdserfaring(string stillingsbetegnelse, string startDato)
+    private Task OpretArbejdserfaring(string stillingsbetegnelse, string startDato)
     {
         return Execute(async arguments =>
         {
@@ -105,7 +105,7 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
             await _createSaveJobExperience.ClickAsync();
         });
     }
-    private Task GemUddannelse(string uddannelse, string slutdato)
+    private Task OpretUddannelse(string uddannelse, string slutdato)
     {
         return Execute(async arguments =>
         {

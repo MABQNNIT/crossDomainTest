@@ -30,7 +30,7 @@ public class JobnetTest : TestBase
             await loginPage.Menu.LogUd();
         }
     }
-    
+
     //CV
     //[Test, Ignore("Playwright issues")]
     [Test, Owner(Team.Jobsoegning)]
@@ -74,9 +74,10 @@ public class JobnetTest : TestBase
             LogIndsidePage loginPage = await context.GotoLoginSide();
             FindJobForsidePage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
             JoblogPage joblog = await findJobForsidePage.Menu.OpenJoblog();
-            await joblog.OpretJoblogObligatoriskeFelterOgFiler(/*stilling*/);
             //string stilling = "bager " + Guid.NewGuid();
-            //await JoblogHelper.VerifyCreatedJoblog(executor, stilling);
+            await joblog.OpretJoblogObligatoriskeFelterOgFiler(/*stilling*/);
+            //this check doesn't work as long as jobnet is executed from a non-local environment
+            //TODO: await JoblogHelper.VerifyCreatedJoblog(executor, stilling);
             //await joblog.Rejsetidsberegner();
             //executor.InJobSearch().AsStar().Call(x=> x.Rejseplan.V1.RejsetidMellemGeolokationer())
             await joblog.RedigerJoblogObligatoriskeFelter();

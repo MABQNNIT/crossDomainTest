@@ -1,4 +1,5 @@
 ﻿using Microsoft.Playwright;
+using Star.JobSearch.CodeLists;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
@@ -11,9 +12,9 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
                                _createExperienceWithinSubjectNo, _createExperienceYearOfExperienc, _createLatestYearOfWorkExperience, _createSaveOccupationJSJS,
                                _createCancelOccupationJSJS, _updateTermsOfEmploymentOrdinary, _updateWorkingHoursFulltime, _updateWorkingHoursParttime,
                                _updateStartOfEmploymentFast, _updateStartOfEmploymentAgreement, _updateFormOfEmploymentPermanent,
-                               _updateFormOfEmploymentTimeLimited, _updateTermsOfEmployment, _updateSaveTermsOfEmployment,
-                               _updateCancelTermsOfEmployment, _updateSaveOccupationJSJS, _updateCancelOccupationJSJS,
-                               _updateTermsOfEmploymentPensionersAndSeniors, _updateLatestYearOfWorkExperience;
+                               _updateFormOfEmploymentTimeLimited, _updateTermsOfEmployment, _updateSaveTermsOfEmployment, _updateCancelTermsOfEmployment,
+                               _updateSaveOccupationJSJS, _updateCancelOccupationJSJS, _updateTermsOfEmploymentPensionersAndSeniors,
+                               _updateLatestYearOfWorkExperience, _WeeklyWorkingHoursFulltime, _EmploymentStart, _EmploymentType, _EmploymentConditions;
 
     public DitJobmatchPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
@@ -44,6 +45,14 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
 
         //Ansættelsesbetingelser
         _updateTermsOfEmployment = Arguments.Page.GetByTestId("btn-rediger-ansaettelsesbetingelser");
+        
+        _weeklyWorkingHoursFulltime = Arguments.Page.GetByTestId($"text-ansaettelsesbetingelser-arbejdstid-{(int)JobConditionTypeCodeList.Fuldtid}");
+        _weeklyWorkingHoursParttime = Arguments.Page.GetByTestId($"text-ugentlig-arbejdstid-{(int)JobConditionTypeCodeList.Deltid}");
+        _employmentStart = Arguments.Page.GetByTestId("text-");
+        _employmentType = Arguments.Page.GetByTestId("text-");
+        _employmentConditions = Arguments.Page.GetByTestId("text-");
+
+
         //rediger-modal
         _updateWorkingHoursFulltime = Arguments.Page.GetByTestId("input-fuldtid-redigermodal");
         _updateWorkingHoursParttime = Arguments.Page.GetByTestId("input-deltid-redigermodal");

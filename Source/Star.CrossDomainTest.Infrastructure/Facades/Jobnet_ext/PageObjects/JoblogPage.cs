@@ -87,9 +87,6 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         var updateJoblogCompanyPostalCode = Arguments.Page.Locator("div[data-testid='input-opret-joblog-virksomhed-postnummer']");
         _updateJoblogCompanyPostalCode = updateJoblogCompanyPostalCode.Locator("input[type='text']");
         _updateJoblogCompanyCity = Arguments.Page.GetByTestId("input-opret-joblog-virksomhed-by");
-
-        //var updateJoblogCompanyCity = Arguments.Page.Locator("div[data-testid='input-opret-joblog-virksomhed-by']");
-        //_updateJoblogCompanyCity = updateJoblogCompanyCity.Locator("input[type='text']");
         
         //Om din jobsøgning
         //Hvor langt er du med at søge dette job?

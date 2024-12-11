@@ -3,6 +3,7 @@ using NUnit.Framework.Internal;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
+using Star.JobSearch.CodeLists;
 
 namespace Star.CrossDomainTest.Tests.Jobnet;
 
@@ -143,6 +144,32 @@ public class JobnetTest : TestBase
             FindJobForsidePage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
             DitJobnetPage ditJobnetPage = await findJobForsidePage.Menu.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
+
+            JobConditionTypeCodeList[] groupWeeklyWorkingHours =
+            {
+                JobConditionTypeCodeList.Fuldtid,
+                JobConditionTypeCodeList.Deltid,
+            };
+            JobConditionTypeCodeList[] groupEmploymentStart=
+            {
+                JobConditionTypeCodeList.HurtigstMuligt,
+                JobConditionTypeCodeList.EfterAftale,
+            };
+            JobConditionTypeCodeList[] groupEmploymentType =
+            {
+                JobConditionTypeCodeList.FastJob,
+                JobConditionTypeCodeList.MidlertidigtJob,
+            };
+            JobConditionTypeCodeList[] groupEmploymentConditions =
+            {
+                JobConditionTypeCodeList.AlmindeligeVilkaar,
+                JobConditionTypeCodeList.Efterloen,
+                JobConditionTypeCodeList.FoertidspensionPaaSaerligeVilkaar
+            };
+            await ditJobmatchPage.TjekSynligeAnsættelsesbetingelser(groupWeeklyWorkingHours);
+            await ditJobmatchPage.TjekSynligeAnsættelsesbetingelser(groupEmploymentStart);
+            await ditJobmatchPage.TjekSynligeAnsættelsesbetingelser(groupEmploymentType);
+            await ditJobmatchPage.TjekSynligeAnsættelsesbetingelser(groupEmploymentConditions);
             await ditJobmatchPage.Ansaettelsesbetingelser();
         }
     }

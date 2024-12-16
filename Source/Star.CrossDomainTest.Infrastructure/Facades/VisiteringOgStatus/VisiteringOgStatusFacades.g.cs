@@ -21,6 +21,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             PersonVisitering = new PersonVisiteringFacades(testPerson, securityContext, serviceProvider);
             Sanktion = new SanktionFacades(testPerson, securityContext, serviceProvider);
             Screening = new ScreeningFacades(testPerson, securityContext, serviceProvider);
+            SocialAid = new SocialAidFacades(testPerson, securityContext, serviceProvider);
             Underretning = new UnderretningFacades(testPerson, securityContext, serviceProvider);
             UnemploymentEnrollment = new UnemploymentEnrollmentFacades(testPerson, securityContext, serviceProvider);
             VisiteringOgStatusStatus = new VisiteringOgStatusStatusFacades(testPerson, securityContext, serviceProvider);
@@ -37,6 +38,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
         public PersonVisiteringFacades PersonVisitering { get; }
         public SanktionFacades Sanktion { get; }
         public ScreeningFacades Screening { get; }
+        public SocialAidFacades SocialAid { get; }
         public UnderretningFacades Underretning { get; }
         public UnemploymentEnrollmentFacades UnemploymentEnrollment { get; }
         public VisiteringOgStatusStatusFacades VisiteringOgStatusStatus { get; }

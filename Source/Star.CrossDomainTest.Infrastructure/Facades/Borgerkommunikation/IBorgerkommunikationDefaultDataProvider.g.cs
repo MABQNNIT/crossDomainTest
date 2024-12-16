@@ -17,6 +17,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         AndenAktoerHenvisningV2Facade.UpdateHenvisningRequestDtoWrapper GetDefaultDataForUpdateHenvisningInAndenAktoerHenvisningV2Facade();
         BorgerFlytteV1Facade.CreateFraflytningsbekraeftelseRequestDtoWrapper GetDefaultDataForCreateFraflytningsbekraeftelseInBorgerFlytteV1Facade();
         BorgerFlytteV1Facade.CreateTilflytningsbekraeftelseRequestDtoWrapper GetDefaultDataForCreateTilflytningsbekraeftelseInBorgerFlytteV1Facade();
+        CitizenMessageV1Facade.CreateCitizenMessageRequestDtoWrapper GetDefaultDataForCreateCitizenMessageInCitizenMessageV1Facade();
         FagprofessionelKontaktV1Facade.CreateFagprofessionelKontaktRequestDtoWrapper GetDefaultDataForCreateFagprofessionelKontaktInFagprofessionelKontaktV1Facade();
         FagprofessionelKontaktV1Facade.CreateFagprofessionelKontaktForBorgerRequestDtoWrapper GetDefaultDataForCreateFagprofessionelKontaktForBorgerInFagprofessionelKontaktV1Facade();
         FagprofessionelKontaktV1Facade.OpdateringFagprofessionelleKontakterRequestDtoWrapper GetDefaultDataForCreateFagprofessionelleKontakterInFagprofessionelKontaktV1Facade();
@@ -35,5 +36,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         PersonkommentarV2Facade.UpdatePersonkommentarRequestDtoWrapper GetDefaultDataForUpdatePersonkommentarLegacyInPersonkommentarV2Facade();
         TemporaryAddressV1Facade.CreateTemporaryAddressRequestDtoWrapper GetDefaultDataForCreateTemporaryAddressInTemporaryAddressV1Facade();
         TilkendegivelseV1Facade.CreateTilkendegivelseRequestDtoWrapper GetDefaultDataForCreateTilkendegivelseInTilkendegivelseV1Facade();
+        UnemploymentFundV1Facade.CreateUnemploymentFundMembershipRequestDtoWrapper GetDefaultDataForCreateUnemploymentFundMembershipInUnemploymentFundV1Facade();
     }
 }

@@ -2,7 +2,17 @@
 {
     internal class VirksomhedsIndsatsDefaultDataProvider : IVirksomhedsIndsatsDefaultDataProvider
     {
+        public CvArchiveV1Facade.AddCvsRequestDtoWrapper GetDefaultDataForAddCvsInCvArchiveV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public ContactPersonV1Facade.CreateContactPersonRequestDtoWrapper GetDefaultDataForCreateContactPersonInContactPersonV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public CvArchiveV1Facade.CreateCvArchiveRequestDtoWrapper GetDefaultDataForCreateCvArchiveInCvArchiveV1Facade()
         {
             throw new NotImplementedException();
         }
@@ -47,6 +57,16 @@
             throw new NotImplementedException();
         }
 
+        public CvArchiveV1Facade.RemoveCvsRequestDtoWrapper GetDefaultDataForRemoveCvsInCvArchiveV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public CvNoteV1Facade.SetCvNoteRequestDtoWrapper GetDefaultDataForSetCvNoteInCvNoteV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public CompanyV2Facade.SetLockRequestDtoWrapper GetDefaultDataForSetLockInCompanyV2Facade()
         {
             throw new NotImplementedException();
@@ -68,6 +88,11 @@
         }
 
         public ContactPersonV1Facade.UpdateContactPersonRequestDtoWrapper GetDefaultDataForUpdateContactPersonInContactPersonV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public CvArchiveV1Facade.UpdateCvArchiveRequestDtoWrapper GetDefaultDataForUpdateCvArchiveInCvArchiveV1Facade()
         {
             throw new NotImplementedException();
         }

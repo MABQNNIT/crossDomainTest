@@ -194,5 +194,10 @@
         {
             throw new NotImplementedException();
         }
+
+        public SocialAidV1Facade.SaveSocialAidRequestDtoWrapper GetDefaultDataForSaveSocialAidInSocialAidV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

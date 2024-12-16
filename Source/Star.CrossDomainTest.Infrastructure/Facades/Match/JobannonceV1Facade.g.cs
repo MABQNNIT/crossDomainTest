@@ -46,33 +46,32 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
 
         public class GetJobAdSearchRequestDtoWrapper
         {
-             public int Offset { get; set; }
-             public int Count { get; set; }
+             public int PageNumber { get; set; }
+             public int ResultsPerPage { get; set; }
              public string SearchString { get; set; }
              public SortTypeCodeList SortValue { get; set; }
              public ICollection<string> IdsToExclude { get; set; }
              public AnkiroSearchCodeList HotJob { get; set; }
              public int? WorkHourMin { get; set; }
              public int? WorkHourMax { get; set; }
-             public ICollection<RegionTypeCodeList> Regions { get; set; }
-             public ICollection<int> Countries { get; set; }
+             public ICollection<string> RegionNames { get; set; }
+             public ICollection<string> CountryNames { get; set; }
              public ICollection<PostalDistrictTypeCodeList> PostalCodes { get; set; }
              public ICollection<string> OccupationAreas { get; set; }
              public ICollection<string> OccupationGroups { get; set; }
              public ICollection<string> Occupations { get; set; }
              public ICollection<string> AliasIdentifiers { get; set; }
              public AnkiroSearchCodeList EmploymentType { get; set; }
-             public AnkiroSearchCodeList WorkHours { get; set; }
+             public AnkiroSearchCodeList ParttimeJob { get; set; }
              public ICollection<JobTypeCodeList> JobAnnouncementType { get; set; }
-             public AnkiroSearchCodeList Handicap { get; set; }
              public DistanceSearchDto DistanceSearch { get; set; }
              public AnkiroSearchProfileTypeCodeList SearchProfile { get; set; }
              public Boolean SearchWithSimilarOccupations { get; set; }
-             public Boolean WorkPlaceNotStatic { get; set; }
+             public AnkiroSearchCodeList WorkPlaceStatic { get; set; }
 
              public GetJobAdSearchRequestDto Build()
              {
-                 return new GetJobAdSearchRequestDto(DistanceSearch, AliasIdentifiers, OccupationAreas, Occupations, WorkHours, OccupationGroups, Handicap, WorkHourMax, HotJob, WorkPlaceNotStatic, JobAnnouncementType, Countries, WorkHourMin, PostalCodes, Regions, Count, Offset, SearchProfile, SearchString, SearchWithSimilarOccupations, SortValue, EmploymentType, IdsToExclude);
+                 return new GetJobAdSearchRequestDto(DistanceSearch, AliasIdentifiers, OccupationAreas, ParttimeJob, OccupationGroups, WorkPlaceStatic, WorkHourMax, HotJob, JobAnnouncementType, CountryNames, WorkHourMin, PostalCodes, RegionNames, ResultsPerPage, PageNumber, SearchProfile, SearchString, SearchWithSimilarOccupations, SortValue, Occupations, EmploymentType, IdsToExclude);
              }
         }
 

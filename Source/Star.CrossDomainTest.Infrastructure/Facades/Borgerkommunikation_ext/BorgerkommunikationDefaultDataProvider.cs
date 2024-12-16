@@ -12,6 +12,11 @@
             throw new NotImplementedException();
         }
 
+        public CitizenMessageV1Facade.CreateCitizenMessageRequestDtoWrapper GetDefaultDataForCreateCitizenMessageInCitizenMessageV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public FagprofessionelKontaktV1Facade.CreateFagprofessionelKontaktForBorgerRequestDtoWrapper GetDefaultDataForCreateFagprofessionelKontaktForBorgerInFagprofessionelKontaktV1Facade()
         {
             throw new NotImplementedException();
@@ -78,6 +83,11 @@
         }
 
         public TilkendegivelseV1Facade.CreateTilkendegivelseRequestDtoWrapper GetDefaultDataForCreateTilkendegivelseInTilkendegivelseV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnemploymentFundV1Facade.CreateUnemploymentFundMembershipRequestDtoWrapper GetDefaultDataForCreateUnemploymentFundMembershipInUnemploymentFundV1Facade()
         {
             throw new NotImplementedException();
         }

@@ -10,6 +10,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         CompanyV2Facade.SetLogoRequestDtoWrapper GetDefaultDataForSetLogoInCompanyV2Facade();
         ContactPersonV1Facade.CreateContactPersonRequestDtoWrapper GetDefaultDataForCreateContactPersonInContactPersonV1Facade();
         ContactPersonV1Facade.UpdateContactPersonRequestDtoWrapper GetDefaultDataForUpdateContactPersonInContactPersonV1Facade();
+        CvArchiveV1Facade.AddCvsRequestDtoWrapper GetDefaultDataForAddCvsInCvArchiveV1Facade();
+        CvArchiveV1Facade.CreateCvArchiveRequestDtoWrapper GetDefaultDataForCreateCvArchiveInCvArchiveV1Facade();
+        CvArchiveV1Facade.RemoveCvsRequestDtoWrapper GetDefaultDataForRemoveCvsInCvArchiveV1Facade();
+        CvArchiveV1Facade.UpdateCvArchiveRequestDtoWrapper GetDefaultDataForUpdateCvArchiveInCvArchiveV1Facade();
+        CvNoteV1Facade.SetCvNoteRequestDtoWrapper GetDefaultDataForSetCvNoteInCvNoteV1Facade();
         CvSearchProfileV1Facade.CreateCvSearchProfileRequestDtoWrapper GetDefaultDataForCreateCvSearchProfileInCvSearchProfileV1Facade();
         CvSearchProfileV1Facade.UpdateCvSearchProfileRequestDtoWrapper GetDefaultDataForUpdateCvSearchProfileInCvSearchProfileV1Facade();
         DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade();

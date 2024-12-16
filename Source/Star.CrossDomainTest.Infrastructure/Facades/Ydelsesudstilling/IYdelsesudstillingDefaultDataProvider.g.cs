@@ -6,6 +6,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
     public interface IYdelsesudstillingDefaultDataProvider
     {
+        BenefitsAccountV1Facade.CreateBenefitsAccountRequestDtoWrapper GetDefaultDataForCreateBenefitsAccountInBenefitsAccountV1Facade();
         DagpengeV1Facade.CreateDagpengeRequestDtoWrapper GetDefaultDataForCreateDagpengeInDagpengeV1Facade();
         DagpengeV1Facade.CreateUgerMedSupplerendeDagpengeRequestDtoWrapper GetDefaultDataForCreateUgerMedSupplerendeDagpengeInDagpengeV1Facade();
         EfterloensretV1Facade.CreateEfterloensretRequestDtoWrapper GetDefaultDataForCreateEfterloensretInEfterloensretV1Facade();

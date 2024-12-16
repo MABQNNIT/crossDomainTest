@@ -334,5 +334,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
                 VarighedIMaaneder = 3
             };
         }
+
+        public AktivitetV2Facade.CreateAktivitetRequestDtoWrapper GetDefaultDataForCreateAktivitetInAktivitetV2Facade() => throw new NotImplementedException();
+
+        public AktivitetV2Facade.UpdateAktivitetRequestDtoWrapper GetDefaultDataForUpdateAktivitetInAktivitetV2Facade() => throw new NotImplementedException();
     }
 }

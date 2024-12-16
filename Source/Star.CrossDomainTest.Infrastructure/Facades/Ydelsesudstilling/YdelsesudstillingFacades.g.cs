@@ -11,6 +11,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
         public YdelsesudstillingFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             Arbejdsmarkedsbalance = new ArbejdsmarkedsbalanceFacades(testPerson, securityContext, serviceProvider);
+            BenefitsAccount = new BenefitsAccountFacades(testPerson, securityContext, serviceProvider);
             Borgerdashboard = new BorgerdashboardFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
             Dagpenge = new DagpengeFacades(testPerson, securityContext, serviceProvider);
@@ -24,6 +25,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
         }
 
         public ArbejdsmarkedsbalanceFacades Arbejdsmarkedsbalance { get; }
+        public BenefitsAccountFacades BenefitsAccount { get; }
         public BorgerdashboardFacades Borgerdashboard { get; }
         public CodeListsFacades CodeLists { get; }
         public DagpengeFacades Dagpenge { get; }

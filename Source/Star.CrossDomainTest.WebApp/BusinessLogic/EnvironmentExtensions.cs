@@ -27,11 +27,11 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
             //below is a poor solution, but it's the best I can do without changing the existing code
             try
             {
-                return new DockerEndpoint(container.Image.Name, $"https://star.localhost:{container.GetMappedPublicPort(443)}", isWebApp);
+                return new DockerEndpoint(container.Image.Repository, $"https://star.localhost:{container.GetMappedPublicPort(443)}", isWebApp);
             }
             catch (NullReferenceException)
             {
-                return new DockerEndpoint(container.Image.Name, $"http://star.localhost:{container.GetMappedPublicPort(80)}", isWebApp);
+                return new DockerEndpoint(container.Image.Repository, $"http://star.localhost:{container.GetMappedPublicPort(80)}", isWebApp);
             }
         }
     }

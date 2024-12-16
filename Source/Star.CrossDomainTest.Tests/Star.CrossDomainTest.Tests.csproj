@@ -13,19 +13,19 @@
     <None Remove="Vitas\**" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="FluentAssertions" Version="6.12.1" />
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
-    <PackageReference Include="NUnit" Version="4.2.2" />
+    <PackageReference Include="FluentAssertions" Version="7.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="NUnit" Version="4.3.0" />
     <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
     <PackageReference Include="coverlet.collector" Version="6.0.2">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Star.EksternKommunikation.Events" Version="2024.4.22" />
-    <PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2024.4.24" />
-    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2024.4.11" />
-    <PackageReference Include="Star.Foundation.WebApiCore.TestSuite" Version="2024.4.65" />
-    <PackageReference Include="Star.Borgerkommunikation.Events" Version="2024.4.0.17" />
+    <PackageReference Include="Star.EksternKommunikation.Events" Version="2025.1.15" />
+    <PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2025.1.4" />
+    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.1.8" />
+    <PackageReference Include="Star.Foundation.WebApiCore.TestSuite" Version="2025.1.12" />
+    <PackageReference Include="Star.Borgerkommunikation.Events" Version="2025.1.27" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj" />

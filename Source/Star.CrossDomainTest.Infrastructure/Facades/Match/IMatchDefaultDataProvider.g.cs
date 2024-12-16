@@ -8,6 +8,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
     {
         JobannonceV1Facade.GetJobAdSearchRequestDtoWrapper GetDefaultDataForGetJobAdsInJobannonceV1Facade();
         JobannonceKlassificeringV1Facade.JobAdClassificationDtoWrapper GetDefaultDataForCreateJobAdClassificationInJobannonceKlassificeringV1Facade();
+        PersonJobAdV1Facade.CreateFavoriteJobAdDtoWrapper GetDefaultDataForCreateFavoriteJobAdInPersonJobAdV1Facade();
         PersonJobAdV1Facade.CreateViewedJobAdDtoWrapper GetDefaultDataForCreateViewedJobAdInPersonJobAdV1Facade();
+        PersonJobAdV1Facade.DeleteFavoriteJobAdDtoWrapper GetDefaultDataForDeleteFavoriteJobAdInPersonJobAdV1Facade();
     }
 }

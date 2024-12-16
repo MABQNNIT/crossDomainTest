@@ -26,6 +26,35 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
             _endpointProvider = serviceProvider.GetRequiredService<IMatchEndpointProvider>();
         }
 
+        public async Task CreateFavoriteJobAd(CreateFavoriteJobAdDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.CreateFavoriteJobAdAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task CreateFavoriteJobAd(Action<CreateFavoriteJobAdDtoWrapper>? action = null)
+        {
+            CreateFavoriteJobAdDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateFavoriteJobAdInPersonJobAdV1Facade();
+            action?.Invoke(input);
+            CreateFavoriteJobAdDto body = input.Build();
+
+            await CreateFavoriteJobAd(body);
+        }
+
+        public class CreateFavoriteJobAdDtoWrapper
+        {
+             public string JobAdId { get; set; }
+
+             public CreateFavoriteJobAdDto Build()
+             {
+                 return new CreateFavoriteJobAdDto(JobAdId);
+             }
+        }
+
         public async Task CreateViewedJobAd(CreateViewedJobAdDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -53,6 +82,44 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
              {
                  return new CreateViewedJobAdDto(JobAdIdentifier);
              }
+        }
+
+        public async Task DeleteFavoriteJobAd(DeleteFavoriteJobAdDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.DeleteFavoriteJobAdAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task DeleteFavoriteJobAd(Action<DeleteFavoriteJobAdDtoWrapper>? action = null)
+        {
+            DeleteFavoriteJobAdDtoWrapper input = _defaultDataProvider.GetDefaultDataForDeleteFavoriteJobAdInPersonJobAdV1Facade();
+            action?.Invoke(input);
+            DeleteFavoriteJobAdDto body = input.Build();
+
+            await DeleteFavoriteJobAd(body);
+        }
+
+        public class DeleteFavoriteJobAdDtoWrapper
+        {
+             public string JobAdId { get; set; }
+
+             public DeleteFavoriteJobAdDto Build()
+             {
+                 return new DeleteFavoriteJobAdDto(JobAdId);
+             }
+        }
+
+        public async Task<GetFavoriteJobAdsResponseDto> GetFavoriteJobAds()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetFavoriteJobAdsAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetViewedJobAdsResponseDto> GetViewedJobAds()

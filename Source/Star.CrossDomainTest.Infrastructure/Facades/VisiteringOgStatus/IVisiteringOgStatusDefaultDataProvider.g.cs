@@ -30,6 +30,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
         SanktionV1Facade.UpdateSanktionRequestDtoWrapper GetDefaultDataForUpdateSanktionInSanktionV1Facade();
         ScreeningV1Facade.GetNextGroupOfQuestionsRequestDtoWrapper GetDefaultDataForSaveAnswersAndGetNextGroupOfQuestionsInScreeningV1Facade();
         ScreeningV1Facade.SaveScreeningRegistrationsRequestDtoWrapper GetDefaultDataForSaveScreeningRegistrationsInScreeningV1Facade();
+        SocialAidV1Facade.SaveSocialAidRequestDtoWrapper GetDefaultDataForSaveSocialAidInSocialAidV1Facade();
         UnderretningV1Facade.CreateForespoergselPaaYderligereOplysningRequestDtoWrapper GetDefaultDataForCreateForespoergselPaaYderligereOplysningInUnderretningV1Facade();
         UnderretningV1Facade.CreateSvarPaaYderligereOplysningRequestDtoWrapper GetDefaultDataForCreateSvarPaaYderligereOplysningInUnderretningV1Facade();
         UnderretningV1Facade.CreateUnderretningRequestDtoWrapper GetDefaultDataForCreateUnderretningInUnderretningV1Facade();

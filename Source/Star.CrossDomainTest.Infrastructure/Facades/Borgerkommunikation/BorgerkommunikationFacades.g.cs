@@ -13,6 +13,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
             AndenAktoerHenvisning = new AndenAktoerHenvisningFacades(testPerson, securityContext, serviceProvider);
             BorgerFlytte = new BorgerFlytteFacades(testPerson, securityContext, serviceProvider);
             BorgerkommunikationStatus = new BorgerkommunikationStatusFacades(testPerson, securityContext, serviceProvider);
+            CitizenMessage = new CitizenMessageFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
             FagprofessionelKontakt = new FagprofessionelKontaktFacades(testPerson, securityContext, serviceProvider);
             Gaesteadgang = new GaesteadgangFacades(testPerson, securityContext, serviceProvider);
@@ -20,11 +21,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
             Personkommentar = new PersonkommentarFacades(testPerson, securityContext, serviceProvider);
             TemporaryAddress = new TemporaryAddressFacades(testPerson, securityContext, serviceProvider);
             Tilkendegivelse = new TilkendegivelseFacades(testPerson, securityContext, serviceProvider);
+            UnemploymentFund = new UnemploymentFundFacades(testPerson, securityContext, serviceProvider);
         }
 
         public AndenAktoerHenvisningFacades AndenAktoerHenvisning { get; }
         public BorgerFlytteFacades BorgerFlytte { get; }
         public BorgerkommunikationStatusFacades BorgerkommunikationStatus { get; }
+        public CitizenMessageFacades CitizenMessage { get; }
         public CodeListsFacades CodeLists { get; }
         public FagprofessionelKontaktFacades FagprofessionelKontakt { get; }
         public GaesteadgangFacades Gaesteadgang { get; }
@@ -32,5 +35,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         public PersonkommentarFacades Personkommentar { get; }
         public TemporaryAddressFacades TemporaryAddress { get; }
         public TilkendegivelseFacades Tilkendegivelse { get; }
+        public UnemploymentFundFacades UnemploymentFund { get; }
     }
 }

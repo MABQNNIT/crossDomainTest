@@ -45,5 +45,10 @@
 
             return wrapper;
         }
+
+        public BenefitsAccountV1Facade.CreateBenefitsAccountRequestDtoWrapper GetDefaultDataForCreateBenefitsAccountInBenefitsAccountV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

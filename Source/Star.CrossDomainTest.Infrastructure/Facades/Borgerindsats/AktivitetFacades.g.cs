@@ -11,8 +11,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
         public AktivitetFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             V1 = new AktivitetV1Facade(testPerson, securityContext, serviceProvider);
+            V2 = new AktivitetV2Facade(testPerson, securityContext, serviceProvider);
         }
 
         public AktivitetV1Facade V1 { get; }
+        public AktivitetV2Facade V2 { get; }
     }
 }

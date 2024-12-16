@@ -248,13 +248,6 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         });
     }
 
-    public Task KalenderOversigtSoegteJob()
-    {
-        return Execute(async arguments =>
-        {
-            //tjek at den joblog vi har oprettet (og har status søgt) vises i kalenderen den dag stillingen er søgt.
-            //herefter indsæt trin som tager os tilbage til jobloggen
-        });
-    }
+    
 
 }

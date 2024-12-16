@@ -13,6 +13,14 @@ public class FindJobPage : JobnetPageObjectWithMenuBase<FindJobPage>
         _searchfieldCityOrArea = Arguments.Page.GetByTestId("");
         _searchButton = Arguments.Page.GetByTestId("");
     }
+    public Task AcceptCookies()
+    {
+        if (!Arguments.IsHeadLess)
+        {
+        }
+
+        return Task.CompletedTask;
+    }
 }
 
    

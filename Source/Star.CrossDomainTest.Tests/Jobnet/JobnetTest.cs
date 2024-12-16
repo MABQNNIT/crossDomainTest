@@ -4,6 +4,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.CodeLists;
+using FirebirdSql.Data.Services;
 
 namespace Star.CrossDomainTest.Tests.Jobnet;
 
@@ -14,8 +15,8 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 //login-logout
 public class JobnetTest : TestBase
 {
-    [Test, Ignore("Not running")]
-    //[Test, Owner(Team.Jobsoegning)]
+    //[Test, Ignore("Not running")]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task TestJobnetLogIndOgLogUd()
     {
@@ -75,18 +76,24 @@ public class JobnetTest : TestBase
             LogIndsidePage loginPage = await context.GotoLoginSide();
             FindJobForsidePage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
             JoblogPage joblog = await findJobForsidePage.Menu.OpenJoblog();
-            //string stilling = "bager " + Guid.NewGuid();
-            await joblog.OpretJoblogObligatoriskeFelterOgFiler(/*stilling*/);
-            //this check doesn't work as long as jobnet is executed from a non-local environment
-            //TODO: await JoblogHelper.VerifyCreatedJoblog(executor, stilling);
-            //await joblog.Rejsetidsberegner();
-            //executor.InJobSearch().AsStar().Call(x=> x.Rejseplan.V1.RejsetidMellemGeolokationer())
-            await joblog.RedigerJoblogObligatoriskeFelter();
-            await joblog.UpdaterStatusJoblogKort();
-            await joblog.KalenderOversigtSoegteJob();
-            await joblog.SletJobblog();
+            DitJobnetPage ditJobnetPage = await joblog.Menu.OpenDitJobnet();
+            KalenderOgMoederPage kalenderOgMoeder = await ditJobnetPage.OpenKalenderOgMoeder();            
         }
     }
+
+
+    ////string stilling = "bager " + Guid.NewGuid();
+    //await joblog.OpretJoblogObligatoriskeFelterOgFiler(/*stilling*/);
+    ////this check doesn't work as long as jobnet is executed from a non-local environment
+    ////TODO: await JoblogHelper.VerifyCreatedJoblog(executor, stilling);
+    ////await joblog.Rejsetidsberegner();
+    ////executor.InJobSearch().AsStar().Call(x=> x.Rejseplan.V1.RejsetidMellemGeolokationer())
+    //await joblog.RedigerJoblogObligatoriskeFelter();
+    //await joblog.UpdaterStatusJoblogKort();
+    //DitJobnetPage ditJobnetPage = await joblog.Menu.OpenDitJobnet();
+    //KalenderOgMoederPage kalenderOgMoeder = await ditJobnetPage.OpenKalenderOgMoeder();
+
+    //await joblog.SletJobblog();
 
     [Test, Ignore("Not running")]
     //[Test]
@@ -110,7 +117,7 @@ public class JobnetTest : TestBase
     }
 
     //Dit jobmatch
-    [Test, Owner(Team.Jobsoegning), Ignore("Not running")]
+    [Test, Owner(Team.Jobsoegning)] //Ignore("Not running")]
     [JiraIssue("JOBS-6524")]
     public async Task TestDitJobmatchJSJS()
     {
@@ -144,34 +151,38 @@ public class JobnetTest : TestBase
             FindJobForsidePage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
             DitJobnetPage ditJobnetPage = await findJobForsidePage.Menu.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
+            await TjekSynligeAnsaettelsesbetingelser(ditJobmatchPage);
+            await ditJobmatchPage.Ansaettelsesbetingelser();
+        }
+    }
 
-            JobConditionTypeCodeList[] groupWeeklyWorkingHours =
-            {
+    private static async Task TjekSynligeAnsaettelsesbetingelser(DitJobmatchPage ditJobmatchPage)
+    {
+        JobConditionTypeCodeList[] groupWeeklyWorkingHours =
+        {
                 JobConditionTypeCodeList.Fuldtid,
                 JobConditionTypeCodeList.Deltid,
             };
-            JobConditionTypeCodeList[] groupEmploymentStart=
-            {
+        JobConditionTypeCodeList[] groupEmploymentStart =
+        {
                 JobConditionTypeCodeList.HurtigstMuligt,
                 JobConditionTypeCodeList.EfterAftale,
             };
-            JobConditionTypeCodeList[] groupEmploymentType =
-            {
+        JobConditionTypeCodeList[] groupEmploymentType =
+        {
                 JobConditionTypeCodeList.FastJob,
                 JobConditionTypeCodeList.MidlertidigtJob,
             };
-            JobConditionTypeCodeList[] groupEmploymentConditions =
-            {
+        JobConditionTypeCodeList[] groupEmploymentConditions =
+        {
                 JobConditionTypeCodeList.AlmindeligeVilkaar,
                 JobConditionTypeCodeList.Efterloen,
                 JobConditionTypeCodeList.FoertidspensionPaaSaerligeVilkaar
             };
-            await ditJobmatchPage.TjekSynligeAnsættelsesbetingelser(groupWeeklyWorkingHours);
-            await ditJobmatchPage.TjekSynligeAnsættelsesbetingelser(groupEmploymentStart);
-            await ditJobmatchPage.TjekSynligeAnsættelsesbetingelser(groupEmploymentType);
-            await ditJobmatchPage.TjekSynligeAnsættelsesbetingelser(groupEmploymentConditions);
-            await ditJobmatchPage.Ansaettelsesbetingelser();
-        }
+        await ditJobmatchPage.TjekSynligeAnsættelsesbetingelser(groupWeeklyWorkingHours);
+        await ditJobmatchPage.TjekSynligeAnsættelsesbetingelser(groupEmploymentStart);
+        await ditJobmatchPage.TjekSynligeAnsættelsesbetingelser(groupEmploymentType);
+        await ditJobmatchPage.TjekSynligeAnsættelsesbetingelser(groupEmploymentConditions);
     }
 
     //FIND JOB
@@ -204,7 +215,6 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            //LogIndsidePage findJobLoggedInPage = await loginPage.LogInAs();
         }
     }
 }

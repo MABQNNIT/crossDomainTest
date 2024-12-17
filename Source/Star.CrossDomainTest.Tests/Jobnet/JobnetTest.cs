@@ -62,7 +62,7 @@ public class JobnetTest : TestBase
 
     //JOBLOG
     //[Test, Ignore("Not running")]
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     public async Task TestJobnetJoblog()
     {
@@ -95,7 +95,7 @@ public class JobnetTest : TestBase
 
     //await joblog.SletJobblog();
 
-    [Test, Ignore("Not running")]
+    [Test, Ignore("Not running"), Owner(Team.Jobsoegning)]
     //[Test]
     [JiraIssue("TODO")]
     public async Task TestJobnetJoblogAndenAktivitet()

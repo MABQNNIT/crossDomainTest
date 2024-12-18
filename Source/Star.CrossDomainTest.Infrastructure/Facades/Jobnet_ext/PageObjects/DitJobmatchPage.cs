@@ -1,4 +1,5 @@
 ﻿using Microsoft.Playwright;
+using NUnit.Framework;
 using Star.JobSearch.CodeLists;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
@@ -59,7 +60,7 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         _updateCancelTermsOfEmployment = Arguments.Page.GetByTestId("btn-fortryd-ansaettelsesbetingelser-redigermodal");
     }
 
-    public Task JegSoegerJobSom(string stillingsbetegnelse = "Maskinmester", string datoLaengdeAr = "2", string dato = "2023")
+    public Task TilfoejRedigerSletJegSoegerJobSom(string stillingsbetegnelse = "Maskinmester", string datoLaengdeAr = "2", string dato = "2023")
     {
         return Execute(async arguments =>
         {
@@ -102,29 +103,7 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         });
     }
 
-    public Task Ansaettelsesbetingelser()
-    {
-        return Execute(async arguments =>
-        {
-            await UdfyldAnsaettelsesbetingelser();
-            await RedigerAnsaettelsesbetingelser();
-        });
-    }
-
-    private Task UdfyldAnsaettelsesbetingelser()
-    {
-        return Execute(async arguments =>
-        {
-            await _updateTermsOfEmployment.ClickAsync();
-            await _updateWorkingHoursFulltime.ClickAsync();
-            await _updateStartOfEmploymentFast.ClickAsync();
-            await _updateFormOfEmploymentPermanent.ClickAsync();
-            await _updateTermsOfEmploymentOrdinary.ClickAsync();
-            await _updateSaveTermsOfEmployment.ClickAsync();
-        });
-    }
-
-    private Task RedigerAnsaettelsesbetingelser()
+    public Task RedigerAnsaettelsesbetingelser()
     {
         return Execute(async arguments =>
         {
@@ -141,7 +120,7 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
     {
         foreach (JobConditionTypeCodeList condition in conditions)
         {
-            string id = $"text-ansaettelsbetingelser-{(int)condition}";
+            string id = $"text-ansaettelsesbetingelser-{condition.ToString("G")}";
             ILocator element = Arguments.Page.GetByTestId(id);
             bool isVisible = await element.IsVisibleAsync();
             if (isVisible)
@@ -149,6 +128,6 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
                 return;
             }
         }
-        throw new Exception($"No visible conditions found {conditions}");
+        Assert.Fail($"Ansættelsesbetingelser er ikke tilstede [{string.Join(",", conditions)}]");
     }
 }

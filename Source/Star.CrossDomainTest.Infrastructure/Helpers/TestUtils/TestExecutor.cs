@@ -502,7 +502,7 @@ public class TestExecutor : IAsyncDisposable
 
         IBrowserContext browserContext = await GetBrowserContext();
         IPage page = await browserContext.NewPageAsync();
-        string url = "https://jobnetuit5.starplatform.dk/";
+        string url = "https://jobnetui.star.localhost/";
         //string url = Environment.JobnetApp.WebApp.ToDockerExternalHttpsEndpoint();
         return new JobnetTestContext(CreateArguments(page, url));
     }

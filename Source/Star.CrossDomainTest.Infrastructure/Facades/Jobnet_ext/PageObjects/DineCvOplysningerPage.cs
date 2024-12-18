@@ -1,4 +1,6 @@
 ﻿using Microsoft.Playwright;
+using SharpYaml.Tokens;
+using Star.JobSearch.ClientApi.Shared;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
@@ -59,8 +61,6 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         var createEducationField = Arguments.Page.Locator("div[data-testid='input-tilfoej-uddannelse-type']");
         _createEducationField = createEducationField.Locator("input[type='text']");
         _createEducationLevel = Arguments.Page.Locator("[testid='input-tilfoej-uddannelse-level']");
-        _createEducationLevel.FocusAsync();
-        _createEducationLevel.SelectOptionAsync(new[] { "1" });
         _createSaveAndAddNewEducation = Arguments.Page.GetByTestId("btn-gem-og-tilfoej-ny-uddannelse-tilfoejmodal");
         var createEndDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-tilfoej-uddannelse-dateGroup-enddate']");
         _createEndDateEducation = createEndDatePickerParentDiv.Locator("input[type='text']");
@@ -113,11 +113,21 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
             await _createEducation.ClickAsync();
             await _createEducationField.FillAsync(uddannelse);
             await _createEducationField.PressAsync("Enter");
-            await _createEducationLevel.ClickAsync();
+            await ValidateCreateEducationLevelValues(_createEducationLevel);
+            await _createEducationLevel.SelectOptionAsync(new[] { EducationLevelTypeCodeList.Folkeskole.ToString("D") });
             await _createEndDateEducation.FillAsync(slutdato);
             await _createEndDateEducation.PressAsync("Enter");
             await _createSaveEducation.ClickAsync();
         });
+    }
+
+    private static async Task ValidateCreateEducationLevelValues(ILocator createEducationLevel)
+    {
+        var levels = Enum.GetValues<EducationLevelTypeCodeList>();        
+        foreach (var value in levels)
+        {
+            await createEducationLevel.SelectOptionAsync(new[] { value.ToString("D") });
+        }
     }
 
     public Task RedigerObligatoriskeDele(string stillingsbetegnelse = "Kok", string startDato = "03/2023",

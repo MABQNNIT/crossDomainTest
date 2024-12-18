@@ -13,6 +13,17 @@ public class FindJobPage : JobnetPageObjectWithMenuBase<FindJobPage>
         _searchfieldCityOrArea = Arguments.Page.GetByTestId("");
         _searchButton = Arguments.Page.GetByTestId("");
     }
+
+    public Task<FindJobPage> FindYourNewJob(string searchString = "elektriker")
+    {
+        return Execute(async arguments =>
+        {
+            await _searchfieldOccupationOrFirm.FillAsync(searchString);
+            await _searchButton.ClickAsync();
+            return new FindJobPage(Arguments);
+        });
+    }
+
     public Task AcceptCookies()
     {
         if (!Arguments.IsHeadLess)

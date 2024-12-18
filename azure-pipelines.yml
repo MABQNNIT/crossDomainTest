@@ -21,7 +21,7 @@ resources:
   - repository: Templates
     type: git
     name: pipelineTemplates
-    ref: refs/heads/2024-4/tek/2431-exclude-ui
+    ref: refs/heads/main
 
 stages:
 - stage: BuildAndTest

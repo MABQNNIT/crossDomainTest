@@ -35,11 +35,13 @@
         public FeriedagpengeV1Facade.CreateFeriedagpengeperiodeRequestDtoWrapper GetDefaultDataForCreateFeriedagpengeperiodeInFeriedagpengeV1Facade()
         {
             FeriedagpengeV1Facade.CreateFeriedagpengeperiodeRequestDtoWrapper wrapper = new();
-
-            wrapper.Ferieafholdelsesaar = DateTime.Today.Year;
+            var today = DateTime.Today;
+            var startDato = today.AddDays(10);
+            var slutDato = today.AddDays(15);
+            wrapper.Ferieafholdelsesaar = slutDato.Year;
             wrapper.Feriedagpengesats = 100.12;
-            wrapper.Startdato = DateTime.Today.AddDays(10);
-            wrapper.Slutdato = DateTime.Today.AddDays(15);
+            wrapper.Startdato = startDato;
+            wrapper.Slutdato = slutDato;
             wrapper.FeriedagpengeId = Guid.NewGuid();
             wrapper.Feriedagpengedage = 5.0;
 

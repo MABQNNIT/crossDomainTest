@@ -29,7 +29,6 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
         if (!Arguments.IsHeadLess)
         {
         }
-
         return Task.CompletedTask;
     }
 }

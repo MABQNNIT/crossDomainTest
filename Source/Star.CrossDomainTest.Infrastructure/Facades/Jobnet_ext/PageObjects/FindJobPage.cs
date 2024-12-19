@@ -5,13 +5,17 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
 public class FindJobPage : JobnetPageObjectWithMenuBase<FindJobPage>
 {
-    private readonly ILocator _searchfieldOccupationOrFirm, _searchfieldCityOrArea, _searchButton;
+
+    private readonly ILocator _searchfieldOccupationOrFirm, _searchfieldCityOrArea, _searchButton, _acceptRequiredCookiesButton;
+    //private readonly IPage _page;
 
     public FindJobPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         _searchfieldOccupationOrFirm = Arguments.Page.GetByTestId("");
         _searchfieldCityOrArea = Arguments.Page.GetByTestId("");
         _searchButton = Arguments.Page.GetByTestId("");
+ 
+        _acceptRequiredCookiesButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Accepter alle cookies" });
     }
 
     public Task<FindJobPage> FindYourNewJob(string searchString = "elektriker")
@@ -24,13 +28,9 @@ public class FindJobPage : JobnetPageObjectWithMenuBase<FindJobPage>
         });
     }
 
-    public Task AcceptCookies()
+    public async Task AcceptCookies()
     {
-        if (!Arguments.IsHeadLess)
-        {
-        }
-
-        return Task.CompletedTask;
+        await _acceptRequiredCookiesButton.ClickAsync();
     }
 }
 

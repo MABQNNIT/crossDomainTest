@@ -7,6 +7,7 @@ using Star.JobSearch.CodeLists;
 using FirebirdSql.Data.Services;
 using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext.PageObjects;
 using Elasticsearch.Net.Specification.WatcherApi;
+using Microsoft.Playwright;
 
 namespace Star.CrossDomainTest.Tests.Jobnet;
 
@@ -16,8 +17,8 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 
 public class JobnetTest : TestBase
 {
-    //[Test, Ignore("Not running")]
     [Test, Owner(Team.Jobsoegning)]
+    //[Ignore("Not running")]
     [JiraIssue("TODO")]
     public async Task TestJobnetLogIndOgLogUd()
     {
@@ -29,13 +30,13 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobUdenLogindPage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
+            FindJobPage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
             await loginPage.Menu.LogUd();
         }
     }
 
-    //[Test, Ignore("Playwright issues")]
     [Test, Owner(Team.Jobsoegning)]
+    //[Ignore("Not running")]
     [JiraIssue("JOBS-6465")]
     public async Task TestJobnetCvOplysninger()
     {
@@ -47,8 +48,8 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobUdenLogindPage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
-            DitJobnetPage ditJobnetPage = await findJobForsidePage.Menu.OpenDitJobnet();
+            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
+            DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             DineCvOplysningerPage dineCvOplysningerPage = await ditJobnetPage.OpenDineCvOplysninger();
             await dineCvOplysningerPage.OpretObligatoriskeDele();
             await dineCvOplysningerPage.TjekKontaktinformationStatus();
@@ -60,8 +61,8 @@ public class JobnetTest : TestBase
         }
     }
 
-    //[Test, Ignore("Not running")]
-    [Test]
+    [Test, Owner(Team.Jobsoegning)]
+    //[Ignore("Not running")]
     [JiraIssue("TODO")]
     public async Task TestJobnetJoblog()
     {
@@ -73,8 +74,8 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobUdenLogindPage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
-            JoblogPage joblog = await findJobForsidePage.Menu.OpenJoblog();
+            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
+            JoblogPage joblog = await findJobForside.Menu.OpenJoblog();
             DitJobnetPage ditJobnetPage = await joblog.Menu.OpenDitJobnet();
             //string stilling = "bager " + Guid.NewGuid();
             await joblog.OpretJoblogObligatoriskeFelterOgFiler(/*stilling*/);
@@ -89,8 +90,8 @@ public class JobnetTest : TestBase
         }
     }
 
-    [Test, Ignore("Not running")]
-    //[Test]
+    [Test, Owner(Team.Jobsoegning)]
+    //[Ignore("Not running")]
     [JiraIssue("TODO")]
     public async Task TestJobnetJoblogAndenAktivitet()
     {
@@ -102,16 +103,16 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobUdenLogindPage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
-            JoblogPage joblog = await findJobForsidePage.Menu.OpenJoblog();
+            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
+            JoblogPage joblog = await findJobForside.Menu.OpenJoblog();
             await joblog.OpretAndenAktivitetObligatoriskeFelter();
             await joblog.RedigerAndenAktivitetObligatoriskeFelter();
             await joblog.SletAndenAktivitet();
         }
     }
 
-    //Dit jobmatch
-    [Test, Owner(Team.Jobsoegning)] //Ignore("Not running")]
+    [Test, Owner(Team.Jobsoegning)] 
+    //[Ignore("Not running")]
     [JiraIssue("JOBS-6524")]
     public async Task TestDitJobmatchJSJS()
     {
@@ -123,8 +124,9 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobUdenLogindPage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
-            DitJobnetPage ditJobnetPage = await findJobForsidePage.Menu.OpenDitJobnet();
+            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
+            await findJobForside.AcceptCookies();
+            DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
             await ditJobmatchPage.TilfoejRedigerSletJegSoegerJobSom();
         }
@@ -143,8 +145,9 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobUdenLogindPage findJobForsidePage = await loginPage.LogInAs(TestUsers.Tore);
-            DitJobnetPage ditJobnetPage = await findJobForsidePage.Menu.OpenDitJobnet();
+            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
+            await findJobForside.AcceptCookies();
+            DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
             IEnumerable<JobConditionTypeCodeList[]> combinations = DitJobmatchHelper.GetValidCombinations();
             await Task.Delay(TimeSpan.FromSeconds(3));
@@ -156,8 +159,8 @@ public class JobnetTest : TestBase
         }
     }
 
-    //FIND JOB
-    [Test, Owner(Team.Jobsoegning), Ignore("Not running")]
+    [Test, Owner(Team.Jobsoegning)]
+    //[Ignore("Not running")]
     [JiraIssue("TODO")]
     public async Task TestJobnetFindJob()
     {
@@ -169,12 +172,11 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginpage = await context.GotoLoginSide();
-            //await homePage.AcceptCookies();
-            FindJobUdenLogindPage findJobForsidePage = await loginpage.LogInAs(TestUsers.Tore);
+            FindJobPage findJobForside = await loginpage.LogInAs(TestUsers.Tore);
         }
     }
-
-    [Test, Owner(Team.Jobsoegning), Ignore("Not running")]
+    [Test, Owner(Team.Jobsoegning)]
+    //[Ignore("Not running")]
     [JiraIssue("TODO")]
     public async Task TestJobnetFindJobForside()
     {
@@ -186,8 +188,8 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateJobnetContext();
             LogIndsidePage loginpage = await context.GotoLoginSide();
-            FindJobUdenLogindPage findJobForsidePage = await loginpage.OpenFindJob();
-            await findJobForsidePage.SoegningFindJob();
+            FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind();
+            await findJobUdenLogind.SoegningFindJob();
         }
     }
 }

@@ -1,12 +1,15 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch_ext;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+using Star.Foundation.Framework.ErrorHandling;
 using Star.Foundation.WebApiCore.OioTypes.SimpleTypes;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.ClientApi.V2.Joboenske;
 using Star.JobSearch.ClientApi.V3.Cv;
 using Star.Kontaktforloeb.ClientApi.Shared;
+using Star.VisiteringOgStatus.ClientApi.V1.PersonVisitering;
 using PlanVersionHaendelsesTypeCodeList = Star.Borgerindsats.ClientApi.Shared.PlanVersionHaendelsesTypeCodeList;
+using ContactGroupTypeCodeList = Star.VisiteringOgStatus.ClientApi.Shared.ContactGroupTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
 {
@@ -56,7 +59,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
             Assert.That(historicBookingBefore.MeetingCancellationCause, Is.Null);
 
             var minplanversionerBefore = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
-            Assert.That(1, Is.EqualTo(minplanversionerBefore.ReturnValue.MinPlanVersioner.Count));
+            Assert.That(minplanversionerBefore.ReturnValue.MinPlanVersioner.Count, Is.EqualTo(1));
             Assert.That(minplanversionerBefore.ReturnValue.MinPlanVersioner.Single().PlanVersionHaendelsestyper.Single(), Is.EqualTo(PlanVersionHaendelsesTypeCodeList.NyPlan));
             Assert.That(minplanversionerBefore.ReturnValue.MinPlanVersioner.Single().Status.ErValid, Is.True);
 
@@ -79,12 +82,38 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
             Assert.That(historicBookingAfter.MeetingCancellationCause, Is.EqualTo(AflysningsaarsagTypeCodeList.MyndighedAflyserSamtalen));
 
             var minplanversionerAfter = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
-            Assert.That(1, Is.EqualTo(minplanversionerAfter.ReturnValue.MinPlanVersioner.Count));
+            Assert.That(minplanversionerAfter.ReturnValue.MinPlanVersioner.Count, Is.EqualTo(1));
             Assert.That(minplanversionerAfter.ReturnValue.MinPlanVersioner.Single().Status.ErValid, Is.False);
 
             // TODO Indsæt følgende kode
             //var cvBefore = await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.Cv.V3.GetCvAvailability());
             //Assert.That(cvBefore.ReturnValue.CvAvailability.CvAvailabilityType, Is.EqualTo(Star.JobSearch.ClientApi.Shared.CvAvailabilityTypeCodeList.IkkeTilgaengeligForSoegning));
+        }
+
+        [Test, Owner(Team.Plan)]
+        [JiraIssue("TEK-3646")]
+        public async Task Citizen_ChangeContactGroupToRevalidering_ExpectGetFleurDataFailing()
+        {
+            IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithYdelsesudstilling();
+
+            Guid indkaldelseIdentifier = Guid.NewGuid();
+            DateTime moedeStart = DateTime.Now.AddDays(10);
+
+            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+
+            await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
+
+            await executor.InYdelsesudstilling().AsStar().Call(x => x.Dagpenge.V1.CreateDagpenge());
+
+            var fleurDataBefore = await executor.InYdelsesudstilling().AsStar().Call(x => x.Dagpenge.V1.GetFleurData());
+            Assert.That(fleurDataBefore.ReturnValue.Dagpenge.Dagpengemaaneder.Count(), Is.EqualTo(1));
+
+            // Act
+            CreateKontaktgruppeRequestDto createKontaktgruppeRequestDto = new CreateKontaktgruppeRequestDto(DateTime.Now, null, ContactGroupTypeCodeList.Revalidering, null, DateTime.Now);
+            await executor.InVisiteringOgStatus().AsStar().Call(x => x.PersonVisitering.V1.CreateKontaktgruppe(createKontaktgruppeRequestDto));
+
+            // Assert
+            await executor.InYdelsesudstilling().AsStar().ExpectErrorCode(9272, x => x.Dagpenge.V1.GetFleurData()); // Skal smide 'Borger er ikke medlem af en påkrævet kontaktgruppe'
         }
 
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()

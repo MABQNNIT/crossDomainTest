@@ -2,12 +2,8 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-internal class ContainerEnvironment : IContainerEnvironment//, IAsyncDisposable
+internal class ContainerEnvironment : IContainerEnvironment
 {
-    //Github and azure devops have slightly different patterns for version naming. Will be equalized over time when github repos move to AzureDevops.
-    internal const string ImageVersionGithub = "latest-stable-2024-4";
-    private const string ImageVersionAzureDevops = "2025.1-latest-stable";
-
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; internal set; }
     public IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; } = new List<DockerMockedServer<WebHookMockServerEndpoint>>();
     public DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; internal set; }
@@ -16,29 +12,27 @@ internal class ContainerEnvironment : IContainerEnvironment//, IAsyncDisposable
     public DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; internal set; }
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; internal set; }
 
-    public JobSearchEnvironment JobSearch { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null, null, null);
-    public EksterneDataEnvironment EksterneData { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null);
-    public EksternKommunikationEnvironment EksternKommunikation { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null, null, null, null);
-    public BorgerkommunikationEnvironment Borgerkommunikation { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null);
-    public VisiteringOgStatusEnvironment VisiteringOgStatus { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null);
-    public KontaktforloebEnvironment Kontaktforloeb { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null);
-    public BorgerindsatsEnvironment Borgerindsats { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null, null);
-    public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null, null);
-    public MatchEnvironment Match { get; internal set; } = new(ImageVersionAzureDevops, null, null);
-    public KompositEnvironment Komposit { get; internal set; } = new(ImageVersionAzureDevops, null, null);
-    public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null, null);
-    public LssEnvironment Lss { get; internal set; } = new(ImageVersionGithub, null);
-    public JobnetEnvironment JobnetApp { get; internal set; } = new(ImageVersionAzureDevops, null, null, null);
-    public TaxonomyEnvironment Taxonomy { get; internal set; } = new(ImageVersionAzureDevops, null, null);
-    public TaxonomyAdminEnvironment TaxonomyAdmin { get; internal set; } = new(ImageVersionAzureDevops, null, null);
-    public IdentityServerEnvironment IdentityServer { get; internal set; } = new("2024.4-latest-stable", null, null);
-    //public StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; internal set; } = new(ImageVersionAzureDevops, null, null);
-    public StarLoginUiEnvironment StarLoginUi { get; internal set; } = new(ImageVersionAzureDevops, null, null);
-    public DatabaseServer DatabaseServer { get; internal set; }
-    public AuthAccessEngineEnvironment AuthAccessEngine { get; internal set; } = new("2024.4-latest-stable", null, null, null);
-    public MedlemskabstilknytningEnvironment Medlemskabstilknytning { get; internal set; } = new("2024.4-latest-stable", null, null, null);
-    public RedisEnvironment Redis { get; internal set; } = new(ImageVersionAzureDevops, null);
-    public ApiGatewayEnvironment ApiGateway { get; internal set; } = new("2024.4-latest-stable", null);
+    public JobSearchEnvironment JobSearch { get; internal set; } = new(null, null);
+    public EksterneDataEnvironment EksterneData { get; internal set; } = new(null, null, null);
+    public EksternKommunikationEnvironment EksternKommunikation { get; internal set; } = new(null);
+    public BorgerkommunikationEnvironment Borgerkommunikation { get; internal set; } = new(null);
+    public VisiteringOgStatusEnvironment VisiteringOgStatus { get; internal set; } = new(null);
+    public KontaktforloebEnvironment Kontaktforloeb { get; internal set; } = new(null);
+    public BorgerindsatsEnvironment Borgerindsats { get; internal set; } = new(null);
+    public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; internal set; } = new(null);
+    public MatchEnvironment Match { get; internal set; } = new(null);
+    public KompositEnvironment Komposit { get; internal set; } = new(null);
+    public YdelsesudstillingEnvironment Ydelsesudstilling { get; internal set; } = new(null);
+    public LssEnvironment Lss { get; internal set; } = new();
+    public JobnetEnvironment JobnetApp { get; internal set; } = new(null);
+    public TaxonomyEnvironment Taxonomy { get; internal set; } = new(null);
+    public TaxonomyAdminEnvironment TaxonomyAdmin { get; internal set; } = new();
+    public IdentityServerEnvironment IdentityServer { get; internal set; } = new(null);
+    public StarLoginUiEnvironment StarLoginUi { get; internal set; } = new();
+    //public DatabaseServer DatabaseServer { get; internal set; }
+    public AuthAccessEngineEnvironment AuthAccessEngine { get; internal set; } = new(null);
+    public MedlemskabstilknytningEnvironment Medlemskabstilknytning { get; internal set; } = new(null);
+    public ApiGatewayEnvironment ApiGateway { get; internal set; } = new();
 
     public IEnumerable<IBusinessDomainEnvironment> GetBusinessDomains()
     {
@@ -57,26 +51,7 @@ internal class ContainerEnvironment : IContainerEnvironment//, IAsyncDisposable
         yield return Medlemskabstilknytning;
     }
 
-    public IReadOnlyCollection<IContainer>? Containers { get; internal set; }
     private readonly string _environmentCode = GenerateRandomSeed();
     public static string GenerateRandomSeed() => Guid.NewGuid().ToString("D")[..4];
     public string GetEnvironmentCode() => _environmentCode;
-
-    public IAsyncDisposable? Disposable { get; set; }
-
-    //public async ValueTask DisposeAsync()
-    //{
-    //    if (Containers is not null)
-    //    {
-    //        foreach (var container in Containers)
-    //        {
-    //            await container.DisposeAsync();
-    //        }
-    //    }
-
-    //    if (Disposable != null)
-    //    {
-    //        await Disposable.DisposeAsync();
-    //    }
-    //}
 }

@@ -35,13 +35,7 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Cpr;
 using Star.CrossDomainTest.Infrastructure.Helpers.Event;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.Foundation.CrossDomainTestFramework;
-using Star.Foundation.EventBroker.Publish.Extensions;
-using Star.Foundation.EventBroker.Shared.Notification;
 using Star.Foundation.Framework.CodeListEnums;
-using Star.Foundation.Framework.Cqs.Decorators.EventBrokerPublisher;
-using Star.Foundation.Framework.DependencyInjection;
-using Star.Foundation.Framework.Logging;
-using Star.Foundation.Framework.Utilities.Correlation;
 using System.Net.Http;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
@@ -162,7 +156,7 @@ public class TestExecutor : IAsyncDisposable
                 .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
                 .Build();
 
-            var starIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
+            var starIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString());
             starIdentityFactory
                 .WithIdentityKey(ExtractGuid(Constants.StarClientCert.SubjectName))
                 .WithSystem2SystemUser(true)
@@ -171,7 +165,7 @@ public class TestExecutor : IAsyncDisposable
                 .WithLastLogon(DateTime.Today.AddMinutes(-30));
             await starIdentityFactory.Create(new NullBuilderInput(), securityContext);
 
-            var jobcenterIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
+            var jobcenterIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString());
             jobcenterIdentityFactory
                 .WithIdentityKey(ExtractGuid(Constants.JobCenterClientCert.SubjectName))
                 .WithSystem2SystemUser(true)
@@ -183,7 +177,7 @@ public class TestExecutor : IAsyncDisposable
                 .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, "15700");
             await jobcenterIdentityFactory.Create(new NullBuilderInput(), securityContext);
 
-            var unemploymentFundIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
+            var unemploymentFundIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString());
             unemploymentFundIdentityFactory
                 .WithIdentityKey(ExtractGuid(Constants.UnemploymentFundClientCert.SubjectName))
                 .WithSystem2SystemUser(true)
@@ -435,11 +429,6 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public async Task<LssTestContext> CreateLssContext()
     {
-        if (Environment.Lss.WebApp is null)
-        {
-            throw new InvalidOperationException($"{nameof(Environment.Lss)} is not added to {nameof(ContainerEnvironmentBuilder)}");
-        }
-
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
         string url = "https://lss.star.localhost/";
@@ -453,11 +442,6 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext()
     {
-        if (Environment.TaxonomyAdmin.WebApp is null)
-        {
-            throw new InvalidOperationException($"{nameof(Environment.TaxonomyAdmin)} is not added to {nameof(ContainerEnvironmentBuilder)}");
-        }
-
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
         string url = "https://taxonomyadmin.star.localhost";
@@ -492,7 +476,8 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public SqlServerTestContext InSqlServer()
     {
-        return new SqlServerTestContext(Environment.DatabaseServer.Container);
+        throw new NotImplementedException("Not implemented yet");
+        //return new SqlServerTestContext(Environment.DatabaseServer.Container);
     }
 
     /// <summary>

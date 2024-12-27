@@ -1,7 +1,3 @@
-global using Docker.DotNet.Models;
-global using DotNet.Testcontainers.Builders;
-global using DotNet.Testcontainers.Configurations;
-global using DotNet.Testcontainers.Containers;
 global using Microsoft.Extensions.Logging;
 global using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats;
 global using Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation;
@@ -14,10 +10,7 @@ global using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling;
 global using Star.CrossDomainTest.Infrastructure.Helpers;
 global using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 global using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
-global using Star.CrossDomainTest.Infrastructure.Helpers.Container.EventReceiver;
 global using Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
-global using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
-global using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApp;
 global using Star.CrossDomainTest.Infrastructure.Helpers.Ui;
 global using Star.Foundation.Framework.EventBroker.Events;
 global using Star.Foundation.Framework.Security;

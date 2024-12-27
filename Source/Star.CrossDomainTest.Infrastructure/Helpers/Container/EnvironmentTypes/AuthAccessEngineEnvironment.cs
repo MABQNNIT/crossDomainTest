@@ -1,11 +1,3 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-public record AuthAccessEngineEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database, EventReceiverContainer? EksternKommEventReceiver) : IWebApi, IDatabase, IBusinessDomainEnvironment
-{
-    public IEnumerable<EventReceiverContainer?> GetEventReceiverContainers()
-    {
-        yield return EksternKommEventReceiver;
-    }
-    
-    public IWebApi GetWebApi() => this;
-}
+public record AuthAccessEngineEnvironment(DatabaseContext? Database) : IWebApi, IDatabase, IBusinessDomainEnvironment;

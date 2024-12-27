@@ -20,8 +20,6 @@ public class VirksomhedsIndsatsTestContext : TestContextBase<VirksomhedsIndsatsI
 
     protected override string GetConnectionString()
     {
-        return Environment.VirksomhedsIndsats!.Database!.GetConnectionString(true);
+        return Environment.VirksomhedsIndsats!.Database!.GetConnectionString();
     }
-
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Environment.VirksomhedsIndsats.GetEventReceiverContainers();
 }

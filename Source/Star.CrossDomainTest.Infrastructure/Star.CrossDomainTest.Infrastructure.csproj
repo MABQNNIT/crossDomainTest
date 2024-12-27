@@ -56,14 +56,13 @@
 		<PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2025.1.6" />
 		<PackageReference Include="Star.VirksomhedsIndsats.ClientApi" Version="2025.1.18" />
 		<PackageReference Include="Star.VirksomhedsIndsats.CodeLists" Version="2025.1.18" />
-    <PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2025.1.18" />
-    <PackageReference Include="Star.VirksomhedsIndsats.Events" Version="2025.1.18" />
+		<PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2025.1.18" />
+		<PackageReference Include="Star.VirksomhedsIndsats.Events" Version="2025.1.18" />
 		<PackageReference Include="Star.VisiteringOgStatus.ClientApi" Version="2025.1.26" />
 		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.1.26" />
 		<PackageReference Include="Star.Ydelsesudstilling.ClientApi" Version="2025.1.8" />
 		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.1.8" />
 		<PackageReference Include="Star.Komposit.ClientApi" Version="2025.1.9" />
-		<PackageReference Include="TestContainers" Version="4.1.0" />
 	</ItemGroup>
 	<ItemGroup>
 		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">

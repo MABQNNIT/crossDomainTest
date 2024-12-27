@@ -10,12 +10,12 @@ internal class ExtendedEventWrapper : IExtendedEventWrapper
 {
     private readonly DbHelper _dbHelper;
 
-    public ExtendedEventWrapper(MsSqlContainer container)
-    {
-        ushort port = container.GetMappedPublicPort(1433);
-        var conString = ConnectionStringBuilder.GetConnectionString($"localhost,{port}", "master");
-        _dbHelper = new DbHelper(conString);
-    }
+    //public ExtendedEventWrapper(MsSqlContainer container)
+    //{
+    //    ushort port = container.GetMappedPublicPort(1433);
+    //    var conString = ConnectionStringBuilder.GetConnectionString($"localhost,{port}", "master");
+    //    _dbHelper = new DbHelper(conString);
+    //}
 
     public async Task StartExtendedEvents()
     {

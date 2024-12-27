@@ -1,7 +1,6 @@
 ﻿using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.JSInterop;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.CrossDomainTest.WebApp.BusinessLogic;
 using Star.CrossDomainTest.WebApp.DomainModel;
@@ -35,15 +34,8 @@ namespace Star.CrossDomainTest.WebApp.Pages
         {
             if (firstRender)
             {
-                await Task.Run(EnvironmentLoader.Load);
-                IContainerEnvironment environment = EnvironmentLoader.GetEnvironment();
-                IOrderedEnumerable<DockerEndpoint> endpoints = environment
-                    .GetWebApiEndpoints()
-                    .OrderBy(x => !x.IsWebApp)
-                    .ThenBy(x => x.Endpoint);
-
-                _endpoints.AddRange(endpoints);
-
+                //await Task.Run(EnvironmentLoader.Load);
+                
                 _loading = false;
                 StateHasChanged();
             }

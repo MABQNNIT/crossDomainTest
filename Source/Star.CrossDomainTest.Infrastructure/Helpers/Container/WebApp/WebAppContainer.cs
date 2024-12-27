@@ -1,8 +1,8 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApp;
+﻿//namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApp;
 
-public sealed class WebAppContainer : DockerContainer
-{
-    public WebAppContainer(WebAppConfiguration configuration) : base(configuration)
-    {
-    }
-}
+//public sealed class WebAppContainer : DockerContainer
+//{
+//    public WebAppContainer(WebAppConfiguration configuration) : base(configuration)
+//    {
+//    }
+//}

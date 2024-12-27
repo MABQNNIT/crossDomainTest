@@ -32,12 +32,6 @@ public interface IContainerEnvironment
     IdentityServerEnvironment IdentityServer { get; }
     //StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; }
     StarLoginUiEnvironment StarLoginUi { get; }
-    DatabaseServer DatabaseServer { get; }
+    //DatabaseServer DatabaseServer { get; }
     IEnumerable<IBusinessDomainEnvironment> GetBusinessDomains();
-    IReadOnlyCollection<IContainer>? Containers { get; }
-    /// <summary>
-    /// Gets the unique container name prefix which identifies all containers that are a part of this environment.
-    /// In this way we can have several environments running at the same time.
-    /// </summary>
-    string GetEnvironmentCode();
 }

@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Event;
+﻿using System.CodeDom;
+using Star.CrossDomainTest.Infrastructure.Helpers.Event;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
@@ -42,21 +43,23 @@ internal class EventMonitorScope : EventMonitorBase, IEventMonitorScope
 
     private async IAsyncEnumerable<PublishedEvent> GetPublishedEvents()
     {
-        foreach (var container in _environment.Containers)
-        {
-            var logOutput = await container.GetLogsAsync();
+        yield break;
+        throw new NotImplementedException();
+        //foreach (var container in _environment.Containers)
+        //{
+        //    var logOutput = await container.GetLogsAsync();
 
-            string previousLogOutput = _logs[container.Name];
-            if (logOutput.Stdout.Length > previousLogOutput.Length)
-            {
-                string diff = logOutput.Stdout.Substring(previousLogOutput.Length);
-                var publishedEvents = ExtractPublishedEvents(diff, null);
+        //    string previousLogOutput = _logs[container.Name];
+        //    if (logOutput.Stdout.Length > previousLogOutput.Length)
+        //    {
+        //        string diff = logOutput.Stdout.Substring(previousLogOutput.Length);
+        //        var publishedEvents = ExtractPublishedEvents(diff, null);
 
-                foreach (var publishedEvent in publishedEvents)
-                {
-                    yield return publishedEvent;
-                }
-            }
-        }
+        //        foreach (var publishedEvent in publishedEvents)
+        //        {
+        //            yield return publishedEvent;
+        //        }
+        //    }
+        //}
     }
 }

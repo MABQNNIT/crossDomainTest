@@ -101,6 +101,4 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         var dbHelper = new DbHelper(GetConnectionString());
         return func(dbHelper, TestPerson);
     }
-
-    protected abstract IEnumerable<EventReceiverContainer?> EventReceiverContainers { get; }
 }

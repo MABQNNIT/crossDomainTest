@@ -9,10 +9,8 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
 {
     protected override string GetConnectionString()
     {
-        return Environment.EksterneData!.Database!.GetConnectionString(true);
+        return Environment.EksterneData!.Database!.GetConnectionString();
     }
-
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Environment.EksterneData.GetEventReceiverContainers();
 
     public EksterneDataTestContext(TestContextArgs<EksterneDataBatchJobFacade> args)
         : base(args)
@@ -28,7 +26,7 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
 
     public Task ExecuteDbOperationInStagingAsync(Func<DbHelper, TestPerson, Task> func)
     {
-        var dbHelper = new DbHelper(Environment.EksterneData.StagingDatabase.GetConnectionString(true));
+        var dbHelper = new DbHelper(Environment.EksterneData.StagingDatabase.GetConnectionString());
         return func(dbHelper, TestPerson);
     }
 

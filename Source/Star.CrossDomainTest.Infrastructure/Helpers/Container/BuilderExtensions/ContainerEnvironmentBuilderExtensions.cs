@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
+﻿using System.CodeDom;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
 using System.Security.Cryptography.X509Certificates;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
@@ -25,28 +26,29 @@ internal static class ContainerEnvironmentBuilderExtensions
         }
 
         var keyStore = BuildKeyStore(GetLocalCertificate(), Constants.LocalPfxPassword, "password");
+        throw new NotImplementedException();
 
         //https://hub.docker.com/r/wiremock/wiremock
-        var container = new ContainerBuilder()
-            .WithNetwork(builder.Context.Network)
-            .WithImage("wiremock/wiremock:2.32.0-alpine")
-            .WithName(component.Name)
-            .WithPortBinding(component.ExternalHttpPort, Constants.WireMockDefaultHttpPort)
-            .WithExposedPort(component.ExternalHttpPort)
-            .WithBindMounts(responseFiles)
-            .WithWaitStrategy(Wait.ForUnixContainer().UntilPortIsAvailable(8080))
-            .WithBindMount(mappingFile, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)
-            .WithExposedPort(8443)
-            .WithPortBinding(component.ExternalHttpsPort, Constants.WireMockDefaultHttpsPort)
-            .WithCommand("--https-port", Constants.WireMockDefaultHttpsPort.ToString())
-            .WithCommand("--verbose")
-            .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
-            .WithResourceMapping(keyStore, "/home/wiremock/keystore.jks")
-            .WithCommand("--https-keystore", "/home/wiremock/keystore.jks")
-            .WithCommand("--keystore-password", "password")
-            .Build();
-        builder.Context.Containers.Add(container);
-        return builder;
+        //var container = new ContainerBuilder()
+        //    .WithNetwork(builder.Context.Network)
+        //    .WithImage("wiremock/wiremock:2.32.0-alpine")
+        //    .WithName(component.Name)
+        //    .WithPortBinding(component.ExternalHttpPort, Constants.WireMockDefaultHttpPort)
+        //    .WithExposedPort(component.ExternalHttpPort)
+        //    .WithBindMounts(responseFiles)
+        //    .WithWaitStrategy(Wait.ForUnixContainer().UntilPortIsAvailable(8080))
+        //    .WithBindMount(mappingFile, "/home/wiremock/mappings/mappings.json", AccessMode.ReadWrite)
+        //    .WithExposedPort(8443)
+        //    .WithPortBinding(component.ExternalHttpsPort, Constants.WireMockDefaultHttpsPort)
+        //    .WithCommand("--https-port", Constants.WireMockDefaultHttpsPort.ToString())
+        //    .WithCommand("--verbose")
+        //    .WithVolumeMount(builder.Context.SslTrustStore, "/etc/ssl/certs", AccessMode.ReadWrite)
+        //    .WithResourceMapping(keyStore, "/home/wiremock/keystore.jks")
+        //    .WithCommand("--https-keystore", "/home/wiremock/keystore.jks")
+        //    .WithCommand("--keystore-password", "password")
+        //    .Build();
+        //builder.Context.Containers.Add(container);
+        //return builder;
     }
 
     private static byte[] BuildKeyStore(byte[] certificateBytes, string? certificatePassword, string keyStorePassword)

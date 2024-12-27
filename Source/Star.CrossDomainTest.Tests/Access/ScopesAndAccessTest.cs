@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApi;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 
 namespace Star.CrossDomainTest.Tests.Access;
@@ -27,10 +26,11 @@ public class ScopesAndAccessTest : ReusableEnvironmentTestBase
 
         var correlationIdCollector = (ICorrelationIdCollector)executor.ServiceProvider.GetRequiredService(typeof(ICorrelationIdCollector));
         var latestCorrelationId = correlationIdCollector.GetLatestCorrelationId().ToString();
-        var authAccessLogs = (await GetLogs(executor.Environment.AuthAccessEngine.WebApi!, latestCorrelationId));
+        throw new NotImplementedException();
+        // var authAccessLogs = (await GetLogs(executor.Environment.AuthAccessEngine.WebApi!, latestCorrelationId));
 
-        var isAuthorized = CheckIsAuthorized(authAccessLogs);
-        isAuthorized.Should().Be(data.ShouldHaveAccess, "isAuthorized should match expected. Test case: {0}", data.TestCaseDescription);
+        //var isAuthorized = CheckIsAuthorized(authAccessLogs);
+        //isAuthorized.Should().Be(data.ShouldHaveAccess, "isAuthorized should match expected. Test case: {0}", data.TestCaseDescription);
     }
 
     private static bool CheckIsAuthorized(List<EcsLogEntry> authAccessLogs) =>
@@ -38,21 +38,19 @@ public class ScopesAndAccessTest : ReusableEnvironmentTestBase
             log.EcsMessage?.ErrorMessage?.Equals("You are not authorized to execute the operation", StringComparison.OrdinalIgnoreCase)
             ?? false);
 
-    private static async Task<List<EcsLogEntry>> GetLogs(WebApiContainer webApi, string latestCorrelationId)
-    {
-        var logs = (await webApi.LogReader.ReadLogLines<EcsLogEntry>())
-            .Where(logEntry => logEntry.Metadata?.CorrelationId == latestCorrelationId)
-            .ToList();
+    //private static async Task<List<EcsLogEntry>> GetLogs(WebApiContainer webApi, string latestCorrelationId)
+    //{
+    //    var logs = (await webApi.LogReader.ReadLogLines<EcsLogEntry>())
+    //        .Where(logEntry => logEntry.Metadata?.CorrelationId == latestCorrelationId)
+    //        .ToList();
 
-        logs.Should().NotBeNullOrEmpty();
-        return logs;
-    }
+    //    logs.Should().NotBeNullOrEmpty();
+    //    return logs;
+    //}
 
     protected override IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
-        var customizer = new ContainerEnvironmentCustomizations();
-        customizer.Add(ContainerEnvironmentName.All, ContainerEnvironmentCustomizers.FormatConsoleLoggingAsJson);
-        return ContainerEnvironmentBuilderFactory.Create(customizer)
+        return ContainerEnvironmentBuilderFactory.Create()
             .WithMockServerDfdg("Simple1")
             .WithKomposit()
             .WithJobSearch()

@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
+using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Event;
 
@@ -32,7 +33,9 @@ internal class EventWaiter
             await Task.Delay(100);
             var (stdout, stderr) = await container.GetLogsAsync(timestampsEnabled: false).ConfigureAwait(false);
 
-            var logLines = stdout.GetLines().Concat(stderr.GetLines()).ToList();
+            throw new NotImplementedException();
+            var logLines = new List<string>();
+                //stdout.GetLines().Concat(stderr.GetLines()).ToList();
 
             _logger.LogInformation("Searching for consumed event of type {type} in {container} from {publisher}. {contentLength}", publishedEvent.FullName, container.Name, publishedEvent.PublisherApplication.ToString(), stdout.Length);
 

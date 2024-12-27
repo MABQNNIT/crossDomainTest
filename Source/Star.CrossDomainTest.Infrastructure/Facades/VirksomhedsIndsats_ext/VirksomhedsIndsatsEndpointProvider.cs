@@ -1,6 +1,6 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats_ext
 {
-    public class VirksomhedsIndsatsEndpointProvider : IVirksomhedsIndsatsEndpointProvider
+    public class VirksomhedsIndsatsEndpointProvider : EndpointProviderBase, IVirksomhedsIndsatsEndpointProvider
     {
         private readonly IContainerEnvironment _environment;
 
@@ -9,6 +9,6 @@
             _environment = environment;
         }
 
-        public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/virksomhedsindsats/";
+        protected override string EndpointSuffix => "virksomhedsindsats";
     }
 }

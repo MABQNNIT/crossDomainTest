@@ -18,8 +18,8 @@ public class Constants
 
     //these passwords are generated for this purpose only.
     public static UsernamePassword
-        RabbitMqSubscriberUser = new("RabbitSubUser", "WVU[Hv9Q8)"),
-        RabbitMqPublisherUser = new("RabbitPubUser", "!!!-Hv9Q8[");
+        RabbitMqSubscriberUser = new("admin", "admin12345"),
+        RabbitMqPublisherUser = new("admin", "admin12345");
 }
 
 public record CertificateInfo(string SubjectName, string Password);

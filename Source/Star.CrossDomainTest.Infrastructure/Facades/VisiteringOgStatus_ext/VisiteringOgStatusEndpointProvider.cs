@@ -1,6 +1,6 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus_ext
 {
-    public class VisiteringOgStatusEndpointProvider : IVisiteringOgStatusEndpointProvider
+    public class VisiteringOgStatusEndpointProvider : EndpointProviderBase, IVisiteringOgStatusEndpointProvider
     {
         private readonly IContainerEnvironment _environment;
 
@@ -9,6 +9,6 @@
             _environment = environment;
         }
 
-        public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/visiteringogstatus/";
+        protected override string EndpointSuffix => "visiteringogstatus";
     }
 }

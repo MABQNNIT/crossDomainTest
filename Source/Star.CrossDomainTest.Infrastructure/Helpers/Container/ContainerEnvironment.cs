@@ -2,7 +2,7 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
+internal class ContainerEnvironment : IContainerEnvironment//, IAsyncDisposable
 {
     //Github and azure devops have slightly different patterns for version naming. Will be equalized over time when github repos move to AzureDevops.
     internal const string ImageVersionGithub = "latest-stable-2024-4";
@@ -39,9 +39,6 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public MedlemskabstilknytningEnvironment Medlemskabstilknytning { get; internal set; } = new("2024.4-latest-stable", null, null, null);
     public RedisEnvironment Redis { get; internal set; } = new(ImageVersionAzureDevops, null);
     public ApiGatewayEnvironment ApiGateway { get; internal set; } = new("2024.4-latest-stable", null);
-    public EventBrokerEnvironment EventBroker { get; internal set; } = new(ImageVersionGithub, null);
-    public DatabaseContext? ProfileDataDb { get; internal set; }
-    public DatabaseContext? BrokerServicesDb { get; internal set; }
 
     public IEnumerable<IBusinessDomainEnvironment> GetBusinessDomains()
     {
@@ -67,19 +64,19 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
 
     public IAsyncDisposable? Disposable { get; set; }
 
-    public async ValueTask DisposeAsync()
-    {
-        if (Containers is not null)
-        {
-            foreach (var container in Containers)
-            {
-                await container.DisposeAsync();
-            }
-        }
+    //public async ValueTask DisposeAsync()
+    //{
+    //    if (Containers is not null)
+    //    {
+    //        foreach (var container in Containers)
+    //        {
+    //            await container.DisposeAsync();
+    //        }
+    //    }
 
-        if (Disposable != null)
-        {
-            await Disposable.DisposeAsync();
-        }
-    }
+    //    if (Disposable != null)
+    //    {
+    //        await Disposable.DisposeAsync();
+    //    }
+    //}
 }

@@ -4,8 +4,7 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public interface IJobSearchEndpointProvider
+    public interface IJobSearchEndpointProvider : IEndpointProvider
     {
-        string GetEndpoint();
     }
 }

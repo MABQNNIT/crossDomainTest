@@ -10,7 +10,5 @@ public record YdelsesudstillingEnvironment(string ImageVersion, WebApiContainer?
         yield return EventReceiverTaxonomy;
     }
 
-    public string ToDockerHttpEndpoint(string name) => new($"http://{name}/");
-
     public IWebApi GetWebApi() => this;
 }

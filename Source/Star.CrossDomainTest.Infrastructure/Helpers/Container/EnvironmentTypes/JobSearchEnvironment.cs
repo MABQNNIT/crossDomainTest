@@ -10,7 +10,6 @@ public record JobSearchEnvironment(string ImageVersion, WebApiContainer? WebApi,
         yield return VisiteringOgStatusEventReceiver;
     }
 
-    public string ToDockerHttpEndpoint(string name) => new($"http://{name}/");
 
     public IWebApi GetWebApi() => this;
 }

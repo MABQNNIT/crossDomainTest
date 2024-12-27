@@ -4,8 +4,7 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public interface IBorgerindsatsEndpointProvider
+    public interface IBorgerindsatsEndpointProvider : IEndpointProvider
     {
-        string GetEndpoint();
     }
 }

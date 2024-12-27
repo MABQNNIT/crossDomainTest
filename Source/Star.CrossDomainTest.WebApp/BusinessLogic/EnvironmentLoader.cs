@@ -22,17 +22,7 @@ public static class EnvironmentLoader
 
         IContainerEnvironmentBuilder environmentBuilder = CreateFullEnvironmentBuilder();
 
-        var environment = await environmentBuilder.StartEnvironment(builder =>
-        {
-            if (builder.ProfileDataDb is not null)
-            {
-                return new ProfileDataBuilder(builder.ProfileDataDb.GetConnectionString(true))
-                    .AddWebServiceUser(Constants.LSSClientCertInfo.SubjectName, x => x.WithStarApplication(StarApplication.LSS))
-                    .Build();
-            }
-
-            return Task.CompletedTask;
-        });
+        var environment = await environmentBuilder.StartEnvironment(builder => Task.CompletedTask);
 
         _isLoaded = true;
         _environment = environment;

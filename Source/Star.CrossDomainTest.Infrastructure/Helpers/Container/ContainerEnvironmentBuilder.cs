@@ -6,7 +6,7 @@ using Star.Foundation.TestFramework.Authorization;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyncDisposable
+internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder
 {
     public const bool IsLocalHost = false;
     public const bool DoCleanUp = true;
@@ -34,49 +34,49 @@ internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder, IAsyn
         Context.Customizations = customizations;
     }
 
-    public async ValueTask DisposeAsync()
-    {
-        if (_disposed)
-        {
-            return;
-        }
+    //public async ValueTask DisposeAsync()
+    //{
+    //    if (_disposed)
+    //    {
+    //        return;
+    //    }
 
-        var tasks = Context.Containers.Select(container => container.DisposeAsync().AsTask()).ToArray();
-        await Task.WhenAll(tasks);
+    //    var tasks = Context.Containers.Select(container => container.DisposeAsync().AsTask()).ToArray();
+    //    await Task.WhenAll(tasks);
 
-        if (Context.NetworkCreated)
-        {
-            await Context.Network.DeleteAsync().ConfigureAwait(false);
-        }
+    //    if (Context.NetworkCreated)
+    //    {
+    //        await Context.Network.DeleteAsync().ConfigureAwait(false);
+    //    }
 
-        await Context.Network.DisposeAsync().ConfigureAwait(false);
+    //    await Context.Network.DisposeAsync().ConfigureAwait(false);
 
-        if (Context.SslTrustStoreCreated)
-        {
-            await Context.SslTrustStore.DeleteAsync();
-        }
+    //    if (Context.SslTrustStoreCreated)
+    //    {
+    //        await Context.SslTrustStore.DeleteAsync();
+    //    }
 
-        await Context.SslTrustStore.DisposeAsync();
+    //    await Context.SslTrustStore.DisposeAsync();
 
-        _disposed = true;
-    }
+    //    _disposed = true;
+    //}
 
     public async Task<IContainerEnvironment> StartEnvironment(Func<IContainerEnvironment, Task> onAfterDatabaseStartup)
     {
-        await SetupNetworkAndTrustStoreAsync();
-        await StartDatabaseServerAndSeedAsync();
+        //await SetupNetworkAndTrustStoreAsync();
+        //await StartDatabaseServerAndSeedAsync();
 
-        //Set a breakpoint here to get a complete manual docker pull statement list.
-        var fullDockerPullDebugString = string.Join(Environment.NewLine,
-            Context.Containers.Select(x => "docker pull " + x.Image.FullName).Distinct());
-        Console.WriteLine("The following are the distinct Docker pull commands for the images:");
-        Console.WriteLine(fullDockerPullDebugString);
+        ////Set a breakpoint here to get a complete manual docker pull statement list.
+        //var fullDockerPullDebugString = string.Join(Environment.NewLine,
+        //    Context.Containers.Select(x => "docker pull " + x.Image.FullName).Distinct());
+        //Console.WriteLine("The following are the distinct Docker pull commands for the images:");
+        //Console.WriteLine(fullDockerPullDebugString);
 
-        await onAfterDatabaseStartup(Context.ContainerEnvironment);
+        //await onAfterDatabaseStartup(Context.ContainerEnvironment);
 
-        await StartContainersAndObserveExitAsync();
-        Context.ContainerEnvironment.Containers = new List<IContainer>(Context.Containers).AsReadOnly();
-        Context.ContainerEnvironment.Disposable = this;
+        //await StartContainersAndObserveExitAsync();
+        //Context.ContainerEnvironment.Containers = new List<IContainer>(Context.Containers).AsReadOnly();
+        //Context.ContainerEnvironment.Disposable = this;
         return Context.ContainerEnvironment;
     }
 

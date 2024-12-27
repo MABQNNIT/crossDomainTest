@@ -37,9 +37,8 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
             builder.AppendLine($"namespace Star.CrossDomainTest.Infrastructure.Facades.{catalogName}");
             builder.AppendLine("{");
             builder.AppendLine("    [GeneratedCode(\"Star.CrossDomainTest.CodeGenerator\", null)]");
-            builder.AppendLine($"    public interface I{catalogName}EndpointProvider");
+            builder.AppendLine($"    public interface I{catalogName}EndpointProvider : IEndpointProvider");
             builder.AppendLine("    {");
-            builder.AppendLine($"        string GetEndpoint();");
             builder.AppendLine("    }");
             builder.AppendLine("}");
 

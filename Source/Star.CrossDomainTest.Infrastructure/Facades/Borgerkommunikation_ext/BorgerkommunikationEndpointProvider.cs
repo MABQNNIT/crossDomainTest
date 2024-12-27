@@ -1,6 +1,6 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation_ext
 {
-    public class BorgerkommunikationEndpointProvider : IBorgerkommunikationEndpointProvider
+    public class BorgerkommunikationEndpointProvider : EndpointProviderBase, IBorgerkommunikationEndpointProvider
     {
         private readonly IContainerEnvironment _environment;
 
@@ -9,6 +9,6 @@
             _environment = environment;
         }
 
-        public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/borgerkommunikation/";
+        protected override string EndpointSuffix => "borgerkommunikation";
     }
 }

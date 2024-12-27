@@ -9,8 +9,6 @@
             yield return EventReceiverEksterneData;
         }
 
-        public string ToDockerHttpEndpoint(string name) => new($"http://{name}/");
-
         public IWebApi GetWebApi() => this;
     }
 }

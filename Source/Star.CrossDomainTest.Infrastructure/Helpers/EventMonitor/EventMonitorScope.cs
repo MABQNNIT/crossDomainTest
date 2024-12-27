@@ -18,11 +18,11 @@ internal class EventMonitorScope : EventMonitorBase, IEventMonitorScope
 
     private async Task Start()
     {
-        foreach (IContainer container in _environment.Containers)
-        {
-            var logOutput = await container.GetLogsAsync();
-            _logs.Add(container.Name, logOutput.Stdout);
-        }
+        //foreach (IContainer container in _environment.Containers)
+        //{
+        //    var logOutput = await container.GetLogsAsync();
+        //    _logs.Add(container.Name, logOutput.Stdout);
+        //}
     }
 
     private EventMonitorScope(EventWaiter eventWaiter, IContainerEnvironment environment) : base(eventWaiter)

@@ -11,11 +11,5 @@ public record DockerMockedServer<T>(string Name, int ExternalHttpPort, int Exter
         return $"{protocol}{Name}:{Constants.WireMockDefaultHttpPort}";
     }
 
-    public string ToDockerHttpsEndpoint(bool includeProtocol = true)
-    {
-        string protocol = includeProtocol ? "https://" : string.Empty;
-        return $"{protocol}{Name}:{Constants.WireMockDefaultHttpsPort}";
-    }
-
     public string ToLocalHttpEndpoint() => $"http://localhost:{ExternalHttpPort}";
 }

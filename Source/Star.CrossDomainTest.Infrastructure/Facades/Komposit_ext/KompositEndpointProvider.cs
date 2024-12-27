@@ -2,7 +2,7 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit_ext
 {
-    public class KompositEndpointProvider : IKompositEndpointProvider
+    public class KompositEndpointProvider : EndpointProviderBase, IKompositEndpointProvider
     {
         private readonly IContainerEnvironment _environment;
 
@@ -10,6 +10,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit_ext
         {
             _environment = environment;
         }
-        public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/komposit/";
+
+        protected override string EndpointSuffix => "komposit";
     }
 }

@@ -192,8 +192,8 @@ public static class Extensions
         {
             VirtualHost = "/",
             HostName = host,
-            //Password = Constants.RabbitMqPublisherUser.Password,
-            //UserName = Constants.RabbitMqPublisherUser.UserName
+            Password = Constants.RabbitMqPublisherUser.Password,
+            UserName = Constants.RabbitMqPublisherUser.UserName
         };
     }
 

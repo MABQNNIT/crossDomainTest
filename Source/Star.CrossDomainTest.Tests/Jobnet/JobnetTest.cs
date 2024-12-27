@@ -1,10 +1,8 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Attributes;
-using NUnit.Framework.Internal;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.CodeLists;
-using FirebirdSql.Data.Services;
 
 namespace Star.CrossDomainTest.Tests.Jobnet;
 
@@ -40,7 +38,6 @@ public class JobnetTest : TestBase
     public async Task TestJobnetCvOplysninger()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        //.WithJobnet();
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
@@ -67,7 +64,6 @@ public class JobnetTest : TestBase
     public async Task TestJobnetJoblog()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        //.WithJobnet();
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))

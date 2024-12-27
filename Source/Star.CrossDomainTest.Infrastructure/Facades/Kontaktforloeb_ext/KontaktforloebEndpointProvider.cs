@@ -1,6 +1,6 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb_ext
 {
-    public class KontaktforloebEndpointProvider : IKontaktforloebEndpointProvider
+    public class KontaktforloebEndpointProvider : EndpointProviderBase, IKontaktforloebEndpointProvider
     {
         private readonly IContainerEnvironment _environment;
 
@@ -8,6 +8,7 @@
         {
             _environment = environment;
         }
-        public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/kontaktforloeb/";
+
+        protected override string EndpointSuffix => "kontaktforloeb";
     }
 }

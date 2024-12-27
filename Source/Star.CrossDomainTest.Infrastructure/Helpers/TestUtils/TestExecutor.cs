@@ -154,21 +154,6 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     private static async Task OnAfterDatabaseStartup(IContainerEnvironment environment)
     {
-        if (environment.ProfileDataDb is not null)
-        {
-            string starClientCertificateUserName = ExtractGuid(Constants.StarClientCert.SubjectName);
-            string jobCenterClientCertificateUserName = ExtractGuid(Constants.JobCenterClientCert.SubjectName);
-            string unemploymentFundClientCertificateUserName = ExtractGuid(Constants.UnemploymentFundClientCert.SubjectName);
-            string lssUserName = Constants.LSSClientCertInfo.SubjectName;
-
-            await new ProfileDataBuilder(environment.ProfileDataDb.GetConnectionString(true))
-                .AddWebServiceUser(starClientCertificateUserName, x => x.WithStarApplication(StarApplication.DFDG, StarApplication.Jobnet, StarApplication.Komposit))
-                .AddWebServiceUser(lssUserName, x => x.WithStarApplication(StarApplication.LSS))
-                .AddWebServiceUser(jobCenterClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.JobCenter, "10100", "75100", "53000"))
-                .AddWebServiceUser(unemploymentFundClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.AKasse, "15", "17", "42"))
-            .Build();
-        }
-
         if (environment.AuthAccessEngine.Database is not null)
         {
             var securityContext = new SecurityContextBuilder()
@@ -295,20 +280,7 @@ public class TestExecutor : IAsyncDisposable
 
     private void SetupDependenciesForLocalEventPublish(IContainerEnvironment environment, IServiceCollection services)
     {
-        if (environment.EventBroker.RabbitMq is not null)
-        {
-            //add event publishing dependencies
-            var config = Container.Extensions.GetRabbitMqConfiguration("localhost");
-            config.Port = environment.EventBroker.RabbitMq.GetMappedPublicPort(5672);
-            services.AddScoped<IIdentificationProvider, IdentificationProvider>();
-            services.AddScoped<ICertificateSerialNumberResolver, CertificateSerialNumberResolver>();
-            services.AddScoped<ICorrelationIdProvider, CorrelationIdProvider>();
-            services.AddScoped<IEventMessageLogger, StarStructuredEventMessageLogger>();
-            services.AddFeatures(options => { options.AddPipelineExtension(new EventBrokerPublisherPipelineExtension()); }, new[] { GetType().Assembly });
-            services.AddEventPublisher(options => options.Application = StarApplication.Uspecificeret, config);
-            services.AddScoped<INotificationWriter, NotificationWriterAndReader>();
-            services.AddTransient(x => (INotificationReader)x.GetRequiredService<INotificationWriter>());
-        }
+        
     }
 
     private static AsyncRetryPolicy<HttpResponseMessage> GetRetryPolicy()
@@ -322,23 +294,23 @@ public class TestExecutor : IAsyncDisposable
     private static async Task SaveContainerLogs(IContainerEnvironment containerEnvironment)
     {
         StringBuilder sb = new();
-        foreach (var c in containerEnvironment.Containers.OrderBy(x => x.GetType().Name).ThenBy(x => x.Name))
-        {
-            var (stdout, stdError) = await c.GetLogsAsync(timestampsEnabled: true).ConfigureAwait(false);
-            string sha = await DockerUtil.GetImageShaAsync(c.Name);
-            sb.AppendLine($"============================{c.Name}============================");
-            sb.AppendLine($"Container: {c.Name}, Image: {c.Image.FullName} {sha}");
-            sb.AppendLine("----------------------------stdout----------------------------");
-            sb.AppendLine(stdout);
-            sb.AppendLine("----------------------------stderr----------------------------");
-            sb.AppendLine(stdError);
-        }
+        //foreach (var c in containerEnvironment.Containers.OrderBy(x => x.GetType().Name).ThenBy(x => x.Name))
+        //{
+        //    var (stdout, stdError) = await c.GetLogsAsync(timestampsEnabled: true).ConfigureAwait(false);
+        //    string sha = await DockerUtil.GetImageShaAsync(c.Name);
+        //    sb.AppendLine($"============================{c.Name}============================");
+        //    sb.AppendLine($"Container: {c.Name}, Image: {c.Image.FullName} {sha}");
+        //    sb.AppendLine("----------------------------stdout----------------------------");
+        //    sb.AppendLine(stdout);
+        //    sb.AppendLine("----------------------------stderr----------------------------");
+        //    sb.AppendLine(stdError);
+        //}
 
-        string path = Path.Combine(System.Environment.CurrentDirectory, $"log_{containerEnvironment.GetEnvironmentCode()}.txt");
-        await Console.Out.WriteLineAsync("Saving logs to file: " + path);
+        //string path = Path.Combine(System.Environment.CurrentDirectory, $"log_{containerEnvironment.GetEnvironmentCode()}.txt");
+        //await Console.Out.WriteLineAsync("Saving logs to file: " + path);
         string fullLog = sb.ToString();
         await Console.Out.WriteLineAsync(fullLog);
-        await File.WriteAllTextAsync(path, fullLog);
+        //await File.WriteAllTextAsync(path, fullLog);
     }
 
     /// <summary>
@@ -470,7 +442,9 @@ public class TestExecutor : IAsyncDisposable
 
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
-        return new LssTestContext(CreateArguments(page, Environment.Lss.WebApp!.ToDockerExternalHttpsEndpoint()));
+        string url = "https://lss.star.localhost/";
+
+        return new LssTestContext(CreateArguments(page, url));
     }
 
     /// <summary>
@@ -486,7 +460,9 @@ public class TestExecutor : IAsyncDisposable
 
         var browserContext = await GetBrowserContext();
         var page = await browserContext.NewPageAsync();
-        return new TaxonomyAdminTestContext(CreateArguments(page, Environment.TaxonomyAdmin.WebApp!.ToDockerExternalHttpEndpoint()));
+        string url = "https://taxonomyadmin.star.localhost";
+
+        return new TaxonomyAdminTestContext(CreateArguments(page, url));
     }
 
     /// <summary>
@@ -495,15 +471,10 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public async Task<JobnetTestContext> CreateJobnetContext()
     {
-        //if (Environment.JobnetApp?.WebApp is null)
-        //{
-        //    throw new InvalidOperationException($"Jobnet is not added to {nameof(ContainerEnvironmentBuilder)}");
-        //}
-
         IBrowserContext browserContext = await GetBrowserContext();
         IPage page = await browserContext.NewPageAsync();
-        string url = "https://jobnetuit5.starplatform.dk/";
-        //string url = Environment.JobnetApp.WebApp.ToDockerExternalHttpsEndpoint();
+        string url = "https://jobnetui.star.localhost/";
+        
         return new JobnetTestContext(CreateArguments(page, url));
     }
 
@@ -532,7 +503,8 @@ public class TestExecutor : IAsyncDisposable
         await SaveContainerLogs(Environment);
 
         //lets ensure that Guid.Empty has not been used - eg. as MetaDataJson correlation id
-        var faultedItems = await Environment.DatabaseServer.Container.GetExtendedEventWrapper().GetExtendedEvents(x => x.SqlText is not null && x.SqlText.Contains(Guid.Empty.ToString()));
+        //TODO: Fix extented events
+        //var faultedItems = await Environment.DatabaseServer.Container.GetExtendedEventWrapper().GetExtendedEvents(x => x.SqlText is not null && x.SqlText.Contains(Guid.Empty.ToString()));
 
         //TODO: include below assert when we have fixed issues with Guid.Empty
         //Assert.AreEqual(0, faultedItems.Count, "Guid.Empty has been used in sql which seems suspicious");
@@ -543,15 +515,8 @@ public class TestExecutor : IAsyncDisposable
         }
         _playwright?.Dispose();
 
-        if (_doDisposeEnvironment)
-        {
-            await Environment.DatabaseServer.Container.GetExtendedEventWrapper().StopExtendedEvents();
-            if (Environment is IAsyncDisposable d)
-            {
-                await d.DisposeAsync();
-            }
-        }
-
+        //TODO: Fix extented events
+        //await Environment.DatabaseServer.Container.GetExtendedEventWrapper().StopExtendedEvents();
         GC.SuppressFinalize(this);
     }
 

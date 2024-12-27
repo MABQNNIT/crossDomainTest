@@ -1,6 +1,6 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext
 {
-    public class YdelsesudstillingEndpointProvider : IYdelsesudstillingEndpointProvider
+    public class YdelsesudstillingEndpointProvider : EndpointProviderBase, IYdelsesudstillingEndpointProvider
     {
         private readonly IContainerEnvironment _environment;
 
@@ -9,6 +9,6 @@
             _environment = environment;
         }
 
-        public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/ydelsesudstilling/";
+        protected override string EndpointSuffix => "ydelsesudstilling";
     }
 }

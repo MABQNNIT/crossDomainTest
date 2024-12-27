@@ -1,6 +1,6 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation_ext
 {
-    public class EksternKommunikationEndpointProvider : IEksternKommunikationEndpointProvider
+    public class EksternKommunikationEndpointProvider : EndpointProviderBase, IEksternKommunikationEndpointProvider
     {
         private readonly IContainerEnvironment _environment;
 
@@ -9,6 +9,6 @@
             _environment = environment;
         }
 
-        public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/eksternkommunikation/";
+        protected override string EndpointSuffix => "eksternkommunikation";
     }
 }

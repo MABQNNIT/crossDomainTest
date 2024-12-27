@@ -1,3 +1,3 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+﻿//namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-public record EventBrokerEnvironment(string ImageVersion, IContainer? RabbitMq);
+//public record EventBrokerEnvironment(string ImageVersion, IContainer? RabbitMq);

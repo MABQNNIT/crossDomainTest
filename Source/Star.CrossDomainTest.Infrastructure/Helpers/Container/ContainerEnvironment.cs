@@ -20,7 +20,7 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     public EksterneDataEnvironment EksterneData { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null);
     public EksternKommunikationEnvironment EksternKommunikation { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null, null, null, null);
     public BorgerkommunikationEnvironment Borgerkommunikation { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null);
-    public VisiteringOgStatusEnvironment VisiteringOgStatus { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null);
+    public VisiteringOgStatusEnvironment VisiteringOgStatus { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null);
     public KontaktforloebEnvironment Kontaktforloeb { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null);
     public BorgerindsatsEnvironment Borgerindsats { get; internal set; } = new(ImageVersionGithub, null, null, null, null, null, null);
     public VirksomhedsIndsatsEnvironment VirksomhedsIndsats { get; internal set; } = new(ImageVersionAzureDevops, null, null, null, null, null, null);

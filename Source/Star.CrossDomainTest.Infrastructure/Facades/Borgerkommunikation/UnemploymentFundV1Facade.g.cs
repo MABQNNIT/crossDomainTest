@@ -67,6 +67,37 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
             return await Execute(x => x.GetUnemploymentFundMembershipAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task UpdateUnemploymentFundMembershipRegistration(UpdateMembershipRegistrationRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateUnemploymentFundMembershipRegistrationAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateUnemploymentFundMembershipRegistration(Action<UpdateMembershipRegistrationRequestDtoWrapper>? action = null)
+        {
+            UpdateMembershipRegistrationRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateUnemploymentFundMembershipRegistrationInUnemploymentFundV1Facade();
+            action?.Invoke(input);
+            UpdateMembershipRegistrationRequestDto body = input.Build();
+
+            await UpdateUnemploymentFundMembershipRegistration(body);
+        }
+
+        public class UpdateMembershipRegistrationRequestDtoWrapper
+        {
+             public UnemploymentFundBranchTypeCodeList DepartmentUnemploymentFundBranchCode { get; set; }
+             public InsuranceCategoryTypeCodeList UnemploymentInsuranceCategoryType { get; set; }
+             public DateTime UnemploymentBenefitRightsStartDate { get; set; }
+
+             public UpdateMembershipRegistrationRequestDto Build()
+             {
+                 return new UpdateMembershipRegistrationRequestDto(DepartmentUnemploymentFundBranchCode, UnemploymentBenefitRightsStartDate, UnemploymentInsuranceCategoryType);
+             }
+        }
+
         protected override UnemploymentFundClient GetServiceClient(HttpClient httpClient) => new UnemploymentFundClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();

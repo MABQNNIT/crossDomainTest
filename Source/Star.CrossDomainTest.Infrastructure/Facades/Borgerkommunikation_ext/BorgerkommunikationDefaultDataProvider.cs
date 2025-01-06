@@ -156,5 +156,10 @@
         {
             throw new NotImplementedException();
         }
+
+        public UnemploymentFundV1Facade.UpdateMembershipRegistrationRequestDtoWrapper GetDefaultDataForUpdateUnemploymentFundMembershipRegistrationInUnemploymentFundV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

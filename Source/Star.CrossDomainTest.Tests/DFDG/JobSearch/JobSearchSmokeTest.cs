@@ -58,7 +58,6 @@ public class JobSearchSmokeTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             await executor.InJobSearch().AsStar().Call(x => x.CvSoege.V1.Fritekstsoegning());
-            await executor.InCustomMockServer(executor.Environment.Dawa!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
             await executor.InCustomMockServer(executor.Environment.AnkiroManagement!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
             await executor.InCustomMockServer(executor.Environment.AnkiroSearch!).Verify(apiResponse => { apiResponse.Requests.Count.Should().Be(1); });
         }

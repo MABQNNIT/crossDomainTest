@@ -26,8 +26,8 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         //arbejdserfaring-accordionen
         _jobExperienceAccordion = Arguments.Page.GetByTestId("btn-arbejdserfaring-accordion");
         _createJobExperience = Arguments.Page.GetByTestId("btn-tilfoej-arbejdserfaring");
-        _deleteJobExperience = Arguments.Page.GetByTestId("btn-slet-arbejdserfaring");
-        _updateJobExperience = Arguments.Page.GetByTestId("btn-rediger-arbejdserfaring");
+        _deleteJobExperience = Arguments.Page.GetByTestId("btn-slet-arbejdserfaring-");
+        _updateJobExperience = Arguments.Page.GetByTestId("btn-rediger-arbejdserfaring-");
         _filledOutjobExperience = Arguments.Page.GetByTestId("text-arbejdserfaring-udfyldt");
         _notFilledjobExperience = Arguments.Page.GetByTestId("text-arbejdserfaring-ikke-udfyldt");
         //tilføj-modal
@@ -51,8 +51,8 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         //Uddannelse-accordionen
         _educationAccordion = Arguments.Page.GetByTestId("btn-uddannelse-accordion");
         _createEducation = Arguments.Page.GetByTestId("btn-tilfoej-uddannelse");
-        _deleteEducation = Arguments.Page.GetByTestId("btn-slet-uddannelse");
-        _updateEducation = Arguments.Page.GetByTestId("btn-rediger-uddannelse");
+        _deleteEducation = Arguments.Page.GetByTestId("btn-slet-uddannelse-");
+        _updateEducation = Arguments.Page.GetByTestId("btn-rediger-uddannelse-");
         _filledOutEducation = Arguments.Page.GetByTestId("text-uddannelse-udfyldt");
         _notFilledOutEducation = Arguments.Page.GetByTestId("text-uddannelse-ikke-udfyldt");
         //tilføj-modal
@@ -123,7 +123,7 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
 
     private static async Task ValidateCreateEducationLevelValues(ILocator createEducationLevel)
     {
-        var levels = Enum.GetValues<EducationLevelTypeCodeList>();        
+        var levels = Enum.GetValues<EducationLevelTypeCodeList>();
         foreach (var value in levels)
         {
             await createEducationLevel.SelectOptionAsync(new[] { value.ToString("D") });

@@ -51,24 +51,16 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         _updateWorkingHoursFulltime = Arguments.Page.GetByTestId("input-fuldtid-redigermodal");
         _updateWorkingHoursParttime = Arguments.Page.GetByTestId("input-deltid-redigermodal");
         _selectSiblingLabelPartTime = _updateWorkingHoursParttime.Locator("xpath=following-sibling::label");
-
         _updateStartOfEmploymentFast = Arguments.Page.GetByTestId("input-hurtigst-muligt-redigermodal");
-        
         _updateStartOfEmploymentAgreement = Arguments.Page.GetByTestId("input-efter-aftale-redigermodal");
         _selectSiblingLabelEmploymentAgreement = _updateStartOfEmploymentAgreement.Locator("xpath=following-sibling::label");
-        
         _updateFormOfEmploymentPermanent = Arguments.Page.GetByTestId("input-fastansaettelse-redigermodal");
-        
         _updateFormOfEmploymentTimeLimited = Arguments.Page.GetByTestId("input-tidsbegraenset-redigermodal");
         _selectSiblingLabelFormOfEmploymentTimeLimited = _updateFormOfEmploymentTimeLimited.Locator("xpath=following-sibling::label");
-       
         _updateTermsOfEmploymentOrdinary = Arguments.Page.GetByTestId("input-almindelige-betingelser-redigermodal");
-        
         _updateTermsOfEmploymentPensionersAndSeniors = Arguments.Page.GetByTestId("input-job-til-efterloennere-seniorer-redigermodal");
         _selectSiblingLabeTermsOfEmploymentPensionersAndSeniors = _updateTermsOfEmploymentPensionersAndSeniors.Locator("xpath=following-sibling::label");
-
         _updateSaveTermsOfEmployment = Arguments.Page.GetByTestId("btn-gem-ansaettelsesbetingelser-redigermodal");
-       
         _updateCancelTermsOfEmployment = Arguments.Page.GetByTestId("btn-fortryd-ansaettelsesbetingelser-redigermodal");
     }
 

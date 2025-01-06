@@ -14,7 +14,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
         _sortBy = Arguments.Page.GetByTestId("input-sorter-annoncevisning");
     }
 
-    public Task SoegningFindJob(string stilling = "Elektriker", string by = "Odense")
+    public Task SoegningFindJobUdenLogInd(string stilling = "Elektriker", string by = "Odense")
     {
         return Execute(async arguments =>
         {
@@ -22,14 +22,6 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
             await _searchfieldCityOrArea.FillAsync(by);
             await _searchButton.ClickAsync();   
         });   
-    }
-
-    public Task AcceptCookies()
-    {
-        if (!Arguments.IsHeadLess)
-        {
-        }
-        return Task.CompletedTask;
     }
 }
 //denne side er Find job af jobnet uden man er logget ind

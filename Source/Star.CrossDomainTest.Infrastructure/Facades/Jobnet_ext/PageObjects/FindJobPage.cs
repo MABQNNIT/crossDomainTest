@@ -6,25 +6,24 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 public class FindJobPage : JobnetPageObjectWithMenuBase<FindJobPage>
 {
 
-    private readonly ILocator _searchfieldOccupationOrFirm, _searchfieldCityOrArea, _searchButton, _acceptRequiredCookiesButton;
-    //private readonly IPage _page;
+    private readonly ILocator _searchfieldOccupationOrFirm, _searchfieldCityOrArea, _searchButton, _acceptRequiredCookiesButton, _sortBy;
 
     public FindJobPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _searchfieldOccupationOrFirm = Arguments.Page.GetByTestId("");
-        _searchfieldCityOrArea = Arguments.Page.GetByTestId("");
-        _searchButton = Arguments.Page.GetByTestId("");
- 
+        _searchfieldOccupationOrFirm = Arguments.Page.GetByTestId("input-searchfield-stilling-eller-virksomhed");
+        _searchfieldCityOrArea = Arguments.Page.GetByTestId("input-searchfield-by-eller-omraade");
+        _searchButton = Arguments.Page.GetByTestId("btn-searchbutton-findjob");
+        _sortBy = Arguments.Page.GetByTestId("input-sorter-annoncevisning");
         _acceptRequiredCookiesButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Accepter alle cookies" });
     }
 
-    public Task<FindJobPage> FindYourNewJob(string searchString = "elektriker")
+    public Task SoegningFindJob(string stilling = "elektriker", string by ="københavn")
     {
         return Execute(async arguments =>
         {
-            await _searchfieldOccupationOrFirm.FillAsync(searchString);
+            await _searchfieldOccupationOrFirm.FillAsync(stilling);
+            await _searchfieldCityOrArea.FillAsync(by);
             await _searchButton.ClickAsync();
-            return new FindJobPage(Arguments);
         });
     }
 

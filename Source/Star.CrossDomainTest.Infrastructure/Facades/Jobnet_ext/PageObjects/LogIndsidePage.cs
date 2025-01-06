@@ -21,8 +21,7 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         _cprInputField = Arguments.Page.GetByTestId("input-indtast-cpr-felt");
         _loginSavebutton = Arguments.Page.GetByTestId("btn-gem-cpr-login");
         _loginRegretButton = Arguments.Page.GetByTestId("btn-fortryd-cpr-login");
-        _page = Arguments.Page;
-        _acceptRequiredCookiesButton = _page.GetByRole(AriaRole.Button, new() { Name = "Accepter alle cookies" });
+        _acceptRequiredCookiesButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Accepter alle cookies" });
     }
 
     public async Task<FindJobPage> LogInAs(TestUser user)
@@ -47,7 +46,7 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         });
     }
 
-    public async Task AcceptCookiesAsync()
+    public async Task AcceptCookies()
     {
         await _acceptRequiredCookiesButton.ClickAsync();
     }

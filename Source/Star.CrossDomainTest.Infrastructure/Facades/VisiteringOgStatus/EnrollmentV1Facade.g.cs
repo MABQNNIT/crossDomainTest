@@ -86,6 +86,16 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             return await Execute(x => x.GetEnrollmentsAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task RemoveJobnetFlag()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.RemoveJobnetFlagAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId));
+        }
+
         public async Task<CancelUnemploymentEnrollmentResponseDto> UpdateEnrollment(Guid tilmeldingIdentifier, UpdateEnrollmentRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -117,16 +127,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
              {
                  return new UpdateEnrollmentRequestDto(UpdateEnrollmentType, CorrectionComment, EnrollmentEventDate, ClientCategoryType, CurrentUnemploymentStatusType);
              }
-        }
-
-        public async Task UpdateJobnetFlag()
-        {
-            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            await Execute(x => x.UpdateJobnetFlagAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId));
         }
 
         protected override EnrollmentClient GetServiceClient(HttpClient httpClient) => new EnrollmentClient(httpClient);

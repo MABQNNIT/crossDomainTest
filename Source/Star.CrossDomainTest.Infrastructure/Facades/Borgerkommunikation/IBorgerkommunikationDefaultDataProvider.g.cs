@@ -37,6 +37,5 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         TemporaryAddressV1Facade.CreateTemporaryAddressRequestDtoWrapper GetDefaultDataForCreateTemporaryAddressInTemporaryAddressV1Facade();
         TilkendegivelseV1Facade.CreateTilkendegivelseRequestDtoWrapper GetDefaultDataForCreateTilkendegivelseInTilkendegivelseV1Facade();
         UnemploymentFundV1Facade.CreateUnemploymentFundMembershipRequestDtoWrapper GetDefaultDataForCreateUnemploymentFundMembershipInUnemploymentFundV1Facade();
-        UnemploymentFundV1Facade.UpdateMembershipRegistrationRequestDtoWrapper GetDefaultDataForUpdateUnemploymentFundMembershipRegistrationInUnemploymentFundV1Facade();
     }
 }

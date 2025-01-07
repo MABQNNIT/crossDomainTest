@@ -58,7 +58,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
              public CreateSanktionRequestDto Build()
              {
-                 return new CreateSanktionRequestDto(Foraeldelsesdato, Gentagelsesvirkningsdato, IndberettendeAkasse, SanktionAarsagType, SanktionIdentifier, SanktionType, Udstaaelsesdato, VirkningFraDato);
+                 return new CreateSanktionRequestDto(Foraeldelsesdato, Gentagelsesvirkningsdato, IndberettendeAkasse, SanktionIdentifier, SanktionType, SanktionAarsagType, Udstaaelsesdato, VirkningFraDato);
              }
         }
 
@@ -121,7 +121,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
              public UpdateSanktionRequestDto Build()
              {
-                 return new UpdateSanktionRequestDto(Foraeldelsesdato, Gentagelsesvirkningsdato, IndberettendeAkasse, SanktionAarsagType, SanktionType, Udstaaelsesdato, VirkningFraDato);
+                 return new UpdateSanktionRequestDto(Foraeldelsesdato, Gentagelsesvirkningsdato, IndberettendeAkasse, SanktionType, SanktionAarsagType, Udstaaelsesdato, VirkningFraDato);
              }
         }
 

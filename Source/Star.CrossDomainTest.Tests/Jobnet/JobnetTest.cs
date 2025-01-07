@@ -87,7 +87,6 @@ public class JobnetTest : TestBase
             //await joblog.Rejsetidsberegner();
             //executor.InJobSearch().AsStar().Call(x=> x.Rejseplan.V1.RejsetidMellemGeolokationer())
             await joblog.RedigerJoblogObligatoriskeFelter();
-            //await joblog.UpdaterStatusJoblogKort();
             //KalenderOgMoederPage kalenderOgMoeder = await ditJobnetPage.OpenKalenderOgMoeder();
             await joblog.UpdaterStatusJoblogKort();
             await joblog.SletJobblog();

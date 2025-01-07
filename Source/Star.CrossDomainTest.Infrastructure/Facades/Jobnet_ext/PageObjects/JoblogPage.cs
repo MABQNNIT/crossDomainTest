@@ -106,7 +106,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         _createLogOtherEntryCancel = Arguments.Page.GetByTestId("btn-anden-aktivitet-fortryd");
         _createLogOtherEntrySave = Arguments.Page.GetByTestId("btn-anden-aktivitet-gem");
         _updateLogOtherEntryDelete = Arguments.Page.GetByTestId("btn-anden-aktivitet-slet");
-        //tilføj anden aktivitet    
+        //tilføj anden aktivitet
         //Hvilken slags aktivitet er det?
         _createlogOtherEntryDescription = Arguments.Page.GetByTestId("input-opret-anden-aktivitet-description");
         //Om aktiviteten
@@ -241,15 +241,14 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
     {
         return Execute(async arguments =>
         {
-            var firstElementEditButton = _joblogCardStatusInterview.First;
-            await firstElementEditButton.ClickAsync();
-
+            var firstElementInterview = _joblogCardStatusInterview.First;
+            await firstElementInterview.ClickAsync();
+            var firstElementNotApplied = _joblogCardStatusNotApplied.First;
+            await firstElementNotApplied.ClickAsync();
+            var firstElementApplied = _joblogCardStatusApplied.First;
+            await firstElementApplied.ClickAsync();
             var firstMarkAsClosed = _joblogCardMarkAsClosed.First;
-            await JobnetUtils.ClickCheckBoxLabelAsync(Arguments.Page, firstMarkAsClosed);
-
-            await _joblogCardStatusInterview.ClickAsync();
-            await _joblogCardStatusNotApplied.ClickAsync();
-            await _joblogCardStatusApplied.ClickAsync();
+            await Arguments.Page.ClickCheckBoxLabelAsync(firstMarkAsClosed);
         });
     }
 }

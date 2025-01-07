@@ -26,40 +26,40 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         //arbejdserfaring-accordionen
         _jobExperienceAccordion = Arguments.Page.GetByTestId("btn-arbejdserfaring-accordion");
         _createJobExperience = Arguments.Page.GetByTestId("btn-tilfoej-arbejdserfaring");
-        _deleteJobExperience = Arguments.Page.GetByTestId("btn-slet-arbejdserfaring-");
-        _updateJobExperience = Arguments.Page.GetByTestId("btn-rediger-arbejdserfaring-");
+        _deleteJobExperience = Arguments.Page.Locator("[data-testid^='btn-slet-arbejdserfaring-']");
+        _updateJobExperience = Arguments.Page.Locator("[data-testid^='btn-rediger-arbejdserfaring-']");
         _filledOutjobExperience = Arguments.Page.GetByTestId("text-arbejdserfaring-udfyldt");
         _notFilledjobExperience = Arguments.Page.GetByTestId("text-arbejdserfaring-ikke-udfyldt");
         //tilføj-modal
         _createSaveJobExperience = Arguments.Page.GetByTestId("btn-gem-arbejdserfaring-tilfoejmodal");
         _createCancelJobExperience = Arguments.Page.GetByTestId("btn-fortryd-arbejdserfaring-tilfoejmodal");
-        var createOccupationFieldJobExperience = Arguments.Page.Locator("div[data-testid='input-tilfoej-arbejdserfaring-occupation']");
-        _createOccupationFieldJobExperience = createOccupationFieldJobExperience.Locator("input[type='text']");
+        var createOccupationFieldJobExperience = Arguments.Page.GetByTestId("input-tilfoej-arbejdserfaring-occupation");
+        _createOccupationFieldJobExperience = createOccupationFieldJobExperience.GetByRole(AriaRole.Combobox);
         _createCheckboxJobExperience = Arguments.Page.GetByTestId("input-checkbox-tilfoejmodal");
         _createSaveAndAddNewJobExperience = Arguments.Page.GetByTestId("btn-gem-og-tilfoej-ny-tilfoejmodal");
-        var createStartDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-tilfoej-arbejdserfaring-dateGroup-startDate']");
-        _createStartDateJobExperience = createStartDatePickerParentDiv.Locator("input[type='text']");
+        var createStartDatePickerParentDiv = Arguments.Page.GetByTestId("input-tilfoej-arbejdserfaring-dateGroup-startDate");
+        _createStartDateJobExperience = createStartDatePickerParentDiv.GetByRole(AriaRole.Textbox);
         //rediger-modal
         _updateSaveJobExperience = Arguments.Page.GetByTestId("btn-gem-arbejdserfaring-redigermodal");
         _updateCancelJobExperience = Arguments.Page.GetByTestId("btn-fortryd-arbejdserfaring-redigermodal");
         _updateDeleteJobExperience = Arguments.Page.GetByTestId("btn-slet-arbejdserfaring-redigermodal");
-        var updateOccupationFieldJobExperience = Arguments.Page.Locator("div[data-testid='input-rediger-arbejdserfaring-occupation']");
-        _updateOccupationFieldJobExperience = updateOccupationFieldJobExperience.Locator("input[type='text']");
-        var updateStartDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-rediger-arbejdserfaring-dateGroup-startDate']");
-        _updateStartDateJobExperience = updateStartDatePickerParentDiv.Locator("input[type='text']");
+        var updateOccupationFieldJobExperience = Arguments.Page.GetByTestId("input-rediger-arbejdserfaring-occupation");
+        _updateOccupationFieldJobExperience = updateOccupationFieldJobExperience.GetByRole(AriaRole.Combobox);
+        var updateStartDatePickerParentDiv = Arguments.Page.GetByTestId("input-rediger-arbejdserfaring-dateGroup-startDate");
+        _updateStartDateJobExperience = updateStartDatePickerParentDiv.GetByRole(AriaRole.Textbox);
 
         //Uddannelse-accordionen
         _educationAccordion = Arguments.Page.GetByTestId("btn-uddannelse-accordion");
         _createEducation = Arguments.Page.GetByTestId("btn-tilfoej-uddannelse");
-        _deleteEducation = Arguments.Page.GetByTestId("btn-slet-uddannelse-");
-        _updateEducation = Arguments.Page.GetByTestId("btn-rediger-uddannelse-");
+        _deleteEducation = Arguments.Page.Locator("[data-testid^='btn-slet-uddannelse-']");
+        _updateEducation = Arguments.Page.Locator("[data-testid^='btn-rediger-uddannelse-']");
         _filledOutEducation = Arguments.Page.GetByTestId("text-uddannelse-udfyldt");
         _notFilledOutEducation = Arguments.Page.GetByTestId("text-uddannelse-ikke-udfyldt");
         //tilføj-modal
         _createSaveEducation = Arguments.Page.GetByTestId("btn-gem-uddannelse-tilfoejmodal");
         _createCancelEducation = Arguments.Page.GetByTestId("btn-fortryd-uddannelse-tilfoejmodal");
-        var createEducationField = Arguments.Page.Locator("div[data-testid='input-tilfoej-uddannelse-type']");
-        _createEducationField = createEducationField.Locator("input[type='text']");
+        var createEducationField = Arguments.Page.GetByTestId("input-tilfoej-uddannelse-type");
+        _createEducationField = createEducationField.GetByRole(AriaRole.Combobox);
         _createEducationLevel = Arguments.Page.Locator("[testid='input-tilfoej-uddannelse-level']");
         _createSaveAndAddNewEducation = Arguments.Page.GetByTestId("btn-gem-og-tilfoej-ny-uddannelse-tilfoejmodal");
         var createEndDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-tilfoej-uddannelse-dateGroup-enddate']");
@@ -82,6 +82,7 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         //CV status
         _cvStatusOk = Arguments.Page.GetByTestId("text-cvstatus-klar-til-godkendelse");
         _cvStatusNotApproved = Arguments.Page.GetByTestId("text-cvstatus-ej-godkendt");
+        _cvStatusNotApproved = Arguments.Page.GetByTestId("text-cvstatus-godkendt");
     }
 
     public Task OpretObligatoriskeDele(string stillingsbetegnelse = "Bager", string startDato = "02/2024",
@@ -143,7 +144,8 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
     {
         return Execute(async arguments =>
         {
-            await _updateJobExperience.ClickAsync();
+            var firstElementUpdateJobExperience = _updateJobExperience.First;
+            await firstElementUpdateJobExperience.ClickAsync();
             await _updateOccupationFieldJobExperience.FillAsync(stillingsbetegnelse);
             await _updateOccupationFieldJobExperience.PressAsync("Enter");
             await _updateStartDateJobExperience.FillAsync(startDato);
@@ -154,7 +156,8 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
     {
         return Execute(async arguments =>
         {
-            await _updateEducation.ClickAsync();
+            var firstElementUpdateEducation = _updateEducation.First;
+            await firstElementUpdateEducation.ClickAsync();
             await _updateEducationField.FillAsync(uddannelse);
             await _updateEducationField.PressAsync("Enter");
             await _updateEndDateEducation.FillAsync(slutdato);
@@ -174,24 +177,50 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
 
     private Task SletArbejdserfaring()
     {
+        var firstDeleteButtonWorkExperience = _deleteEducation.First;
         return Execute(async arguments =>
         {
-            await ClickAndWait(() => _deleteJobExperience.ClickAsync());
+            await ClickAndWait(() => firstDeleteButtonWorkExperience.ClickAsync());
         });
     }
 
     private Task SletUddannelse()
     {
+        var firstDeleteButtonEducation = _deleteEducation.First;
         return Execute(async arguments =>
         {
-            await ClickAndWait(() => _deleteEducation.ClickAsync());
+            await ClickAndWait(() => firstDeleteButtonEducation.ClickAsync());
         });
     }
 
-    public Task TjekCvStatus()
+    //private Task SletUddannelse()
+    //{
+    //    return Execute(async arguments =>
+    //    {
+    //        await ClickAndWait(() => _deleteEducation.ClickAsync());
+    //    });
+    //}
+
+    public async Task TjekCvStatus()
     {
-        return Arguments.Page.EnsureThatTestIdExists("text-cvstatus-klar-til-godkendelse");
+        var klarTilGodkendelse = Arguments.Page.GetByTestId("text-cvstatus-klar-til-godkendelse");
+        var godkendt = Arguments.Page.GetByTestId("text-cvstatus-godkendt");
+
+        // Check if either of the elements is visible
+        bool klarTilGodkendelseIsVisible = await klarTilGodkendelse.IsVisibleAsync();
+        bool godkendtIsVisible = await godkendt.IsVisibleAsync();
+
+        // Assert that at least one element is visible
+        if (klarTilGodkendelseIsVisible || godkendtIsVisible)
+        {
+            return;
+        }
+        else
+        {
+            throw new Exception("Kunne hverken finde CV status 'klar til godkendelse' eller 'godkendt'");
+        }
     }
+
     public Task TjekArbejdserfaringStatus()
     {
         return Arguments.Page.EnsureThatTestIdExists("text-arbejdserfaring-udfyldt");

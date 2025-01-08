@@ -1,5 +1,6 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
 using Star.Foundation.Framework.CodeListEnums;
+using Star.Foundation.Framework.Configuration;
 using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions
@@ -145,6 +146,11 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
 
         private static void WithEksternkommunikationFromFoundationEventReceiver(IContainerEnvironmentBuilder builder)
         {
+            var environmentVariables = new Dictionary<string, string>
+            {
+                { "FeatureManagement__UseInboxPatternWhenSendingWsm", "false" }
+            };
+
             var arg = new EventReceiverArgs(
                 "foundation",
                 $"starplatform.azurecr.io/eksternkommunikation-foundation-eventreceiver:{builder.Context.ContainerEnvironment.EksternKommunikation.ImageVersion}",
@@ -152,9 +158,10 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtension
                 "ConnectionStrings__UserConnectionString",
                 builder.Context.ContainerEnvironment.EksternKommunikation.Database,
                 cont => builder.Context.ContainerEnvironment.EksternKommunikation =
-                    builder.Context.ContainerEnvironment.EksternKommunikation with { Foundation = cont }
+                    builder.Context.ContainerEnvironment.EksternKommunikation with { Foundation = cont },
+                environmentVariables
             );
-            builder.WithEventReceiver(new[] { arg });
+            builder.WithEventReceiver([arg]);
         }
     }
 }

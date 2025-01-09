@@ -260,7 +260,7 @@ public class WebserviceBeskederTest : TestBase
         // Assert
         await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
         {
-            x.Requests.Count.Should().Be(1);
+            x.Requests.Count.Should().Be(1, "CreateIndkaldelse should trigger a publish of a web service message");
             x.Requests.Single().WasMatched.Should().BeTrue();
             x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
 
@@ -279,7 +279,7 @@ public class WebserviceBeskederTest : TestBase
         // Assert
         await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
         {
-            x.Requests.Count.Should().Be(1);
+            x.Requests.Count.Should().Be(1, "DeleteIndkaldelse should trigger a publish of a web service message");
             x.Requests.Single().WasMatched.Should().BeTrue();
             x.Requests.Single().Request.Method.Should().Be(HttpMethod.Post.ToString());
 

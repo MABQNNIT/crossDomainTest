@@ -37,8 +37,8 @@ public class WebserviceBeskederTest : TestBase
         string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
         await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription((int)entityType, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, baseUrl);
         await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription((int)entityType, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, "/webhook");
-        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.Cv.V3.CreateCv());
-        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.Cv.V3.CreateDriversLicense());
+        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).CallWithWait(x => x.Cv.V3.CreateCv());
+        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).CallWithWait(x => x.Cv.V3.CreateDriversLicense());
 
         await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
         {
@@ -73,11 +73,11 @@ public class WebserviceBeskederTest : TestBase
                     new (entityType, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
                 };
         var createRequest4 = new SyncAbonnementRequestDto(subscriptions, handle.ReturnValue);
-        await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.SyncAbonnementer(createRequest4));
+        await executor.InEksternKommunikation().AsStar().CallWithWait(x => x.Abonnement.V1.SyncAbonnementer(createRequest4));
 
         // Act
-        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.Cv.V3.CreateCv());
-        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.Cv.V3.CreateDriversLicense());
+        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).CallWithWait(x => x.Cv.V3.CreateCv());
+        await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).CallWithWait(x => x.Cv.V3.CreateDriversLicense());
 
         // Assert
         await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
@@ -181,21 +181,21 @@ public class WebserviceBeskederTest : TestBase
                     new SyncAbonnementDto(entityType0, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
                 };
             var createRequestAbonnement0 = new SyncAbonnementRequestDto(subscriptions0, systemIdentifier0);
-            await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.SyncAbonnementer(createRequestAbonnement0));
+            await executor.InEksternKommunikation().AsStar().CallWithWait(x => x.Abonnement.V1.SyncAbonnementer(createRequestAbonnement0));
 
             List<SyncAbonnementDto> subscriptions1 = new List<SyncAbonnementDto>
                 {
                     new SyncAbonnementDto(entityType1, jobcenterId, OrganisationTypeCodeList.JobCenter, null, DateTime.Today, "/webhook")
                 };
             var createRequestAbonnement1 = new SyncAbonnementRequestDto(subscriptions1, systemIdentifier1);
-            await executor.InEksternKommunikation().AsStar().Call(x => x.Abonnement.V1.SyncAbonnementer(createRequestAbonnement1));
+            await executor.InEksternKommunikation().AsStar().CallWithWait(x => x.Abonnement.V1.SyncAbonnementer(createRequestAbonnement1));
 
             var createUnderretningRequestDto = new CreateUnderretningRequestDto(null, DateTime.Today, null, "Underretning i Tværgående test", null, Star.VisiteringOgStatus.ClientApi.Shared.NUPHTypeCodeList.AfslagEllerOphoerPaaHenvistJob);
             var handle = await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateUnderretning(createUnderretningRequestDto));
 
             // Act
             var createForespoergselPaaYderligereOplysningRequestDto = new CreateForespoergselPaaYderligereOplysningRequestDto("Jeg har et spørgsmål", handle.ReturnValue.UnderretningIdentifier, null);
-            await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateForespoergselPaaYderligereOplysning(createForespoergselPaaYderligereOplysningRequestDto));
+            await executor.InVisiteringOgStatus().AsJobCenter().CallWithWait(x => x.Underretning.V1.CreateForespoergselPaaYderligereOplysning(createForespoergselPaaYderligereOplysningRequestDto));
 
             // Assert
             await executor.InCustomMockServer(executor.Environment.Webhooks[1]).Verify(x =>
@@ -214,7 +214,7 @@ public class WebserviceBeskederTest : TestBase
 
             // Act
             var createSvarPaaYderligereOplysningRequestDto = new CreateSvarPaaYderligereOplysningRequestDto("Svar på spørgsmål", handle.ReturnValue.UnderretningIdentifier, null);
-            await executor.InVisiteringOgStatus().AsUnemploymentFund().Call(x => x.Underretning.V1.CreateSvarPaaYderligereOplysning(createSvarPaaYderligereOplysningRequestDto));
+            await executor.InVisiteringOgStatus().AsUnemploymentFund().CallWithWait(x => x.Underretning.V1.CreateSvarPaaYderligereOplysning(createSvarPaaYderligereOplysningRequestDto));
 
             // Assert            
             await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
@@ -274,7 +274,7 @@ public class WebserviceBeskederTest : TestBase
         await executor.InCustomMockServer(executor.Environment.Webhooks[0]).ClearRequestLog();
 
         // Act
-        await executor.InKontaktforloeb().AsJobCenter().Call(x => x.Indkaldelse.V1.DeleteIndkaldelse(indkaldelseId, Star.Kontaktforloeb.ClientApi.Shared.AflysningsaarsagTypeCodeList.MyndighedAflyserSamtalen, "Møde ønskes ikke"));
+        await executor.InKontaktforloeb().AsJobCenter().CallWithWait(x => x.Indkaldelse.V1.DeleteIndkaldelse(indkaldelseId, Star.Kontaktforloeb.ClientApi.Shared.AflysningsaarsagTypeCodeList.MyndighedAflyserSamtalen, "Møde ønskes ikke"));
 
         // Assert
         await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>

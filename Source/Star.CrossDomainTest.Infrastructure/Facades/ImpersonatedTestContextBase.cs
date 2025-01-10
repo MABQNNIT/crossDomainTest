@@ -35,6 +35,15 @@ public abstract class ImpersonatedTestContextBase<TFacades> : IImpersonatedTestC
         return new ServiceCallResult(correlationId);
     }
 
+    public async Task<IServiceCallResult> CallWithWait(Func<TFacades, Task> body)
+    {
+        var eventMonitorScope = await _eventMonitor.StartScope(_environment);
+        await body(_facades);
+        await eventMonitorScope.WaitForAllEventsToComplete();
+        var correlationId = _correlationIdCollector.GetLatestCorrelationId();
+        return new ServiceCallResult(correlationId);
+    }
+
     public async Task ExpectErrorCode(int expectedErrorCode, Func<TFacades, Task> body)
     {
         try

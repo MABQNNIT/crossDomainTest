@@ -43,6 +43,7 @@ using Star.Foundation.Framework.DependencyInjection;
 using Star.Foundation.Framework.Logging;
 using Star.Foundation.Framework.Utilities.Correlation;
 using System.Net.Http;
+using Star.Foundation.Framework.Configuration;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
@@ -277,8 +278,8 @@ public class TestExecutor : IAsyncDisposable
     {
         // Because the check to add APM requests an IFeatureManager, we have to register an IConfiguration
         // and the feature flags
-        var configuration = new ConfigurationBuilder()
-            .AddInMemoryCollection([
+        var configuration = ConfigurationHelper.GetStarConfigurationRoot(
+            x => x.AddInMemoryCollection([
                 new KeyValuePair<string, string?>("FeatureManagement__EnableJwtSecurity", "true"),
                 new KeyValuePair<string, string?>("FeatureManagement__EnableUnsecureHttpTraffic", "true"),
                 new KeyValuePair<string, string?>("FeatureManagement__EnableMedlemskabstilknytningsService", "false"),
@@ -288,8 +289,7 @@ public class TestExecutor : IAsyncDisposable
                 new KeyValuePair<string, string?>("FeatureManagement__EnableFileLogging", "true"),
                 new KeyValuePair<string, string?>("FeatureManagement__EnableElasticApm", "false"),
                 new KeyValuePair<string, string?>("FeatureManagement__UseSerilogForKyndryl", "false"),
-            ])
-            .Build();
+            ]));
         services.AddSingleton<IConfiguration>(configuration);
     }
 

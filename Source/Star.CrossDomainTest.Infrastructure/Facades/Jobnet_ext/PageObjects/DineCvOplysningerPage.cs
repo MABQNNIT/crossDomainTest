@@ -1,5 +1,4 @@
 ﻿using Microsoft.Playwright;
-using SharpYaml.Tokens;
 using Star.JobSearch.ClientApi.Shared;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
@@ -16,7 +15,7 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
                               _updateDeleteEducation, _updateEducationField, _updateEndDateEducation, _contactInfoAccordion,
                               _filledOutContactInfoCV, _notFilledOutContactInfoCV, _filledOutEducation, _notFilledOutEducation,
                               _filledOutjobExperience, _notFilledjobExperience, _createEducationLevel, _updateEducationLevel,
-                              _cvStatusOk, _cvStatusNotApproved;
+                              _cvStatusOk, _cvStatusNotApproved, _cvStatus;
 
 
     public DineCvOplysningerPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
@@ -62,17 +61,17 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         _createEducationField = createEducationField.GetByRole(AriaRole.Combobox);
         _createEducationLevel = Arguments.Page.Locator("[testid='input-tilfoej-uddannelse-level']");
         _createSaveAndAddNewEducation = Arguments.Page.GetByTestId("btn-gem-og-tilfoej-ny-uddannelse-tilfoejmodal");
-        var createEndDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-tilfoej-uddannelse-dateGroup-enddate']");
-        _createEndDateEducation = createEndDatePickerParentDiv.Locator("input[type='text']");
+        var createEndDatePickerParentDiv = Arguments.Page.GetByTestId("input-tilfoej-uddannelse-dateGroup-endDate");
+        _createEndDateEducation = createEndDatePickerParentDiv.GetByRole(AriaRole.Textbox);
         //rediger-modal
         _updateSaveEducation = Arguments.Page.GetByTestId("btn-gem-uddannelse-redigermodal");
         _updateCancelEducation = Arguments.Page.GetByTestId("btn-fortryd-uddannelse-redigermodal");
         _updateDeleteEducation = Arguments.Page.GetByTestId("btn-slet-uddannelse-redigermodal");
-        var updateEducationField = Arguments.Page.Locator("div[data-testid='input-rediger-uddannelse-type']");
-        _updateEducationField = updateEducationField.Locator("input[type='text']");
+        var updateEducationField = Arguments.Page.GetByTestId("input-rediger-uddannelse-type");
+        _updateEducationField = updateEducationField.GetByRole(AriaRole.Combobox);
         _updateEducationLevel = Arguments.Page.GetByTestId("input-rediger-uddannelse-level");
-        var updateEndDatePickerParentDiv = Arguments.Page.Locator("div[data-testid='input-rediger-uddannelse-dateGroup-enddate']");
-        _updateEndDateEducation = updateEndDatePickerParentDiv.Locator("input[type='text']");
+        var updateEndDatePickerParentDiv = Arguments.Page.GetByTestId("input-rediger-uddannelse-dateGroup-endDate");
+        _updateEndDateEducation = updateEndDatePickerParentDiv.GetByRole(AriaRole.Textbox);
 
         //kontaktinformation-accordionen
         _contactInfoAccordion = Arguments.Page.GetByTestId("btn-cv-kontaktinformation-accordion");
@@ -80,6 +79,7 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         _notFilledOutContactInfoCV = Arguments.Page.GetByTestId("text-kontaktinformation-ikke-udfyldt");
 
         //CV status
+        _cvStatus = Arguments.Page.GetByTestId("text-cv-status");
         _cvStatusOk = Arguments.Page.GetByTestId("text-cvstatus-klar-til-godkendelse");
         _cvStatusNotApproved = Arguments.Page.GetByTestId("text-cvstatus-ej-godkendt");
         _cvStatusNotApproved = Arguments.Page.GetByTestId("text-cvstatus-godkendt");
@@ -177,7 +177,7 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
 
     private Task SletArbejdserfaring()
     {
-        var firstDeleteButtonWorkExperience = _deleteEducation.First;
+        var firstDeleteButtonWorkExperience = _deleteJobExperience.First;
         return Execute(async arguments =>
         {
             await ClickAndWait(() => firstDeleteButtonWorkExperience.ClickAsync());
@@ -193,31 +193,13 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         });
     }
 
-    //private Task SletUddannelse()
-    //{
-    //    return Execute(async arguments =>
-    //    {
-    //        await ClickAndWait(() => _deleteEducation.ClickAsync());
-    //    });
-    //}
-
     public async Task TjekCvStatus()
     {
-        var klarTilGodkendelse = Arguments.Page.GetByTestId("text-cvstatus-klar-til-godkendelse");
-        var godkendt = Arguments.Page.GetByTestId("text-cvstatus-godkendt");
+        var attribute = await _cvStatus.GetAttributeAsync("data-approval-status");
 
-        // Check if either of the elements is visible
-        bool klarTilGodkendelseIsVisible = await klarTilGodkendelse.IsVisibleAsync();
-        bool godkendtIsVisible = await godkendt.IsVisibleAsync();
-
-        // Assert that at least one element is visible
-        if (klarTilGodkendelseIsVisible || godkendtIsVisible)
+        if (attribute != "godkendt" && attribute != "klar-til-godkendelse")
         {
-            return;
-        }
-        else
-        {
-            throw new Exception("Kunne hverken finde CV status 'klar til godkendelse' eller 'godkendt'");
+            throw new Exception("Elementet har hverken attributten 'godkendt' eller 'klar-til-godkendelse'.");
         }
     }
 

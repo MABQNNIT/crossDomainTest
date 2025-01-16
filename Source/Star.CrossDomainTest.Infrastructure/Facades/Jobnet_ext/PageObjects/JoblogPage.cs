@@ -112,9 +112,8 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         //Om aktiviteten
         _createlogOtherEntryName = Arguments.Page.GetByTestId("input-opret-anden-aktivitet-name");
         var createlogOtherEntryPostalCode = Arguments.Page.GetByTestId("input-opret-anden-aktivitet-postnummer");
-        _createlogOtherEntryPostalCode = createlogOtherEntryPostalCode.GetByRole(AriaRole.Textbox);
-        var createlogOtherEntryCity = Arguments.Page.GetByTestId("input-opret-anden-aktivitet-by");
-        _createlogOtherEntryCity = createlogOtherEntryCity.GetByRole(AriaRole.Textbox);
+        _createlogOtherEntryPostalCode = createlogOtherEntryPostalCode.GetByRole(AriaRole.Combobox);
+        _createlogOtherEntryCity = Arguments.Page.GetByTestId("input-opret-anden-aktivitet-by");
         _createLogOtherEntryStatusCompleted = Arguments.Page.GetByTestId("input-opret-anden-aktivitet-status-afsluttet");
 
         //rediger anden aktivitet  
@@ -122,8 +121,8 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         _updatelogOtherEntryDescription = Arguments.Page.GetByTestId("input-rediger-anden-aktivitet-description");
         //Om aktiviteten
         _updatelogOtherEntryName = Arguments.Page.GetByTestId("input-rediger-anden-aktivitet-name");
-        var updatelogOtherEntryPostalCode = Arguments.Page.GetByTestId("input-rediger-anden-aktivitet-postal-code-and-city-postalCode");
-        _updatelogOtherEntryPostalCode = updatelogOtherEntryPostalCode.GetByRole(AriaRole.Textbox);
+        //var updatelogOtherEntryPostalCode = Arguments.Page.GetByTestId("input-rediger-anden-aktivitet-postal-code-and-city-postalCode");
+        //_updatelogOtherEntryPostalCode = updatelogOtherEntryPostalCode.GetByRole(AriaRole.Combobox);
         var updatelogOtherEntryCity = Arguments.Page.GetByTestId("input-rediger-anden-aktivitet-postal-code-and-city-city");
         _updatelogOtherEntryCity = updatelogOtherEntryCity.GetByRole(AriaRole.Textbox);
 
@@ -149,7 +148,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             await _createJoblogCompanyPostalCode.FillAsync(postnummer);
             await _createJoblogCompanyPostalCode.PressAsync("Enter");
             await _createJoblogCompanyCity.FillAsync(by);
-            await _createJoblogSearchStatusApplied.ClickAsync();
+            await _createJoblogSearchStatusApplied.ClickAsync(); 
             await _createJoblogSubmissionDate.FillAsync(ansøgningsdato);
             await _createJoblogApplicationTypePostedPosition.ClickAsync();
             await _createJoblogAppliedDigital.ClickAsync();
@@ -191,8 +190,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         });
     }
 
-    public Task OpretAndenAktivitetObligatoriskeFelter(string aktivitetsbeskrivelse = "kursus", string aktivitetsnavn = "drageflyver", string postnummer = "8250",
-                                    string by = "Egaa")
+    public Task OpretAndenAktivitetObligatoriskeFelter(string aktivitetsbeskrivelse = "kursus", string aktivitetsnavn = "drageflyver", string postnummer = "8250")
     {
         return Execute(async arguments =>
         {
@@ -200,7 +198,8 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             await _createlogOtherEntryDescription.FillAsync(aktivitetsbeskrivelse);
             await _createlogOtherEntryName.FillAsync(aktivitetsnavn);
             await _createlogOtherEntryPostalCode.FillAsync(postnummer);
-            await _createlogOtherEntryCity.FillAsync(by);
+            await Task.Delay(TimeSpan.FromSeconds(2));
+            await _createlogOtherEntryPostalCode.PressAsync("Enter");
             await _createLogOtherEntrySave.ClickAsync();
         });
     }
@@ -214,8 +213,9 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             await firstElementEditButton.ClickAsync();
             await _updatelogOtherEntryDescription.FillAsync(aktivitetsbeskrivelse);
             await _updatelogOtherEntryName.FillAsync(aktivitetsnavn);
-            await _updatelogOtherEntryPostalCode.FillAsync(postnummer);
-            await _updatelogOtherEntryCity.FillAsync(by);
+            await _createlogOtherEntryPostalCode.FillAsync(postnummer);
+            await _createlogOtherEntryPostalCode.PressAsync("Enter");
+            await _createlogOtherEntryCity.FillAsync(by);
             await _createLogOtherEntrySave.ClickAsync();
         });
     }
@@ -230,6 +230,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         });
     }
 
+    //TODO rejsetidsberegner
     public Task Rejsetidsberegner()
     {
         return Execute(async arguments =>

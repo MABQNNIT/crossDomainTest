@@ -4,10 +4,6 @@ using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.CodeLists;
-using FirebirdSql.Data.Services;
-using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext.PageObjects;
-using Elasticsearch.Net.Specification.WatcherApi;
-using Microsoft.Playwright;
 using System.Threading;
 
 namespace Star.CrossDomainTest.Tests.Jobnet;
@@ -80,16 +76,19 @@ public class JobnetTest : TestBase
             FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
             await findJobForside.AcceptCookies();
             JoblogPage joblog = await findJobForside.Menu.OpenJoblog();
-            //string stilling = "bager " + Guid.NewGuid();
+                //string stilling = "bager " + Guid.NewGuid();
             await joblog.OpretJoblogObligatoriskeFelterOgFiler(/*stilling*/);
-            ////this check doesn't work as long as jobnet is executed from a non-local environment
-            //await JoblogHelper.VerifyCreatedJoblog(executor, stilling);
-            //await joblog.Rejsetidsberegner();
-            //executor.InJobSearch().AsStar().Call(x=> x.Rejseplan.V1.RejsetidMellemGeolokationer())
+                ////this check doesn't work as long as jobnet is executed from a non-local environment
+                //await JoblogHelper.VerifyCreatedJoblog(executor, stilling);
+                //await joblog.Rejsetidsberegner();
+                //executor.InJobSearch().AsStar().Call(x=> x.Rejseplan.V1.RejsetidMellemGeolokationer())
             await joblog.RedigerJoblogObligatoriskeFelter();
-            //KalenderOgMoederPage kalenderOgMoeder = await ditJobnetPage.OpenKalenderOgMoeder();
+            DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
+            KalenderOgMoederPage kalenderOgMoeder = await ditJobnetPage.OpenKalenderOgMoeder();
+            await kalenderOgMoeder.KalenderOversigtSoegteJob();
             await joblog.UpdaterStatusJoblogKort();
             await joblog.SletJobblog();
+
         }
     }
 
@@ -181,6 +180,7 @@ public class JobnetTest : TestBase
             await findJobForside.SoegningFindJob();
         }
     }
+
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]

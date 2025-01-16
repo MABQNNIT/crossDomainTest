@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
 {
     private readonly ILocator _createOccupationJsjs, _updateOccupationJsjs, _deleteOccupationJsjs,
-                               /*_confirmDeleteOkJSJS,*/ _updateEducationWithinSubjectYes, _updateEducationWithinSubjectNo,
+                               _confirmDeleteOkJsjs, _updateEducationWithinSubjectYes, _updateEducationWithinSubjectNo,
                                _updateExperienceWithinSubjectYes, _updateExperienceWithinSubjectNo, _createOccupationField,
                                _createEducationWithinSubjectYes, _createEducationWithinSubjectNo, _createExperienceWithinSubjectYes,
                                _createExperienceWithinSubjectNo, _createExperienceYearOfExperienc, _createLatestYearOfWorkExperience, _createSaveOccupationJsjs,
@@ -21,8 +21,9 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
     {
         //Jeg søger job som
         _createOccupationJsjs = Arguments.Page.GetByTestId("btn-tilfoej-jsjs");
-        _updateOccupationJsjs = Arguments.Page.GetByTestId("btn-rediger-jsjs-0");
-        _deleteOccupationJsjs = Arguments.Page.GetByTestId("btn-slet-jsjs-0");
+        _updateOccupationJsjs = Arguments.Page.Locator("[data-testid^='btn-rediger-jsjs-']");
+        _deleteOccupationJsjs = Arguments.Page.Locator("[data-testid^='btn-slet-jsjs-']");
+        _confirmDeleteOkJsjs = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Ja" });
 
         //rediger-modal
         _updateEducationWithinSubjectYes = Arguments.Page.GetByTestId("input-rediger-jsjs-hasEducation-ja");
@@ -33,8 +34,8 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         _updateSaveOccupationJsjs = Arguments.Page.GetByTestId("btn-gem-jsjs-redigermodal");
         _updateCancelOccupationJsjs = Arguments.Page.GetByTestId("btn-fortryd-jsjs-redigermodal");
         //tilføj-model
-        var createOccupationField = Arguments.Page.Locator("div[data-testid='input-tilfoej-jsjs-stillingsbetegnelse']");
-        _createOccupationField = createOccupationField.Locator("input[type='text']");
+        var createOccupationField = Arguments.Page.GetByTestId("input-tilfoej-jsjs-stillingsbetegnelse");
+        _createOccupationField = createOccupationField.GetByRole(AriaRole.Combobox);
         _createEducationWithinSubjectYes = Arguments.Page.GetByTestId("input-tilfoej-jsjs-hasEducation-ja");
         _createEducationWithinSubjectNo = Arguments.Page.GetByTestId("input-tilfoej-jsjs-hasEducation-nej");
         _createExperienceWithinSubjectYes = Arguments.Page.GetByTestId("input-tilfoej-jsjs-hasWorkExperience-ja");
@@ -94,20 +95,36 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
     {
         return Execute(async arguments =>
         {
-            await _updateOccupationJsjs.ClickAsync();
+            var firstElementUpdateOccupation = _updateOccupationJsjs.First;
+            await firstElementUpdateOccupation.ClickAsync();
             await _updateEducationWithinSubjectNo.ClickAsync();
             await _updateExperienceWithinSubjectNo.ClickAsync();
             await _updateSaveOccupationJsjs.ClickAsync();
         });
     }
 
+    //Dette er midlertidig løsning
     private Task SletJsjs()
     {
         return Execute(async arguments =>
         {
-            await ClickAndWait(() => _deleteOccupationJsjs.ClickAsync());
+            var firstElementdeleteOccupation = _deleteOccupationJsjs.First;
+            await firstElementdeleteOccupation.ClickAsync();
+            await _confirmDeleteOkJsjs.ClickAsync();
         });
     }
+
+    ///Dette er den rigtige funktion når funktionaliteten er rettet til på JSJS
+    //private Task SletJsjs()
+    //{
+    //    var firstDeleteButtonOccupationJsjs = _deleteOccupationJsjs.First;
+
+
+    //    return Execute(async arguments =>
+    //    {
+    //        await ClickAndWait(() => firstDeleteButtonOccupationJsjs.ClickAsync());
+    //    });
+    //}
 
     public Task RedigerAnsaettelsesbetingelser()
     {
@@ -119,6 +136,7 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
             await _selectSiblingLabelFormOfEmploymentTimeLimited.ClickAsync();
             await _selectSiblingLabeTermsOfEmploymentPensionersAndSeniors.ClickAsync();
             await _updateSaveTermsOfEmployment.ClickAsync();
+            Thread.Sleep(3000);
         });
     }
 

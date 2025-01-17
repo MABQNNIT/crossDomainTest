@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Tests.Jobnet;
+﻿using Microsoft.Playwright;
+
+namespace Star.CrossDomainTest.Tests.Jobnet;
 
 public static class JoblogHelper
 {

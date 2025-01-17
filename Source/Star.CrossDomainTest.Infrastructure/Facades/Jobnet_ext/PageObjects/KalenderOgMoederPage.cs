@@ -9,13 +9,16 @@ public class KalenderOgMoederPage : JobnetPageObjectWithMenuBase<KalenderOgMoede
     public KalenderOgMoederPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         _bookNewMeating = Arguments.Page.GetByTestId("btn-");
-        _calenderJoblogStatusApplied = Arguments.Page.GetByTestId("");
+        _calenderJoblogStatusApplied = Arguments.Page.Locator("[data-testid-Interview_']");   
     }
 
     public Task KalenderOversigtSoegteJob()
     {
         return Execute(async arguments =>
         {
+            var firstElementCalenderJoblogStatusApplied = _calenderJoblogStatusApplied.First;
+            await firstElementCalenderJoblogStatusApplied.ClickAsync();
+            
             //tjek at den joblog vi har oprettet (og har status søgt) vises i kalenderen den dag stillingen er søgt.
             //herefter indsæt trin som tager os tilbage til jobloggen
         });

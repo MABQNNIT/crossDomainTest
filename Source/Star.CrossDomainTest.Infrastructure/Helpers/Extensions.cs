@@ -43,6 +43,15 @@ internal static class Extensions
         }
     }
 
+    public static async Task ClickCheckBoxLabelAsync(this IPage page, ILocator checkbox)
+    {
+        var checkboxId = await checkbox.GetAttributeAsync("id");
+
+        // Use the retrieved ID to locate and click the associated label
+        var label = page.Locator($"label[for='{checkboxId}']");
+        await label.ClickAsync();
+    }
+
     public static ITestIdentityCreator WithAccessRoleStar(this ITestIdentityCreator creator)
     {
         foreach (StarApplication starApplication in Enum.GetValues<StarApplication>())

@@ -8,12 +8,12 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
 {
     private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton, _logInButton, _loginSavebutton,
                               _loginRegretButton, _contactJobcenter, _registerAsUnemployed, _supportAndHelp, _cprInputField;
+    private readonly IPage _page;
 
     public LogIndsidePage(UiTestArguments uiTestArguments) : base(uiTestArguments)  
     {
         _findYourNewJobSearchField = Arguments.Page.GetByTestId("input-soegefelt-logindside");
         _searchButton = Arguments.Page.GetByTestId("btn-soegknap-logindside");
-        _acceptRequiredCookiesButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Kun nødvendige cookies" });
         _logInButton = Arguments.Page.GetByTestId("btn-logindknap-logindside");
         _registerAsUnemployed = Arguments.Page.GetByTestId("link-meld-dig-ledig-logindside");
         _contactJobcenter = Arguments.Page.GetByTestId("link-kontakt-jobcenter");
@@ -21,9 +21,10 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         _cprInputField = Arguments.Page.GetByTestId("input-indtast-cpr-felt");
         _loginSavebutton = Arguments.Page.GetByTestId("btn-gem-cpr-login");
         _loginRegretButton = Arguments.Page.GetByTestId("btn-fortryd-cpr-login");
+        _acceptRequiredCookiesButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Accepter alle cookies" });
     }
 
-    public async Task<FindJobForsidePage> LogInAs(TestUser user)
+    public async Task<FindJobPage> LogInAs(TestUser user)
     {
         await _logInButton.ClickAsync();
         ValgAfLogIndPage valgAfLogIndPage = new (Arguments);
@@ -32,35 +33,22 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         await nemLogIndPage.OpenTestLogin();
         await nemLogIndPage.UdfyldloginOplysninger(user);
         await nemLogIndPage.SubmitLogInd();
-
-        return new FindJobForsidePage(Arguments);
+        return new FindJobPage(Arguments);
     }
 
-    public Task<FindJobPage> FindYourNewJob(string searchString = "elektriker")
+    public Task<FindJobUdenLogindPage> OpenFindJobUdenLogind(string stilling = "bager")
     {
         return Execute(async arguments =>
         {
-            await _findYourNewJobSearchField.FillAsync(searchString);
+            await _findYourNewJobSearchField.FillAsync(stilling);
             await _searchButton.ClickAsync();
-            return new FindJobPage(Arguments);
+            return new FindJobUdenLogindPage(Arguments);
         });
     }
 
-    public Task<FindJobForsidePage> OpenFindJobLoggedIn()
+    public async Task AcceptCookies()
     {
-        return Execute(async arguments =>
-        {
-            //await 
-            return new FindJobForsidePage(Arguments);
-        });
-    }
-
-    public Task AcceptCookies()
-    {
-        if (!Arguments.IsHeadLess)
-        {
-        }
-
-        return Task.CompletedTask;
+        await _acceptRequiredCookiesButton.ClickAsync();
     }
 }
+

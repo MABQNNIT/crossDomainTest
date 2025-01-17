@@ -1,4 +1,5 @@
 ﻿using Microsoft.Playwright;
+using NUnit.Framework;
 using Star.JobSearch.CodeLists;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
@@ -6,22 +7,23 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
 {
     private readonly ILocator _createOccupationJsjs, _updateOccupationJsjs, _deleteOccupationJsjs,
-                               /*_confirmDeleteOkJSJS,*/ _updateEducationWithinSubjectYes, _updateEducationWithinSubjectNo,
+                               _confirmDeleteOkJsjs, _updateEducationWithinSubjectYes, _updateEducationWithinSubjectNo,
                                _updateExperienceWithinSubjectYes, _updateExperienceWithinSubjectNo, _createOccupationField,
                                _createEducationWithinSubjectYes, _createEducationWithinSubjectNo, _createExperienceWithinSubjectYes,
                                _createExperienceWithinSubjectNo, _createExperienceYearOfExperienc, _createLatestYearOfWorkExperience, _createSaveOccupationJsjs,
                                _createCancelOccupationJsjs, _updateTermsOfEmploymentOrdinary, _updateWorkingHoursFulltime, _updateWorkingHoursParttime,
-                               _updateStartOfEmploymentFast, _updateStartOfEmploymentAgreement, _updateFormOfEmploymentPermanent,
+                               _updateStartOfEmploymentFast, _updateStartOfEmploymentAgreement, _updateFormOfEmploymentPermanent, _updateLatestYearOfWorkExperience,
                                _updateFormOfEmploymentTimeLimited, _updateTermsOfEmployment, _updateSaveTermsOfEmployment, _updateCancelTermsOfEmployment,
-                               _updateSaveOccupationJsjs, _updateCancelOccupationJsjs, _updateTermsOfEmploymentPensionersAndSeniors,
-                               _updateLatestYearOfWorkExperience;
+                               _updateSaveOccupationJsjs, _updateCancelOccupationJsjs, _updateTermsOfEmploymentPensionersAndSeniors, _selectSiblingLabelPartTime,
+                               _selectSiblingLabelEmploymentAgreement, _selectSiblingLabelFormOfEmploymentTimeLimited, _selectSiblingLabeTermsOfEmploymentPensionersAndSeniors;
 
     public DitJobmatchPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         //Jeg søger job som
         _createOccupationJsjs = Arguments.Page.GetByTestId("btn-tilfoej-jsjs");
-        _updateOccupationJsjs = Arguments.Page.GetByTestId("btn-rediger-jsjs");
-        _deleteOccupationJsjs = Arguments.Page.GetByTestId("btn-slet-jsjs");
+        _updateOccupationJsjs = Arguments.Page.Locator("[data-testid^='btn-rediger-jsjs-']");
+        _deleteOccupationJsjs = Arguments.Page.Locator("[data-testid^='btn-slet-jsjs-']");
+        _confirmDeleteOkJsjs = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Ja" });
 
         //rediger-modal
         _updateEducationWithinSubjectYes = Arguments.Page.GetByTestId("input-rediger-jsjs-hasEducation-ja");
@@ -32,8 +34,8 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         _updateSaveOccupationJsjs = Arguments.Page.GetByTestId("btn-gem-jsjs-redigermodal");
         _updateCancelOccupationJsjs = Arguments.Page.GetByTestId("btn-fortryd-jsjs-redigermodal");
         //tilføj-model
-        var createOccupationField = Arguments.Page.Locator("div[data-testid='input-tilfoej-jsjs-stillingsbetegnelse']");
-        _createOccupationField = createOccupationField.Locator("input[type='text']");
+        var createOccupationField = Arguments.Page.GetByTestId("input-tilfoej-jsjs-stillingsbetegnelse");
+        _createOccupationField = createOccupationField.GetByRole(AriaRole.Combobox);
         _createEducationWithinSubjectYes = Arguments.Page.GetByTestId("input-tilfoej-jsjs-hasEducation-ja");
         _createEducationWithinSubjectNo = Arguments.Page.GetByTestId("input-tilfoej-jsjs-hasEducation-nej");
         _createExperienceWithinSubjectYes = Arguments.Page.GetByTestId("input-tilfoej-jsjs-hasWorkExperience-ja");
@@ -49,17 +51,21 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         //rediger-modal
         _updateWorkingHoursFulltime = Arguments.Page.GetByTestId("input-fuldtid-redigermodal");
         _updateWorkingHoursParttime = Arguments.Page.GetByTestId("input-deltid-redigermodal");
+        _selectSiblingLabelPartTime = _updateWorkingHoursParttime.Locator("xpath=following-sibling::label");
         _updateStartOfEmploymentFast = Arguments.Page.GetByTestId("input-hurtigst-muligt-redigermodal");
         _updateStartOfEmploymentAgreement = Arguments.Page.GetByTestId("input-efter-aftale-redigermodal");
+        _selectSiblingLabelEmploymentAgreement = _updateStartOfEmploymentAgreement.Locator("xpath=following-sibling::label");
         _updateFormOfEmploymentPermanent = Arguments.Page.GetByTestId("input-fastansaettelse-redigermodal");
         _updateFormOfEmploymentTimeLimited = Arguments.Page.GetByTestId("input-tidsbegraenset-redigermodal");
+        _selectSiblingLabelFormOfEmploymentTimeLimited = _updateFormOfEmploymentTimeLimited.Locator("xpath=following-sibling::label");
         _updateTermsOfEmploymentOrdinary = Arguments.Page.GetByTestId("input-almindelige-betingelser-redigermodal");
         _updateTermsOfEmploymentPensionersAndSeniors = Arguments.Page.GetByTestId("input-job-til-efterloennere-seniorer-redigermodal");
+        _selectSiblingLabeTermsOfEmploymentPensionersAndSeniors = _updateTermsOfEmploymentPensionersAndSeniors.Locator("xpath=following-sibling::label");
         _updateSaveTermsOfEmployment = Arguments.Page.GetByTestId("btn-gem-ansaettelsesbetingelser-redigermodal");
         _updateCancelTermsOfEmployment = Arguments.Page.GetByTestId("btn-fortryd-ansaettelsesbetingelser-redigermodal");
     }
 
-    public Task JegSoegerJobSom(string stillingsbetegnelse = "Maskinmester", string datoLaengdeAr = "2", string dato = "2023")
+    public Task TilfoejRedigerSletJegSoegerJobSom(string stillingsbetegnelse = "bager", string datoLaengdeAr = "2", string dato = "2023")
     {
         return Execute(async arguments =>
         {
@@ -71,10 +77,12 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
 
     private Task TilfoejJsjs(string stillingsbetegnelse, string datoLaengdeAr, string dato)
     {
-        return Execute(async arguments =>
+        return Execute(async (arguments) =>
         {
             await _createOccupationJsjs.ClickAsync();
             await _createOccupationField.FillAsync(stillingsbetegnelse);
+            Thread.Sleep(1000);
+            await _createOccupationField.PressAsync("Enter");
             await _createEducationWithinSubjectYes.ClickAsync();
             await _createExperienceWithinSubjectYes.ClickAsync();
             await _createExperienceYearOfExperienc.FillAsync(datoLaengdeAr);
@@ -87,53 +95,48 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
     {
         return Execute(async arguments =>
         {
-            await _updateOccupationJsjs.ClickAsync();
+            var firstElementUpdateOccupation = _updateOccupationJsjs.First;
+            await firstElementUpdateOccupation.ClickAsync();
             await _updateEducationWithinSubjectNo.ClickAsync();
             await _updateExperienceWithinSubjectNo.ClickAsync();
             await _updateSaveOccupationJsjs.ClickAsync();
         });
     }
 
+    //Dette er midlertidig løsning
     private Task SletJsjs()
     {
         return Execute(async arguments =>
         {
-            await ClickAndWait(() => _deleteOccupationJsjs.ClickAsync());
+            var firstElementdeleteOccupation = _deleteOccupationJsjs.First;
+            await firstElementdeleteOccupation.ClickAsync();
+            await _confirmDeleteOkJsjs.ClickAsync();
         });
     }
 
-    public Task Ansaettelsesbetingelser()
-    {
-        return Execute(async arguments =>
-        {
-            await UdfyldAnsaettelsesbetingelser();
-            await RedigerAnsaettelsesbetingelser();
-        });
-    }
+    ///Dette er den rigtige funktion når funktionaliteten er rettet til på JSJS
+    //private Task SletJsjs()
+    //{
+    //    var firstDeleteButtonOccupationJsjs = _deleteOccupationJsjs.First;
 
-    private Task UdfyldAnsaettelsesbetingelser()
-    {
-        return Execute(async arguments =>
-        {
-            await _updateTermsOfEmployment.ClickAsync();
-            await _updateWorkingHoursFulltime.ClickAsync();
-            await _updateStartOfEmploymentFast.ClickAsync();
-            await _updateFormOfEmploymentPermanent.ClickAsync();
-            await _updateTermsOfEmploymentOrdinary.ClickAsync();
-            await _updateSaveTermsOfEmployment.ClickAsync();
-        });
-    }
 
-    private Task RedigerAnsaettelsesbetingelser()
+    //    return Execute(async arguments =>
+    //    {
+    //        await ClickAndWait(() => firstDeleteButtonOccupationJsjs.ClickAsync());
+    //    });
+    //}
+
+    public Task RedigerAnsaettelsesbetingelser()
     {
         return Execute(async arguments =>
         {
             await _updateTermsOfEmployment.ClickAsync();
-            await _updateWorkingHoursParttime.ClickAsync();
-            await _updateStartOfEmploymentAgreement.ClickAsync();
-            await _updateFormOfEmploymentTimeLimited.ClickAsync();
-            await _updateTermsOfEmploymentPensionersAndSeniors.ClickAsync();
+            await _selectSiblingLabelPartTime.ClickAsync();
+            await _selectSiblingLabelEmploymentAgreement.ClickAsync();
+            await _selectSiblingLabelFormOfEmploymentTimeLimited.ClickAsync();
+            await _selectSiblingLabeTermsOfEmploymentPensionersAndSeniors.ClickAsync();
             await _updateSaveTermsOfEmployment.ClickAsync();
+            Thread.Sleep(3000);
         });
     }
 
@@ -141,7 +144,7 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
     {
         foreach (JobConditionTypeCodeList condition in conditions)
         {
-            string id = $"text-ansaettelsbetingelser-{(int)condition}";
+            string id = $"text-ansaettelsesbetingelser-{condition.ToString("G")}";
             ILocator element = Arguments.Page.GetByTestId(id);
             bool isVisible = await element.IsVisibleAsync();
             if (isVisible)
@@ -149,6 +152,6 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
                 return;
             }
         }
-        throw new Exception($"No visible conditions found {conditions}");
+        Assert.Fail($"Ansættelsesbetingelser er ikke tilstede [{string.Join(",", conditions)}]");
     }
 }

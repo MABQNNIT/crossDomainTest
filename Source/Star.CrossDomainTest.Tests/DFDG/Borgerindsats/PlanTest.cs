@@ -46,12 +46,9 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
             Assert.That(minplanversioner1.ReturnValue.MinPlanVersioner.Single().PlanVersionHaendelsestyper.Single(), Is.EqualTo(PlanVersionHaendelsesTypeCodeList.NyPlan));
             Assert.That(minplanversioner1.ReturnValue.MinPlanVersioner.Single().Status.ErValid, Is.True);
 
-            //var contactGroups = await executor.InVisiteringOgStatus().AsStar().Call(x => x.PersonVisitering.V1.GetKontaktgrupper());
-            //var contactGroupId = contactGroups.ReturnValue.Kontaktgrupper.First().KontaktgruppeId;
-            //await executor.InVisiteringOgStatus().AsStar().Call(x => x.PersonVisitering.V1.UpdateKontaktgruppe(contactGroupId));
-            
-            // TODO: Nedenstående linje skal fjernes og ovenstående 3 udkommenterede linjer skal indsættes
-            await executor.InVisiteringOgStatus().AsStar().Call(x => x.PersonVisitering.V1.CreateKontaktgruppe());
+            var contactGroups = await executor.InVisiteringOgStatus().AsStar().Call(x => x.PersonVisitering.V1.GetKontaktgrupper());
+            var contactGroupId = contactGroups.ReturnValue.Kontaktgrupper.First().KontaktgruppeId;
+            await executor.InVisiteringOgStatus().AsStar().Call(x => x.PersonVisitering.V1.UpdateKontaktgruppe(contactGroupId));
 
             var minplanversioner2 = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
             Assert.That(1, Is.EqualTo(minplanversioner2.ReturnValue.MinPlanVersioner.Count));

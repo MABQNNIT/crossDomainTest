@@ -121,10 +121,6 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         _updatelogOtherEntryDescription = Arguments.Page.GetByTestId("input-rediger-anden-aktivitet-description");
         //Om aktiviteten
         _updatelogOtherEntryName = Arguments.Page.GetByTestId("input-rediger-anden-aktivitet-name");
-        //var updatelogOtherEntryPostalCode = Arguments.Page.GetByTestId("input-rediger-anden-aktivitet-postal-code-and-city-postalCode");
-        //_updatelogOtherEntryPostalCode = updatelogOtherEntryPostalCode.GetByRole(AriaRole.Combobox);
-        var updatelogOtherEntryCity = Arguments.Page.GetByTestId("input-rediger-anden-aktivitet-postal-code-and-city-city");
-        _updatelogOtherEntryCity = updatelogOtherEntryCity.GetByRole(AriaRole.Textbox);
 
         //joblog card
         _joblogCardEditButtons = Arguments.Page.Locator("[data-testid^='btn-joblogcard-rediger-']");

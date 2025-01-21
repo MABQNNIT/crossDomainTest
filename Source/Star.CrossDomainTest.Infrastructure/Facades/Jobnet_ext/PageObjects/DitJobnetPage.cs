@@ -5,7 +5,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 public class DitJobnetPage : JobnetPageObjectWithMenuBase<DitJobnetPage>
 {
     private readonly ILocator _yourJobnetTopmenu, _yourCvInformationSidemenu, _yourPlansAndAgreementSidemenu, 
-                              _yourJobmatchSidemenu, _registerAndUnregisterSidemenu, _calenderAndMeetingsSidemenu;
+                              _yourJobmatchSidemenu, _registerAndUnregisterSidemenu, _calenderAndMeetingsSidemenu, 
+                              _yourTasksSidemenu;
     public DitJobnetPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         _yourJobnetTopmenu = Arguments.Page.GetByTestId("link-ditjobnet-topmenu");
@@ -14,6 +15,7 @@ public class DitJobnetPage : JobnetPageObjectWithMenuBase<DitJobnetPage>
         _yourJobmatchSidemenu = Arguments.Page.GetByTestId("link-dit-jobmatch-sidemenu");
         _registerAndUnregisterSidemenu = Arguments.Page.GetByTestId("link-tilmeld-og-afmeld-sidemenu");
         _calenderAndMeetingsSidemenu = Arguments.Page.GetByTestId("link-kalender-og-moeder-sub-sidemenu");
+        _yourTasksSidemenu = Arguments.Page.GetByTestId("link-dine-opgaver-sub-sidemenu");
     }
     public Task<DineCvOplysningerPage> OpenDineCvOplysninger()
     {
@@ -41,6 +43,17 @@ public class DitJobnetPage : JobnetPageObjectWithMenuBase<DitJobnetPage>
             await _yourPlansAndAgreementSidemenu.ClickAsync();
             await _calenderAndMeetingsSidemenu.ClickAsync();
             return new KalenderOgMoederPage(Arguments);
+        });
+    }
+
+    public Task<DineOpgaverPage> OpenDineOpgaver()
+    {
+        return Execute(async arguments =>
+        {
+            await _yourJobnetTopmenu.ClickAsync();
+            await _yourPlansAndAgreementSidemenu.ClickAsync();
+            await _yourTasksSidemenu.ClickAsync();
+            return new DineOpgaverPage(Arguments);
         });
     }
 }

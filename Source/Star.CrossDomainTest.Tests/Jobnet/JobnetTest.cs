@@ -200,4 +200,28 @@ public class JobnetTest : TestBase
             Thread.Sleep(3000);
         }
     }
+
+    [Test, Owner(Team.Jobsoegning)]
+    //[Ignore("Not running")]
+    [JiraIssue("TODO")]
+    public async Task TestJobnetDineOpgaver()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        //.WithJobnet();
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            JobnetTestContext context = await executor.CreateJobnetContext();
+            LogIndsidePage loginpage = await context.GotoLoginSide();
+            FindJobPage findJobForside = await loginpage.LogInAs(TestUsers.Tore); //Testbruger med straksbooking skal oprettes som testdata
+            await loginpage.AcceptCookies();
+            DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
+            DineOpgaverPage dineOpgaverPage = await ditJobnetPage.OpenDineOpgaver();
+            await dineOpgaverPage.TjekOgTilgåStraksbookingFlow();
+            await dineOpgaverPage.Moedebooking.GennemfoerMoedebooking(); //Ret med hjælp fra Kasper Birkelund
+            await dineOpgaverPage.TjekStrakbookingOpgavekortForsvinder();
+
+        }
+    }
 }

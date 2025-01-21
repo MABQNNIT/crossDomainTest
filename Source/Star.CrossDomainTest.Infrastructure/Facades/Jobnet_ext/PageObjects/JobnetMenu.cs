@@ -1,5 +1,4 @@
 ﻿using Microsoft.Playwright;
-
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
 public class JobnetMenu : JobnetPageObjectBase<JobnetMenu>

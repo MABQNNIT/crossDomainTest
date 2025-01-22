@@ -48,16 +48,16 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
         public class CreateAbsenceRequestDtoWrapper
         {
              public Guid? AbsenceIdentifier { get; set; }
-             public AbsenceTypeCodeList AbsenceTypeidentifier { get; set; }
+             public AbsenceTypeCodeList AbsenceTypeId { get; set; }
              public DateTime StartDate { get; set; }
              public DateTime? EndDate { get; set; }
              public string AbsenceComment { get; set; }
              public DateTime NotificationDate { get; set; }
-             public AbsenceCauseTypeCodeList? AbsenceCauseTypeidentifier { get; set; }
+             public AbsenceCauseTypeCodeList? AbsenceCauseTypeId { get; set; }
 
              public CreateAbsenceRequestDto Build()
              {
-                 return new CreateAbsenceRequestDto(NotificationDate, AbsenceIdentifier, AbsenceCauseTypeidentifier, AbsenceComment, AbsenceTypeidentifier, EndDate, StartDate);
+                 return new CreateAbsenceRequestDto(NotificationDate, AbsenceIdentifier, AbsenceCauseTypeId, AbsenceComment, AbsenceTypeId, EndDate, StartDate);
              }
         }
 
@@ -119,17 +119,17 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
         public class UpdateAbsenceRequestDtoWrapper
         {
-             public AbsenceTypeCodeList AbsenceTypeIdentifier { get; set; }
+             public AbsenceTypeCodeList AbsenceTypeId { get; set; }
              public DateTime StartDate { get; set; }
              public DateTime? EndDate { get; set; }
              public string AbsenceComment { get; set; }
              public DateTime NotificationDate { get; set; }
-             public AbsenceCauseTypeCodeList? AbsenceCauseTypeIdentifier { get; set; }
+             public AbsenceCauseTypeCodeList? AbsenceCauseTypeId { get; set; }
              public string CorrectionComment { get; set; }
 
              public UpdateAbsenceRequestDto Build()
              {
-                 return new UpdateAbsenceRequestDto(NotificationDate, CorrectionComment, AbsenceCauseTypeIdentifier, AbsenceComment, AbsenceTypeIdentifier, EndDate, StartDate);
+                 return new UpdateAbsenceRequestDto(NotificationDate, CorrectionComment, AbsenceCauseTypeId, AbsenceComment, AbsenceTypeId, EndDate, StartDate);
              }
         }
 

@@ -42,6 +42,12 @@
             throw new NotImplementedException();
         }
 
+        public CvSearchProfileV1Facade.UpdateCvSearchProfileLatestUsageDateTimeRequestDtoWrapper
+            GetDefaultDataForUpdateCvSearchProfileLatestUsageDateTimeInCvSearchProfileV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade()
         {
             throw new NotImplementedException();

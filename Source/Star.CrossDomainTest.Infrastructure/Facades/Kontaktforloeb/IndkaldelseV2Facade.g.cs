@@ -248,6 +248,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
             return await Execute(x => x.GetSpecificParticipationChoiceAsync(deltagelsesvalgId, civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task<GetSpecificParticipationChoiceHistoryResponseDto> GetSpecificParticipationChoiceHistory(Guid deltagelsesvalgId)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetSpecificParticipationChoiceHistoryAsync(civilRegistrationIdentifier, deltagelsesvalgId, activeOrganisation, requestUserMetadata));
+        }
+
         public async Task SaveParticipationChoice(SaveParticipationChoiceRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;

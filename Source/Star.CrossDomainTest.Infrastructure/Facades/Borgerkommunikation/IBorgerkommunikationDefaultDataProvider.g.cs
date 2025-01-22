@@ -18,6 +18,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         BorgerFlytteV1Facade.CreateFraflytningsbekraeftelseRequestDtoWrapper GetDefaultDataForCreateFraflytningsbekraeftelseInBorgerFlytteV1Facade();
         BorgerFlytteV1Facade.CreateTilflytningsbekraeftelseRequestDtoWrapper GetDefaultDataForCreateTilflytningsbekraeftelseInBorgerFlytteV1Facade();
         CitizenMessageV1Facade.CreateCitizenMessageRequestDtoWrapper GetDefaultDataForCreateCitizenMessageInCitizenMessageV1Facade();
+        CitizenMessageV1Facade.CreateCitizenMessageReplyRequestDtoWrapper GetDefaultDataForCreateCitizenMessageReplyInCitizenMessageV1Facade();
+        CitizenMessageV1Facade.UpdateCitizenMessageMarkRequestDtoWrapper GetDefaultDataForUpdateCitizenMessageMarkInCitizenMessageV1Facade();
+        CitizenMessageV1Facade.UpdateCitizenMessageReplyStatusRequestDtoWrapper GetDefaultDataForUpdateCitizenMessageReplyStatusInCitizenMessageV1Facade();
+        CitizenMessageV1Facade.UpdateCitizenMessageStatusRequestDtoWrapper GetDefaultDataForUpdateCitizenMessageStatusInCitizenMessageV1Facade();
         FagprofessionelKontaktV1Facade.CreateFagprofessionelKontaktRequestDtoWrapper GetDefaultDataForCreateFagprofessionelKontaktInFagprofessionelKontaktV1Facade();
         FagprofessionelKontaktV1Facade.CreateFagprofessionelKontaktForBorgerRequestDtoWrapper GetDefaultDataForCreateFagprofessionelKontaktForBorgerInFagprofessionelKontaktV1Facade();
         FagprofessionelKontaktV1Facade.OpdateringFagprofessionelleKontakterRequestDtoWrapper GetDefaultDataForCreateFagprofessionelleKontakterInFagprofessionelKontaktV1Facade();
@@ -37,5 +41,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         TemporaryAddressV1Facade.CreateTemporaryAddressRequestDtoWrapper GetDefaultDataForCreateTemporaryAddressInTemporaryAddressV1Facade();
         TilkendegivelseV1Facade.CreateTilkendegivelseRequestDtoWrapper GetDefaultDataForCreateTilkendegivelseInTilkendegivelseV1Facade();
         UnemploymentFundV1Facade.CreateUnemploymentFundMembershipRequestDtoWrapper GetDefaultDataForCreateUnemploymentFundMembershipInUnemploymentFundV1Facade();
+        UnemploymentFundV1Facade.UpdateMembershipCancellationDtoWrapper GetDefaultDataForMembershipCancellationInUnemploymentFundV1Facade();
+        UnemploymentFundV1Facade.RecallMembershipRegistrationRequestDtoWrapper GetDefaultDataForRecallMembershipRegistrationInUnemploymentFundV1Facade();
+        UnemploymentFundV1Facade.UpdateMembershipRegistrationRequestDtoWrapper GetDefaultDataForUpdateUnemploymentFundMembershipRegistrationInUnemploymentFundV1Facade();
     }
 }

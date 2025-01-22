@@ -108,6 +108,34 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
              }
         }
 
+        public async Task UpdateCvSearchProfileLatestUsageDateTime(Guid externalIdentifier, UpdateCvSearchProfileLatestUsageDateTimeRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateCvSearchProfileLatestUsageDateTimeAsync(externalIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateCvSearchProfileLatestUsageDateTime(Guid externalIdentifier, Action<UpdateCvSearchProfileLatestUsageDateTimeRequestDtoWrapper>? action = null)
+        {
+            UpdateCvSearchProfileLatestUsageDateTimeRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateCvSearchProfileLatestUsageDateTimeInCvSearchProfileV1Facade();
+            action?.Invoke(input);
+            UpdateCvSearchProfileLatestUsageDateTimeRequestDto body = input.Build();
+
+            await UpdateCvSearchProfileLatestUsageDateTime(externalIdentifier, body);
+        }
+
+        public class UpdateCvSearchProfileLatestUsageDateTimeRequestDtoWrapper
+        {
+             public Guid ContactPersonId { get; set; }
+
+             public UpdateCvSearchProfileLatestUsageDateTimeRequestDto Build()
+             {
+                 return new UpdateCvSearchProfileLatestUsageDateTimeRequestDto(ContactPersonId);
+             }
+        }
+
         protected override CvSearchProfileClient GetServiceClient(HttpClient httpClient) => new CvSearchProfileClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();

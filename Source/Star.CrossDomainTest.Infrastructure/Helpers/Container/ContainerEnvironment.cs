@@ -5,7 +5,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
 {
     //Github and azure devops have slightly different patterns for version naming. Will be equalized over time when github repos move to AzureDevops.
-    internal const string ImageVersionGithub = "latest-stable-2024-4";
+    internal const string ImageVersionGithub = "latest-stable-2024-1";
     private const string ImageVersionAzureDevops = "2025.1-latest-stable";
 
     public DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; internal set; }
@@ -35,10 +35,10 @@ internal class ContainerEnvironment : IContainerEnvironment, IAsyncDisposable
     //public StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public StarLoginUiEnvironment StarLoginUi { get; internal set; } = new(ImageVersionAzureDevops, null, null);
     public DatabaseServer DatabaseServer { get; internal set; }
-    public AuthAccessEngineEnvironment AuthAccessEngine { get; internal set; } = new("2024.4-latest-stable", null, null, null);
-    public MedlemskabstilknytningEnvironment Medlemskabstilknytning { get; internal set; } = new("2024.4-latest-stable", null, null, null);
+    public AuthAccessEngineEnvironment AuthAccessEngine { get; internal set; } = new(ImageVersionAzureDevops, null, null, null);
+    public MedlemskabstilknytningEnvironment Medlemskabstilknytning { get; internal set; } = new(ImageVersionAzureDevops, null, null, null);
     public RedisEnvironment Redis { get; internal set; } = new(ImageVersionAzureDevops, null);
-    public ApiGatewayEnvironment ApiGateway { get; internal set; } = new("2024.4-latest-stable", null);
+    public ApiGatewayEnvironment ApiGateway { get; internal set; } = new(ImageVersionAzureDevops, null);
     public EventBrokerEnvironment EventBroker { get; internal set; } = new(ImageVersionGithub, null);
     public DatabaseContext? ProfileDataDb { get; internal set; }
     public DatabaseContext? BrokerServicesDb { get; internal set; }

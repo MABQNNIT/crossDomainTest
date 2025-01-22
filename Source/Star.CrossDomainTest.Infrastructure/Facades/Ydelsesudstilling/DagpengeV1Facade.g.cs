@@ -49,7 +49,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
         {
              public Guid? DagpengeId { get; set; }
              public string Udbetalingsmaaned { get; set; }
-             public ForsikringsgradTypeCodeList? Forsikringsgrad { get; set; }
+             public InsuranceCategoryTypeCodeList? Forsikringsgrad { get; set; }
              public double? UltimoMaanedssats { get; set; }
              public double? TimerFrivilligtUloennetArbejde { get; set; }
              public double FradragForUdbetaltElevloen { get; set; }

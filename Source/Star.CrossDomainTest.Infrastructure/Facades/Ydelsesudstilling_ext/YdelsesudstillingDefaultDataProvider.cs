@@ -1,9 +1,15 @@
-﻿using Star.Ydelsesudstilling.ClientApi.V1.Dagpenge;
+﻿using Star.Ydelsesudstilling.ClientApi.Shared;
+using Star.Ydelsesudstilling.ClientApi.V1.Dagpenge;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext
 {
     internal class YdelsesudstillingDefaultDataProvider : IYdelsesudstillingDefaultDataProvider
     {
+        public BenefitsAccountV1Facade.UpdateBenefitsAccountRequestDtoWrapper GetDefaultDataForUpdateBenefitsAccountInBenefitsAccountV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public DagpengeV1Facade.CreateDagpengeRequestDtoWrapper GetDefaultDataForCreateDagpengeInDagpengeV1Facade()
         {
             DagpengeV1Facade.CreateDagpengeRequestDtoWrapper wrapper = new();
@@ -11,7 +17,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext
             wrapper.DagpengeId = Guid.NewGuid();
 
             wrapper.Udbetalingsmaaned = "2024-02";
-            wrapper.Forsikringsgrad = Star.Ydelsesudstilling.ClientApi.Shared.ForsikringsgradTypeCodeList.Heltidsforsikret;
+            wrapper.Forsikringsgrad = InsuranceCategoryTypeCodeList.Fuldtidsforsikret;
             wrapper.UdbetalteTimerPrimoSats = 120;
             wrapper.UdbetalteTimerUltimoSats = 130;
             wrapper.UltimoMaanedssats = 14000;

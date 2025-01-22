@@ -217,11 +217,10 @@ public class JobnetTest : TestBase
             FindJobPage findJobForside = await loginpage.LogInAs(TestUsers.Tore); //Testbruger med straksbooking skal oprettes som testdata
             await loginpage.AcceptCookies();
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
-            DineOpgaverPage dineOpgaverPage = await ditJobnetPage.OpenDineOpgaver();
-            await dineOpgaverPage.TjekOgTilgåStraksbookingFlow();
-            await dineOpgaverPage.Moedebooking.GennemfoerMoedebooking(); //Ret med hjælp fra Kasper Birkelund
-            await dineOpgaverPage.TjekStrakbookingOpgavekortForsvinder();
+            DineOpgaverPage dineOpgaverPage = await ditJobnetPage.OpenDineOpgaver();            
+            await dineOpgaverPage.GennemfoerOgTjekOpgavekortStraksbooking();
 
+            
         }
     }
 }

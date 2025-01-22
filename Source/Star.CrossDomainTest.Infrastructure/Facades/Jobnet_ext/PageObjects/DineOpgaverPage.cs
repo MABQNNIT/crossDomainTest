@@ -19,25 +19,52 @@ public class DineOpgaverPage : JobnetPageObjectWithMenuBase<DineOpgaverPage>
         _informationCvButton = Arguments.Page.GetByTestId("");
     }
 
-    public Task TjekOgTilgåStraksbookingFlow()
+    public Task GennemfoerOgTjekOpgavekortStraksbooking()
+    {
+        return Execute(async arguments =>
+        {
+            MoedebookingModal m = await TjekOgTilgåStraksbookingFlow();
+            await m.GennemfoerMoedebooking();
+            await TjekStrakbookingOpgavekortForsvinder();
+        });
+    }
+
+    private Task<MoedebookingModal> TjekOgTilgåStraksbookingFlow()
     {
         return Execute(async arguments =>
         {
             await _immediateBookingCard.IsVisibleAsync();
             await _immediateBookingButton.ClickAsync();
             //TODO: kan først afsluttes når PLAN har afsluttet mødebookingflow
-            
+            return new MoedebookingModal(Arguments);
         });
     }
 
-    public Task TjekStrakbookingOpgavekortForsvinder()
+    private Task TjekStrakbookingOpgavekortForsvinder()
     {
-        
         return Execute(async arguments =>
         {
-           await (_immediateBookingCard.IsHiddenAsync()); //Hvordan verificerer vi at kortet ikke er der?
-           var count = await _immediateBookingButton.CountAsync();
-           Assert.That(count, Is.EqualTo(0));
+            await (_immediateBookingCard.IsHiddenAsync()); //Hvordan verificerer vi at kortet ikke er der?
+            var count = await _immediateBookingButton.CountAsync();
+            Assert.That(count, Is.EqualTo(0));
+        });
+    }
+
+
+
+    public Task TjekOgTilgåUdløbneStillinger()
+    {
+        return Execute(async arguments =>
+        {
+            await _expiredOccupationsButton.ClickAsync();
+        });
+    }
+
+    public Task TjekOgTilgåInformationCV()
+    {
+        return Execute(async arguments =>
+        {
+            await _informationCvButton.ClickAsync();
         });
     }
     public Task AcceptCookies()
@@ -52,4 +79,3 @@ public class DineOpgaverPage : JobnetPageObjectWithMenuBase<DineOpgaverPage>
 
 }
 
-   

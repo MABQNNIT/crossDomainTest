@@ -52,14 +52,14 @@ stages:
     - pwsh: |
         # Owners - slack ids can be found in the profile of a user by clicking the 3 vertical dots and clicking 'Copy member ID'
         # Faellesteknisk: Thomas Vilhelmsen = U070CRTJG3A
-        # General: Thomas Vilhelmsen = U070CRTJG3A, Thomas Søby = U0118A18WPQ, Kasper Birkelund = U03HTBHH519, Morten Christensen = U03JGP25W5N
+        # General: Thomas Vilhelmsen = U070CRTJG3A, Thomas Søby = U0118A18WPQ, Kasper Birkelund = U03HTBHH519
         $owners = @{
           Faellesteknisk = '<@U070CRTJG3A>'
           Jobsoegning = ''
           Kontaktforloeb = ''
           Plan = ''
           Virksomhed = ''
-          General = '<@U070CRTJG3A> <@U0118A18WPQ> <@U03HTBHH519> <@U03JGP25W5N>'
+          General = '<@U070CRTJG3A> <@U0118A18WPQ> <@U03HTBHH519>'
         }
   
         $PAT = $env:PAT
@@ -89,6 +89,11 @@ stages:
         If ($failedTests.Count -gt 5) {
           $fieldsBlock.Add(@{ type = 'plain_text'; text = '...'   }) | Out-Null
           $fieldsBlock.Add(@{ type = 'plain_text'; text = '...' }) | Out-Null
+        }
+
+        If ($failedTests.Count -eq 0) {
+          $fieldsBlock.Add(@{ type = 'plain_text'; text = 'No test result'   }) | Out-Null
+          $fieldsBlock.Add(@{ type = 'plain_text'; text = 'All'   }) | Out-Null
         }
 
         $ownerList = $failedTests | Select-Object -Property owner -ExpandProperty owner | Sort-Object | Get-Unique

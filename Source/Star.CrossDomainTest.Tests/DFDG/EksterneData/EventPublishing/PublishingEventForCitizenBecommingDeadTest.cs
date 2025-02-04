@@ -33,6 +33,8 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .InBorgerkommunikation(x => x?.WithCompanyCoreDataAndProductionUnit("12345678", "1234567890"))
                 .WithExternalOperatorRun("12345678", "10101", andenAktoerInitialStartDato, andenAktoerInitialSlutDato)
                 // VisiteringOgStatus
+                .InVisiteringOgStatus(x => x?.WithEnrollment(ClientCategoryTypeCodeList.Kontanthjaelpsmodtager, DateTime.Now.AddYears(-2)))
+                .InVisiteringOgStatus(x => x?.WithAbsence(AbsenceTypeCodeList.SygdomSygemelding, DateTime.Now.AddDays(-10)))
                 .InVisiteringOgStatus(x => x?.WithActivitySupplement(DateTime.Now.AddYears(-1)))
                 // Kontaktforloeb
                 .InKontaktforloeb(x => x?.WithCustomIndkaldelse(y => y.WithIdentifier(indkaldelseIdentifier)
@@ -51,6 +53,15 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             var henvisningerBefore = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetAndenAktoerHenvisninger());
             Assert.That(1, Is.EqualTo(henvisningerBefore.ReturnValue.Henvisninger.Count));
             Assert.That(andenAktoerInitialSlutDato, Is.EqualTo(henvisningerBefore.ReturnValue.Henvisninger.ElementAt(0).SlutDato));
+
+            var enrollmentsBefore = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Enrollment.V1.GetEnrollments());
+            Assert.That(enrollmentsBefore.ReturnValue.Enrollments.Single().UpdateEnrollmentType, Is.Null);
+
+            var contactGroupBefore = await executor.InVisiteringOgStatus().AsStar().Call(x => x.PersonVisitering.V1.GetKontaktgrupper());
+            Assert.That(contactGroupBefore.ReturnValue.Kontaktgrupper.Single().Sluttidspunkt, Is.Null);
+
+            var absenceBefore = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Absence.V1.GetAbsence());
+            Assert.That(absenceBefore.ReturnValue.Absences.Single().EndDate, Is.Null);
 
             var aktivitetstillaegBefore = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
             Assert.That(aktivitetstillaegBefore.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato, Is.Null);
@@ -75,6 +86,15 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             var henvisningerAfter = await executor.InBorgerkommunikation().AsStar().Call(x => x.AndenAktoerHenvisning.V1.GetAndenAktoerHenvisninger());
             Assert.That(1, Is.EqualTo(henvisningerAfter.ReturnValue.Henvisninger.Count));
             Assert.That(DateTime.Today, Is.EqualTo(henvisningerAfter.ReturnValue.Henvisninger.ElementAt(0).SlutDato));
+
+            var enrollmentsAfter = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Enrollment.V1.GetEnrollments());
+            Assert.That(enrollmentsAfter.ReturnValue.Enrollments.Single().UpdateEnrollmentType.RemovalDate.Date, Is.EqualTo(DateTime.Today));
+
+            var contactGroupAfter = await executor.InVisiteringOgStatus().AsStar().Call(x => x.PersonVisitering.V1.GetKontaktgrupper());
+            Assert.That(contactGroupAfter.ReturnValue.Kontaktgrupper.Single().Sluttidspunkt.Value.Date, Is.EqualTo(DateTime.Today));
+
+            var absenceAfter = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Absence.V1.GetAbsence());
+            Assert.That(absenceAfter.ReturnValue.Absences.Single().EndDate.Value.Date, Is.EqualTo(DateTime.Today));
 
             var aktivitetstillaegAfter = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
             Assert.That(1, Is.EqualTo(aktivitetstillaegAfter.ReturnValue.Aktivitetstillaeg.Count));

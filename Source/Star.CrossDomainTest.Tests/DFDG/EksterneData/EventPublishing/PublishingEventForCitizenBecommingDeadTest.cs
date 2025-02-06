@@ -10,8 +10,8 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
     public class PublishingEventForCitizenBecommingDeadTest : TestBase
     {
         [Test, Owner(Team.Plan)]
-        [JiraIssue("TODO")]
-        // [TestCaseNumber(70095)]
+        [Story("TEK-803")]
+        [JiraIssue("TEK-3735")]
         public async Task PublishBorgerstamdataOpdateretEvent_WithCitizenBecommingDead_ExpectSeveralEffects()
         {
             IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
@@ -34,7 +34,8 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
                 .WithExternalOperatorRun("12345678", "10101", andenAktoerInitialStartDato, andenAktoerInitialSlutDato)
                 // VisiteringOgStatus
                 .InVisiteringOgStatus(x => x?.WithEnrollment(ClientCategoryTypeCodeList.Kontanthjaelpsmodtager, DateTime.Now.AddYears(-2)))
-                .InVisiteringOgStatus(x => x?.WithAbsence(AbsenceTypeCodeList.SygdomSygemelding, DateTime.Now.AddDays(-10)))
+                .InVisiteringOgStatus(x => x?.WithAbsence(AbsenceTypeCodeList.FerieMedFeriepengeFeriedagpengeMV, DateTime.Now.AddDays(-5), DateTime.Now.AddDays(5)))
+                .InVisiteringOgStatus(x => x?.WithAbsence(AbsenceTypeCodeList.FerieMedFeriepengeFeriedagpengeMV, DateTime.Now.AddDays(30), DateTime.Now.AddDays(35)))
                 .InVisiteringOgStatus(x => x?.WithActivitySupplement(DateTime.Now.AddYears(-1)))
                 // Kontaktforloeb
                 .InKontaktforloeb(x => x?.WithCustomIndkaldelse(y => y.WithIdentifier(indkaldelseIdentifier)
@@ -61,7 +62,11 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             Assert.That(contactGroupBefore.ReturnValue.Kontaktgrupper.Single().Sluttidspunkt, Is.Null);
 
             var absenceBefore = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Absence.V1.GetAbsence());
-            Assert.That(absenceBefore.ReturnValue.Absences.Single().EndDate, Is.Null);
+            Assert.That(absenceBefore.ReturnValue.Absences.Count(), Is.EqualTo(2));
+            Assert.That(absenceBefore.ReturnValue.Absences.First().StartDate.Date, Is.EqualTo(DateTime.Today.AddDays(-5)));
+            Assert.That(absenceBefore.ReturnValue.Absences.First().EndDate.Value.Date, Is.EqualTo(DateTime.Today.AddDays(5)));
+            Assert.That(absenceBefore.ReturnValue.Absences.Last().StartDate.Date, Is.EqualTo(DateTime.Today.AddDays(30)));
+            Assert.That(absenceBefore.ReturnValue.Absences.Last().EndDate.Value.Date, Is.EqualTo(DateTime.Today.AddDays(35)));
 
             var aktivitetstillaegBefore = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
             Assert.That(aktivitetstillaegBefore.ReturnValue.Aktivitetstillaeg.ElementAt(0).Slutdato, Is.Null);
@@ -94,7 +99,11 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             Assert.That(contactGroupAfter.ReturnValue.Kontaktgrupper.Single().Sluttidspunkt.Value.Date, Is.EqualTo(DateTime.Today));
 
             var absenceAfter = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Absence.V1.GetAbsence());
-            Assert.That(absenceAfter.ReturnValue.Absences.Single().EndDate.Value.Date, Is.EqualTo(DateTime.Today));
+            Assert.That(absenceAfter.ReturnValue.Absences.Count(), Is.EqualTo(1));
+            Assert.That(absenceAfter.ReturnValue.Absences.First().StartDate.Date, Is.EqualTo(DateTime.Today.AddDays(-5)));
+            Assert.That(absenceAfter.ReturnValue.Absences.First().EndDate.Value.Date, Is.EqualTo(DateTime.Today));
+            //Assert.That(absenceAfter.ReturnValue.Absences.Last().StartDate.Date, Is.EqualTo(DateTime.Today.AddDays(30)));
+            //Assert.That(absenceAfter.ReturnValue.Absences.Last().EndDate.Value.Date, Is.EqualTo(DateTime.Today.AddDays(35)));
 
             var aktivitetstillaegAfter = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Aktivitetstillaeg.V1.GetAktivitetstillaeg());
             Assert.That(1, Is.EqualTo(aktivitetstillaegAfter.ReturnValue.Aktivitetstillaeg.Count));

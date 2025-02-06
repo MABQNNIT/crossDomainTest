@@ -15,10 +15,10 @@
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="2025.1.18" />
-    <PackageReference Include="Star.Foundation.Framework" Version="2025.1.12" />
-    <PackageReference Include="Star.Foundation.Security" Version="2025.1.12" />
-    <PackageReference Include="Star.Foundation.DataAccess" Version="2025.1.12" />
-    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.1.12" />
+    <PackageReference Include="Star.Foundation.Framework" Version="2025.1.31" />
+    <PackageReference Include="Star.Foundation.Security" Version="2025.1.31" />
+    <PackageReference Include="Star.Foundation.DataAccess" Version="2025.1.31" />
+    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.1.31" />
     <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.1.16" />
     <PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2025.1.6" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="8.0.1" />

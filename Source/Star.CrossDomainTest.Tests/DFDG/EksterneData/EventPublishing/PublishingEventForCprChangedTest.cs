@@ -15,8 +15,8 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
     public class PublishingEventForCprChangedTest : TestBase
     {
         [Test, Owner(Team.Plan)]
-        [JiraIssue("TODO")]
-        // [TestCaseNumber(70109)]
+        [Story("TEK-807")]
+        [JiraIssue("TEK-3736")]
         public async Task PublishBorgerstamdataOpdateretEvent_WithCprChange_ExpectAccessToPersonsCvWithNewCpr()
         {
             IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();

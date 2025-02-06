@@ -79,6 +79,7 @@ public class TestExecutor : IAsyncDisposable
     private IBrowserContext? _context;
     private const bool IsHeadLess = false;
     private readonly bool _doDisposeEnvironment;
+    private readonly DateTime _logTimestamp = DateTime.Now;
 
     /// <summary>
     /// Clients should use TestExecutor.Create(...) to create a new instance of TestExecutor.
@@ -319,12 +320,12 @@ public class TestExecutor : IAsyncDisposable
         return retryPolicy;
     }
 
-    private static async Task SaveContainerLogs(IContainerEnvironment containerEnvironment)
+    private async Task SaveContainerLogs(IContainerEnvironment containerEnvironment)
     {
         StringBuilder sb = new();
         foreach (var c in containerEnvironment.Containers.OrderBy(x => x.GetType().Name).ThenBy(x => x.Name))
         {
-            var (stdout, stdError) = await c.GetLogsAsync(timestampsEnabled: true).ConfigureAwait(false);
+            var (stdout, stdError) = await c.GetLogsAsync(since: _logTimestamp,timestampsEnabled: true).ConfigureAwait(false);
             string sha = await DockerUtil.GetImageShaAsync(c.Name);
             sb.AppendLine($"============================{c.Name}============================");
             sb.AppendLine($"Container: {c.Name}, Image: {c.Image.FullName} {sha}");
@@ -337,8 +338,8 @@ public class TestExecutor : IAsyncDisposable
         string path = Path.Combine(System.Environment.CurrentDirectory, $"log_{containerEnvironment.GetEnvironmentCode()}.txt");
         await Console.Out.WriteLineAsync("Saving logs to file: " + path);
         string fullLog = sb.ToString();
-        await Console.Out.WriteLineAsync(fullLog);
-        await File.WriteAllTextAsync(path, fullLog);
+
+        await TestLogOutput.WriteFile(path, fullLog);
     }
 
     /// <summary>

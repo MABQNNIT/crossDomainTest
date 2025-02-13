@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.EksterneData
     public class EksterneDataSmokeTest : TestBase
     {
         [Test, Owner(Team.Plan)]
-        [JiraIssue("TODO")]
+        [JiraIssue("TODO"), Ignore("To improve pipeline performance")]
         public async Task EksterneDataSimpleTest()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

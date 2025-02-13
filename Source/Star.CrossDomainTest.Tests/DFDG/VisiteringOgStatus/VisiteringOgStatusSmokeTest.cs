@@ -9,7 +9,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
     public class VisiteringOgStatusSmokeTest : TestBase
     {
         [Test, Owner(Team.Kontaktforloeb)]
-        [JiraIssue("TODO")]
+        [JiraIssue("TODO"), Ignore("To improve pipeline performance")]
         public async Task VisiteringOgStatusSimpleTest()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

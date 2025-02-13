@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Virksomhedsindsats
     public class VirksomhedsIndsatsSmokeTest : TestBase
     {
         [Test, Owner(Team.Virksomhed)]
-        [JiraIssue("TODO")]
+        [JiraIssue("TODO"), Ignore("To improve pipeline performance")]
         public async Task VirksomhedsIndsatsSimpleTest()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

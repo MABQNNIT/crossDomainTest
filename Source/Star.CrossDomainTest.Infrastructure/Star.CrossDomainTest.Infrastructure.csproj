@@ -39,13 +39,13 @@
 		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2025.1.15" />
 		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.1.15" />
 		<PackageReference Include="Star.EksternKommunikation.Events" Version="2025.1.15" />
-		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.1.12" />
-		<PackageReference Include="Star.Foundation.DynamicText" Version="2025.1.12" />
-		<PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2025.1.12" />
-		<PackageReference Include="Star.Foundation.Framework" Version="2025.1.12" />
-		<PackageReference Include="Star.Foundation.Security" Version="2025.1.12" />
-		<PackageReference Include="Star.Foundation.DataAccess" Version="2025.1.12" />
-		<PackageReference Include="Star.Foundation.WebApiCore" Version="2025.1.12" />
+		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.1.40" />
+		<PackageReference Include="Star.Foundation.DynamicText" Version="2025.1.40" />
+		<PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2025.1.40" />
+		<PackageReference Include="Star.Foundation.Framework" Version="2025.1.40" />
+		<PackageReference Include="Star.Foundation.Security" Version="2025.1.40" />
+		<PackageReference Include="Star.Foundation.DataAccess" Version="2025.1.40" />
+		<PackageReference Include="Star.Foundation.WebApiCore" Version="2025.1.40" />
 		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.1.16" />
 		<PackageReference Include="Star.JobSearch.ClientApi" Version="2025.1.16" />
 		<PackageReference Include="Star.Kontaktforloeb.ClientApi" Version="2025.1.4" />

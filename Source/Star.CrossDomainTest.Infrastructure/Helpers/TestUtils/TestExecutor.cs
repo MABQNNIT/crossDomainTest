@@ -306,7 +306,7 @@ public class TestExecutor : IAsyncDisposable
             services.AddScoped<ICorrelationIdProvider, CorrelationIdProvider>();
             services.AddScoped<IEventMessageLogger, StarStructuredEventMessageLogger>();
             services.AddFeatures(options => { options.AddPipelineExtension(new EventBrokerPublisherPipelineExtension()); }, new[] { GetType().Assembly });
-            services.AddEventPublisher(options => options.Application = StarApplication.Uspecificeret, config);
+            services.AddEventPublisher(options => options.Application = StarApplication.Uspecificeret);
             services.AddScoped<INotificationWriter, NotificationWriterAndReader>();
             services.AddTransient(x => (INotificationReader)x.GetRequiredService<INotificationWriter>());
         }

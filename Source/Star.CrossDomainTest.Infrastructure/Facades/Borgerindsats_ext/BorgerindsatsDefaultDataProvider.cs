@@ -22,12 +22,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
             EksternReferenceDto eksternReferenceDto2 = new EksternReferenceDto("Intern opgave hos CBrain", "2", EksternReferenceTypeCodeList.Jobannonce, ClientSystemTypeCodeList.CBrain);
             ICollection<EksternReferenceDto> eksternReferenceDtos = new List<EksternReferenceDto>() { eksternReferenceDto1, eksternReferenceDto2 };
             KontaktpersonDto kontaktpersonDto = new KontaktpersonDto("Kurt", "dwight@shrute-farms.com", "Dwight", "Kurt", "72217400");
-            AktivitetStamdataDto aktivitetStamdata = new AktivitetStamdataDto(null,
+            AktivitetStamdataDto aktivitetStamdata = new AktivitetStamdataDto(null, null,
                 adresseDto,
                 "Skal lære at møde til tiden",
                 "Kontrol af mødedisciplin",
-                AktivitetsStatusTypeCodeList.Aftalt,
                 AktivitetsStatusAarsagsTypeCodeList.UdeblevetFraStartEllerMoede,
+                AktivitetsStatusTypeCodeList.Aftalt,
                 "STAR",
                 aktivitetsudbyderDto,
                 ansvarligMyndighedDto,
@@ -39,8 +39,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
                 null,
                 DateTime.Now.AddDays(14),
                 DateTime.Now.AddDays(7),
-                30,
-                "Mødte ikke til den aftalte tid");
+                30);
 
             VirksomhedsrettetAktivitetDto virksomhedsrettetAktivitetDto = new VirksomhedsrettetAktivitetDto(
                 AktiveringspuljeTypeCodeList.VoksenlaerlingBeskaeftigelseUfaglaert,
@@ -92,7 +91,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
                 Kontraktvarighed = new KontraktvarighedDto(DateTime.Today, DateTime.Today.AddDays(1), DateTime.Today.AddDays(1), DateTime.Today),
                 Uddannelse = new CreateUddannelseDto(DateTime.Today, UddannelsesVurderingssagsstatusTypeCodeList.SagErPaabegyndt),
                 IntegrationslovsdataIdentifier = null,
-                Kontrakt = new CreateKontraktDto(1, new CreateDanskmaalDto(DanskmaalTypeCodeList.Danskuddannelse1, DateTime.Now, DateTime.Now), null, "Dårligt", "endnu dårligere", AarsagTilOpholdstilladelseTypeCodeList.FamiliesammenfoertUdlaending),
+                Kontrakt = new CreateKontraktDto(AarsagTilOpholdstilladelseTypeCodeList.FamiliesammenfoertUdlaending, 1, new CreateDanskmaalDto(DanskmaalTypeCodeList.Danskuddannelse1, DateTime.Now, DateTime.Now), null, "Dårligt", "endnu dårligere")
             };
             return wrapper;
         }
@@ -159,12 +158,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
             EksternReferenceDto eksternReferenceDto2 = new EksternReferenceDto("Intern opgave hos CBrain", "2", EksternReferenceTypeCodeList.Jobannonce, ClientSystemTypeCodeList.CBrain);
             ICollection<EksternReferenceDto> eksternReferenceDtos = new List<EksternReferenceDto>() { eksternReferenceDto1, eksternReferenceDto2 };
             KontaktpersonDto kontaktpersonDto = new KontaktpersonDto("Kurt", "dwight@shrute-farms.com", "Dwight", "Kurt", "72217400");
-            AktivitetStamdataDto aktivitetStamdata = new AktivitetStamdataDto(Guid.NewGuid(),
+            AktivitetStamdataDto aktivitetStamdata = new AktivitetStamdataDto("Mødte ikke til den aftalte tid", Guid.NewGuid(),
                 adresseDto,
                 "Skal lære at møde til tiden",
                 "Kontrol af mødedisciplin",
-                AktivitetsStatusTypeCodeList.Aftalt,
                 AktivitetsStatusAarsagsTypeCodeList.UdeblevetFraStartEllerMoede,
+                AktivitetsStatusTypeCodeList.Aftalt,
                 "STAR",
                 aktivitetsudbyderDto,
                 ansvarligMyndighedDto,
@@ -176,8 +175,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
                 Guid.NewGuid(),
                 DateTime.Now.AddDays(14),
                 DateTime.Now.AddDays(7),
-                30,
-                "Mødte ikke til den aftalte tid");
+                30
+                );
 
             VirksomhedsrettetAktivitetDto virksomhedsrettetAktivitetDto = new VirksomhedsrettetAktivitetDto(
                 AktiveringspuljeTypeCodeList.VoksenlaerlingBeskaeftigelseUfaglaert,

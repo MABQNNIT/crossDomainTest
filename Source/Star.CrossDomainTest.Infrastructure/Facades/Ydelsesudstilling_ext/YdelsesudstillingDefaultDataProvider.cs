@@ -1,9 +1,15 @@
-﻿using Star.Ydelsesudstilling.ClientApi.V1.Dagpenge;
+﻿using Star.Ydelsesudstilling.ClientApi.Shared;
+using Star.Ydelsesudstilling.ClientApi.V1.Dagpenge;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext
 {
     internal class YdelsesudstillingDefaultDataProvider : IYdelsesudstillingDefaultDataProvider
     {
+        public BenefitsAccountV1Facade.UpdateShorteningReportDtoWrapper GetDefaultDataForUpdateShorteningReportInBenefitsAccountV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public DagpengeV1Facade.CreateDagpengeRequestDtoWrapper GetDefaultDataForCreateDagpengeInDagpengeV1Facade()
         {
             DagpengeV1Facade.CreateDagpengeRequestDtoWrapper wrapper = new();
@@ -11,7 +17,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext
             wrapper.DagpengeId = Guid.NewGuid();
 
             wrapper.Udbetalingsmaaned = "2024-02";
-            wrapper.Forsikringsgrad = Star.Ydelsesudstilling.ClientApi.Shared.ForsikringsgradTypeCodeList.Heltidsforsikret;
+            wrapper.Forsikringsgrad = InsuranceCategoryTypeCodeList.Fuldtidsforsikret;
             wrapper.UdbetalteTimerPrimoSats = 120;
             wrapper.UdbetalteTimerUltimoSats = 130;
             wrapper.UltimoMaanedssats = 14000;
@@ -19,7 +25,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext
             wrapper.Karantaenetimer = 11;
             wrapper.TimerFrivilligtUloennetArbejde = 5;
             wrapper.FradragForUdbetaltElevloen = 3000;
-            TimebelaegningDto timebelaegningDto = new TimebelaegningDto(Star.Ydelsesudstilling.ClientApi.Shared.DagpengebelaegningTypeCodeList.BelaegningIndtaegter, 10);
+            TimebelaegningDto timebelaegningDto = new TimebelaegningDto(DagpengebelaegningTypeCodeList.BelaegningIndtaegter, 10);
             IList<TimebelaegningDto> timebelaegningssamling = new List<TimebelaegningDto>() { timebelaegningDto };
             wrapper.DageMedBelaegning = new List<DagMedBelaegningDto>() { new DagMedBelaegningDto(new DateTime(2024, 2, 12), timebelaegningssamling) };
             wrapper.PrimoMaanedssats = 4000;
@@ -69,6 +75,26 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext
         }
 
         public BenefitsAccountV1Facade.CreateBenefitsAccountRequestDtoWrapper GetDefaultDataForCreateBenefitsAccountInBenefitsAccountV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public BenefitsAccountV1Facade.UpdateBenefitsAccountRequestDtoWrapper GetDefaultDataForUpdateBenefitsAccountInBenefitsAccountV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public BenefitsAccountV1Facade.UpdateBenefitsRateDtoWrapper GetDefaultDataForUpdateBenefitsRateInBenefitsAccountV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public BenefitsAccountV1Facade.UpdateCounterDisplayDtoWrapper GetDefaultDataForUpdateCounterDisplayInBenefitsAccountV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public BenefitsAccountV1Facade.UpdateQualifyingHoursReportDtoWrapper GetDefaultDataForUpdateQualifyingHoursReportInBenefitsAccountV1Facade()
         {
             throw new NotImplementedException();
         }

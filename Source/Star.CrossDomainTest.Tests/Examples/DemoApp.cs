@@ -165,7 +165,7 @@ public class DemoApp : TestBase
                 //the person to all components in the environment and assign him a fictive cpr number. 
                 //That is typically sufficient for a test case...
                 TestPersonBuilder.DataCatalog.GetDagpengeModtager()
-                    .InBorgerkommunikation(x => x.WithMasterData(true, PersonCivilRegistrationStatusTypeCodeList.AendretPersonnummer))
+                    .InBorgerkommunikation(x => x.WithMasterData(PersonCivilRegistrationStatusTypeCodeList.AendretPersonnummer))
                 //...but in case you need more specific setup you can optionally specify
                 //test person further. Let's give him a default CV
                 .WithDefaultCv();

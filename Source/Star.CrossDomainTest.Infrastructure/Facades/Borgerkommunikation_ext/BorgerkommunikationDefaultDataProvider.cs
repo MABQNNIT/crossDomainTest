@@ -17,6 +17,27 @@
             throw new NotImplementedException();
         }
 
+        public CitizenMessageV1Facade.CreateCitizenMessageReplyRequestDtoWrapper GetDefaultDataForCreateCitizenMessageReplyInCitizenMessageV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public CitizenMessageV1Facade.UpdateCitizenMessageMarkRequestDtoWrapper GetDefaultDataForUpdateCitizenMessageMarkInCitizenMessageV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public CitizenMessageV1Facade.UpdateCitizenMessageReplyStatusRequestDtoWrapper
+            GetDefaultDataForUpdateCitizenMessageReplyStatusInCitizenMessageV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public CitizenMessageV1Facade.UpdateCitizenMessageStatusRequestDtoWrapper GetDefaultDataForUpdateCitizenMessageStatusInCitizenMessageV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public FagprofessionelKontaktV1Facade.CreateFagprofessionelKontaktForBorgerRequestDtoWrapper GetDefaultDataForCreateFagprofessionelKontaktForBorgerInFagprofessionelKontaktV1Facade()
         {
             throw new NotImplementedException();
@@ -88,6 +109,22 @@
         }
 
         public UnemploymentFundV1Facade.CreateUnemploymentFundMembershipRequestDtoWrapper GetDefaultDataForCreateUnemploymentFundMembershipInUnemploymentFundV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnemploymentFundV1Facade.UpdateMembershipCancellationDtoWrapper GetDefaultDataForMembershipCancellationInUnemploymentFundV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnemploymentFundV1Facade.RecallMembershipRegistrationRequestDtoWrapper GetDefaultDataForRecallMembershipRegistrationInUnemploymentFundV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnemploymentFundV1Facade.UpdateMembershipRegistrationRequestDtoWrapper
+            GetDefaultDataForUpdateUnemploymentFundMembershipRegistrationInUnemploymentFundV1Facade()
         {
             throw new NotImplementedException();
         }

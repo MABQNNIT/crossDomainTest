@@ -49,6 +49,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
              public int PageNumber { get; set; }
              public int ResultsPerPage { get; set; }
              public string SearchString { get; set; }
+             public Boolean RemoveFillerWords { get; set; }
              public SortTypeCodeList SortValue { get; set; }
              public ICollection<string> IdsToExclude { get; set; }
              public AnkiroSearchCodeList HotJob { get; set; }
@@ -71,7 +72,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
 
              public GetJobAdSearchRequestDto Build()
              {
-                 return new GetJobAdSearchRequestDto(DistanceSearch, AliasIdentifiers, OccupationAreas, ParttimeJob, OccupationGroups, WorkPlaceStatic, WorkHourMax, HotJob, JobAnnouncementType, CountryNames, WorkHourMin, PostalCodes, RegionNames, ResultsPerPage, PageNumber, SearchProfile, SearchString, SearchWithSimilarOccupations, SortValue, Occupations, EmploymentType, IdsToExclude);
+                 return new GetJobAdSearchRequestDto(DistanceSearch, AliasIdentifiers, OccupationAreas, ParttimeJob, OccupationGroups, WorkPlaceStatic, RemoveFillerWords, WorkHourMax, HotJob, JobAnnouncementType, CountryNames, WorkHourMin, PostalCodes, RegionNames, ResultsPerPage, PageNumber, SearchProfile, SearchString, SearchWithSimilarOccupations, SortValue, Occupations, EmploymentType, IdsToExclude);
              }
         }
 

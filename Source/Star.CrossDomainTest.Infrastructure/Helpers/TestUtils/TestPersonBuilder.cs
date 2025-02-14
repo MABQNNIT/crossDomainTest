@@ -239,7 +239,7 @@ public class TestPersonBuilder
         _kontaktforloebTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(unemploymentFund, startDate, endDate));
         _virksomhedsIndsatsTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(unemploymentFund, startDate, endDate));
         _ydelsesudstillingTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(int.Parse(unemploymentFund), startDate, endDate));
-        _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.InUnemploymentFund(int.Parse(unemploymentFund)));
+        _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund (unemploymentFund, startDate, endDate));
         _borgerindsatsTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(unemploymentFund, startDate, endDate));
         _medlemskabstilknytningTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(unemploymentFund, startDate, endDate));
 

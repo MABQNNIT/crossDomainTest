@@ -135,7 +135,7 @@ namespace Star.CrossDomainTest.Infrastructure
                 .WithPersonName(firstName, null, lastName)
                 .WithPersonAddress()
                 .WithContactGroup(contactGroup, DateTime.Today.AddDays(-30), null)
-                .InBorgerkommunikation(x => x.WithMasterData(true, PersonCivilRegistrationStatusTypeCodeList.RegistreretMedBopaelIDanskFolkeregister));
+                .InBorgerkommunikation(x => x.WithMasterData(PersonCivilRegistrationStatusTypeCodeList.RegistreretMedBopaelIDanskFolkeregister));
         }
     }
 }

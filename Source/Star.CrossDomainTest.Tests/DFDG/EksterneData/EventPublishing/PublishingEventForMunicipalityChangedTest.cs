@@ -31,7 +31,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             TestPersonBuilder builder = TestPersonBuilder.Create()
                 .WithJobCenter("10101")
                 .WithMunicipality("101")
-                .InBorgerkommunikation(x => x.WithMasterData(true))
+                .InBorgerkommunikation(x => x.WithMasterData())
                 .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), null)
                 .InBorgerkommunikation(x => x.WithCompanyCoreDataAndProductionUnit("12345678", "1234567890"))
                 .WithExternalOperatorRun("12345678", "10101", andenAktoerInitialStartDato, andenAktoerInitialSlutDato)

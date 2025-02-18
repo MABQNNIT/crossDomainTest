@@ -48,23 +48,24 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
         public class CreateBenefitsAccountRequestDtoWrapper
         {
              public Boolean NewGrading { get; set; }
-             public BenefitsGradingDto BenefitsGrading { get; set; }
-             public ReferentialPeriodDto ReferentialPeriod { get; set; }
-             public BenefitsRateDto BenefitsRate { get; set; }
-             public ConsumptionDto Consumption { get; set; }
-             public BenefitsExpiryDto BenefitsExpiry { get; set; }
-             public EmploymentAccountDto EmploymentAccount { get; set; }
-             public RegradingAccountDto RegradingAccount { get; set; }
-             public SupplementalBenefitsAccountDto SupplementalBenefitsAccount { get; set; }
-             public QualifyingHoursDto QualifyingHours { get; set; }
-             public QualifyingHoursReportDto QualifyingHoursReport { get; set; }
-             public ShorteningReportDto ShorteningReport { get; set; }
-             public GraduateHighRateConsumptionDto GraduateHighRateConsumption { get; set; }
-             public EmploymentBonusConsumptionDto EmploymentBonusConsumption { get; set; }
+             public CreateBenefitsGradingDto BenefitsGrading { get; set; }
+             public CreateReferentialPeriodDto ReferentialPeriod { get; set; }
+             public CreateBenefitsRateDto BenefitsRate { get; set; }
+             public CreateConsumptionDto Consumption { get; set; }
+             public CreateBenefitsExpiryDto BenefitsExpiry { get; set; }
+             public CreateEmploymentAccountDto EmploymentAccount { get; set; }
+             public CreateRegradingAccountDto RegradingAccount { get; set; }
+             public CreateSupplementalBenefitsAccountDto SupplementalBenefitsAccount { get; set; }
+             public CreateQualifyingHoursDto QualifyingHours { get; set; }
+             public CreateQualifyingHoursReportDto QualifyingHoursReport { get; set; }
+             public CreateShorteningReportDto ShorteningReport { get; set; }
+             public CreateGraduateHighRateConsumptionDto GraduateHighRateConsumption { get; set; }
+             public CreateEmploymentBonusConsumptionDto EmploymentBonusConsumption { get; set; }
 
              public CreateBenefitsAccountRequestDto Build()
              {
-                 return new CreateBenefitsAccountRequestDto(QualifyingHoursReport, EmploymentAccount, EmploymentBonusConsumption, ShorteningReport, BenefitsExpiry, BenefitsRate, Consumption, RegradingAccount, BenefitsGrading, QualifyingHours, NewGrading, ReferentialPeriod, SupplementalBenefitsAccount, GraduateHighRateConsumption);
+                 return new CreateBenefitsAccountRequestDto(QualifyingHoursReport, EmploymentAccount, EmploymentBonusConsumption, ShorteningReport, BenefitsExpiry, BenefitsRate, 
+                     Consumption, RegradingAccount, BenefitsGrading, QualifyingHours, NewGrading, ReferentialPeriod, SupplementalBenefitsAccount, GraduateHighRateConsumption);
              }
         }
 

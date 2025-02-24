@@ -7,11 +7,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext
         public DagpengeV1Facade.CreateDagpengeRequestDtoWrapper GetDefaultDataForCreateDagpengeInDagpengeV1Facade()
         {
             DagpengeV1Facade.CreateDagpengeRequestDtoWrapper wrapper = new();
-            
+
             wrapper.DagpengeId = Guid.NewGuid();
 
             wrapper.Udbetalingsmaaned = "2024-02";
-            wrapper.Forsikringsgrad = Star.Ydelsesudstilling.ClientApi.Shared.ForsikringsgradTypeCodeList.Heltidsforsikret;
+            wrapper.Forsikringsgrad = Star.Ydelsesudstilling.ClientApi.Shared.InsuranceCategoryTypeCodeList.Fuldtidsforsikret;
             wrapper.UdbetalteTimerPrimoSats = 120;
             wrapper.UdbetalteTimerUltimoSats = 130;
             wrapper.UltimoMaanedssats = 14000;
@@ -25,7 +25,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext
             wrapper.PrimoMaanedssats = 4000;
 
             return wrapper;
-    }
+        }
 
         public DagpengeV1Facade.CreateUgerMedSupplerendeDagpengeRequestDtoWrapper GetDefaultDataForCreateUgerMedSupplerendeDagpengeInDagpengeV1Facade()
         {

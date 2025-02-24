@@ -25,7 +25,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
             }
 
             //HACK: it is not possible to call domain-builders from the GUI
-            builder.InBorgerkommunikation(x => x.WithMasterData(maxData: true));
+            builder.InBorgerkommunikation(x => x.WithMasterData());
             return builder.Build(environment);
         }
 

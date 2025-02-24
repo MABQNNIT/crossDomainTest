@@ -59,13 +59,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
              public DateTime? MessageVisibleToDate { get; set; }
              public DateTime? MessageLatestReply { get; set; }
              public MessageImportanceTypeCodeList MessageImportantIdentifier { get; set; }
-             public ICollection<MessageDocumentsDto> MessageDocumentCollection { get; set; }
+             public ICollection<MessageDocumentDto> MessageDocumentCollection { get; set; }
              public Boolean ArchiveMessage { get; set; }
              public string CitizenMessageTag { get; set; }
 
              public CreateCitizenMessageRequestDto Build()
              {
-                 return new CreateCitizenMessageRequestDto(CitizenMessageChannelTypeIdentifier, FromUser, ArchiveMessage, MessageVisibleFromDate, MessageVisibleToDate, CitizenMessageTag, CitizenMessageResponseTypeIdentifier, ContextTypeIdentifier, CitizenMessageRecipient, PersonCivilRegistrationIdentifierCollection, MessageLatestReply, Text, Title, MessageDocumentCollection, MessageImportantIdentifier, ShowInMessagebox);
+                 return new CreateCitizenMessageRequestDto(CitizenMessageChannelTypeIdentifier, FromUser, ArchiveMessage, MessageVisibleFromDate, MessageVisibleToDate, CitizenMessageTag, 
+                     CitizenMessageResponseTypeIdentifier, ContextTypeIdentifier, CitizenMessageRecipient, PersonCivilRegistrationIdentifierCollection, MessageLatestReply, Text, Title, 
+                     MessageDocumentCollection, MessageImportantIdentifier, ShowInMessagebox);
              }
         }
 

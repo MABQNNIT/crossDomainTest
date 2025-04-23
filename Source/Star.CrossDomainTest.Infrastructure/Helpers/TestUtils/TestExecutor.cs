@@ -37,7 +37,6 @@ using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Configuration;
 using Star.Foundation.Framework.Extensions;
 using System.Net.Http;
-using Star.Foundation.Framework.Configuration;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
@@ -69,7 +68,6 @@ public class TestExecutor : IAsyncDisposable
     public IServiceProvider ServiceProvider { get; }
 
     private IPlaywright? _playwright;
-    private IConfiguration _configuration;
     private IBrowser? _browser;
     private IBrowserContext? _context;
     private const bool IsHeadLess = true;
@@ -82,7 +80,6 @@ public class TestExecutor : IAsyncDisposable
         Environment = environment;
         TestPerson = testPerson;
         ServiceProvider = BuildServiceProvider();
-        _configuration = ServiceProvider.GetRequiredService<IConfiguration>();
     }
 
     /// <summary>
@@ -204,8 +201,15 @@ public class TestExecutor : IAsyncDisposable
         AddFeatureManagementDependencies(services);
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
         services.AddSingleton<EventWaiter>();
-        //services.AddSingleton<IEventMonitor, EventMonitor.EventMonitor>();
-        services.AddSingleton<IEventMonitor, NullEventMonitor>();
+
+        if (ConfigurationHelper.GetStarConfigurationRoot().GetValue<bool?>("UseNullEventMonitor") == true)
+        {
+            services.AddSingleton<IEventMonitor, NullEventMonitor>();
+        }
+        else
+        {
+            services.AddSingleton<IEventMonitor, EventMonitor.EventMonitor>();
+        }
         services.AddTransient<BorgerindsatsBatchJobFacade>();
         services.AddTransient<BorgerkommunikationBatchJobFacade>();
         services.AddTransient<EksterneDataBatchJobFacade>();

@@ -48,14 +48,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
         public class CreateKontaktgruppeRequestDtoWrapper
         {
              public Guid? ContactGroupIdentifier { get; set; }
-             public ContactGroupTypeCodeList ContactGroupTypeIdentifier { get; set; }
+             public ContactGroupTypeCodeList ContactGroupTypeId { get; set; }
              public DateTime? ContactGroupEventTime { get; set; }
              public DateTime ContactGroupStartTime { get; set; }
              public DateTime? ContactGroupEndTime { get; set; }
 
              public CreateKontaktgruppeRequestDto Build()
              {
-                 return new CreateKontaktgruppeRequestDto(ContactGroupEventTime, ContactGroupIdentifier, ContactGroupTypeIdentifier, ContactGroupEndTime, ContactGroupStartTime);
+                 return new CreateKontaktgruppeRequestDto(ContactGroupEventTime, ContactGroupIdentifier, ContactGroupTypeId, ContactGroupEndTime, ContactGroupStartTime);
              }
         }
 

@@ -5,21 +5,26 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 public class StatusPage : LssPageObjectBase<StatusPage>
 {
     private readonly ILocator _visCvLink;
+    private readonly ILocator _enrollLink;
     private readonly ILocator _jobcenterTilknytningLink;
 
     public StatusPage(UiTestArguments arguments) : base(arguments)
     {
         _visCvLink = Arguments.Page.GetByText("Vis CV");
+        _enrollLink = Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Tilmeld", Exact = true });
         _jobcenterTilknytningLink = Arguments.Page.GetByText("Redigér jobcentertilknytning");
     }
 
-    public Task<CvPage> VisCv()
+    public async Task<CvPage> VisCv()
     {
-        return Execute(async arguments =>
-        {
-            await _visCvLink.ClickAsync();
-            return new CvPage(arguments);
-        });
+        await _visCvLink.ClickAsync();
+        return new CvPage(Arguments);
+    }
+
+    public async Task<EnrollPage> GoToEnroll()
+    {
+        await _enrollLink.ClickAsync();
+        return new EnrollPage(Arguments);
     }
 
     public Task<JobcenterTilknytningPage> RedigerJobcentertilknytning()

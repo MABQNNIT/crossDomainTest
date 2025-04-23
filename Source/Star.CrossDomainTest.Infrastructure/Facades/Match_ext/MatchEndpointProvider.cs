@@ -2,15 +2,8 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Match_ext
 {
-    public class MatchEndpointProvider : IMatchEndpointProvider
+    public class MatchEndpointProvider : EndpointProviderBase, IMatchEndpointProvider
     {
-        private readonly IContainerEnvironment _environment;
-
-        public MatchEndpointProvider(IContainerEnvironment environment)
-        {
-            _environment = environment;
-        }
-
-        public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/match/";
+        protected override string ApplicationName => "match";
     }
 }

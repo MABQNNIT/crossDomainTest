@@ -24,6 +24,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             JobOrder = new JobOrderFacades(testPerson, securityContext, serviceProvider);
             PersonStatus = new PersonStatusFacades(testPerson, securityContext, serviceProvider);
             ProductionUnit = new ProductionUnitFacades(testPerson, securityContext, serviceProvider);
+            ViewedCv = new ViewedCvFacades(testPerson, securityContext, serviceProvider);
             Virksomhedskonto = new VirksomhedskontoFacades(testPerson, securityContext, serviceProvider);
         }
 
@@ -41,6 +42,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         public JobOrderFacades JobOrder { get; }
         public PersonStatusFacades PersonStatus { get; }
         public ProductionUnitFacades ProductionUnit { get; }
+        public ViewedCvFacades ViewedCv { get; }
         public VirksomhedskontoFacades Virksomhedskonto { get; }
     }
 }

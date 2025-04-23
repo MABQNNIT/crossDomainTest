@@ -57,8 +57,17 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
 
              public CreateSubJobcenterRequestDto Build()
              {
-                 return new CreateSubJobcenterRequestDto(AdresseStruktur, Faxnummer, Hjemmeside, JobcenterAabningstider, JobcenterIntroduktionstekst, JobcenterNavn, JobcenterTelefontiderSamling, Telefonnummer);
+                 return new CreateSubJobcenterRequestDto(AdresseStruktur, Faxnummer, Hjemmeside, JobcenterIntroduktionstekst, JobcenterNavn, JobcenterTelefontiderSamling, JobcenterAabningstider, Telefonnummer);
              }
+        }
+
+        public async Task DeleteSubJobcenter(int jobcenterKode)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.DeleteSubJobcenterAsync(jobcenterKode, activeOrganisation, requestUserMetadata, requestId));
         }
 
         public async Task<GetJobcenterCodeListResponseDto> GetJobcenterCodeList()
@@ -116,7 +125,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
 
              public UpdateJobcenterOplysningerRequestDto Build()
              {
-                 return new UpdateJobcenterOplysningerRequestDto(AdresseStruktur, Faxnummer, Hjemmeside, JobcenterAabningstider, JobcenterIntroduktionstekst, JobcenterNavn, JobcenterTelefontiderSamling, Telefonnummer);
+                 return new UpdateJobcenterOplysningerRequestDto(AdresseStruktur, Faxnummer, Hjemmeside, JobcenterIntroduktionstekst, JobcenterNavn, JobcenterTelefontiderSamling, JobcenterAabningstider, Telefonnummer);
              }
         }
 

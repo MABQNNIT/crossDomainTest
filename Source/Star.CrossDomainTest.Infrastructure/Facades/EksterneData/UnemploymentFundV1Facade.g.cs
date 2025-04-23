@@ -26,12 +26,127 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
             _endpointProvider = serviceProvider.GetRequiredService<IEksterneDataEndpointProvider>();
         }
 
+        public async Task CreateUnemploymentFundBranch(CreateUnemploymentFundBranchDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.CreateUnemploymentFundBranchAsync(activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task CreateUnemploymentFundBranch(Action<CreateUnemploymentFundBranchDtoWrapper>? action = null)
+        {
+            CreateUnemploymentFundBranchDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateUnemploymentFundBranchInUnemploymentFundV1Facade();
+            action?.Invoke(input);
+            CreateUnemploymentFundBranchDto body = input.Build();
+
+            await CreateUnemploymentFundBranch(body);
+        }
+
+        public class CreateUnemploymentFundBranchDtoWrapper
+        {
+             public UnemploymentFundTypeCodeList UnemploymentFundType { get; set; }
+             public int UnemploymentFundBranchCode { get; set; }
+             public string UnemploymentFundBranchName { get; set; }
+             public DateTime UnemploymentFundBranchEstablishmentDate { get; set; }
+
+             public CreateUnemploymentFundBranchDto Build()
+             {
+                 return new CreateUnemploymentFundBranchDto(UnemploymentFundBranchCode, UnemploymentFundBranchName, UnemploymentFundType, UnemploymentFundBranchEstablishmentDate);
+             }
+        }
+
+        public async Task<GetUnemploymentFundBranchDto> GetUnemploymentFundBranch(int unemploymentFundBranchCode)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetUnemploymentFundBranchAsync(unemploymentFundBranchCode, activeOrganisation, requestUserMetadata));
+        }
+
         public async Task<GetUnemploymentFundBranchRelationsResponseDto> GetUnemploymentFundBranchRelation()
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetUnemploymentFundBranchRelationAsync(activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetUnemploymentFundInformationDto> GetUnemploymentFundInformation(int unemploymentFundCode)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetUnemploymentFundInformationAsync(unemploymentFundCode, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetUnemploymentFundListDto> GetUnemploymentFundList()
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetUnemploymentFundListAsync(activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task UpdateUnemploymentFundBranch(UpdateUnemploymentFundBranchDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateUnemploymentFundBranchAsync(activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateUnemploymentFundBranch(Action<UpdateUnemploymentFundBranchDtoWrapper>? action = null)
+        {
+            UpdateUnemploymentFundBranchDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateUnemploymentFundBranchInUnemploymentFundV1Facade();
+            action?.Invoke(input);
+            UpdateUnemploymentFundBranchDto body = input.Build();
+
+            await UpdateUnemploymentFundBranch(body);
+        }
+
+        public class UpdateUnemploymentFundBranchDtoWrapper
+        {
+             public UnemploymentFundTypeCodeList UnemploymentFundType { get; set; }
+             public int UnemploymentFundBranchCode { get; set; }
+             public string UnemploymentFundBranchName { get; set; }
+             public DateTime? UnemploymentFundBranchDisestablishmentDate { get; set; }
+             public string Comment { get; set; }
+
+             public UpdateUnemploymentFundBranchDto Build()
+             {
+                 return new UpdateUnemploymentFundBranchDto(UnemploymentFundBranchCode, UnemploymentFundBranchName, UnemploymentFundType, Comment, UnemploymentFundBranchDisestablishmentDate);
+             }
+        }
+
+        public async Task UpdateUnemploymentFundInformation(int unemploymentFundCode, UpdateUnemploymentFundInformationDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateUnemploymentFundInformationAsync(unemploymentFundCode, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateUnemploymentFundInformation(int unemploymentFundCode, Action<UpdateUnemploymentFundInformationDtoWrapper>? action = null)
+        {
+            UpdateUnemploymentFundInformationDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateUnemploymentFundInformationInUnemploymentFundV1Facade();
+            action?.Invoke(input);
+            UpdateUnemploymentFundInformationDto body = input.Build();
+
+            await UpdateUnemploymentFundInformation(unemploymentFundCode, body);
+        }
+
+        public class UpdateUnemploymentFundInformationDtoWrapper
+        {
+             public UnemploymentFundInformationDto UnemploymentFundInformation { get; set; }
+
+             public UpdateUnemploymentFundInformationDto Build()
+             {
+                 return new UpdateUnemploymentFundInformationDto(UnemploymentFundInformation);
+             }
         }
 
         protected override UnemploymentFundClient GetServiceClient(HttpClient httpClient) => new UnemploymentFundClient(httpClient);

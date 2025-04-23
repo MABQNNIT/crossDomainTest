@@ -1,6 +1,5 @@
 ﻿using NUnit.Framework.Internal;
 using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers;
 using System.Reflection;
 
 namespace Star.CrossDomainTest.Tests
@@ -8,17 +7,6 @@ namespace Star.CrossDomainTest.Tests
     [TestFixture]
     public abstract class TestBase
     {
-        [SetUp]
-        public async Task FilterSetup()
-        {
-            await CleanupDockerNetworks();
-        }
-
-        protected virtual async Task CleanupDockerNetworks()
-        {
-            await DockerUtil.ClearUnusedNetworks();
-        }
-
         [TearDown]
         public async Task TearDown()
         {

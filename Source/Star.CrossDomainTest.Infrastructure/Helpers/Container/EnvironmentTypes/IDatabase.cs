@@ -2,5 +2,5 @@
 
 public interface IDatabase
 {
-    DatabaseContext? Database { get; }
+    DatabaseContext Database { get; }
 }

@@ -4,8 +4,7 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public interface IKompositEndpointProvider
+    public interface IKompositEndpointProvider : IEndpointProvider
     {
-        string GetEndpoint();
     }
 }

@@ -22,8 +22,6 @@ public class TaxonomyTestContext : TestContextBase<TaxonomyImpersonatedTestConte
 
     protected override string GetConnectionString()
     {
-        return Environment.Taxonomy!.Database!.GetConnectionString(true);
+        return Environment.Taxonomy!.Database!.GetConnectionString();
     }
-
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Enumerable.Empty<EventReceiverContainer?>();
 }

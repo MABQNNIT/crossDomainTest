@@ -12,7 +12,7 @@ internal static class HttpClientFactory
 {
     public static CustomHttpClient Create(string baseUrl, IClientCertificate clientCertificate)
     {
-        var cert = new X509Certificate2(clientCertificate.RawData, clientCertificate.PasswordClearText);
+        var cert = clientCertificate.GetCertificate2();
 
         ValidateCertificateIsValid(cert);
 

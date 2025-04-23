@@ -5,12 +5,12 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
 public interface IContainerEnvironment
 {
     IList<DockerMockedServer<WebHookMockServerEndpoint>> Webhooks { get; }
-    DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; }
-    DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; }
-    DockerMockedServer<JobnetMockServerEndpoint>? JobnetData { get; }
-    DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; }
-    DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; }
-    DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; }
+    DockerMockedServer<DawaMockServerEndpoint>? Dawa { get; set; }
+    DockerMockedServer<DfdgMockServerEndpoint>? Dfdg { get; set; }
+    DockerMockedServer<JobnetMockServerEndpoint>? JobnetData { get; set; }
+    DockerMockedServer<LegacyMockServerEndpoint>? Legacy { get; set; }
+    DockerMockedServer<AnkiroManagementMockServerEndpoint>? AnkiroManagement { get; set; }
+    DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; set; }
     JobSearchEnvironment JobSearch { get; }
     TaxonomyEnvironment Taxonomy { get; }
     TaxonomyAdminEnvironment TaxonomyAdmin { get; }
@@ -27,20 +27,12 @@ public interface IContainerEnvironment
     LssEnvironment Lss { get; }
     JobnetEnvironment? JobnetApp { get; }
     ApiGatewayEnvironment ApiGateway { get; }
-    EventBrokerEnvironment EventBroker { get; }
-    DatabaseContext? ProfileDataDb { get; }
-    DatabaseContext? BrokerServicesDb { get; }
     AuthAccessEngineEnvironment AuthAccessEngine { get; }
     MedlemskabstilknytningEnvironment Medlemskabstilknytning { get; }
     IdentityServerEnvironment IdentityServer { get; }
     //StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; }
     StarLoginUiEnvironment StarLoginUi { get; }
-    DatabaseServer DatabaseServer { get; }
+    IActiveEnvironments ActiveEnvironments { get; set; }
+    //DatabaseServer DatabaseServer { get; }
     IEnumerable<IBusinessDomainEnvironment> GetBusinessDomains();
-    IReadOnlyCollection<IContainer>? Containers { get; }
-    /// <summary>
-    /// Gets the unique container name prefix which identifies all containers that are a part of this environment.
-    /// In this way we can have several environments running at the same time.
-    /// </summary>
-    string GetEnvironmentCode();
 }

@@ -21,17 +21,19 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="2025.1.52" />
-    <PackageReference Include="Star.EksternKommunikation.Events" Version="2025.2.1" />
-    <PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2025.2.1" />
-    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.2.3" />
-    <PackageReference Include="Star.Foundation.WebApiCore.TestSuite" Version="2025.2.2" />
-    <PackageReference Include="Star.Borgerkommunikation.Events" Version="2025.2.1" />
+    <PackageReference Include="Star.EksternKommunikation.Events" Version="2025.2.66" />
+    <PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2025.2.17" />
+    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.2.15" />
+    <PackageReference Include="Star.Foundation.WebApiCore.TestSuite" Version="2025.2.48" />
+    <PackageReference Include="Star.Borgerkommunikation.Events" Version="2025.2.69" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Mappings\Dfdg\Simple1\BatchLogService_2_ReportBatchJobStatus.xml">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>

@@ -10,14 +10,14 @@ internal static class Extensions
 {
     private const string BaseResourcePath = "Star.CrossDomainTest.Infrastructure.Resources.";
 
-    internal static byte[] GetJobnetUiSecrets() => GetResource("jobnet-ui-secrets.json");
+    //internal static byte[] GetJobnetUiSecrets() => GetResource("jobnet-ui-secrets.json");
     internal static byte[] GetLocalCertificate() => GetResource("wildcard.star.localhost_20260916.pfx");
     internal static byte[] GetAKasseCertificate() => GetResource("MOD-TvaergaaendeTest-AKasse.pfx");
     internal static byte[] GetJobCenterCertificate() => GetResource("MOD-TvaergaaendeTest-Jobcenter.pfx");
-    internal static byte[] GetStarCertificate() => GetResource("MOD-TvaergaaendeTest-STAR.pfx");
-    internal static byte[] GetLssClientCertificate() => GetResource("Landsupport - Tx og PP.pfx");
-    internal static byte[] GetRedisConfiguration() => GetResource("redis.conf");
-    internal static byte[] GetRedisStartupbash() => GetResource("start_redis.sh");
+    //internal static byte[] GetStarCertificate() => GetResource("MOD-TvaergaaendeTest-STAR.pfx");
+    //internal static byte[] GetLssClientCertificate() => GetResource("Landsupport - Tx og PP.pfx");
+    //internal static byte[] GetRedisConfiguration() => GetResource("redis.conf");
+    //internal static byte[] GetRedisStartupbash() => GetResource("start_redis.sh");
 
     private static byte[] GetResource(string name)
     {

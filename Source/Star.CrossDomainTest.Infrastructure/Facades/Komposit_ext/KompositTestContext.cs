@@ -21,8 +21,6 @@ public class KompositTestContext : TestContextBase<KompositImpersonatedTestConte
 
     protected override string GetConnectionString()
     {
-        return Environment.Match!.Database!.GetConnectionString(true);
+        return Environment.Match!.Database!.GetConnectionString();
     }
-
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Environment.Match.GetEventReceiverContainers();
 }

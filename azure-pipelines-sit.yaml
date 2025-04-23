@@ -1,0 +1,122 @@
+pool: Cross-Domain-Test
+
+variables:
+  - group: lib-service-connections
+trigger:
+  branches:
+    include:
+      - "2025-1/tek-3553-poc1"
+
+# resources:
+#   repositories:
+#     - repository: ydelsesudstilling
+#       type: git
+#       ref: 2025-1/master
+#       name: ydelsesudstilling
+#       trigger:
+#         branches:
+#           include:
+#             - 2025-1/tek-3553-poc1
+#         # tags:
+#         #   include:
+#         #     - 2025.1.*
+
+stages:
+  - stage: CheckEnvironment
+    jobs:
+      - job: PrintGlobalInformation
+        steps:
+          - bash: |
+              printenv | sort | grep -e "BUILD_" -e "RESOURCES_"
+            name: PrintEnvironmentVariables
+            displayName: Print Environment Variables
+
+          - bash: |
+              skaffold version
+            name: PrintSkaffoldVersion
+            displayName: Print Skaffold Version
+
+          - bash: |
+              helm version
+              helm list --all-namespaces
+            name: PrintHelmVersion
+            displayName: Print Helm Version
+
+          - bash: |
+              kubectl get nodes
+              kubectl get namespaces
+              kubectl get all --all-namespaces
+              kubectl get secrets --all-namespaces
+
+            name: PrintKubectlAll
+            displayName: Print Kubectl All
+
+  - stage: InitializeEnvironment
+    jobs:
+      - job: InitializeNamespace
+        steps:
+          - bash: |
+              # Create random prefix for the namespace
+              RANDOM_PREFIX=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 8 | head -n 1 | tr '[:upper:]' '[:lower:]')
+
+              # Set namespace name
+              Namespace="cdx-${RANDOM_PREFIX}"
+
+              # Create namespace
+              kubectl create namespace $Namespace
+
+              # Set namespace as output variable
+              echo "##vso[task.setvariable variable=Namespace;isOutput=true]$Namespace"
+            name: CreateTestNamespace
+            displayName: Create Test Namespace
+
+          - bash: |
+              kubectl get secret regcred -n argocd -o yaml | \
+                sed "s/namespace: argocd/namespace: $(CreateTestNamespace.Namespace)/" | \
+                kubectl apply -n $(CreateTestNamespace.Namespace) -f -
+            name: CopyDockerRegistrySecretToNamespace
+            displayName: Copy Docker Registry Secret To Namespace
+
+  # - stage: Deploy
+  #   dependsOn:
+  #     - InitializeEnvironment
+  #   jobs:
+  #     - job: Deploy
+  #       steps:
+  #         - checkout: self
+  #           persistCredentials: true
+  #           clean: true
+  #           fetchDepth: 0
+
+  # Clean up environment after test run
+  - stage: CleanUpEnvironment
+    dependsOn:
+      - InitializeEnvironment
+    condition: always()
+    variables:
+      Namespace: $[ stageDependencies.InitializeEnvironment.InitializeNamespace.outputs['CreateTestNamespace.Namespace'] ]
+    jobs:
+      - job: CleanUpEnvironment
+        steps:
+          - bash: |
+              kubectl get all -n $(Namespace)
+              kubectl get secrets -n $(Namespace)
+
+              kubectl delete namespace $(Namespace)
+
+  # - stage: Deploy
+  #   jobs:
+  #     - job: Deploy
+  #       steps:
+  #         - checkout: self
+  #           persistCredentials: true
+  #           clean: true
+  #           fetchDepth: 0
+  #         - bash: |
+  #             pwd
+  #             ls -la
+
+  #         - task: PublishTestResults@2
+  #           inputs:
+  #             testRunner: VSTest
+  #             testResultsFiles: $(Build.StagingDirectory)/TestResults/**/*.trx

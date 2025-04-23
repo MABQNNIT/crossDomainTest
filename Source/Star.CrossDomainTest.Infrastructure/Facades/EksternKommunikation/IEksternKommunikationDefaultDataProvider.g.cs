@@ -23,5 +23,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
         BeskedtypeV2Facade.CreateDistributionstrategyRequestDtoWrapper GetDefaultDataForCreateDistributionstrategyInBeskedtypeV2Facade();
         BeskedtypeV2Facade.DeleteDistributionstrategyRequestDtoWrapper GetDefaultDataForDeleteDistributionstrategyInBeskedtypeV2Facade();
         BeskedtypeV2Facade.UpdateMessagetypeRequestDtoWrapper GetDefaultDataForUpdateMessagetypeInBeskedtypeV2Facade();
+        ContactInformationVerificationV1Facade.CreateVerificationCodeRequestDtoWrapper GetDefaultDataForCreateVerificationCodeInContactInformationVerificationV1Facade();
     }
 }

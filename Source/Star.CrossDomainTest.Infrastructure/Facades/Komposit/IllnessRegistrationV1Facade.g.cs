@@ -57,36 +57,36 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit
              }
         }
 
-        public async Task<ReportIllnessRecoveryAndBookResponseDto> ReportIllnessRecoveryAndBook(Guid fravaerIdentifier, CreateRecoveryAndBookRequestDto body)
+        public async Task<ReportIllnessRecoveryAndBookResponseDto> ReportIllnessRecoveryAndBook(CreateRecoveryAndBookRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            return await Execute(x => x.ReportIllnessRecoveryAndBookAsync(civilRegistrationIdentifier, fravaerIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.ReportIllnessRecoveryAndBookAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task<ReportIllnessRecoveryAndBookResponseDto> ReportIllnessRecoveryAndBook(Guid fravaerIdentifier, Action<CreateRecoveryAndBookRequestDtoWrapper>? action = null)
+        public async Task<ReportIllnessRecoveryAndBookResponseDto> ReportIllnessRecoveryAndBook(Action<CreateRecoveryAndBookRequestDtoWrapper>? action = null)
         {
             CreateRecoveryAndBookRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForReportIllnessRecoveryAndBookInIllnessRegistrationV1Facade();
             action?.Invoke(input);
             CreateRecoveryAndBookRequestDto body = input.Build();
 
-            return await ReportIllnessRecoveryAndBook(fravaerIdentifier, body);
+            return await ReportIllnessRecoveryAndBook(body);
         }
 
         public class CreateRecoveryAndBookRequestDtoWrapper
         {
              public Guid IllnessIdentifier { get; set; }
-             public InterviewContactTypeIdentifierType InterviewContactType { get; set; }
+             public SamtaleformTypeCodeList? InterviewContactType { get; set; }
              public DateTime BookingStartTime { get; set; }
-             public Guid InterviewOptionID { get; set; }
+             public Guid InterviewOptionIdentifier { get; set; }
              public string CaseWorkerIdentifier { get; set; }
 
              public CreateRecoveryAndBookRequestDto Build()
              {
-                 return new CreateRecoveryAndBookRequestDto(IllnessIdentifier, BookingStartTime, InterviewOptionID, CaseWorkerIdentifier, InterviewContactType);
+                 return new CreateRecoveryAndBookRequestDto(IllnessIdentifier, BookingStartTime, InterviewOptionIdentifier, CaseWorkerIdentifier, InterviewContactType);
              }
         }
 

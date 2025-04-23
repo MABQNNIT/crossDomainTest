@@ -46,6 +46,4 @@ public class EventBrokerTestContext : TestContextBase<EventBrokerImpersonatedTes
     {
         throw new NotSupportedException();
     }
-
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers { get; } = Enumerable.Empty<EventReceiverContainer?>();
 }

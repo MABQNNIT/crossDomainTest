@@ -37,7 +37,6 @@ public class TestPersonBuilder
     private readonly List<Action<IVirksomhedsIndsatsTestPersonCreator?>> _virksomhedsIndsatsTestPersonCreatorActions = new();
     private readonly List<Action<IMatchTestPersonCreator?>> _matchTestPersonCreatorActions = new();
     private readonly List<Action<IYdelsesudstillingTestPersonCreator?>> _ydelsesudstillingTestPersonCreatorActions = new();
-    private readonly List<Action<IBrokerServicesTestPersonCreator?>> _brokerServicesTestPersonCreatorActions = new();
     private readonly List<Action<ITestIdentityCreator?>> _testIdentityCreatorActions = new();
     private readonly List<Action<IMedlemskabstilknytningTestPersonCreator?>> _medlemskabstilknytningTestPersonCreatorActions = new();
 
@@ -49,6 +48,12 @@ public class TestPersonBuilder
     {
         return new TestPersonBuilder();
     }
+
+    public static TestPersonBuilder CreateFromCpr(string cpr)
+    {
+        return new TestPersonBuilder().WithCpr(cpr);
+    }
+
 
     //This factory is only made to improve readability in the test.
     public static TestPersonBuilder NoTestPerson()
@@ -182,7 +187,6 @@ public class TestPersonBuilder
     {
         DateTime startDateToInsert = startDate ?? DateTime.Today.AddMonths(-1);
         DateTime endDateToInsert = endDate ?? DateTime.Today.AddDays(1);
-        _brokerServicesTestPersonCreatorActions.Add(creator => creator?.WithExternalOperatorRun(cvr, "1234567890", jobCenterCode, startDateToInsert, endDateToInsert));
         InBorgerkommunikation(creator => creator?.WithExternalOperatorRun(cvr, jobCenterCode, startDateToInsert, endDateToInsert));
         _medlemskabstilknytningTestPersonCreatorActions.Add(creator => creator?.WithExternalOperator(jobCenterCode, startDate, endDate, cvr));
 
@@ -193,7 +197,6 @@ public class TestPersonBuilder
     public TestPersonBuilder WithJobCenter(string jobCenter = "10100")
     {
         _jobCenterCode = jobCenter;
-        _brokerServicesTestPersonCreatorActions.Add(creator => creator?.WithJobCenter(jobCenter));
         _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithJobCenter(jobCenter));
         _eksternKommunikationTestPersonCreatorActions.Add(creator => creator?.WithJobCenter(jobCenter));
         _eksterneDataTestPersonCreatorActions.Add(creator => creator?.WithJobCenter(jobCenter));
@@ -202,7 +205,7 @@ public class TestPersonBuilder
         _kontaktforloebTestPersonCreatorActions.Add(creator => creator?.WithJobCenter(jobCenter));
         _borgerindsatsTestPersonCreatorActions.Add(creator => creator?.WithJobCenter(jobCenter));
         _virksomhedsIndsatsTestPersonCreatorActions.Add(creator => creator?.WithJobCenter(int.Parse(jobCenter)));
-        _ydelsesudstillingTestPersonCreatorActions.Add(creator => creator?.WithJobCenter(int.Parse(jobCenter)));
+        _ydelsesudstillingTestPersonCreatorActions.Add(creator => creator?.WithJobCenter(jobCenter));
         _medlemskabstilknytningTestPersonCreatorActions.Add(creator => creator?.WithJobCenter(int.Parse(jobCenter)));
         return this;
     }
@@ -232,7 +235,6 @@ public class TestPersonBuilder
     {
         _unemploymentFundCode = unemploymentFund;
 
-        _brokerServicesTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(unemploymentFund, startDate, endDate));
         _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(unemploymentFund, startDate, endDate));
         _eksternKommunikationTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(unemploymentFund, startDate, endDate));
         _visiteringOgStatusTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(unemploymentFund, startDate, endDate));
@@ -313,25 +315,38 @@ public class TestPersonBuilder
 
     public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment)
     {
+        //_eksterneDataTestPersonCreatorActions.Add((IEksterneDataTestPersonCreator? creator) =>
+        //{
+        //    new EksterneDataStaticTestDataCreatorFactory().Create(containerEnvironment.EksterneData.Database.GetConnectionString()).Create(GetSecurityContext());
+        //});
+        //_borgerKommunikationTestPersonCreatorActions.Add((creator) =>
+        //{
+        //    new BorgerkommunikationStaticTestDataCreatorFactory().Create(containerEnvironment.Borgerkommunikation.Database.GetConnectionString()).Create(GetSecurityContext());
+        //});
+        //_borgerindsatsTestPersonCreatorActions.Add((creator) =>
+        //{
+        //    new BorgerindsatsStaticTestDataCreatorFactory().Create(containerEnvironment.Borgerindsats.Database.GetConnectionString()).Create(GetSecurityContext());
+        //});
+
+
         //ICprGenerator cprGenerator = new FakeCprGenerator();
         ICprGenerator cprGenerator = new RandomCprGenerator();
         string cpr = _cpr ?? cprGenerator.Generate(_minAge ?? 15, _maxAge ?? 150, _ => false);
         ISecurityContext securityContext = GetSecurityContext();
 
         //initialize all test person creators. If eg. the ''JobSearch domain is not initialized during this test the 'IJobSearchTestPersonCreator' will be null and will ignored during data creation
-        IJobSearchTestPersonCreator? jobSearchTestPersonCreator = containerEnvironment.JobSearch.Database is null ? null : new JobSearchTestPersonCreatorFactory().Create(containerEnvironment.JobSearch.Database.GetConnectionString(true, x => x.DeployCredentials));
-        IEksternKommunikationTestPersonCreator? eksternKommunikationTestPersonCreator = containerEnvironment.EksternKommunikation.Database is null ? null : new EksternKommunikationTestPersonCreatorFactory().Create(containerEnvironment.EksternKommunikation.Database.GetConnectionString(true, x => x.DeployCredentials));
-        IEksterneDataTestPersonCreator? eksterneDataTestPersonCreator = containerEnvironment.EksterneData.Database is null ? null : new EksterneDataTestPersonCreatorFactory().Create(containerEnvironment.EksterneData.Database.GetConnectionString(true, x => x.DeployCredentials));
-        IBorgerkommunikationTestPersonCreator? borgerKommunikationTestPersonCreator = containerEnvironment.Borgerkommunikation.Database is null ? null : new BorgerkommunikationTestPersonCreatorFactory().Create(containerEnvironment.Borgerkommunikation.Database.GetConnectionString(true, x => x.DeployCredentials));
-        IVisiteringOgStatusTestPersonCreator? visiteringOgStatusTestPersonCreator = containerEnvironment.VisiteringOgStatus.Database is null ? null : new VisiteringOgStatusTestPersonCreatorFactory().Create(containerEnvironment.VisiteringOgStatus.Database.GetConnectionString(true, x => x.DeployCredentials));
-        IKontaktforloebTestPersonCreator? kontaktforloebTestPersonCreator = containerEnvironment.Kontaktforloeb?.Database is null ? null : new KontaktforloebTestPersonCreatorFactory().Create(containerEnvironment.Kontaktforloeb.Database.GetConnectionString(true, x => x.DeployCredentials));
-        IBorgerindsatsTestPersonCreator? borgerindsatsTestPersonCreator = containerEnvironment.Borgerindsats?.Database is null ? null : new BorgerindsatsTestPersonCreatorFactory().Create(containerEnvironment.Borgerindsats.Database.GetConnectionString(true, x => x.DeployCredentials));
-        IVirksomhedsIndsatsTestPersonCreator? virksomhedsIndsatsTestPersonCreator = containerEnvironment.VirksomhedsIndsats.Database is null ? null : new VirksomhedsIndsatsTestPersonCreatorFactory().Create(containerEnvironment.VirksomhedsIndsats.Database.GetConnectionString(true, x => x.DeployCredentials));
-        IMatchTestPersonCreator? matchTestPersonCreator = containerEnvironment.Match?.Database is null ? null : new MatchTestPersonCreatorFactory().Create(containerEnvironment.Match.Database.GetConnectionString(true, x => x.DeployCredentials));
-        IYdelsesudstillingTestPersonCreator? ydelsesudstillingTestPersonCreator = containerEnvironment.Ydelsesudstilling.Database is null ? null : new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironment.Ydelsesudstilling.Database.GetConnectionString(true, x => x.DeployCredentials));
-        IBrokerServicesTestPersonCreator? brokerServicesTestPersonCreator = containerEnvironment.BrokerServicesDb is null ? null : new BrokerServicesTestPersonCreator(containerEnvironment.BrokerServicesDb.GetConnectionString(true));
-        ITestIdentityCreator? testIdentityCreator = containerEnvironment.AuthAccessEngine.Database is null ? null : new TestIdentityCreatorFactory().Create(containerEnvironment.AuthAccessEngine.Database.GetConnectionString(true));
-        IMedlemskabstilknytningTestPersonCreator medlemskabstilknytningTestPersonCreator = containerEnvironment.AuthAccessEngine.Database is null ? null : new MedlemskabstilknytningTestPersonCreator(containerEnvironment.Medlemskabstilknytning.Database.GetConnectionString(true));
+        IJobSearchTestPersonCreator? jobSearchTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasJobSearch ? null : new JobSearchTestPersonCreatorFactory().Create(containerEnvironment.JobSearch.Database.GetConnectionString(true));
+        IEksternKommunikationTestPersonCreator? eksternKommunikationTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasEksternKommunikation ? null : new EksternKommunikationTestPersonCreatorFactory().Create(containerEnvironment.EksternKommunikation.Database.GetConnectionString(true));
+        IEksterneDataTestPersonCreator? eksterneDataTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasEksterneData ? null : new EksterneDataTestPersonCreatorFactory().Create(containerEnvironment.EksterneData.Database.GetConnectionString(true));
+        IBorgerkommunikationTestPersonCreator? borgerKommunikationTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasBorgerkommunikation ? null : new BorgerkommunikationTestPersonCreatorFactory().Create(containerEnvironment.Borgerkommunikation.Database.GetConnectionString(true));
+        IVisiteringOgStatusTestPersonCreator? visiteringOgStatusTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasVisiteringOgStatus ? null : new VisiteringOgStatusTestPersonCreatorFactory().Create(containerEnvironment.VisiteringOgStatus.Database.GetConnectionString(true));
+        IKontaktforloebTestPersonCreator? kontaktforloebTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasKontaktforloeb ? null : new KontaktforloebTestPersonCreatorFactory().Create(containerEnvironment.Kontaktforloeb.Database.GetConnectionString(true));
+        IBorgerindsatsTestPersonCreator? borgerindsatsTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasBorgerindsats ? null : new BorgerindsatsTestPersonCreatorFactory().Create(containerEnvironment.Borgerindsats.Database.GetConnectionString(true));
+        IVirksomhedsIndsatsTestPersonCreator? virksomhedsIndsatsTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasVirksomhedsIndsats ? null : new VirksomhedsIndsatsTestPersonCreatorFactory().Create(containerEnvironment.VirksomhedsIndsats.Database.GetConnectionString(true));
+        IMatchTestPersonCreator? matchTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasMatch ? null : new MatchTestPersonCreatorFactory().Create(containerEnvironment.Match.Database.GetConnectionString(true));
+        IYdelsesudstillingTestPersonCreator? ydelsesudstillingTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasYdelsesudstilling ? null : new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironment.Ydelsesudstilling.Database.GetConnectionString(true));
+        ITestIdentityCreator? testIdentityCreator = !containerEnvironment.ActiveEnvironments.HasAuthAccessEngine ? null : new TestIdentityCreatorFactory().Create(containerEnvironment.AuthAccessEngine.Database.GetConnectionString(true));
+        IMedlemskabstilknytningTestPersonCreator? medlemskabstilknytningTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasMedlemskabstilknytning ? null : new MedlemskabstilknytningTestPersonCreator(containerEnvironment.Medlemskabstilknytning.Database.GetConnectionString(true));
 
         Task? CreateTask<T>(T? creator, List<Action<T?>> actions)
             where T : ITestPersonCreator
@@ -352,11 +367,16 @@ public class TestPersonBuilder
             CreateTask(virksomhedsIndsatsTestPersonCreator, _virksomhedsIndsatsTestPersonCreatorActions),
             CreateTask(matchTestPersonCreator, _matchTestPersonCreatorActions),
             CreateTask(ydelsesudstillingTestPersonCreator, _ydelsesudstillingTestPersonCreatorActions),
-            CreateTask(brokerServicesTestPersonCreator, _brokerServicesTestPersonCreatorActions),
-            CreateTask(medlemskabstilknytningTestPersonCreator, _medlemskabstilknytningTestPersonCreatorActions)
+            CreateTask(medlemskabstilknytningTestPersonCreator, _medlemskabstilknytningTestPersonCreatorActions),
+            CreateTask(testIdentityCreator, _testIdentityCreatorActions)
         };
 
-        await Task.WhenAll(tasks.Where(x => x is not null).Select(x => x!));
+        foreach (Task t in tasks.Where(x => x != null))
+        {
+            await t!;
+        }
+
+        //await Task.WhenAll(tasks.Where(x => x is not null).Select(x => x!));
         return new TestPerson(cpr, _jobCenterCode, _unemploymentFundCode);
     }
 

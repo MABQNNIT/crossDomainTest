@@ -20,8 +20,6 @@ public class VisiteringOgStatusTestContext : TestContextBase<VisiteringOgStatusI
 
     protected override string GetConnectionString()
     {
-        return Environment.VisiteringOgStatus!.Database!.GetConnectionString(true);
+        return Environment.VisiteringOgStatus!.Database!.GetConnectionString();
     }
-
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Environment.VisiteringOgStatus.GetEventReceiverContainers();
 }

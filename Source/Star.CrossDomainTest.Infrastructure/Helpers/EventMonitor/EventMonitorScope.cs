@@ -5,7 +5,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
 
 internal class EventMonitorScope : EventMonitorBase, IEventMonitorScope
 {
-    private readonly EventWaiter _eventWaiter;
     private readonly Dictionary<string, string> _logs;
     private readonly IContainerEnvironment _environment;
 
@@ -18,17 +17,15 @@ internal class EventMonitorScope : EventMonitorBase, IEventMonitorScope
 
     private async Task Start()
     {
-        foreach (IContainer container in _environment.Containers)
+        await foreach (var logOutput in LogReader.GetLogs(_environment.ActiveEnvironments))
         {
-            var logOutput = await container.GetLogsAsync();
-            _logs.Add(container.Name, logOutput.Stdout);
+            _logs.Add(logOutput.ContainerName, logOutput.Logs);
         }
     }
 
     private EventMonitorScope(EventWaiter eventWaiter, IContainerEnvironment environment) : base(eventWaiter)
     {
         _logs = new Dictionary<string, string>();
-        _eventWaiter = eventWaiter;
         _environment = environment;
     }
 
@@ -42,15 +39,17 @@ internal class EventMonitorScope : EventMonitorBase, IEventMonitorScope
 
     private async IAsyncEnumerable<PublishedEvent> GetPublishedEvents()
     {
-        foreach (var container in _environment.Containers)
+        await foreach (var container in LogReader.GetLogs(_environment.ActiveEnvironments))
         {
-            var logOutput = await container.GetLogsAsync();
-
-            string previousLogOutput = _logs[container.Name];
-            if (logOutput.Stdout.Length > previousLogOutput.Length)
+            string previousLogOutput = _logs[container.ContainerName];
+            if (container.Logs.Length > previousLogOutput.Length)
             {
-                string diff = logOutput.Stdout.Substring(previousLogOutput.Length);
-                var publishedEvents = ExtractPublishedEvents(diff, null);
+                if (container.ContainerName.Contains("borgerkommunikation"))
+                {
+
+                }
+                string diff = container.Logs.Substring(previousLogOutput.Length);
+                var publishedEvents = ExtractPublishedEvents(diff, null).ToList();
 
                 foreach (var publishedEvent in publishedEvents)
                 {

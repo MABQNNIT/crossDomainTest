@@ -19,11 +19,5 @@ public abstract class ReusableEnvironmentTestBase : TestBase
         }
     }
 
-    protected override Task CleanupDockerNetworks()
-    {
-        // Do not cleanup networks in reusable environment
-        return Task.CompletedTask;
-    }
-
     protected abstract IContainerEnvironmentBuilder GetEnvironmentBuilder();
 }

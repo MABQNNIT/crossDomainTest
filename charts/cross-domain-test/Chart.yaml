@@ -1,0 +1,10 @@
+apiVersion: v2
+name: cross-domain-test
+description: A Helm chart for cross-domain-test
+type: application
+
+maintainers:
+  - name: Styrelsen for Arbejdsmarked og Rekruterring
+    url: https://www.star.dk/
+
+version: 0.0.0

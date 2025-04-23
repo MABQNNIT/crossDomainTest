@@ -68,6 +68,7 @@ public class DemoApp : TestBase
     [JiraIssue("TODO")]
     public async Task Example3_StopAndRestartContainers()
     {
+        throw new NotSupportedException("No support for stopping services anymore");
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
             .WithJobSearch()
             .WithEksterneData()
@@ -78,7 +79,7 @@ public class DemoApp : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             // Stop EventReceiver i JobSearch, der lytter på events fra Borgerkommunikation
-            await executor.Environment.JobSearch.BorgerKommunikationEventReceiver!.StopAsync();
+            //await executor.Environment.JobSearch.BorgerKommunikationEventReceiver!.StopAsync();
             await executor.InEksterneData().ExecuteDbOperationInStagingAsync((db, testPerson) => InsertBorgerstamdataOpdateretEventData("Gærtorvet", "1", "1799", "København", db, testPerson));
 
             // Sæt monitorering af events op
@@ -93,7 +94,7 @@ public class DemoApp : TestBase
             VerifyAddress(cvAfterUpdate.ReturnValue, "Købmagergade");
 
             // Genstart EventReceiver og vent på afledte events
-            await executor.Environment.JobSearch.BorgerKommunikationEventReceiver!.StartAsync();
+            //await executor.Environment.JobSearch.BorgerKommunikationEventReceiver!.StartAsync();
             await scope.WaitForAllEventsToComplete();
 
             // Verificér at adressen er nu opdateret efter EventReceiveren har processeret eventet
@@ -214,7 +215,7 @@ public class DemoApp : TestBase
     {
         LssTestContext context = await executor.CreateLssContext();
         FrontPage frontPage = await context.GotoFrontPage();
-        StatusPage statusPage = await frontPage.SearchPerson();
+        StatusPage statusPage = await frontPage.LookupPerson();
         CvPage cvPage = await statusPage.VisCv();
 
         string cpr = await cvPage.ReadCprNumber();

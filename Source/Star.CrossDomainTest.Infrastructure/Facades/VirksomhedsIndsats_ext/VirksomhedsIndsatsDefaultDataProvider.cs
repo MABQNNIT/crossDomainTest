@@ -42,6 +42,11 @@
             throw new NotImplementedException();
         }
 
+        public CvSearchProfileV1Facade.UpdateLastUsedDateTimeRequestDtoWrapper GetDefaultDataForUpdateLastUsedDateTimeInCvSearchProfileV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade()
         {
             throw new NotImplementedException();
@@ -78,6 +83,11 @@
         }
 
         public ProductionUnitV1Facade.SetLogoRequestDtoWrapper GetDefaultDataForSetLogoInProductionUnitV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public ViewedCvV1Facade.SetViewedCvRequestDtoWrapper GetDefaultDataForSetViewedCvInViewedCvV1Facade()
         {
             throw new NotImplementedException();
         }

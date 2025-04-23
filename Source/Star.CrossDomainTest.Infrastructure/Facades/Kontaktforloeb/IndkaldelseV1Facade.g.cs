@@ -127,7 +127,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 
              public CreateMyndighedsdeltagerRequestDto Build()
              {
-                 return new CreateMyndighedsdeltagerRequestDto(Afbudsuddybning, Afbudsaarsag, Deltagerrolle, EksterntId, Email, IndkaldelseId, Kontaktdetaljer, MyndighedsrepraesentantenDeltager, Navn, Telefonnummer);
+                 return new CreateMyndighedsdeltagerRequestDto(Afbudsaarsag, Afbudsuddybning, Deltagerrolle, EksterntId, Email, IndkaldelseId, Kontaktdetaljer, MyndighedsrepraesentantenDeltager, Navn, Telefonnummer);
              }
         }
 
@@ -351,7 +351,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 
              public UpdateMyndighedsdeltagerRequestDto Build()
              {
-                 return new UpdateMyndighedsdeltagerRequestDto(Afbudsuddybning, Afbudsaarsag, Deltagerrolle, EksterntId, Email, IndkaldelseId, Kontaktdetaljer, MyndighedsrepraesentantenDeltager, Navn, Telefonnummer);
+                 return new UpdateMyndighedsdeltagerRequestDto(Afbudsaarsag, Afbudsuddybning, Deltagerrolle, EksterntId, Email, IndkaldelseId, Kontaktdetaljer, MyndighedsrepraesentantenDeltager, Navn, Telefonnummer);
              }
         }
 

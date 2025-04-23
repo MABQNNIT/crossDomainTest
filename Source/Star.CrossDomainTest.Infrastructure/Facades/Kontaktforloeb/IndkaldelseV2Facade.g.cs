@@ -60,7 +60,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 
              public CreateAuthorityParticipantRequestDto Build()
              {
-                 return new CreateAuthorityParticipantRequestDto(CancellationComment, CancellationCause, ParticipationRole, ExternalId, EmailAddress, BookingIdentifier, ContactDetails, AuthorityParticipantParticipate, Name, PhoneNumber);
+                 return new CreateAuthorityParticipantRequestDto(CancellationCause, CancellationComment, ParticipationRole, ExternalId, EmailAddress, BookingIdentifier, ContactDetails, AuthorityParticipantParticipate, Name, PhoneNumber);
              }
         }
 
@@ -248,6 +248,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
             return await Execute(x => x.GetSpecificParticipationChoiceAsync(deltagelsesvalgId, civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task<GetSpecificParticipationChoiceHistoryResponseDto> GetSpecificParticipationChoiceHistory(Guid deltagelsesvalgId)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetSpecificParticipationChoiceHistoryAsync(civilRegistrationIdentifier, deltagelsesvalgId, activeOrganisation, requestUserMetadata));
+        }
+
         public async Task SaveParticipationChoice(SaveParticipationChoiceRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -312,7 +321,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 
              public UpdateAuthorityParticipantRequestDto Build()
              {
-                 return new UpdateAuthorityParticipantRequestDto(CancellationComment, CancellationCause, ParticipationRole, ExternalId, EmailAddress, BookingIdentifier, ContactDetails, AuthorityParticipantParticipate, Name, PhoneNumber);
+                 return new UpdateAuthorityParticipantRequestDto(CancellationCause, CancellationComment, ParticipationRole, ExternalId, EmailAddress, BookingIdentifier, ContactDetails, AuthorityParticipantParticipate, Name, PhoneNumber);
              }
         }
 

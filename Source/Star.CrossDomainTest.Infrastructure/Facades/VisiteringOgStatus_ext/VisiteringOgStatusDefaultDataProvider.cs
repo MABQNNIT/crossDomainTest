@@ -26,7 +26,7 @@
         {
             PersonVisiteringV1Facade.CreateKontaktgruppeRequestDtoWrapper wrapper = new PersonVisiteringV1Facade.CreateKontaktgruppeRequestDtoWrapper();
             wrapper.ContactGroupIdentifier = null;
-            wrapper.ContactGroupTypeIdentifier = Star.VisiteringOgStatus.ClientApi.Shared.ContactGroupTypeCodeList.Kontanthjaelpsmodtager;
+            //wrapper.ContactGroupTypeIdentifier = Star.VisiteringOgStatus.ClientApi.Shared.ContactGroupTypeCodeList.Kontanthjaelpsmodtager;
             wrapper.ContactGroupEventTime = DateTime.Now;
             wrapper.ContactGroupStartTime = DateTime.Now;
             wrapper.ContactGroupEndTime = null;
@@ -181,6 +181,11 @@
         }
 
         public VisiteringOgStatusStatusV2Facade.GetPersonExemptionsRequestDtoWrapper GetDefaultDataForGetPersonExemptionsInVisiteringOgStatusStatusV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public VisiteringOgStatusStatusV3Facade.GetPersonExemptionsRequestDtoWrapper GetDefaultDataForGetPersonExemptionsInVisiteringOgStatusStatusV3Facade()
         {
             throw new NotImplementedException();
         }

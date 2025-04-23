@@ -1,43 +1,56 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+﻿using System.Security.Cryptography.X509Certificates;
+using Microsoft.Extensions.DependencyInjection;
+using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.Foundation.Framework.CodeListEnums;
-using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers;
 
 internal static class ClientCertificateFactory
 {
-    internal static IClientCertificate Create(OrganisationTypeCodeList type)
+    internal static IClientCertificate Create(OrganisationTypeCodeList type, IServiceProvider serviceProvider)
     {
         return type switch
         {
-            OrganisationTypeCodeList.STAR => StarClientCertificate.Instance,
-            OrganisationTypeCodeList.AKasse => AKasseClientCertificate.Instance,
-            OrganisationTypeCodeList.JobCenter => JobCenterClientCertificate.Instance,
+            OrganisationTypeCodeList.STAR => new StarClientCertificate(serviceProvider.GetRequiredKeyedService<ICertificateLoader>(StarClientCertificate.CertificateKey)),
+            OrganisationTypeCodeList.AKasse => new AKasseClientCertificate(serviceProvider.GetRequiredKeyedService<ICertificateLoader>(AKasseClientCertificate.CertificateKey)),
+            OrganisationTypeCodeList.JobCenter => new JobCenterClientCertificate(serviceProvider.GetRequiredKeyedService<ICertificateLoader>(JobCenterClientCertificate.CertificateKey)),
             _ => throw new NotSupportedException($"The organisation type '{type}' does not have a matching certificate")
         };
     }
 
-    private class JobCenterClientCertificate : IClientCertificate
+    internal class JobCenterClientCertificate : IClientCertificate
     {
-        public static readonly JobCenterClientCertificate Instance = new();
+        private readonly ICertificateLoader _certificateLoader;
+        public const string CertificateKey = "JobCenterCert";
+        public JobCenterClientCertificate([FromKeyedServices(CertificateKey)] ICertificateLoader certificateLoader)
+        {
+            _certificateLoader = certificateLoader;
+        }
 
-        public byte[] RawData { get; } = GetJobCenterCertificate();
-        public string PasswordClearText => Constants.JobCenterClientCert.Password;
+        public X509Certificate2 GetCertificate2() => _certificateLoader.GetCertificate();
     }
 
-    private class AKasseClientCertificate : IClientCertificate
+    internal class AKasseClientCertificate : IClientCertificate
     {
-        public static readonly AKasseClientCertificate Instance = new();
+        private readonly ICertificateLoader _certificateLoader;
+        public const string CertificateKey = "AKasseCert";
+        public AKasseClientCertificate([FromKeyedServices(CertificateKey)] ICertificateLoader certificateLoader)
+        {
+            _certificateLoader = certificateLoader;
+        }
 
-        public byte[] RawData { get; } = GetAKasseCertificate();
-        public string PasswordClearText => Constants.UnemploymentFundClientCert.Password;
+        public X509Certificate2 GetCertificate2() => _certificateLoader.GetCertificate();
     }
 
-    private class StarClientCertificate : IClientCertificate
+    internal class StarClientCertificate : IClientCertificate
     {
-        public static readonly StarClientCertificate Instance = new();
+        private readonly ICertificateLoader _certificateLoader;
+        public const string CertificateKey = "StarCert";
+        public StarClientCertificate([FromKeyedServices(CertificateKey)] ICertificateLoader certificateLoader)
+        {
+            _certificateLoader = certificateLoader;
+        }
 
-        public byte[] RawData { get; } = GetStarCertificate();
-        public string PasswordClearText => Constants.StarClientCert.Password;
+        public X509Certificate2 GetCertificate2() => _certificateLoader.GetCertificate();
     }
 }

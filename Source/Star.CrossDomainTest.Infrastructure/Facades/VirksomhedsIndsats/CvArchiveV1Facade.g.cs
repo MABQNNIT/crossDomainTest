@@ -100,12 +100,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             return await Execute(x => x.GetCvArchiveAsync(id, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetCvArchivesResponseDto> GetCvArchives(Guid contactPersonId)
+        public async Task<GetCvArchivesResponseDto> GetCvArchives(Guid contactPersonExternalIdentifier)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetCvArchivesAsync(contactPersonId, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetCvArchivesAsync(contactPersonExternalIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task RemoveCvs(Guid id, RemoveCvsRequestDto body)

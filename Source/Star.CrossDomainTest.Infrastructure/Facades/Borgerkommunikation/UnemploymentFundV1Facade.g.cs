@@ -49,7 +49,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         {
              public DateTime UnemploymentFundMembershipRegistrationDate { get; set; }
              public InsuranceCategoryTypeCodeList UnemploymentInsuranceCategoryType { get; set; }
-             public UnemploymentFundBranchTypeCodeList UnemploymentFundBranchCode { get; set; }
+             public int UnemploymentFundBranchCode { get; set; }
              public DateTime? UnemploymentBenefitRightsStartDate { get; set; }
 
              public CreateUnemploymentFundMembershipRequestDto Build()
@@ -65,6 +65,97 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetUnemploymentFundMembershipAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task MembershipCancellation(UpdateMembershipCancellationDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.MembershipCancellationAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task MembershipCancellation(Action<UpdateMembershipCancellationDtoWrapper>? action = null)
+        {
+            UpdateMembershipCancellationDtoWrapper input = _defaultDataProvider.GetDefaultDataForMembershipCancellationInUnemploymentFundV1Facade();
+            action?.Invoke(input);
+            UpdateMembershipCancellationDto body = input.Build();
+
+            await MembershipCancellation(body);
+        }
+
+        public class UpdateMembershipCancellationDtoWrapper
+        {
+             public DateTime UnemploymentFundMembershipCancellationDate { get; set; }
+             public MemberCancellationReasonCodeList UnemploymentFundMembershipCancellationCodeType { get; set; }
+
+             public UpdateMembershipCancellationDto Build()
+             {
+                 return new UpdateMembershipCancellationDto(UnemploymentFundMembershipCancellationDate, UnemploymentFundMembershipCancellationCodeType);
+             }
+        }
+
+        public async Task RecallMembershipRegistration(RecallMembershipRegistrationRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.RecallMembershipRegistrationAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task RecallMembershipRegistration(Action<RecallMembershipRegistrationRequestDtoWrapper>? action = null)
+        {
+            RecallMembershipRegistrationRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForRecallMembershipRegistrationInUnemploymentFundV1Facade();
+            action?.Invoke(input);
+            RecallMembershipRegistrationRequestDto body = input.Build();
+
+            await RecallMembershipRegistration(body);
+        }
+
+        public class RecallMembershipRegistrationRequestDtoWrapper
+        {
+             public DateTime UnemploymentFundMembershipRegistrationDate { get; set; }
+             public DateTime? UnemploymentFundMembershipCancellationDate { get; set; }
+
+             public RecallMembershipRegistrationRequestDto Build()
+             {
+                 return new RecallMembershipRegistrationRequestDto(UnemploymentFundMembershipCancellationDate, UnemploymentFundMembershipRegistrationDate);
+             }
+        }
+
+        public async Task UpdateUnemploymentFundMembershipRegistration(UpdateMembershipRegistrationRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateUnemploymentFundMembershipRegistrationAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateUnemploymentFundMembershipRegistration(Action<UpdateMembershipRegistrationRequestDtoWrapper>? action = null)
+        {
+            UpdateMembershipRegistrationRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateUnemploymentFundMembershipRegistrationInUnemploymentFundV1Facade();
+            action?.Invoke(input);
+            UpdateMembershipRegistrationRequestDto body = input.Build();
+
+            await UpdateUnemploymentFundMembershipRegistration(body);
+        }
+
+        public class UpdateMembershipRegistrationRequestDtoWrapper
+        {
+             public int DepartmentUnemploymentFundBranchCode { get; set; }
+             public InsuranceCategoryTypeCodeList UnemploymentInsuranceCategoryType { get; set; }
+             public DateTime? UnemploymentBenefitRightsStartDate { get; set; }
+
+             public UpdateMembershipRegistrationRequestDto Build()
+             {
+                 return new UpdateMembershipRegistrationRequestDto(DepartmentUnemploymentFundBranchCode, UnemploymentBenefitRightsStartDate, UnemploymentInsuranceCategoryType);
+             }
         }
 
         protected override UnemploymentFundClient GetServiceClient(HttpClient httpClient) => new UnemploymentFundClient(httpClient);

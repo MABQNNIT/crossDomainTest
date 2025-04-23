@@ -16,8 +16,6 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils
 
         public static string GetOrganisationCodeForTaxonomy() => Convert.ToString((int)StarApplication.Taxonomy, CultureInfo.InvariantCulture);
 
-        public static string GetOrganisationCodeForIAM() => Convert.ToString((int)StarApplication.IAM, CultureInfo.InvariantCulture);
-
         public static string GetOrganisationCodeForJobcenterFrederiksberg() => "14700";
 
         public static string GetOrganisationCodeForJobcenterBallerup() => "15100";

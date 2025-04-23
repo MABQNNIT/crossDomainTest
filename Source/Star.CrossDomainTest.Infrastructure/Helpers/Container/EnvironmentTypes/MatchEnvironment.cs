@@ -1,14 +1,3 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes
-{
-    public record MatchEnvironment(string ImageVersion, WebApiContainer? WebApi, DatabaseContext? Database) : IBusinessDomainEnvironment, IWebApi, IDatabase
-    {
-        public IEnumerable<EventReceiverContainer?> GetEventReceiverContainers()
-        {
-            yield break;
-        }
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
 
-        public string ToDockerHttpEndpoint(string name) => new($"http://{name}/");
-
-        public IWebApi GetWebApi() => this;
-    }
-}
+public record MatchEnvironment(DatabaseContext Database) : IBusinessDomainEnvironment, IWebApi, IDatabase;

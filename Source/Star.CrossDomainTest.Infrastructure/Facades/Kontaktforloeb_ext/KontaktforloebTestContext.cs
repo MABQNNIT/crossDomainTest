@@ -20,8 +20,6 @@ public class KontaktforloebTestContext : TestContextBase<KontaktforloebImpersona
 
     protected override string GetConnectionString()
     {
-        return Environment.Kontaktforloeb!.Database!.GetConnectionString(true);
+        return Environment.Kontaktforloeb!.Database!.GetConnectionString();
     }
-
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Environment.Kontaktforloeb.GetEventReceiverContainers();
 }

@@ -1,0 +1,40 @@
+apiVersion: external-secrets.io/v1beta1
+kind: ExternalSecret
+metadata:
+  name: "{{ .Values.volume.config.item.appsettings.name }}"
+  {{- if not .Values.argoCD }}
+  annotations:
+    "helm.sh/hook": pre-install,pre-upgrade,pre-rollback
+    "helm.sh/hook-weight": "1"
+    "helm.sh/hook-delete-policy": before-hook-creation
+  {{- end }}
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    name: "{{ .Values.secretStore }}"
+    kind: ClusterSecretStore
+  target:
+    name: "{{ .Values.volume.config.item.appsettings.name }}"
+    template:
+      engineVersion: v2
+      data:
+      {{/*# StarUiCert: Password is equal to DFDG cert password on purpose for now*/}}      
+        appsettings.secret.json: |-
+          {
+            "DFDGCertInfo": {              
+              "CertificateFileName": "{{ .Values.volume.certificates.mountPath }}/{{ .Values.volume.certificates.secret.dfdgCertificate.path }}",
+              "CertificatePassword": "{{ `{{ .dfdgCertInfoPassword }}` }}"
+            },
+            "StarUiCert": {              
+              "CertificateFileName": "{{ .Values.volume.certificates.mountPath }}/{{ .Values.volume.certificates.secret.sfUiCertificate.path }}",
+              "CertificatePassword": "{{ `{{ .dfdgCertInfoPassword }}` }}"
+            },
+            "TestUsersCprNumbers": "{{ `{{ .testUsersCprNumbers }}` }}"
+          }
+  data:
+    - secretKey: dfdgCertInfoPassword
+      remoteRef:
+        key: dfdg-certificate-pw
+    - secretKey: testUsersCprNumbers
+      remoteRef:
+        key: test-users-cpr-numbers

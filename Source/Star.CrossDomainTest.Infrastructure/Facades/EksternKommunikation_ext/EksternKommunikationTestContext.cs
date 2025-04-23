@@ -13,10 +13,8 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
 
     protected sealed override string GetConnectionString()
     {
-        return Environment.EksternKommunikation!.Database!.GetConnectionString(true);
+        return Environment.EksternKommunikation!.Database!.GetConnectionString();
     }
-
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Environment.EksternKommunikation.GetEventReceiverContainers();
 
     public EksternKommunikationTestContext(TestContextArgs<EksternKommunikationBatchJobFacade> args)
         : base(args)

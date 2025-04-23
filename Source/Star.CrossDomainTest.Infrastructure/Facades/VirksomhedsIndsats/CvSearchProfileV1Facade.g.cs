@@ -108,6 +108,34 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
              }
         }
 
+        public async Task UpdateLastUsedDateTime(Guid externalIdentifier, UpdateLastUsedDateTimeRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateLastUsedDateTimeAsync(externalIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateLastUsedDateTime(Guid externalIdentifier, Action<UpdateLastUsedDateTimeRequestDtoWrapper>? action = null)
+        {
+            UpdateLastUsedDateTimeRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateLastUsedDateTimeInCvSearchProfileV1Facade();
+            action?.Invoke(input);
+            UpdateLastUsedDateTimeRequestDto body = input.Build();
+
+            await UpdateLastUsedDateTime(externalIdentifier, body);
+        }
+
+        public class UpdateLastUsedDateTimeRequestDtoWrapper
+        {
+             public Guid ContactPersonId { get; set; }
+
+             public UpdateLastUsedDateTimeRequestDto Build()
+             {
+                 return new UpdateLastUsedDateTimeRequestDto(ContactPersonId);
+             }
+        }
+
         protected override CvSearchProfileClient GetServiceClient(HttpClient httpClient) => new CvSearchProfileClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();

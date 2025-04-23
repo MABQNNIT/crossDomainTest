@@ -4,8 +4,7 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public interface ITaxonomyEndpointProvider
+    public interface ITaxonomyEndpointProvider : IEndpointProvider
     {
-        string GetEndpoint();
     }
 }

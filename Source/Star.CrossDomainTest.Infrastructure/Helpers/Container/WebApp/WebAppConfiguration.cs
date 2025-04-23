@@ -1,28 +1,28 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApp;
+﻿//namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.WebApp;
 
-public sealed class WebAppConfiguration : ContainerConfiguration
-{
-    public WebAppConfiguration()
-    {
-    }
+//public sealed class WebAppConfiguration : ContainerConfiguration
+//{
+//    public WebAppConfiguration()
+//    {
+//    }
 
-    public WebAppConfiguration(IResourceConfiguration<CreateContainerParameters> resourceConfiguration)
-        : base(resourceConfiguration)
-    {
-    }
+//    public WebAppConfiguration(IResourceConfiguration<CreateContainerParameters> resourceConfiguration)
+//        : base(resourceConfiguration)
+//    {
+//    }
 
-    public WebAppConfiguration(IContainerConfiguration resourceConfiguration)
-        : base(resourceConfiguration)
-    {
-    }
+//    public WebAppConfiguration(IContainerConfiguration resourceConfiguration)
+//        : base(resourceConfiguration)
+//    {
+//    }
 
-    public WebAppConfiguration(WebAppConfiguration resourceConfiguration)
-        : this(new WebAppConfiguration(), resourceConfiguration)
-    {
-    }
+//    public WebAppConfiguration(WebAppConfiguration resourceConfiguration)
+//        : this(new WebAppConfiguration(), resourceConfiguration)
+//    {
+//    }
 
-    public WebAppConfiguration(WebAppConfiguration oldValue, WebAppConfiguration newValue)
-        : base(oldValue, newValue)
-    {
-    }
-}
+//    public WebAppConfiguration(WebAppConfiguration oldValue, WebAppConfiguration newValue)
+//        : base(oldValue, newValue)
+//    {
+//    }
+//}

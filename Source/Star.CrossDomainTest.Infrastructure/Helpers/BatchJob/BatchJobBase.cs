@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
+﻿using Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
+using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.Foundation.Framework.Cqs.BatchJob;
 
@@ -28,30 +29,31 @@ public abstract class BatchJobBase : IBatchJob
         {
             throw new ArgumentException($"Container for batchjob '{Name}' not added to {nameof(ContainerEnvironmentBuilder)}");
         }
+        throw new NotImplementedException();
+        //await using (IContainer container = buildContainer(Name, CorrelationId))
+        //{
+        //    ReturnCode returnCode = await ExecuteBatchJob(container);
+        //    (string Stdout, string Stderr) logs = await container.GetLogsAsync();
 
-        await using (IContainer container = buildContainer(Name, CorrelationId))
-        {
-            ReturnCode returnCode = await ExecuteBatchJob(container);
-            (string Stdout, string Stderr) logs = await container.GetLogsAsync();
-
-            return new BatchJobExecutionResult(returnCode, logs.Stdout, CorrelationId);
-        }
+        //    return new BatchJobExecutionResult(returnCode, logs.Stdout, CorrelationId);
+        //}
     }
 
     private static async Task<ReturnCode> ExecuteBatchJob(IContainer container)
     {
-        await container.StartAsync();
-        long exitCode = await container.GetExitCodeAsync();
-        var logs = await container.GetLogsAsync();
+        throw new NotImplementedException();
+        //await container.StartAsync();
+        //long exitCode = await container.GetExitCodeAsync();
+        //var logs = await container.GetLogsAsync();
 
-        var result = new ContainerExecutionResult(exitCode, logs.Stdout);
-        ReturnCode returnCode = (ReturnCode)result.ExitCode;
+        //var result = new ContainerExecutionResult(exitCode, logs.Stdout);
+        //ReturnCode returnCode = (ReturnCode)result.ExitCode;
 
-        if (returnCode != ReturnCode.Success)
-        {
-            throw new BatchJobFailedException(result.Stdout);
-        }
+        //if (returnCode != ReturnCode.Success)
+        //{
+        //    throw new BatchJobFailedException(result.Stdout);
+        //}
 
-        return returnCode;
+        //return returnCode;
     }
 }

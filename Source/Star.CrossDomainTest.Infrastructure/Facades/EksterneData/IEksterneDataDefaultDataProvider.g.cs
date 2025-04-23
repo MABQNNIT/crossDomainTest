@@ -10,5 +10,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
         JobcenterV1Facade.CreateSubJobcenterRequestDtoWrapper GetDefaultDataForCreateSubJobcenterInJobcenterV1Facade();
         JobcenterV1Facade.UpdateJobcenterOplysningerRequestDtoWrapper GetDefaultDataForUpdateJobcenterOplysningerInJobcenterV1Facade();
         JobcenterV1Facade.UpdateVirksomhedscenterRequestDtoWrapper GetDefaultDataForUpdateVirksomhedscenterInJobcenterV1Facade();
+        UnemploymentFundV1Facade.CreateUnemploymentFundBranchDtoWrapper GetDefaultDataForCreateUnemploymentFundBranchInUnemploymentFundV1Facade();
+        UnemploymentFundV1Facade.UpdateUnemploymentFundBranchDtoWrapper GetDefaultDataForUpdateUnemploymentFundBranchInUnemploymentFundV1Facade();
+        UnemploymentFundV1Facade.UpdateUnemploymentFundInformationDtoWrapper GetDefaultDataForUpdateUnemploymentFundInformationInUnemploymentFundV1Facade();
     }
 }

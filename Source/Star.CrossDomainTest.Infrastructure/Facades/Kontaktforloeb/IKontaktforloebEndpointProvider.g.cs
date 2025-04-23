@@ -4,8 +4,7 @@ using System.CodeDom.Compiler;
 namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public interface IKontaktforloebEndpointProvider
+    public interface IKontaktforloebEndpointProvider : IEndpointProvider
     {
-        string GetEndpoint();
     }
 }

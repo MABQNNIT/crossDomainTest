@@ -20,8 +20,6 @@ public class BorgerinsdatsTestContext : TestContextBase<BorgerindsatsImpersonate
 
     protected override string GetConnectionString()
     {
-        return Environment.Borgerindsats!.Database!.GetConnectionString(true);
+        return Environment.Borgerindsats!.Database!.GetConnectionString();
     }
-
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Environment.Borgerindsats.GetEventReceiverContainers();
 }

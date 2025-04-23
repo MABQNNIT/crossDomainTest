@@ -2,14 +2,8 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext
 {
-    public class EksterneDataEndpointProvider : IEksterneDataEndpointProvider
+    public class EksterneDataEndpointProvider : EndpointProviderBase, IEksterneDataEndpointProvider
     {
-        private readonly IContainerEnvironment _environment;
-
-        public EksterneDataEndpointProvider(IContainerEnvironment environment)
-        {
-            _environment = environment;
-        }
-        public string GetEndpoint() => $"https://localhost:{_environment!.ApiGateway!.WebApi!.GetMappedPublicPort(443)}/api/eksternedata/";
+        protected override string ApplicationName => "eksternedata";
     }
 }

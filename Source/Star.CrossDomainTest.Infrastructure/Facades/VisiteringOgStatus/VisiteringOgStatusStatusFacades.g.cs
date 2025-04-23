@@ -12,9 +12,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
         {
             V1 = new VisiteringOgStatusStatusV1Facade(testPerson, securityContext, serviceProvider);
             V2 = new VisiteringOgStatusStatusV2Facade(testPerson, securityContext, serviceProvider);
+            V3 = new VisiteringOgStatusStatusV3Facade(testPerson, securityContext, serviceProvider);
         }
 
         public VisiteringOgStatusStatusV1Facade V1 { get; }
         public VisiteringOgStatusStatusV2Facade V2 { get; }
+        public VisiteringOgStatusStatusV3Facade V3 { get; }
     }
 }

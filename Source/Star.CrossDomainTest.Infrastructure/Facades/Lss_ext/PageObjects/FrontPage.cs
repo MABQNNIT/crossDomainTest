@@ -13,7 +13,7 @@ public class FrontPage : LssPageObjectBase<FrontPage>
         _searchButton = Arguments.Page.GetByTestId("PersonSearchButton").First;
     }
 
-    public Task<StatusPage> SearchPerson(string? cpr = null)
+    public Task<StatusPage> LookupPerson(string? cpr = null)
     {
         return Execute(async arguments =>
         {

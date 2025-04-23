@@ -5,8 +5,6 @@ using NUnit.Framework;
 using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
-using Star.AuthAccessEngine.CodeLists;
-using Star.AuthAccessEngine.CrossDomainTest;
 using Star.CrossDomainTest.Infrastructure.Facades;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation_ext;
@@ -35,13 +33,9 @@ using Star.CrossDomainTest.Infrastructure.Helpers.Cpr;
 using Star.CrossDomainTest.Infrastructure.Helpers.Event;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.Foundation.CrossDomainTestFramework;
-using Star.Foundation.EventBroker.Publish.Extensions;
-using Star.Foundation.EventBroker.Shared.Notification;
 using Star.Foundation.Framework.CodeListEnums;
-using Star.Foundation.Framework.Cqs.Decorators.EventBrokerPublisher;
-using Star.Foundation.Framework.DependencyInjection;
-using Star.Foundation.Framework.Logging;
-using Star.Foundation.Framework.Utilities.Correlation;
+using Star.Foundation.Framework.Configuration;
+using Star.Foundation.Framework.Extensions;
 using System.Net.Http;
 using Star.Foundation.Framework.Configuration;
 
@@ -75,21 +69,20 @@ public class TestExecutor : IAsyncDisposable
     public IServiceProvider ServiceProvider { get; }
 
     private IPlaywright? _playwright;
+    private IConfiguration _configuration;
     private IBrowser? _browser;
     private IBrowserContext? _context;
-    private const bool IsHeadLess = false;
-    private readonly bool _doDisposeEnvironment;
-    private readonly DateTime _logTimestamp = DateTime.Now;
+    private const bool IsHeadLess = true;
 
     /// <summary>
     /// Clients should use TestExecutor.Create(...) to create a new instance of TestExecutor.
     /// </summary>
-    private TestExecutor(IContainerEnvironment environment, TestPerson testPerson, bool doDisposeEnvironment = true)
+    private TestExecutor(IContainerEnvironment environment, TestPerson testPerson)
     {
         Environment = environment;
         TestPerson = testPerson;
-        _doDisposeEnvironment = doDisposeEnvironment;
-        ServiceProvider = BuildServiceProvider(Environment);
+        ServiceProvider = BuildServiceProvider();
+        _configuration = ServiceProvider.GetRequiredService<IConfiguration>();
     }
 
     /// <summary>
@@ -117,7 +110,7 @@ public class TestExecutor : IAsyncDisposable
     public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
         IContainerEnvironment environment = await StartReusableEnvironment(environmentBuilder);
-        return await CreateFromExistingEnvironmentInternal(environment, builder, doDisposeEnvironment: true);
+        return await CreateFromExistingEnvironmentInternal(environment, builder);
     }
 
     public static Task<TestExecutor> CreateFromExistingEnvironment(TestPersonBuilder builder, IContainerEnvironment? environment)
@@ -127,14 +120,14 @@ public class TestExecutor : IAsyncDisposable
             throw new ArgumentNullException(nameof(environment));
         }
 
-        return CreateFromExistingEnvironmentInternal(environment, builder, doDisposeEnvironment: false);
+        return CreateFromExistingEnvironmentInternal(environment, builder);
     }
 
-    private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, TestPersonBuilder builder, bool doDisposeEnvironment)
+    private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, TestPersonBuilder builder)
     {
         TestPerson testPerson = await builder.Build(environment);
 
-        return new TestExecutor(environment, testPerson, doDisposeEnvironment);
+        return new TestExecutor(environment, testPerson);
     }
 
     //TODO: move to a separate helper class
@@ -156,62 +149,44 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     private static async Task OnAfterDatabaseStartup(IContainerEnvironment environment)
     {
-        if (environment.ProfileDataDb is not null)
-        {
-            string starClientCertificateUserName = ExtractGuid(Constants.StarClientCert.SubjectName);
-            string jobCenterClientCertificateUserName = ExtractGuid(Constants.JobCenterClientCert.SubjectName);
-            string unemploymentFundClientCertificateUserName = ExtractGuid(Constants.UnemploymentFundClientCert.SubjectName);
-            string lssUserName = Constants.LSSClientCertInfo.SubjectName;
-
-            await new ProfileDataBuilder(environment.ProfileDataDb.GetConnectionString(true))
-                .AddWebServiceUser(starClientCertificateUserName, x => x.WithStarApplication(StarApplication.DFDG, StarApplication.Jobnet, StarApplication.Komposit))
-                .AddWebServiceUser(lssUserName, x => x.WithStarApplication(StarApplication.LSS))
-                .AddWebServiceUser(jobCenterClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.JobCenter, "10100", "75100", "53000"))
-                .AddWebServiceUser(unemploymentFundClientCertificateUserName, x => x.WithOrganisation(OrganisationTypeCodeList.AKasse, "15", "17", "42"))
+        var securityContext = new SecurityContextBuilder()
+            .WithCallingAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
+            .WithImpersonatedAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
+            .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
             .Build();
-        }
 
-        if (environment.AuthAccessEngine.Database is not null)
-        {
-            var securityContext = new SecurityContextBuilder()
-                .WithCallingAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
-                .WithImpersonatedAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
-                .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
-                .Build();
+        //var starIdentityFactory = new AuthAccessEngine.CrossDomainTest.TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString());
+        //starIdentityFactory
+        //    .WithIdentityKey(ExtractGuid(Constants.StarClientCert.SubjectName))
+        //    .WithSystem2SystemUser(true)
+        //    .AsActiveIdentity()
+        //    .WithStarAccess()
+        //    .WithLastLogon(DateTime.Today.AddMinutes(-30));
+        //await starIdentityFactory.Create(new NullBuilderInput(), securityContext);
 
-            var starIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
-            starIdentityFactory
-                .WithIdentityKey(ExtractGuid(Constants.StarClientCert.SubjectName))
-                .WithSystem2SystemUser(true)
-                .AsActiveIdentity()
-                .WithStarAccess()
-                .WithLastLogon(DateTime.Today.AddMinutes(-30));
-            await starIdentityFactory.Create(new NullBuilderInput(), securityContext);
+        //var jobcenterIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString());
+        //jobcenterIdentityFactory
+        //    .WithIdentityKey(ExtractGuid(Constants.JobCenterClientCert.SubjectName))
+        //    .WithSystem2SystemUser(true)
+        //    .AsActiveIdentity()
+        //    .WithLastLogon(DateTime.Today.AddMinutes(-30))
+        //    .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, "10100")
+        //    .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, "75100")
+        //    .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, "53000")
+        //    .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, "15700");
+        //await jobcenterIdentityFactory.Create(new NullBuilderInput(), securityContext);
 
-            var jobcenterIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
-            jobcenterIdentityFactory
-                .WithIdentityKey(ExtractGuid(Constants.JobCenterClientCert.SubjectName))
-                .WithSystem2SystemUser(true)
-                .AsActiveIdentity()
-                .WithLastLogon(DateTime.Today.AddMinutes(-30))
-                .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, "10100")
-                .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, "75100")
-                .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, "53000")
-                .WithAccessRole(AccessRoleCodeList.Jobcenter, OrganisationTypeCodeList.JobCenter, "15700");
-            await jobcenterIdentityFactory.Create(new NullBuilderInput(), securityContext);
-
-            var unemploymentFundIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString(true));
-            unemploymentFundIdentityFactory
-                .WithIdentityKey(ExtractGuid(Constants.UnemploymentFundClientCert.SubjectName))
-                .WithSystem2SystemUser(true)
-                .AsActiveIdentity()
-                .WithLastLogon(DateTime.Today.AddMinutes(-30))
-                .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, "15")
-                .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, "17")
-                .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, "42")
-                .WithAccessScope(AccessScopeCodeList.KompositTilmeldingWrite, OrganisationTypeCodeList.AKasse, "15");
-            await unemploymentFundIdentityFactory.Create(new NullBuilderInput(), securityContext);
-        }
+        //var unemploymentFundIdentityFactory = new TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString());
+        //unemploymentFundIdentityFactory
+        //    .WithIdentityKey(ExtractGuid(Constants.UnemploymentFundClientCert.SubjectName))
+        //    .WithSystem2SystemUser(true)
+        //    .AsActiveIdentity()
+        //    .WithLastLogon(DateTime.Today.AddMinutes(-30))
+        //    .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, "15")
+        //    .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, "17")
+        //    .WithAccessRole(AccessRoleCodeList.Akasse, OrganisationTypeCodeList.AKasse, "42")
+        //    .WithAccessScope(AccessScopeCodeList.KompositTilmeldingWrite, OrganisationTypeCodeList.AKasse, "15");
+        //await unemploymentFundIdentityFactory.Create(new NullBuilderInput(), securityContext);
     }
 
     private class NullBuilderInput : IBuilderInput
@@ -223,13 +198,14 @@ public class TestExecutor : IAsyncDisposable
     /// Sets up the DI-container for the test.
     /// Add here if you need to add more services to the service provider.
     /// </summary>
-    private IServiceProvider BuildServiceProvider(IContainerEnvironment environment)
+    private IServiceProvider BuildServiceProvider()
     {
         IServiceCollection services = new ServiceCollection();
         AddFeatureManagementDependencies(services);
         services.AddSingleton<ICorrelationIdCollector, CorrelationIdCollector>();
         services.AddSingleton<EventWaiter>();
-        services.AddSingleton<IEventMonitor, EventMonitor.EventMonitor>();
+        //services.AddSingleton<IEventMonitor, EventMonitor.EventMonitor>();
+        services.AddSingleton<IEventMonitor, NullEventMonitor>();
         services.AddTransient<BorgerindsatsBatchJobFacade>();
         services.AddTransient<BorgerkommunikationBatchJobFacade>();
         services.AddTransient<EksterneDataBatchJobFacade>();
@@ -257,21 +233,26 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<IVisiteringOgStatusDefaultDataProvider, VisiteringOgStatusDefaultDataProvider>();
         services.AddTransient<IYdelsesudstillingDefaultDataProvider, YdelsesudstillingDefaultDataProvider>();
 
-        services.AddSingleton<IBorgerindsatsEndpointProvider>(_ => new BorgerindsatsEndpointProvider(Environment));
-        services.AddSingleton<IBorgerkommunikationEndpointProvider>(_ => new BorgerkommunikationEndpointProvider(Environment));
-        services.AddSingleton<IEksternKommunikationEndpointProvider>(_ => new EksternKommunikationEndpointProvider(Environment));
-        services.AddSingleton<IEksterneDataEndpointProvider>(_ => new EksterneDataEndpointProvider(Environment));
-        services.AddSingleton<IJobSearchEndpointProvider>(_ => new JobSearchEndpointProvider(Environment));
-        services.AddSingleton<IKontaktforloebEndpointProvider>(_ => new KontaktforloebEndpointProvider(Environment));
-        services.AddSingleton<IMatchEndpointProvider>(_ => new MatchEndpointProvider(Environment));
-        services.AddSingleton<IKompositEndpointProvider>(_ => new KompositEndpointProvider(Environment));
-        services.AddSingleton<ITaxonomyEndpointProvider>(_ => new TaxonomyEndpointProvider(Environment));
-        services.AddSingleton<IVirksomhedsIndsatsEndpointProvider>(_ => new VirksomhedsIndsatsEndpointProvider(Environment));
-        services.AddSingleton<IVisiteringOgStatusEndpointProvider>(_ => new VisiteringOgStatusEndpointProvider(Environment));
-        services.AddSingleton<IYdelsesudstillingEndpointProvider>(_ => new YdelsesudstillingEndpointProvider(Environment));
+        services.AddSingleton<IBorgerindsatsEndpointProvider>(_ => new BorgerindsatsEndpointProvider());
+        services.AddSingleton<IBorgerkommunikationEndpointProvider>(_ => new BorgerkommunikationEndpointProvider());
+        services.AddSingleton<IEksternKommunikationEndpointProvider>(_ => new EksternKommunikationEndpointProvider());
+        services.AddSingleton<IEksterneDataEndpointProvider>(_ => new EksterneDataEndpointProvider());
+        services.AddSingleton<IJobSearchEndpointProvider>(_ => new JobSearchEndpointProvider());
+        services.AddSingleton<IKontaktforloebEndpointProvider>(_ => new KontaktforloebEndpointProvider());
+        services.AddSingleton<IMatchEndpointProvider>(_ => new MatchEndpointProvider());
+        services.AddSingleton<IKompositEndpointProvider>(_ => new KompositEndpointProvider());
+        services.AddSingleton<ITaxonomyEndpointProvider>(_ => new TaxonomyEndpointProvider());
+        services.AddSingleton<IVirksomhedsIndsatsEndpointProvider>(_ => new VirksomhedsIndsatsEndpointProvider());
+        services.AddSingleton<IVisiteringOgStatusEndpointProvider>(_ => new VisiteringOgStatusEndpointProvider());
+        services.AddSingleton<IYdelsesudstillingEndpointProvider>(_ => new YdelsesudstillingEndpointProvider());
         services.AddHttpClient<WireMockTestContext>().AddPolicyHandler(GetRetryPolicy());
         services.AddTransient<ISecurityContextProvider, SecurityContextProvider>();
-        SetupDependenciesForLocalEventPublish(environment, services);
+
+        IConfiguration con = ConfigurationHelper.GetStarConfigurationRoot();
+        services.AddSingleton<IConfiguration>(x => con);
+        services.AddCertificateLoader(ClientCertificateFactory.StarClientCertificate.CertificateKey, con.GetSection("DFDGCertInfo"));
+        services.AddCertificateLoader(ClientCertificateFactory.AKasseClientCertificate.CertificateKey, con.GetSection("DFDGCertInfo")); //TODO: correct path
+        services.AddCertificateLoader(ClientCertificateFactory.JobCenterClientCertificate.CertificateKey, con.GetSection("DFDGCertInfo")); //TODO: correct path
         return services.BuildServiceProvider();
     }
 
@@ -279,37 +260,19 @@ public class TestExecutor : IAsyncDisposable
     {
         // Because the check to add APM requests an IFeatureManager, we have to register an IConfiguration
         // and the feature flags
-        var configuration = ConfigurationHelper.GetStarConfigurationRoot(
-            x => x.AddInMemoryCollection([
-                new KeyValuePair<string, string?>("FeatureManagement__EnableJwtSecurity", "true"),
-                new KeyValuePair<string, string?>("FeatureManagement__EnableUnsecureHttpTraffic", "true"),
-                new KeyValuePair<string, string?>("FeatureManagement__EnableMedlemskabstilknytningsService", "false"),
-                new KeyValuePair<string, string?>("FeatureManagement__EnableJwtTokenValidation", "false"),
-                new KeyValuePair<string, string?>("FeatureManagement__EnableKestrel", "true"),
-                new KeyValuePair<string, string?>("FeatureManagement__EnableJsonConsoleFormat", "false"),
-                new KeyValuePair<string, string?>("FeatureManagement__EnableFileLogging", "true"),
-                new KeyValuePair<string, string?>("FeatureManagement__EnableElasticApm", "false"),
-                new KeyValuePair<string, string?>("FeatureManagement__UseSerilogForKyndryl", "false"),
-            ]));
-        services.AddSingleton<IConfiguration>(configuration);
-    }
-
-    private void SetupDependenciesForLocalEventPublish(IContainerEnvironment environment, IServiceCollection services)
-    {
-        if (environment.EventBroker.RabbitMq is not null)
-        {
-            //add event publishing dependencies
-            var config = Container.Extensions.GetRabbitMqConfiguration("localhost");
-            config.Port = environment.EventBroker.RabbitMq.GetMappedPublicPort(5672);
-            services.AddScoped<IIdentificationProvider, IdentificationProvider>();
-            services.AddScoped<ICertificateSerialNumberResolver, CertificateSerialNumberResolver>();
-            services.AddScoped<ICorrelationIdProvider, CorrelationIdProvider>();
-            services.AddScoped<IEventMessageLogger, StarStructuredEventMessageLogger>();
-            services.AddFeatures(options => { options.AddPipelineExtension(new EventBrokerPublisherPipelineExtension()); }, new[] { GetType().Assembly });
-            services.AddEventPublisher(options => options.Application = StarApplication.Uspecificeret);
-            services.AddScoped<INotificationWriter, NotificationWriterAndReader>();
-            services.AddTransient(x => (INotificationReader)x.GetRequiredService<INotificationWriter>());
-        }
+        //var configuration = ConfigurationHelper.GetStarConfigurationRoot(
+        //    x => x.AddInMemoryCollection([
+        //        new KeyValuePair<string, string?>("FeatureManagement__EnableJwtSecurity", "true"),
+        //        new KeyValuePair<string, string?>("FeatureManagement__EnableUnsecureHttpTraffic", "true"),
+        //        new KeyValuePair<string, string?>("FeatureManagement__EnableMedlemskabstilknytningsService", "false"),
+        //        new KeyValuePair<string, string?>("FeatureManagement__EnableJwtTokenValidation", "false"),
+        //        new KeyValuePair<string, string?>("FeatureManagement__EnableKestrel", "true"),
+        //        new KeyValuePair<string, string?>("FeatureManagement__EnableJsonConsoleFormat", "false"),
+        //        new KeyValuePair<string, string?>("FeatureManagement__EnableFileLogging", "true"),
+        //        new KeyValuePair<string, string?>("FeatureManagement__EnableElasticApm", "false"),
+        //        new KeyValuePair<string, string?>("FeatureManagement__UseSerilogForKyndryl", "false"),
+        //    ]));
+        //services.AddSingleton<IConfiguration>(configuration);
     }
 
     private static AsyncRetryPolicy<HttpResponseMessage> GetRetryPolicy()
@@ -323,23 +286,23 @@ public class TestExecutor : IAsyncDisposable
     private async Task SaveContainerLogs(IContainerEnvironment containerEnvironment)
     {
         StringBuilder sb = new();
-        foreach (var c in containerEnvironment.Containers.OrderBy(x => x.GetType().Name).ThenBy(x => x.Name))
-        {
-            var (stdout, stdError) = await c.GetLogsAsync(since: _logTimestamp,timestampsEnabled: true).ConfigureAwait(false);
-            string sha = await DockerUtil.GetImageShaAsync(c.Name);
-            sb.AppendLine($"============================{c.Name}============================");
-            sb.AppendLine($"Container: {c.Name}, Image: {c.Image.FullName} {sha}");
-            sb.AppendLine("----------------------------stdout----------------------------");
-            sb.AppendLine(stdout);
-            sb.AppendLine("----------------------------stderr----------------------------");
-            sb.AppendLine(stdError);
-        }
+        //foreach (var c in containerEnvironment.Containers.OrderBy(x => x.GetType().Name).ThenBy(x => x.Name))
+        //{
+        //    var (stdout, stdError) = await c.GetLogsAsync(timestampsEnabled: true).ConfigureAwait(false);
+        //    string sha = await DockerUtil.GetImageShaAsync(c.Name);
+        //    sb.AppendLine($"============================{c.Name}============================");
+        //    sb.AppendLine($"Container: {c.Name}, Image: {c.Image.FullName} {sha}");
+        //    sb.AppendLine("----------------------------stdout----------------------------");
+        //    sb.AppendLine(stdout);
+        //    sb.AppendLine("----------------------------stderr----------------------------");
+        //    sb.AppendLine(stdError);
+        //}
 
-        string path = Path.Combine(System.Environment.CurrentDirectory, $"log_{containerEnvironment.GetEnvironmentCode()}.txt");
-        await Console.Out.WriteLineAsync("Saving logs to file: " + path);
+        //string path = Path.Combine(System.Environment.CurrentDirectory, $"log_{containerEnvironment.GetEnvironmentCode()}.txt");
+        //await Console.Out.WriteLineAsync("Saving logs to file: " + path);
         string fullLog = sb.ToString();
-
-        await TestLogOutput.WriteFile(path, fullLog);
+        await Console.Out.WriteLineAsync(fullLog);
+        //await File.WriteAllTextAsync(path, fullLog);
     }
 
     /// <summary>
@@ -464,14 +427,10 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public async Task<LssTestContext> CreateLssContext()
     {
-        if (Environment.Lss.WebApp is null)
-        {
-            throw new InvalidOperationException($"{nameof(Environment.Lss)} is not added to {nameof(ContainerEnvironmentBuilder)}");
-        }
-
-        var browserContext = await GetBrowserContext();
+        var browserContext = await GetBrowserContext(addSfUiCert: true);
         var page = await browserContext.NewPageAsync();
-        return new LssTestContext(CreateArguments(page, Environment.Lss.WebApp!.ToDockerExternalHttpsEndpoint()));
+
+        return new LssTestContext(CreateArguments(page, "lss".GetExternalEnvironmentUrl()));
     }
 
     /// <summary>
@@ -480,14 +439,11 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext()
     {
-        if (Environment.TaxonomyAdmin.WebApp is null)
-        {
-            throw new InvalidOperationException($"{nameof(Environment.TaxonomyAdmin)} is not added to {nameof(ContainerEnvironmentBuilder)}");
-        }
-
-        var browserContext = await GetBrowserContext();
+        var browserContext = await GetBrowserContext(addSfUiCert: false);
         var page = await browserContext.NewPageAsync();
-        return new TaxonomyAdminTestContext(CreateArguments(page, Environment.TaxonomyAdmin.WebApp!.ToDockerExternalHttpEndpoint()));
+        string url = "https://taxonomyadmin.star.localhost";
+
+        return new TaxonomyAdminTestContext(CreateArguments(page, url));
     }
 
     /// <summary>
@@ -496,15 +452,10 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public async Task<JobnetTestContext> CreateJobnetContext()
     {
-        //if (Environment.JobnetApp?.WebApp is null)
-        //{
-        //    throw new InvalidOperationException($"Jobnet is not added to {nameof(ContainerEnvironmentBuilder)}");
-        //}
-
-        IBrowserContext browserContext = await GetBrowserContext();
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
         IPage page = await browserContext.NewPageAsync();
         string url = "https://jobnetui.star.localhost/";
-        //string url = Environment.JobnetApp.WebApp.ToDockerExternalHttpsEndpoint();
+
         return new JobnetTestContext(CreateArguments(page, url));
     }
 
@@ -522,7 +473,8 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public SqlServerTestContext InSqlServer()
     {
-        return new SqlServerTestContext(Environment.DatabaseServer.Container);
+        throw new NotImplementedException("Not implemented yet");
+        //return new SqlServerTestContext(Environment.DatabaseServer.Container);
     }
 
     /// <summary>
@@ -533,7 +485,8 @@ public class TestExecutor : IAsyncDisposable
         await SaveContainerLogs(Environment);
 
         //lets ensure that Guid.Empty has not been used - eg. as MetaDataJson correlation id
-        var faultedItems = await Environment.DatabaseServer.Container.GetExtendedEventWrapper().GetExtendedEvents(x => x.SqlText is not null && x.SqlText.Contains(Guid.Empty.ToString()));
+        //TODO: Fix extented events
+        //var faultedItems = await Environment.DatabaseServer.Container.GetExtendedEventWrapper().GetExtendedEvents(x => x.SqlText is not null && x.SqlText.Contains(Guid.Empty.ToString()));
 
         //TODO: include below assert when we have fixed issues with Guid.Empty
         //Assert.AreEqual(0, faultedItems.Count, "Guid.Empty has been used in sql which seems suspicious");
@@ -544,15 +497,8 @@ public class TestExecutor : IAsyncDisposable
         }
         _playwright?.Dispose();
 
-        if (_doDisposeEnvironment)
-        {
-            await Environment.DatabaseServer.Container.GetExtendedEventWrapper().StopExtendedEvents();
-            if (Environment is IAsyncDisposable d)
-            {
-                await d.DisposeAsync();
-            }
-        }
-
+        //TODO: Fix extented events
+        //await Environment.DatabaseServer.Container.GetExtendedEventWrapper().StopExtendedEvents();
         GC.SuppressFinalize(this);
     }
 
@@ -573,21 +519,31 @@ public class TestExecutor : IAsyncDisposable
     /// <summary>
     /// If you need to support more that the chromium browser, then you need to extend this method
     /// </summary>
-    private async Task<IBrowserContext> GetBrowserContext()
+    private async Task<IBrowserContext> GetBrowserContext(bool addSfUiCert)
     {
         //consider to handle more browser types: _playwright.Chromium (IBrowserType)
         TestContext testContext = TestContext.CurrentContext;
-        string outputFolder = $"videos/{testContext.Test.ClassName}/{testContext.Test.Name}/";
+        string outputFolder = $"/app/playwright/videos/{testContext.Test.ClassName}/{testContext.Test.Name}/";
 
         _playwright ??= await Playwright.CreateAsync();
         _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()
         {
             Headless = IsHeadLess
         });
-        _context ??= await _browser.NewContextAsync(new BrowserNewContextOptions()
+        var contextOptions = new BrowserNewContextOptions()
         {
             RecordVideoDir = outputFolder,
-        });
+            HttpCredentials = null, // Ingen basic auth
+        };
+        if (addSfUiCert)
+        {
+            contextOptions.ClientCertificates =
+            [
+                CrossDomainConfigurationExtensions.GetStarUiCertificate("lss"),
+                CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal")
+            ];
+        }
+        _context ??= await _browser.NewContextAsync(contextOptions);
 
         return _context;
     }

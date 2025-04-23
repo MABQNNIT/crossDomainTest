@@ -14,11 +14,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
             Jobannonce = new JobannonceFacades(testPerson, securityContext, serviceProvider);
             JobannonceKlassificering = new JobannonceKlassificeringFacades(testPerson, securityContext, serviceProvider);
             PersonJobAd = new PersonJobAdFacades(testPerson, securityContext, serviceProvider);
+            PersonJobAgent = new PersonJobAgentFacades(testPerson, securityContext, serviceProvider);
         }
 
         public CodeListsFacades CodeLists { get; }
         public JobannonceFacades Jobannonce { get; }
         public JobannonceKlassificeringFacades JobannonceKlassificering { get; }
         public PersonJobAdFacades PersonJobAd { get; }
+        public PersonJobAgentFacades PersonJobAgent { get; }
     }
 }

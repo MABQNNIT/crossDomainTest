@@ -1,0 +1,39 @@
+apiVersion: skaffold/v4beta11
+kind: Config
+metadata:
+  name: cross-domain-test
+build:
+  tagPolicy:
+    inputDigest:
+  local:
+    push: false
+    useDockerCLI: true
+    useBuildkit: true
+    concurrency: 10
+  artifacts:
+    - image: cross_domain_test
+      context: ../Source
+      docker:
+        dockerfile: ./Star.CrossDomainTest.Tests/Dockerfile
+        buildArgs:
+          BUILD_CONFIG: Release
+          Starplatform_Nuget_Apikey: "{{ .Starplatform_Nuget_Apikey }}"
+
+deploy:
+  helm:
+    releases:
+      - name: cross-domain-test
+        chartPath: ../charts/cross-domain-test
+        namespace: apps
+        setValueTemplates:
+          container.image.name: "{{ .IMAGE_FULLY_QUALIFIED_cross_domain_test }}"
+          container.image.pullPolicy: IfNotPresent
+          healthCheck: "null"
+        valuesFiles:
+          - ../charts/cross-domain-test/values.yaml
+          - ../../../../base-values.yaml
+
+profiles:
+  - name: prod
+    activation:
+      - env: SKAFFOLD_PROFILE_CROSS_DOMAIN_TEST=prod

@@ -20,8 +20,6 @@ public class BorgerkommunikationTestContext : TestContextBase<Borgerkommunikatio
 
     protected override string GetConnectionString()
     {
-        return Environment.Borgerkommunikation!.Database!.GetConnectionString(true);
+        return Environment.Borgerkommunikation!.Database!.GetConnectionString();
     }
-
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Environment.Borgerkommunikation.GetEventReceiverContainers();
 }

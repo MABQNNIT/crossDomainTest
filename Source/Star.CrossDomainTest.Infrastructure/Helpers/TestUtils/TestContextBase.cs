@@ -13,7 +13,7 @@ public abstract class TestContextBase<T, TBatchJobFacade>
     protected TestPerson TestPerson { get; }
     private readonly TBatchJobFacade _batchJobFacade;
     protected readonly IServiceProvider ServiceProvider;
-
+    
     protected abstract T Create(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider);
 
     private TestContextBase(TestPerson testPerson, TBatchJobFacade batchJobFacade, IServiceProvider serviceProvider, IContainerEnvironment environment)
@@ -94,13 +94,11 @@ public abstract class TestContextBase<T, TBatchJobFacade>
         return new BatchJobCompletedResult(batchJobResult.ReturnCode, batchJob.CorrelationId);
     }
 
-    protected abstract string GetConnectionString();
-
     public Task ExecuteDbOperationAsync(Func<DbHelper, TestPerson, Task> func)
     {
         var dbHelper = new DbHelper(GetConnectionString());
         return func(dbHelper, TestPerson);
     }
 
-    protected abstract IEnumerable<EventReceiverContainer?> EventReceiverContainers { get; }
+    protected abstract string GetConnectionString();
 }

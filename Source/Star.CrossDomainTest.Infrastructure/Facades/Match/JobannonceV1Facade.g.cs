@@ -46,35 +46,34 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
 
         public class GetJobAdSearchRequestDtoWrapper
         {
-            public int PageNumber { get; set; }
-            public int ResultsPerPage { get; set; }
-            public string SearchString { get; set; }
-            public SortTypeCodeList SortValue { get; set; }
-            public ICollection<string> IdsToExclude { get; set; }
-            public AnkiroSearchCodeList HotJob { get; set; }
-            public int? WorkHourMin { get; set; }
-            public int? WorkHourMax { get; set; }
-            public ICollection<string> RegionNames { get; set; }
-            public ICollection<string> CountryNames { get; set; }
-            public ICollection<PostalDistrictTypeCodeList> PostalCodes { get; set; }
-            public ICollection<string> OccupationAreas { get; set; }
-            public ICollection<string> OccupationGroups { get; set; }
-            public ICollection<string> Occupations { get; set; }
-            public ICollection<string> AliasIdentifiers { get; set; }
-            public AnkiroSearchCodeList EmploymentType { get; set; }
-            public AnkiroSearchCodeList ParttimeJob { get; set; }
-            public ICollection<JobTypeCodeList> JobAnnouncementType { get; set; }
-            public DistanceSearchDto DistanceSearch { get; set; }
-            public AnkiroSearchProfileTypeCodeList SearchProfile { get; set; }
-            public Boolean SearchWithSimilarOccupations { get; set; }
-            public AnkiroSearchCodeList WorkPlaceStatic { get; set; }
+             public int PageNumber { get; set; }
+             public int ResultsPerPage { get; set; }
+             public string SearchString { get; set; }
+             public Boolean RemoveFillerWords { get; set; }
+             public SortTypeCodeList SortValue { get; set; }
+             public ICollection<string> IdsToExclude { get; set; }
+             public AnkiroSearchCodeList HotJob { get; set; }
+             public int? WorkHourMin { get; set; }
+             public int? WorkHourMax { get; set; }
+             public ICollection<string> RegionNames { get; set; }
+             public ICollection<string> CountryNames { get; set; }
+             public ICollection<PostalDistrictTypeCodeList> PostalCodes { get; set; }
+             public ICollection<string> OccupationAreas { get; set; }
+             public ICollection<string> OccupationGroups { get; set; }
+             public ICollection<string> Occupations { get; set; }
+             public ICollection<string> AliasIdentifiers { get; set; }
+             public AnkiroSearchCodeList EmploymentType { get; set; }
+             public AnkiroSearchCodeList ParttimeJob { get; set; }
+             public ICollection<JobTypeCodeList> JobAnnouncementType { get; set; }
+             public DistanceSearchDto DistanceSearch { get; set; }
+             public AnkiroSearchProfileTypeCodeList SearchProfile { get; set; }
+             public Boolean SearchWithSimilarOccupations { get; set; }
+             public AnkiroSearchCodeList WorkPlaceStatic { get; set; }
 
-            public GetJobAdSearchRequestDto Build()
-            {
-                return new GetJobAdSearchRequestDto(DistanceSearch, AliasIdentifiers, OccupationAreas, ParttimeJob, OccupationGroups, WorkPlaceStatic, false, WorkHourMax, HotJob,
-                    JobAnnouncementType, CountryNames, WorkHourMin, PostalCodes, RegionNames, ResultsPerPage, PageNumber, SearchProfile, SearchString, SearchWithSimilarOccupations,
-                    SortValue, Occupations, EmploymentType, IdsToExclude);
-            }
+             public GetJobAdSearchRequestDto Build()
+             {
+                 return new GetJobAdSearchRequestDto(DistanceSearch, AliasIdentifiers, OccupationAreas, ParttimeJob, OccupationGroups, WorkPlaceStatic, RemoveFillerWords, WorkHourMax, HotJob, JobAnnouncementType, CountryNames, WorkHourMin, PostalCodes, RegionNames, ResultsPerPage, PageNumber, SearchProfile, SearchString, SearchWithSimilarOccupations, SortValue, Occupations, EmploymentType, IdsToExclude);
+             }
         }
 
         public async Task<GetJobAdUrlDto> GetJobAdUrl(string jobAdExternalIdentifier)

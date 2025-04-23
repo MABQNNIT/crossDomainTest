@@ -17,6 +17,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         CvNoteV1Facade.SetCvNoteRequestDtoWrapper GetDefaultDataForSetCvNoteInCvNoteV1Facade();
         CvSearchProfileV1Facade.CreateCvSearchProfileRequestDtoWrapper GetDefaultDataForCreateCvSearchProfileInCvSearchProfileV1Facade();
         CvSearchProfileV1Facade.UpdateCvSearchProfileRequestDtoWrapper GetDefaultDataForUpdateCvSearchProfileInCvSearchProfileV1Facade();
+        CvSearchProfileV1Facade.UpdateLastUsedDateTimeRequestDtoWrapper GetDefaultDataForUpdateLastUsedDateTimeInCvSearchProfileV1Facade();
         DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade();
         DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade();
         ForbiddenWordV1Facade.CreateForbiddenWordRequestDtoWrapper GetDefaultDataForCreateForbiddenWordInForbiddenWordV1Facade();
@@ -34,5 +35,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         JobOrderV2Facade.UpdateJobOrderResponsibilityRequestDtoWrapper GetDefaultDataForUpdateJobOrderResponsibilityInJobOrderV2Facade();
         JobOrderV2Facade.UpdateJobOrderStatusRequestDtoWrapper GetDefaultDataForUpdateJobOrderStatusInJobOrderV2Facade();
         ProductionUnitV1Facade.SetLogoRequestDtoWrapper GetDefaultDataForSetLogoInProductionUnitV1Facade();
+        ViewedCvV1Facade.SetViewedCvRequestDtoWrapper GetDefaultDataForSetViewedCvInViewedCvV1Facade();
     }
 }

@@ -65,9 +65,162 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
 
              public CreateCitizenMessageRequestDto Build()
              {
-                 return new CreateCitizenMessageRequestDto(CitizenMessageChannelTypeIdentifier, FromUser, ArchiveMessage, MessageVisibleFromDate, MessageVisibleToDate, CitizenMessageTag, 
-                     CitizenMessageResponseTypeIdentifier, ContextTypeIdentifier, CitizenMessageRecipient, PersonCivilRegistrationIdentifierCollection, MessageLatestReply, Text, Title, 
-                     MessageDocumentCollection, MessageImportantIdentifier, ShowInMessagebox);
+                 return new CreateCitizenMessageRequestDto(CitizenMessageChannelTypeIdentifier, FromUser, ArchiveMessage, MessageVisibleFromDate, MessageVisibleToDate, CitizenMessageTag, CitizenMessageResponseTypeIdentifier, ContextTypeIdentifier, CitizenMessageRecipient, PersonCivilRegistrationIdentifierCollection, MessageLatestReply, Text, Title, MessageDocumentCollection, MessageImportantIdentifier, ShowInMessagebox);
+             }
+        }
+
+        public async Task<CreateCitizenMessageReplyResponseDto> CreateCitizenMessageReply(Guid borgerbeskedIdentifier, CreateCitizenMessageReplyRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.CreateCitizenMessageReplyAsync(civilRegistrationIdentifier, borgerbeskedIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<CreateCitizenMessageReplyResponseDto> CreateCitizenMessageReply(Guid borgerbeskedIdentifier, Action<CreateCitizenMessageReplyRequestDtoWrapper>? action = null)
+        {
+            CreateCitizenMessageReplyRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateCitizenMessageReplyInCitizenMessageV1Facade();
+            action?.Invoke(input);
+            CreateCitizenMessageReplyRequestDto body = input.Build();
+
+            return await CreateCitizenMessageReply(borgerbeskedIdentifier, body);
+        }
+
+        public class CreateCitizenMessageReplyRequestDtoWrapper
+        {
+             public FromUserDto FromUser { get; set; }
+             public string Text { get; set; }
+             public ICollection<MessageDocumentDto> MessageDocumentCollection { get; set; }
+
+             public CreateCitizenMessageReplyRequestDto Build()
+             {
+                 return new CreateCitizenMessageReplyRequestDto(FromUser, Text, MessageDocumentCollection);
+             }
+        }
+
+        public async Task<GetCitizenMessageResponseDto> GetCitizenMessage(CitizenMessageContextTypeCodeList? indholdstype, Boolean svarSkalMedtages, Boolean kunUlaeste)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetCitizenMessageAsync(civilRegistrationIdentifier, indholdstype, svarSkalMedtages, kunUlaeste, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetCitizenMessageByIdentifierResponseDto> GetCitizenMessageByIdentifier(Guid borgerbeskedIdentifier)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetCitizenMessageByIdentifierAsync(civilRegistrationIdentifier, borgerbeskedIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetCitizenMessageCompanyResponseDto> GetCitizenMessageCompany(string cvrEnhedsid, string pNummer, Guid virksomhedKontaktIdentifier, CitizenMessageContextTypeCodeList? indholdstype, Boolean svarSkalMedtages, Boolean kunUlaeste)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetCitizenMessageCompanyAsync(cvrEnhedsid, pNummer, virksomhedKontaktIdentifier, indholdstype, svarSkalMedtages, kunUlaeste, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetCitizenMessageDocumentResponseDto> GetCitizenMessageDocument(Guid dokumentIdentifier)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetCitizenMessageDocumentAsync(civilRegistrationIdentifier, dokumentIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task UpdateCitizenMessageMark(Guid borgerbeskedIdentifier, UpdateCitizenMessageMarkRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateCitizenMessageMarkAsync(borgerbeskedIdentifier, civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateCitizenMessageMark(Guid borgerbeskedIdentifier, Action<UpdateCitizenMessageMarkRequestDtoWrapper>? action = null)
+        {
+            UpdateCitizenMessageMarkRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateCitizenMessageMarkInCitizenMessageV1Facade();
+            action?.Invoke(input);
+            UpdateCitizenMessageMarkRequestDto body = input.Build();
+
+            await UpdateCitizenMessageMark(borgerbeskedIdentifier, body);
+        }
+
+        public class UpdateCitizenMessageMarkRequestDtoWrapper
+        {
+             public CitizenMessageMarkTypeCodeList MessageMark { get; set; }
+
+             public UpdateCitizenMessageMarkRequestDto Build()
+             {
+                 return new UpdateCitizenMessageMarkRequestDto(MessageMark);
+             }
+        }
+
+        public async Task UpdateCitizenMessageReplyStatus(Guid borgerbeskedIdentifier, Guid borgerbeskedsvarIdentifier, UpdateCitizenMessageReplyStatusRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateCitizenMessageReplyStatusAsync(borgerbeskedIdentifier, borgerbeskedsvarIdentifier, civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateCitizenMessageReplyStatus(Guid borgerbeskedIdentifier, Guid borgerbeskedsvarIdentifier, Action<UpdateCitizenMessageReplyStatusRequestDtoWrapper>? action = null)
+        {
+            UpdateCitizenMessageReplyStatusRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateCitizenMessageReplyStatusInCitizenMessageV1Facade();
+            action?.Invoke(input);
+            UpdateCitizenMessageReplyStatusRequestDto body = input.Build();
+
+            await UpdateCitizenMessageReplyStatus(borgerbeskedIdentifier, borgerbeskedsvarIdentifier, body);
+        }
+
+        public class UpdateCitizenMessageReplyStatusRequestDtoWrapper
+        {
+             public CitizenMessageStatusTypeCodeList MessageStatus { get; set; }
+             public string CorrectionComment { get; set; }
+
+             public UpdateCitizenMessageReplyStatusRequestDto Build()
+             {
+                 return new UpdateCitizenMessageReplyStatusRequestDto(CorrectionComment, MessageStatus);
+             }
+        }
+
+        public async Task UpdateCitizenMessageStatus(Guid borgerbeskedIdentifier, UpdateCitizenMessageStatusRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateCitizenMessageStatusAsync(borgerbeskedIdentifier, civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateCitizenMessageStatus(Guid borgerbeskedIdentifier, Action<UpdateCitizenMessageStatusRequestDtoWrapper>? action = null)
+        {
+            UpdateCitizenMessageStatusRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateCitizenMessageStatusInCitizenMessageV1Facade();
+            action?.Invoke(input);
+            UpdateCitizenMessageStatusRequestDto body = input.Build();
+
+            await UpdateCitizenMessageStatus(borgerbeskedIdentifier, body);
+        }
+
+        public class UpdateCitizenMessageStatusRequestDtoWrapper
+        {
+             public CitizenMessageStatusTypeCodeList MessageStatus { get; set; }
+             public string CorrectionComment { get; set; }
+
+             public UpdateCitizenMessageStatusRequestDto Build()
+             {
+                 return new UpdateCitizenMessageStatusRequestDto(CorrectionComment, MessageStatus);
              }
         }
 

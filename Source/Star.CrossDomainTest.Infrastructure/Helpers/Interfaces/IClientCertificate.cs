@@ -1,7 +1,8 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+﻿using System.Security.Cryptography.X509Certificates;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 
 internal interface IClientCertificate
 {
-    byte[] RawData { get; }
-    string PasswordClearText { get; }
+    X509Certificate2 GetCertificate2();
 }

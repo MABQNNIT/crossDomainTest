@@ -11,8 +11,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
         public KontaktforloebStatusFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             V1 = new KontaktforloebStatusV1Facade(testPerson, securityContext, serviceProvider);
+            V2 = new KontaktforloebStatusV2Facade(testPerson, securityContext, serviceProvider);
         }
 
         public KontaktforloebStatusV1Facade V1 { get; }
+        public KontaktforloebStatusV2Facade V2 { get; }
     }
 }

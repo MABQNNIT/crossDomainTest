@@ -72,6 +72,12 @@
             throw new NotImplementedException();
         }
 
+        public ContactInformationVerificationV1Facade.CreateVerificationCodeRequestDtoWrapper
+            GetDefaultDataForCreateVerificationCodeInContactInformationVerificationV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public AbonnementV3Facade.CreateSubscriberSystemRequestDtoWrapper GetDefaultDataForCreateSubscriberSystemInAbonnementV3Facade()
         {
             throw new NotImplementedException();

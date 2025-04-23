@@ -1,9 +1,8 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext.Publisher;
-using Star.Foundation.EventBroker.Shared.Notification;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext;
 
-internal class NotificationWriterAndReader : INotificationWriter, INotificationReader
+internal class NotificationWriterAndReader : INotificationReader
 {
     private readonly StringBuilder _stringBuilder = new StringBuilder();
 

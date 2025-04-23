@@ -20,8 +20,6 @@ public class YdelsesudstillingTestContext : TestContextBase<YdelsesudstillingImp
 
     protected override string GetConnectionString()
     {
-        return Environment.Ydelsesudstilling!.Database!.GetConnectionString(true);
+        return Environment.Ydelsesudstilling!.Database!.GetConnectionString();
     }
-
-    protected override IEnumerable<EventReceiverContainer?> EventReceiverContainers => Environment.Ydelsesudstilling.GetEventReceiverContainers();
 }

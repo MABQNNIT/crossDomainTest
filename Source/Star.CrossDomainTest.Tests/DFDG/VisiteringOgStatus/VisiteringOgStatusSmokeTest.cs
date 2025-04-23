@@ -42,7 +42,9 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
                 (Star.VisiteringOgStatus.ClientApi.Shared.AbsenceTypeCodeList)AbsenceTypeCodeList.Sorgorlov,
                 DateTime.Now.AddDays(14),
                 DateTime.Now);
-            await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Absence.V1.CreateAbsence(createAbsenceRequest));
+
+            //TODO: Call as JobCenter
+            await executor.InVisiteringOgStatus().AsStar().Call(x => x.Absence.V1.CreateAbsence(createAbsenceRequest));
 
             UpdateEnrollmentTypeDto updateEnrollment = new UpdateEnrollmentTypeDto(
                 removalDate: DateTime.Now.AddDays(-10),
@@ -63,7 +65,8 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
                     startDate: DateTime.Now.AddDays(-10)
                     );
 
-            _ = await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.IllnessRegistration.V1.CreateIllnessRegistration(illnessRequest));
+            //TODO: Call as JobCenter
+            _ = await executor.InVisiteringOgStatus().AsStar().Call(x => x.IllnessRegistration.V1.CreateIllnessRegistration(illnessRequest));
         }
 
 

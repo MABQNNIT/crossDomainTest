@@ -41,5 +41,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
         UnderretningV1Facade.UpdateUnderretningSvarRequestDtoWrapper GetDefaultDataForUpdateUnderretningSvarInUnderretningV1Facade();
         UnemploymentEnrollmentV1Facade.CreateTilmeldingRequestDtoWrapper GetDefaultDataForCreateUnemploymentEnrollmentInUnemploymentEnrollmentV1Facade();
         VisiteringOgStatusStatusV2Facade.GetPersonExemptionsRequestDtoWrapper GetDefaultDataForGetPersonExemptionsInVisiteringOgStatusStatusV2Facade();
+        VisiteringOgStatusStatusV3Facade.GetPersonExemptionsRequestDtoWrapper GetDefaultDataForGetPersonExemptionsInVisiteringOgStatusStatusV3Facade();
     }
 }

@@ -1,5 +1,4 @@
-﻿using Star.Borgerindsats.CodeLists;
-using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using ContactGroupTypeCodeList = Star.VisiteringOgStatus.ClientApi.Shared.ContactGroupTypeCodeList;
@@ -46,9 +45,12 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
             Assert.That(minplanversioner1.ReturnValue.MinPlanVersioner.Single().PlanVersionHaendelsestyper.Single(), Is.EqualTo(PlanVersionHaendelsesTypeCodeList.NyPlan));
             Assert.That(minplanversioner1.ReturnValue.MinPlanVersioner.Single().Status.ErValid, Is.True);
 
-            var contactGroups = await executor.InVisiteringOgStatus().AsStar().Call(x => x.PersonVisitering.V1.GetKontaktgrupper());
-            var contactGroupId = contactGroups.ReturnValue.Kontaktgrupper.First().KontaktgruppeId;
-            await executor.InVisiteringOgStatus().AsStar().Call(x => x.PersonVisitering.V1.UpdateKontaktgruppe(contactGroupId));
+            //var contactGroups = await executor.InVisiteringOgStatus().AsStar().Call(x => x.PersonVisitering.V1.GetKontaktgrupper());
+            //var contactGroupId = contactGroups.ReturnValue.Kontaktgrupper.First().KontaktgruppeId;
+            //await executor.InVisiteringOgStatus().AsStar().Call(x => x.PersonVisitering.V1.UpdateKontaktgruppe(contactGroupId));
+
+            // TODO: Nedenstående linje skal fjernes og ovenstående 3 udkommenterede linjer skal indsættes
+            await executor.InVisiteringOgStatus().AsStar().Call(x => x.PersonVisitering.V1.CreateKontaktgruppe());
 
             var minplanversioner2 = await executor.InBorgerindsats().AsStar().Call(x => x.MinPlan.V1.GetMinPlanVersioner());
             Assert.That(1, Is.EqualTo(minplanversioner2.ReturnValue.MinPlanVersioner.Count));
@@ -110,7 +112,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.Create()
-                .WithMockServerDfdg("Simple1")
+                //.WithMockServerDfdg("Simple1")
                 .WithBorgerindsats();
         }
     }

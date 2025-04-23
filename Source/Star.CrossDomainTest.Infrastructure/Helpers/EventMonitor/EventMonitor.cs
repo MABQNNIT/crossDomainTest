@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Event;
+﻿using MassTransit.Internals;
+using Star.CrossDomainTest.Infrastructure.Helpers.Event;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
@@ -28,9 +29,9 @@ internal class EventMonitor : EventMonitorBase, IEventMonitor
 
         foreach (var publishedEvent in publishedEvents)
         {
-            IEnumerable<IContainer> listeningContainers = await ResolveListeningContainers(environment, publishedEvent);
+            IEnumerable<string> listeningContainers = await ResolveListeningContainers(environment, publishedEvent).ToListAsync();
 
-            await Console.Out.WriteLineAsync($"Published event of type {publishedEvent.FullName}. Listening containers: {string.Join(", ", listeningContainers.Select(x => x.Name))}");
+            //await Console.Out.WriteLineAsync($"Published event of type {publishedEvent.FullName}. Listening containers: {string.Join(", ", listeningContainers.Select(x => x.Name))}");
 
             foreach (var listeningContainer in listeningContainers)
             {

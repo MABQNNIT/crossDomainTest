@@ -1,3 +1,3 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
+﻿//namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
 
-public record UsernamePassword(string UserName, string Password);
+//public record UsernamePassword(string UserName, string Password);

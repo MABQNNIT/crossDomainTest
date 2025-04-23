@@ -1,6 +1,6 @@
 ﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
 
-public class LssEndpointProvider : ILssEndpointProvider
+public class LssEndpointProvider : EndpointProviderBase, ILssEndpointProvider
 {
     private readonly IContainerEnvironment _environment;
 
@@ -9,5 +9,5 @@ public class LssEndpointProvider : ILssEndpointProvider
         _environment = environment;
     }
 
-    public string GetEndpoint() => $"https://localhost:{_environment!.Lss.WebApp!.GetMappedPublicPort(443)}";
+    protected override string ApplicationName => "lss";
 }

@@ -17,6 +17,27 @@
             throw new NotImplementedException();
         }
 
+        public CitizenMessageV1Facade.CreateCitizenMessageReplyRequestDtoWrapper GetDefaultDataForCreateCitizenMessageReplyInCitizenMessageV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public CitizenMessageV1Facade.UpdateCitizenMessageMarkRequestDtoWrapper GetDefaultDataForUpdateCitizenMessageMarkInCitizenMessageV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public CitizenMessageV1Facade.UpdateCitizenMessageReplyStatusRequestDtoWrapper
+            GetDefaultDataForUpdateCitizenMessageReplyStatusInCitizenMessageV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public CitizenMessageV1Facade.UpdateCitizenMessageStatusRequestDtoWrapper GetDefaultDataForUpdateCitizenMessageStatusInCitizenMessageV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public FagprofessionelKontaktV1Facade.CreateFagprofessionelKontaktForBorgerRequestDtoWrapper GetDefaultDataForCreateFagprofessionelKontaktForBorgerInFagprofessionelKontaktV1Facade()
         {
             throw new NotImplementedException();
@@ -62,12 +83,23 @@
             throw new NotImplementedException();
         }
 
+        public PersonContactInformationV1Facade.CreatePersonContactDataDtoWrapper GetDefaultDataForCreatePersonContactDataInPersonContactInformationV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public PersonkommentarV1Facade.CreatePersonkommentarRequestDtoWrapper GetDefaultDataForCreatePersonkommentarInPersonkommentarV1Facade()
         {
             throw new NotImplementedException();
         }
 
         public PersonkommentarV2Facade.CreatePersonkommentarRequestDtoWrapper GetDefaultDataForCreatePersonkommentarInPersonkommentarV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonNotificationReminderV1Facade.SavePersonNotificationReminderDtoWrapper
+            GetDefaultDataForSavePersonNotificationDataInPersonNotificationReminderV1Facade()
         {
             throw new NotImplementedException();
         }
@@ -88,6 +120,45 @@
         }
 
         public UnemploymentFundV1Facade.CreateUnemploymentFundMembershipRequestDtoWrapper GetDefaultDataForCreateUnemploymentFundMembershipInUnemploymentFundV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnemploymentFundV1Facade.UpdateMembershipCancellationDtoWrapper GetDefaultDataForMembershipCancellationInUnemploymentFundV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnemploymentFundV1Facade.RecallMembershipRegistrationRequestDtoWrapper GetDefaultDataForRecallMembershipRegistrationInUnemploymentFundV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnemploymentFundV1Facade.UpdateMembershipRegistrationRequestDtoWrapper
+            GetDefaultDataForUpdateUnemploymentFundMembershipRegistrationInUnemploymentFundV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnemploymentFundMembershipV1Facade.CreateUnemploymentFundMembershipRequestDtoWrapper
+            GetDefaultDataForCreateUnemploymentFundMembershipInUnemploymentFundMembershipV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnemploymentFundMembershipV1Facade.UpdateMembershipCancellationDtoWrapper GetDefaultDataForMembershipCancellationInUnemploymentFundMembershipV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnemploymentFundMembershipV1Facade.RecallMembershipRegistrationRequestDtoWrapper
+            GetDefaultDataForRecallMembershipRegistrationInUnemploymentFundMembershipV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UnemploymentFundMembershipV1Facade.UpdateMembershipRegistrationRequestDtoWrapper
+            GetDefaultDataForUpdateUnemploymentFundMembershipRegistrationInUnemploymentFundMembershipV1Facade()
         {
             throw new NotImplementedException();
         }
@@ -134,7 +205,10 @@
 
         public JobcentertilknytningV1Facade.UpdateJobcentertilknytningRequestDtoWrapper GetDefaultDataForUpdateJobcentertilknytningInJobcentertilknytningV1Facade()
         {
-            throw new NotImplementedException();
+            return new JobcentertilknytningV1Facade.UpdateJobcentertilknytningRequestDtoWrapper
+            {
+                JobcenterKode = 10100
+            };
         }
 
         public PersonkommentarV1Facade.UpdatePersonkommentarRequestDtoWrapper GetDefaultDataForUpdatePersonkommentarInPersonkommentarV1Facade()

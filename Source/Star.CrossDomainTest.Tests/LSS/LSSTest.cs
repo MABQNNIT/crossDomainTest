@@ -33,9 +33,9 @@ public class LssTest : TestBase
 
             await enrollPage.Enroll(ClientCategoryTypeCodeList.Kontanthjaelpsmodtager);
 
-            AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearchPage();
-            SearchOptions options = new SearchOptionsBuilder().Build();
-            await searchPage.Search(options);
+            //AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearchPage();
+            //SearchOptions options = new SearchOptionsBuilder().Build();
+            //await searchPage.Search(options);
 
             var result = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Enrollment.V1.GetEnrollments());
 

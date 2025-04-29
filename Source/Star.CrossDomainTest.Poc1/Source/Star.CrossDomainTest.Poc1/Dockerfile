@@ -1,4 +1,4 @@
-FROM starplatform.azurecr.io/star-dotnet-sdk:1.0.1 AS build
+FROM starplatform.azurecr.io/star-dotnet9-sdk:2025.2.8 AS build
 
 ARG Starplatform_Nuget_Apikey
 ARG BUILD_CONFIG=Release

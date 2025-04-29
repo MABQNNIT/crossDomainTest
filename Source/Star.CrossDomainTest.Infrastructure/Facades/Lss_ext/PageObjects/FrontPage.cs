@@ -1,4 +1,5 @@
 ﻿using Microsoft.Playwright;
+using System.Runtime.ConstrainedExecution;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 
@@ -13,13 +14,20 @@ public class FrontPage : LssPageObjectBase<FrontPage>
         _searchButton = Arguments.Page.GetByTestId("PersonSearchButton").First;
     }
 
-    public Task<StatusPage> LookupPerson(string? cpr = null)
+    public async Task<StatusPage> LookupPerson(string? cpr = null)
     {
-        return Execute(async arguments =>
-        {
             await _searchCprInput.FillAsync(cpr ?? Arguments.TestExecutor.TestPerson.CivilRegistrationIdentifier);
             await _searchButton.ClickAsync();
-            return new StatusPage(arguments);
-        });
+            return new StatusPage(Arguments);
+    }
+
+    public async Task<AdvancedPersonSearchPage> GotoAdvancedPersonSearchPage()
+    {
+        await Arguments.Page.GetByRole(AriaRole.Cell, new() { Name = "Søgning", Exact = true }).Locator("a").ClickAsync();
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.Load);
+
+        await Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Personer (udvidet søgning)" }).ClickAsync();
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.Load);
+        return new AdvancedPersonSearchPage(Arguments);
     }
 }

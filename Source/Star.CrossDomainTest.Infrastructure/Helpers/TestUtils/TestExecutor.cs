@@ -527,7 +527,9 @@ public class TestExecutor : IAsyncDisposable
     {
         //consider to handle more browser types: _playwright.Chromium (IBrowserType)
         TestContext testContext = TestContext.CurrentContext;
-        string outputFolder = $"/app/playwright/videos/{testContext.Test.ClassName}/{testContext.Test.Name}/";
+
+        string prefix = ServiceProvider.GetRequiredService<IConfiguration>().GetValue<string>("TestResultsPath") ?? "/app/playwright/";
+        string outputFolder = prefix + $"videos/{testContext.Test.ClassName}/{testContext.Test.Name}/";
 
         _playwright ??= await Playwright.CreateAsync();
         _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()

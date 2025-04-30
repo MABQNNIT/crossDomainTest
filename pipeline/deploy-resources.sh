@@ -26,6 +26,8 @@ helm upgrade --install star-config \
     --wait-for-jobs \
     --timeout 5m
 
+sleep 20
+
 # Install/Upgrade ca-bundler
 echo "Installing/Upgrading ca-bundler..."
 helm upgrade --install ca-bundler \

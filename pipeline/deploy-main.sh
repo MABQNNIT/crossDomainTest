@@ -23,4 +23,8 @@ helm upgrade --install cross-domain-test \
     --wait-for-jobs \
     --timeout 2m
 
+POD_NAME=$(kubectl get pods -l job-name=cross-domain-test-* -o jsonpath='{.items[0].metadata.name}')
+
+kubectl cp $POD_NAME:/app/test-results $(Build.ArtifactStagingDirectory)/test-results
+
 echo "Main deployment completed successfully" 

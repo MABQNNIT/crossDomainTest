@@ -121,13 +121,15 @@ stages:
               inlineScript: |
                 AUTH_TOKEN=$(kubectl get secret regcred -n argocd -o jsonpath='{.data.\.dockerconfigjson}' | base64 -d)
 
+                PASSWORD=$(echo "$AUTH_TOKEN" | jq -r '.auths.starplatform.password')
 
-                echo "AUTH_TOKEN: $AUTH_TOKEN"
+                # echo "PASSWORD: $PASSWORD"
+                # echo "AUTH_TOKEN: $AUTH_TOKEN"
 
                 export HELM_EXPERIMENTAL_OCI=1
 
                 echo "Logging into Helm repository..."
-                echo "$AUTH_TOKEN" | helm registry login starplatform.azurecr.io --username 00000000-0000-0000-0000-000000000000 --password-stdin
+                echo "$PASSWORD" | helm registry login starplatform.azurecr.io --username starplatform --password-stdin
 
           - bash: |
               cd pipeline

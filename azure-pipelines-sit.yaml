@@ -141,7 +141,7 @@ stages:
               # export Version=$(Version)
 
               ./deploy-resources.sh
-              # ./deploy-main.sh
+              ./deploy-main.sh
             name: Deploy
             displayName: Deploy
 

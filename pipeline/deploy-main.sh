@@ -21,6 +21,6 @@ helm upgrade --install cross-domain-test \
     --values "../pipeline/base-values/$Environment/values.yaml" \
     --wait \
     --wait-for-jobs \
-    --timeout 5m
+    --timeout 2m
 
 echo "Main deployment completed successfully" 

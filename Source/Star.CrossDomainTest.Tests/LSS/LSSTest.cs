@@ -49,7 +49,7 @@ public class LssTest : TestBase
 
             AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearchPage();
             SearchOptions options = SearchOptionsBuilder.Create().AsDagpengeModtager().Build();
-            await searchPage.GetRandom8DigitNumberAsync(options);
+            var number = await searchPage.GetRandomTestMitID(options);
         }
     }
 

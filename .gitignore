@@ -11,6 +11,8 @@
 # User-specific files (MonoDevelop/Xamarin Studio)
 *.userprefs
 *.Before
+**/charts/**/charts
+Chart.lock
 
 # Build results
 [Dd]ebug/

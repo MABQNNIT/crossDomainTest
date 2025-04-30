@@ -1,0 +1,17 @@
+# Are we using argoCD or not (enable/disable helm hooks)
+argoCD: false
+isLocal: false
+
+# The store for Azure Key Vault
+secretStore: cluster-starplatform-store
+
+# The certificates
+certificates:
+  pfxs:
+    sysOrgDfdgCert:
+      name: sysOrgDfdgCert
+      certificateRef: dfdg-cert
+      passwordRef: dfdg-certificate-pw
+    starUiCertificate:
+      name: starUiCertificate
+      certificateRef: sf-ui-pfx

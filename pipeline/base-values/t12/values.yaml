@@ -1,0 +1,72 @@
+network:
+  defaults:
+    domain: startest.dk
+
+    environment:
+      extend: true
+      name: t12
+
+  endpoints:
+    # Domains
+    ydelsesudstilling:
+      name: ydelsesudstilling
+    taxonomy:
+      name: taxonomy
+    eksternedata:
+      name: eksternedata
+    eksternkommunikation:
+      name: eksternkommunikation
+    komposit:
+      name: komposit
+    kontaktforloeb:
+      name: kontaktforloeb
+    match:
+      name: match
+    jobsearch:
+      name: jobsearch
+    virksomhedsindsats:
+      name: virksomhedsindsats
+    virksomhedsordning:
+      name: virksomhedsordning
+    borgerindsats:
+      name: borgerindsats
+    borgerkommunikation:
+      name: borgerkommunikation
+    visiteringogstatus:
+      name: visiteringogstatus
+
+    # Frontends
+    stargateUi:
+      name: brugeradministration
+      domain: starplatform.dk
+    taxonomyAdminUi:
+      name: taxonomyadmin
+    jobagUi:
+      name: jobag
+      domain: jobnettest.dk
+    jobnetUi:
+      name: jobnetui
+      domain: starplatform.dk
+    lss:
+      name: landssupport
+    starloginUi:
+      name: login
+    vitasWeb:
+      name: vitasweb
+      domain: starplatform.dk
+
+    revi:
+      name: kommunalrevisiont12
+      domain: starplatform.dk
+
+    # Classic
+    dfdg:
+      name: service
+    vitas:
+      name: vitas
+    jobnetClassic:
+      name: job
+      domain: jobnettest.dk
+    amportal:
+      name: amportal
+      domain: startest.dk

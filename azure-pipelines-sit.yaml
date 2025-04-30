@@ -147,7 +147,6 @@ stages:
   - stage: CleanUpEnvironment
     pool: Cross-Domain-Test
     dependsOn:
-      - InitializeEnvironment
       - Deploy
     condition: always()
     variables:

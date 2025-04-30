@@ -80,10 +80,6 @@ stages:
               # Create namespace
               kubectl create namespace $Namespace
 
-              kubectl get secret regcred -n argocd -o jsonpath='{.data.\.dockerconfigjson}' | base64 -d
-
-              kubectl get secret regcred -n argocd
-
               # Set namespace as output variable
               echo "##vso[task.setvariable variable=Namespace;isOutput=true]$Namespace"
             name: CreateTestNamespace
@@ -110,16 +106,28 @@ stages:
             fetchDepth: 0
 
           - bash: |
-              # Helm repository login
+              curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+            name: InstallAzureCLI
+            displayName: Install Azure CLI
 
-              export HELM_EXPERIMENTAL_OCI=1
+          - task: AzureCLI@2
+            name: LoginToHelmRepository
+            displayName: Login to Helm Repository
 
-              AUTH_TOKEN=$(kubectl get secret regcred -n argocd -o jsonpath='{.data.\.dockerconfigjson}' | base64 -d)
+            inputs:
+              azureSubscription: starplatform-helm-releases
+              scriptType: "bash"
+              scriptLocation: "inlineScript"
+              inlineScript: |
+                AUTH_TOKEN=$(kubectl get secret regcred -n argocd -o jsonpath='{.data.\.dockerconfigjson}' | base64 -d)
 
-              echo "Logging into Helm repository..."
-              helm registry login starplatform.azurecr.io --username 00000000-0000-0000-0000-000000000000 --password $AUTH_TOKEN
-            name: UpdateSkaffoldEnv
-            displayName: Update Skaffold Env
+
+                echo "AUTH_TOKEN: $AUTH_TOKEN"
+
+                export HELM_EXPERIMENTAL_OCI=1
+
+                echo "Logging into Helm repository..."
+                echo "$AUTH_TOKEN" | helm registry login starplatform.azurecr.io --username 00000000-0000-0000-0000-000000000000 --password-stdin
 
           - bash: |
               cd pipeline

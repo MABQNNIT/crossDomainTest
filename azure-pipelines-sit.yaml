@@ -55,18 +55,18 @@ parameters:
         appType: dotnet
 
 stages:
-  # - template: Stages/General/AnalyzeTestPublish.yml@Templates
-  #   parameters:
-  #     Services: ${{ parameters.Services }}
-  #     Charts: ${{ parameters.Charts }}
+  - template: Stages/General/AnalyzeTestPublish.yml@Templates
+    parameters:
+      Services: ${{ parameters.Services }}
+      Charts: ${{ parameters.Charts }}
 
   - stage: Deploy
     pool: Cross-Domain-Test
-    # dependsOn:
-    #   - InitializePipeline
-    #   - PushCharts
-    # variables:
-    #   Version: $[ stageDependencies.InitializePipeline.InitBranchVersion.outputs['GetVersion.NextVersion'] ]
+    dependsOn:
+      - InitializePipeline
+      - PushCharts
+    variables:
+      Version: $[ stageDependencies.InitializePipeline.InitBranchVersion.outputs['GetVersion.NextVersion'] ]
     jobs:
       - job: InitializeNamespace
         steps:
@@ -138,7 +138,7 @@ stages:
               export Environment=t12
               export TestResultsHostPath="$(Build.StagingDirectory)/test-results"
               export Starplatform_Nuget_Apikey=$(System.AccessToken)
-              # export Version=$(Version)
+              export Version=$(Version)
 
               ./deploy-resources.sh
               ./deploy-main.sh

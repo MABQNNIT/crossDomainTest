@@ -1,4 +1,4 @@
-# FROM starplatform.azurecr.io/star-dotnet9-sdk:2025.2.8 AS build
+# FROM starplatform.azurecr.io/star-dotnet-sdk:1.0.1 AS build
 FROM mcr.microsoft.com/playwright/dotnet:v1.51.0-jammy AS build
 
 ARG Starplatform_Nuget_Apikey

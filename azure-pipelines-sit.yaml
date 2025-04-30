@@ -105,33 +105,34 @@ stages:
             clean: true
             fetchDepth: 0
 
-          - task: AzureCLI@2
-            name: DeployCrossDomainTest
-            displayName: Deploy Cross Domain Test
-            inputs:
-              azureSubscription: starplatform-helm-releases
-              scriptType: "bash"
-              scriptLocation: "inlineScript"
-              inlineScript: |
-                az acr login --name starplatform
+          - bash: |
+              # Helm repository login
 
-                export HELM_EXPERIMENTAL_OCI=1
+              export HELM_EXPERIMENTAL_OCI=1
 
-                cd pipeline
-                chmod +x deploy-resources.sh
-                chmod +x deploy-main.sh
+              echo "Logging into Helm repository..."
+              helm registry login oci://starplatform.azurecr.io --username 00000000-0000-0000-0000-000000000000 --password "$(System.AccessToken)"
+            name: UpdateSkaffoldEnv
+            displayName: Update Skaffold Env
 
-                TestResultsHostPath="$(Build.StagingDirectory)/test-results"
+          - bash: |
+              cd pipeline
+              chmod +x deploy-resources.sh
+              chmod +x deploy-main.sh
 
-                # Set the namespace variable
-                export Namespace=$(Namespace)
-                export Environment=t12
-                export TestResultsHostPath=$(TestResultsHostPath)
-                export Starplatform_Nuget_Apikey=$(System.AccessToken)
-                export Version=$(Version)
+              TestResultsHostPath="$(Build.StagingDirectory)/test-results"
 
-                ./deploy-resources.sh
-                ./deploy-main.sh
+              # Set the namespace variable
+              export Namespace=$(Namespace)
+              export Environment=t12
+              export TestResultsHostPath=$(TestResultsHostPath)
+              export Starplatform_Nuget_Apikey=$(System.AccessToken)
+              export Version=$(Version)
+
+              ./deploy-resources.sh
+              ./deploy-main.sh
+            name: Deploy
+            displayName: Deploy
 
           - task: PublishTestResults@2
             displayName: "Test Results"

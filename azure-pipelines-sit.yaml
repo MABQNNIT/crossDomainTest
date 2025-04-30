@@ -80,17 +80,14 @@ stages:
               # Create namespace
               kubectl create namespace $Namespace
 
+              kubectl get secret regcred -n argocd -o yaml | \
+                sed "s/namespace: argocd/namespace: $Namespace/" | \
+                kubectl apply -n $Namespace -f -
+
               # Set namespace as output variable
               echo "##vso[task.setvariable variable=Namespace;isOutput=true]$Namespace"
             name: CreateTestNamespace
             displayName: Create Test Namespace
-
-          - bash: |
-              kubectl get secret regcred -n argocd -o yaml | \
-                sed "s/namespace: argocd/namespace: $(CreateTestNamespace.Namespace)/" | \
-                kubectl apply -n $(CreateTestNamespace.Namespace) -f -
-            name: CopyDockerRegistrySecretToNamespace
-            displayName: Copy Docker Registry Secret To Namespace
 
       - job: Deploy
         dependsOn:

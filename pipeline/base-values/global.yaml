@@ -15,3 +15,98 @@ certificates:
     starUiCertificate:
       name: starUiCertificate
       certificateRef: sf-ui-pfx
+
+######### APM VALUES #########
+apm:
+  external:
+    enabled: true
+    server: "https://apm-test.intern.starplatform.dk:8200"
+
+######### REDIS VALUES #########
+redis:
+  server:
+    enabled: true
+    name: redis
+    namespace: apps
+
+  # Redis users
+  users:
+    authaccessengine:
+      username: authaccessengine
+      passwordRef: authaccessengine-redis-user-pw
+    taxonomyadmin:
+      username: taxonomyadminbff
+      passwordRef: taxonomyadminbff-redis-user-pw
+    jobag:
+      username: jobagbff
+      passwordRef: jobag-redis-user-pw
+    jobnet:
+      username: jobnetbff
+      passwordRef: jobnet-redis-user-pw
+    stargate:
+      username: stargatebff
+      passwordRef: stargate-redis-user-pw
+    virksomhedcms:
+      username: virksomhedcms
+      passwordRef: virksomhedcms-redis-user-pw
+    borgerindsats:
+      username: borgerindsats
+      passwordRef: borgerindsats-redis-user-pw
+    borgerkommunikation:
+      username: borgerkommunikation
+      passwordRef: borgerkommunikation-redis-user-pw
+    eksternedata:
+      username: eksternedata
+      passwordRef: eksternedata-redis-user-pw
+    eksternkommunikation:
+      username: eksternkommunikation
+      passwordRef: eksternkommunikation-redis-user-pw
+    jobsearch:
+      username: jobsearch
+      passwordRef: jobsearch-redis-user-pw
+    komposit:
+      username: komposit
+      passwordRef: komposit-redis-user-pw
+    kontaktforloeb:
+      username: kontaktforloeb
+      passwordRef: kontaktforloeb-redis-user-pw
+    match:
+      username: match
+      passwordRef: match-redis-user-pw
+    taxonomy:
+      username: taxonomy
+      passwordRef: taxonomy-redis-user-pw
+    virksomhedsindsats:
+      username: virksomhedsindsats
+      passwordRef: virksomhedsindsats-redis-user-pw
+    visiteringogstatus:
+      username: visiteringogstatus
+      passwordRef: visiteringogstatus-redis-user-pw
+    ydelsesudstilling:
+      username: ydelsesudstilling
+      passwordRef: ydelsesudstilling-redis-user-pw
+    revi:
+      username: revi
+      passwordRef: revi-redis-user-pw
+    virksomhedsordning:
+      username: virksomhedsordning
+      passwordRef: virksomhedsordning-redis-user-pw
+    startools:
+      username: startools
+      passwordRef: startools-redis-user-pw
+    vitas:
+      username: vitas
+      passwordRef: vitas-redis-user-pw
+
+######### RABBITMQ VALUES #########
+rabbitmq:
+  server:
+    enabled: false
+
+  users:
+    publisher:
+      username: sa.rmq.consumer
+      passwordRef: rabbitmq-user-consumer-pw
+    consumer:
+      username: sa.rmq.consumer
+      passwordRef: rabbitmq-user-consumer-pw

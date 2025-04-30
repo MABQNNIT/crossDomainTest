@@ -133,12 +133,10 @@ stages:
               chmod +x deploy-resources.sh
               chmod +x deploy-main.sh
 
-              TestResultsHostPath="$(Build.StagingDirectory)/test-results"
-
               # Set the namespace variable
               export Namespace=$(Namespace)
               export Environment=t12
-              export TestResultsHostPath=$(TestResultsHostPath)
+              export TestResultsHostPath="$(Build.StagingDirectory)/test-results"
               export Starplatform_Nuget_Apikey=$(System.AccessToken)
               # export Version=$(Version)
 
@@ -173,6 +171,8 @@ stages:
           - bash: |
               kubectl get all -n $(Namespace)
               kubectl get secrets -n $(Namespace)
+              kubectl get events -n $(Namespace)
+              kubectl get pvc -n $(Namespace)
 
               kubectl delete namespace $(Namespace)
             name: CleanUp

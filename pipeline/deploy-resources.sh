@@ -36,6 +36,9 @@ helm upgrade --install ca-bundler \
     --values "./base-values/$Environment/values.yaml" \
     --wait \
     --wait-for-jobs \
-    --timeout 5m
+    --timeout 1m
+
+# Debug ca-bundler rollout
+kubectl get events -n "$Namespace"
 
 echo "Resource deployment completed successfully" 

@@ -73,10 +73,10 @@ stages:
               TestResultsHostPath=$(echo $(Build.StagingDirectory)/test-results)
 
               # Update the variables in skaffold.env
-              sed -i "s/Namespace=.*/Namespace=$(Namespace)/" skaffold.env
-              sed -i "s/Environment=.*/Environment=t12/" skaffold.env
-              sed -i "s/TestResultsHostPath=.*/TestResultsHostPath=$TestResultsHostPath/" skaffold.env
-              sed -i "s/Starplatform_Nuget_Apikey=.*/Starplatform_Nuget_Apikey=$(System.AccessToken)/" skaffold.env
+              sed -i "s/Namespace=.*/Namespace=$(Namespace)/" pipeline/skaffold.env
+              sed -i "s/Environment=.*/Environment=t12/" pipeline/skaffold.env
+              sed -i "s/TestResultsHostPath=.*/TestResultsHostPath=$TestResultsHostPath/" pipeline/skaffold.env
+              sed -i "s/Starplatform_Nuget_Apikey=.*/Starplatform_Nuget_Apikey=$(System.AccessToken)/" pipeline/skaffold.env
 
             name: UpdateSkaffoldEnv
             displayName: Update Skaffold Env

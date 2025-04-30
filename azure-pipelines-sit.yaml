@@ -49,9 +49,9 @@ parameters:
     default:
       - pipelineServiceName: CrossDomainTest
         imageName: cross-domain-test
-        dockerfilePath: Source/Star.Borgerindsats.CrossDomainTest/Dockerfile
+        dockerfilePath: Source/Star.CrossDomainTest.Tests/Dockerfile
         dockerContextPath: ./Source
-        projectFilePath: Source/Star.Borgerindsats.CrossDomainTest/Star.Borgerindsats.CrossDomainTest.csproj
+        projectFilePath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
         appType: dotnet
 
 stages:

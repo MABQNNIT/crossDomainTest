@@ -7,6 +7,14 @@ secretStore: cluster-starplatform-store
 
 # The certificates
 certificates:
+  crts:
+    - name: danske-stat-oces-ca-test
+    - name: danske-stat-oces-udstedende-ca-test
+    - name: dfdg-client-ca
+    - name: letasyl-certificate
+    - name: starplatform-ca-crt
+    - name: startest-ca
+
   pfxs:
     sysOrgDfdgCert:
       name: sysOrgDfdgCert

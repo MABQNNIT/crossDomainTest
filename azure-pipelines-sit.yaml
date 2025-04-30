@@ -106,28 +106,14 @@ stages:
             fetchDepth: 0
 
           - bash: |
-              curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
-            name: InstallAzureCLI
-            displayName: Install Azure CLI
-
-          - task: AzureCLI@2
-            name: LoginToHelmRepository
-            displayName: Login to Helm Repository
-
-            inputs:
-              azureSubscription: starplatform-helm-releases
-              scriptType: "bash"
-              scriptLocation: "inlineScript"
-              inlineScript: |
-                az acr login --name starplatform
-
-          - bash: |
               # Helm repository login
 
               export HELM_EXPERIMENTAL_OCI=1
 
+              AUTH_TOKEN=$(kubectl get secret regcred -n argocd -o jsonpath='{.data.\.dockerconfigjson}' | base64 -d)
+
               echo "Logging into Helm repository..."
-              echo "$(System.AccessToken)" | helm registry login starplatform.azurecr.io --username 00000000-0000-0000-0000-000000000000 --password-stdin
+              echo "$AUTH_TOKEN" | helm registry login starplatform.azurecr.io --username 00000000-0000-0000-0000-000000000000 --password-stdin
             name: UpdateSkaffoldEnv
             displayName: Update Skaffold Env
 

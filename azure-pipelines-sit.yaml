@@ -80,6 +80,9 @@ stages:
               # Create namespace
               kubectl create namespace $Namespace
 
+              # Add pod security labels
+              kubectl label namespace $Namespace pod-security.kubernetes.io/enforce=privileged pod-security.kubernetes.io/audit=privileged pod-security.kubernetes.io/warn=privileged
+
               kubectl get secret regcred -n argocd -o yaml | \
                 sed "s/namespace: argocd/namespace: $Namespace/" | \
                 kubectl apply -n $Namespace -f -

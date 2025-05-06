@@ -47,52 +47,43 @@ public class LssTest : TestBase
             
             try
             {
-                // Navigate to Jobnet Classic site
-                await page.GotoAsync("https://jobtx.jobnettest.dk");
-                
-                // Wait for the page to load
-                await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+                // Navigate to Jobnet Classic site - using the specific test environment URL
+                await page.GotoAsync("https://jobt12.jobnettest.dk/CV");
                 Console.WriteLine("Navigated to Jobnet Classic site");
                 
-                // Handle any potential cookie/consent banners
+                // Click the alternative login link
+                await page.GetByRole(AriaRole.Link, new() { Name = "Har du ikke MitID? Gå til log" }).ClickAsync();
+                
+                // Fill in the username - using the specific test credentials
+                await page.GetByRole(AriaRole.Textbox, new() { Name = "Indtast brugernavn" }).ClickAsync();
+                await page.GetByRole(AriaRole.Textbox, new() { Name = "Indtast brugernavn" }).FillAsync("IngerbethCorynne");
+                
+                // Fill in the password
+                await page.GetByRole(AriaRole.Textbox, new() { Name = "Indtast adgangskode" }).ClickAsync();
+                await page.GetByRole(AriaRole.Textbox, new() { Name = "Indtast adgangskode" }).FillAsync("o7lsijwq");
+                
+                // Click the login button
+                await page.GetByRole(AriaRole.Button, new() { Name = "Log ind" }).ClickAsync();
+                
+                // Wait for navigation to complete
+                await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+                
+                // Navigate to MyPage - as per the example test
+                await page.GotoAsync("https://jobt12.jobnettest.dk/CV/Citizen/MyPage");
+                
+                // Close any popup window that might appear
                 try
                 {
-                    // Look for common cookie/consent buttons (adjust selectors as needed)
-                    var consentButton = await page.QuerySelectorAsync("button:has-text('Accepter')");
-                    if (consentButton != null)
-                    {
-                        await consentButton.ClickAsync();
-                        await page.WaitForTimeoutAsync(1000); // Short wait for banner to disappear
-                    }
+                    await page.GetByRole(AriaRole.Button, new() { Name = "Luk vindue" }).ClickAsync();
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine($"Consent banner handling failed: {ex.Message}");
-                    // Continue with the test even if consent handling fails
+                    Console.WriteLine($"No popup window appeared or failed to close it: {ex.Message}");
+                    // Continue the test even if there's no popup
                 }
                 
-                // Find and click the login button on the main page
-                // This selector will need to be adjusted based on the actual page structure
-                await page.ClickAsync("a:has-text('Log på')");
-                await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-                
-                // Fill in login credentials
-                await page.FillAsync("input[name='signInName']", executor.TestPerson.CivilRegistrationIdentifier);
-                
-                // Fill in password (or PIN code if applicable)
-                await page.FillAsync("input[name='password']", "1234"); // Use appropriate test password
-                
-                // Click the login button
-                await page.ClickAsync("button[type='submit']");
-                
-                // Wait for navigation to complete after login
-                await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-                await page.WaitForTimeoutAsync(2000); // Additional wait to ensure page is loaded
-                
-                // Verify successful login
-                // Look for elements that would only appear when logged in
-                // This could be a username display, a menu item, etc.
-                bool isLoggedIn = await page.IsVisibleAsync(".user-info, .profile-display, .logged-in-indicator");
+                // Verify we're on the MyPage - check for elements that would only appear when logged in
+                bool isLoggedIn = await page.GetByRole(AriaRole.Link, new() { Name = "Log ud" }).IsVisibleAsync();
                 
                 Assert.That(isLoggedIn, Is.True, "Failed to log in to Jobnet Classic");
                 
@@ -103,9 +94,9 @@ public class LssTest : TestBase
                     Path = "jobnet_classic_logged_in.png" 
                 });
                 
-                // Optional: Navigate to a specific page after login
-                // await page.ClickAsync("a:has-text('Min side')");
-                // await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+                // Optional: Log out to complete the test cycle
+                await page.GetByRole(AriaRole.Link, new() { Name = "Log ud" }).ClickAsync();
+                await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
             }
             catch (Exception ex)
             {

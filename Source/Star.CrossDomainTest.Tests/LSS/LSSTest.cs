@@ -31,14 +31,12 @@ public class LssTest : TestBase
             var playwright = await Playwright.CreateAsync();
             var browser = await playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
             {
-                Headless = false // Better for debugging, set to true for CI pipeline
+                Headless = false // Set to false to see the browser window
             });
             
-            // Create a new context with video recording
-            string outputFolder = $"videos/JobnetClassicLogin/";
+            // Create a new context without video recording
             var context = await browser.NewContextAsync(new BrowserNewContextOptions
             {
-                RecordVideoDir = outputFolder,
                 IgnoreHTTPSErrors = true // Important for test environments
             });
             
@@ -47,31 +45,32 @@ public class LssTest : TestBase
             
             try
             {
-                // Navigate to Jobnet Classic site - using the specific test environment URL
                 await page.GotoAsync("https://jobt12.jobnettest.dk/CV");
                 Console.WriteLine("Navigated to Jobnet Classic site");
                 
-                // Click the alternative login link
+                await Task.Delay(5000);
                 await page.GetByRole(AriaRole.Link, new() { Name = "Har du ikke MitID? Gå til log" }).ClickAsync();
                 
-                // Fill in the username - using the specific test credentials
+                await Task.Delay(5000);
                 await page.GetByRole(AriaRole.Textbox, new() { Name = "Indtast brugernavn" }).ClickAsync();
                 await page.GetByRole(AriaRole.Textbox, new() { Name = "Indtast brugernavn" }).FillAsync("IngerbethCorynne");
                 
-                // Fill in the password
+                await Task.Delay(2000);
                 await page.GetByRole(AriaRole.Textbox, new() { Name = "Indtast adgangskode" }).ClickAsync();
                 await page.GetByRole(AriaRole.Textbox, new() { Name = "Indtast adgangskode" }).FillAsync("o7lsijwq");
                 
-                // Click the login button
+                await Task.Delay(2000);
+
                 await page.GetByRole(AriaRole.Button, new() { Name = "Log ind" }).ClickAsync();
                 
-                // Wait for navigation to complete
+                await Task.Delay(2000);
+
                 await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
                 
-                // Navigate to MyPage - as per the example test
+                await Task.Delay(2000);
+
                 await page.GotoAsync("https://jobt12.jobnettest.dk/CV/Citizen/MyPage");
                 
-                // Close any popup window that might appear
                 try
                 {
                     await page.GetByRole(AriaRole.Button, new() { Name = "Luk vindue" }).ClickAsync();
@@ -79,36 +78,20 @@ public class LssTest : TestBase
                 catch (Exception ex)
                 {
                     Console.WriteLine($"No popup window appeared or failed to close it: {ex.Message}");
-                    // Continue the test even if there's no popup
                 }
                 
-                // Verify we're on the MyPage - check for elements that would only appear when logged in
                 bool isLoggedIn = await page.GetByRole(AriaRole.Link, new() { Name = "Log ud" }).IsVisibleAsync();
                 
                 Assert.That(isLoggedIn, Is.True, "Failed to log in to Jobnet Classic");
                 
                 Console.WriteLine("Successfully logged in to Jobnet Classic");
-                
-                // Take a screenshot for verification
-                await page.ScreenshotAsync(new PageScreenshotOptions { 
-                    Path = "jobnet_classic_logged_in.png" 
-                });
-                
-                // Optional: Log out to complete the test cycle
-                await page.GetByRole(AriaRole.Link, new() { Name = "Log ud" }).ClickAsync();
-                await page.WaitForLoadStateAsync(LoadState.NetworkIdle);
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Test failed: {ex.Message}");
                 Console.WriteLine(ex.StackTrace);
                 
-                // Take a screenshot on failure to help with debugging
-                await page.ScreenshotAsync(new PageScreenshotOptions { 
-                    Path = "jobnet_classic_login_failure.png" 
-                });
-                
-                throw; // Re-throw to fail the test
+                throw;
             }
             finally
             {
@@ -120,7 +103,6 @@ public class LssTest : TestBase
             }
         }
     }
-    
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]

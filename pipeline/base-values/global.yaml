@@ -5,6 +5,158 @@ isLocal: false
 # The store for Azure Key Vault
 secretStore: cluster-starplatform-store
 
+######### NETWORK VALUES #########
+network:
+  defaults:
+    domain: starplatform.dk # The default domain for the endpoints
+
+    environment:
+      extend: false
+
+  endpoints:
+    # IAM
+    identityserverbackend:
+      name: identityserver
+      domain: starplatform.dk
+    medlemskabstilknytning:
+      name: medlemskabstilknytning
+      domain: starplatform.dk
+    authaccessengine:
+      name: authaccessengine
+      domain: starplatform.dk
+    authaccessengineInternal:
+      name: authaccessengine-internal
+      domain: starplatform.dk
+    starLoginCertificateOidc:
+      name: certificatelogin
+      domain: starplatform.dk
+    nemLoginOidc:
+      name: nemlogin
+      domain: starplatform.dk
+    starLoginKombitOidc:
+      name: kombitlogin
+      domain: starplatform.dk
+    starLoginTestOidc:
+      name: testlogin
+      domain: starplatform.dk
+
+    # Domains
+    ydelsesudstilling:
+      name: ydelsesudstilling
+      domain: starplatform.dk
+    taxonomy:
+      name: taxonomy
+      domain: starplatform.dk
+    eksternedata:
+      name: eksternedata
+      domain: starplatform.dk
+    eksternkommunikation:
+      name: eksternkommunikation
+      domain: starplatform.dk
+    komposit:
+      name: komposit
+      domain: starplatform.dk
+    kontaktforloeb:
+      name: kontaktforloeb
+      domain: starplatform.dk
+    match:
+      name: match
+      domain: starplatform.dk
+    jobsearch:
+      name: jobsearch
+      domain: starplatform.dk
+    virksomhedsindsats:
+      name: virksomhedsindsats
+      domain: starplatform.dk
+    virksomhedsordning:
+      name: virksomhedsordning
+      domain: starplatform.dk
+    borgerindsats:
+      name: borgerindsats
+      domain: starplatform.dk
+    borgerkommunikation:
+      name: borgerkommunikation
+      domain: starplatform.dk
+    visiteringogstatus:
+      name: visiteringogstatus
+      domain: starplatform.dk
+
+    # Frontends
+    starTools:
+      name: tools
+      domain: starplatform.dk
+    stargateUi:
+      name: brugeradministration
+      domain: starplatform.dk
+    stargateBff:
+      name: brugeradministration
+      domain: starplatform.dk
+    taxonomyAdminUi:
+      name: taxonomyadmin
+      domain: starplatform.dk
+    taxonomyAdminBff:
+      name: taxonomyadmin
+      domain: starplatform.dk
+    jobagUi:
+      name: jobag
+      domain: starplatform.dk
+    jobagBff:
+      name: jobag
+      domain: starplatform.dk
+    jobnetUi:
+      name: jobnet
+      domain: starplatform.dk
+    jobnetBff:
+      name: jobnet
+      domain: starplatform.dk
+    lss:
+      name: landssupport
+      domain: starplatform.dk
+    starloginUi:
+      name: login
+      domain: starplatform.dk
+    vitasWeb:
+      name: vitasweb
+      domain: starplatform.dk
+    revi:
+      name: kommunalrevision
+      domain: starplatform.dk
+    # CMS
+    borgerCms:
+      name: borgercms
+      domain: starplatform.dk
+    virksomhedCms:
+      name: virksomhedcms
+      domain: starplatform.dk
+
+    # Classic
+    dfdg:
+      name: service
+      domain: startest.dk
+    ankiro:
+      protocol: http
+      domain: "10.171.2.188"
+      environment:
+        extend: false
+    jobnetClassic:
+      name: job
+      domain: jobnettest.dk
+    amportal:
+      name: amportal
+      domain: startest.dk
+    vitas:
+      name: vitas
+      domain: startest.dk
+    # External
+    dataforsyningen:
+      domain: api.dataforsyningen.dk
+      environment:
+        extend: false
+    letasyl:
+      domain: testv1.overgivelser.letasyl.dk
+      environment:
+        extend: false
+
 # The certificates
 certificates:
   crts:

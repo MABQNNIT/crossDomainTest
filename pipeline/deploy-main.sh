@@ -17,8 +17,8 @@ helm upgrade --install cross-domain-test \
     --namespace "$Namespace" \
     --version "$Version" \
     --set volume.testResults.hostPath="$TestResultsHostPath" \
-    --values ../pipeline/base-values/global.yaml \
-    --values "../pipeline/base-values/$Environment/values.yaml" \
+    --values ./base-values/global.yaml \
+    --values "./base-values/$Environment/values.yaml" \
     --wait \
     --wait-for-jobs \
     --timeout 2m

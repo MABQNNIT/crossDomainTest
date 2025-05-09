@@ -177,6 +177,6 @@ stages:
               kubectl get events -n $(Namespace)
               kubectl get pvc -n $(Namespace)
 
-              kubectl delete namespace $(Namespace)
+              # kubectl delete namespace $(Namespace)
             name: CleanUp
             displayName: Clean Up

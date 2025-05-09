@@ -1,7 +1,5 @@
 network:
   defaults:
-    domain: startest.dk
-
     environment:
       extend: true
       name: t12
@@ -10,63 +8,57 @@ network:
     # Domains
     ydelsesudstilling:
       name: ydelsesudstilling
+      domain: startest.dk
     taxonomy:
       name: taxonomy
+      domain: startest.dk
     eksternedata:
       name: eksternedata
+      domain: startest.dk
     eksternkommunikation:
       name: eksternkommunikation
+      domain: startest.dk
     komposit:
       name: komposit
+      domain: startest.dk
     kontaktforloeb:
       name: kontaktforloeb
+      domain: startest.dk
     match:
       name: match
+      domain: startest.dk
     jobsearch:
       name: jobsearch
+      domain: jobnettest.dk
     virksomhedsindsats:
       name: virksomhedsindsats
-    virksomhedsordning:
-      name: virksomhedsordning
+      domain: startest.dk
     borgerindsats:
       name: borgerindsats
+      domain: startest.dk
     borgerkommunikation:
       name: borgerkommunikation
+      domain: startest.dk
     visiteringogstatus:
       name: visiteringogstatus
-
-    # Frontends
-    stargateUi:
-      name: brugeradministration
-      domain: starplatform.dk
+      domain: startest.dk
     taxonomyAdminUi:
       name: taxonomyadmin
+      domain: startest.dk
+    taxonomyAdminBff:
+      name: taxonomyadmin
+      domain: startest.dk
+    lss:
+      name: landssupport
+      domain: startest.dk
+    revi:
+      name: kommunalrevision
+      domain: starplatform.dk
     jobagUi:
       name: jobag
       domain: jobnettest.dk
-    jobnetUi:
-      name: jobnetui
-      domain: starplatform.dk
-    lss:
-      name: landssupport
-    starloginUi:
-      name: login
-    vitasWeb:
-      name: vitasweb
-      domain: starplatform.dk
-
-    revi:
-      name: kommunalrevisiont12
-      domain: starplatform.dk
-
-    # Classic
-    dfdg:
-      name: service
-    vitas:
-      name: vitas
-    jobnetClassic:
-      name: job
+    jobagBff:
+      name: jobag
       domain: jobnettest.dk
-    amportal:
-      name: amportal
-      domain: startest.dk
+    ankiro:
+      domain: "10.171.2.145"

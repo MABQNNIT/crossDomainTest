@@ -14,7 +14,7 @@ echo "Applying kustomize resources..."
 kubectl apply -k ./resources/configmaps/ -n $Namespace
 kubectl apply -k ./resources/volumes/ -n $Namespace
 
-sleep 60
+sleep 120
 
 # Install/Upgrade star-config
 echo "Installing/Upgrading star-config..."

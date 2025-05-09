@@ -147,6 +147,7 @@ stages:
               ./deploy-main.sh
             name: Deploy
             displayName: Deploy
+            continueOnError: true
 
           - task: PublishTestResults@2
             displayName: "Test Results"

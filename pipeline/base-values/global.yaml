@@ -5,6 +5,12 @@ isLocal: false
 # The store for Azure Key Vault
 secretStore: cluster-starplatform-store
 
+# The pod configuration
+pod:
+  container:
+    securityContext:
+      enabled: false
+
 ######### NETWORK VALUES #########
 network:
   defaults:

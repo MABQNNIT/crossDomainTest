@@ -14,7 +14,7 @@ echo "Applying kustomize resources..."
 kubectl apply -k ./resources/configmaps/ -n $Namespace
 kubectl apply -k ./resources/volumes/ -n $Namespace
 
-sleep 120
+sleep 20
 
 # Install/Upgrade star-config
 echo "Installing/Upgrading star-config..."
@@ -28,7 +28,7 @@ helm upgrade --install star-config \
     --wait-for-jobs \
     --timeout 5m
 
-sleep 60
+sleep 20
 
 # Install/Upgrade ca-bundler
 echo "Installing/Upgrading ca-bundler..."

@@ -18,10 +18,13 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
                                 _updateJoblogApplicationTypeNetwork, _updateJoblogAppliedDigital, _updateJoblogAppliedPersonal, _updateJoblogAppliedByPhone,
                                 _updatelogOtherEntryDescription, _updatelogOtherEntryName, _updatelogOtherEntryPostalCode, _updatelogOtherEntryCity, _joblogCardEditButtons,
                                 _joblogCardMarkAsClosed, _joblogCardStatusNotApplied, _joblogCardStatusApplied, _joblogCardStatusInterview, _createJoblogUploadJobAdFilePdf,
-                                _createJoblogUploadCvFilePdf, _createJoblogUploadJobApplicationFilePdf, _createLogOtherEntryStatusCompleted;
+                                _createJoblogUploadCvFilePdf, _createJoblogUploadJobApplicationFilePdf, _createLogOtherEntryStatusCompleted, _waitForBffResponse, _waitForSelectorRoleOption;
 
     public JoblogPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
+         
+        //general joblog
+
         _createJoblog = Arguments.Page.GetByTestId("btn-opret-joblog");
         _createLogOtherEntry = Arguments.Page.GetByTestId("btn-opret-anden-aktvitet");
 
@@ -130,14 +133,24 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         _joblogCardStatusInterview = Arguments.Page.Locator("[data-testid^='input-joblogcard-status-samtale-']");
     }
 
-    public Task OpretJoblogObligatoriskeFelterOgFiler(string stilling = "bager", string dato = "25-10-2024", string virksomhedsnavn = "Novo", string postnummer = "8000",
+    public Task OpretJoblogObligatoriskeFelterOgFiler(string stilling = "Bager", string dato = "25-10-2024", string virksomhedsnavn = "Novo", string postnummer = "8000",
                             string by = "aarhus", string ansøgningsdato = "04-04-2024")
     {
         return Execute(async arguments =>
         {
             await _createJoblog.ClickAsync();
             await _createJoblogOccupation.FillAsync(stilling);
-            await _createJoblogOccupation.PressAsync("Enter");
+            Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("bff/OccupationSearch?") && response.Status == 200);
+            await _createJoblog.Locator("[role='option']").WaitForAsync(new LocatorWaitForOptions
+            {
+                State = WaitForSelectorState.Attached
+            });
+            await _createJoblog.Locator("[role='option']").Filter(new LocatorFilterOptions
+            {
+                HasText = stilling 
+            }).ClickAsync();
+
+            //await _createJoblogOccupation.PressAsync("Enter");
             await _createJoblogSubmissionDeadline.FillAsync(dato);
             await _createJoblogWorktimeFulltime.ClickAsync();
             await _createJoblogCompanyname.FillAsync(virksomhedsnavn);

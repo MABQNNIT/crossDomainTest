@@ -468,6 +468,15 @@ public class TestExecutor : IAsyncDisposable
         return new JobnetTestContext(CreateArguments(page, url));
     }
 
+    public async Task<JobnetTestContext> CreateExternalJobnetContext()
+    {
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true);
+        IPage page = await browserContext.NewPageAsync();
+        string url = "https://jobnetui.star.localhost/";
+
+        return new JobnetTestContext(CreateArguments(page, "jobnet".GetExternalEnvironmentUrl()));
+    }
+
     /// <summary>
     /// Gives access to the event broker for sending explicit events.
     /// Primary use case is to simulate events that comes from DFDG Classic.

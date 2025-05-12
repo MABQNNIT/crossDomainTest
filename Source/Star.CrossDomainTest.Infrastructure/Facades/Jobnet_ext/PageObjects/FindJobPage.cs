@@ -11,8 +11,8 @@ public class FindJobPage : JobnetPageObjectWithMenuBase<FindJobPage>
 
     public FindJobPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _searchfieldOccupationOrFirm = Arguments.Page.GetByTestId("input-searchfield-stilling-eller-virksomhed");
-        _searchfieldCityOrArea = Arguments.Page.GetByTestId("input-searchfield-by-eller-omraade");
+        _searchfieldOccupationOrFirm = Arguments.Page.Locator("[data-testid='testId-AsyncAutocomplete'] input[role='combobox']");
+        //_searchfieldCityOrArea = Arguments.Page.GetByTestId("input-searchfield-by-eller-omraade");
         _searchButton = Arguments.Page.GetByTestId("btn-searchbutton-findjob");
         _sortBy = Arguments.Page.GetByTestId("input-sorter-annoncevisning");
         _acceptRequiredCookiesButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Accepter alle cookies" });
@@ -25,8 +25,7 @@ public class FindJobPage : JobnetPageObjectWithMenuBase<FindJobPage>
         {
             var firstElementVisibleFindJobCard = _findJobCard.First;
             await firstElementVisibleFindJobCard.IsVisibleAsync();
-            await _searchfieldOccupationOrFirm.FillAsync(stilling);
-            await _searchfieldCityOrArea.FillAsync(by);
+            await _searchfieldOccupationOrFirm.FillAsync(stilling + " " + by);
             await _searchButton.ClickAsync();
         });
     }

@@ -36,7 +36,7 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         return new FindJobPage(Arguments);
     }
 
-    public Task<FindJobUdenLogindPage> OpenFindJobUdenLogind(string stilling = "bager")
+    public Task<FindJobUdenLogindPage> OpenFindJobUdenLogind(string stilling = "")
     {
         return Execute(async arguments =>
         {

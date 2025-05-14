@@ -12,8 +12,8 @@ public class LssTestContext : UiTestContextBase
     {
         FrontPage fe = new FrontPage(Arguments);
         await fe.Goto();
-        var v = await fe.GetHtml();
-        throw new Exception(v);
+        //var v = await fe.GetHtml();
+        //throw new Exception(Arguments.BaseUri.ToString() + v);
         return fe;
     }
 }

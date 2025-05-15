@@ -18,7 +18,6 @@ public class LssTest : TestBase
     [Category("Miljoesikring")]
     public async Task EnrollCitizen()
     {
-        throw new NotImplementedException("Avavav");
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
         TestPersonBuilder builder = TestPersonBuilder.CreateFromCpr(cprs.First());
@@ -39,7 +38,15 @@ public class LssTest : TestBase
             result.ReturnValue.Enrollments.Last().ClientCategoryTypeId.Should().Be(VisiteringOgStatus.ClientApi.Shared.ClientCategoryTypeCodeList.Kontanthjaelpsmodtager);
         }
     }
-    
+
+    [Test, Owner(Team.Plan)]
+    [JiraIssue("TODO")]
+    [Category("Miljoesikring")]
+    public async Task Dummy()
+    {
+        throw new NotImplementedException("This dummy test should be deleted.");
+    }
+
 
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]

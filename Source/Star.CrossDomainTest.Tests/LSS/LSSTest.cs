@@ -18,6 +18,7 @@ public class LssTest : TestBase
     [Category("Miljoesikring")]
     public async Task EnrollCitizen()
     {
+        throw new NotImplementedException("Avavav");
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
         TestPersonBuilder builder = TestPersonBuilder.CreateFromCpr(cprs.First());

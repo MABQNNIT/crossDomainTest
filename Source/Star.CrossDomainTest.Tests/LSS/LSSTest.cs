@@ -41,6 +41,14 @@ public class LssTest : TestBase
 
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
+    [Category("Miljoesikring")]
+    public async Task EnrollCitizen2()
+    {
+        throw new NotImplementedException("Avavav");
+    }
+
+    [Test, Owner(Team.Plan)]
+    [JiraIssue("TODO")]
     public async Task EventTest()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()

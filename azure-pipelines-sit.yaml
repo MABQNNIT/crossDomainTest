@@ -155,11 +155,11 @@ stages:
               testResultsFormat: "VSTest"
               testResultsFiles: "$(Build.ArtifactStagingDirectory)/**/*.trx"
 
-          - task: PublishPipelineArtifact@1
-            displayName: "Playwright Videos"
-            inputs:
-              targetPath: $(Build.ArtifactStagingDirectory)/**/*.webm
-              artifact: playwright-artifacts
+          # - task: PublishPipelineArtifact@1
+          #   displayName: "Playwright Videos"
+          #   inputs:
+          #     targetPath: $(Build.ArtifactStagingDirectory)/**/*.webm
+          #     artifact: playwright-artifacts
 
   # Clean up environment after test run
   - stage: CleanUpEnvironment

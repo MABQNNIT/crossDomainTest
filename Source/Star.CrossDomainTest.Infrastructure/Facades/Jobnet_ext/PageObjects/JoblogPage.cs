@@ -20,6 +20,8 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
                                 _joblogCardMarkAsClosed, _joblogCardStatusNotApplied, _joblogCardStatusApplied, _joblogCardStatusInterview, _createJoblogUploadJobAdFilePdf,
                                 _createJoblogUploadCvFilePdf, _createJoblogUploadJobApplicationFilePdf, _createLogOtherEntryStatusCompleted, _waitForBffResponse, _waitForSelectorRoleOption;
 
+    private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponse200BFF;
+
     public JoblogPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
          
@@ -131,6 +133,12 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         _joblogCardStatusNotApplied = Arguments.Page.Locator("[data-testid^='input-joblogcard-status-ikke-soegt-']");
         _joblogCardStatusApplied = Arguments.Page.Locator("[data-testid^='input-joblogcard-status-soegt-']");
         _joblogCardStatusInterview = Arguments.Page.Locator("[data-testid^='input-joblogcard-status-samtale-']");
+
+        //waits
+        _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
+        _waitCallResponse200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/FindJob/Search?") && response.Status == 200);
+
     }
 
     public Task OpretJoblogObligatoriskeFelterOgFiler(string stilling = "Bager", string dato = "25-10-2024", string virksomhedsnavn = "Novo", string postnummer = "8000",

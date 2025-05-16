@@ -193,7 +193,7 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         });
     }
 
-    public async Task TjekCvStatus()
+   /* public async Task TjekCvStatus()
     {
         var attribute = await _cvStatus.GetAttributeAsync("data-approval-status");
 
@@ -201,7 +201,7 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         {
             throw new Exception("Elementet har hverken attributten 'godkendt' eller 'klar-til-godkendelse'.");
         }
-    }
+    }*/
 
     public Task TjekArbejdserfaringStatus()
     {

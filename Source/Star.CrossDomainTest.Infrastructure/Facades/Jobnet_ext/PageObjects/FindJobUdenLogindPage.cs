@@ -16,7 +16,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
     {
         _searchfieldTypeAhead = Arguments.Page.Locator("[data-testid='testId-AsyncAutocomplete'] input[role='combobox']");
         _searchButton = Arguments.Page.GetByTestId("btn-searchbutton-findjob");
-        _sortBy = Arguments.Page.GetByTestId("input-sorter-annoncevisning");
+        _sortBy = Arguments.Page.Locator("#findjobsortdropdown");
         _moreFilterOptions = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Vis flere søgemuligheder" });
         _employmentType = Arguments.Page.Locator("#employment-type-dropdown");
         _workHours = Arguments.Page.Locator("#arbejdstid-dropdown-find-job");
@@ -227,7 +227,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
         {
             await _searchfieldTypeAhead.FillAsync(stilling + " " + by);
             await _searchButton.ClickAsync();
-            await _waitNetworkIdle;
+            await _waitNetworkIdle;                   
             await Expect(_sortBy).ToHaveValueAsync("BestMatch");
             await _sortBy.SelectOptionAsync("PublicationDate");
             await Expect(_sortBy).ToHaveValueAsync("PublicationDate");

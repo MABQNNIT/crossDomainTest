@@ -18,10 +18,15 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
                                 _updateJoblogApplicationTypeNetwork, _updateJoblogAppliedDigital, _updateJoblogAppliedPersonal, _updateJoblogAppliedByPhone,
                                 _updatelogOtherEntryDescription, _updatelogOtherEntryName, _updatelogOtherEntryPostalCode, _updatelogOtherEntryCity, _joblogCardEditButtons,
                                 _joblogCardMarkAsClosed, _joblogCardStatusNotApplied, _joblogCardStatusApplied, _joblogCardStatusInterview, _createJoblogUploadJobAdFilePdf,
-                                _createJoblogUploadCvFilePdf, _createJoblogUploadJobApplicationFilePdf, _createLogOtherEntryStatusCompleted;
+                                _createJoblogUploadCvFilePdf, _createJoblogUploadJobApplicationFilePdf, _createLogOtherEntryStatusCompleted, _waitForBffResponse, _waitForSelectorRoleOption;
+
+    private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponseOccupationSearch200BFF, _waitCallResponseGetPostalDistricy200BFF;
 
     public JoblogPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
+         
+        //general joblog
+
         _createJoblog = Arguments.Page.GetByTestId("btn-opret-joblog");
         _createLogOtherEntry = Arguments.Page.GetByTestId("btn-opret-anden-aktvitet");
 
@@ -91,7 +96,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         _updateJoblogSearchStatusNotApplied = Arguments.Page.GetByTestId("input-rediger-joblog-searchStatus-IkkeSoegt");
         _updateJoblogSearchStatusApplied = Arguments.Page.GetByTestId("input-rediger-joblog-searchStatus-Soegt");
         _updateJoblogSearchStatusInterview = Arguments.Page.GetByTestId("input-rediger-joblog-searchStatus-Samtale");
-        _updateJoblogSearchStatusCompleted = Arguments.Page.GetByTestId("input-joblog-status-afsluttet");
+        //_updateJoblogSearchStatusCompleted = Arguments.Page.GetByTestId("input-joblog-status-afsluttet"); - Vil blive fjernet i fremtidig US
         //Hvordan fandt du jobbet?
         _updateJoblogApplicationTypePostedPosition = Arguments.Page.GetByTestId("input-rediger-joblog-applicationFormTypeFound-OpslaaetStilling");
         _updateJoblogApplicationTypeUnsolicited = Arguments.Page.GetByTestId("input-rediger-joblog-applicationFormTypeFound-Uopfordret");
@@ -128,24 +133,47 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         _joblogCardStatusNotApplied = Arguments.Page.Locator("[data-testid^='input-joblogcard-status-ikke-soegt-']");
         _joblogCardStatusApplied = Arguments.Page.Locator("[data-testid^='input-joblogcard-status-soegt-']");
         _joblogCardStatusInterview = Arguments.Page.Locator("[data-testid^='input-joblogcard-status-samtale-']");
+
+        //waits
+        _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
+        _waitCallResponseOccupationSearch200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/OccupationSearch?") && response.Status == 200);
+        _waitCallResponseGetPostalDistricy200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("bff/EksterneData/GetPostalDistricts?") && response.Status == 200);
+
+
     }
 
-    public Task OpretJoblogObligatoriskeFelterOgFiler(string stilling = "bager", string dato = "25-10-2024", string virksomhedsnavn = "Novo", string postnummer = "8000",
+    public Task OpretJoblogObligatoriskeFelterOgFiler(string stilling = "Bager", string dato = "25-10-2024", string virksomhedsnavn = "Novo", string postnummer = "8000",
                             string by = "aarhus", string ansøgningsdato = "04-04-2024")
     {
         return Execute(async arguments =>
         {
             await _createJoblog.ClickAsync();
             await _createJoblogOccupation.FillAsync(stilling);
-            await _createJoblogOccupation.PressAsync("Enter");
-            await _createJoblogSubmissionDeadline.FillAsync(dato);
+            await _waitCallResponseOccupationSearch200BFF;
+            await _waitDOMContentLoaded;
+            //await Arguments.Page.WaitForSelectorAsync("[role='option']", new() { State = WaitForSelectorState.Attached });
+            await Arguments.Page.Locator("[role='option']").Filter(new LocatorFilterOptions
+             {
+                 HasText = stilling // Replace with the text you're looking for
+             }).First.ClickAsync();
+
+            //await Arguments.Page.Locator("#react-select-3-option-0").ClickAsync();
+            //await _createJoblogOccupation.First.ClickAsync();
+            await _createJoblogSubmissionDeadline.FillAsync(DateTime.Now.AddDays(7).ToString("dd-MM-yyyy"));
             await _createJoblogWorktimeFulltime.ClickAsync();
             await _createJoblogCompanyname.FillAsync(virksomhedsnavn);
             await _createJoblogCompanyPostalCode.FillAsync(postnummer);
-            await _createJoblogCompanyPostalCode.PressAsync("Enter");
-            await _createJoblogCompanyCity.FillAsync(by);
+            await _waitCallResponseGetPostalDistricy200BFF;
+            await _waitDOMContentLoaded;
+            await Arguments.Page.Locator("[role='option']").Filter(new LocatorFilterOptions
+            {
+                HasText = postnummer // Replace with the text you're looking for
+            }).First.ClickAsync();
+            //await _createJoblogCompanyPostalCode.PressAsync("Enter");
+            //await _createJoblogCompanyCity.FillAsync(by);
             await _createJoblogSearchStatusApplied.ClickAsync(); 
-            await _createJoblogSubmissionDate.FillAsync(ansøgningsdato);
+            await _createJoblogSubmissionDate.FillAsync(DateTime.Now.ToString("dd-MM-yyyy"));
             await _createJoblogApplicationTypePostedPosition.ClickAsync();
             await _createJoblogAppliedDigital.ClickAsync();
             /*await _createJoblogUploadJobAdFilePdf.ClickAsync();
@@ -163,14 +191,26 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             var firstEditButton = _joblogCardEditButtons.First;
             await firstEditButton.ClickAsync();
             await _updateJoblogOccupation.FillAsync(stilling);
-            await _updateJoblogOccupation.PressAsync("Enter");
+            await _waitCallResponseOccupationSearch200BFF;
+             await Arguments.Page.Locator("[role='option']").Filter(new LocatorFilterOptions
+             {
+                 HasText = stilling // Replace with the text you're looking for
+             }).First.ClickAsync();
             await _updateJoblogSubmissionDeadline.FillAsync(dato);
             await _updateJoblogWorktimeParttime.ClickAsync();
             await _updateJoblogParttimeHoursPerWeek.FillAsync(timer);
             await _updateJoblogCompanyname.FillAsync(virksomhedsnavn);
             await _updateJoblogCompanyPostalCode.FillAsync(postnummer);
-            await _updateJoblogCompanyCity.FillAsync(by);
+            await _waitCallResponseGetPostalDistricy200BFF;
+            await _waitDOMContentLoaded;
+            await Arguments.Page.Locator("[role='option']").Filter(new LocatorFilterOptions
+            {
+                HasText = postnummer // Replace with the text you're looking for
+            }).First.ClickAsync();
+            
+            //await _updateJoblogCompanyCity.FillAsync(by);
             await _updateJoblogSearchStatusNotApplied.ClickAsync();
+            await _updateJoblogSearchStatusApplied.ClickAsync();
             await _updateJoblogApplicationTypeUnsolicited.ClickAsync();
             await _updateJoblogAppliedPersonal.ClickAsync();
             await _updateJoblogSave.ClickAsync();
@@ -194,8 +234,13 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             await _createlogOtherEntryDescription.FillAsync(aktivitetsbeskrivelse);
             await _createlogOtherEntryName.FillAsync(aktivitetsnavn);
             await _createlogOtherEntryPostalCode.FillAsync(postnummer);
-            await Task.Delay(TimeSpan.FromSeconds(2));
-            await _createlogOtherEntryPostalCode.PressAsync("Enter");
+            await _waitCallResponseGetPostalDistricy200BFF;
+            await _waitDOMContentLoaded;
+            await Arguments.Page.Locator("[role='option']").Filter(new LocatorFilterOptions
+            {
+                HasText = postnummer // Replace with the text you're looking for
+            }).First.ClickAsync();            
+            //await _createlogOtherEntryPostalCode.PressAsync("Enter");
             await _createLogOtherEntrySave.ClickAsync();
         });
     }
@@ -210,8 +255,14 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             await _updatelogOtherEntryDescription.FillAsync(aktivitetsbeskrivelse);
             await _updatelogOtherEntryName.FillAsync(aktivitetsnavn);
             await _createlogOtherEntryPostalCode.FillAsync(postnummer);
-            await _createlogOtherEntryPostalCode.PressAsync("Enter");
-            await _createlogOtherEntryCity.FillAsync(by);
+            await _waitCallResponseGetPostalDistricy200BFF;
+            await _waitDOMContentLoaded;
+            await Arguments.Page.Locator("[role='option']").Filter(new LocatorFilterOptions
+            {
+                HasText = postnummer // Replace with the text you're looking for
+            }).First.ClickAsync();
+            //await _createlogOtherEntryPostalCode.PressAsync("Enter");
+            //await _createlogOtherEntryCity.FillAsync(by);
             await _createLogOtherEntrySave.ClickAsync();
         });
     }
@@ -238,6 +289,8 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
     {
         return Execute(async arguments =>
         {
+            await _waitNetworkIdle;
+            await _waitDOMContentLoaded;
             var firstElementInterview = _joblogCardStatusInterview.First;
             await firstElementInterview.ClickAsync();
             var firstElementNotApplied = _joblogCardStatusNotApplied.First;

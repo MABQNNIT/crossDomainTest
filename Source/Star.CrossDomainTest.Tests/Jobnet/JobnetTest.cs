@@ -77,7 +77,7 @@ public class JobnetTest : TestBase
             FrontPage frontPage = await lssContext.GotoFrontPage();
 
             AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearchPage();
-            SearchOptions options = SearchOptionsBuilder.Create().AsDagpengeModtager().Build();
+            SearchOptions options = SearchOptionsBuilder.Create().AsDagpengeModtager().WithEnrollmentValue("1").Build();
             var testMitIDUsername = await searchPage.GetRandomTestMitID(options);
 
             TestUser testUser = new TestUser(testMitIDUsername, "Test1234");
@@ -96,7 +96,7 @@ public class JobnetTest : TestBase
             await joblog.RedigerJoblogObligatoriskeFelter();
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             KalenderOgMoederPage kalenderOgMoeder = await ditJobnetPage.OpenKalenderOgMoeder();
-            await kalenderOgMoeder.KalenderOversigtSoegteJob();
+             await kalenderOgMoeder.KalenderOversigtSoegteJob();
             joblog = await findJobForside.Menu.OpenJoblog();
             await joblog.UpdaterStatusJoblogKort();
             await joblog.SletJobblog();

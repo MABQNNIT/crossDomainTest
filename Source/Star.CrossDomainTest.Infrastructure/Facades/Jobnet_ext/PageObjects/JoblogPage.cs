@@ -210,6 +210,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             
             //await _updateJoblogCompanyCity.FillAsync(by);
             await _updateJoblogSearchStatusNotApplied.ClickAsync();
+            await _updateJoblogSearchStatusApplied.ClickAsync();
             await _updateJoblogApplicationTypeUnsolicited.ClickAsync();
             await _updateJoblogAppliedPersonal.ClickAsync();
             await _updateJoblogSave.ClickAsync();

@@ -552,6 +552,7 @@ public class TestExecutor : IAsyncDisposable
         });
         var contextOptions = new BrowserNewContextOptions()
         {
+            IgnoreHTTPSErrors = true,
             RecordVideoDir = outputFolder,
             HttpCredentials = null, // Ingen basic auth
         };

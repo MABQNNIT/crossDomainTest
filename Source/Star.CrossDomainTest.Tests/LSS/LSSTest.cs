@@ -39,6 +39,15 @@ public class LssTest : TestBase
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
+    public async Task Dummy()
+    {
+        throw new NotImplementedException("This dummy test should be deleted.");
+    }
+
+
+    [Test, Owner(Team.Plan)]
+    [JiraIssue("TODO")]
+    [Category("Miljoesikring")]
     public async Task AdvancedPersonSearchTest()
     {
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();

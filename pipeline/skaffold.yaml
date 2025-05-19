@@ -1,0 +1,49 @@
+kind: Config
+apiVersion: skaffold/v4beta11
+metadata:
+  name: cross-domain-test
+build:
+  local:
+    useDockerCLI: true
+    concurrency: 10
+    push: false
+    useBuildkit: true
+    tryImportMissing: true
+  tagPolicy:
+    gitCommit:
+      prefix: local-
+      variant: TreeSha
+  artifacts:
+    - image: cross_domain_test
+      context: ../Source
+      docker:
+        dockerfile: Star.CrossDomainTest.Tests/Dockerfile
+        buildArgs:
+          Starplatform_Nuget_Apikey: "{{ .Starplatform_Nuget_Apikey }}"
+          BUILD_CONFIG: Debug
+deploy:
+  helm:
+    releases:
+      - name: cross-domain-test
+        chartPath: ../charts/cross-domain-test
+        namespace: "{{ .Namespace }}"
+        setValueTemplates:
+          volume.testResults.hostPath: "{{ .TestResultsHostPath }}"
+          charts.crossDomainTest.container.image.name: "{{ .IMAGE_FULLY_QUALIFIED_cross_domain_test }}"
+          healthCheck: "null"
+        valuesFiles:
+          - ../charts/cross-domain-test/values.yaml
+          - ../pipeline/base-values/global.yaml
+          - ../pipeline/base-values/{{ .Environment }}/values.yaml
+    flags:
+      upgrade:
+        - --install
+        - --wait
+        - --wait-for-jobs
+        - --timeout
+        - 5m
+      install:
+        - --wait
+        - --wait-for-jobs
+        - --timeout
+        - 5m

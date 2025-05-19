@@ -1,0 +1,278 @@
+# Are we using argoCD or not (enable/disable helm hooks)
+argoCD: false
+isLocal: false
+
+# The store for Azure Key Vault
+secretStore: cluster-starplatform-store
+
+# The pod configuration
+pod:
+  container:
+    securityContext:
+      enabled: false
+
+######### NETWORK VALUES #########
+network:
+  defaults:
+    domain: starplatform.dk # The default domain for the endpoints
+
+    environment:
+      extend: false
+
+  endpoints:
+    # IAM
+    identityserverbackend:
+      name: identityserver
+      domain: starplatform.dk
+    medlemskabstilknytning:
+      name: medlemskabstilknytning
+      domain: starplatform.dk
+    authaccessengine:
+      name: authaccessengine
+      domain: starplatform.dk
+    authaccessengineInternal:
+      name: authaccessengine-internal
+      domain: starplatform.dk
+    starLoginCertificateOidc:
+      name: certificatelogin
+      domain: starplatform.dk
+    nemLoginOidc:
+      name: nemlogin
+      domain: starplatform.dk
+    starLoginKombitOidc:
+      name: kombitlogin
+      domain: starplatform.dk
+    starLoginTestOidc:
+      name: testlogin
+      domain: starplatform.dk
+
+    # Domains
+    ydelsesudstilling:
+      name: ydelsesudstilling
+      domain: starplatform.dk
+    taxonomy:
+      name: taxonomy
+      domain: starplatform.dk
+    eksternedata:
+      name: eksternedata
+      domain: starplatform.dk
+    eksternkommunikation:
+      name: eksternkommunikation
+      domain: starplatform.dk
+    komposit:
+      name: komposit
+      domain: starplatform.dk
+    kontaktforloeb:
+      name: kontaktforloeb
+      domain: starplatform.dk
+    match:
+      name: match
+      domain: starplatform.dk
+    jobsearch:
+      name: jobsearch
+      domain: starplatform.dk
+    virksomhedsindsats:
+      name: virksomhedsindsats
+      domain: starplatform.dk
+    virksomhedsordning:
+      name: virksomhedsordning
+      domain: starplatform.dk
+    borgerindsats:
+      name: borgerindsats
+      domain: starplatform.dk
+    borgerkommunikation:
+      name: borgerkommunikation
+      domain: starplatform.dk
+    visiteringogstatus:
+      name: visiteringogstatus
+      domain: starplatform.dk
+
+    # Frontends
+    starTools:
+      name: tools
+      domain: starplatform.dk
+    stargateUi:
+      name: brugeradministration
+      domain: starplatform.dk
+    stargateBff:
+      name: brugeradministration
+      domain: starplatform.dk
+    taxonomyAdminUi:
+      name: taxonomyadmin
+      domain: starplatform.dk
+    taxonomyAdminBff:
+      name: taxonomyadmin
+      domain: starplatform.dk
+    jobagUi:
+      name: jobag
+      domain: starplatform.dk
+    jobagBff:
+      name: jobag
+      domain: starplatform.dk
+    jobnetUi:
+      name: jobnet
+      domain: starplatform.dk
+    jobnetBff:
+      name: jobnet
+      domain: starplatform.dk
+    lss:
+      name: landssupport
+      domain: starplatform.dk
+    starloginUi:
+      name: login
+      domain: starplatform.dk
+    vitasWeb:
+      name: vitasweb
+      domain: starplatform.dk
+    revi:
+      name: kommunalrevision
+      domain: starplatform.dk
+    # CMS
+    borgerCms:
+      name: borgercms
+      domain: starplatform.dk
+    virksomhedCms:
+      name: virksomhedcms
+      domain: starplatform.dk
+
+    # Classic
+    dfdg:
+      name: service
+      domain: startest.dk
+    ankiro:
+      protocol: http
+      domain: "10.171.2.188"
+      environment:
+        extend: false
+    jobnetClassic:
+      name: job
+      domain: jobnettest.dk
+    amportal:
+      name: amportal
+      domain: startest.dk
+    vitas:
+      name: vitas
+      domain: startest.dk
+    # External
+    dataforsyningen:
+      domain: api.dataforsyningen.dk
+      environment:
+        extend: false
+    letasyl:
+      domain: testv1.overgivelser.letasyl.dk
+      environment:
+        extend: false
+
+# The certificates
+certificates:
+  crts:
+    - name: danske-stat-oces-ca-test
+    - name: danske-stat-oces-udstedende-ca-test
+    - name: dfdg-client-ca
+    - name: letasyl-certificate
+    - name: starplatform-ca-crt
+    - name: startest-ca
+
+  pfxs:
+    sysOrgDfdgCert:
+      name: sysOrgDfdgCert
+      certificateRef: dfdg-cert
+      passwordRef: dfdg-certificate-pw
+    starUiCertificate:
+      name: starUiCertificate
+      certificateRef: sf-ui-pfx
+
+######### APM VALUES #########
+apm:
+  external:
+    enabled: true
+    server: "https://apm-test.intern.starplatform.dk:8200"
+
+######### REDIS VALUES #########
+redis:
+  server:
+    enabled: true
+    name: redis
+    namespace: apps
+
+  # Redis users
+  users:
+    authaccessengine:
+      username: authaccessengine
+      passwordRef: authaccessengine-redis-user-pw
+    taxonomyadmin:
+      username: taxonomyadminbff
+      passwordRef: taxonomyadminbff-redis-user-pw
+    jobag:
+      username: jobagbff
+      passwordRef: jobag-redis-user-pw
+    jobnet:
+      username: jobnetbff
+      passwordRef: jobnet-redis-user-pw
+    stargate:
+      username: stargatebff
+      passwordRef: stargate-redis-user-pw
+    virksomhedcms:
+      username: virksomhedcms
+      passwordRef: virksomhedcms-redis-user-pw
+    borgerindsats:
+      username: borgerindsats
+      passwordRef: borgerindsats-redis-user-pw
+    borgerkommunikation:
+      username: borgerkommunikation
+      passwordRef: borgerkommunikation-redis-user-pw
+    eksternedata:
+      username: eksternedata
+      passwordRef: eksternedata-redis-user-pw
+    eksternkommunikation:
+      username: eksternkommunikation
+      passwordRef: eksternkommunikation-redis-user-pw
+    jobsearch:
+      username: jobsearch
+      passwordRef: jobsearch-redis-user-pw
+    komposit:
+      username: komposit
+      passwordRef: komposit-redis-user-pw
+    kontaktforloeb:
+      username: kontaktforloeb
+      passwordRef: kontaktforloeb-redis-user-pw
+    match:
+      username: match
+      passwordRef: match-redis-user-pw
+    taxonomy:
+      username: taxonomy
+      passwordRef: taxonomy-redis-user-pw
+    virksomhedsindsats:
+      username: virksomhedsindsats
+      passwordRef: virksomhedsindsats-redis-user-pw
+    visiteringogstatus:
+      username: visiteringogstatus
+      passwordRef: visiteringogstatus-redis-user-pw
+    ydelsesudstilling:
+      username: ydelsesudstilling
+      passwordRef: ydelsesudstilling-redis-user-pw
+    revi:
+      username: revi
+      passwordRef: revi-redis-user-pw
+    virksomhedsordning:
+      username: virksomhedsordning
+      passwordRef: virksomhedsordning-redis-user-pw
+    startools:
+      username: startools
+      passwordRef: startools-redis-user-pw
+    vitas:
+      username: vitas
+      passwordRef: vitas-redis-user-pw
+
+######### RABBITMQ VALUES #########
+rabbitmq:
+  server:
+    enabled: false
+
+  users:
+    publisher:
+      username: sa.rmq.consumer
+      passwordRef: rabbitmq-user-consumer-pw
+    consumer:
+      username: sa.rmq.consumer
+      passwordRef: rabbitmq-user-consumer-pw

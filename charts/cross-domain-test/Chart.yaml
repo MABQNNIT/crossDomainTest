@@ -8,3 +8,11 @@ maintainers:
     url: https://www.star.dk/
 
 version: 0.0.0
+
+dependencies:
+  - name: star-lib
+    version: ~2025.2.1
+    repository: oci://starplatform.azurecr.io/helm
+    alias: common
+    import-values:
+      - defaults

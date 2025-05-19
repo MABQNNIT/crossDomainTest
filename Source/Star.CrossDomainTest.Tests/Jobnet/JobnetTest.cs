@@ -70,12 +70,21 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
-
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+                
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext();
-            LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
+            LssTestContext lssContext = await executor.CreateLssContext();
+            FrontPage frontPage = await lssContext.GotoFrontPage();
+
+            AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearchPage();
+            SearchOptions options = SearchOptionsBuilder.Create().AsDagpengeModtager().Build();
+            var testMitIDUsername = await searchPage.GetRandomTestMitID(options);
+
+            TestUser testUser = new TestUser(testMitIDUsername, "Test1234");
+
+            JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
+            LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
+            FindJobPage findJobForside = await loginPage.LogInAs(testUser);
             //await findJobForside.AcceptCookies();
             JoblogPage joblog = await findJobForside.Menu.OpenJoblog();
                 //string stilling = "bager " + Guid.NewGuid();
@@ -88,6 +97,7 @@ public class JobnetTest : TestBase
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             KalenderOgMoederPage kalenderOgMoeder = await ditJobnetPage.OpenKalenderOgMoeder();
             await kalenderOgMoeder.KalenderOversigtSoegteJob();
+            joblog = await findJobForside.Menu.OpenJoblog();
             await joblog.UpdaterStatusJoblogKort();
             await joblog.SletJobblog();
 

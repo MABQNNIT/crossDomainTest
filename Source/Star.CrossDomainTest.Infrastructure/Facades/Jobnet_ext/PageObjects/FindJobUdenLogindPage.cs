@@ -68,8 +68,9 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
             await Expect(_occupationArea).ToHaveValueAsync("Sundhed, omsorg og personlig pleje");
             await _occupationGroup.SelectOptionAsync("sygepleje og jordemoderarbejde");            
             await Expect(_occupationGroup).ToHaveValueAsync("sygepleje og jordemoderarbejde");
-            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-            await _occupationName.ClickAsync();
+            await _waitCallResponse200BFF;
+            await _waitDOMContentLoaded;
+            // await _occupationName.ClickAsync();
             await Arguments.Page.GetByText(new Regex($@"Specialsygeplejerske \(\d+\)")).ClickAsync();
             await _waitCallResponse200BFF;
             string[] choosenOccupationElement = (string[])await Arguments.Page.GetByText(new Regex($@"Specialsygeplejerske \(\d+\)")).AllInnerTextsAsync();

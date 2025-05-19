@@ -41,6 +41,15 @@ public class LssTest : TestBase
 
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
+    [Category("Miljoesikring")]
+    public async Task Dummy()
+    {
+        throw new NotImplementedException("This dummy test should be deleted.");
+    }
+
+
+    [Test, Owner(Team.Plan)]
+    [JiraIssue("TODO")]
     public async Task EventTest()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()

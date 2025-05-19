@@ -1,0 +1,47 @@
+{{- $App := (include "common.star.charts" . | fromYaml).crossDomainTest -}}
+
+{{- $BaseValues := dict "App" $App "Release" .Release "Values" .Values "Chart" .Chart -}}
+
+{{- define "appsettings.secret" -}}
+{{- $NetworkEndpoints := include "common.network.endpoints" . | fromYaml }}
+{{- $SysOrgDfdgCertificate := .Values.certificates.pfxs.sysOrgDfdgCert }}
+{{- $StarUiCertificate := .Values.certificates.pfxs.starUiCertificate }}
+
+appsettings: |-
+  {
+    "DFDGCertInfo": {
+      "CertificateFileName": "{{ .Values.volume.pfxCertificates.mountPath }}/{{ $SysOrgDfdgCertificate.name }}.pfx",
+      "CertificatePassword": "{{ `{{ .dfdgCertificatePassword }}` }}"
+    },
+    "StarUiCert": {
+      "CertificateFileName": "{{ .Values.volume.pfxCertificates.mountPath }}/{{ $StarUiCertificate.name }}.pfx",
+      "CertificatePassword": "{{ `{{ .dfdgCertificatePassword }}` }}"
+    },
+    "TestUsersCprNumbers": "{{ `{{ .testUsersCprNumbers }}` }}",
+    "UseNullEventMonitor": true,
+    "Network": {
+      {{- range $EndpointName, $Endpoint := $NetworkEndpoints }}
+      "{{ $EndpointName }}": {
+        {{- if $Endpoint.external }}
+        "ExternalUrl": "{{ $Endpoint.external.protocol }}://{{ $Endpoint.external.host }}"{{- if $Endpoint.internal }},{{- end }}
+        {{- end }}
+        {{- if $Endpoint.internal }}
+        "InternalUrl": "{{ $Endpoint.internal.protocol }}://{{ $Endpoint.internal.host }}"
+        {{- end }}
+      },
+      {{- end }}
+    }
+  }
+
+secrets:
+  - secretKey: dfdgCertificatePassword
+    remoteRef:
+      key: {{ $SysOrgDfdgCertificate.passwordRef }}
+  - secretKey: testUsersCprNumbers
+    remoteRef:
+      key: test-users-cpr-numbers
+{{- end -}}
+
+{{- $Custom := include "appsettings.secret" $BaseValues -}}
+
+{{- include "common.app.test" (merge $BaseValues (dict "Custom" $Custom)) }}

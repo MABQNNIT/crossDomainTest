@@ -38,6 +38,18 @@ public abstract class PageObjectBase<T> where T : PageObjectBase<T>
         return page;
     }
 
+    protected async Task<TValue> Execute<TValue>(Func<Task<TValue>> func, bool waitForEventsToComplete = true)
+    {
+        IEventMonitor eventMonitor = Arguments.TestExecutor.ServiceProvider.GetRequiredService<IEventMonitor>();
+        IEventMonitorScope scope = await eventMonitor.StartScope(Arguments.TestExecutor.Environment);
+        TValue returnValue = await func();
+        if (waitForEventsToComplete)
+        {
+            await scope.WaitForAllEventsToComplete();
+        }
+        return returnValue;
+    }
+
     /// <summary>
     /// This method ensures that we wait for any side effects (e.g. messages on the eventbroker).
     /// Use: when you trigger a function that writes data. 

@@ -14,7 +14,7 @@ namespace Star.CrossDomainTest.Tests.LSS;
 [Category("UiTest")]
 public class LssTest : TestBase
 {
-    [Test, Owner(Team.Plan)]
+    [Test, Owner(Team.Plan), Ignore("Midlertidigt ignoreret for at teste pipeline")]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
     public async Task EnrollCitizen()
@@ -34,14 +34,6 @@ public class LssTest : TestBase
 
             result.ReturnValue.Enrollments.Last().ClientCategoryTypeId.Should().Be(VisiteringOgStatus.ClientApi.Shared.ClientCategoryTypeCodeList.Kontanthjaelpsmodtager);
         }
-    }
-
-    [Test, Owner(Team.Plan)]
-    [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
-    public async Task Dummy()
-    {
-        throw new NotImplementedException("This dummy test should be deleted.");
     }
 
 

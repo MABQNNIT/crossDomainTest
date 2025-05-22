@@ -36,6 +36,14 @@ public class LssTest : TestBase
         }
     }
 
+    [Test, Owner(Team.Plan)]
+    [JiraIssue("TODO")]
+    [Category("Miljoesikring")]
+    public async Task JegFejler()
+    {
+        throw new NotImplementedException("Uhauha");
+    }
+
 
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]

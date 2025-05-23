@@ -442,7 +442,7 @@ public class JobnetTest : TestBase
                 rows = "100"},*/
         List<SearchOptions> testCases = new List<SearchOptions>();
 
-        testCases.Add(SearchOptionsBuilder.Create().AsDagpengeModtager()
+        testCases.Add(SearchOptionsBuilder.Create().IngenKontaktgruppe()
             .WithEnrollmentValue("0")
             .WithInsuredValue("1")
             .WithHasJobnetAccount("0")
@@ -452,7 +452,7 @@ public class JobnetTest : TestBase
             .WithBirthdateFrom("01-01-1960")
             .WithBirthdateTo("01-01-1995")
             .Build());
-        testCases.Add(SearchOptionsBuilder.Create().AsKontanthjaelpsmodtager()
+        testCases.Add(SearchOptionsBuilder.Create().IngenKontaktgruppe()
             .WithEnrollmentValue("0")
             .WithInsuredValue("0")
             .WithHasJobnetAccount("0")
@@ -472,7 +472,7 @@ public class JobnetTest : TestBase
                 FrontPage frontPage = await lssContext.GotoFrontPage();
 
                 AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearchPage();
-                SearchOptions options = SearchOptionsBuilder.Create().AsDagpengeModtager().WithEnrollmentValue("1").Build();
+                //SearchOptions options = SearchOptionsBuilder.Create().AsDagpengeModtager().WithEnrollmentValue("1").Build();
                 var testMitIDUsername = await searchPage.GetRandomTestMitID(testCases[i]);
 
                 TestUser testUser = new TestUser(testMitIDUsername, "Test1234");
@@ -486,8 +486,10 @@ public class JobnetTest : TestBase
                 DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
                 await ditJobmatchPage.SletAlleJsjs();
                 TilmeldOgAfmeldPage tilmeldOgAfmeld = await ditJobnetPage.OpenTilmeldogAfmeld();
-
                 
+                await tilmeldOgAfmeld.TilmeldTestBorger(testCases[i], testUser);
+
+
 
             }
         }

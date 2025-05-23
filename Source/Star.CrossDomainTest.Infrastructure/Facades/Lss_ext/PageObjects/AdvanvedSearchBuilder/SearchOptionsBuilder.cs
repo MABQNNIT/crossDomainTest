@@ -12,6 +12,11 @@ public class SearchOptionsBuilder : IContactGroupSelector
         return new SearchOptionsBuilder();
     }
 
+    SearchOptionsBuilder IContactGroupSelector.IngenKontaktgruppe()    {
+        
+        return this;
+    }
+
     SearchOptionsBuilder IContactGroupSelector.AsDagpengeModtager()
     {
         _options = _options with { ContactGroupIndex = "1" };

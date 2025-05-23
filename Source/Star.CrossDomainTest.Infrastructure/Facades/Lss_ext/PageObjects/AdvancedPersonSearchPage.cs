@@ -187,7 +187,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
 
         // Extract username from new identity
         var usernameElement = await helpPage.Locator("div#details label.form-label:text-is('Username') + p").InnerTextAsync();
-        await helpPage.CloseAsync();
+        //await helpPage.CloseAsync();
         return usernameElement.Trim();
     }
 }

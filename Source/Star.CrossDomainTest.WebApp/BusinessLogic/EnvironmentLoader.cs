@@ -15,31 +15,12 @@ public static class EnvironmentLoader
             return;
         }
 
-        IContainerEnvironmentBuilder environmentBuilder = CreateFullEnvironmentBuilder();
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create(); ;
 
         var environment = await environmentBuilder.StartEnvironment(builder => Task.CompletedTask);
 
         _isLoaded = true;
         _environment = environment;
-    }
-
-    private static IContainerEnvironmentBuilder CreateFullEnvironmentBuilder()
-    {
-        throw new NotImplementedException();
-        //return ContainerEnvironmentBuilderFactory.Create()
-        //    .WithMockServerDfdg(scriptSubFolder: "Simple1")
-        //    .WithMockServerJobnet(scriptSubFolder: "Simple1")
-        //    .WithMockServerLegacy(scriptSubFolder: "Simple1")
-        //    .WithJobSearch()
-        //    .WithBorgerkommunikation()
-        //    .WithEksternKommunikation()
-        //    .WithKontaktforloeb()
-        //    .WithEksterneData()
-        //    .WithVisiteringOgStatus()
-        //    .WithYdelsesudstilling()
-        //    .WithVirksomhedsindsats()
-        //    .WithBorgerindsats()
-        //    .WithLss();
     }
 
     public static IContainerEnvironment GetEnvironment()

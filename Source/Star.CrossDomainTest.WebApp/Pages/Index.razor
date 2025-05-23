@@ -108,29 +108,6 @@ else
             </div>
         </div>
     </div>
-
-    <div class="row">
-        <div class="col-md-6">
-            <h2>Endpoints</h2>
-            <table class="table table-bordered">
-                <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Endpoint</th>
-                </tr>
-                </thead>
-                <tbody>
-                @foreach (var item in _endpoints)
-                {
-                    <tr>
-                        <td>@item.Name</td>
-                        <td><a target="_blank" href="@item.Endpoint">@item.Endpoint</a></td>
-                    </tr>
-                }
-                </tbody>
-            </table>
-        </div>
-    </div>
 }
 
 <div class="modal fade" tabindex="-1" id="addActionDialog">

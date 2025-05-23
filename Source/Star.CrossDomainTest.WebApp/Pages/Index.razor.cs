@@ -18,7 +18,6 @@ namespace Star.CrossDomainTest.WebApp.Pages
         private List<PersonaModel> _personas = new(0);
         private readonly List<PersonaModel> _history = new();
         private bool _loading = true;
-        private readonly List<DockerEndpoint> _endpoints = new();
 
         [Inject]
         public IJSRuntime? JavaScriptExecutor { get; set; }
@@ -34,7 +33,7 @@ namespace Star.CrossDomainTest.WebApp.Pages
         {
             if (firstRender)
             {
-                //await Task.Run(EnvironmentLoader.Load);
+                await Task.Run(EnvironmentLoader.Load);
                 
                 _loading = false;
                 StateHasChanged();

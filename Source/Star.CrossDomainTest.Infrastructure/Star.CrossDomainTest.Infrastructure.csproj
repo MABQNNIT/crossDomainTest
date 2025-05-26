@@ -29,8 +29,6 @@
 		<PackageReference Include="Microsoft.Extensions.Http" Version="8.0.1" />
 		<PackageReference Include="Microsoft.Extensions.Http.Polly" Version="8.0.10" />
 		<PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
-		<PackageReference Include="Star.AuthAccessEngine.CodeLists" Version="2025.2.52" />
-		<PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="2025.2.52" />
 		<PackageReference Include="Star.Borgerindsats.ClientApi" Version="2025.2.21" />
 		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.2.21" />
 		<PackageReference Include="Star.Borgerkommunikation.ClientApi" Version="2025.2.69" />
@@ -41,13 +39,13 @@
 		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2025.2.66" />
 		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.2.66" />
 		<PackageReference Include="Star.EksternKommunikation.Events" Version="2025.2.66" />
-		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.2.48" />
-		<PackageReference Include="Star.Foundation.DynamicText" Version="2025.2.48" />
-		<PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2025.2.48" />
-		<PackageReference Include="Star.Foundation.Framework" Version="2025.2.48" />
-		<PackageReference Include="Star.Foundation.Security" Version="2025.2.48" />
-		<PackageReference Include="Star.Foundation.DataAccess" Version="2025.2.48" />
-		<PackageReference Include="Star.Foundation.WebApiCore" Version="2025.2.48" />
+		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.2.77" />
+		<PackageReference Include="Star.Foundation.DynamicText" Version="2025.2.77" />
+		<PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2025.2.77" />
+		<PackageReference Include="Star.Foundation.Framework" Version="2025.2.77" />
+		<PackageReference Include="Star.Foundation.Security" Version="2025.2.77" />
+		<PackageReference Include="Star.Foundation.DataAccess" Version="2025.2.77" />
+		<PackageReference Include="Star.Foundation.WebApiCore" Version="2025.2.77" />
 		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.2.13" />
 		<PackageReference Include="Star.JobSearch.ClientApi" Version="2025.2.13" />
 		<PackageReference Include="Star.Kontaktforloeb.ClientApi" Version="2025.2.17" />

@@ -1,4 +1,4 @@
-﻿using Star.AuthAccessEngine.CrossDomainTest;
+﻿//using Star.AuthAccessEngine.CrossDomainTest;
 using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CodeLists;
 using Star.Borgerkommunikation.CrossDomainTest;
@@ -37,7 +37,7 @@ public class TestPersonBuilder
     private readonly List<Action<IVirksomhedsIndsatsTestPersonCreator?>> _virksomhedsIndsatsTestPersonCreatorActions = new();
     private readonly List<Action<IMatchTestPersonCreator?>> _matchTestPersonCreatorActions = new();
     private readonly List<Action<IYdelsesudstillingTestPersonCreator?>> _ydelsesudstillingTestPersonCreatorActions = new();
-    private readonly List<Action<ITestIdentityCreator?>> _testIdentityCreatorActions = new();
+    //private readonly List<Action<ITestIdentityCreator?>> _testIdentityCreatorActions = new();
     private readonly List<Action<IMedlemskabstilknytningTestPersonCreator?>> _medlemskabstilknytningTestPersonCreatorActions = new();
 
     private TestPersonBuilder()
@@ -175,12 +175,12 @@ public class TestPersonBuilder
         return this;
     }
 
-    [Description("I AuthAccessEngine")]
-    public TestPersonBuilder InAuthAccessEngine(Action<ITestIdentityCreator> action)
-    {
-        _testIdentityCreatorActions.Add(x => { if (x is not null) { action(x); } });
-        return this;
-    }
+    //[Description("I AuthAccessEngine")]
+    //public TestPersonBuilder InAuthAccessEngine(Action<ITestIdentityCreator> action)
+    //{
+    //    _testIdentityCreatorActions.Add(x => { if (x is not null) { action(x); } });
+    //    return this;
+    //}
 
     [Description("Anden aktør-henvisning")]
     public TestPersonBuilder WithExternalOperatorRun(string cvr = "12345678", string jobCenterCode = "10100", DateTime? startDate = null, DateTime? endDate = null)
@@ -214,13 +214,13 @@ public class TestPersonBuilder
     public TestPersonBuilder WithJobCenterAccess(string jobCenter)
     {
         var subjectSerialNumberJobCenter = TestExecutor.ExtractGuid(Constants.JobCenterClientCert.SubjectName);
-        InAuthAccessEngine(x => x
-            .WithSystem2SystemUser(true)
-            .WithIdentityKey(subjectSerialNumberJobCenter)
-            .WithDisplayName("System to System Test Identity")
-            .AsActiveIdentity()
-            .WithLastLogon(DateTime.Today.AddMinutes(-30))
-            .WithAccessAsJobcenter(jobCenter));
+        //InAuthAccessEngine(x => x
+        //    .WithSystem2SystemUser(true)
+        //    .WithIdentityKey(subjectSerialNumberJobCenter)
+        //    .WithDisplayName("System to System Test Identity")
+        //    .AsActiveIdentity()
+        //    .WithLastLogon(DateTime.Today.AddMinutes(-30))
+        //    .WithAccessAsJobcenter(jobCenter));
         return this;
     }
 
@@ -300,18 +300,18 @@ public class TestPersonBuilder
         return this;
     }
 
-    [Description("System2System Identity")]
-    public TestPersonBuilder WithSystem2SystemIdentity(string subjectserialnumber = null)
-    {
-        _testIdentityCreatorActions.Add(creator => creator?
-            .WithSystem2SystemUser(true)
-            .WithIdentityKey(subjectserialnumber ?? Guid.NewGuid().ToString("D"))
-            .WithDisplayName("System to System Test Identity")
-            .AsActiveIdentity()
-            .WithLastLogon(DateTime.Today.AddMinutes(-30)));
+    //[Description("System2System Identity")]
+    //public TestPersonBuilder WithSystem2SystemIdentity(string subjectserialnumber = null)
+    //{
+    //    _testIdentityCreatorActions.Add(creator => creator?
+    //        .WithSystem2SystemUser(true)
+    //        .WithIdentityKey(subjectserialnumber ?? Guid.NewGuid().ToString("D"))
+    //        .WithDisplayName("System to System Test Identity")
+    //        .AsActiveIdentity()
+    //        .WithLastLogon(DateTime.Today.AddMinutes(-30)));
 
-        return this;
-    }
+    //    return this;
+    //}
 
     public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment)
     {
@@ -345,7 +345,7 @@ public class TestPersonBuilder
         IVirksomhedsIndsatsTestPersonCreator? virksomhedsIndsatsTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasVirksomhedsIndsats ? null : new VirksomhedsIndsatsTestPersonCreatorFactory().Create(containerEnvironment.VirksomhedsIndsats.Database.GetConnectionString(true));
         IMatchTestPersonCreator? matchTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasMatch ? null : new MatchTestPersonCreatorFactory().Create(containerEnvironment.Match.Database.GetConnectionString(true));
         IYdelsesudstillingTestPersonCreator? ydelsesudstillingTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasYdelsesudstilling ? null : new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironment.Ydelsesudstilling.Database.GetConnectionString(true));
-        ITestIdentityCreator? testIdentityCreator = !containerEnvironment.ActiveEnvironments.HasAuthAccessEngine ? null : new TestIdentityCreatorFactory().Create(containerEnvironment.AuthAccessEngine.Database.GetConnectionString(true));
+        //ITestIdentityCreator? testIdentityCreator = !containerEnvironment.ActiveEnvironments.HasAuthAccessEngine ? null : new TestIdentityCreatorFactory().Create(containerEnvironment.AuthAccessEngine.Database.GetConnectionString(true));
         IMedlemskabstilknytningTestPersonCreator? medlemskabstilknytningTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasMedlemskabstilknytning ? null : new MedlemskabstilknytningTestPersonCreator(containerEnvironment.Medlemskabstilknytning.Database.GetConnectionString(true));
 
         Task? CreateTask<T>(T? creator, List<Action<T?>> actions)
@@ -368,7 +368,7 @@ public class TestPersonBuilder
             CreateTask(matchTestPersonCreator, _matchTestPersonCreatorActions),
             CreateTask(ydelsesudstillingTestPersonCreator, _ydelsesudstillingTestPersonCreatorActions),
             CreateTask(medlemskabstilknytningTestPersonCreator, _medlemskabstilknytningTestPersonCreatorActions),
-            CreateTask(testIdentityCreator, _testIdentityCreatorActions)
+            //CreateTask(testIdentityCreator, _testIdentityCreatorActions)
         };
 
         foreach (Task t in tasks.Where(x => x != null))

@@ -27,7 +27,7 @@ public class FrontPage : LssPageObjectBase<FrontPage>
     {
         return Execute(async arguments =>
         {
-            await Arguments.Page.GotoAsync("https://landssupportt12.startest.dk/PersonInfo/PersonSearch");
+            await Arguments.Page.GotoAsync("https://landssupportt12.startest.dk/PersonAdvancedSearch/PersonAdvancedSearch");
             await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 15000 });
             return new AdvancedPersonSearchPage(arguments);
         });

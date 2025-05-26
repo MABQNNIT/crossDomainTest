@@ -31,11 +31,9 @@ public class LssTest : TestBase
             {
                 // Step 1: Navigate to LSS front page (this handles login automatically)
                 FrontPage frontPage = await context.GotoFrontPage();
-                Console.WriteLine("Successfully navigated to LSS front page with certificate authentication");
 
                 // Step 2: Navigate to Advanced Person Search
                 AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearch();
-                Console.WriteLine("Navigated to Advanced Person Search");
 
                 // Step 3: Perform search by jobcenter
                 SearchResultsPage resultsPage = await searchPage.SearchByJobcenter("København (10100)");
@@ -46,10 +44,6 @@ public class LssTest : TestBase
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Test failed: {ex.Message}");
-                Console.WriteLine(ex.StackTrace);
-
-                // Screenshots would be handled by the page objects if needed
                 throw;
             }
         }

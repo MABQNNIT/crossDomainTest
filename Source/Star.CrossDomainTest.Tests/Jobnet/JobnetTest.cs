@@ -1,7 +1,9 @@
 ﻿using System.Threading;
+using Microsoft.Playwright;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
+using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.CodeLists;
 
@@ -13,6 +15,95 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 
 public class JobnetTest : TestBase
 {
+
+    [Test, Owner(Team.Plan)]
+    [JiraIssue("TODO")]
+    [Category("Miljoesikring")]
+    public async Task LoginToJobnetClassic()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            // Get browser context directly instead of using the page object pattern
+            var playwright = await Playwright.CreateAsync();
+            var browser = await playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
+            {
+                Headless = false // Set to false to see the browser window
+            });
+
+            // Create a new context without video recording
+            var context = await browser.NewContextAsync(new BrowserNewContextOptions
+            {
+                IgnoreHTTPSErrors = true // Important for test environments
+            });
+
+            // Create a new page
+            var page = await context.NewPageAsync();
+
+            try
+            {
+                await page.GotoAsync("https://jobt12.jobnettest.dk");
+                Console.WriteLine("Navigated to Jobnet Classic site");
+
+                await Task.Delay(5000);
+                await page.GetByRole(AriaRole.Link, new() { Name = "Har du ikke MitID? Gå til log" }).ClickAsync();
+
+                await Task.Delay(5000);
+                await page.GetByRole(AriaRole.Textbox, new() { Name = "Indtast brugernavn" }).ClickAsync();
+                await page.GetByRole(AriaRole.Textbox, new() { Name = "Indtast brugernavn" }).FillAsync("IngerbethCorynne");
+
+                await Task.Delay(2000);
+                await page.GetByRole(AriaRole.Textbox, new() { Name = "Indtast adgangskode" }).ClickAsync();
+                await page.GetByRole(AriaRole.Textbox, new() { Name = "Indtast adgangskode" }).FillAsync("o7lsijwq");
+
+                await Task.Delay(2000);
+                await page.GetByRole(AriaRole.Button, new() { Name = "Log ind" }).ClickAsync(new LocatorClickOptions
+                {
+                    Timeout = 30000 // 30 seconds instead of default
+                });
+
+                await page.WaitForLoadStateAsync(LoadState.NetworkIdle, new PageWaitForLoadStateOptions
+                {
+                    Timeout = 60000 // 60 seconds
+                });
+
+                await Task.Delay(2000);
+                await page.GotoAsync("https://jobt12.jobnettest.dk/CV/Citizen/MyPage");
+
+                try
+                {
+                    await page.GetByRole(AriaRole.Button, new() { Name = "Luk vindue" }).ClickAsync();
+                }
+                catch (Exception ex)
+                {
+                    Console.WriteLine($"No popup window appeared or failed to close it: {ex.Message}");
+                }
+
+                bool isLoggedIn = await page.GetByRole(AriaRole.Link, new() { Name = "Log ud" }).IsVisibleAsync();
+
+                Assert.That(isLoggedIn, Is.True, "Failed to log in to Jobnet Classic");
+
+                Console.WriteLine("Successfully logged in to Jobnet Classic");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Test failed: {ex.Message}");
+                Console.WriteLine(ex.StackTrace);
+
+                throw;
+            }
+            finally
+            {
+                // Clean up resources
+                await page.CloseAsync();
+                await context.CloseAsync();
+                await browser.CloseAsync();
+            }
+        }
+    }
+
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]

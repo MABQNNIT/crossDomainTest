@@ -12,32 +12,48 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
     {
         return Execute(async arguments =>
         {
+            // Wait for page to be fully loaded
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 15000 });
             await Task.Delay(2000);
 
-            // Set Jobcenter dropdown
-            var jobcenterDropdown = Arguments.Page.Locator("#jobCenterCode_chosen");
-            await jobcenterDropdown.ClickAsync();
+            // Epand the search accordion if it's collapsed
+            var accordionHeader = Arguments.Page.Locator(".simpleAccordionHeader").First;
+            await accordionHeader.ClickAsync();
             await Task.Delay(1000);
 
-            // Type to search for the jobcenter
-            var searchInput = Arguments.Page.Locator(".chosen-search-input");
-            await searchInput.FillAsync(jobcenterName.Split('(')[0].Trim()); // Extract just "København"
+            // Set Jobcenter dropdown using the Chosen.js selector
+            var jobcenterChosen = Arguments.Page.Locator("#jobCenterCode_chosen");
+            await jobcenterChosen.WaitForAsync(new() { Timeout = 10000 });
+            await jobcenterChosen.ClickAsync();
             await Task.Delay(1000);
 
-            // Select the option from dropdown
-            var jobcenterOption = Arguments.Page.Locator(".chosen-results li").Filter(new() { HasText = jobcenterName });
+            // Wait for the search input to be visible
+            var searchInput = Arguments.Page.Locator("#jobCenterCode_chosen .chosen-search-input");
+            await searchInput.WaitForAsync(new() { Timeout = 10000 });
+
+            // Type to search for the jobcenter - use just "København" to match
+            string searchTerm = jobcenterName.Split('(')[0].Trim(); // Extract just "København"
+            await searchInput.FillAsync(searchTerm);
+
+            await Task.Delay(1000);
+
+            // Select the specific jobcenter option from the results
+            var jobcenterOption = Arguments.Page.Locator("#jobCenterCode_chosen .chosen-results .active-result")
+                .Filter(new() { HasText = jobcenterName });
+
+            await jobcenterOption.WaitForAsync(new() { Timeout = 10000 });
             await jobcenterOption.ClickAsync();
-            Console.WriteLine($"Selected {jobcenterName} as jobcenter");
 
             await Task.Delay(1000);
 
-            // Click the search button
-            var searchButton = Arguments.Page.Locator("input[type='submit'][value='Søg']");
+            // Click the search button - it's within the form
+            var searchButton = Arguments.Page.Locator("input.actionButton[type='submit'][value='Søg']");
+            await searchButton.WaitForAsync(new() { Timeout = 10000 });
             await searchButton.ClickAsync();
-            Console.WriteLine("Clicked search button");
 
-            await Task.Delay(5000);
-            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 15000 });
+            // Wait for results to load
+            await Task.Delay(3000);
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 20000 });
 
             return new SearchResultsPage(arguments);
         });

@@ -8,7 +8,7 @@ namespace Star.CrossDomainTest.Tests.AMP;
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]
 [Category("UiTest")]
-public class AmpTest : TestBase
+public class JobAGTest : TestBase
 {
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]

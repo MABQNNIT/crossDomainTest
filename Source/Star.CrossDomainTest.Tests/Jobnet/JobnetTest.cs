@@ -403,97 +403,35 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
-    public async Task TestJobnetTilmeld()
+    [TestCaseSource(typeof(SearchOptionsTestCases), nameof(SearchOptionsTestCases.Cases))]
+    public async Task TestJobnetTilmeld(SearchOptions testCase)
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
-        /*new PersonInfo {
-                jobCenterIndex = null,
-                unemploymentFundIndex = null,
-                personCategoryIndex = null,
-                clientCategoryIndex = null,
-                contactGroupIndex = null,
-                enrollmentValue = "0",
-                insuredValue = "1",
-                hasJobnetAccount = "0",
-                hasIntegrationContract = "0",
-                hasUnemploymentCounters = "0",
-                hasNotAbsence = "1",
-                absence = null,
-                birthdateFrom = "01-01-1960",
-                birthdateTo = "01-01-1995",
-                rows = "100"},
-                //Test Case 2: Kontanthjælpsmodtager ikke tilmeldt
-              new PersonInfo {
-                jobCenterIndex = null,
-                unemploymentFundIndex = null,
-                personCategoryIndex = null,
-                clientCategoryIndex = null,
-                contactGroupIndex = null,
-                enrollmentValue = "0",
-                insuredValue = "0",
-                hasJobnetAccount = "0",
-                hasIntegrationContract = "0",
-                hasUnemploymentCounters = "0",
-                hasNotAbsence = "1",
-                absence = null,
-                birthdateFrom = "01-01-1960",
-                birthdateTo = "01-01-1995",
-                rows = "100"},*/
-        List<SearchOptions> testCases = new List<SearchOptions>();
 
-        testCases.Add(SearchOptionsBuilder.Create().IngenKontaktgruppe()
-            .WithEnrollmentValue("0")
-            .WithInsuredValue("1")
-            .WithHasJobnetAccount("0")
-            .WithHasIntegrationContract("0")
-            .WithHasUnemploymentCounters("0")
-            .WithHasNotAbsence("1")
-            .WithBirthdateFrom("01-01-1960")
-            .WithBirthdateTo("01-01-1995")
-            .Build());
-        testCases.Add(SearchOptionsBuilder.Create().IngenKontaktgruppe()
-            .WithEnrollmentValue("0")
-            .WithInsuredValue("0")
-            .WithHasJobnetAccount("0")
-            .WithHasIntegrationContract("0")
-            .WithHasUnemploymentCounters("0")
-            .WithHasNotAbsence("1")
-            .WithBirthdateFrom("01-01-1960")
-            .WithBirthdateTo("01-01-1995")
-            .Build());
-        for (int i = 0; i < testCases.Count; i++)
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            Console.WriteLine(testCases[i].ToString());
+            LssTestContext lssContext = await executor.CreateLssContext();
+            FrontPage frontPage = await lssContext.GotoFrontPage();
 
-            await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
-            {
-                LssTestContext lssContext = await executor.CreateLssContext();
-                FrontPage frontPage = await lssContext.GotoFrontPage();
+            AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearchPage();
+            //SearchOptions options = SearchOptionsBuilder.Create().AsDagpengeModtager().WithEnrollmentValue("1").Build();
+            var testMitIDUsername = await searchPage.GetRandomTestMitID(testCase);
 
-                AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearchPage();
-                //SearchOptions options = SearchOptionsBuilder.Create().AsDagpengeModtager().WithEnrollmentValue("1").Build();
-                var testMitIDUsername = await searchPage.GetRandomTestMitID(testCases[i]);
+            TestUser testUser = new TestUser(testMitIDUsername, "Test1234");
 
-                TestUser testUser = new TestUser(testMitIDUsername, "Test1234");
+            JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
+            LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
+            FindJobPage findJobForside = await loginPage.LogInAs(testUser);
+            //await findJobForside.AcceptCookies();
+            DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
+            //string stilling = "bager " + Guid.NewGuid();
+            DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
+            await ditJobmatchPage.SletAlleJsjs();
+            TilmeldOgAfmeldPage tilmeldOgAfmeld = await ditJobnetPage.OpenTilmeldogAfmeld();
 
-                JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
-                LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
-                FindJobPage findJobForside = await loginPage.LogInAs(testUser);
-                //await findJobForside.AcceptCookies();
-                DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
-                //string stilling = "bager " + Guid.NewGuid();
-                DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
-                await ditJobmatchPage.SletAlleJsjs();
-                TilmeldOgAfmeldPage tilmeldOgAfmeld = await ditJobnetPage.OpenTilmeldogAfmeld();
-
-                await tilmeldOgAfmeld.TilmeldTestBorger(testCases[i], testUser);
-
-
-
-            }
+            await tilmeldOgAfmeld.TilmeldTestBorger(testCase, testUser);
         }
-
     }
 
     [Test, Owner(Team.Jobsoegning)]
@@ -504,7 +442,7 @@ public class JobnetTest : TestBase
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();        
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
-        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             LssTestContext lssContext = await executor.CreateLssContext();
             FrontPage frontPage = await lssContext.GotoFrontPage();
@@ -520,22 +458,45 @@ public class JobnetTest : TestBase
             await loginPage.LogInAs(testUser);
             HjaelpOgSupportPage hjaelpOgSupport = await loginPage.OpenHjaelpOgSupport();
             await hjaelpOgSupport.OpretSupportSagForBorger();
-
-
-
-
-
             //await findJobForside.AcceptCookies();
-
-
-
-
-
-
-
-
         }
     }
+
+    public static class SearchOptionsTestCases
+    {
+        public static IEnumerable<TestCaseData> Cases
+        {
+            get
+            {
+                yield return new TestCaseData(
+                    SearchOptionsBuilder.Create().IngenKontaktgruppe()
+                        .WithEnrollmentValue("0")
+                        .WithInsuredValue("1")
+                        .WithHasJobnetAccount("0")
+                        .WithHasIntegrationContract("0")
+                        .WithHasUnemploymentCounters("0")
+                        .WithHasNotAbsence("1")
+                        .WithBirthdateFrom("01-01-1960")
+                        .WithBirthdateTo("01-01-1995")
+                        .Build()
+                ).SetName("Dagpengemodtager ikke tilmeldt");
+
+                yield return new TestCaseData(
+                    SearchOptionsBuilder.Create().IngenKontaktgruppe()
+                        .WithEnrollmentValue("0")
+                        .WithInsuredValue("0")
+                        .WithHasJobnetAccount("0")
+                        .WithHasIntegrationContract("0")
+                        .WithHasUnemploymentCounters("0")
+                        .WithHasNotAbsence("1")
+                        .WithBirthdateFrom("01-01-1960")
+                        .WithBirthdateTo("01-01-1995")
+                        .Build()
+                ).SetName("Kontanthjælpsmodtager ikke tilmeldt");
+            }
+        }
+    }
+
 }
 
 

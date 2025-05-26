@@ -51,28 +51,32 @@ public class HjaelpOgSupportPage : JobnetPageObjectWithMenuBase<HjaelpOgSupportP
     public Task OpretSupportSagForBorger()
     {
         return Execute(async arguments =>        {
+            //navigation til siden
+            await _supportForCitizens.ClickAsync();
+            await _waitNetworkIdle;
 
-            await _mailAddressInput.GetByLabel("Mail-adresse*").ClickAsync();
-            await _mailAddressInput.GetByLabel("Mail-adresse*").FillAsync("startest@test.dk");
-            await _subjectInput.GetByLabel("EmneLukVær opmærksom på, at").ClickAsync();
-            await _subjectInput.GetByLabel("EmneLukVær opmærksom på, at").FillAsync("Test");
-            await _questionInput.GetByTestId("testId-TextArea").ClickAsync();
-            await _questionInput.GetByTestId("testId-TextArea").FillAsync("Test");
-            await _firstNameInput.GetByLabel("Fornavn*").ClickAsync();
-            await _firstNameInput.GetByLabel("Fornavn*").FillAsync("Test");
-            await _lastNameInput.GetByLabel("Efternavn*").ClickAsync();
-            await _lastNameInput.GetByLabel("Efternavn*").FillAsync("Testersen");
-            await _dateOfBirthPicker.GetByPlaceholder("F.eks. 25-07-").ClickAsync();
-            await _dateOfBirthPicker.GetByPlaceholder("F.eks. 25-07-").FillAsync("25-10-1995");
-            await _dateOfBirthPicker.GetByPlaceholder("F.eks. 25-07-").PressAsync("Enter");
-            await _addressInput.GetByLabel("Adresse*", new() { Exact = true }).ClickAsync();
-            await _addressInput.GetByLabel("Adresse*", new() { Exact = true }).FillAsync("Testergade 4");
-            await _postalCodeInput.GetByLabel("Postnummer*").ClickAsync();
-            await _postalCodeInput.GetByLabel("Postnummer*").FillAsync("2200");
-            await _cityInput.GetByLabel("By*").ClickAsync();
-            await _cityInput.GetByLabel("By*").FillAsync("nørrebro");
-            await _municipalityInput.GetByLabel("Kommune*").ClickAsync();
-            await _municipalityInput.GetByLabel("Kommune*").FillAsync("København");
+            //input til supportsag
+            await _mailAddressInput.ClickAsync();
+            await _mailAddressInput.FillAsync("startest@test.dk");
+            await _subjectInput.ClickAsync();
+            await _subjectInput.FillAsync("Test");
+            await _questionInput.ClickAsync();
+            await _questionInput.FillAsync("Test");
+            await _firstNameInput.ClickAsync();
+            await _firstNameInput.FillAsync("Test");
+            await _lastNameInput.ClickAsync();
+            await _lastNameInput.FillAsync("Testersen");
+            await _dateOfBirthPicker.ClickAsync();
+            await _dateOfBirthPicker.FillAsync("25-10-1995");
+            await _dateOfBirthPicker.PressAsync("Enter");
+            await _addressInput.ClickAsync();
+            await _addressInput.FillAsync("Testergade 4");
+            await _postalCodeInput.ClickAsync();
+            await _postalCodeInput.FillAsync("2200");
+            await _cityInput.ClickAsync();
+            await _cityInput.FillAsync("nørrebro");
+            await _municipalityInput.ClickAsync();
+            await _municipalityInput.FillAsync("København");
 
             var testDirectory = TestContext.CurrentContext.TestDirectory;
             var acceptedUploadsFolder = Path.Combine(testDirectory, "AcceptedUploadFiles"); // Change folder name as needed

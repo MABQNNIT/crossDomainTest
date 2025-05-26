@@ -517,7 +517,7 @@ public class JobnetTest : TestBase
 
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
-            await loginPage.LogInAs(testUser);
+            await loginPage.LogInAs(TestUsers.Tore);
             HjaelpOgSupportPage hjaelpOgSupport = await loginPage.OpenHjaelpOgSupport();
             await hjaelpOgSupport.OpretSupportSagForBorger();
 

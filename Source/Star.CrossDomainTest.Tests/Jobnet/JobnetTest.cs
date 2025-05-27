@@ -239,7 +239,7 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
-    public async Task TestJobnetFilterAnsættelsesVarighed()
+    public async Task TestJobnetFilterAnsaettelsesVarighed()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
@@ -251,7 +251,7 @@ public class JobnetTest : TestBase
             LogIndsidePage loginpage = await context.GotoLoginSide();
             //await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind();
-            await findJobUdenLogind.FilterAnsættelsesVarighedFindJobUdenLogInd();
+            await findJobUdenLogind.FilterAnsaettelsesVarighedFindJobUdenLogInd();
 
         }
     }
@@ -314,6 +314,25 @@ public class JobnetTest : TestBase
             //await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind();
             await findJobUdenLogind.FilterArbejdstidTimeangivelseFindJobUdenLogInd();
+
+        }
+    }
+    [Test, Owner(Team.Jobsoegning)]
+    //[Ignore("Not running")]
+    [JiraIssue("TODO")]
+    public async Task TestJobnetFilterAnsaettelsesVilkaar()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        //.WithJobnet();
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            JobnetTestContext context = await executor.CreateExternalJobnetContext();
+            LogIndsidePage loginpage = await context.GotoLoginSide();
+            //await loginpage.AcceptCookies();
+            FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind();
+            await findJobUdenLogind.FilterAnsaettelsesVilkårFindJobUdenLogInd();
 
         }
     }
@@ -508,7 +527,7 @@ public class JobnetTest : TestBase
                         .WithBirthdateFrom("01-01-1960")
                         .WithBirthdateTo("01-01-1995")
                         .Build()
-                ).SetName("Dagpengemodtager ikke tilmeldt");
+                ).SetName("TestJobnetTilmeldDagpengemodtager");
 
                 yield return new TestCaseData(
                     SearchOptionsBuilder.Create().IngenKontaktgruppe()
@@ -521,7 +540,7 @@ public class JobnetTest : TestBase
                         .WithBirthdateFrom("01-01-1960")
                         .WithBirthdateTo("01-01-1995")
                         .Build()
-                ).SetName("Kontanthjælpsmodtager ikke tilmeldt");
+                ).SetName("TestJobnetTilmeldKontanthjælpsmodtager");
             }
         }
     }

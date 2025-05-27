@@ -4,67 +4,74 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
 public class ProfilKontaktoplysningerPage : JobnetPageObjectWithMenuBase<ProfilKontaktoplysningerPage>
 {
-    private readonly ILocator _yourJobnetTopmenu, _yourCvInformationSidemenu, _yourPlansAndAgreementSidemenu, 
-                              _yourJobmatchSidemenu, _registerAndUnregisterSidemenu, _calenderAndMeetingsSidemenu, 
-                              _yourTasksSidemenu, _enrollmentAndDisenrollmentSideMenu;
+    private readonly ILocator _profileNameTopBarLink, _profileContactInformationSidemenu, _usernameAndPasswordSidemenu,
+    _deletePhoneNumber, _deleteEmail, _editPhoneNumber, _editEmail, _createPhoneNumber, _createEmail, _confirmEmail;
+
+    private readonly Task _waitNetworkIdle, _waitDOMContentLoaded,
+       _waitCallResponseOccupationSearch200BFF, _waitCallResponseGetPostalDistricy200BFF,
+       _waitLoadStateLoad;
     public ProfilKontaktoplysningerPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _profileContactInformationTopmenu = Arguments.Page.GetByTestId("link-ditjobnet-topmenu");
-        _yourCvInformationSidemenu = Arguments.Page.GetByTestId("link-dine-cv-oplysninger-sidemenu");
-        _yourPlansAndAgreementSidemenu = Arguments.Page.GetByTestId("link-dine-planer-og-aftaler-sidemenu");
-        _yourJobmatchSidemenu = Arguments.Page.GetByTestId("link-dit-jobmatch-sidemenu");
-        _registerAndUnregisterSidemenu = Arguments.Page.GetByTestId("link-tilmeld-og-afmeld-sidemenu");
-        _calenderAndMeetingsSidemenu = Arguments.Page.GetByTestId("link-kalender-og-moeder-sub-sidemenu");
-        _yourTasksSidemenu = Arguments.Page.GetByTestId("link-dine-opgaver-sub-sidemenu");
-        
+        //navigation
+        _profileNameTopBarLink = Arguments.Page.Locator("a[href='/profil']");
+        _profileContactInformationSidemenu = Arguments.Page.GetByTestId("link-profil-kontaktoplysninger");
+        _usernameAndPasswordSidemenu = Arguments.Page.GetByTestId("link-profil-adgangsoplysninger");
+        _profileContactInformationSidemenu = Arguments.Page.GetByTestId("link-profil-kontaktinformationer");
+
+        //Oprettelse
+        _createEmail = Arguments.Page.GetByTestId("btn-opret-email");
+        _createPhoneNumber = Arguments.Page.GetByTestId("btn-opret-telefonnummer");
+
+        //Redigering
+        _editEmail = Arguments.Page.GetByTestId("btn-rediger-email");
+        _editPhoneNumber = Arguments.Page.GetByTestId("btn-rediger-telefonnummer");
+
+        //Sletning
+        _deletePhoneNumber = Arguments.Page.GetByTestId("btn-slet-telefonnummer");
+        _deleteEmail = Arguments.Page.GetByTestId("btn-slet-email");
+
+        //bekræftelsesdialog
+        _confirmEmail = Arguments.Page.GetByTestId("btn-bekraeft-email");
+
+        //waits
+        //waits
+        _waitLoadStateLoad = Arguments.Page.WaitForLoadStateAsync(LoadState.Load);
+        _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
+        _waitCallResponseOccupationSearch200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/OccupationSearch?") && response.Status == 200);
+        _waitCallResponseGetPostalDistricy200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("bff/EksterneData/GetPostalDistricts?") && response.Status == 200);
+
     }
     public Task<ProfilKontaktoplysningerPage> OpenKontaktoplysninger()
     {
         return Execute(async arguments =>
         {
-            await _yourJobnetTopmenu.ClickAsync();
-            await _yourCvInformationSidemenu.ClickAsync();
+            await _profileNameTopBarLink.ClickAsync();            
             return new ProfilKontaktoplysningerPage(Arguments);
         });
     }
-    public Task<DitJobmatchPage> OpenDitJobmatch()
+    public Task<BrugernavnOgPasswordPage> OpenBrugernavnOgPassword()
     {
         return Execute(async arguments =>
         {
-            await _yourJobnetTopmenu.ClickAsync();
-            await _yourJobmatchSidemenu.ClickAsync();
-            return new DitJobmatchPage(Arguments);
+            await _usernameAndPasswordSidemenu.ClickAsync();
+            return new BrugernavnOgPasswordPage(Arguments);
         });
     }
-    public Task<KalenderOgMoederPage> OpenKalenderOgMoeder()
+    public Task<KontaktInformationerPage> OpenKontaktinformationer()
     {
         return Execute(async arguments =>
         {
-            await _yourJobnetTopmenu.ClickAsync();
-            await _yourPlansAndAgreementSidemenu.ClickAsync();
-            await _calenderAndMeetingsSidemenu.ClickAsync();
-            return new KalenderOgMoederPage(Arguments);
+            
+            return new KontaktInformationerPage(Arguments);
+
         });
     }
 
-    public Task<DineOpgaverPage> OpenDineOpgaver()
+    public Task RedigerTelefonnummer()
     {
         return Execute(async arguments =>
         {
-            await _yourJobnetTopmenu.ClickAsync();
-            await _yourPlansAndAgreementSidemenu.ClickAsync();
-            await _yourTasksSidemenu.ClickAsync();
-            return new DineOpgaverPage(Arguments);
-        });
-    }
-
-    public Task<TilmeldOgAfmeldPage> OpenTilmeldogAfmeld()
-    {
-        return Execute(async arguments =>
-        {
-            await _yourJobnetTopmenu.ClickAsync();
-            await _registerAndUnregisterSidemenu.ClickAsync();            
-            return new TilmeldOgAfmeldPage(Arguments);
         });
     }
 }

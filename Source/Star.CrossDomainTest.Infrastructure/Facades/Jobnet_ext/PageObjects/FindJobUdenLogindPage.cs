@@ -101,15 +101,18 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
 
                 if (match.Success)
                 {
-                    var rawNumber = match.Value;                // e.g. "5.216"
-                    var cleanNumber = rawNumber.Replace(".", ""); // "5216"
-                    jobAdsNumber = int.Parse(cleanNumber);       // parsed to int 5216
+                    var rawNumber = match.Value;                   // e.g. "5.216"
+                    var cleanNumber = rawNumber.Replace(".", "");  // "5216"
+                    jobAdsNumber = int.Parse(cleanNumber);         // parsed to int 5216
+                }
 
-                    Console.WriteLine(jobAdsNumber);
+                if (jobAdsNumber == 0)
+                {
+                    Console.WriteLine("¤Ingen ¤stillinger");
                 }
                 else
                 {
-                    Console.WriteLine("Number not found");
+                    Console.WriteLine(jobAdsNumber);
                 }
 
                 if (jobAdsNumber == 1 && numberOfJobAds != 0)

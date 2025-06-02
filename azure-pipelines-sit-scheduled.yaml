@@ -1,0 +1,42 @@
+pool:
+  vmImage: ubuntu-22.04
+
+trigger:
+  batch: true
+  branches:
+    include:
+      - "2025-2/debug-pipeline"
+
+# schedules:
+#   - cron: "0 0 * * *" # Daily midnight build
+#     displayName: Daily midnight build
+#     branches:
+#       include:
+#         - "2025-2/master"
+
+variables:
+  - group: SIG
+  - group: lib-service-connections
+  - name: ProjectVersion
+    value: ""
+  - name: ContainerRegistry
+    value: starplatform ACR
+  - name: SnykOrganization
+    value: starplatform
+  - name: SonarOrganization
+    value: starplatform
+  - name: BranchType
+    value: |
+      SourceBranch=$(echo "$(Build.SourceBranch)" | sed 's/refs\/heads\///g');
+      FormattedBranchName=${SourceBranch#*/};
+      if [[ $FormattedBranchName == "master" ]]; then
+        echo "production";
+      else
+        echo "development";
+      fi
+
+stages:
+  - template: ./azure-pipelines-run.yaml
+    parameters:
+      IsScheduled: true
+      Version: ~2025.2.1

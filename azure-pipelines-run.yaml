@@ -13,7 +13,7 @@ stages:
       dependsOn:
         - InitializePipeline
         - PushCharts
-    
+
     variables:
       ${{ if eq(parameters.IsScheduled, false) }}:
         Version: $[ stageDependencies.InitializePipeline.InitBranchVersion.outputs['GetVersion.NextVersion'] ]
@@ -23,27 +23,27 @@ stages:
     jobs:
       - job: InitializeNamespace
         steps:
-        - bash: |
-            # Create random prefix for the namespace
-            RANDOM_PREFIX=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 8 | head -n 1 | tr '[:upper:]' '[:lower:]')
+          - bash: |
+              # Create random prefix for the namespace
+              RANDOM_PREFIX=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 8 | head -n 1 | tr '[:upper:]' '[:lower:]')
 
-            # Set namespace name
-            Namespace="cdx-${RANDOM_PREFIX}"
+              # Set namespace name
+              Namespace="cdx-${RANDOM_PREFIX}"
 
-            # Create namespace
-            kubectl create namespace $Namespace
+              # Create namespace
+              kubectl create namespace $Namespace
 
-            # Add pod security labels
-            kubectl label namespace $Namespace pod-security.kubernetes.io/enforce=privileged pod-security.kubernetes.io/audit=privileged pod-security.kubernetes.io/warn=privileged
+              # Add pod security labels
+              kubectl label namespace $Namespace pod-security.kubernetes.io/enforce=privileged pod-security.kubernetes.io/audit=privileged pod-security.kubernetes.io/warn=privileged
 
-            kubectl get secret regcred -n argocd -o yaml | \
-              sed "s/namespace: argocd/namespace: $Namespace/" | \
-              kubectl apply -n $Namespace -f -
+              kubectl get secret regcred -n argocd -o yaml | \
+                sed "s/namespace: argocd/namespace: $Namespace/" | \
+                kubectl apply -n $Namespace -f -
 
-            # Set namespace as output variable
-            echo "##vso[task.setvariable variable=Namespace;isOutput=true]$Namespace"
-          name: CreateTestNamespace
-          displayName: Create Test Namespace
+              # Set namespace as output variable
+              echo "##vso[task.setvariable variable=Namespace;isOutput=true]$Namespace"
+            name: CreateTestNamespace
+            displayName: Create Test Namespace
 
       - job: Deploy
         dependsOn:
@@ -83,10 +83,14 @@ stages:
               # Set the namespace variable
               export Namespace=$(Namespace)
               export Environment=t12
-              export TestResultsHostPath="$(Build.ArtifactStagingDirectory)/test-results"
-              export TestResultsHostPathTwo="$(Common.TestResultsDirectory)/test-results"
+              export TestResultsHostPath="$(Common.TestResultsDirectory)/test-results"
+              export TestResultsHostPathTwo="$(Build.ArtifactStagingDirectory)/test-results"
               export Starplatform_Nuget_Apikey=$(System.AccessToken)
               export Version=$(Version)
+
+              # Get server hostname and IP
+              echo "Server Hostname: $(hostname)"
+              echo "Server IP: $(hostname -I)"
 
               echo "TestResultsHostPath: $TestResultsHostPath"
               echo "TestResultsHostPathTwo: $TestResultsHostPathTwo"

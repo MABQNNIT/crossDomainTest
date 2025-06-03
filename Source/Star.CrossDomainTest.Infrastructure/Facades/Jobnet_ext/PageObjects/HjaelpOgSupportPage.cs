@@ -161,8 +161,8 @@ public class HjaelpOgSupportPage : JobnetPageObjectWithMenuBase<HjaelpOgSupportP
             await _companyQuestionInput.FillAsync("Test");            
 
             var testDirectory = TestContext.CurrentContext.TestDirectory;
-            var acceptedUploadsFolder = Path.Combine(testDirectory, "AcceptedUploadFiles"); // Change folder name as needed
-            var illegalUploadsFolder = Path.Combine(testDirectory, "IllegalUploadFiles"); // Change folder name as needed
+            var acceptedUploadsFolder = Path.Combine(testDirectory, "UploadFiles", "Accepted"); // Change folder name as needed
+            var illegalUploadsFolder = Path.Combine(testDirectory, "UploadFiles", "Illegal"); // Change folder name as needed
 
             // Get all files in the folder
             var filePaths = Directory.GetFiles(acceptedUploadsFolder);

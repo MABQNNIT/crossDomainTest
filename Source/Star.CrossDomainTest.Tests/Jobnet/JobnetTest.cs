@@ -1,14 +1,11 @@
-﻿using System.Threading;
-using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.CodeLists;
-using NUnit.Framework;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects.AdvanvedSearchBuilder;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
-using System.CodeDom.Compiler;
 
 namespace Star.CrossDomainTest.Tests.Jobnet;
 

@@ -89,6 +89,7 @@ stages:
               export Version=$(Version)
 
               # Get server hostname and IP
+              kubectl get nodes --show-labels
               echo "Server Hostname: $(hostname)"
               echo "Server IP: $(hostname -I)"
 

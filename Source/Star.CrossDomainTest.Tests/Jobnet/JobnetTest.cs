@@ -463,6 +463,8 @@ public class JobnetTest : TestBase
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
+            //usikker på om det er nødvendigt med data driven login
+            /*
             LssTestContext lssContext = await executor.CreateLssContext();
             FrontPage frontPage = await lssContext.GotoFrontPage();
 
@@ -470,7 +472,7 @@ public class JobnetTest : TestBase
             SearchOptions options = SearchOptionsBuilder.Create().AsDagpengeModtager().Build();
             var testMitIDUsername = await searchPage.GetRandomTestMitID(options);
 
-            TestUser testUser = new TestUser(testMitIDUsername, "Test1234");
+            TestUser testUser = new TestUser(testMitIDUsername, "Test1234");*/
 
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
@@ -491,14 +493,15 @@ public class JobnetTest : TestBase
         TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            LssTestContext lssContext = await executor.CreateLssContext();
+            //usikker på om det er nødvendigt med data driven login
+            /*LssTestContext lssContext = await executor.CreateLssContext();
             FrontPage frontPage = await lssContext.GotoFrontPage();
 
             AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearchPage();
             SearchOptions options = SearchOptionsBuilder.Create().AsDagpengeModtager().Build();
             var testMitIDUsername = await searchPage.GetRandomTestMitID(options);
 
-            TestUser testUser = new TestUser(testMitIDUsername, "Test1234");
+            TestUser testUser = new TestUser(testMitIDUsername, "Test1234");*/
 
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();

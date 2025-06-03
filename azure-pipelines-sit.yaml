@@ -138,7 +138,7 @@ stages:
 
               # Set the namespace variable
               export Namespace=$(Namespace)
-              export Environment=t12
+              export Environment=t15
               export TestResultsHostPath="$(Build.ArtifactStagingDirectory)/test-results"
               export Starplatform_Nuget_Apikey=$(System.AccessToken)
               export Version=$(Version)

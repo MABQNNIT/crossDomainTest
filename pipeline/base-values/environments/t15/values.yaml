@@ -1,0 +1,12 @@
+network:
+  defaults:
+    environment:
+      extend: true
+      name: t15
+
+  endpoints:
+    # Domains
+    lss:
+      name: landssupport
+      domain: starplatform.dk
+    

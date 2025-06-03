@@ -8,5 +8,5 @@ network:
     # Domains
     lss:
       name: landssupport
-      domain: startest.dk
+      domain: starplatform.dk
     

@@ -23,7 +23,7 @@ helm upgrade --install star-config \
     --namespace "$Namespace" \
     --version ">=2025.2.0 <2025.3.0-0" \
     --values ./base-values/global.yaml \
-    --values "./base-values/$Environment/values.yaml" \
+    --values "./base-values/environments/$Environment/values.yaml" \
     --wait \
     --wait-for-jobs \
     --timeout 5m
@@ -37,7 +37,7 @@ helm upgrade --install ca-bundler \
     --namespace "$Namespace" \
     --version ">=2025.2.0 <2025.3.0-0" \
     --values ./base-values/global.yaml \
-    --values "./base-values/$Environment/values.yaml" \
+    --values "./base-values/environments/$Environment/values.yaml" \
     --wait \
     --wait-for-jobs \
     --timeout 1m

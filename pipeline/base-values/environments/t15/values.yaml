@@ -5,8 +5,6 @@ network:
       name: t15
 
   endpoints:
-    # Domains
     lss:
       name: landssupport
       domain: starplatform.dk
-    

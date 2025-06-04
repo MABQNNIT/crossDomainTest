@@ -26,7 +26,8 @@ stages:
             Version: ${{ parameters.Version }}
 
         jobs:
-          - job: InitializeNamespace
+          - job: Testing
+            displayName: Testing ${{ Environment }}
             steps:
               - checkout: self
                 persistCredentials: true

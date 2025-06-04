@@ -12,7 +12,7 @@ parameters:
 
 stages:
   - ${{ each Environment in parameters.Environments }}:
-      - stage: Deploy$(Environment)
+      - stage: Deploy${{ Environment }}
         pool: Cross-Domain-Test
         ${{ if eq(parameters.IsScheduled, false) }}:
           dependsOn:

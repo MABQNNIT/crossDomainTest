@@ -56,4 +56,4 @@ stages:
       IsScheduled: true
       Version: ~2025.2.1
       # Environments: ${{ split(variables['Build.CronSchedule.DisplayName'], ',') }}
-      Environments: ${{ split("t8,t9,t7,t11,t12", ',') }}
+      Environments: ${{ split(t8,t9,t7,t11,t12, ',') }}

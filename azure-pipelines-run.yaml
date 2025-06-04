@@ -86,6 +86,7 @@ stages:
                   echo "TestResultsHostPath: $TestResultsHostPath"
                   echo "TestResultsHostPathTwo: $TestResultsHostPathTwo"
                   echo "Namespace: $Namespace"
+                  echo "Environment: $Environment"
 
                   # ./deploy-resources.sh
                   # ./deploy-main.sh
@@ -96,11 +97,6 @@ stages:
                   Environment: ${{ Environment }}
 
               - bash: |
-                  kubectl get all -n $(CreateTestNamespace.Namespace)
-                  kubectl get secrets -n $(CreateTestNamespace.Namespace)
-                  kubectl get events -n $(CreateTestNamespace.Namespace)
-                  kubectl get pvc -n $(CreateTestNamespace.Namespace)
-
                   kubectl delete namespace $(CreateTestNamespace.Namespace)
                 name: CleanUp
                 displayName: Clean Up

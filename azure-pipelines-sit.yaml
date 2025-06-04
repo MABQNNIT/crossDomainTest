@@ -62,5 +62,5 @@ stages:
 
   - template: ./azure-pipelines-run.yaml
     parameters:
-      DependsOn: [InitializePipeline, PushCharts]
-      Environments: t6
+      IsScheduled: false
+      Environments: [t6]

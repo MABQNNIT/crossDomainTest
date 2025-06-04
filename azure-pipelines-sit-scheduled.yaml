@@ -1,12 +1,6 @@
 pool:
   vmImage: ubuntu-22.04
 
-trigger:
-  batch: true
-  branches:
-    include:
-      - "2025-2/debug-pipeline"
-
 schedules:
   - cron: "30 2 * * *" # Daily at 02:30
     displayName: t1,t2,t3,t4,t8,t9

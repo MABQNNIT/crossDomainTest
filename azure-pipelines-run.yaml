@@ -78,9 +78,8 @@ stages:
 
                   # Set the namespace variable
                   export Namespace=$(CreateTestNamespace.Namespace)
-                  export Environment=$(Environment)
-                  export TestResultsHostPath="$(Common.TestResultsDirectory)/$(Environment)"
-                  export TestResultsHostPathTwo="$(Build.ArtifactStagingDirectory)/$(Environment)"
+                  export TestResultsHostPath="$(Common.TestResultsDirectory)/$Environment"
+                  export TestResultsHostPathTwo="$(Build.ArtifactStagingDirectory)/$Environment"
                   export Starplatform_Nuget_Apikey=$(System.AccessToken)
                   export Version=$(Version)
 
@@ -92,6 +91,8 @@ stages:
                 name: Deploy
                 displayName: Deploy
                 continueOnError: true
+                env:
+                  Environment: ${{ Environment }}
 
               - bash: |
                   kubectl get all -n $(Namespace)

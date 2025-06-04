@@ -91,11 +91,20 @@ stages:
 
                   ./deploy-resources.sh
                   ./deploy-main.sh
+
                 name: Deploy
                 displayName: Deploy
                 continueOnError: true
                 env:
                   Environment: ${{ Environment }}
+
+              - bash: |
+                  # Get logs from all pods with the cross-domain-test label
+                  echo "Fetching logs from cross-domain-test pods..."
+                  kubectl logs -l app.kubernetes.io/name=cross-domain-test -n $(CreateTestNamespace.Namespace) --all-containers=true --tail=-1
+                name: ShowTestOutput
+                displayName: Show test output
+                continueOnError: true
 
               - bash: |
                   kubectl delete namespace $(CreateTestNamespace.Namespace)

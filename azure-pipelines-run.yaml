@@ -85,6 +85,7 @@ stages:
 
                   echo "TestResultsHostPath: $TestResultsHostPath"
                   echo "TestResultsHostPathTwo: $TestResultsHostPathTwo"
+                  echo "Namespace: $Namespace"
 
                   # ./deploy-resources.sh
                   # ./deploy-main.sh

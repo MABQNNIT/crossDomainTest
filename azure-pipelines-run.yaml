@@ -100,8 +100,8 @@ stages:
                   kubectl get pvc -n $(Namespace)
 
                   kubectl delete namespace $(Namespace)
-                name: CleanUp$(Environment)
-                displayName: Clean Up $(Environment)
+                name: CleanUp
+                displayName: Clean Up
 
           #     - task: PublishTestResults@2
           #       displayName: "Test Results $(Environment)"

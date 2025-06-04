@@ -89,8 +89,8 @@ stages:
                   echo "Namespace: $Namespace"
                   echo "Environment: $Environment"
 
-                  # ./deploy-resources.sh
-                  # ./deploy-main.sh
+                  ./deploy-resources.sh
+                  ./deploy-main.sh
                 name: Deploy
                 displayName: Deploy
                 continueOnError: true

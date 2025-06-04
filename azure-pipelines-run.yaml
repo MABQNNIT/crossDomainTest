@@ -96,12 +96,12 @@ stages:
                   Environment: ${{ Environment }}
 
               - bash: |
-                  kubectl get all -n $(Namespace)
-                  kubectl get secrets -n $(Namespace)
-                  kubectl get events -n $(Namespace)
-                  kubectl get pvc -n $(Namespace)
+                  kubectl get all -n $(CreateTestNamespace.Namespace)
+                  kubectl get secrets -n $(CreateTestNamespace.Namespace)
+                  kubectl get events -n $(CreateTestNamespace.Namespace)
+                  kubectl get pvc -n $(CreateTestNamespace.Namespace)
 
-                  kubectl delete namespace $(Namespace)
+                  kubectl delete namespace $(CreateTestNamespace.Namespace)
                 name: CleanUp
                 displayName: Clean Up
 

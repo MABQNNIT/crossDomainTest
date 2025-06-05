@@ -15,6 +15,16 @@
     </MudMainContent>
 </MudLayout>
 
+<style>
+    .ellipsis-text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        display: block;
+        max-width: 100%;
+    }
+
+</style>
 
 <div id="blazor-error-ui" data-nosnippet>
     An unhandled error has occurred.
@@ -57,6 +67,7 @@
         DrawerBackground = "#ffffff",
         GrayLight = "#e8e8e8",
         GrayLighter = "#f9f9f9",
+        Background = "#f9f9f9",
     };
 
     private readonly PaletteDark _darkPalette = new()

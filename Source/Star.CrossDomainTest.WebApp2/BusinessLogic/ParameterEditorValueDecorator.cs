@@ -18,7 +18,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
         public ParameterCategory Category => ParameterCategorizer.Categorize(Type);
 
         public string? StringValue { get => _inner.Value as string; set => _inner.Value = value; }
-        public string? GuidValue { get => (_inner.Value as Guid?).ToString(); set => _inner.Value = value != null ? Guid.Parse(value) : null; }
+        public string? GuidValue { get => (_inner.Value as Guid?).ToString(); set => _inner.Value = Guid.TryParse(value, out Guid guid) ? guid : null; }
         public bool? BooleanValue { get => _inner.Value as bool?; set => _inner.Value = value; }
         public int? IntValue { get => _inner.Value as int?; set => _inner.Value = value; }
         public string? EnumValue { get => (_inner.Value as int?)?.ToString(); set => _inner.Value = value != null ? (int)Enum.Parse(Type.GetUnderlyingType(), value) : null; }

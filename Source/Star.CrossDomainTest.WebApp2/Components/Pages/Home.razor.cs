@@ -1,21 +1,26 @@
 ﻿using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Forms;
+using Microsoft.JSInterop;
 using MudBlazor;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.CrossDomainTest.WebApp.BusinessLogic;
 using Star.CrossDomainTest.WebApp.DomainModel;
+using System.Text;
+using System.Text.Json;
 
 namespace Star.CrossDomainTest.WebApp2.Components.Pages;
 
 public partial class Home : ComponentBase
 {
     private List<BuilderMethodDefinition> _methodDefinitions = [];
-    private List<MethodModel> _methods = [];
     private List<BuilderMethodInput> _builderMethodInputs = [];
+    private List<Persona> _personas = [];
+    private List<HistoryItem> _historyItems = [];
     public List<TreeItemData<string>> TreeItems { get; set; } = new();
 
-    [CascadingParameter]
-    public required IMudDialogInstance MudDialog { get; set; }
+    [Inject]
+    public required IJSRuntime JavaScriptExecutor { get; set; }
 
     [Inject]
     public required IDialogService DialogService { get; set; }
@@ -52,16 +57,29 @@ public partial class Home : ComponentBase
                 domainRoot.Children.Add(new TreeNode(methodDefinition.Name, methodDefinition));
             }
         }
-    }
 
-    private static object? GetDefaultValue(ParameterDefinitionModel parameterValue)
-    {
-        if (parameterValue.ParameterType.GetUnderlyingType().IsEnum && !parameterValue.IsNullable && (parameterValue.DefaultValue as int?) is null)
+
+
+        _personas.Add(new Persona
         {
-            return parameterValue.ParameterType.GetCodeListItems().FirstOrDefault()?.Value;
-        }
+            Name = "Dennis",
+            Description = "Dagpengemodtager",
+            BuilderMethodInputs = []
+        });
 
-        return parameterValue.DefaultValue;
+        _personas.Add(new Persona
+        {
+            Name = "Konnie",
+            Description = "Kontanthjælpsmodtager",
+            BuilderMethodInputs = []
+        });
+
+        _personas.Add(new Persona
+        {
+            Name = "Susanne",
+            Description = "Sygedagpengemodtager",
+            BuilderMethodInputs = []
+        });
     }
 
     private async Task OnTreeItemClick(TreeItemData<string> item)
@@ -78,7 +96,7 @@ public partial class Home : ComponentBase
                 Parameters = node.MethodDefinition.Parameters.Select(x => new WebApp.BusinessLogic.ParameterValue
                 {
                     Name = x.Name,
-                    Value = GetDefaultValue(x),
+                    Value = DefaultValueProvider.GetDefaultValue(x),
                     Required = !x.IsNullable,
                     Type = x.ParameterType
                 }).ToList(),
@@ -138,25 +156,37 @@ public partial class Home : ComponentBase
 
     public async Task Build(Microsoft.AspNetCore.Components.Web.MouseEventArgs args)
     {
-        try
+        var environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        IContainerEnvironment environment = await environmentBuilder.StartEnvironment(x => Task.CompletedTask);
+
+        // Tasken kan ikke awaites direkte, da det giver deadlocks
+        TestPerson testPerson = await Task.Run(() => new BuilderInvoker().Invoke(_builderMethodInputs, environment));
+
+        _historyItems.Insert(0, new HistoryItem
         {
-            var environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-            IContainerEnvironment environment = await environmentBuilder.StartEnvironment(x => Task.CompletedTask);
+            Name = "TODO",
+            Description = "TODO",
+            BuilderMethodInputs = _builderMethodInputs.ToArray()
+        });
 
-            // Tasken kan ikke awaites direkte, da det giver deadlocks
+        _builderMethodInputs.Clear();
 
-            TestPerson testPerson = await Task.Run(() => new BuilderInvoker().Invoke(_builderMethodInputs, environment));
+        await DialogService.ShowMessageBox("Info", "Person successfully created");
+    }
 
-            //TestPerson testPerson = await Task.Run(() => DataProvider.Build(_actions.ToArray()));
-
-            //_history.Add(BuildPersona(_actions, testPerson.CivilRegistrationIdentifier));
-            //_actions.Clear();
-            //await JavaScriptExecutor!.InvokeVoidAsync("showMessageBox", "Person successfully created");
-        }
-        catch (Exception ex)
+    public async Task SavePerson(IEnumerable<BuilderMethodInput> builderMethodInputs)
+    {
+        var options = new JsonSerializerOptions
         {
-            //await JavaScriptExecutor!.InvokeVoidAsync("alert", ex.Message);
-        }
+            WriteIndented = true
+        };
+        options.Converters.Add(new TypeJsonConverter());
+
+        string json = JsonSerializer.Serialize(builderMethodInputs, options);
+        byte[] fileBytes = Encoding.UTF8.GetBytes(json);
+        string fileName = "person.json";
+
+        await JavaScriptExecutor.InvokeVoidAsync("downloadFile", fileName, "application/json", Convert.ToBase64String(fileBytes));
     }
 
     public class TreeNode : TreeItemData<string>
@@ -169,7 +199,35 @@ public partial class Home : ComponentBase
             MethodDefinition = methodDefinition;
         }
     }
+
+    private async Task UploadPerson(IBrowserFile file)
+    {
+        if (file == null || file.ContentType != "application/json")
+        {
+            // evt. vis fejlmeddelelse
+            return;
+        }
+
+        using var stream = file.OpenReadStream(maxAllowedSize: 10 * 1024 * 1024); // 10 MB
+        using var reader = new StreamReader(stream);
+        var json = await reader.ReadToEndAsync();
+
+        try
+        {
+            var options = new JsonSerializerOptions
+            {
+                PropertyNameCaseInsensitive = true
+            };
+            options.Converters.Add(new TypeJsonConverter());
+
+
+            var inputs = JsonSerializer.Deserialize<BuilderMethodInput[]>(json, options);
+
+            _builderMethodInputs = inputs.ToList();
+        }
+        catch (Exception ex)
+        {
+            await DialogService.ShowMessageBox("Error", ex.ToString());
+        }
+    }
 }
-
-
-

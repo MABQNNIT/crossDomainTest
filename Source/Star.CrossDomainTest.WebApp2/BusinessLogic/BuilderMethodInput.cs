@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.WebApp2.BusinessLogic;
+﻿using Star.CrossDomainTest.WebApp.DomainModel;
+using Star.CrossDomainTest.WebApp2.BusinessLogic;
 using Star.Foundation.Framework.Security;
 using System.Diagnostics;
 
@@ -28,7 +29,22 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
 
         public override string ToString()
         {
-            return string.Join(", ", Parameters.Where(x => x.Value is not null).Select(x => x.Value));
+            List<string> displayValues = new List<string>();
+
+            foreach (var parameter in Parameters.Where(x => x.Value is not null))
+            {
+                if (parameter.Type.GetUnderlyingType().IsEnum)
+                {
+                    string name = parameter.Type.GetCodeListItems().Single(x => x.Value == (int)parameter.Value!).Name;
+                    displayValues.Add(name);
+                }
+                else
+                {
+                    displayValues.Add(parameter.Value!.ToString()!);
+                }
+            }
+
+            return string.Join(", ", displayValues);
         }
     }
 }

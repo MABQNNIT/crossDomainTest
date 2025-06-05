@@ -7,7 +7,7 @@
         <MudText Typo="@Typo.subtitle2">@Method.Description</MudText>
     </TitleContent>
     <DialogContent>
-        <MudForm @bind-IsValid="_isFormValid" @bind-Errors="@_validationErrors">
+        <MudForm @ref="_form" @bind-IsValid="_isFormValid" @bind-Errors="@_validationErrors" ValidationDelay="0">
             @foreach (var parameter in Method.Parameters.Select(x => new ParameterEditorValueDecorator(x)))
             {                
                 <MudItem>
@@ -47,12 +47,12 @@
                     else if (parameter.Category == ParameterCategory.Bool)
                     {
                         <MudField Variant="Variant.Outlined" Label="@parameter.Name" InnerPadding="false">
-                            <MudCheckBox TriState="@(!parameter.Required)" @bind-Value="@parameter.BooleanValue"/>
+                            <MudCheckBox Color="Color.Primary" TriState="@(!parameter.Required)" @bind-Value="@parameter.BooleanValue" />
                         </MudField>
                     }
                     else if (parameter.Category == ParameterCategory.Guid)
                     {
-                        <MudTextField Label="@parameter.Name" Required="@parameter.Required" @bind-Value="parameter.StringValue" Clearable="true" Variant="Variant.Outlined" Adornment="Adornment.End" AdornmentIcon="@Icons.Material.Filled.Autorenew" OnAdornmentClick="@(() => parameter.StringValue = Guid.NewGuid().ToString())" />
+                        <MudTextField @ref="_guidFieldRefs[parameter.Name]" T="string" Label="@parameter.Name" Required="@parameter.Required" @bind-Value="parameter.StringValue" Clearable="true" Variant="Variant.Outlined" Adornment="Adornment.End" AdornmentIcon="@Icons.Material.Filled.Autorenew" OnAdornmentClick="@(() => GenerateGuid(parameter))" Validation="ValidateGuid" />
                     }
                     else if (parameter.Category == ParameterCategory.String)
                     {
@@ -85,6 +85,8 @@
 
     string[] _validationErrors = { };
     bool _isFormValid = true;
+    private Dictionary<string, MudTextField<string>> _guidFieldRefs = new();
+    private MudForm _form;
 
     private async Task<bool> IsFormValid()
     {
@@ -103,6 +105,8 @@
 
     private async Task Submit() 
     {
+        await _form.Validate();
+
         if (!await IsFormValid())
         {
             return;
@@ -112,4 +116,20 @@
     }
 
     private void Cancel() => MudDialog.Cancel();
+
+    private bool ValidateGuid(string? value)
+    {
+        if(string.IsNullOrEmpty(value))
+        {
+            return true;
+        }
+
+        return Guid.TryParse(value, out _);
+    }
+
+    private void GenerateGuid(WebApp.BusinessLogic.ParameterEditorValueDecorator parameter)
+    {
+        parameter.StringValue = Guid.NewGuid().ToString();
+        _guidFieldRefs[parameter.Name].ResetValidation();
+    }
 }

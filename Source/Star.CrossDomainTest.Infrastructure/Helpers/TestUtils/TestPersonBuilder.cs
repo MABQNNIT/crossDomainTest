@@ -291,6 +291,27 @@ public class TestPersonBuilder
         return this;
     }
 
+    public TestPersonBuilder DemoGuid(Guid mandatoryGuid, Guid? nullableGuid)
+    {
+        return this;
+    }
+
+    public TestPersonBuilder DemoBool(bool mandatoryBool, bool? nullableBool, bool boolWithDefault = true, bool? nullableBoolWithDefault = true)
+    {
+        return this;
+    }
+
+    public TestPersonBuilder DemoDateTime(DateTime mandatoryDateTime, DateTime? nullableDateTime, DateOnly mandatoryDate, DateOnly? nullableDate)
+    {
+        return this;
+    }
+
+
+    public TestPersonBuilder DemoString(string mandatoryString, string? nullableString, string mandatoryStringWithDefaultValue = "test", string? nullablemStringWithDefaultValue = "test")
+    {
+        return this;
+    }
+
     [Description("Personkategori")]
     public TestPersonBuilder WithPersonCategory(PersonCategoryTypeCodeList personCategory, ContactGroupTypeCodeList? contactGroup = ContactGroupTypeCodeList.Kontanthjaelpsmodtager, DateTime? incidentDate = null, Guid? externalIdentifier = null, string correctionComment = "Personkategori rettet", bool deleteMe = true, bool? deleteMe2 = true, Guid? myGuid = null, DateOnly? myDateOnly = null, byte[]? myByteArray = null)
     {

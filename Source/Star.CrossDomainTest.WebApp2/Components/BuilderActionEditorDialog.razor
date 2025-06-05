@@ -1,0 +1,115 @@
+﻿@using Star.CrossDomainTest.WebApp.BusinessLogic
+@using Star.CrossDomainTest.WebApp.DomainModel;
+@using System.Diagnostics
+<MudDialog DefaultFocus="DefaultFocus.FirstChild">
+    <TitleContent>
+        <MudText Typo="@Typo.h5">@Method.MethodName</MudText>
+        <MudText Typo="@Typo.subtitle2">@Method.Description</MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudForm @bind-IsValid="_isFormValid" @bind-Errors="@_validationErrors">
+            @foreach (var parameter in Method.Parameters.Select(x => new ParameterEditorValueDecorator(x)))
+            {                
+                <MudItem>
+                    @if (parameter.Category == ParameterCategory.Enum)
+                    {
+                        <MudSelect T="string" Label="@parameter.Name" Required="@parameter.Required" Clearable="@(!parameter.Required)" @bind-Value="parameter.EnumValue" Variant="Variant.Outlined">
+                            @foreach (var enumValue in parameter.Type.GetCodeListItems())
+                            {
+                                <MudSelectItem T="string" Value="@enumValue.Value.ToString()">@enumValue.Name (@enumValue.Value)</MudSelectItem>
+                            }
+                        </MudSelect>
+                    }
+                    else if (parameter.Category == ParameterCategory.Int)
+                    {
+                        <MudNumericField Label="@parameter.Name" Required="@parameter.Required"  Clearable="true" Variant="Variant.Outlined" @bind-Value="parameter.IntValue" />
+                    }
+                    else if (parameter.Category == ParameterCategory.Short)
+                    {
+                        <MudNumericField Label="@parameter.Name" Required="@parameter.Required" Clearable="true" Variant="Variant.Outlined" @bind-Value="parameter.ShortValue" />
+                    }
+                    else if (parameter.Category == ParameterCategory.Double)
+                    {
+                        <MudNumericField Label="@parameter.Name" Required="@parameter.Required" Clearable="true" Variant="Variant.Outlined" @bind-Value="parameter.DoubleValue" />
+                    }
+                    else if (parameter.Category == ParameterCategory.Decimal)
+                    {
+                        <MudNumericField Label="@parameter.Name" Required="@parameter.Required" Clearable="true" Variant="Variant.Outlined" @bind-Value="parameter.DecimalValue" />
+                    }
+                    else if (parameter.Category == ParameterCategory.DateTime)
+                    {
+                        <MudDatePicker Label="@parameter.Name" Required="@parameter.Required" Clearable="true" Variant="Variant.Outlined" @bind-Date="parameter.DateTimeValue" DateFormat="dd-MM-yyyy" />
+                    }
+                    else if (parameter.Category == ParameterCategory.DateOnly)
+                    {
+                        <MudDatePicker Label="@parameter.Name" Required="@parameter.Required" Clearable="true" Variant="Variant.Outlined" @bind-Date="parameter.DateOnlyValue" DateFormat="dd-MM-yyyy" />
+                    }
+                    else if (parameter.Category == ParameterCategory.Bool)
+                    {
+                        <MudField Variant="Variant.Outlined" Label="@parameter.Name" InnerPadding="false">
+                            <MudCheckBox TriState="@(!parameter.Required)" @bind-Value="@parameter.BooleanValue"/>
+                        </MudField>
+                    }
+                    else if (parameter.Category == ParameterCategory.Guid)
+                    {
+                        <MudTextField Label="@parameter.Name" Required="@parameter.Required" @bind-Value="parameter.StringValue" Clearable="true" Variant="Variant.Outlined" Adornment="Adornment.End" AdornmentIcon="@Icons.Material.Filled.Autorenew" OnAdornmentClick="@(() => parameter.StringValue = Guid.NewGuid().ToString())" />
+                    }
+                    else if (parameter.Category == ParameterCategory.String)
+                    {
+                        <MudTextField Label="@parameter.Name" Required="@parameter.Required" @bind-Value="parameter.StringValue" Clearable="true" Variant="Variant.Outlined" />
+                    }
+                    else if(parameter.Required)
+                    {
+                        <MudText>Unsupported type: @parameter.Type.Name</MudText>
+                    }
+                </MudItem>                
+            }
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudItem Class="pr-4 pb-2">
+            <MudButton Variant="Variant.Filled" OnClick="Cancel" Class="mr-2">Cancel</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Submit">Ok</MudButton>
+        </MudItem>
+    </DialogActions>
+</MudDialog>
+
+
+    
+@code {
+    [CascadingParameter]
+    public required IMudDialogInstance MudDialog { get; set; }
+
+    [Parameter, EditorRequired]
+    public required BuilderMethodInput Method { get; set; }
+
+    string[] _validationErrors = { };
+    bool _isFormValid = true;
+
+    private async Task<bool> IsFormValid()
+    {
+        Stopwatch stopwatch = Stopwatch.StartNew();
+        while (!_isFormValid)
+        {
+            await Task.Delay(100);
+            if (stopwatch.ElapsedMilliseconds > 1000)
+            {
+                return _isFormValid;
+            }
+        }
+
+        return true;
+    }
+
+    private async Task Submit() 
+    {
+        if (!await IsFormValid())
+        {
+            return;
+        }
+
+        MudDialog.Close(DialogResult.Ok(true));
+    }
+
+    private void Cancel() => MudDialog.Cancel();
+}

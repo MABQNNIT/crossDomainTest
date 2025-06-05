@@ -1,0 +1,57 @@
+﻿@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<MudGrid>
+    <MudItem xs="12" sm="6" md="4">
+        <MudCard Outlined="true">
+            <MudCardContent>
+                <MudText Typo="Typo.h5">Builder Methods</MudText>
+            </MudCardContent>
+            <MudTreeView Items="@TreeItems" Class="pb-2 pr-2">
+                <ItemTemplate>
+                    @{
+                        var presenter = context as TreeNode;
+                    }
+                    <MudTreeViewItem @bind-Expanded="@context.Expanded" Items="@context.Children" Value="@context.Value"
+                                     Text="@context.Text" EndText="@presenter?.MethodDefinition?.Description" EndTextTypo="@Typo.caption" OnClick="@(() => OnTreeItemClick(context))" />
+                </ItemTemplate>
+            </MudTreeView>
+        </MudCard>
+    </MudItem>
+    <MudItem xs="12" sm="6" md="8">
+        <MudCard Outlined="true">
+            <MudCardContent>
+                <MudText Typo="Typo.h5">Person</MudText>
+                    
+            </MudCardContent>
+            <MudList T="string">
+                @foreach (var method in _builderMethodInputs)
+                {
+                    <MudListItem OnClick="@(() => OnMethodInputClick(method))">
+                        <MudItem Class="d-flex justify-space-between flex-grow-1 gap-4">
+                            <MudItem>
+                                <MudText Typo="Typo.body1">@(method.MethodName + " (" + method.Description + ")")</MudText>
+                                <MudText Typo="Typo.subtitle2" Class="mud-list-item-secondary-text">@method.ToString()</MudText>
+                            </MudItem>
+                            <MudItem Class="">
+                                <MudIconButton Icon="@Icons.Material.Filled.Delete" aria-label="delete" OnClick="@(() => RemoveBuilderMethodInput(method))" />
+                            </MudItem>
+                        </MudItem>
+                    </MudListItem>
+                    <MudDivider />
+                }
+            </MudList>
+            <MudCardActions>
+                <MudItem Class="pa-2">
+                    <MudButton Variant="Variant.Filled" Color="Color.Primary" Disabled="@(_builderMethodInputs.Count == 0)" OnClick="Build" Class="mr-2">Build</MudButton>
+                    <MudButton Variant="Variant.Outlined" Color="Color.Secondary" Disabled="@(_builderMethodInputs.Count == 0)" OnClick="Clear" Class="mr-2">Clear</MudButton>
+                </MudItem>
+            </MudCardActions>
+        </MudCard>
+
+        
+    </MudItem>
+    
+</MudGrid>
+

@@ -23,7 +23,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
         private static string ResolveComment(MethodInfo method)
         {
             string? comment = method.GetCustomAttribute<DescriptionAttribute>()?.Description;
-            return comment is null ? string.Empty : $"({comment})";
+            return comment ?? string.Empty;
         }
 
         private static MethodInfo[] GetMethods(Type builderType)

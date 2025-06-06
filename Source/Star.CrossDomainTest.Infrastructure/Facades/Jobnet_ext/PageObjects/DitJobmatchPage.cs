@@ -84,6 +84,20 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         });
     }
 
+    public Task SletAlleJsjs()
+    {
+        return Execute(async arguments =>
+        {
+            var allJsjsElements = await _deleteOccupationJsjs.AllAsync();
+            for (var i = 0; i < allJsjsElements.Count; i++)
+            {
+                await allJsjsElements[i].ClickAsync();
+                await _confirmDeleteOkJsjs.ClickAsync();
+            }
+
+        });
+    }
+
     private Task TilfoejJsjs(string stillingsbetegnelse, string datoLaengdeAr, string dato)
     {
         return Execute(async (arguments) =>
@@ -123,6 +137,8 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
             await _confirmDeleteOkJsjs.ClickAsync();
         });
     }
+
+    
 
     ///Dette er den rigtige funktion når funktionaliteten er rettet til på JSJS
     //private Task SletJsjs()

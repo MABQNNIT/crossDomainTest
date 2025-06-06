@@ -35,7 +35,7 @@ public class LssTest : TestBase
             result.ReturnValue.Enrollments.Last().ClientCategoryTypeId.Should().Be(VisiteringOgStatus.ClientApi.Shared.ClientCategoryTypeCodeList.Kontanthjaelpsmodtager);
         }
     }
-
+    
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]

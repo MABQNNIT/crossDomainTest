@@ -101,7 +101,7 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
             await _jobExperienceAccordion.ClickAsync();
             await _createJobExperience.ClickAsync();
             await _createOccupationFieldJobExperience.FillAsync(stillingsbetegnelse);
-            await _createOccupationFieldJobExperience.PressAsync("Enter");
+            await _createOccupationFieldJobExperience.PressAsync("Tab");
             await _createStartDateJobExperience.FillAsync(startDato);
             await _createSaveJobExperience.ClickAsync();
         });
@@ -113,11 +113,11 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
             await _educationAccordion.ClickAsync();
             await _createEducation.ClickAsync();
             await _createEducationField.FillAsync(uddannelse);
-            await _createEducationField.PressAsync("Enter");
+            await _createEducationField.PressAsync("Tab");
             await ValidateCreateEducationLevelValues(_createEducationLevel);
             await _createEducationLevel.SelectOptionAsync(new[] { EducationLevelTypeCodeList.Folkeskole.ToString("D") });
             await _createEndDateEducation.FillAsync(slutdato);
-            await _createEndDateEducation.PressAsync("Enter");
+            await _createEndDateEducation.PressAsync("Tab");
             await _createSaveEducation.ClickAsync();
         });
     }
@@ -147,7 +147,7 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
             var firstElementUpdateJobExperience = _updateJobExperience.First;
             await firstElementUpdateJobExperience.ClickAsync();
             await _updateOccupationFieldJobExperience.FillAsync(stillingsbetegnelse);
-            await _updateOccupationFieldJobExperience.PressAsync("Enter");
+            await _updateOccupationFieldJobExperience.PressAsync("Tab");
             await _updateStartDateJobExperience.FillAsync(startDato);
             await _updateSaveJobExperience.ClickAsync();
         });
@@ -159,9 +159,9 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
             var firstElementUpdateEducation = _updateEducation.First;
             await firstElementUpdateEducation.ClickAsync();
             await _updateEducationField.FillAsync(uddannelse);
-            await _updateEducationField.PressAsync("Enter");
+            await _updateEducationField.PressAsync("Tab");
             await _updateEndDateEducation.FillAsync(slutdato);
-            await _updateEndDateEducation.PressAsync("Enter");
+            await _updateEndDateEducation.PressAsync("Tab");
             await _updateSaveEducation.ClickAsync();
         });
     }

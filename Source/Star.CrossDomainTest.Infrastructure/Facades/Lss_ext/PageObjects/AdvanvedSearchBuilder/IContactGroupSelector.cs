@@ -2,6 +2,7 @@
 
 public interface IContactGroupSelector
 {
+    SearchOptionsBuilder IngenKontaktgruppe();
     SearchOptionsBuilder AsDagpengeModtager();
     SearchOptionsBuilder AsKontanthjaelpsmodtager();
 }

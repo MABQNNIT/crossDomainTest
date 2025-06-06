@@ -1,0 +1,124 @@
+parameters:
+  - name: IsScheduled
+    type: boolean
+    default: false
+  - name: Version
+    type: string
+    default: ~2025.2.1
+  - name: Environments
+    type: object
+    default:
+      - t6
+
+stages:
+  - ${{ each Environment in parameters.Environments }}:
+      - stage: Deploy${{ Environment }}
+        pool: Cross-Domain-Test
+        ${{ if eq(parameters.IsScheduled, false) }}:
+          dependsOn:
+            - InitializePipeline
+            - PushCharts
+
+        variables:
+          ${{ if eq(parameters.IsScheduled, false) }}:
+            Version: $[ stageDependencies.InitializePipeline.InitBranchVersion.outputs['GetVersion.NextVersion'] ]
+          ${{ else }}:
+            Version: ${{ parameters.Version }}
+
+        jobs:
+          - job: Testing
+            displayName: Testing ${{ Environment }}
+            steps:
+              - checkout: self
+                persistCredentials: true
+                clean: true
+                fetchDepth: 0
+
+              - bash: |
+                  curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+                name: InstallAzureCLI
+                displayName: Install Azure CLI
+
+              - task: AzureCLI@2
+                name: LoginToHelmRepository
+                displayName: Login to Helm Repository
+                inputs:
+                  azureSubscription: starplatform-helm-releases
+                  scriptType: "bash"
+                  scriptLocation: "inlineScript"
+                  inlineScript: |
+                    echo "Logging into Helm repository..."
+                    echo "$(helm-pass)" | helm registry login -u starplatform --password-stdin https://starplatform.azurecr.io
+
+              - bash: |
+                  # Create random prefix for the namespace
+                  RANDOM_PREFIX=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 8 | head -n 1 | tr '[:upper:]' '[:lower:]')
+
+                  # Set namespace name
+                  Namespace="cdx-${RANDOM_PREFIX}"
+
+                  # Create namespace
+                  kubectl create namespace $Namespace
+
+                  # Add pod security labels
+                  kubectl label namespace $Namespace pod-security.kubernetes.io/enforce=privileged pod-security.kubernetes.io/audit=privileged pod-security.kubernetes.io/warn=privileged
+
+                  kubectl get secret regcred -n argocd -o yaml | \
+                    sed "s/namespace: argocd/namespace: $Namespace/" | \
+                    kubectl apply -n $Namespace -f -
+
+                  # Set namespace as output variable
+                  echo "##vso[task.setvariable variable=Namespace;isOutput=true]$Namespace"
+                name: CreateTestNamespace
+                displayName: Create Test Namespace
+
+              - bash: |
+                  cd pipeline
+                  chmod +x deploy-resources.sh
+                  chmod +x deploy-main.sh
+
+                  # Set the namespace variable
+                  export Namespace=$(CreateTestNamespace.Namespace)
+                  export TestResultsHostPath="$(Common.TestResultsDirectory)/$Environment"
+                  export TestResultsHostPathTwo="$(Build.ArtifactStagingDirectory)/$Environment"
+                  export Starplatform_Nuget_Apikey=$(System.AccessToken)
+                  export Version=$(Version)
+
+                  echo "TestResultsHostPath: $TestResultsHostPath"
+                  echo "TestResultsHostPathTwo: $TestResultsHostPathTwo"
+                  echo "Namespace: $Namespace"
+                  echo "Environment: $Environment"
+
+                  ./deploy-resources.sh
+                  ./deploy-main.sh
+
+                name: Deploy
+                displayName: Deploy
+                continueOnError: true
+                env:
+                  Environment: ${{ Environment }}
+
+              - bash: |
+                  # Get logs from all pods with the cross-domain-test label
+                  echo "Fetching logs from cross-domain-test pods..."
+                  kubectl logs -l app.kubernetes.io/name=cross-domain-test -n $(CreateTestNamespace.Namespace) --all-containers=true --tail=-1
+                name: ShowTestOutput
+                displayName: Show test output
+                continueOnError: true
+
+              - bash: |
+                  kubectl delete namespace $(CreateTestNamespace.Namespace)
+                name: CleanUp
+                displayName: Clean Up
+
+          #     - task: PublishTestResults@2
+          #       displayName: "Test Results $(Environment)"
+          #       inputs:
+          #         testResultsFormat: "VSTest"
+          #         testResultsFiles: "$(Common.TestResultsDirectory)/**/*.trx"
+
+          # - task: PublishPipelineArtifact@1
+          #   displayName: "Playwright Videos"
+          #   inputs:
+          #     targetPath: $(Build.ArtifactStagingDirectory)/**/*.webm
+          #     artifact: playwright-artifacts

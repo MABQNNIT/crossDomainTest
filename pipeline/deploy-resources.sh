@@ -14,7 +14,7 @@ echo "Applying kustomize resources..."
 kubectl apply -k ./resources/configmaps/ -n $Namespace
 kubectl apply -k ./resources/volumes/ -n $Namespace
 
-sleep 20
+sleep 10
 
 # Install/Upgrade star-config
 echo "Installing/Upgrading star-config..."
@@ -23,12 +23,12 @@ helm upgrade --install star-config \
     --namespace "$Namespace" \
     --version ">=2025.2.0 <2025.3.0-0" \
     --values ./base-values/global.yaml \
-    --values "./base-values/$Environment/values.yaml" \
+    --values "./base-values/environments/$Environment/values.yaml" \
     --wait \
     --wait-for-jobs \
     --timeout 5m
 
-sleep 20
+sleep 10
 
 # Install/Upgrade ca-bundler
 echo "Installing/Upgrading ca-bundler..."
@@ -37,7 +37,7 @@ helm upgrade --install ca-bundler \
     --namespace "$Namespace" \
     --version ">=2025.2.0 <2025.3.0-0" \
     --values ./base-values/global.yaml \
-    --values "./base-values/$Environment/values.yaml" \
+    --values "./base-values/environments/$Environment/values.yaml" \
     --wait \
     --wait-for-jobs \
     --timeout 1m

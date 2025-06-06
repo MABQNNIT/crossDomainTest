@@ -1,0 +1,10 @@
+network:
+  defaults:
+    environment:
+      extend: true
+      name: t11
+
+  endpoints:
+    lss:
+      name: landssupport
+      domain: startest.dk

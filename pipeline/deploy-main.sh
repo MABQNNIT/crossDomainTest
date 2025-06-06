@@ -18,9 +18,10 @@ helm upgrade --install cross-domain-test \
     --version "$Version" \
     --set volume.testResults.hostPath="$TestResultsHostPath" \
     --values ./base-values/global.yaml \
-    --values "./base-values/$Environment/values.yaml" \
+    --values "./base-values/environments/$Environment/values.yaml" \
     --wait \
     --wait-for-jobs \
-    --timeout 2m
+    --timeout 20m \
+    --debug
 
 echo "Main deployment completed successfully" 

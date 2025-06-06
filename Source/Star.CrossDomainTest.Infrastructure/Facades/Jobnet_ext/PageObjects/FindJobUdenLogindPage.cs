@@ -27,7 +27,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
         _workHoursSliderLhs = Arguments.Page.Locator("#workHoursSliderlhs");
         _occupationArea = Arguments.Page.Locator("#Occupation-area-dropdown");
         _occupationGroup = Arguments.Page.Locator("#Occupation-group-dropdown");
-        _occupationName = Arguments.Page.Locator("#occupation-dropdown");
+        _occupationName = Arguments.Page.Locator(".select__control").Last;
         _geographicType = Arguments.Page.Locator("#geographic-type-dropdown");
         _markedText = Arguments.Page.Locator("mark");
         _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
@@ -139,7 +139,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
             await Expect(_occupationGroup).ToHaveValueAsync("sygepleje og jordemoderarbejde");
             await _waitCallResponse200BFF;
             await _waitDOMContentLoaded;
-            // await _occupationName.ClickAsync();
+            await _occupationName.ClickAsync();
             await Arguments.Page.GetByText(new Regex($@"Specialsygeplejerske \(\d+\)")).ClickAsync();
             await _waitCallResponse200BFF;
             string[] choosenOccupationElement = (string[])await Arguments.Page.GetByText(new Regex($@"Specialsygeplejerske \(\d+\)")).AllInnerTextsAsync();
@@ -354,8 +354,8 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
                 var textContent = await ellipseslocator.Nth(i).TextContentAsync();
                 Console.WriteLine($"Text inside element {i + 1}: {textContent}");
 
-                Assert.That(textContent, Does.StartWith("..."), $"The text in element {i + 1} should start with ellipses.");
-                Assert.That(textContent, Does.EndWith("..."), $"The text in element {i + 1} should end with ellipses.");
+                textContent.Should().StartWith("...", $"because the text in element {i + 1} should start with ellipses");
+                textContent.Should().EndWith("...", $"because the text in element {i + 1} should end with ellipses");
 
                 // Verify that the text starts and ends with ellipses
                 await Expect(ellipseslocator.Nth(i)).ToHaveTextAsync(new Regex(@"^\.\.\..*\.\.\.$"));

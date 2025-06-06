@@ -247,7 +247,7 @@
     <None Update="Mappings\Webhook\Success\response.json">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Update="UploadFiles\Illegal\11460024386_d07cf1c6a3_o.gif">
+    <None Update="UploadFiles\Accepted\11460024386_d07cf1c6a3_o.gif">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="UploadFiles\Illegal\definatelyAJpeg.jpeg">
@@ -277,7 +277,7 @@
     <None Update="UploadFiles\Accepted\textfile.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
-    <None Update="UploadFiles\Accepted\tom.txt">
+    <None Update="UploadFiles\Illegal\tom.txt">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Update="UploadFiles\Illegal\illegalExe.exe">

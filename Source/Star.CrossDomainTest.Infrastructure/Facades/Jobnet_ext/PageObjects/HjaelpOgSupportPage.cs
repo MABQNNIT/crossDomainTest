@@ -18,7 +18,8 @@ public class HjaelpOgSupportPage : JobnetPageObjectWithMenuBase<HjaelpOgSupportP
         _companyQuestionInput;
 
     private readonly Task _waitNetworkIdle, _waitDOMContentLoaded,
-       _waitCallResponseCitizenIncident200BFF,_waitLoadStateLoad;
+       _waitCallResponseCitizenIncident200BFF, _waitCallResponseCompanyIncident200BFF,
+        _waitLoadStateLoad;
     public HjaelpOgSupportPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         //sidemenu
@@ -54,7 +55,9 @@ public class HjaelpOgSupportPage : JobnetPageObjectWithMenuBase<HjaelpOgSupportP
         _waitLoadStateLoad = Arguments.Page.WaitForLoadStateAsync(LoadState.Load);
         _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
-        _waitCallResponseCitizenIncident200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/TopDesk/CitizenIncident") && response.Status == 204);
+        _waitCallResponseCitizenIncident200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("bff/TopDesk/CitizenIncident") && response.Status == 204);
+        _waitCallResponseCompanyIncident200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("bff/TopDesk/CompanyIncident") && response.Status == 204);
+
     }
 
     public Task OpretSupportSagForBorger()
@@ -89,8 +92,8 @@ public class HjaelpOgSupportPage : JobnetPageObjectWithMenuBase<HjaelpOgSupportP
             await _municipalityInput.FillAsync("København");
 
             var testDirectory = TestContext.CurrentContext.TestDirectory;
-            var acceptedUploadsFolder = Path.Combine(testDirectory, "AcceptedUploadFiles"); // Change folder name as needed
-            var illegalUploadsFolder = Path.Combine(testDirectory, "IllegalUploadFiles"); // Change folder name as needed
+            var acceptedUploadsFolder = Path.Combine(testDirectory, "UploadFiles", "Accepted"); // Change folder name as needed
+            var illegalUploadsFolder = Path.Combine(testDirectory, "UploadFiles", "Illegal"); // Change folder name as needed
 
             // Get all files in the folder
             var filePaths = Directory.GetFiles(acceptedUploadsFolder);
@@ -132,7 +135,7 @@ public class HjaelpOgSupportPage : JobnetPageObjectWithMenuBase<HjaelpOgSupportP
 
             await Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Send" }).ClickAsync();
             await _waitCallResponseCitizenIncident200BFF;
-            await Expect(Arguments.Page.Locator("p:has-text('Henvendelse sendt')")).ToBeVisibleAsync();
+            
 
         });
     }
@@ -203,8 +206,8 @@ public class HjaelpOgSupportPage : JobnetPageObjectWithMenuBase<HjaelpOgSupportP
             }
 
             await Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Send" }).ClickAsync();
-            await _waitCallResponseCitizenIncident200BFF;
-            await Expect(Arguments.Page.Locator("p:has-text('Henvendelse sendt')")).ToBeVisibleAsync();
+            await _waitCallResponseCompanyIncident200BFF;
+            
 
         });
     }

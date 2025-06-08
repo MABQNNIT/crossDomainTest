@@ -26,23 +26,23 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
             _endpointProvider = serviceProvider.GetRequiredService<IYdelsesudstillingEndpointProvider>();
         }
 
-        public async Task CreateEarlyPension(Guid? tidligPensionIdentifier, CreateEarlyPensionRequestDto body)
+        public async Task<Guid> CreateEarlyPension(Guid? tidligPensionIdentifier, CreateEarlyPensionRequestDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.CreateEarlyPensionAsync(civilRegistrationIdentifier, tidligPensionIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+            return await Execute(x => x.CreateEarlyPensionAsync(civilRegistrationIdentifier, tidligPensionIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
         }
 
-        public async Task CreateEarlyPension(Guid? tidligPensionIdentifier, Action<CreateEarlyPensionRequestDtoWrapper>? action = null)
+        public async Task<Guid> CreateEarlyPension(Guid? tidligPensionIdentifier, Action<CreateEarlyPensionRequestDtoWrapper>? action = null)
         {
             CreateEarlyPensionRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateEarlyPensionInEarlyPensionV1Facade();
             action?.Invoke(input);
             CreateEarlyPensionRequestDto body = input.Build();
 
-            await CreateEarlyPension(tidligPensionIdentifier, body);
+            return await CreateEarlyPension(tidligPensionIdentifier, body);
         }
 
         public class CreateEarlyPensionRequestDtoWrapper

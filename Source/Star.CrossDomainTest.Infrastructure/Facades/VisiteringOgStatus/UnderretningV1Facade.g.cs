@@ -182,7 +182,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 
              public CreateUnderretningSvarRequestDto Build()
              {
-                 return new CreateUnderretningSvarRequestDto(FravaerIdentifier, Kommentar, Sanktioner, UnderretningSvarIdentifier, UnderretningSvarType, UnderretningSvarAarsagType);
+                 return new CreateUnderretningSvarRequestDto(FravaerIdentifier, Kommentar, Sanktioner, UnderretningSvarAarsagType, UnderretningSvarIdentifier, UnderretningSvarType);
              }
         }
 

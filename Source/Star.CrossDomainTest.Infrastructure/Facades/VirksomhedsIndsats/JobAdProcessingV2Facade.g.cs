@@ -66,6 +66,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             return await Execute(x => x.GetJobAdDuplicatesAsync(jobAdId, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task<GetJobAdProcessingResponseDto> GetJobAdProcessing(Guid jobAdId)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetJobAdProcessingAsync(jobAdId, activeOrganisation, requestUserMetadata));
+        }
+
         public async Task ParkJobAd(Guid jobAdId, ParkJobAdRequestDto body)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);

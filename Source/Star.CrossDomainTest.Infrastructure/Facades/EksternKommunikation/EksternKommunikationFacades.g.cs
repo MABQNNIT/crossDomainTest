@@ -15,6 +15,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
             Beskedtype = new BeskedtypeFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
             ContactInformationVerification = new ContactInformationVerificationFacades(testPerson, securityContext, serviceProvider);
+            ExternalCommunicationStatus = new ExternalCommunicationStatusFacades(testPerson, securityContext, serviceProvider);
             Genafsendelse = new GenafsendelseFacades(testPerson, securityContext, serviceProvider);
         }
 
@@ -23,6 +24,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
         public BeskedtypeFacades Beskedtype { get; }
         public CodeListsFacades CodeLists { get; }
         public ContactInformationVerificationFacades ContactInformationVerification { get; }
+        public ExternalCommunicationStatusFacades ExternalCommunicationStatus { get; }
         public GenafsendelseFacades Genafsendelse { get; }
     }
 }

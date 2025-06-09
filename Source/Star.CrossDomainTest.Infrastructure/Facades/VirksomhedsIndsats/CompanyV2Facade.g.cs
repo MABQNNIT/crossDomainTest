@@ -101,7 +101,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 
              public SetLockRequestDto Build()
              {
-                 return new SetLockRequestDto(Lock, Reason);
+                 return new SetLockRequestDto(Reason, Lock);
              }
         }
 

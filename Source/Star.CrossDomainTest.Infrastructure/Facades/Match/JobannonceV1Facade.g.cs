@@ -64,15 +64,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
              public ICollection<string> AliasIdentifiers { get; set; }
              public AnkiroSearchCodeList EmploymentType { get; set; }
              public AnkiroSearchCodeList ParttimeJob { get; set; }
-             public ICollection<JobTypeCodeList> JobAnnouncementType { get; set; }
+             public JobAnnouncementTypeCodeList? JobAnnouncementType { get; set; }
              public DistanceSearchDto DistanceSearch { get; set; }
-             public AnkiroSearchProfileTypeCodeList SearchProfile { get; set; }
+             public AnkiroSearchProfileTypeCodeList SearchProfileType { get; set; }
              public Boolean SearchWithSimilarOccupations { get; set; }
              public AnkiroSearchCodeList WorkPlaceStatic { get; set; }
 
              public GetJobAdSearchRequestDto Build()
              {
-                 return new GetJobAdSearchRequestDto(DistanceSearch, AliasIdentifiers, OccupationAreas, ParttimeJob, OccupationGroups, WorkPlaceStatic, RemoveFillerWords, WorkHourMax, HotJob, JobAnnouncementType, CountryNames, WorkHourMin, PostalCodes, RegionNames, ResultsPerPage, PageNumber, SearchProfile, SearchString, SearchWithSimilarOccupations, SortValue, Occupations, EmploymentType, IdsToExclude);
+                 return new GetJobAdSearchRequestDto(DistanceSearch, AliasIdentifiers, OccupationAreas, ParttimeJob, OccupationGroups, WorkPlaceStatic, RemoveFillerWords, WorkHourMax, HotJob, JobAnnouncementType, CountryNames, WorkHourMin, PostalCodes, RegionNames, ResultsPerPage, PageNumber, SearchProfileType, SearchString, SearchWithSimilarOccupations, SortValue, Occupations, EmploymentType, IdsToExclude);
              }
         }
 

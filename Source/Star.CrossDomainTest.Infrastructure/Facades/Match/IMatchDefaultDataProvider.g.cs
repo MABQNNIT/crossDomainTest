@@ -12,5 +12,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
         PersonJobAdV1Facade.CreateViewedJobAdDtoWrapper GetDefaultDataForCreateViewedJobAdInPersonJobAdV1Facade();
         PersonJobAdV1Facade.DeleteFavoriteJobAdDtoWrapper GetDefaultDataForDeleteFavoriteJobAdInPersonJobAdV1Facade();
         PersonJobAgentV1Facade.CreateJobAgentRequestDtoWrapper GetDefaultDataForCreateJobAgentInPersonJobAgentV1Facade();
+        PersonJobAgentV1Facade.UpdateJobAgentRequestDtoWrapper GetDefaultDataForUpdateJobAgentInPersonJobAgentV1Facade();
     }
 }

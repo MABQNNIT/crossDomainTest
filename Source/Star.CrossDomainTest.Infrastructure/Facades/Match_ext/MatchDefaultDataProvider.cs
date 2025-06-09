@@ -17,5 +17,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match_ext
         }
 
         public JobannonceV1Facade.GetJobAdSearchRequestDtoWrapper GetDefaultDataForGetJobAdsInJobannonceV1Facade() => throw new NotImplementedException();
+
+        public PersonJobAgentV1Facade.UpdateJobAgentRequestDtoWrapper GetDefaultDataForUpdateJobAgentInPersonJobAgentV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

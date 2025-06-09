@@ -14,7 +14,7 @@ namespace Star.CrossDomainTest.Tests.LSS;
 [Category("UiTest")]
 public class LssTest : TestBase
 {
-    [Test, Owner(Team.Plan), Ignore("Midlertidigt ignoreret for at teste pipeline")]
+    [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
     public async Task EnrollCitizen()
@@ -35,15 +35,6 @@ public class LssTest : TestBase
             result.ReturnValue.Enrollments.Last().ClientCategoryTypeId.Should().Be(VisiteringOgStatus.ClientApi.Shared.ClientCategoryTypeCodeList.Kontanthjaelpsmodtager);
         }
     }
-
-    [Test, Owner(Team.Plan)]
-    [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
-    public async Task JegFejler()
-    {
-        throw new NotImplementedException("Uhauha");
-    }
-
 
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]

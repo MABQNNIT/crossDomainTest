@@ -10,6 +10,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
         AktivitetV1Facade.UpdateAktivitetRequestDtoWrapper GetDefaultDataForUpdateAktivitetInAktivitetV1Facade();
         AktivitetV2Facade.CreateAktivitetRequestDtoWrapper GetDefaultDataForCreateAktivitetInAktivitetV2Facade();
         AktivitetV2Facade.UpdateAktivitetRequestDtoWrapper GetDefaultDataForUpdateAktivitetInAktivitetV2Facade();
+        AktivitetV3Facade.CreateAktivitetRequestDtoWrapper GetDefaultDataForCreateAktivitetInAktivitetV3Facade();
+        AktivitetV3Facade.UpdateAktivitetRequestDtoWrapper GetDefaultDataForUpdateAktivitetInAktivitetV3Facade();
         AsylovergivelseV1Facade.CreateAsylovergivelseRequestDtoWrapper GetDefaultDataForCreateAsylovergivelseInAsylovergivelseV1Facade();
         AsylovergivelseV1Facade.UpdateAsylovergivelseRequestDtoWrapper GetDefaultDataForUpdateAsylovergivelseInAsylovergivelseV1Facade();
         IntegrationslovV1Facade.AfslutKontraktRequestDtoWrapper GetDefaultDataForAfslutKontraktInIntegrationslovV1Facade();
@@ -28,5 +30,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
         RehabiliteringsindstillingV1Facade.CreateRehabiliteringsindstillingDtoWrapper GetDefaultDataForCreateRehabiliteringsindstillingInRehabiliteringsindstillingV1Facade();
         RehabiliteringsindstillingV1Facade.CreateRehabiliteringsindstillingDtoWrapper GetDefaultDataForCreateRehabiliteringsindstillingMedIdInRehabiliteringsindstillingV1Facade();
         RehabiliteringsindstillingV1Facade.UpdateRehabiliteringsindstillingRequestDtoWrapper GetDefaultDataForUpdateRehabiliteringsindstillingInRehabiliteringsindstillingV1Facade();
+        UdbV1Facade.CloseUdbSubscriptionRequestDtoWrapper GetDefaultDataForCloseSubscriptionInUdbV1Facade();
+        UdbV1Facade.CreateUdbSubscriptionRequestDtoWrapper GetDefaultDataForCreateSubscriptionInUdbV1Facade();
     }
 }

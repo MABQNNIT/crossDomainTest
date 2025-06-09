@@ -897,13 +897,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
             return await Execute(x => x.GetCvAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
-        public async Task<GetCvAsPdfResponseDto> GetCvAsPdf()
+        public async Task<GetCvAsPdfResponseDto> GetCvAsPdf(Boolean? useNewStyle)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetCvAsPdfAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetCvAsPdfAsync(civilRegistrationIdentifier, useNewStyle, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetCvAsWordResponseDto> GetCvAsWord()

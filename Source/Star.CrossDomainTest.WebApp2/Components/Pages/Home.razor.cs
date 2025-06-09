@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.JSInterop;
 using MudBlazor;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.CrossDomainTest.WebApp.BusinessLogic;
 using Star.CrossDomainTest.WebApp.DomainModel;
@@ -156,7 +157,9 @@ public partial class Home : ComponentBase
 
     public async Task Build(Microsoft.AspNetCore.Components.Web.MouseEventArgs args)
     {
-        var environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        var environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+            .WithVisiteringOgStatus();
+        //.WithBorgerkommunikation();
         IContainerEnvironment environment = await environmentBuilder.StartEnvironment(x => Task.CompletedTask);
 
         // Tasken kan ikke awaites direkte, da det giver deadlocks

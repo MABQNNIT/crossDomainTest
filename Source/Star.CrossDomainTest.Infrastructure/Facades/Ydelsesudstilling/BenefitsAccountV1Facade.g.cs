@@ -164,14 +164,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
 
         public class UpdateBenefitsRateDtoWrapper
         {
-             public double? CalculationBase { get; set; }
-             public DateTime InitialGradingDateOrdinaryBenefitsPeriod { get; set; }
-             public double? RatePerMonth { get; set; }
-             public double? RatePerHour { get; set; }
              public DateTime? RateValidFrom { get; set; }
              public RateBasisTypeCodeList RateBasisType { get; set; }
              public DateTime RegisterInformationTime { get; set; }
              public DateTime CalculationDate { get; set; }
+             public double? CalculationBase { get; set; }
+             public double? RatePerMonth { get; set; }
+             public double? RatePerHour { get; set; }
+             public DateTime InitialGradingDateOrdinaryBenefitsPeriod { get; set; }
 
              public UpdateBenefitsRateDto Build()
              {
@@ -230,10 +230,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
         public class UpdateQualifyingHoursReportDtoWrapper
         {
              public DateTime DecisionDate { get; set; }
-             public double QualifyingHoursWithdrawalAmount { get; set; }
              public string ExecutionMonth { get; set; }
              public int QualifyingHoursPeriodNumber { get; set; }
              public DateTime CalculationDate { get; set; }
+             public double QualifyingHoursWithdrawalAmount { get; set; }
 
              public UpdateQualifyingHoursReportDto Build()
              {

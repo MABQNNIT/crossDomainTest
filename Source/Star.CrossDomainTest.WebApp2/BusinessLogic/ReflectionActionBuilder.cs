@@ -1,8 +1,8 @@
 ﻿using Star.Borgerkommunikation.CrossDomainTest;
-using Star.CrossDomainTest.WebApp.DomainModel;
 
-namespace Star.CrossDomainTest.WebApp.BusinessLogic
+namespace Star.CrossDomainTest.WebApp2.BusinessLogic
 {
+    using Star.CrossDomainTest.WebApp2.DomainModel;
     using System;
     using System.Linq;
 

@@ -22,23 +22,21 @@
     <MudItem xs="12" sm="4" md="6">
         <MudCard Outlined="true">
             <MudCardContent>
-                <MudText Typo="Typo.h5">Person</MudText>
-                    
+                <MudText Typo="Typo.h5">Person</MudText>                    
             </MudCardContent>
             <MudList T="string">
                 @foreach (var method in _builderMethodInputs)
                 {
+                    <MudDivider />
                     <MudListItem OnClick="@(() => OnMethodInputClick(method))">
                         <MudStack Justify="Justify.SpaceBetween" Row>                            
-                            <MudItem Class="max-width-100" Style="max-width:100%">
-                                <MudStack Row>
-                                    <MudChip T="string" Label="true" Size="Size.Small" Class="ma-0">@(method.Application?.ToString() ?? "Common")</MudChip>
-                                    @method.MethodName
-                                    @if (!string.IsNullOrEmpty(method.Description))
-                                    {
-                                        @(" (" + method.Description + ")")
-                                    }
-                                </MudStack>
+                            <MudItem Class="max-width-100 ellipsis-text" Style="max-width:100%">
+                                <MudChip T="string" Label="true" Size="Size.Small" Class="ma-0">@(method.Application?.ToString() ?? "Common")</MudChip>
+                                @method.MethodName
+                                @if (!string.IsNullOrEmpty(method.Description))
+                                {
+                                    @(" (" + method.Description + ")")
+                                }
                                 <MudText Typo="Typo.caption" Class="mud-list-item-secondary-text pt-1 ellipsis-text" >@method.ToString()</MudText>
                             </MudItem>
                             <MudItem Class="">
@@ -46,9 +44,10 @@
                             </MudItem>
                         </MudStack>
                     </MudListItem>
-                    <MudDivider />
                 }
             </MudList>
+            <MudDivider />
+
             <MudCardActions>
                 <MudStack Class="pa-2 d-flex flex-grow-1" Row Justify="Justify.SpaceBetween" AlignItems="AlignItems.Start" Spacing="2">
                     <MudStack Row>
@@ -76,16 +75,16 @@
                 @foreach (var historyItem in _historyItems)
                 {
                     <MudListItem>
-                        <MudItem Class="d-flex justify-space-between flex-grow-1 gap-4">
-                            <MudItem>
+                        <MudItem Class="d-flex justify-space-between flex-grow-1 gap-4 max-width-100" style="max-width:100%">
+                            <MudItem Class="ellipsis-text">
                                 <MudText Typo="Typo.body1">@historyItem.Name</MudText>
-                                <MudText Typo="Typo.subtitle2" Class="mud-list-item-secondary-text">@historyItem.Description</MudText>
+                                <MudText Typo="Typo.caption" Class="mud-list-item-secondary-text ellipsis-text">@historyItem.Description</MudText>
                             </MudItem>
-                            <MudItem Class="">
-                                <MudIconButton Icon="@Icons.Material.Filled.Save" aria-label="save" />
-                                <MudIconButton Icon="@Icons.Material.Filled.PlayArrow" aria-label="use" />
-                                <MudIconButton Icon="@Icons.Material.Filled.Delete" aria-label="delete" />
-                            </MudItem>
+                            <MudStack Row Class="" Spacing="0">
+                                <MudIconButton Icon="@Icons.Material.Filled.Save" aria-label="save" OnClick="@(() => SavePerson(historyItem.BuilderMethodInputs))" />
+                                <MudIconButton Icon="@Icons.Material.Filled.PlayArrow" aria-label="use" OnClick="@(() => UsePersona(historyItem))" />
+                                <MudIconButton Icon="@Icons.Material.Filled.Delete" aria-label="delete" OnClick="@(() => _historyItems.Remove(historyItem))" />
+                            </MudStack>
                         </MudItem>
                     </MudListItem>
                     <MudDivider />
@@ -108,13 +107,13 @@
                 @foreach (var persona in _personas)
                 {
                     <MudListItem>
-                        <MudItem Class="d-flex justify-space-between flex-grow-1 gap-4">
-                            <MudItem>
-                                <MudText Typo="Typo.body1">@persona.Name</MudText>
-                                <MudText Typo="Typo.subtitle2" Class="mud-list-item-secondary-text">@persona.Description</MudText>
+                        <MudItem Class="d-flex justify-space-between flex-grow-1 gap-4 max-width-100" style="max-width:100%">
+                            <MudItem Class="ellipsis-text">
+                                @persona.Name
+                                <MudText Typo="Typo.caption" Class="mud-list-item-secondary-text ellipsis-text">@persona.Description</MudText>
                             </MudItem>
                             <MudItem Class="">
-                                <MudIconButton Icon="@Icons.Material.Filled.PlayArrow" aria-label="delete" />
+                                <MudIconButton Icon="@Icons.Material.Filled.PlayArrow" aria-label="delete" OnClick="@(() => UsePersona(persona))" />
                             </MudItem>
                         </MudItem>
                     </MudListItem>

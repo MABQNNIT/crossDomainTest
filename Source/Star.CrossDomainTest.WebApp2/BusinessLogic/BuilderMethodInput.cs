@@ -1,9 +1,8 @@
-﻿using Star.CrossDomainTest.WebApp.DomainModel;
-using Star.CrossDomainTest.WebApp2.BusinessLogic;
+﻿using Star.CrossDomainTest.WebApp2.DomainModel;
 using Star.Foundation.Framework.Security;
 using System.Diagnostics;
 
-namespace Star.CrossDomainTest.WebApp.BusinessLogic
+namespace Star.CrossDomainTest.WebApp2.BusinessLogic
 {
     [DebuggerDisplay("{MethodName}")]
     public class BuilderMethodInput : ICloneable<BuilderMethodInput>

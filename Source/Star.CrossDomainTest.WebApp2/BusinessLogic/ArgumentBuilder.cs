@@ -1,6 +1,6 @@
 ﻿using System.ComponentModel;
 
-namespace Star.CrossDomainTest.WebApp.BusinessLogic
+namespace Star.CrossDomainTest.WebApp2.BusinessLogic
 {
     using System;
     using System.Linq;

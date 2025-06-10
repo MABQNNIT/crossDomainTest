@@ -104,18 +104,18 @@ public class TestExecutor : IAsyncDisposable
     /// <summary>
     /// After this method has been called you have a ready-to-use environment with all the test data that you have requested by the builder.
     /// </summary>
-    public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
+    public static async Task<TestExecutor> Create(ITestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
         IContainerEnvironment environment = await StartReusableEnvironment(environmentBuilder);
         return await CreateFromExistingEnvironmentInternal(environment, builder);
     }
 
-    public static async Task<TestExecutor> CreateForMiljoesikring(TestPersonBuilder builder)
+    public static async Task<TestExecutor> CreateForMiljoesikring(ITestPersonBuilder builder)
     {
         return await Create(builder, ContainerEnvironmentBuilderFactory.Create());
     }
 
-    public static Task<TestExecutor> CreateFromExistingEnvironment(TestPersonBuilder builder, IContainerEnvironment? environment)
+    public static Task<TestExecutor> CreateFromExistingEnvironment(ITestPersonBuilder builder, IContainerEnvironment? environment)
     {
         if (environment is null)
         {
@@ -125,7 +125,7 @@ public class TestExecutor : IAsyncDisposable
         return CreateFromExistingEnvironmentInternal(environment, builder);
     }
 
-    private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, TestPersonBuilder builder)
+    private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, ITestPersonBuilder builder)
     {
         TestPerson testPerson = await builder.Build(environment);
 

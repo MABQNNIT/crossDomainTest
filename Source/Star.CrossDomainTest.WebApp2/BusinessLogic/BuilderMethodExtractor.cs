@@ -1,6 +1,6 @@
 ﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CrossDomainTest;
-using Star.CrossDomainTest.WebApp.DomainModel;
+using Star.CrossDomainTest.WebApp2.DomainModel;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.CrossDomainTestFramework;
@@ -15,7 +15,7 @@ using Star.Ydelsesudstilling.CrossDomainTest;
 using System.ComponentModel;
 using System.Reflection;
 
-namespace Star.CrossDomainTest.WebApp.BusinessLogic
+namespace Star.CrossDomainTest.WebApp2.BusinessLogic
 {
     public static class BuilderMethodExtractor
     {
@@ -36,7 +36,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
                         Name = p.Name!,
                         DefaultValue = p.DefaultValue,
                         ParameterType = p.ParameterType,
-                        IsNullable = IsParameterNullable(p)
+                        IsNullable = p.IsNullable()
                     })
                     .ToArray();
 
@@ -119,30 +119,30 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
         }
 
 
-        private static bool IsParameterNullable(ParameterInfo parameter)
-        {
-            var type = parameter.ParameterType;
+        //private static bool IsParameterNullable(ParameterInfo parameter)
+        //{
+        //    var type = parameter.ParameterType;
 
-            // ✅ 1. Nullable value type (int?, DateTime?, etc.)
-            if (Nullable.GetUnderlyingType(type) != null)
-                return true;
+        //    // ✅ 1. Nullable value type (int?, DateTime?, etc.)
+        //    if (Nullable.GetUnderlyingType(type) != null)
+        //        return true;
 
-            // ✅ 2. Reference type
-            if (!type.IsValueType)
-            {
-                var nullableAttr = parameter.CustomAttributes
-                    .FirstOrDefault(a => a.AttributeType.FullName == "System.Runtime.CompilerServices.NullableAttribute");
+        //    // ✅ 2. Reference type
+        //    if (!type.IsValueType)
+        //    {
+        //        var nullableAttr = parameter.CustomAttributes
+        //            .FirstOrDefault(a => a.AttributeType.FullName == "System.Runtime.CompilerServices.NullableAttribute");
 
-                if (nullableAttr != null)
-                {
-                    var arg = nullableAttr.ConstructorArguments.FirstOrDefault();
+        //        if (nullableAttr != null)
+        //        {
+        //            var arg = nullableAttr.ConstructorArguments.FirstOrDefault();
 
-                    if (arg.ArgumentType == typeof(byte) && (byte)arg.Value == 2)
-                        return true; // nullable reference type
-                }
-            }
+        //            if (arg.ArgumentType == typeof(byte) && (byte)arg.Value == 2)
+        //                return true; // nullable reference type
+        //        }
+        //    }
 
-            return false; // Not nullable
-        }
+        //    return false; // Not nullable
+        //}
     }
 }

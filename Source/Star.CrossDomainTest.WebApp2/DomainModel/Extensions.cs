@@ -1,16 +1,11 @@
 ﻿using MudBlazor;
 using Star.CrossDomainTest.WebApp2.Components;
+using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace Star.CrossDomainTest.WebApp.DomainModel
+namespace Star.CrossDomainTest.WebApp2.DomainModel
 {
-    public class EnumValue2
-    {
-        public required int Value { get; init; }
-        public required string Name { get; init; }
-    }
-
     public static class Extensions
     {
         public static string StringJoin<T>(this IEnumerable<T> values, string separator)
@@ -32,20 +27,6 @@ namespace Star.CrossDomainTest.WebApp.DomainModel
         {
             return dateOnly.ToDateTime(TimeOnly.MinValue);
         }
-
-        //public static IEnumerable<EnumValue2> GetEnumValues(Type type)
-        //{
-        //    Type actualType = Nullable.GetUnderlyingType(type) ?? type;
-
-        //    foreach (object item in Enum.GetValues(actualType))
-        //    {
-        //        yield return new EnumValue2
-        //        {
-        //            Name = item.ToString(),
-        //            Value = (int)item
-        //        };
-        //    }
-        //}
 
         public static Type GetUnderlyingType(this Type type)
         {
@@ -104,6 +85,32 @@ namespace Star.CrossDomainTest.WebApp.DomainModel
             DialogResult? result = await reference.Result;
 
             return result?.Canceled == false;
+        }
+
+        public static bool IsNullable(this ParameterInfo parameter)
+        {
+            var type = parameter.ParameterType;
+
+            // 1. Nullable value type (int?, DateTime?, etc.)
+            if (Nullable.GetUnderlyingType(type) != null)
+                return true;
+
+            // 2. Reference type
+            if (!type.IsValueType)
+            {
+                var nullableAttr = parameter.CustomAttributes
+                    .FirstOrDefault(a => a.AttributeType.FullName == "System.Runtime.CompilerServices.NullableAttribute");
+
+                if (nullableAttr != null)
+                {
+                    var arg = nullableAttr.ConstructorArguments.FirstOrDefault();
+
+                    if (arg.ArgumentType == typeof(byte) && (byte)arg.Value == 2)
+                        return true; // nullable reference type
+                }
+            }
+
+            return false; // Not nullable
         }
     }
 }

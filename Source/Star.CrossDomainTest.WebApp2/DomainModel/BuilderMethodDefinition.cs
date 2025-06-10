@@ -1,6 +1,6 @@
 ﻿using Star.Foundation.Framework.Security;
 
-namespace Star.CrossDomainTest.WebApp.DomainModel
+namespace Star.CrossDomainTest.WebApp2.DomainModel
 {
     public record BuilderMethodDefinition
     {

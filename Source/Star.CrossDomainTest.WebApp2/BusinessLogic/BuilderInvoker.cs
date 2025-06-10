@@ -1,11 +1,11 @@
 ﻿using Star.Borgerkommunikation.CrossDomainTest;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-using Star.CrossDomainTest.WebApp.DomainModel;
+using Star.CrossDomainTest.WebApp2.DomainModel;
 using Star.Foundation.Framework.Security;
 using System.Reflection;
 
-namespace Star.CrossDomainTest.WebApp.BusinessLogic
+namespace Star.CrossDomainTest.WebApp2.BusinessLogic
 {
     public class BuilderInvoker
     {
@@ -16,7 +16,7 @@ namespace Star.CrossDomainTest.WebApp.BusinessLogic
 
         private Task<Infrastructure.Helpers.TestUtils.TestPerson> InvokeBuilder(IEnumerable<BuilderMethodInput> builderMethodInputs, IContainerEnvironment environment)
         {
-            TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+            ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
             foreach (BuilderMethodInput builderMethodInput in builderMethodInputs.Where(x => x.Application is null))
             {
                 MethodInfo method = builder.GetType().GetMethods().Single(x => x.ToString()!.Hash() == builderMethodInput.MethodId);

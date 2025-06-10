@@ -13,7 +13,7 @@ public class SecurityTests : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        TestPersonBuilder builder = TestPersonBuilder.Create()
+        ITestPersonBuilder builder = TestPersonBuilder.Create()
             .WithJobCenter()
             .WithUnemploymentFund()
             .WithExternalOperatorRun();
@@ -33,7 +33,7 @@ public class SecurityTests : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        TestPersonBuilder builder = TestPersonBuilder.Create()
+        ITestPersonBuilder builder = TestPersonBuilder.Create()
             .WithJobCenter()
             .WithUnemploymentFund()
             .WithExternalOperatorRun();
@@ -52,7 +52,7 @@ public class SecurityTests : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        TestPersonBuilder builder = TestPersonBuilder.Create()
+        ITestPersonBuilder builder = TestPersonBuilder.Create()
             .WithJobCenter()
             .WithUnemploymentFund()
             .WithExternalOperatorRun();

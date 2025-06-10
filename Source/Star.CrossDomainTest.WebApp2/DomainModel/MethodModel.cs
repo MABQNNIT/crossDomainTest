@@ -1,4 +1,4 @@
-﻿namespace Star.CrossDomainTest.WebApp.DomainModel
+﻿namespace Star.CrossDomainTest.WebApp2.DomainModel
 {
     public class MethodModel
     {

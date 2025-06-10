@@ -1,6 +1,6 @@
-﻿@using Star.CrossDomainTest.WebApp.BusinessLogic
-@using Star.CrossDomainTest.WebApp.DomainModel;
-@using System.Diagnostics
+﻿@using System.Diagnostics
+@using Star.CrossDomainTest.WebApp2.BusinessLogic
+@using Star.CrossDomainTest.WebApp2.DomainModel
 <MudDialog DefaultFocus="DefaultFocus.FirstChild">
     <TitleContent>
         <MudText Typo="@Typo.h5">@Method.MethodName</MudText>
@@ -127,7 +127,7 @@
         return Guid.TryParse(value, out _);
     }
 
-    private void GenerateGuid(WebApp.BusinessLogic.ParameterEditorValueDecorator parameter)
+    private void GenerateGuid(ParameterEditorValueDecorator parameter)
     {
         parameter.StringValue = Guid.NewGuid().ToString();
         _guidFieldRefs[parameter.Name].ResetValidation();

@@ -1,4 +1,4 @@
-﻿namespace Star.CrossDomainTest.WebApp.BusinessLogic
+﻿namespace Star.CrossDomainTest.WebApp2.BusinessLogic
 {
     public static class ParameterCategorizer
     {

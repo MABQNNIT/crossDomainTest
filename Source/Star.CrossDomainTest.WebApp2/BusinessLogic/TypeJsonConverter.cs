@@ -1,7 +1,7 @@
 ﻿using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Star.CrossDomainTest.WebApp2.Components.Pages;
+namespace Star.CrossDomainTest.WebApp2.BusinessLogic;
 
 public class TypeJsonConverter : JsonConverter<Type>
 {

@@ -1,6 +1,6 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 
-namespace Star.CrossDomainTest.WebApp.BusinessLogic;
+namespace Star.CrossDomainTest.WebApp2.BusinessLogic;
 
 public static class EnvironmentLoader
 {

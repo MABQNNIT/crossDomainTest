@@ -5,8 +5,9 @@ using MudBlazor;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-using Star.CrossDomainTest.WebApp.BusinessLogic;
-using Star.CrossDomainTest.WebApp.DomainModel;
+using Star.CrossDomainTest.WebApp2.BusinessLogic;
+using Star.CrossDomainTest.WebApp2.BusinessLogic.PersonaLogic;
+using Star.CrossDomainTest.WebApp2.DomainModel;
 using System.Text;
 using System.Text.Json;
 
@@ -17,7 +18,7 @@ public partial class Home : ComponentBase
     private List<BuilderMethodDefinition> _methodDefinitions = [];
     private List<BuilderMethodInput> _builderMethodInputs = [];
     private List<Persona> _personas = [];
-    private List<HistoryItem> _historyItems = [];
+    private List<Persona> _historyItems = [];
     public List<TreeItemData<string>> TreeItems { get; set; } = new();
 
     [Inject]
@@ -59,28 +60,7 @@ public partial class Home : ComponentBase
             }
         }
 
-
-
-        _personas.Add(new Persona
-        {
-            Name = "Dennis",
-            Description = "Dagpengemodtager",
-            BuilderMethodInputs = []
-        });
-
-        _personas.Add(new Persona
-        {
-            Name = "Konnie",
-            Description = "Kontanthjælpsmodtager",
-            BuilderMethodInputs = []
-        });
-
-        _personas.Add(new Persona
-        {
-            Name = "Susanne",
-            Description = "Sygedagpengemodtager",
-            BuilderMethodInputs = []
-        });
+        _personas = new BusinessLogic.PersonaLogic.PersonaProvider().GetPersonas().ToList();
     }
 
     private async Task OnTreeItemClick(TreeItemData<string> item)
@@ -94,7 +74,7 @@ public partial class Home : ComponentBase
                 MethodId = node.MethodDefinition.UniqueId,
                 MethodName = node.MethodDefinition.Name,
                 Description = node.MethodDefinition.Description,
-                Parameters = node.MethodDefinition.Parameters.Select(x => new WebApp.BusinessLogic.ParameterValue
+                Parameters = node.MethodDefinition.Parameters.Select(x => new WebApp2.BusinessLogic.ParameterValue
                 {
                     Name = x.Name,
                     Value = DefaultValueProvider.GetDefaultValue(x),
@@ -142,6 +122,11 @@ public partial class Home : ComponentBase
         _builderMethodInputs.Replace(builderMethodInput, copyOfbuilderMethodInput);
     }
 
+    public void UsePersona(Persona persona)
+    {
+        _builderMethodInputs = persona.BuilderMethodInputs.ToList();
+    }
+
     public void RemoveBuilderMethodInput(BuilderMethodInput builderMethodInput)
     {
         _builderMethodInputs.Remove(builderMethodInput);
@@ -165,12 +150,7 @@ public partial class Home : ComponentBase
         // Tasken kan ikke awaites direkte, da det giver deadlocks
         TestPerson testPerson = await Task.Run(() => new BuilderInvoker().Invoke(_builderMethodInputs, environment));
 
-        _historyItems.Insert(0, new HistoryItem
-        {
-            Name = "TODO",
-            Description = "TODO",
-            BuilderMethodInputs = _builderMethodInputs.ToArray()
-        });
+        _historyItems.Insert(0, PersonaBuilder.BuildPersona(_builderMethodInputs.ToArray()));
 
         _builderMethodInputs.Clear();
 

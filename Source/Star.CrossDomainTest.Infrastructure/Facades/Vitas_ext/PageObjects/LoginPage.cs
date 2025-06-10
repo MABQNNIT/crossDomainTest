@@ -1,4 +1,5 @@
 ﻿using Microsoft.Playwright;
+using Star.CrossDomainTest.Infrastructure.Helpers;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext.PageObjects;
 
@@ -30,11 +31,19 @@ public class LoginPage : VitasPageObjectBase<LoginPage>
     {
         return Execute(async arguments =>
         {
-            // Fill username (with VITAS\ prefix as specified in the instructions)
-            await _userNameInput.FillAsync("vitas\\LWuser");
+            // Get credentials from configuration using static methods
+            var username = CrossDomainConfigurationExtensions.GetVitasUsername();
+            var password = CrossDomainConfigurationExtensions.GetVitasPassword();
+
+            // Fill username (add VITAS\ prefix if not already present)
+            var formattedUsername = username.StartsWith("vitas\\", StringComparison.OrdinalIgnoreCase)
+                ? username
+                : $"vitas\\{username}";
+
+            await _userNameInput.FillAsync(formattedUsername);
 
             // Fill password
-            await _passwordInput.FillAsync("Cm7S3Tu&BX*N");
+            await _passwordInput.FillAsync(password);
 
             // Click sign in
             await _signInButton.ClickAsync();

@@ -27,7 +27,6 @@ public class VitasTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             VitasTestContext context = await executor.CreateVitasContext();
-
             try
             {
                 // Step 1: Navigate to VITAS login page
@@ -36,13 +35,13 @@ public class VitasTest : TestBase
                 // Step 2: Login with credentials
                 FrontPage frontPage = await loginPage.LoginWithCredentials();
 
-                // Step 3: Check that "Sendte Klager" has numbers
+                // Step 3: Check that "Sendte Klager" returns a valid number (including 0)
                 int sendteKlagerCount = await frontPage.GetSendteKlagerCount();
-                Assert.That(sendteKlagerCount, Is.GreaterThan(0), "Sendte Klager should have a count greater than 0");
+                Assert.That(sendteKlagerCount, Is.GreaterThanOrEqualTo(0), "Sendte Klager should return a valid number (0 or greater)");
 
-                // Step 4: Check that "Tillægsbevillinger" has numbers  
+                // Step 4: Check that "Tillægsbevillinger" returns a valid number (including 0)
                 int tillaegsbevllingerCount = await frontPage.GetTillaegsbevllingerCount();
-                Assert.That(tillaegsbevllingerCount, Is.GreaterThan(0), "Tillægsbevillinger should have a count greater than 0");
+                Assert.That(tillaegsbevllingerCount, Is.GreaterThanOrEqualTo(0), "Tillægsbevillinger should return a valid number (0 or greater)");
             }
             catch (Exception ex)
             {

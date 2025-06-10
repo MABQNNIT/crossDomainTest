@@ -4,58 +4,76 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobnetClassic_ext.PageObje
 
 public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<UnemploymentDeregistrationFlowPage>
 {
-    private readonly ILocator _nextButton;
+    private readonly ILocator _deregisterButton;
     private readonly ILocator _foundJobRadio;
-    private readonly ILocator _startedEducationRadio;
-    private readonly ILocator _maternityLeaveRadio;
-    private readonly ILocator _retiredRadio;
-    private readonly ILocator _earlyRetirementRadio;
+    private readonly ILocator _dateInput;
+    private readonly ILocator _todayDatePicker;
 
     public UnemploymentDeregistrationFlowPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _nextButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Næste" });
-
-        // Deregistration reason radio buttons
+        _deregisterButton = Arguments.Page.Locator("#btnSubmit"); // "Afmeld mig" button
         _foundJobRadio = Arguments.Page.Locator("#removalCauseType1"); // Found full-time job
-        _startedEducationRadio = Arguments.Page.Locator("#removalCauseType4"); // Started education on SU
-        _maternityLeaveRadio = Arguments.Page.Locator("#removalCauseType7"); // Maternity leave
-        _retiredRadio = Arguments.Page.Locator("#removalCauseType9"); // Retired
-        _earlyRetirementRadio = Arguments.Page.Locator("#removalCauseType11"); // Early retirement
+        _dateInput = Arguments.Page.Locator("#StartDate"); // Date input field
+        _todayDatePicker = Arguments.Page.Locator(".ui-datepicker-current-day a"); // Today's date in picker
     }
 
-    public async Task<UnemploymentDeregistrationFlowPage> SelectDeregistrationReasonAndContinue(string reason = "job")
+    public async Task<UnemploymentDeregistrationFlowPage> SelectDeregistrationReasonAndDate(string reason = "job")
     {
-        switch (reason.ToLower())
+        // Ensure the radio button is selected (might already be selected from NavigateToDeregistration)
+        if (!await _foundJobRadio.IsCheckedAsync())
         {
-            case "job":
-                await _foundJobRadio.ClickAsync();
-                Console.WriteLine("Selected: Jeg har fået arbejde på fuld tid i mindst 14 dage");
-                break;
-            case "education":
-                await _startedEducationRadio.ClickAsync();
-                Console.WriteLine("Selected: Jeg er begyndt på uddannelse på SU");
-                break;
-            case "maternity":
-                await _maternityLeaveRadio.ClickAsync();
-                Console.WriteLine("Selected: Jeg er på barsel");
-                break;
-            case "retired":
-                await _retiredRadio.ClickAsync();
-                Console.WriteLine("Selected: Jeg er gået på pension");
-                break;
-            case "earlyretirement":
-                await _earlyRetirementRadio.ClickAsync();
-                Console.WriteLine("Selected: Jeg er gået på efterløn");
-                break;
-            default:
-                await _foundJobRadio.ClickAsync();
-                Console.WriteLine("Selected: Jeg har fået arbejde på fuld tid i mindst 14 dage (default)");
-                break;
+            await _foundJobRadio.ClickAsync();
+            Console.WriteLine("Selected: Jeg har fået arbejde på fuld tid i mindst 14 dage");
         }
 
-        await _nextButton.ClickAsync();
-        await Task.Delay(2000);
+        // Set today's date
+        await SetTodaysDate();
 
+        await Task.Delay(1000);
         return this;
+    }
+
+    private async Task SetTodaysDate()
+    {
+        try
+        {
+            // First try clicking today in the date picker (most reliable)
+            await _todayDatePicker.ClickAsync();
+            Console.WriteLine("Selected today's date from date picker");
+        }
+        catch (Exception)
+        {
+            // Fallback: try filling the input field directly
+            try
+            {
+                string todayDate = DateTime.Today.ToString("dd-MM-yyyy");
+                await _dateInput.FillAsync(todayDate);
+                await _dateInput.PressAsync("Tab"); // Trigger validation
+                Console.WriteLine($"Set date directly: {todayDate}");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Could not set date: {ex.Message}");
+                throw; // Re-throw since date is required
+            }
+        }
+    }
+
+    public Task<UnemploymentDeregistrationReceiptPage> CompleteDeregistration()
+    {
+        return Execute(async arguments =>
+        {
+            // Wait for any validation to complete
+            await Task.Delay(500);
+
+            // Ensure button is enabled before clicking
+            await _deregisterButton.WaitForAsync(new() { State = WaitForSelectorState.Visible });
+
+            await _deregisterButton.ClickAsync();
+            Console.WriteLine("Clicked 'Afmeld mig' button");
+
+            await Task.Delay(3000);
+            return new UnemploymentDeregistrationReceiptPage(arguments);
+        });
     }
 }

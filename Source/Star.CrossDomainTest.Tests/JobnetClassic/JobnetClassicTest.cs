@@ -83,12 +83,38 @@ public class JobnetClassicTest : TestBase
                 Console.WriteLine($"Registration successful! Receipt date: {receiptDate}");
                 
                 Console.WriteLine("Test completed successfully: Ankiro job verified, login successful, and unemployment registration completed");
-                
+
+
+                // DESELECT FLOW
+                myPage = await receiptPage.ReturnToFrontPage();
+                Console.WriteLine("Returned to front page - now proceeding with deregistration");
+
+                plansAndSchedulesPage = await myPage.NavigateToPlansAndSchedules();
+                Console.WriteLine("Navigated to 'Planer og Aftaler' for deregistration");
+
+                registrationSelectionPage = await plansAndSchedulesPage.NavigateToRegistrationSelection();
+                Console.WriteLine("Navigated to 'Til- og afmelding' selection page for deregistration");
+
+                // Choose to DEREGISTER this time
+                var deregistrationFlowPage = await registrationSelectionPage.NavigateToDeregistration();
+                Console.WriteLine("Selected 'Afmeld dig som ledig' (Deregister from unemployment)");
+
+                // Select reason: Got a full-time job, with today's date
+                await deregistrationFlowPage.SelectDeregistrationReasonAndDate("job");
+                Console.WriteLine("Selected deregistration reason: Got full-time job and set today's date");
+
+                // Complete the deregistration
+                var deregistrationReceiptPage = await deregistrationFlowPage.CompleteDeregistration();
+                Console.WriteLine("Completed deregistration process");
+
+                // 8. Verify successful deregistration
+                bool deregistrationSuccess = await deregistrationReceiptPage.IsDeregistrationSuccessful();
+                Assert.That(deregistrationSuccess, Is.True, "Failed to complete unemployment deregistration");
             }
             catch (Exception ex)
             {
                 Console.WriteLine($"Test failed: {ex.Message}");
-                Console.WriteLine(ex.StackTrace);
+               Console.WriteLine(ex.StackTrace);
                 throw;
             }
         }

@@ -20,4 +20,17 @@ public class RegistrationSelectionPage : JobnetClassicPageObjectBase<Registratio
             return new UnemploymentRegistrationFlowPage(arguments);
         });
     }
+
+    public Task<UnemploymentDeregistrationFlowPage> NavigateToDeregistration()
+    {
+        return Execute(async arguments =>
+        {
+            var workRadioButton = Arguments.Page.Locator("#removalCauseType1");
+            await workRadioButton.ClickAsync();
+
+            await Task.Delay(500);
+
+            return new UnemploymentDeregistrationFlowPage(arguments);
+        });
+    }
 }

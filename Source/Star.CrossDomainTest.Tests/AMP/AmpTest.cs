@@ -1,6 +1,9 @@
 ﻿using System.Threading.Tasks;
 using Microsoft.Playwright;
 using Star.CrossDomainTest.Infrastructure.Attributes;
+using Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext.PageObjects;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.AMP;
@@ -10,52 +13,41 @@ namespace Star.CrossDomainTest.Tests.AMP;
 [Category("UiTest")]
 public class AmpTest : TestBase
 {
+    /// <summary>
+    /// TEK-4319
+    /// Verify that AMP Portal page loads successfully
+    /// </summary>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
     public async Task VerifyAmpPortalPageLoads()
     {
-        // Initialize Playwright
-        var playwright = await Playwright.CreateAsync();
-        var browser = await playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            Headless = false // Set to true for headless execution
-        });
-
-        var context = await browser.NewContextAsync(new BrowserNewContextOptions
-        {
-            IgnoreHTTPSErrors = true
-        });
-
-        var page = await context.NewPageAsync();
-
-        try
-        {
-            string ampUrl = "https://amportalt12.startest.dk/";
-            await page.GotoAsync(ampUrl);
-
-            // Wait for the page to load completely
-            await page.WaitForLoadStateAsync(LoadState.NetworkIdle, new PageWaitForLoadStateOptions
+            try
             {
-                Timeout = 30000 // 30 seconds
-            });
+                // Create AMP Portal context using the new architecture
+                var ampPortalContext = await executor.CreateAmpPortalContext();
 
-            // Verify the page loaded successfully by checking the title or a key element
-            string pageTitle = await page.TitleAsync();
+                // Navigate to front page
+                var frontPage = await ampPortalContext.GotoFrontPage();
 
-            // Assert that we can see the page (you can customize this verification)
-            Assert.That(string.IsNullOrEmpty(pageTitle), Is.False, "Page title should not be empty");
-        }
-        catch (Exception ex)
-        {
-            throw;
-        }
-        finally
-        {
-            // Clean up resources
-            await page.CloseAsync();
-            await context.CloseAsync();
-            await browser.CloseAsync();
+                // Verify the page loaded successfully
+                await frontPage.VerifyPageLoadedSuccessfully();
+
+                // Get and verify the page title
+                string pageTitle = await frontPage.GetPageTitle();
+                Assert.That(string.IsNullOrEmpty(pageTitle), Is.False, "Page title should not be empty");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Test failed: {ex.Message}");
+                Console.WriteLine(ex.StackTrace);
+                throw;
+            }
         }
     }
 }

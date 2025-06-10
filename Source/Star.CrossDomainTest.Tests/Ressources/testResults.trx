@@ -1,0 +1,823 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="5575238b-d1fe-461b-9920-c8f6e953c756" name="@cross-domain-test-miljoesikring-55jxr 2025-06-03 09:36:28" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2025-06-03T09:36:28.3956181+00:00" queuing="2025-06-03T09:36:28.3956182+00:00" start="2025-06-03T09:36:26.5967534+00:00" finish="2025-06-03T09:37:10.1041883+00:00" />
+  <TestSettings name="default" id="267bd663-3e3b-4ccb-a993-3846b22658b5">
+    <Deployment runDeploymentRoot="_cross-domain-test-miljoesikring-55jxr_2025-06-03_09_36_28" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="79b33155-e21f-4af0-a1fe-564351e1cd78" testId="b9acab5a-9e65-a118-823b-16b7a285a350" testName="TestDitJobmatchJSJS" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.3593910" startTime="2025-06-03T09:36:27.9778477+00:00" endTime="2025-06-03T09:36:28.3372383+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="79b33155-e21f-4af0-a1fe-564351e1cd78">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestDitJobmatchJSJS() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 137
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestDitJobmatchJSJS() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 144
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="c9f1ae18-daf7-4343-9862-080e01ede846" testId="d1b72869-5c19-97b4-79c4-bc2086601612" testName="TestDitJobmatchAnsaettelsesbetingelser" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.9691280" startTime="2025-06-03T09:36:27.0075769+00:00" endTime="2025-06-03T09:36:27.9766507+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c9f1ae18-daf7-4343-9862-080e01ede846">
+      <Output>
+        <StdOut>We are running in Kubernetes so appsettings.json is NOT a configuration source
+
+Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestDitJobmatchAnsaettelsesbetingelser() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 158
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestDitJobmatchAnsaettelsesbetingelser() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 171
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="bea41d90-8f15-44a5-86f9-a67f000cea0b" testId="b6225234-220b-e3fa-1801-5308a6fe2148" testName="EnrollCitizen" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:27.6363050" startTime="2025-06-03T09:36:39.5777513+00:00" endTime="2025-06-03T09:37:07.2140555+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bea41d90-8f15-44a5-86f9-a67f000cea0b">
+      <Output>
+        <StdOut>Request: GET https://visiteringogstatust12.startest.dk/v1/Tilmelding
+x-civilregistrationIdentifier: 1311961884
+x-activeOrganisation: {"organisationType":5,"organisationCode":"1"}
+x-requestUserMetadata: {"requestUserStructure":{"userFullName":"identifier","requestUserType":2,"userIdentifier":"fullname","userEmail":null},"requestOrganisationStructure":{"organisationType":5,"organisationCode":"1"},"registrationDateTime":"2025-06-03T09:37:06.4847591+00:00"}
+Accept: application/json
+X-CorrelationId: 43714fb1-32cc-4393-b0ec-43ae7ef88c28
+Response: OK
+Date: Tue, 03 Jun 2025 09:37:09 GMT
+Referrer-Policy: no-referrer
+Server: Kestrel
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+Vary: Origin
+X-Correlationid: 43714fb1-32cc-4393-b0ec-43ae7ef88c28
+X-Frame-Options: DENY
+X-XSS-Protection: 1; mode=block
+Transfer-Encoding: chunked
+Content-Type: application/json; charset=utf-8
+Response Body: {"tilmeldinger":[{"tilmeldingIdentifier":"39f2b4f8-315f-4467-bada-07bc0f080c7b","klientkategori":1,"tilmeldingsdato":"2021-06-26T16:55:32.2766667+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2021-08-17T00:06:21.5533333+02:00","afmeldingsaarsag":35},"jobnetFlag":false},{"tilmeldingIdentifier":"46a8e0d8-864d-4291-8b4f-1f1fe9dffa91","klientkategori":1,"tilmeldingsdato":"2021-08-18T10:30:49.5933333+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2021-12-02T08:39:10.33+01:00","afmeldingsaarsag":2},"jobnetFlag":false},{"tilmeldingIdentifier":"1195177e-6a55-44c0-93e6-10367b0b8b88","klientkategori":1,"tilmeldingsdato":"2021-12-10T18:06:44.05+01:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2022-04-25T22:59:25.8233333+02:00","afmeldingsaarsag":2},"jobnetFlag":false},{"tilmeldingIdentifier":"bae76d86-548c-48c8-82f5-a59007ca85ee","klientkategori":1,"tilmeldingsdato":"2022-05-03T11:35:47.1+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2022-08-15T23:07:33.0333333+02:00","afmeldingsaarsag":2},"jobnetFlag":false},{"tilmeldingIdentifier":"4b6760b5-570e-4155-aceb-94dcc7bdf4b7","klientkategori":1,"tilmeldingsdato":"2022-08-22T12:17:23.6+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2022-11-16T18:01:27.1966667+01:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"4491cf9f-b79d-4326-a0de-d4e0778e5d57","klientkategori":1,"tilmeldingsdato":"2024-05-01T09:49:56.543+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2024-10-10T11:53:04.2939872+02:00","afmeldingsaarsag":7},"jobnetFlag":false},{"tilmeldingIdentifier":"c40e38a9-e673-47e9-850f-c542925a7108","klientkategori":1,"tilmeldingsdato":"2025-04-01T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-01T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"962812fc-32af-4090-90cc-570f011f93c4","klientkategori":1,"tilmeldingsdato":"2025-04-01T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-01T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"9b37cd14-fb88-4d5c-800d-b2a2a68bde82","klientkategori":1,"tilmeldingsdato":"2025-04-02T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-02T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"db790d2e-2eb3-4078-ab2c-e13fe983d981","klientkategori":1,"tilmeldingsdato":"2025-04-02T05:27:34.882139+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-02T05:28:11.2849908+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"28ad4b2c-9281-4689-b7f4-719a44ac1cee","klientkategori":1,"tilmeldingsdato":"2025-04-03T05:48:29.6326947+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-03T05:48:55.2924355+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"a0fc5d7e-bba1-46ab-927d-46e69763701e","klientkategori":1,"tilmeldingsdato":"2025-04-03T23:24:38.2924093+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-03T23:25:23.8217579+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"2d8e5d09-84d9-41b9-b55b-6e7af2239728","klientkategori":1,"tilmeldingsdato":"2025-04-04T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-04T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"b1744b6d-3aa5-4fca-924d-b853d672a121","klientkategori":1,"tilmeldingsdato":"2025-04-04T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-04T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"5300f9e1-7d32-4bc0-89d1-dfad78785408","klientkategori":1,"tilmeldingsdato":"2025-04-06T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-06T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"c54eb267-e193-4c26-b10d-ff4ad52f596a","klientkategori":1,"tilmeldingsdato":"2025-04-07T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-07T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"34a740e9-9d09-49db-a2a3-60c5c6091ccb","klientkategori":1,"tilmeldingsdato":"2025-04-08T05:40:32.0629567+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-08T00:00:00+02:00","afmeldingsaarsag":22},"jobnetFlag":false},{"tilmeldingIdentifier":"bcfdc15c-4820-4b06-b594-02be753a82d6","klientkategori":1,"tilmeldingsdato":"2025-04-08T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-08T00:00:00+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"24e944d3-1c2e-401a-9ce9-009b04e372a7","klientkategori":1,"tilmeldingsdato":"2025-04-08T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-08T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"ab0a25d5-4a5b-4df7-beca-b8154786e6ef","klientkategori":1,"tilmeldingsdato":"2025-04-09T05:30:25.3051152+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-09T00:00:00+02:00","afmeldingsaarsag":22},"jobnetFlag":false},{"tilmeldingIdentifier":"2b1b865c-9e9a-415e-a40a-64f2d90d86f7","klientkategori":1,"tilmeldingsdato":"2025-04-09T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-09T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"d0656bf5-54cf-4baf-b773-2eade130493b","klientkategori":1,"tilmeldingsdato":"2025-04-09T05:45:52.4667729+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-10T00:00:00+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"665ab806-3562-4b3c-a5d4-dc282322bad3","klientkategori":1,"tilmeldingsdato":"2025-04-10T05:35:25.745886+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-10T05:35:47.2998003+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"cbc5a15e-3ee7-4694-bd25-dce389a706a7","klientkategori":1,"tilmeldingsdato":"2025-04-12T05:28:40.4536335+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-12T05:29:13.3170921+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"ee8efb39-c752-4933-b645-77b69ad8ad73","klientkategori":1,"tilmeldingsdato":"2025-04-12T11:50:42.4024279+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-12T11:51:18.7077745+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"e7e62a61-2973-4cff-ac67-8db9ee604a7c","klientkategori":1,"tilmeldingsdato":"2025-04-13T23:15:34.242723+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-13T23:16:04.9062809+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"8302cc82-e434-4f41-82ec-970bc5edc3be","klientkategori":1,"tilmeldingsdato":"2025-04-14T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-14T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"4ac41978-2889-440f-97d2-81cb66b5c52c","klientkategori":1,"tilmeldingsdato":"2025-04-14T05:32:18.2177475+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-14T00:00:00+02:00","afmeldingsaarsag":22},"jobnetFlag":false},{"tilmeldingIdentifier":"40629771-7dac-4801-bf7c-dfade6668c13","klientkategori":1,"tilmeldingsdato":"2025-04-14T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-14T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"44696428-7550-40a3-9eb7-83e2066d5555","klientkategori":1,"tilmeldingsdato":"2025-04-14T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-14T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"f81733e4-5070-4137-b7d8-0e8298ec116c","klientkategori":1,"tilmeldingsdato":"2025-04-14T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-14T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"31faa958-290c-4dfb-9b63-a3d3395d3212","klientkategori":1,"tilmeldingsdato":"2025-04-15T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-15T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"b26865cf-086e-4407-a9fd-e2338b558b76","klientkategori":1,"tilmeldingsdato":"2025-04-15T05:28:12.4079039+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-15T00:00:00+02:00","afmeldingsaarsag":22},"jobnetFlag":false},{"tilmeldingIdentifier":"eb8aa005-d599-412d-818f-ee6be158af50","klientkategori":1,"tilmeldingsdato":"2025-04-15T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-15T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"66882539-8751-4e8e-8865-77b215313cff","klientkategori":1,"tilmeldingsdato":"2025-04-16T18:28:57.0232616+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-16T18:29:40.3195137+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"7d56d60b-11f5-48e8-8bf5-81a67b4b462d","klientkategori":1,"tilmeldingsdato":"2025-04-17T05:22:39.143353+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-17T05:23:02.0240726+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"3db9862c-298f-4e15-8728-19722089503d","klientkategori":1,"tilmeldingsdato":"2025-04-17T11:49:55.3840395+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-17T11:50:49.308814+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"30ce8100-4f42-457b-b7e0-7030e6063265","klientkategori":1,"tilmeldingsdato":"2025-04-17T18:11:36.6284694+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-17T18:11:56.5873019+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"86b5164d-3ecc-4eaa-9a28-a08e17cdf90d","klientkategori":1,"tilmeldingsdato":"2025-04-17T18:16:43.4854895+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-17T18:17:34.5615011+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"15bbc784-f40f-439b-a55c-bba54755561b","klientkategori":1,"tilmeldingsdato":"2025-04-18T11:49:38.7773118+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-18T11:50:09.8037029+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"7d40a277-e643-471d-9fa2-3df894438f4a","klientkategori":1,"tilmeldingsdato":"2025-04-18T18:28:24.2462442+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-18T18:28:54.5318024+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"a695c69f-2c45-45ee-bb69-b66912b3bba3","klientkategori":1,"tilmeldingsdato":"2025-04-19T18:24:52.7740329+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-19T18:25:13.7224133+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"463c8e67-ea97-4636-b194-2e1ede4d9dfe","klientkategori":1,"tilmeldingsdato":"2025-04-19T18:30:06.7686747+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-19T18:30:50.4058103+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"8de22783-5fbd-4356-bffe-b5d6edf84628","klientkategori":1,"tilmeldingsdato":"2025-04-20T05:10:22.3040634+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-20T05:10:43.0514273+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"8f765fdc-c7cd-47fa-936f-6f61400ecea6","klientkategori":1,"tilmeldingsdato":"2025-04-20T23:10:37.9150181+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-20T23:11:00.7922495+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"98ed2e96-8a3e-4018-a3ac-4314f3e3c93b","klientkategori":1,"tilmeldingsdato":"2025-04-22T07:55:58.217628+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-22T07:56:57.8716849+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"c7d89460-3a39-4a67-8731-8196db1fa600","klientkategori":1,"tilmeldingsdato":"2025-04-23T05:23:03.1527159+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-23T05:23:26.5782777+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"2fe02258-d345-4ed0-9543-66764d89dc75","klientkategori":1,"tilmeldingsdato":"2025-04-23T05:28:19.1830458+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-23T05:29:05.0283385+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"2ac9e1ca-c54c-46f5-851f-e5ceaac7f782","klientkategori":1,"tilmeldingsdato":"2025-04-23T18:23:13.470174+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-23T18:23:37.8368046+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"d52490f2-8f52-4a7a-a30a-0be776714e0b","klientkategori":1,"tilmeldingsdato":"2025-04-24T05:22:25.6841511+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-24T05:22:47.6851683+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"bfdd0769-8aef-493e-8b0e-3a8162546286","klientkategori":1,"tilmeldingsdato":"2025-04-24T11:39:43.8068521+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-24T11:40:06.4343794+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"9b4bfaae-2673-438a-bc2a-37e11c2e0642","klientkategori":1,"tilmeldingsdato":"2025-04-25T05:28:11.9140304+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-25T05:29:08.5825836+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"9a37803a-1931-4607-b531-7266924028a7","klientkategori":1,"tilmeldingsdato":"2025-04-25T18:22:23.636195+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-25T18:22:44.0555916+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"9f3c294b-0b70-43d6-b502-fd3c3cdf5da2","klientkategori":1,"tilmeldingsdato":"2025-04-26T18:23:10.1456776+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-26T18:23:30.7104785+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"b9fd45ea-363b-49ea-b83a-845938317f1c","klientkategori":1,"tilmeldingsdato":"2025-04-26T23:10:11.9945492+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-26T23:10:32.9612855+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"894851d2-e6ca-43bf-9847-834c0e04ee29","klientkategori":1,"tilmeldingsdato":"2025-04-26T23:15:58.659287+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-26T23:16:46.4495541+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"f71eadea-f198-46c5-9e13-2e4115b15c0f","klientkategori":1,"tilmeldingsdato":"2025-04-27T05:22:43.2851856+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-27T05:23:07.7546582+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"9e3b111a-8609-4c63-97fb-f0880debb7a6","klientkategori":1,"tilmeldingsdato":"2025-04-27T18:22:59.8579754+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-27T18:23:21.7905544+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"dabba68f-864e-4282-bed5-4cb0f6b04a35","klientkategori":1,"tilmeldingsdato":"2025-04-27T23:15:46.4035932+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-27T23:16:35.5451976+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"bcae6157-2135-41e6-825d-a50e71e63167","klientkategori":1,"tilmeldingsdato":"2025-04-28T05:22:52.8451022+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-28T05:23:12.5644963+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"5be47af2-94b8-487e-ae48-29b9d91ca2c9","klientkategori":1,"tilmeldingsdato":"2025-04-28T18:30:06.9999316+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-28T18:31:07.1324924+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"a80118ca-8b68-482b-8f4a-256fee0a67af","klientkategori":1,"tilmeldingsdato":"2025-04-29T12:00:35.0752675+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-30T05:27:56.6166988+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"c3344a4c-89b4-4ba2-9b38-56c2e53f5c86","klientkategori":1,"tilmeldingsdato":"2025-04-30T05:29:21.3811377+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-30T10:19:48.9583153+02:00","afmeldingsaarsag":22},"jobnetFlag":false},{"tilmeldingIdentifier":"65f9fc4d-534b-440d-9583-84da1a01fec7","klientkategori":2,"tilmeldingsdato":"2025-04-30T10:19:48.9583153+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-01T13:05:43.7883845+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"68887938-4e14-442e-be34-6d72bc168916","klientkategori":1,"tilmeldingsdato":"2025-05-01T13:06:54.4889209+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-03T18:23:13.4165552+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"52864015-9357-4eef-8e84-561ea2685b45","klientkategori":1,"tilmeldingsdato":"2025-05-03T18:24:10.3543708+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-04T18:27:32.9132554+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"4ecd59f7-2d89-463f-a402-50c21b6baa53","klientkategori":1,"tilmeldingsdato":"2025-05-04T18:28:44.6482991+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-05T05:28:36.8432467+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"3bea8b5e-8143-4a2e-8fb9-550403ed8328","klientkategori":1,"tilmeldingsdato":"2025-05-05T05:29:47.4602356+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-07T11:39:36.7498385+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"37716b07-7d6d-412c-b8c4-cf0e1a77635a","klientkategori":1,"tilmeldingsdato":"2025-05-07T11:40:37.5343091+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-07T18:33:11.2451107+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"9c0affae-4549-4e2c-9040-5c4cb704c0f1","klientkategori":1,"tilmeldingsdato":"2025-05-07T18:34:37.5732398+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-08T05:41:37.4487114+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"647973dd-7f64-46ad-b780-703e43972b39","klientkategori":1,"tilmeldingsdato":"2025-05-08T05:42:07.7919889+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-09T05:27:28.6415044+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"36ca6265-9b54-4c76-8701-0db376cd679d","klientkategori":1,"tilmeldingsdato":"2025-05-09T05:28:38.0879251+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-10T05:24:14.2687028+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"a53f616e-dd97-4627-9e1e-f2ba0dd51269","klientkategori":1,"tilmeldingsdato":"2025-05-10T05:25:19.640653+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-10T12:07:18.9508038+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"77d2177d-e472-4c21-afcc-c2960e609f71","klientkategori":1,"tilmeldingsdato":"2025-05-10T12:08:40.2583792+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-10T18:35:51.2041148+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"a4e71a70-e5d1-4cee-be52-3c81a0a731b8","klientkategori":1,"tilmeldingsdato":"2025-05-10T18:36:59.0639625+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-11T11:44:16.5249314+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"a75d659a-09dd-470b-9205-a8e504427831","klientkategori":1,"tilmeldingsdato":"2025-05-11T11:45:21.869269+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-12T05:29:29.8340641+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"7810431e-58a8-4927-b0ec-f2133863f27c","klientkategori":1,"tilmeldingsdato":"2025-05-12T05:30:35.6502526+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-12T14:03:22.8404596+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"0ee0d89d-477a-47a6-ba7b-0254e5b42030","klientkategori":1,"tilmeldingsdato":"2025-05-12T18:24:25.4278077+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-12T18:24:46.8249592+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"3f75a2a1-f568-46b3-9954-77771eea5a83","klientkategori":1,"tilmeldingsdato":"2025-05-12T23:20:24.3755373+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-12T23:20:57.9197392+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"6eccd64c-955b-491c-b2de-bd4a547b78b5","klientkategori":1,"tilmeldingsdato":"2025-05-13T05:23:06.7717581+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-13T05:23:31.8510069+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"32dfd59f-c2a0-4bb6-a321-a54afa463b2f","klientkategori":1,"tilmeldingsdato":"2025-05-13T05:32:45.4756921+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-13T05:33:18.8773568+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"d5dbd7a0-ffb2-4c2a-a82c-0886fa74a52f","klientkategori":1,"tilmeldingsdato":"2025-05-13T18:25:00.2188468+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-13T18:25:24.866574+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"b5d61353-cc0f-40c8-bc3a-9f673973f845","klientkategori":1,"tilmeldingsdato":"2025-05-13T18:31:23.0195014+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-13T18:31:47.0853119+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"2a4b155b-6762-4daa-9dd3-d4cf7c7141cb","klientkategori":2,"tilmeldingsdato":"2025-05-14T15:05:00.303101+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-14T16:57:08.2158694+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"3bc4c315-6c9e-417e-9597-efa8ca324edf","klientkategori":2,"tilmeldingsdato":"2025-05-14T16:57:08.2158694+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-14T17:07:05.6037667+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"85a18d19-f252-4e27-b7f9-48fa7659dad6","klientkategori":2,"tilmeldingsdato":"2025-05-14T17:07:05.6037667+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-14T18:14:28.621465+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"dcdf7d5d-fa62-47a8-a986-3f516cefd7c1","klientkategori":1,"tilmeldingsdato":"2025-05-14T18:15:32.4564533+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-14T19:22:41.6233103+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"a204371d-067a-40fa-971c-ac031c396d98","klientkategori":1,"tilmeldingsdato":"2025-05-14T19:23:47.6821589+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-14T21:16:31.5913991+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"d61dcaa8-74d2-48f6-b044-d8d3ab61fd89","klientkategori":1,"tilmeldingsdato":"2025-05-14T21:17:50.6724757+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-15T11:02:21.314978+02:00","afmeldingsaarsag":22},"jobnetFlag":false},{"tilmeldingIdentifier":"ac8b96df-fdd4-40e5-86c7-08210c6df9f1","klientkategori":2,"tilmeldingsdato":"2025-05-15T11:02:21.314978+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-15T11:18:19.6279966+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"08813a04-cc02-4b50-bbfa-c2cc698987e3","klientkategori":2,"tilmeldingsdato":"2025-05-15T11:18:19.6279966+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-15T11:43:04.9377758+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"f38b49ca-8fb8-4556-b900-04ccdf6b36b2","klientkategori":2,"tilmeldingsdato":"2025-05-15T11:43:04.9377758+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-15T14:27:12.86849+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"54ca6313-b504-4e87-a677-4ca0b500fc89","klientkategori":2,"tilmeldingsdato":"2025-05-15T14:27:12.86849+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-15T18:14:23.397051+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"e9a71122-7bea-4c64-a428-866548dccd23","klientkategori":1,"tilmeldingsdato":"2025-05-15T18:15:29.9071638+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-16T05:10:27.3010878+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"ba5ed36d-0250-43ad-9aea-56de38c6946e","klientkategori":1,"tilmeldingsdato":"2025-05-16T05:11:32.6686549+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-16T11:50:55.2301052+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"d3b3d7e8-7cfe-4c5e-95c6-310bf7724b87","klientkategori":1,"tilmeldingsdato":"2025-05-16T11:52:09.3177492+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-20T16:30:30.3239747+02:00","afmeldingsaarsag":22},"jobnetFlag":false},{"tilmeldingIdentifier":"cf8b2788-c5d0-4157-ad13-63c6bdf0cf68","klientkategori":2,"tilmeldingsdato":"2025-05-20T16:30:30.3239747+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-20T18:26:30.1949705+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"0c8fd84c-2774-4bba-9917-ccaa195d4b21","klientkategori":1,"tilmeldingsdato":"2025-05-21T05:09:58.9441668+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-21T05:10:29.0571804+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"d64cdbfb-83ce-498e-986a-78ec2836813c","klientkategori":1,"tilmeldingsdato":"2025-05-21T11:44:19.6427958+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-21T11:44:50.8878152+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"9a248e36-0371-4133-9826-582fe8cbed2d","klientkategori":2,"tilmeldingsdato":"2025-05-21T13:28:30.2441177+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-21T15:03:20.9286329+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"cc68029b-30fd-4829-8196-ae46a4287573","klientkategori":1,"tilmeldingsdato":"2025-05-21T15:04:25.0281477+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-21T16:14:42.1632254+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"b6d59371-651b-4e87-84b3-f28345561b72","klientkategori":2,"tilmeldingsdato":"2025-05-21T16:14:42.1632254+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-21T18:09:51.8498282+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"b03bccab-a8d3-4986-8574-b4787cdf36ed","klientkategori":1,"tilmeldingsdato":"2025-05-21T18:10:54.2176107+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-21T23:12:34.2064685+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"a0f429f4-3de2-4b25-b464-b7ae4d717b9e","klientkategori":1,"tilmeldingsdato":"2025-05-21T23:13:32.2361713+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-23T11:40:05.222123+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"dfbbf21b-6163-45fc-b212-8487895d4031","klientkategori":1,"tilmeldingsdato":"2025-05-23T11:41:06.8353217+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-25T18:10:18.6264799+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"7d22ee6c-fdb8-4b0b-8c17-fef85166a916","klientkategori":1,"tilmeldingsdato":"2025-05-25T18:11:17.9914691+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-25T23:10:22.316289+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"bec43261-3dec-45c0-b8cc-e165a67cf777","klientkategori":1,"tilmeldingsdato":"2025-05-25T23:11:17.9810206+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-25T23:15:27.2927209+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"57d91708-ddc8-4ee9-8ecd-d656107babd8","klientkategori":1,"tilmeldingsdato":"2025-05-25T23:16:31.0247562+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-26T05:09:56.0636853+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"ffc1b7b5-8782-4ece-8206-12746f0c0d5e","klientkategori":1,"tilmeldingsdato":"2025-05-26T05:10:54.6085485+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-28T08:57:25.6306861+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"3a31c6a8-9a43-42e6-8e8d-deaf9181e348","klientkategori":1,"tilmeldingsdato":"2025-05-28T08:57:25.6306861+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-29T05:21:53.1311923+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"833dcc36-8724-4bac-b070-b7bd70007d29","klientkategori":1,"tilmeldingsdato":"2025-05-29T05:22:49.3990615+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-29T11:43:41.0792115+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"7228cb08-f101-4351-a6dc-78871db51533","klientkategori":1,"tilmeldingsdato":"2025-05-29T11:44:37.4983835+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-30T05:22:45.3163333+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"cbe166a8-b7ac-4050-927d-c618d6b8e4c2","klientkategori":1,"tilmeldingsdato":"2025-05-30T05:23:39.8264314+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-30T11:43:58.8589707+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"166bbaf0-6c44-4f7c-9d41-6ea0c742f0cc","klientkategori":1,"tilmeldingsdato":"2025-05-30T11:45:07.1113649+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-30T18:27:17.2756504+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"1fb6b6fa-b569-4d8a-885c-1d24513a54c8","klientkategori":1,"tilmeldingsdato":"2025-05-30T18:28:22.1063114+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-30T23:14:52.7177574+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"c6968547-1325-4b94-ada5-7eb374e32a26","klientkategori":1,"tilmeldingsdato":"2025-05-30T23:16:11.302352+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-31T05:23:14.722177+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"0297c555-a5c5-4b3e-87d6-488eb8f544a9","klientkategori":1,"tilmeldingsdato":"2025-05-31T05:24:17.8632529+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-31T05:28:34.9306931+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"922d3b90-87d1-49d2-8b02-9edce116e99e","klientkategori":1,"tilmeldingsdato":"2025-05-31T05:29:41.0845212+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-01T05:26:44.2956675+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"a48bec51-a15d-40ac-8b73-b030811bbffa","klientkategori":1,"tilmeldingsdato":"2025-06-01T05:27:47.6130839+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-01T23:14:12.5996097+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"0241dc43-18ff-45fe-9bc9-e5dd4fa82832","klientkategori":1,"tilmeldingsdato":"2025-06-01T23:15:15.3273692+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-02T11:57:33.5174038+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"23d5b6d4-1271-49c6-913b-153788c553cc","klientkategori":1,"tilmeldingsdato":"2025-06-02T11:58:56.0658381+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-03T09:17:17.4335508+02:00","afmeldingsaarsag":22},"jobnetFlag":false},{"tilmeldingIdentifier":"43a86b56-a4ba-43d9-a1ff-6eb1762ce979","klientkategori":2,"tilmeldingsdato":"2025-06-03T09:17:17.4335508+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-03T09:24:12.2912161+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"40a1e6cf-4aae-4671-86ca-d2f9b4de752d","klientkategori":2,"tilmeldingsdato":"2025-06-03T09:24:12.2912161+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-03T09:37:37.859108+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"bb622782-28cd-43bc-ac50-c328b5f80627","klientkategori":2,"tilmeldingsdato":"2025-06-03T09:37:37.859108+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-03T09:57:14.7691921+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"fe9dc1d3-2b5c-4568-9587-8c3270a35766","klientkategori":2,"tilmeldingsdato":"2025-06-03T09:57:14.7691921+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-03T11:06:19.6738573+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"9201ad39-b08d-470b-91bf-ebf8f4f10070","klientkategori":2,"tilmeldingsdato":"2025-06-03T11:06:19.6738573+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-03T11:13:24.347416+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"8a642e0f-c4c4-4e59-b1b4-177de4061f88","klientkategori":2,"tilmeldingsdato":"2025-06-03T11:13:24.347416+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-03T11:37:02.2636216+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"6dc20a62-1b2f-4e2f-a520-20166413f8b3","klientkategori":2,"tilmeldingsdato":"2025-06-03T11:37:02.2636216+02:00","ledighedsgrad":4}]}
+
+Owner: Plan</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7cd3b93b-44fd-471d-bf51-1536b068c6d9" testId="45783141-f383-983f-fcb3-202c22730ee6" testName="TestJobnetJoblogAndenAktivitet" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.2955850" startTime="2025-06-03T09:36:52.4110042+00:00" endTime="2025-06-03T09:36:52.7065888+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7cd3b93b-44fd-471d-bf51-1536b068c6d9">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetJoblogAndenAktivitet() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 115
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetJoblogAndenAktivitet() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 123
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5e993c16-9e53-4931-9416-d0e6bdf46ec5" testId="f684f4aa-adcc-fb49-28df-02da91d37557" testName="TestJobnetFindJob" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.4250120" startTime="2025-06-03T09:36:30.9136750+00:00" endTime="2025-06-03T09:36:31.3386860+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5e993c16-9e53-4931-9416-d0e6bdf46ec5">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFindJob() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 185
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFindJob() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 190
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="923f8c92-e4bd-4052-8d31-e1e3203ef6e3" testId="7f8ee294-d262-2050-fc38-07736ff5b764" testName="TestJobnetLogIndOgLogUd" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.5810060" startTime="2025-06-03T09:36:52.7066348+00:00" endTime="2025-06-03T09:36:53.2876401+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="923f8c92-e4bd-4052-8d31-e1e3203ef6e3">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetLogIndOgLogUd() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 29
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetLogIndOgLogUd() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 34
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="0e46c6e0-087b-4e20-bd74-d41fa1fe38a4" testId="a6350ec9-7ee1-6c1d-0e5e-7974558946bd" testName="TestJobnetFilterAnsaettelsesVilkaar" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.5682250" startTime="2025-06-03T09:36:29.2151757+00:00" endTime="2025-06-03T09:36:29.7834004+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="0e46c6e0-087b-4e20-bd74-d41fa1fe38a4">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFilterAnsaettelsesVilkaar() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 328
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFilterAnsaettelsesVilkaar() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 334
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b4b16e26-d5f6-42da-ba24-4d26521ab96b" testId="5bb37f99-67e8-58ee-a896-106be60d7f3d" testName="TestJobnetFindJobUdenLogind" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.5582360" startTime="2025-06-03T09:36:32.3301695+00:00" endTime="2025-06-03T09:36:32.8884050+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b4b16e26-d5f6-42da-ba24-4d26521ab96b">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFindJobUdenLogind() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 204
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFindJobUdenLogind() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 210
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="2f48e5d4-4e29-4caa-b551-6bbd20205799" testId="ca95717a-2343-db39-eb6b-1788a87cbb30" testName="EventTest" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.0364760" startTime="2025-06-03T09:37:07.2141005+00:00" endTime="2025-06-03T09:37:07.2505756+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f48e5d4-4e29-4caa-b551-6bbd20205799">
+      <Output>
+        <StdOut>Owner: Plan</StdOut>
+        <ErrorInfo>
+          <Message>System.MissingMethodException : Method not found: 'Void Star.Foundation.DataAccess.StarDbContextBase`1..ctor(Microsoft.EntityFrameworkCore.DbContextOptions`1&lt;!0&gt;, Star.Foundation.Framework.Utilities.Correlation.ICorrelationIdProvider)'.</Message>
+          <StackTrace>   at System.RuntimeMethodHandle.InvokeMethod(Object target, Void** arguments, Signature sig, Boolean isConstructor)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSiteMain(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitRootCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitScopeCache(ServiceCallSite callSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitConstructor(ConstructorCallSite constructorCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSiteMain(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.VisitDisposeCache(ServiceCallSite transientCallSite, RuntimeResolverContext context)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteVisitor`2.VisitCallSite(ServiceCallSite callSite, TArgument argument)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.CallSiteRuntimeResolver.Resolve(ServiceCallSite callSite, ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceLookup.DynamicServiceProviderEngine.&lt;&gt;c__DisplayClass2_0.&lt;RealizeService&gt;b__0(ServiceProviderEngineScope scope)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.GetService(ServiceIdentifier serviceIdentifier, ServiceProviderEngineScope serviceProviderEngineScope)
+   at Microsoft.Extensions.DependencyInjection.ServiceProvider.GetService(Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService(IServiceProvider provider, Type serviceType)
+   at Microsoft.Extensions.DependencyInjection.ServiceProviderServiceExtensions.GetRequiredService[T](IServiceProvider provider)
+   at Star.Foundation.CrossDomainTestFramework.TestDataCreatorFactoryBase`1.Create(String connectionString) in /home/vsts/work/1/s/Source/Star.Foundation.CrossDomainTestFramework/TestDataCreatorFactoryBase.cs:line 25
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestPersonBuilder.Build(IContainerEnvironment containerEnvironment) in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestPersonBuilder.cs:line 338
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, TestPersonBuilder builder) in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 130
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder) in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 110
+   at Star.CrossDomainTest.Tests.LSS.LssTest.EventTest() in /Star.CrossDomainTest.Tests/LSS/LSSTest.cs:line 68
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.GetResult()
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="7b3359b5-0690-4991-83d6-9a6826a14887" testId="e318daa2-23ae-2446-9fc7-424d876b1f33" testName="AdvancedPersonSearchTest" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:12.5701310" startTime="2025-06-03T09:36:27.0075717+00:00" endTime="2025-06-03T09:36:39.5777012+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7b3359b5-0690-4991-83d6-9a6826a14887">
+      <Output>
+        <StdOut>Owner: Plan</StdOut>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="70ea471d-8be9-493e-bfc8-d42981bf4d57" testId="5cd2c3c5-b6ef-2dc3-046b-43898e551484" testName="TestJobnetGemJob" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:10.4835590" startTime="2025-06-03T09:36:32.8884590+00:00" endTime="2025-06-03T09:36:43.3720171+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="70ea471d-8be9-493e-bfc8-d42981bf4d57">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetGemJob() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 397
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetGemJob() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 416
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="23ee4f33-1148-47db-8194-7f0217f85b4d" testId="298b1d8d-468c-547b-3a37-5a5117b22e91" testName="TestJobnetFindJobSortering" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.5241810" startTime="2025-06-03T09:36:31.8059314+00:00" endTime="2025-06-03T09:36:32.3301119+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="23ee4f33-1148-47db-8194-7f0217f85b4d">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFindJobSortering() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 348
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFindJobSortering() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 354
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="070243ab-25b0-4943-b367-4be6acbc1e4c" testId="3197d047-673f-99c4-a662-f52fc5b0b95b" testName="TestJobnetJoblog" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:08.3308129" startTime="2025-06-03T09:36:44.0801503+00:00" endTime="2025-06-03T09:36:52.4109626+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="070243ab-25b0-4943-b367-4be6acbc1e4c">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetJoblog() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 82
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetJoblog() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 101
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="128933ca-aa90-4244-bd1d-cfc03440667c" testId="79bb347c-2e07-3222-7d2b-431627d08896" testName="TestJobnetFilterFagområde" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.3467900" startTime="2025-06-03T09:36:30.2010677+00:00" endTime="2025-06-03T09:36:30.5478572+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="128933ca-aa90-4244-bd1d-cfc03440667c">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFilterFagområde() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 267
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFilterFagområde() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 273
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="5df1213a-5673-4beb-8d89-12cd0da03830" testId="3ca02b6c-92fe-8406-43d8-c9a757182825" testName="TestLss" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.0001590" startTime="2025-06-03T09:37:07.2506234+00:00" endTime="2025-06-03T09:37:07.2507827+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="NotExecuted" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5df1213a-5673-4beb-8d89-12cd0da03830">
+      <Output>
+        <StdOut>Kan ikke køre i pipeline endnu</StdOut>
+        <ErrorInfo>
+          <Message>Kan ikke køre i pipeline endnu</Message>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="bc72dccd-fce2-47de-93ef-69c20a6f94b1" testId="67f585d2-1921-fc0f-362a-fe71090bbadb" testName="TestJobnetTilmeldKontanthjælpsmodtager" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:07.8404060" startTime="2025-06-03T09:37:02.2187335+00:00" endTime="2025-06-03T09:37:10.0591392+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bc72dccd-fce2-47de-93ef-69c20a6f94b1">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetTilmeld(SearchOptions testCase) in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 439
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetTilmeld(SearchOptions testCase) in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 450
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d3309f35-504f-4bd9-91bd-b3eb2c52319e" testId="5e6ba5bc-9c42-b014-bf24-306f4714a7bf" testName="TestJobnetFilterAnsaettelsesVarighed" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.4054270" startTime="2025-06-03T09:36:28.8097024+00:00" endTime="2025-06-03T09:36:29.2151285+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d3309f35-504f-4bd9-91bd-b3eb2c52319e">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFilterAnsaettelsesVarighed() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 247
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFilterAnsaettelsesVarighed() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 253
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="272d6dd6-b4cf-493f-b393-810fb689044c" testId="6159115a-e7bf-3585-6e90-2444ea2d0574" testName="TestJobnetFilterArbejdstidTimeangivelse" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.4175479" startTime="2025-06-03T09:36:29.7834568+00:00" endTime="2025-06-03T09:36:30.2010042+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="272d6dd6-b4cf-493f-b393-810fb689044c">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFilterArbejdstidTimeangivelse() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 309
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFilterArbejdstidTimeangivelse() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 315
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="b2b16ec9-b2af-4da6-bc54-3d825788669a" testId="332979b0-2eec-9dcb-0686-9548602e1e9e" testName="TestJobnetFilterGeographicLocation" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.3657220" startTime="2025-06-03T09:36:30.5479033+00:00" endTime="2025-06-03T09:36:30.9136246+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="b2b16ec9-b2af-4da6-bc54-3d825788669a">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFilterGeographicLocation() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 288
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFilterGeographicLocation() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 294
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="e96b36e7-78c6-448d-bdea-b3bb850843a3" testId="fe74388f-ea6c-92ad-e18f-7e0a52634316" testName="TestJobnetTilmeldDagpengemodtager" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:08.9309460" startTime="2025-06-03T09:36:53.2877490+00:00" endTime="2025-06-03T09:37:02.2186941+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="e96b36e7-78c6-448d-bdea-b3bb850843a3">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetTilmeld(SearchOptions testCase) in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 439
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetTilmeld(SearchOptions testCase) in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 450
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a78af5f7-84e8-427e-b97e-2a8f370f5665" testId="96465ca7-21be-5499-30c1-4958e48b7e8c" testName="UpdateJobcentertilknytningViaLss" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.0000030" startTime="2025-06-03T09:37:07.2507968+00:00" endTime="2025-06-03T09:37:07.2507998+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="NotExecuted" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a78af5f7-84e8-427e-b97e-2a8f370f5665">
+      <Output>
+        <StdOut>Kan ikke køre i pipeline endnu</StdOut>
+        <ErrorInfo>
+          <Message>Kan ikke køre i pipeline endnu</Message>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="d4373172-1c84-49af-80e1-e75e5c5f5efe" testId="c3b49dae-ef75-02f4-a79b-9d152d874a21" testName="TestJobnetHjaelpOgSupportFirma" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.3559089" startTime="2025-06-03T09:36:43.3720589+00:00" endTime="2025-06-03T09:36:43.7279670+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d4373172-1c84-49af-80e1-e75e5c5f5efe">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetHjaelpOgSupportFirma() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 503
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetHjaelpOgSupportFirma() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 509
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="a6520e4d-0e9b-4ef4-8bc2-190d5eab47d0" testId="4051fd28-c210-8e66-d3df-50f326c6bd8d" testName="TestJobnetCvOplysninger" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.4723490" startTime="2025-06-03T09:36:28.3373086+00:00" endTime="2025-06-03T09:36:28.8096566+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a6520e4d-0e9b-4ef4-8bc2-190d5eab47d0">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetCvOplysninger() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 47
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetCvOplysninger() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 60
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="9de3a18f-5f78-4b7c-a3c5-8f1a06fdefe6" testId="db1ac8b8-155d-2f63-6900-107e8d3a984e" testName="TestJobnetFindJobSøgningMarkeringMedFed" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.4671140" startTime="2025-06-03T09:36:31.3387597+00:00" endTime="2025-06-03T09:36:31.8058731+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="9de3a18f-5f78-4b7c-a3c5-8f1a06fdefe6">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFindJobSøgningMarkeringMedFed() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 368
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetFindJobSøgningMarkeringMedFed() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 374
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+    <UnitTestResult executionId="de80d85c-66a4-4fe3-b9c4-03f58f6b5796" testId="3976be4b-a115-e9f4-2df5-d2abadc68019" testName="TestJobnetHjaelpOgSupportForBorgere" computerName="cross-domain-test-miljoesikring-55jxr" duration="00:00:00.3520860" startTime="2025-06-03T09:36:43.7280122+00:00" endTime="2025-06-03T09:36:44.0800983+00:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Failed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="de80d85c-66a4-4fe3-b9c4-03f58f6b5796">
+      <Output>
+        <StdOut>Owner: Jobsoegning</StdOut>
+        <ErrorInfo>
+          <Message>System.ApplicationException : Network__jobnet__ExternalUrl</Message>
+          <StackTrace>   at Star.CrossDomainTest.Infrastructure.Helpers.CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl(String applicationName) in /Star.CrossDomainTest.Infrastructure/Helpers/CrossDomainConfigurationExtensions.cs:line 20
+   at Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestExecutor.CreateExternalJobnetContext() in /Star.CrossDomainTest.Infrastructure/Helpers/TestUtils/TestExecutor.cs:line 477
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetHjaelpOgSupportForBorgere() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 474
+   at Star.CrossDomainTest.Tests.Jobnet.JobnetTest.TestJobnetHjaelpOgSupportForBorgere() in /Star.CrossDomainTest.Tests/Jobnet/JobnetTest.cs:line 480
+   at NUnit.Framework.Internal.TaskAwaitAdapter.GenericAdapter`1.BlockUntilCompleted()
+   at NUnit.Framework.Internal.MessagePumpStrategy.NoMessagePumpStrategy.WaitForCompletion(AwaitAdapter awaiter)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await[TResult](TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.AsyncToSyncAdapter.Await(TestExecutionContext context, Func`1 invoke)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.RunTestMethod(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.TestMethodCommand.Execute(TestExecutionContext context)
+   at NUnit.Framework.Internal.Commands.BeforeAndAfterTestCommand.&lt;&gt;c__DisplayClass1_0.&lt;Execute&gt;b__0()
+   at NUnit.Framework.Internal.Commands.DelegatingTestCommand.RunTestMethodInThreadAbortSafeZone(TestExecutionContext context, Action action)
+</StackTrace>
+        </ErrorInfo>
+      </Output>
+    </UnitTestResult>
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="TestJobnetFindJobSortering" storage="/app/star.crossdomaintest.tests.dll" id="298b1d8d-468c-547b-3a37-5a5117b22e91">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="23ee4f33-1148-47db-8194-7f0217f85b4d" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetFindJobSortering" />
+    </UnitTest>
+    <UnitTest name="TestJobnetFilterAnsaettelsesVilkaar" storage="/app/star.crossdomaintest.tests.dll" id="a6350ec9-7ee1-6c1d-0e5e-7974558946bd">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="0e46c6e0-087b-4e20-bd74-d41fa1fe38a4" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetFilterAnsaettelsesVilkaar" />
+    </UnitTest>
+    <UnitTest name="AdvancedPersonSearchTest" storage="/app/star.crossdomaintest.tests.dll" id="e318daa2-23ae-2446-9fc7-424d876b1f33">
+      <Owners>
+        <Owner name="Plan" />
+      </Owners>
+      <Execution id="7b3359b5-0690-4991-83d6-9a6826a14887" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.LSS.LssTest" name="AdvancedPersonSearchTest" />
+    </UnitTest>
+    <UnitTest name="TestJobnetFilterAnsaettelsesVarighed" storage="/app/star.crossdomaintest.tests.dll" id="5e6ba5bc-9c42-b014-bf24-306f4714a7bf">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="d3309f35-504f-4bd9-91bd-b3eb2c52319e" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetFilterAnsaettelsesVarighed" />
+    </UnitTest>
+    <UnitTest name="TestJobnetFilterFagområde" storage="/app/star.crossdomaintest.tests.dll" id="79bb347c-2e07-3222-7d2b-431627d08896">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="128933ca-aa90-4244-bd1d-cfc03440667c" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetFilterFagområde" />
+    </UnitTest>
+    <UnitTest name="TestJobnetTilmeldDagpengemodtager" storage="/app/star.crossdomaintest.tests.dll" id="fe74388f-ea6c-92ad-e18f-7e0a52634316">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="e96b36e7-78c6-448d-bdea-b3bb850843a3" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetTilmeldDagpengemodtager" />
+    </UnitTest>
+    <UnitTest name="TestJobnetHjaelpOgSupportForBorgere" storage="/app/star.crossdomaintest.tests.dll" id="3976be4b-a115-e9f4-2df5-d2abadc68019">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="de80d85c-66a4-4fe3-b9c4-03f58f6b5796" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetHjaelpOgSupportForBorgere" />
+    </UnitTest>
+    <UnitTest name="TestJobnetGemJob" storage="/app/star.crossdomaintest.tests.dll" id="5cd2c3c5-b6ef-2dc3-046b-43898e551484">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="70ea471d-8be9-493e-bfc8-d42981bf4d57" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetGemJob" />
+    </UnitTest>
+    <UnitTest name="TestJobnetFilterGeographicLocation" storage="/app/star.crossdomaintest.tests.dll" id="332979b0-2eec-9dcb-0686-9548602e1e9e">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="b2b16ec9-b2af-4da6-bc54-3d825788669a" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetFilterGeographicLocation" />
+    </UnitTest>
+    <UnitTest name="TestJobnetFilterArbejdstidTimeangivelse" storage="/app/star.crossdomaintest.tests.dll" id="6159115a-e7bf-3585-6e90-2444ea2d0574">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="272d6dd6-b4cf-493f-b393-810fb689044c" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetFilterArbejdstidTimeangivelse" />
+    </UnitTest>
+    <UnitTest name="TestJobnetFindJobUdenLogind" storage="/app/star.crossdomaintest.tests.dll" id="5bb37f99-67e8-58ee-a896-106be60d7f3d">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="b4b16e26-d5f6-42da-ba24-4d26521ab96b" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetFindJobUdenLogind" />
+    </UnitTest>
+    <UnitTest name="EventTest" storage="/app/star.crossdomaintest.tests.dll" id="ca95717a-2343-db39-eb6b-1788a87cbb30">
+      <Owners>
+        <Owner name="Plan" />
+      </Owners>
+      <Execution id="2f48e5d4-4e29-4caa-b551-6bbd20205799" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.LSS.LssTest" name="EventTest" />
+    </UnitTest>
+    <UnitTest name="TestJobnetTilmeldKontanthjælpsmodtager" storage="/app/star.crossdomaintest.tests.dll" id="67f585d2-1921-fc0f-362a-fe71090bbadb">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="bc72dccd-fce2-47de-93ef-69c20a6f94b1" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetTilmeldKontanthjælpsmodtager" />
+    </UnitTest>
+    <UnitTest name="TestJobnetHjaelpOgSupportFirma" storage="/app/star.crossdomaintest.tests.dll" id="c3b49dae-ef75-02f4-a79b-9d152d874a21">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="d4373172-1c84-49af-80e1-e75e5c5f5efe" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetHjaelpOgSupportFirma" />
+    </UnitTest>
+    <UnitTest name="TestJobnetFindJob" storage="/app/star.crossdomaintest.tests.dll" id="f684f4aa-adcc-fb49-28df-02da91d37557">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="5e993c16-9e53-4931-9416-d0e6bdf46ec5" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetFindJob" />
+    </UnitTest>
+    <UnitTest name="TestJobnetLogIndOgLogUd" storage="/app/star.crossdomaintest.tests.dll" id="7f8ee294-d262-2050-fc38-07736ff5b764">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="923f8c92-e4bd-4052-8d31-e1e3203ef6e3" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetLogIndOgLogUd" />
+    </UnitTest>
+    <UnitTest name="TestLss" storage="/app/star.crossdomaintest.tests.dll" id="3ca02b6c-92fe-8406-43d8-c9a757182825">
+      <Owners>
+        <Owner name="Plan" />
+      </Owners>
+      <Execution id="5df1213a-5673-4beb-8d89-12cd0da03830" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.LSS.LssTest" name="TestLss" />
+    </UnitTest>
+    <UnitTest name="EnrollCitizen" storage="/app/star.crossdomaintest.tests.dll" id="b6225234-220b-e3fa-1801-5308a6fe2148">
+      <Owners>
+        <Owner name="Plan" />
+      </Owners>
+      <Execution id="bea41d90-8f15-44a5-86f9-a67f000cea0b" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.LSS.LssTest" name="EnrollCitizen" />
+    </UnitTest>
+    <UnitTest name="TestJobnetJoblog" storage="/app/star.crossdomaintest.tests.dll" id="3197d047-673f-99c4-a662-f52fc5b0b95b">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="070243ab-25b0-4943-b367-4be6acbc1e4c" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetJoblog" />
+    </UnitTest>
+    <UnitTest name="TestJobnetJoblogAndenAktivitet" storage="/app/star.crossdomaintest.tests.dll" id="45783141-f383-983f-fcb3-202c22730ee6">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="7cd3b93b-44fd-471d-bf51-1536b068c6d9" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetJoblogAndenAktivitet" />
+    </UnitTest>
+    <UnitTest name="TestDitJobmatchAnsaettelsesbetingelser" storage="/app/star.crossdomaintest.tests.dll" id="d1b72869-5c19-97b4-79c4-bc2086601612">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="c9f1ae18-daf7-4343-9862-080e01ede846" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestDitJobmatchAnsaettelsesbetingelser" />
+    </UnitTest>
+    <UnitTest name="TestJobnetCvOplysninger" storage="/app/star.crossdomaintest.tests.dll" id="4051fd28-c210-8e66-d3df-50f326c6bd8d">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="a6520e4d-0e9b-4ef4-8bc2-190d5eab47d0" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetCvOplysninger" />
+    </UnitTest>
+    <UnitTest name="UpdateJobcentertilknytningViaLss" storage="/app/star.crossdomaintest.tests.dll" id="96465ca7-21be-5499-30c1-4958e48b7e8c">
+      <Owners>
+        <Owner name="Plan" />
+      </Owners>
+      <Execution id="a78af5f7-84e8-427e-b97e-2a8f370f5665" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.LSS.LssTest" name="UpdateJobcentertilknytningViaLss" />
+    </UnitTest>
+    <UnitTest name="TestJobnetFindJobSøgningMarkeringMedFed" storage="/app/star.crossdomaintest.tests.dll" id="db1ac8b8-155d-2f63-6900-107e8d3a984e">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="9de3a18f-5f78-4b7c-a3c5-8f1a06fdefe6" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestJobnetFindJobSøgningMarkeringMedFed" />
+    </UnitTest>
+    <UnitTest name="TestDitJobmatchJSJS" storage="/app/star.crossdomaintest.tests.dll" id="b9acab5a-9e65-a118-823b-16b7a285a350">
+      <Owners>
+        <Owner name="Jobsoegning" />
+      </Owners>
+      <Execution id="79b33155-e21f-4af0-a1fe-564351e1cd78" />
+      <TestMethod codeBase="/app/Star.CrossDomainTest.Tests.dll" adapterTypeName="executor://nunit3testexecutor/" className="Star.CrossDomainTest.Tests.Jobnet.JobnetTest" name="TestDitJobmatchJSJS" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="b9acab5a-9e65-a118-823b-16b7a285a350" executionId="79b33155-e21f-4af0-a1fe-564351e1cd78" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d1b72869-5c19-97b4-79c4-bc2086601612" executionId="c9f1ae18-daf7-4343-9862-080e01ede846" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b6225234-220b-e3fa-1801-5308a6fe2148" executionId="bea41d90-8f15-44a5-86f9-a67f000cea0b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="45783141-f383-983f-fcb3-202c22730ee6" executionId="7cd3b93b-44fd-471d-bf51-1536b068c6d9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="f684f4aa-adcc-fb49-28df-02da91d37557" executionId="5e993c16-9e53-4931-9416-d0e6bdf46ec5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7f8ee294-d262-2050-fc38-07736ff5b764" executionId="923f8c92-e4bd-4052-8d31-e1e3203ef6e3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a6350ec9-7ee1-6c1d-0e5e-7974558946bd" executionId="0e46c6e0-087b-4e20-bd74-d41fa1fe38a4" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5bb37f99-67e8-58ee-a896-106be60d7f3d" executionId="b4b16e26-d5f6-42da-ba24-4d26521ab96b" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="ca95717a-2343-db39-eb6b-1788a87cbb30" executionId="2f48e5d4-4e29-4caa-b551-6bbd20205799" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e318daa2-23ae-2446-9fc7-424d876b1f33" executionId="7b3359b5-0690-4991-83d6-9a6826a14887" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5cd2c3c5-b6ef-2dc3-046b-43898e551484" executionId="70ea471d-8be9-493e-bfc8-d42981bf4d57" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="298b1d8d-468c-547b-3a37-5a5117b22e91" executionId="23ee4f33-1148-47db-8194-7f0217f85b4d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3197d047-673f-99c4-a662-f52fc5b0b95b" executionId="070243ab-25b0-4943-b367-4be6acbc1e4c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="79bb347c-2e07-3222-7d2b-431627d08896" executionId="128933ca-aa90-4244-bd1d-cfc03440667c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3ca02b6c-92fe-8406-43d8-c9a757182825" executionId="5df1213a-5673-4beb-8d89-12cd0da03830" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="67f585d2-1921-fc0f-362a-fe71090bbadb" executionId="bc72dccd-fce2-47de-93ef-69c20a6f94b1" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5e6ba5bc-9c42-b014-bf24-306f4714a7bf" executionId="d3309f35-504f-4bd9-91bd-b3eb2c52319e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="6159115a-e7bf-3585-6e90-2444ea2d0574" executionId="272d6dd6-b4cf-493f-b393-810fb689044c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="332979b0-2eec-9dcb-0686-9548602e1e9e" executionId="b2b16ec9-b2af-4da6-bc54-3d825788669a" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="fe74388f-ea6c-92ad-e18f-7e0a52634316" executionId="e96b36e7-78c6-448d-bdea-b3bb850843a3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="96465ca7-21be-5499-30c1-4958e48b7e8c" executionId="a78af5f7-84e8-427e-b97e-2a8f370f5665" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c3b49dae-ef75-02f4-a79b-9d152d874a21" executionId="d4373172-1c84-49af-80e1-e75e5c5f5efe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4051fd28-c210-8e66-d3df-50f326c6bd8d" executionId="a6520e4d-0e9b-4ef4-8bc2-190d5eab47d0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="db1ac8b8-155d-2f63-6900-107e8d3a984e" executionId="9de3a18f-5f78-4b7c-a3c5-8f1a06fdefe6" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3976be4b-a115-e9f4-2df5-d2abadc68019" executionId="de80d85c-66a4-4fe3-b9c4-03f58f6b5796" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Failed">
+    <Counters total="25" executed="23" passed="2" failed="21" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 4.6.0.0: Test execution started
+Running selected tests in /app/Star.CrossDomainTest.Tests.dll
+   NUnit3TestExecutor discovered 25 of 25 NUnit test cases using Current Discovery mode, Non-Explicit run
+We are running in Kubernetes so appsettings.json is NOT a configuration source
+
+Owner: Jobsoegning
+
+
+Owner: Jobsoegning
+
+
+Owner: Jobsoegning
+
+
+Owner: Jobsoegning
+
+
+Owner: Jobsoegning
+
+
+Owner: Jobsoegning
+
+
+Owner: Jobsoegning
+
+
+Owner: Jobsoegning
+
+
+Owner: Jobsoegning
+
+
+Owner: Jobsoegning
+
+
+Owner: Jobsoegning
+
+
+Owner: Jobsoegning
+
+
+Owner: Plan
+
+
+Owner: Jobsoegning
+
+
+Owner: Jobsoegning
+
+
+Owner: Jobsoegning
+
+
+Owner: Jobsoegning
+
+
+Owner: Jobsoegning
+
+
+Owner: Jobsoegning
+
+
+Owner: Jobsoegning
+
+Request: GET https://visiteringogstatust12.startest.dk/v1/Tilmelding
+x-civilregistrationIdentifier: 1311961884
+x-activeOrganisation: {"organisationType":5,"organisationCode":"1"}
+x-requestUserMetadata: {"requestUserStructure":{"userFullName":"identifier","requestUserType":2,"userIdentifier":"fullname","userEmail":null},"requestOrganisationStructure":{"organisationType":5,"organisationCode":"1"},"registrationDateTime":"2025-06-03T09:37:06.4847591+00:00"}
+Accept: application/json
+X-CorrelationId: 43714fb1-32cc-4393-b0ec-43ae7ef88c28
+Response: OK
+Date: Tue, 03 Jun 2025 09:37:09 GMT
+Referrer-Policy: no-referrer
+Server: Kestrel
+Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
+Vary: Origin
+X-Correlationid: 43714fb1-32cc-4393-b0ec-43ae7ef88c28
+X-Frame-Options: DENY
+X-XSS-Protection: 1; mode=block
+Transfer-Encoding: chunked
+Content-Type: application/json; charset=utf-8
+Response Body: {"tilmeldinger":[{"tilmeldingIdentifier":"39f2b4f8-315f-4467-bada-07bc0f080c7b","klientkategori":1,"tilmeldingsdato":"2021-06-26T16:55:32.2766667+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2021-08-17T00:06:21.5533333+02:00","afmeldingsaarsag":35},"jobnetFlag":false},{"tilmeldingIdentifier":"46a8e0d8-864d-4291-8b4f-1f1fe9dffa91","klientkategori":1,"tilmeldingsdato":"2021-08-18T10:30:49.5933333+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2021-12-02T08:39:10.33+01:00","afmeldingsaarsag":2},"jobnetFlag":false},{"tilmeldingIdentifier":"1195177e-6a55-44c0-93e6-10367b0b8b88","klientkategori":1,"tilmeldingsdato":"2021-12-10T18:06:44.05+01:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2022-04-25T22:59:25.8233333+02:00","afmeldingsaarsag":2},"jobnetFlag":false},{"tilmeldingIdentifier":"bae76d86-548c-48c8-82f5-a59007ca85ee","klientkategori":1,"tilmeldingsdato":"2022-05-03T11:35:47.1+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2022-08-15T23:07:33.0333333+02:00","afmeldingsaarsag":2},"jobnetFlag":false},{"tilmeldingIdentifier":"4b6760b5-570e-4155-aceb-94dcc7bdf4b7","klientkategori":1,"tilmeldingsdato":"2022-08-22T12:17:23.6+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2022-11-16T18:01:27.1966667+01:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"4491cf9f-b79d-4326-a0de-d4e0778e5d57","klientkategori":1,"tilmeldingsdato":"2024-05-01T09:49:56.543+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2024-10-10T11:53:04.2939872+02:00","afmeldingsaarsag":7},"jobnetFlag":false},{"tilmeldingIdentifier":"c40e38a9-e673-47e9-850f-c542925a7108","klientkategori":1,"tilmeldingsdato":"2025-04-01T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-01T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"962812fc-32af-4090-90cc-570f011f93c4","klientkategori":1,"tilmeldingsdato":"2025-04-01T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-01T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"9b37cd14-fb88-4d5c-800d-b2a2a68bde82","klientkategori":1,"tilmeldingsdato":"2025-04-02T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-02T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"db790d2e-2eb3-4078-ab2c-e13fe983d981","klientkategori":1,"tilmeldingsdato":"2025-04-02T05:27:34.882139+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-02T05:28:11.2849908+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"28ad4b2c-9281-4689-b7f4-719a44ac1cee","klientkategori":1,"tilmeldingsdato":"2025-04-03T05:48:29.6326947+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-03T05:48:55.2924355+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"a0fc5d7e-bba1-46ab-927d-46e69763701e","klientkategori":1,"tilmeldingsdato":"2025-04-03T23:24:38.2924093+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-03T23:25:23.8217579+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"2d8e5d09-84d9-41b9-b55b-6e7af2239728","klientkategori":1,"tilmeldingsdato":"2025-04-04T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-04T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"b1744b6d-3aa5-4fca-924d-b853d672a121","klientkategori":1,"tilmeldingsdato":"2025-04-04T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-04T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"5300f9e1-7d32-4bc0-89d1-dfad78785408","klientkategori":1,"tilmeldingsdato":"2025-04-06T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-06T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"c54eb267-e193-4c26-b10d-ff4ad52f596a","klientkategori":1,"tilmeldingsdato":"2025-04-07T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-07T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"34a740e9-9d09-49db-a2a3-60c5c6091ccb","klientkategori":1,"tilmeldingsdato":"2025-04-08T05:40:32.0629567+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-08T00:00:00+02:00","afmeldingsaarsag":22},"jobnetFlag":false},{"tilmeldingIdentifier":"bcfdc15c-4820-4b06-b594-02be753a82d6","klientkategori":1,"tilmeldingsdato":"2025-04-08T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-08T00:00:00+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"24e944d3-1c2e-401a-9ce9-009b04e372a7","klientkategori":1,"tilmeldingsdato":"2025-04-08T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-08T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"ab0a25d5-4a5b-4df7-beca-b8154786e6ef","klientkategori":1,"tilmeldingsdato":"2025-04-09T05:30:25.3051152+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-09T00:00:00+02:00","afmeldingsaarsag":22},"jobnetFlag":false},{"tilmeldingIdentifier":"2b1b865c-9e9a-415e-a40a-64f2d90d86f7","klientkategori":1,"tilmeldingsdato":"2025-04-09T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-09T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"d0656bf5-54cf-4baf-b773-2eade130493b","klientkategori":1,"tilmeldingsdato":"2025-04-09T05:45:52.4667729+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-10T00:00:00+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"665ab806-3562-4b3c-a5d4-dc282322bad3","klientkategori":1,"tilmeldingsdato":"2025-04-10T05:35:25.745886+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-10T05:35:47.2998003+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"cbc5a15e-3ee7-4694-bd25-dce389a706a7","klientkategori":1,"tilmeldingsdato":"2025-04-12T05:28:40.4536335+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-12T05:29:13.3170921+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"ee8efb39-c752-4933-b645-77b69ad8ad73","klientkategori":1,"tilmeldingsdato":"2025-04-12T11:50:42.4024279+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-12T11:51:18.7077745+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"e7e62a61-2973-4cff-ac67-8db9ee604a7c","klientkategori":1,"tilmeldingsdato":"2025-04-13T23:15:34.242723+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-13T23:16:04.9062809+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"8302cc82-e434-4f41-82ec-970bc5edc3be","klientkategori":1,"tilmeldingsdato":"2025-04-14T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-14T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"4ac41978-2889-440f-97d2-81cb66b5c52c","klientkategori":1,"tilmeldingsdato":"2025-04-14T05:32:18.2177475+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-14T00:00:00+02:00","afmeldingsaarsag":22},"jobnetFlag":false},{"tilmeldingIdentifier":"40629771-7dac-4801-bf7c-dfade6668c13","klientkategori":1,"tilmeldingsdato":"2025-04-14T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-14T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"44696428-7550-40a3-9eb7-83e2066d5555","klientkategori":1,"tilmeldingsdato":"2025-04-14T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-14T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"f81733e4-5070-4137-b7d8-0e8298ec116c","klientkategori":1,"tilmeldingsdato":"2025-04-14T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-14T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"31faa958-290c-4dfb-9b63-a3d3395d3212","klientkategori":1,"tilmeldingsdato":"2025-04-15T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-15T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"b26865cf-086e-4407-a9fd-e2338b558b76","klientkategori":1,"tilmeldingsdato":"2025-04-15T05:28:12.4079039+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-15T00:00:00+02:00","afmeldingsaarsag":22},"jobnetFlag":false},{"tilmeldingIdentifier":"eb8aa005-d599-412d-818f-ee6be158af50","klientkategori":1,"tilmeldingsdato":"2025-04-15T00:00:00+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-15T00:00:00+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"66882539-8751-4e8e-8865-77b215313cff","klientkategori":1,"tilmeldingsdato":"2025-04-16T18:28:57.0232616+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-16T18:29:40.3195137+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"7d56d60b-11f5-48e8-8bf5-81a67b4b462d","klientkategori":1,"tilmeldingsdato":"2025-04-17T05:22:39.143353+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-17T05:23:02.0240726+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"3db9862c-298f-4e15-8728-19722089503d","klientkategori":1,"tilmeldingsdato":"2025-04-17T11:49:55.3840395+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-17T11:50:49.308814+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"30ce8100-4f42-457b-b7e0-7030e6063265","klientkategori":1,"tilmeldingsdato":"2025-04-17T18:11:36.6284694+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-17T18:11:56.5873019+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"86b5164d-3ecc-4eaa-9a28-a08e17cdf90d","klientkategori":1,"tilmeldingsdato":"2025-04-17T18:16:43.4854895+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-17T18:17:34.5615011+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"15bbc784-f40f-439b-a55c-bba54755561b","klientkategori":1,"tilmeldingsdato":"2025-04-18T11:49:38.7773118+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-18T11:50:09.8037029+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"7d40a277-e643-471d-9fa2-3df894438f4a","klientkategori":1,"tilmeldingsdato":"2025-04-18T18:28:24.2462442+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-18T18:28:54.5318024+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"a695c69f-2c45-45ee-bb69-b66912b3bba3","klientkategori":1,"tilmeldingsdato":"2025-04-19T18:24:52.7740329+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-19T18:25:13.7224133+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"463c8e67-ea97-4636-b194-2e1ede4d9dfe","klientkategori":1,"tilmeldingsdato":"2025-04-19T18:30:06.7686747+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-19T18:30:50.4058103+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"8de22783-5fbd-4356-bffe-b5d6edf84628","klientkategori":1,"tilmeldingsdato":"2025-04-20T05:10:22.3040634+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-20T05:10:43.0514273+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"8f765fdc-c7cd-47fa-936f-6f61400ecea6","klientkategori":1,"tilmeldingsdato":"2025-04-20T23:10:37.9150181+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-20T23:11:00.7922495+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"98ed2e96-8a3e-4018-a3ac-4314f3e3c93b","klientkategori":1,"tilmeldingsdato":"2025-04-22T07:55:58.217628+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-22T07:56:57.8716849+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"c7d89460-3a39-4a67-8731-8196db1fa600","klientkategori":1,"tilmeldingsdato":"2025-04-23T05:23:03.1527159+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-23T05:23:26.5782777+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"2fe02258-d345-4ed0-9543-66764d89dc75","klientkategori":1,"tilmeldingsdato":"2025-04-23T05:28:19.1830458+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-23T05:29:05.0283385+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"2ac9e1ca-c54c-46f5-851f-e5ceaac7f782","klientkategori":1,"tilmeldingsdato":"2025-04-23T18:23:13.470174+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-23T18:23:37.8368046+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"d52490f2-8f52-4a7a-a30a-0be776714e0b","klientkategori":1,"tilmeldingsdato":"2025-04-24T05:22:25.6841511+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-24T05:22:47.6851683+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"bfdd0769-8aef-493e-8b0e-3a8162546286","klientkategori":1,"tilmeldingsdato":"2025-04-24T11:39:43.8068521+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-24T11:40:06.4343794+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"9b4bfaae-2673-438a-bc2a-37e11c2e0642","klientkategori":1,"tilmeldingsdato":"2025-04-25T05:28:11.9140304+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-25T05:29:08.5825836+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"9a37803a-1931-4607-b531-7266924028a7","klientkategori":1,"tilmeldingsdato":"2025-04-25T18:22:23.636195+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-25T18:22:44.0555916+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"9f3c294b-0b70-43d6-b502-fd3c3cdf5da2","klientkategori":1,"tilmeldingsdato":"2025-04-26T18:23:10.1456776+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-26T18:23:30.7104785+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"b9fd45ea-363b-49ea-b83a-845938317f1c","klientkategori":1,"tilmeldingsdato":"2025-04-26T23:10:11.9945492+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-26T23:10:32.9612855+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"894851d2-e6ca-43bf-9847-834c0e04ee29","klientkategori":1,"tilmeldingsdato":"2025-04-26T23:15:58.659287+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-26T23:16:46.4495541+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"f71eadea-f198-46c5-9e13-2e4115b15c0f","klientkategori":1,"tilmeldingsdato":"2025-04-27T05:22:43.2851856+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-27T05:23:07.7546582+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"9e3b111a-8609-4c63-97fb-f0880debb7a6","klientkategori":1,"tilmeldingsdato":"2025-04-27T18:22:59.8579754+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-27T18:23:21.7905544+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"dabba68f-864e-4282-bed5-4cb0f6b04a35","klientkategori":1,"tilmeldingsdato":"2025-04-27T23:15:46.4035932+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-27T23:16:35.5451976+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"bcae6157-2135-41e6-825d-a50e71e63167","klientkategori":1,"tilmeldingsdato":"2025-04-28T05:22:52.8451022+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-04-28T05:23:12.5644963+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"5be47af2-94b8-487e-ae48-29b9d91ca2c9","klientkategori":1,"tilmeldingsdato":"2025-04-28T18:30:06.9999316+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-28T18:31:07.1324924+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"a80118ca-8b68-482b-8f4a-256fee0a67af","klientkategori":1,"tilmeldingsdato":"2025-04-29T12:00:35.0752675+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-30T05:27:56.6166988+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"c3344a4c-89b4-4ba2-9b38-56c2e53f5c86","klientkategori":1,"tilmeldingsdato":"2025-04-30T05:29:21.3811377+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-04-30T10:19:48.9583153+02:00","afmeldingsaarsag":22},"jobnetFlag":false},{"tilmeldingIdentifier":"65f9fc4d-534b-440d-9583-84da1a01fec7","klientkategori":2,"tilmeldingsdato":"2025-04-30T10:19:48.9583153+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-01T13:05:43.7883845+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"68887938-4e14-442e-be34-6d72bc168916","klientkategori":1,"tilmeldingsdato":"2025-05-01T13:06:54.4889209+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-03T18:23:13.4165552+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"52864015-9357-4eef-8e84-561ea2685b45","klientkategori":1,"tilmeldingsdato":"2025-05-03T18:24:10.3543708+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-04T18:27:32.9132554+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"4ecd59f7-2d89-463f-a402-50c21b6baa53","klientkategori":1,"tilmeldingsdato":"2025-05-04T18:28:44.6482991+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-05T05:28:36.8432467+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"3bea8b5e-8143-4a2e-8fb9-550403ed8328","klientkategori":1,"tilmeldingsdato":"2025-05-05T05:29:47.4602356+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-07T11:39:36.7498385+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"37716b07-7d6d-412c-b8c4-cf0e1a77635a","klientkategori":1,"tilmeldingsdato":"2025-05-07T11:40:37.5343091+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-07T18:33:11.2451107+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"9c0affae-4549-4e2c-9040-5c4cb704c0f1","klientkategori":1,"tilmeldingsdato":"2025-05-07T18:34:37.5732398+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-08T05:41:37.4487114+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"647973dd-7f64-46ad-b780-703e43972b39","klientkategori":1,"tilmeldingsdato":"2025-05-08T05:42:07.7919889+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-09T05:27:28.6415044+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"36ca6265-9b54-4c76-8701-0db376cd679d","klientkategori":1,"tilmeldingsdato":"2025-05-09T05:28:38.0879251+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-10T05:24:14.2687028+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"a53f616e-dd97-4627-9e1e-f2ba0dd51269","klientkategori":1,"tilmeldingsdato":"2025-05-10T05:25:19.640653+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-10T12:07:18.9508038+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"77d2177d-e472-4c21-afcc-c2960e609f71","klientkategori":1,"tilmeldingsdato":"2025-05-10T12:08:40.2583792+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-10T18:35:51.2041148+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"a4e71a70-e5d1-4cee-be52-3c81a0a731b8","klientkategori":1,"tilmeldingsdato":"2025-05-10T18:36:59.0639625+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-11T11:44:16.5249314+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"a75d659a-09dd-470b-9205-a8e504427831","klientkategori":1,"tilmeldingsdato":"2025-05-11T11:45:21.869269+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-12T05:29:29.8340641+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"7810431e-58a8-4927-b0ec-f2133863f27c","klientkategori":1,"tilmeldingsdato":"2025-05-12T05:30:35.6502526+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-12T14:03:22.8404596+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"0ee0d89d-477a-47a6-ba7b-0254e5b42030","klientkategori":1,"tilmeldingsdato":"2025-05-12T18:24:25.4278077+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-12T18:24:46.8249592+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"3f75a2a1-f568-46b3-9954-77771eea5a83","klientkategori":1,"tilmeldingsdato":"2025-05-12T23:20:24.3755373+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-12T23:20:57.9197392+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"6eccd64c-955b-491c-b2de-bd4a547b78b5","klientkategori":1,"tilmeldingsdato":"2025-05-13T05:23:06.7717581+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-13T05:23:31.8510069+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"32dfd59f-c2a0-4bb6-a321-a54afa463b2f","klientkategori":1,"tilmeldingsdato":"2025-05-13T05:32:45.4756921+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-13T05:33:18.8773568+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"d5dbd7a0-ffb2-4c2a-a82c-0886fa74a52f","klientkategori":1,"tilmeldingsdato":"2025-05-13T18:25:00.2188468+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-13T18:25:24.866574+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"b5d61353-cc0f-40c8-bc3a-9f673973f845","klientkategori":1,"tilmeldingsdato":"2025-05-13T18:31:23.0195014+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-13T18:31:47.0853119+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"2a4b155b-6762-4daa-9dd3-d4cf7c7141cb","klientkategori":2,"tilmeldingsdato":"2025-05-14T15:05:00.303101+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-14T16:57:08.2158694+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"3bc4c315-6c9e-417e-9597-efa8ca324edf","klientkategori":2,"tilmeldingsdato":"2025-05-14T16:57:08.2158694+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-14T17:07:05.6037667+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"85a18d19-f252-4e27-b7f9-48fa7659dad6","klientkategori":2,"tilmeldingsdato":"2025-05-14T17:07:05.6037667+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-14T18:14:28.621465+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"dcdf7d5d-fa62-47a8-a986-3f516cefd7c1","klientkategori":1,"tilmeldingsdato":"2025-05-14T18:15:32.4564533+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-14T19:22:41.6233103+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"a204371d-067a-40fa-971c-ac031c396d98","klientkategori":1,"tilmeldingsdato":"2025-05-14T19:23:47.6821589+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-14T21:16:31.5913991+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"d61dcaa8-74d2-48f6-b044-d8d3ab61fd89","klientkategori":1,"tilmeldingsdato":"2025-05-14T21:17:50.6724757+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-15T11:02:21.314978+02:00","afmeldingsaarsag":22},"jobnetFlag":false},{"tilmeldingIdentifier":"ac8b96df-fdd4-40e5-86c7-08210c6df9f1","klientkategori":2,"tilmeldingsdato":"2025-05-15T11:02:21.314978+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-15T11:18:19.6279966+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"08813a04-cc02-4b50-bbfa-c2cc698987e3","klientkategori":2,"tilmeldingsdato":"2025-05-15T11:18:19.6279966+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-15T11:43:04.9377758+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"f38b49ca-8fb8-4556-b900-04ccdf6b36b2","klientkategori":2,"tilmeldingsdato":"2025-05-15T11:43:04.9377758+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-15T14:27:12.86849+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"54ca6313-b504-4e87-a677-4ca0b500fc89","klientkategori":2,"tilmeldingsdato":"2025-05-15T14:27:12.86849+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-15T18:14:23.397051+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"e9a71122-7bea-4c64-a428-866548dccd23","klientkategori":1,"tilmeldingsdato":"2025-05-15T18:15:29.9071638+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-16T05:10:27.3010878+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"ba5ed36d-0250-43ad-9aea-56de38c6946e","klientkategori":1,"tilmeldingsdato":"2025-05-16T05:11:32.6686549+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-16T11:50:55.2301052+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"d3b3d7e8-7cfe-4c5e-95c6-310bf7724b87","klientkategori":1,"tilmeldingsdato":"2025-05-16T11:52:09.3177492+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-20T16:30:30.3239747+02:00","afmeldingsaarsag":22},"jobnetFlag":false},{"tilmeldingIdentifier":"cf8b2788-c5d0-4157-ad13-63c6bdf0cf68","klientkategori":2,"tilmeldingsdato":"2025-05-20T16:30:30.3239747+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-20T18:26:30.1949705+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"0c8fd84c-2774-4bba-9917-ccaa195d4b21","klientkategori":1,"tilmeldingsdato":"2025-05-21T05:09:58.9441668+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-21T05:10:29.0571804+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"d64cdbfb-83ce-498e-986a-78ec2836813c","klientkategori":1,"tilmeldingsdato":"2025-05-21T11:44:19.6427958+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-21T11:44:50.8878152+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"9a248e36-0371-4133-9826-582fe8cbed2d","klientkategori":2,"tilmeldingsdato":"2025-05-21T13:28:30.2441177+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-21T15:03:20.9286329+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"cc68029b-30fd-4829-8196-ae46a4287573","klientkategori":1,"tilmeldingsdato":"2025-05-21T15:04:25.0281477+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-21T16:14:42.1632254+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"b6d59371-651b-4e87-84b3-f28345561b72","klientkategori":2,"tilmeldingsdato":"2025-05-21T16:14:42.1632254+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-21T18:09:51.8498282+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"b03bccab-a8d3-4986-8574-b4787cdf36ed","klientkategori":1,"tilmeldingsdato":"2025-05-21T18:10:54.2176107+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-21T23:12:34.2064685+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"a0f429f4-3de2-4b25-b464-b7ae4d717b9e","klientkategori":1,"tilmeldingsdato":"2025-05-21T23:13:32.2361713+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-23T11:40:05.222123+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"dfbbf21b-6163-45fc-b212-8487895d4031","klientkategori":1,"tilmeldingsdato":"2025-05-23T11:41:06.8353217+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-25T18:10:18.6264799+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"7d22ee6c-fdb8-4b0b-8c17-fef85166a916","klientkategori":1,"tilmeldingsdato":"2025-05-25T18:11:17.9914691+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-25T23:10:22.316289+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"bec43261-3dec-45c0-b8cc-e165a67cf777","klientkategori":1,"tilmeldingsdato":"2025-05-25T23:11:17.9810206+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-25T23:15:27.2927209+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"57d91708-ddc8-4ee9-8ecd-d656107babd8","klientkategori":1,"tilmeldingsdato":"2025-05-25T23:16:31.0247562+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-26T05:09:56.0636853+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"ffc1b7b5-8782-4ece-8206-12746f0c0d5e","klientkategori":1,"tilmeldingsdato":"2025-05-26T05:10:54.6085485+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-28T08:57:25.6306861+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"3a31c6a8-9a43-42e6-8e8d-deaf9181e348","klientkategori":1,"tilmeldingsdato":"2025-05-28T08:57:25.6306861+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-29T05:21:53.1311923+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"833dcc36-8724-4bac-b070-b7bd70007d29","klientkategori":1,"tilmeldingsdato":"2025-05-29T05:22:49.3990615+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-29T11:43:41.0792115+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"7228cb08-f101-4351-a6dc-78871db51533","klientkategori":1,"tilmeldingsdato":"2025-05-29T11:44:37.4983835+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-30T05:22:45.3163333+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"cbe166a8-b7ac-4050-927d-c618d6b8e4c2","klientkategori":1,"tilmeldingsdato":"2025-05-30T05:23:39.8264314+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-30T11:43:58.8589707+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"166bbaf0-6c44-4f7c-9d41-6ea0c742f0cc","klientkategori":1,"tilmeldingsdato":"2025-05-30T11:45:07.1113649+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-30T18:27:17.2756504+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"1fb6b6fa-b569-4d8a-885c-1d24513a54c8","klientkategori":1,"tilmeldingsdato":"2025-05-30T18:28:22.1063114+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-30T23:14:52.7177574+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"c6968547-1325-4b94-ada5-7eb374e32a26","klientkategori":1,"tilmeldingsdato":"2025-05-30T23:16:11.302352+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-05-31T05:23:14.722177+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"0297c555-a5c5-4b3e-87d6-488eb8f544a9","klientkategori":1,"tilmeldingsdato":"2025-05-31T05:24:17.8632529+02:00","ledighedsgrad":0,"afmelding":{"afmeldedato":"2025-05-31T05:28:34.9306931+02:00","afmeldingsaarsag":1}},{"tilmeldingIdentifier":"922d3b90-87d1-49d2-8b02-9edce116e99e","klientkategori":1,"tilmeldingsdato":"2025-05-31T05:29:41.0845212+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-01T05:26:44.2956675+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"a48bec51-a15d-40ac-8b73-b030811bbffa","klientkategori":1,"tilmeldingsdato":"2025-06-01T05:27:47.6130839+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-01T23:14:12.5996097+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"0241dc43-18ff-45fe-9bc9-e5dd4fa82832","klientkategori":1,"tilmeldingsdato":"2025-06-01T23:15:15.3273692+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-02T11:57:33.5174038+02:00","afmeldingsaarsag":1},"jobnetFlag":false},{"tilmeldingIdentifier":"23d5b6d4-1271-49c6-913b-153788c553cc","klientkategori":1,"tilmeldingsdato":"2025-06-02T11:58:56.0658381+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-03T09:17:17.4335508+02:00","afmeldingsaarsag":22},"jobnetFlag":false},{"tilmeldingIdentifier":"43a86b56-a4ba-43d9-a1ff-6eb1762ce979","klientkategori":2,"tilmeldingsdato":"2025-06-03T09:17:17.4335508+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-03T09:24:12.2912161+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"40a1e6cf-4aae-4671-86ca-d2f9b4de752d","klientkategori":2,"tilmeldingsdato":"2025-06-03T09:24:12.2912161+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-03T09:37:37.859108+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"bb622782-28cd-43bc-ac50-c328b5f80627","klientkategori":2,"tilmeldingsdato":"2025-06-03T09:37:37.859108+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-03T09:57:14.7691921+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"fe9dc1d3-2b5c-4568-9587-8c3270a35766","klientkategori":2,"tilmeldingsdato":"2025-06-03T09:57:14.7691921+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-03T11:06:19.6738573+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"9201ad39-b08d-470b-91bf-ebf8f4f10070","klientkategori":2,"tilmeldingsdato":"2025-06-03T11:06:19.6738573+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-03T11:13:24.347416+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"8a642e0f-c4c4-4e59-b1b4-177de4061f88","klientkategori":2,"tilmeldingsdato":"2025-06-03T11:13:24.347416+02:00","ledighedsgrad":4,"afmelding":{"afmeldedato":"2025-06-03T11:37:02.2636216+02:00","afmeldingsaarsag":22}},{"tilmeldingIdentifier":"6dc20a62-1b2f-4e2f-a520-20166413f8b3","klientkategori":2,"tilmeldingsdato":"2025-06-03T11:37:02.2636216+02:00","ledighedsgrad":4}]}
+
+Owner: Plan
+
+Owner: Plan
+
+TestLss: Kan ikke køre i pipeline endnu
+UpdateJobcentertilknytningViaLss: Kan ikke køre i pipeline endnu
+Test 'TestLss' was skipped in the test run.
+Test 'UpdateJobcentertilknytningViaLss' was skipped in the test run.
+
+Owner: Jobsoegning
+
+NUnit Adapter 4.6.0.0: Test execution complete
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

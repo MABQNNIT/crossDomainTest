@@ -14,6 +14,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext.Publisher;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.JobnetClassic_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Komposit;
 using Star.CrossDomainTest.Infrastructure.Facades.Komposit_ext;
@@ -27,6 +28,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext;
 using Star.CrossDomainTest.Infrastructure.Helpers.Cpr;
@@ -426,6 +428,19 @@ public class TestExecutor : IAsyncDisposable
     }
 
     /// <summary>
+    /// Gives access to VITAS for making UI tests in a strongly typed manner.
+    /// Requires that the VITAS web app is accessible from the environment.
+    /// </summary>
+    public async Task<VitasTestContext> CreateVitasContext()
+    {
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
+        IPage page = await browserContext.NewPageAsync();
+        string url = "vitas".GetExternalEnvironmentUrl();
+
+        return new VitasTestContext(CreateArguments(page, url));
+    }
+
+    /// <summary>
     /// Gives access to LSS for making UI tests in a strongly typed manner.
     /// Requires that the LSS web app is added to the environment.
     /// </summary>
@@ -441,13 +456,30 @@ public class TestExecutor : IAsyncDisposable
     /// Gives access to Taxonomy Admin for making UI tests in a strongly typed manner.
     /// Requires that the Taxonomy Admin web app is added to the environment.
     /// </summary>
+    // Update the existing CreateTaxonomyAdminContext method in TestExecutor.cs
+    // to ensure it uses the same certificate authentication as LSS
     public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext()
+    {
+        // Use the same certificate setup as LSS (addSfUiCert: true)
+        var browserContext = await GetBrowserContext(addSfUiCert: true);
+        var page = await browserContext.NewPageAsync();
+
+        // URL will be determined by the Network configuration, similar to LSS
+        string url = "taxonomyadmin".GetExternalEnvironmentUrl();
+
+        return new TaxonomyAdminTestContext(CreateArguments(page, url));
+    }
+
+    /// <summary>
+    /// Gives access to Jobnet Classic for making UI tests in a strongly typed manner.
+    /// Requires that the Jobnet Classic web app is added to the environment.
+    /// </summary>
+    public async Task<JobnetClassicTestContext> CreateJobnetClassicContext()
     {
         var browserContext = await GetBrowserContext(addSfUiCert: false);
         var page = await browserContext.NewPageAsync();
-        string url = "https://taxonomyadmin.star.localhost";
 
-        return new TaxonomyAdminTestContext(CreateArguments(page, url));
+        return new JobnetClassicTestContext(CreateArguments(page, "jobnetclassic".GetExternalEnvironmentUrl()));
     }
 
     /// <summary>
@@ -544,7 +576,8 @@ public class TestExecutor : IAsyncDisposable
             contextOptions.ClientCertificates =
             [
                 CrossDomainConfigurationExtensions.GetStarUiCertificate("lss"),
-                CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal")
+                CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal"),          
+                CrossDomainConfigurationExtensions.GetStarUiCertificate("taxonomyadmin")
             ];
         }
         _context ??= await _browser.NewContextAsync(contextOptions);

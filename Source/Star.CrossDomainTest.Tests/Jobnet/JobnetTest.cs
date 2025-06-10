@@ -15,7 +15,10 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 
 public class JobnetTest : TestBase
 {
-
+    /// <summary>
+    /// TEK-4322
+    /// </summary>
+    /// <returns></returns>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
@@ -45,7 +48,6 @@ public class JobnetTest : TestBase
             try
             {
                 await page.GotoAsync("https://jobt12.jobnettest.dk");
-                Console.WriteLine("Navigated to Jobnet Classic site");
 
                 await Task.Delay(5000);
                 await page.GetByRole(AriaRole.Link, new() { Name = "Har du ikke MitID? Gå til log" }).ClickAsync();
@@ -61,12 +63,12 @@ public class JobnetTest : TestBase
                 await Task.Delay(2000);
                 await page.GetByRole(AriaRole.Button, new() { Name = "Log ind" }).ClickAsync(new LocatorClickOptions
                 {
-                    Timeout = 30000 // 30 seconds instead of default
+                    Timeout = 30000
                 });
 
                 await page.WaitForLoadStateAsync(LoadState.NetworkIdle, new PageWaitForLoadStateOptions
                 {
-                    Timeout = 60000 // 60 seconds
+                    Timeout = 60000
                 });
 
                 await Task.Delay(2000);
@@ -84,8 +86,6 @@ public class JobnetTest : TestBase
                 bool isLoggedIn = await page.GetByRole(AriaRole.Link, new() { Name = "Log ud" }).IsVisibleAsync();
 
                 Assert.That(isLoggedIn, Is.True, "Failed to log in to Jobnet Classic");
-
-                Console.WriteLine("Successfully logged in to Jobnet Classic");
             }
             catch (Exception ex)
             {

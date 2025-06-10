@@ -13,6 +13,10 @@ namespace Star.CrossDomainTest.Tests.LSS;
 [Category("UiTest")]
 public class LssTest : TestBase
 {
+    /// <summary>
+    /// TEK-4323
+    /// </summary>
+    /// <returns></returns>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
@@ -73,6 +77,10 @@ public class LssTest : TestBase
         }
     }
 
+    /// <summary>
+    /// TEK-4223
+    /// </summary>
+    /// <returns></returns>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]

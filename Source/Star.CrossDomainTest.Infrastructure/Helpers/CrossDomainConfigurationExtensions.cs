@@ -33,12 +33,16 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
 
         public static ClientCertificate GetStarUiCertificate(string originApplicationName)
         {
+            string certFolder = Path.GetFullPath(
+                Path.Combine(AppContext.BaseDirectory,
+                    @"..\..\..\..\Star.CrossDomainTest.Infrastructure\Resources\"));
+
             string starUiCertPath = Config.GetSection("StarUiCert").GetValue<string>("CertificateFileName") ?? throw new ApplicationException("CertificateFileName");
             string starUiCertPassword = Config.GetSection("StarUiCert").GetValue<string>("CertificatePassword") ?? throw new ApplicationException("CertificatePassword");
             string origin = Config.GetSection("Network").GetSection(originApplicationName).GetValue<string>("ExternalUrl") ?? throw new ApplicationException("ExternalUrl for " + originApplicationName );
             return new ClientCertificate
             {
-                PfxPath = starUiCertPath,
+                PfxPath = Path.Combine(certFolder, starUiCertPath),
                 Passphrase = starUiCertPassword,
                 Origin = origin
             };

@@ -2,8 +2,8 @@
 
 internal static class LogReader
 {
-    private const string LogDirectory = @"C:\Users\ThomasSøbyIngwersen\.starlight-kit\starlogs";
-    //private const string LogDirectory = "starlogs";
+    //private const string LogDirectory = @"C:\Users\ThomasSøbyIngwersen\.starlight-kit\starlogs";
+    private const string LogDirectory = "starlogs";
 
     public static async IAsyncEnumerable<LogOutput> GetLogs(IActiveEnvironments activeEnvironments)
     {

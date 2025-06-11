@@ -17,6 +17,9 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
                                _updateSaveOccupationJsjs, _updateCancelOccupationJsjs, _updateTermsOfEmploymentPensionersAndSeniors, _selectSiblingLabelPartTime,
                                _selectSiblingLabelEmploymentAgreement, _selectSiblingLabelFormOfEmploymentTimeLimited, _selectSiblingLabeTermsOfEmploymentPensionersAndSeniors;
 
+    private readonly Task      _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponse200BFF;
+
+
     public DitJobmatchPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         //Jeg søger job som
@@ -63,6 +66,12 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         _selectSiblingLabeTermsOfEmploymentPensionersAndSeniors = _updateTermsOfEmploymentPensionersAndSeniors.Locator("xpath=following-sibling::label");
         _updateSaveTermsOfEmployment = Arguments.Page.GetByTestId("btn-gem-ansaettelsesbetingelser-redigermodal");
         _updateCancelTermsOfEmployment = Arguments.Page.GetByTestId("btn-fortryd-ansaettelsesbetingelser-redigermodal");
+
+        //waits
+        _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
+        _waitCallResponse200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/FindJob/Search?") && response.Status == 200);
+
     }
 
     public Task TilfoejRedigerSletJegSoegerJobSom(string stillingsbetegnelse = "bager", string datoLaengdeAr = "2", string dato = "2023")
@@ -75,13 +84,28 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         });
     }
 
+    public Task SletAlleJsjs()
+    {
+        return Execute(async arguments =>
+        {
+            var allJsjsElements = await _deleteOccupationJsjs.AllAsync();
+            for (var i = 0; i < allJsjsElements.Count; i++)
+            {
+                await allJsjsElements[i].ClickAsync();
+                await _confirmDeleteOkJsjs.ClickAsync();
+            }
+
+        });
+    }
+
     private Task TilfoejJsjs(string stillingsbetegnelse, string datoLaengdeAr, string dato)
     {
         return Execute(async (arguments) =>
         {
             await _createOccupationJsjs.ClickAsync();
             await _createOccupationField.FillAsync(stillingsbetegnelse);
-            Thread.Sleep(1000);
+            await _waitCallResponse200BFF;
+            await _waitNetworkIdle;
             await _createOccupationField.PressAsync("Enter");
             await _createEducationWithinSubjectYes.ClickAsync();
             await _createExperienceWithinSubjectYes.ClickAsync();
@@ -113,6 +137,8 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
             await _confirmDeleteOkJsjs.ClickAsync();
         });
     }
+
+    
 
     ///Dette er den rigtige funktion når funktionaliteten er rettet til på JSJS
     //private Task SletJsjs()

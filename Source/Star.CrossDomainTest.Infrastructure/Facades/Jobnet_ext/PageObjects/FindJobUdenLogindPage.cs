@@ -1,27 +1,366 @@
-﻿using Microsoft.Playwright;
+﻿using FluentAssertions;
+using Microsoft.Playwright;
+using NUnit.Framework;
+using static Microsoft.Playwright.Assertions;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
 public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLogindPage>
 {
-    private readonly ILocator _searchfieldOccupationOrFirm, _searchfieldCityOrArea, _searchButton, _sortBy;
+    private readonly ILocator _searchfieldTypeAhead, _searchfieldCityOrArea, _searchButton, _sortBy, _moreFilterOptions, _employmentType,
+                                _employmentTerms, _workHours, _workHoursSlider, _workHoursSliderRhs, _workHoursSliderLhs, _occupationArea,
+                                _occupationGroup, _occupationName, _geographicType, _markedText;
+    private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponse200BFF;
+
 
     public FindJobUdenLogindPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _searchfieldOccupationOrFirm = Arguments.Page.GetByTestId("input-searchfield-stilling-eller-virksomhed");
-        _searchfieldCityOrArea = Arguments.Page.GetByTestId("input-searchfield-by-eller-omraade");
+        _searchfieldTypeAhead = Arguments.Page.Locator("[data-testid='testId-AsyncAutocomplete'] input[role='combobox']");
         _searchButton = Arguments.Page.GetByTestId("btn-searchbutton-findjob");
-        _sortBy = Arguments.Page.GetByTestId("input-sorter-annoncevisning");
+        _sortBy = Arguments.Page.Locator("#findjobsortdropdown");
+        _moreFilterOptions = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Vis flere søgemuligheder" });
+        _employmentType = Arguments.Page.Locator("#employment-type-dropdown");
+        _employmentTerms = Arguments.Page.Locator("#employment-terms-dropdown");
+        _workHours = Arguments.Page.Locator("#arbejdstid-dropdown-find-job");
+        _workHoursSlider = Arguments.Page.Locator("#workHoursSlider");
+        _workHoursSliderRhs = Arguments.Page.Locator("#workHoursSliderrhs");
+        _workHoursSliderLhs = Arguments.Page.Locator("#workHoursSliderlhs");
+        _occupationArea = Arguments.Page.Locator("#Occupation-area-dropdown");
+        _occupationGroup = Arguments.Page.Locator("#Occupation-group-dropdown");
+        _occupationName = Arguments.Page.Locator(".select__control").Last;
+        _geographicType = Arguments.Page.Locator("#geographic-type-dropdown");
+        _markedText = Arguments.Page.Locator("mark");
+        _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
+        _waitCallResponse200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/FindJob/Search?") && response.Status == 200);
+
     }
 
     public Task SoegningFindJobUdenLogInd(string stilling = "Elektriker", string by = "Odense")
     {
         return Execute(async arguments =>
         {
-            await _searchfieldOccupationOrFirm.FillAsync(stilling);
-            await _searchfieldCityOrArea.FillAsync(by);
-            await _searchButton.ClickAsync();   
-        });   
+            await _searchfieldTypeAhead.FillAsync(stilling + " " + by);
+            await _searchButton.ClickAsync();
+        });
+    }
+
+    public Task FilterAnsaettelsesVarighedFindJobUdenLogInd()
+    {
+        return Execute(async arguments =>
+        {
+            await _moreFilterOptions.ClickAsync();
+            await Expect(_employmentType).ToBeVisibleAsync();
+            await _employmentType.SelectOptionAsync("Fastansættelse");
+            await Expect(_employmentType).ToHaveValueAsync("Fastansættelse");
+            await _employmentType.SelectOptionAsync("Tidsbegrænset ansættelse");
+            await Expect(_employmentType).ToBeVisibleAsync();
+            await Expect(_employmentType).ToHaveValueAsync("Tidsbegrænset ansættelse");
+
+        });
+    }
+
+    public Task FilterAnsaettelsesVilkårFindJobUdenLogInd()
+    {
+        return Execute(async arguments =>
+        {
+            await _moreFilterOptions.ClickAsync();
+            await Expect(_employmentTerms).ToBeVisibleAsync();
+            await _waitNetworkIdle;
+            await _waitDOMContentLoaded;
+
+            var optionTexts = await _employmentTerms
+     .Locator("option:not([disabled])")
+     .EvaluateAllAsync<string[]>("options => options.map(o => o.textContent).filter(t => t)");
+
+            // Loop through and test each option by value, but parse number from text
+            foreach (var optionText in optionTexts)
+            {
+                // Find the corresponding option value by matching text or get all options as a locator if needed
+                var optionValue = await _employmentTerms
+      .Locator("option")
+      .Filter(new() { HasTextString = optionText })
+      .EvaluateAsync<string>("o => o.value");
+
+                await Expect(_employmentTerms).ToBeVisibleAsync();
+                await _employmentTerms.SelectOptionAsync(optionValue);
+                await Expect(_employmentTerms).ToHaveValueAsync(optionValue);
+
+                if (int.TryParse(Regex.Match(optionText, @"\((\d+)\)").Groups[1].Value, out int numberOfJobAds))
+                {
+                    Console.WriteLine($"Number of job ads: {numberOfJobAds}");
+                }
+                else
+                {
+                    Console.WriteLine("Failed to extract a valid number.");
+                }
+                await Arguments.Page.WaitForSelectorAsync("[class^='card-content']", new() { State = WaitForSelectorState.Attached });
+
+                var match = Regex.Match(await Arguments.Page.Locator("p.FindJob_stillinger-text__WaehM").InnerTextAsync(), @"\d{1,3}(?:\.\d{3})*");
+                int jobAdsNumber = 0;
+
+                if (match.Success)
+                {
+                    var rawNumber = match.Value;                   // e.g. "5.216"
+                    var cleanNumber = rawNumber.Replace(".", "");  // "5216"
+                    jobAdsNumber = int.Parse(cleanNumber);         // parsed to int 5216
+                }
+
+                if (jobAdsNumber == 0)
+                {
+                    Console.WriteLine("¤Ingen ¤stillinger");
+                }
+                else
+                {
+                    Console.WriteLine(jobAdsNumber);
+                }
+
+                if (jobAdsNumber == 1 && numberOfJobAds != 0)
+                {
+                    throw new Exception("No job ads found when choosen occupation show displays availble jobs");
+                }
+                else
+                {
+                    jobAdsNumber.Should().Be(numberOfJobAds);
+                }
+            }
+        });
+    }
+
+    public Task FilterFagområdeFindJobUdenLogInd()
+    {
+        return Execute(async arguments =>
+        {
+            await _moreFilterOptions.ClickAsync();
+            await Expect(_occupationArea).ToBeVisibleAsync();
+            await _occupationArea.SelectOptionAsync("Sundhed, omsorg og personlig pleje");
+            await Expect(_occupationArea).ToHaveValueAsync("Sundhed, omsorg og personlig pleje");
+            await _occupationGroup.SelectOptionAsync("sygepleje og jordemoderarbejde");
+            await Expect(_occupationGroup).ToHaveValueAsync("sygepleje og jordemoderarbejde");
+            await _waitCallResponse200BFF;
+            await _waitDOMContentLoaded;
+            await _occupationName.ClickAsync();
+            await Arguments.Page.GetByText(new Regex($@"Specialsygeplejerske \(\d+\)")).ClickAsync();
+            await _waitCallResponse200BFF;
+            string[] choosenOccupationElement = (string[])await Arguments.Page.GetByText(new Regex($@"Specialsygeplejerske \(\d+\)")).AllInnerTextsAsync();
+            if (int.TryParse(Regex.Match(choosenOccupationElement[1], @"\((\d+)\)").Groups[1].Value, out int numberOfJobAds))
+            {
+                Console.WriteLine($"Extracted number: {numberOfJobAds}");
+            }
+            else
+            {
+                Console.WriteLine("Failed to extract a valid number.");
+            }
+            await Arguments.Page.WaitForSelectorAsync("[class^='card-content']", new() { State = WaitForSelectorState.Attached });
+            ILocator jobAds = Arguments.Page.Locator("[class^='card-content']");
+            if (jobAds.Locator("[class*='FindJob_no-result-search-text-content']").CountAsync().Result == 1 && numberOfJobAds != 0)
+            {
+                throw new Exception("No job ads found when choosen occupation show displays availble jobs");
+            }
+            else
+            {
+                await Expect(jobAds).ToHaveCountAsync(numberOfJobAds);
+            }
+
+        });
+    }
+    public Task FilterGeografiskInddelingFindJobUdenLogInd()
+    {
+        return Execute(async arguments =>
+        {
+            await _moreFilterOptions.ClickAsync();
+            await Expect(_geographicType).ToBeVisibleAsync();
+            await Expect(_geographicType).ToHaveValueAsync("Region");
+
+            var options = await _geographicType.EvaluateAllAsync<string[]>("elements => elements.map(e => e.value)");
+            foreach (var option in options)
+            {
+                await Expect(_geographicType).ToBeVisibleAsync();
+                await _geographicType.SelectOptionAsync(option);
+                await Expect(_geographicType).ToHaveValueAsync(option);
+            }
+
+            string choosenCountry = "Grønland";
+            await _geographicType.SelectOptionAsync("Country");
+            await Arguments.Page.Locator(".select__control").First.ClickAsync();
+            await Arguments.Page.GetByText(new Regex($@"{choosenCountry} \(\d+\)")).ClickAsync();
+
+            await _waitCallResponse200BFF;
+            //var jobAdListCountryAddresses = await Arguments.Page.Locator("div.card-content > * address").EvaluateAllAsync<string[]>("elements => elements.map(e => e.textContent.trim())");
+            var jobAdListCountryAddresses = await Arguments.Page.Locator("div.card-content > * address").AllAsync();
+            //verificerer at alle jobannoncer har adresse i det valgte land 
+
+            foreach (var address in jobAdListCountryAddresses)
+            {
+                // Get the trimmed text content of the address using EvaluateAsync
+                await Expect(address).ToHaveTextAsync(choosenCountry);
+            }
+
+            await _geographicType.SelectOptionAsync("PostalDistrict");
+            await Arguments.Page.Locator("#distance-input").FillAsync("5");
+            var searchFieldElement = Arguments.Page
+                .GetByTestId("testId-AsyncAutocomplete")
+                .Filter(new() { Has = Arguments.Page.Locator("[id='postal-district-typeahead']") });
+
+            string postdistrikt = "5700";
+            await searchFieldElement.GetByRole(AriaRole.Combobox).FillAsync(postdistrikt);
+            await Task.WhenAll(
+                Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/FindJob/Search?") && response.Status == 200),
+                Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle));
+            await searchFieldElement.GetByRole(AriaRole.Combobox).PressAsync("Enter");
+            await Arguments.Page.WaitForSelectorAsync("div.card-content address", new() { State = WaitForSelectorState.Attached });
+            var jobAdListAddresses = await Arguments.Page.Locator("div.card-content > * address").AllAsync();
+
+            foreach (var address in jobAdListAddresses)
+            {
+                await Expect(address).ToHaveTextAsync(new Regex(postdistrikt));
+            }
+
+        });
+    }
+
+    public Task FilterArbejdstidTimeangivelseFindJobUdenLogInd()
+    {
+        return Execute(async arguments =>
+        {
+            await _moreFilterOptions.ClickAsync();
+            await Expect(_employmentType).ToBeVisibleAsync();
+            await _employmentType.SelectOptionAsync("Fastansættelse");
+            await Expect(_employmentType).ToHaveValueAsync("Fastansættelse");
+            await _workHours.SelectOptionAsync("Fuldtid");
+            await Expect(_workHours).ToHaveValueAsync("Fuldtid");
+            await _workHours.SelectOptionAsync("Deltid");
+            await Expect(_workHours).ToHaveValueAsync("Deltid");
+            await _workHours.SelectOptionAsync("DeltidWithWorkHours");
+            await Expect(_workHours).ToHaveValueAsync("DeltidWithWorkHours");
+            await Expect(_workHoursSlider).ToBeVisibleAsync();
+
+            await _workHoursSlider.ClickAsync();
+            var ariaValueNowRhs = await _workHoursSliderRhs.GetAttributeAsync("aria-valuenow");
+            int valueRhsNow = int.Parse(ariaValueNowRhs);
+
+            for (; valueRhsNow >= 10; valueRhsNow--)
+            {
+                await _workHoursSliderRhs.PressAsync("ArrowLeft");
+            }
+
+            var ariaValueNowLhs = await _workHoursSliderRhs.GetAttributeAsync("aria-valuenow");
+            int valueLhsNow = int.Parse(ariaValueNowLhs);
+            for (; valueLhsNow >= 5; valueLhsNow--)
+            {
+                await _workHoursSliderLhs.PressAsync("ArrowRight");
+            }
+            await _waitCallResponse200BFF;
+            await _waitDOMContentLoaded;
+            // Locate the <option> element under the select
+            var optionLocator = Arguments.Page.Locator("select#arbejdstid-dropdown-find-job option").Filter(new LocatorFilterOptions
+            {
+                HasTextString = "Deltid - job med timeangivelse"
+            });
+
+            var optionText = await optionLocator.First.TextContentAsync();
+            string adNumber = null;
+            if (!string.IsNullOrEmpty(optionText))
+            {
+                var match = Regex.Match(optionText, @"\((\d+)\)");
+                if (match.Success)
+                {
+                    adNumber = match.Groups[1].Value;
+                    Console.WriteLine($"Extracted number: {adNumber}");
+                }
+                else
+                {
+                    Console.WriteLine("Number not found in option text.");
+                }
+            }
+
+            if (adNumber != null && adNumber != "0")
+            {
+                var adNumberElement = Arguments.Page.Locator("[class^='FindJob_stillinger-text']");
+                await Expect(adNumberElement).ToContainTextAsync(adNumber);
+            }
+            else
+            {
+                var noResultElement = Arguments.Page.Locator("[class^='FindJob_no-result-search-text-content']");
+                await Expect(noResultElement).ToContainTextAsync("Der er ingen søgeresultater, der passer til dine søgekriterier.");
+            }
+
+
+        });
+
+
+    }
+
+    public Task SorteringFindJobUdenLogInd(string stilling = "Elektriker", string by = "København")
+    {
+        return Execute(async arguments =>
+        {
+            await _searchfieldTypeAhead.FillAsync(stilling + " " + by);
+            await _searchButton.ClickAsync();
+            await _waitNetworkIdle;
+            await Expect(_sortBy).ToHaveValueAsync("BestMatch");
+            await _sortBy.SelectOptionAsync("PublicationDate");
+            await Expect(_sortBy).ToHaveValueAsync("PublicationDate");
+            await _sortBy.SelectOptionAsync("ApplicationDate");
+            await Expect(_sortBy).ToHaveValueAsync("ApplicationDate");
+            await _sortBy.SelectOptionAsync("BestMatch");
+            await Expect(_sortBy).ToHaveValueAsync("BestMatch");
+        });
+    }
+
+    public Task SøgningMarkeretMedFedFindJobUdenLogInd(string stilling = "Bager", string by = "")
+    {
+        return Execute(async arguments =>
+        {
+            string searchWordStringWithQuotsationMarks = "\"i Bageriet\"";
+            string searchWordString = "i Bageriet";
+
+            await _searchfieldTypeAhead.FillAsync(stilling + " " + by);
+            await _searchButton.ClickAsync();
+            await _waitNetworkIdle;
+
+            var markedTexts = _markedText; // Locator
+            var countOfMarkedText = await markedTexts.CountAsync();
+
+            for (int i = 0; i < countOfMarkedText; i++)
+            {
+                // Verify that the <mark> elements contain the expected text
+                await Expect(markedTexts.Nth(i)).ToHaveTextAsync(stilling, new() { IgnoreCase = true });
+
+            }
+
+            await _searchfieldTypeAhead.FillAsync(searchWordStringWithQuotsationMarks);
+            await _searchButton.ClickAsync();
+            await _waitNetworkIdle;
+
+            markedTexts = _markedText;
+            var countSearchWordString = await markedTexts.CountAsync();
+            for (int i = 0; i < countSearchWordString; i++)
+            {
+
+                // Verify that the <mark> elements contain the expected text
+                await Expect(markedTexts.Nth(i)).ToHaveTextAsync(searchWordString, new() { IgnoreCase = true });
+            }
+
+            var ellipseslocator = Arguments.Page.Locator("[class^='jobadcard_description-paragraph']");
+
+            // Get the count of elements that match the locator
+            var ellipsesCount = await ellipseslocator.CountAsync();
+
+            // Iterate through each element and verify the text content
+            for (int i = 0; i < ellipsesCount; i++)
+            {
+
+                var textContent = await ellipseslocator.Nth(i).TextContentAsync();
+                Console.WriteLine($"Text inside element {i + 1}: {textContent}");
+
+                textContent.Should().StartWith("...", $"because the text in element {i + 1} should start with ellipses");
+                textContent.Should().EndWith("...", $"because the text in element {i + 1} should end with ellipses");
+
+                // Verify that the text starts and ends with ellipses
+                await Expect(ellipseslocator.Nth(i)).ToHaveTextAsync(new Regex(@"^\.\.\..*\.\.\.$"));
+            }
+        });
     }
 }
 //denne side er Find job af jobnet uden man er logget ind

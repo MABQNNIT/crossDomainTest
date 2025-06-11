@@ -1,6 +1,6 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk.Web">
   <PropertyGroup>
-    <TargetFramework>net8.0</TargetFramework>
+    <TargetFramework>net9.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
@@ -14,8 +14,6 @@
     <ProjectReference Include="..\Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
-    <PackageReference Include="NUnit3TestAdapter" Version="4.6.0" />
     <PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="2025.2.52" />
     <PackageReference Include="Star.Foundation.Framework" Version="2025.2.48" />
     <PackageReference Include="Star.Foundation.Security" Version="2025.2.48" />
@@ -32,7 +30,6 @@
     <PackageReference Include="System.ServiceModel.Security" Version="6.0.0" />
     <PackageReference Include="Star.JobSearch.ClientApi" Version="2025.2.13" />
     <PackageReference Include="System.Text.RegularExpressions" Version="4.3.1" />
-    <PackageReference Include="TestContainers" Version="4.1.0" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Mappings\Dfdg\Simple1\mappings.json">

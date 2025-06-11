@@ -113,6 +113,11 @@ public class TestExecutor : IAsyncDisposable
         return await CreateFromExistingEnvironmentInternal(environment, builder);
     }
 
+    public static async Task<TestExecutor> CreateForMiljoesikring(TestPersonBuilder builder)
+    {
+        return await Create(builder, ContainerEnvironmentBuilderFactory.Create());
+    }
+
     public static Task<TestExecutor> CreateFromExistingEnvironment(TestPersonBuilder builder, IContainerEnvironment? environment)
     {
         if (environment is null)
@@ -508,6 +513,15 @@ public class TestExecutor : IAsyncDisposable
         return new JobnetTestContext(CreateArguments(page, url));
     }
 
+    public async Task<JobnetTestContext> CreateExternalJobnetContext()
+    {
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true);
+        IPage page = await browserContext.NewPageAsync();
+        string url = "https://jobnetui.star.localhost/";
+
+        return new JobnetTestContext(CreateArguments(page, "jobnet".GetExternalEnvironmentUrl()));
+    }
+
     /// <summary>
     /// Gives access to the event broker for sending explicit events.
     /// Primary use case is to simulate events that comes from DFDG Classic.
@@ -572,7 +586,9 @@ public class TestExecutor : IAsyncDisposable
     {
         //consider to handle more browser types: _playwright.Chromium (IBrowserType)
         TestContext testContext = TestContext.CurrentContext;
-        string outputFolder = $"/app/playwright/videos/{testContext.Test.ClassName}/{testContext.Test.Name}/";
+
+        string prefix = ServiceProvider.GetRequiredService<IConfiguration>().GetValue<string>("TestResultsPath") ?? "/app/playwright/";
+        string outputFolder = prefix + $"videos/{testContext.Test.ClassName}/{testContext.Test.Name}/";
 
         _playwright ??= await Playwright.CreateAsync();
         _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()
@@ -581,6 +597,7 @@ public class TestExecutor : IAsyncDisposable
         });
         var contextOptions = new BrowserNewContextOptions()
         {
+            IgnoreHTTPSErrors = true,
             RecordVideoDir = outputFolder,
             HttpCredentials = null, // Ingen basic auth
         };

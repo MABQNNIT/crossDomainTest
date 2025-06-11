@@ -1,122 +1,66 @@
-pool: Cross-Domain-Test
+pool:
+  vmImage: ubuntu-22.04
 
-variables:
-  - group: lib-service-connections
 trigger:
+  batch: true
   branches:
     include:
-      - "2025-1/tek-3553-poc1"
+      - "2025-2/master"
 
-# resources:
-#   repositories:
-#     - repository: ydelsesudstilling
-#       type: git
-#       ref: 2025-1/master
-#       name: ydelsesudstilling
-#       trigger:
-#         branches:
-#           include:
-#             - 2025-1/tek-3553-poc1
-#         # tags:
-#         #   include:
-#         #     - 2025.1.*
+variables:
+  - group: SIG
+  - group: lib-service-connections
+  - name: ProjectVersion
+    value: ""
+  - name: ContainerRegistry
+    value: starplatform ACR
+  - name: SnykOrganization
+    value: starplatform
+  - name: SonarOrganization
+    value: starplatform
+  - name: BranchType
+    value: |
+      SourceBranch=$(echo "$(Build.SourceBranch)" | sed 's/refs\/heads\///g');
+      FormattedBranchName=${SourceBranch#*/};
+      if [[ $FormattedBranchName == "master" ]]; then
+        echo "production";
+      else
+        echo "development";
+      fi
+
+resources:
+  repositories:
+    - repository: Templates
+      type: git
+      name: pipelineTemplates
+      ref: refs/heads/new-versioning
+
+parameters:
+  - name: Charts
+    type: object
+    default:
+      - pipelineChartName: CrossDomainTest
+        chartName: cross-domain-test
+        chartPath: charts/cross-domain-test
+        images:
+          - cross-domain-test
+  - name: Services
+    type: object
+    default:
+      - pipelineServiceName: CrossDomainTest
+        imageName: cross-domain-test
+        dockerfilePath: Source/Star.CrossDomainTest.Tests/Dockerfile
+        dockerContextPath: ./Source
+        projectFilePath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
+        appType: dotnet
 
 stages:
-  - stage: CheckEnvironment
-    jobs:
-      - job: PrintGlobalInformation
-        steps:
-          - bash: |
-              printenv | sort | grep -e "BUILD_" -e "RESOURCES_"
-            name: PrintEnvironmentVariables
-            displayName: Print Environment Variables
+  - template: Stages/General/AnalyzeTestPublish.yml@Templates
+    parameters:
+      Services: ${{ parameters.Services }}
+      Charts: ${{ parameters.Charts }}
 
-          - bash: |
-              skaffold version
-            name: PrintSkaffoldVersion
-            displayName: Print Skaffold Version
-
-          - bash: |
-              helm version
-              helm list --all-namespaces
-            name: PrintHelmVersion
-            displayName: Print Helm Version
-
-          - bash: |
-              kubectl get nodes
-              kubectl get namespaces
-              kubectl get all --all-namespaces
-              kubectl get secrets --all-namespaces
-
-            name: PrintKubectlAll
-            displayName: Print Kubectl All
-
-  - stage: InitializeEnvironment
-    jobs:
-      - job: InitializeNamespace
-        steps:
-          - bash: |
-              # Create random prefix for the namespace
-              RANDOM_PREFIX=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 8 | head -n 1 | tr '[:upper:]' '[:lower:]')
-
-              # Set namespace name
-              Namespace="cdx-${RANDOM_PREFIX}"
-
-              # Create namespace
-              kubectl create namespace $Namespace
-
-              # Set namespace as output variable
-              echo "##vso[task.setvariable variable=Namespace;isOutput=true]$Namespace"
-            name: CreateTestNamespace
-            displayName: Create Test Namespace
-
-          - bash: |
-              kubectl get secret regcred -n argocd -o yaml | \
-                sed "s/namespace: argocd/namespace: $(CreateTestNamespace.Namespace)/" | \
-                kubectl apply -n $(CreateTestNamespace.Namespace) -f -
-            name: CopyDockerRegistrySecretToNamespace
-            displayName: Copy Docker Registry Secret To Namespace
-
-  # - stage: Deploy
-  #   dependsOn:
-  #     - InitializeEnvironment
-  #   jobs:
-  #     - job: Deploy
-  #       steps:
-  #         - checkout: self
-  #           persistCredentials: true
-  #           clean: true
-  #           fetchDepth: 0
-
-  # Clean up environment after test run
-  - stage: CleanUpEnvironment
-    dependsOn:
-      - InitializeEnvironment
-    condition: always()
-    variables:
-      Namespace: $[ stageDependencies.InitializeEnvironment.InitializeNamespace.outputs['CreateTestNamespace.Namespace'] ]
-    jobs:
-      - job: CleanUpEnvironment
-        steps:
-          - bash: |
-              kubectl get all -n $(Namespace)
-              kubectl get secrets -n $(Namespace)
-
-              kubectl delete namespace $(Namespace)
-
-  # - stage: Deploy
-  #   jobs:
-  #     - job: Deploy
-  #       steps:
-  #         - checkout: self
-  #           persistCredentials: true
-  #           clean: true
-  #           fetchDepth: 0
-  #         - bash: |
-  #             pwd
-  #             ls -la
-
-  #         - task: PublishTestResults@2
-  #           inputs:
-  #             testRunner: VSTest
-  #             testResultsFiles: $(Build.StagingDirectory)/TestResults/**/*.trx
+  - template: ./azure-pipelines-run.yaml
+    parameters:
+      IsScheduled: false
+      Environments: [t6]

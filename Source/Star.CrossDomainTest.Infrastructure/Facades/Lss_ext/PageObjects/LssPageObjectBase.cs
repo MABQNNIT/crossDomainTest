@@ -7,7 +7,7 @@ public class LssPageObjectBase<T> : PageObjectBase<T> where T : PageObjectBase<T
     protected override string ExpectedTitleFragment => "Arbejdsmarkedsstyrelsens Landssupport";
     private readonly IPage _page;
 
-    public LssPageObjectBase(UiTestArguments args) : base(args)
+    protected LssPageObjectBase(UiTestArguments args) : base(args)
     {
         _page = args.Page;
     }

@@ -1,7 +1,0 @@
-apiVersion: skaffold/v4beta11
-kind: Config
-metadata:
-  name: cross-domain-test-shared
-requires:
-  - configs: ["cross-domain-test"]
-    path: skaffold/skaffold.cross-domain-test.yaml

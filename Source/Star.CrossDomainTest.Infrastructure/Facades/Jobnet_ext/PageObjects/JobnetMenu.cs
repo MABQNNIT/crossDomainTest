@@ -45,12 +45,12 @@ public class JobnetMenu : JobnetPageObjectBase<JobnetMenu>
         });
     }
 
-    public Task<DitJobnetPage> OpenGemteJob()
+    public Task<GemteJobsPage> OpenGemteJob()
     {
         return Execute(async arguments =>
         {
             await _savedJobTopmenu.ClickAsync();
-            return new DitJobnetPage(Arguments);
+            return new GemteJobsPage(Arguments);
         });
     }
 

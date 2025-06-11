@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj" />
+    <ProjectReference Include="..\Star.CrossDomainTest.TestDataBuilder\Star.CrossDomainTest.TestDataBuilder.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -5,18 +5,18 @@ using MudBlazor;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-using Star.CrossDomainTest.WebApp2.BusinessLogic;
-using Star.CrossDomainTest.WebApp2.BusinessLogic.PersonaLogic;
-using Star.CrossDomainTest.WebApp2.DomainModel;
-using System.Text;
-using System.Text.Json;
+using Star.CrossDomainTest.TestDataBuilder;
+using Star.CrossDomainTest.TestDataBuilder.BuilderInvocation;
+using Star.CrossDomainTest.TestDataBuilder.BuilderMethodExtraction;
+using Star.CrossDomainTest.TestDataBuilder.DomainModel;
+using Star.CrossDomainTest.TestDataBuilder.PersonaProviderLogic;
 
 namespace Star.CrossDomainTest.WebApp2.Components.Pages;
 
 public partial class Home : ComponentBase
 {
-    private List<BuilderMethodDefinition> _methodDefinitions = [];
-    private List<BuilderMethodInput> _builderMethodInputs = [];
+    private List<BuilderMethodDefinition> _builderMethodDefinitions = [];
+    private List<BuilderMethodInvocation> _builderMethodInvocations = [];
     private List<Persona> _personas = [];
     private List<Persona> _historyItems = [];
     public List<TreeItemData<string>> TreeItems { get; set; } = new();
@@ -27,9 +27,18 @@ public partial class Home : ComponentBase
     [Inject]
     public required IDialogService DialogService { get; set; }
 
+    [Inject]
+    public required IPersonaProvider PersonaProvider { get; set; }
+
+    [Inject]
+    public required IBuilderMethodExtractor BuilderMethodExtractor { get; set; }
+
+    [Inject]
+    public required IBuilderInvoker BuilderInvoker { get; set; }
+
     protected override void OnInitialized()
     {
-        _methodDefinitions = BuilderMethodExtractor.Extract(typeof(TestPersonBuilder))
+        _builderMethodDefinitions = BuilderMethodExtractor.Extract(typeof(TestPersonBuilder))
             .OrderBy(x => x.Name)
             .GroupBy(x => new { x.Name, x.ParentDomain })
             .Select(x => x.First())
@@ -41,12 +50,12 @@ public partial class Home : ComponentBase
         root.Children = new List<TreeItemData<string>>();
         TreeItems.Add(root);
 
-        foreach (var methodDefinition in _methodDefinitions.Where(x => x.ParentDomain is null))
+        foreach (var methodDefinition in _builderMethodDefinitions.Where(x => x.ParentDomain is null))
         {
             root.Children.Add(new TreeNode(methodDefinition.Name, methodDefinition));
         }
 
-        foreach (var group in _methodDefinitions.Where(x => x.ParentDomain is not null).GroupBy(x => x.ParentDomain))
+        foreach (var group in _builderMethodDefinitions.Where(x => x.ParentDomain is not null).GroupBy(x => x.ParentDomain))
         {
             var domainRoot = new TreeNode(group.Key.ToString(), null);
             domainRoot.Expandable = true;
@@ -60,21 +69,34 @@ public partial class Home : ComponentBase
             }
         }
 
-        _personas = new BusinessLogic.PersonaLogic.PersonaProvider().GetPersonas().ToList();
+        _personas = GetPersonas().ToList();
     }
 
-    private async Task OnTreeItemClick(TreeItemData<string> item)
+    public IEnumerable<Persona> GetPersonas()
+    {
+        yield return PersonaProvider.GetPersona(x => x.GetDagpengeModtager());
+        yield return PersonaProvider.GetPersona(x => x.GetKontanthjaelpsmodtager());
+        yield return PersonaProvider.GetPersona(x => x.GetSygedagpengemodtagerFraLedighed());
+        yield return PersonaProvider.GetPersona(x => x.GetSelvforsoergende());
+        yield return PersonaProvider.GetPersona(x => x.GetIndvandrereOmfattetAfIntroduktionsforloebet());
+        yield return PersonaProvider.GetPersona(x => x.GetBeskaeftigede());
+        yield return PersonaProvider.GetPersona(x => x.GetHjemrejseydelsesmodtager());
+        yield return PersonaProvider.GetPersona(x => x.GetFleksJobAnsat());
+        yield return PersonaProvider.GetPersona(x => x.GetFleksJobVisiteret());
+    }
+
+    private async Task AddBuilderMethod(TreeItemData<string> item)
     {
         if (item is TreeNode node && node.MethodDefinition is not null)
         {
             var options = new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true };
 
-            BuilderMethodInput methodInput = new BuilderMethodInput
+            BuilderMethodInvocation methodInput = new BuilderMethodInvocation
             {
                 MethodId = node.MethodDefinition.UniqueId,
                 MethodName = node.MethodDefinition.Name,
                 Description = node.MethodDefinition.Description,
-                Parameters = node.MethodDefinition.Parameters.Select(x => new WebApp2.BusinessLogic.ParameterValue
+                Parameters = node.MethodDefinition.Parameters.Select(x => new TestDataBuilder.BuilderInvocation.ParameterValue
                 {
                     Name = x.Name,
                     Value = DefaultValueProvider.GetDefaultValue(x),
@@ -97,11 +119,11 @@ public partial class Home : ComponentBase
                 return;
             }
 
-            _builderMethodInputs.Add(methodInput);
+            _builderMethodInvocations.Add(methodInput);
         }
     }
 
-    public async Task OnMethodInputClick(BuilderMethodInput builderMethodInput)
+    public async Task ModifyBuilderMethod(BuilderMethodInvocation builderMethodInput)
     {
         var copyOfbuilderMethodInput = builderMethodInput.Clone();
 
@@ -119,57 +141,65 @@ public partial class Home : ComponentBase
             return;
         }
 
-        _builderMethodInputs.Replace(builderMethodInput, copyOfbuilderMethodInput);
+        _builderMethodInvocations.Replace(builderMethodInput, copyOfbuilderMethodInput);
     }
 
     public void UsePersona(Persona persona)
     {
-        _builderMethodInputs = persona.BuilderMethodInputs.ToList();
+        _builderMethodInvocations = persona.BuilderMethodInvocations.ToList();
     }
 
-    public void RemoveBuilderMethodInput(BuilderMethodInput builderMethodInput)
+    public void RemoveBuilderMethod(BuilderMethodInvocation builderMethodInput)
     {
-        _builderMethodInputs.Remove(builderMethodInput);
+        _builderMethodInvocations.Remove(builderMethodInput);
     }
 
     public async Task Clear(Microsoft.AspNetCore.Components.Web.MouseEventArgs args)
     {
         if (await DialogService.ConfirmAsync("Confirmation", "Are you sure you want to clear your person?"))
         {
-            _builderMethodInputs.Clear();
+            _builderMethodInvocations.Clear();
         }
     }
 
     public async Task Build(Microsoft.AspNetCore.Components.Web.MouseEventArgs args)
     {
         var environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
-            .WithVisiteringOgStatus();
-        //.WithBorgerkommunikation();
+            .WithJobSearch()
+            .WithEksternKommunikation()
+            .WithEksterneData()
+            .WithKomposit()
+            .WithTaxonomy()
+            .WithBorgerkommunikation()
+            .WithVisiteringOgStatus()
+            .WithKontaktforloeb()
+            .WithBorgerindsats()
+            .WithVirksomhedsindsats()
+            .WithMatch()
+            .WithYdelsesudstilling()
+            .WithAuthAccessEngine()
+            .WithMedlemskabstilknytning();
+
         IContainerEnvironment environment = await environmentBuilder.StartEnvironment(x => Task.CompletedTask);
 
         // Tasken kan ikke awaites direkte, da det giver deadlocks
-        TestPerson testPerson = await Task.Run(() => new BuilderInvoker().Invoke(_builderMethodInputs, environment));
+        TestPerson testPerson = await Task.Run(() => BuilderInvoker.Invoke(_builderMethodInvocations, environment));
 
-        _historyItems.Insert(0, PersonaBuilder.BuildPersona(_builderMethodInputs.ToArray()));
+        _historyItems.Insert(0, PersonaBuilder.BuildPersona(_builderMethodInvocations.ToArray()));
 
-        _builderMethodInputs.Clear();
+        _builderMethodInvocations.Clear();
 
         await DialogService.ShowMessageBox("Info", "Person successfully created");
     }
 
-    public async Task SavePerson(IEnumerable<BuilderMethodInput> builderMethodInputs)
+    public async Task SavePerson(IEnumerable<BuilderMethodInvocation> builderMethodInvocations)
     {
-        var options = new JsonSerializerOptions
-        {
-            WriteIndented = true
-        };
-        options.Converters.Add(new TypeJsonConverter());
+        await SavePerson(PersonaBuilder.BuildPersona(builderMethodInvocations));
+    }
 
-        string json = JsonSerializer.Serialize(builderMethodInputs, options);
-        byte[] fileBytes = Encoding.UTF8.GetBytes(json);
-        string fileName = "person.json";
-
-        await JavaScriptExecutor.InvokeVoidAsync("downloadFile", fileName, "application/json", Convert.ToBase64String(fileBytes));
+    public async Task SavePerson(Persona persona)
+    {
+        await persona.Save(async (fileName, bytes) => await JavaScriptExecutor.InvokeVoidAsync("downloadFile", fileName, "application/json", Convert.ToBase64String(bytes)));
     }
 
     public class TreeNode : TreeItemData<string>
@@ -187,26 +217,14 @@ public partial class Home : ComponentBase
     {
         if (file == null || file.ContentType != "application/json")
         {
-            // evt. vis fejlmeddelelse
             return;
         }
 
-        using var stream = file.OpenReadStream(maxAllowedSize: 10 * 1024 * 1024); // 10 MB
-        using var reader = new StreamReader(stream);
-        var json = await reader.ReadToEndAsync();
-
         try
         {
-            var options = new JsonSerializerOptions
-            {
-                PropertyNameCaseInsensitive = true
-            };
-            options.Converters.Add(new TypeJsonConverter());
-
-
-            var inputs = JsonSerializer.Deserialize<BuilderMethodInput[]>(json, options);
-
-            _builderMethodInputs = inputs.ToList();
+            using var stream = file.OpenReadStream(maxAllowedSize: 10 * 1024 * 1024); // 10 MB
+            Persona persona = await Persona.Load(stream);
+            _builderMethodInvocations = persona.BuilderMethodInvocations.ToList();
         }
         catch (Exception ex)
         {

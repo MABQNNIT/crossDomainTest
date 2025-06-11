@@ -1,4 +1,5 @@
 using MudBlazor.Services;
+using Star.CrossDomainTest.TestDataBuilder;
 using Star.CrossDomainTest.WebApp2.Components;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -9,6 +10,8 @@ builder.Services.AddMudServices();
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.AddTestDataBuilder();
 
 var app = builder.Build();
 

@@ -1,6 +1,7 @@
 ﻿@using System.Diagnostics
-@using Star.CrossDomainTest.WebApp2.BusinessLogic
-@using Star.CrossDomainTest.WebApp2.DomainModel
+@using Star.CrossDomainTest.TestDataBuilder
+@using Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
+@using Star.CrossDomainTest.TestDataBuilder.DomainModel
 <MudDialog DefaultFocus="DefaultFocus.FirstChild">
     <TitleContent>
         <MudText Typo="@Typo.h5">@Method.MethodName</MudText>
@@ -81,7 +82,7 @@
     public required IMudDialogInstance MudDialog { get; set; }
 
     [Parameter, EditorRequired]
-    public required BuilderMethodInput Method { get; set; }
+    public required BuilderMethodInvocation Method { get; set; }
 
     string[] _validationErrors = { };
     bool _isFormValid = true;

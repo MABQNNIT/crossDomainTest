@@ -14,7 +14,7 @@
                         var presenter = context as TreeNode;
                     }
                     <MudTreeViewItem @bind-Expanded="@context.Expanded" Items="@context.Children" Value="@context.Value"
-                                     Text="@context.Text" xEndText="@presenter?.MethodDefinition?.Description" EndTextTypo="@Typo.caption" OnClick="@(() => OnTreeItemClick(context))" />
+                                     Text="@context.Text" xEndText="@presenter?.MethodDefinition?.Description" EndTextTypo="@Typo.caption" OnClick="@(() => AddBuilderMethod(context))" />
                 </ItemTemplate>
             </MudTreeView>
         </MudCard>
@@ -25,13 +25,13 @@
                 <MudText Typo="Typo.h5">Person</MudText>                    
             </MudCardContent>
             <MudList T="string">
-                @foreach (var method in _builderMethodInputs)
+                @foreach (var method in _builderMethodInvocations)
                 {
                     <MudDivider />
-                    <MudListItem OnClick="@(() => OnMethodInputClick(method))">
+                    <MudListItem OnClick="@(() => ModifyBuilderMethod(method))">
                         <MudStack Justify="Justify.SpaceBetween" Row>                            
                             <MudItem Class="max-width-100 ellipsis-text" Style="max-width:100%">
-                                <MudChip T="string" Label="true" Size="Size.Small" Class="ma-0">@(method.Application?.ToString() ?? "Common")</MudChip>
+                                <MudChip T="string" Label="true" Color="Color.Secondary" Size="Size.Small" Class="ma-0">@(method.Application?.ToString() ?? "Common")</MudChip>
                                 @method.MethodName
                                 @if (!string.IsNullOrEmpty(method.Description))
                                 {
@@ -40,7 +40,7 @@
                                 <MudText Typo="Typo.caption" Class="mud-list-item-secondary-text pt-1 ellipsis-text" >@method.ToString()</MudText>
                             </MudItem>
                             <MudItem Class="">
-                                <MudIconButton Icon="@Icons.Material.Filled.Delete" aria-label="delete" OnClick="@(() => RemoveBuilderMethodInput(method))" />
+                                <MudIconButton Icon="@Icons.Material.Filled.Delete" aria-label="delete" OnClick="@(() => RemoveBuilderMethod(method))" />
                             </MudItem>
                         </MudStack>
                     </MudListItem>
@@ -51,12 +51,12 @@
             <MudCardActions>
                 <MudStack Class="pa-2 d-flex flex-grow-1" Row Justify="Justify.SpaceBetween" AlignItems="AlignItems.Start" Spacing="2">
                     <MudStack Row>
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Build" Disabled="@(_builderMethodInputs.Count == 0)" OnClick="Build">Build</MudButton>
-                        <MudButton Variant="Variant.Outlined" Color="Color.Secondary" StartIcon="@Icons.Material.Filled.Delete" Disabled="@(_builderMethodInputs.Count == 0)" OnClick="Clear">Clear</MudButton>
-                        <MudButton Variant="Variant.Outlined" Color="Color.Secondary" StartIcon="@Icons.Material.Filled.Save" Disabled="@(_builderMethodInputs.Count == 0)" OnClick="@(() => SavePerson(_builderMethodInputs))">Save</MudButton>
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.Build" Disabled="@(_builderMethodInvocations.Count == 0)" OnClick="Build">Build</MudButton>
+                        <MudButton Variant="Variant.Outlined" Color="Color.Secondary" StartIcon="@Icons.Material.Filled.Delete" Disabled="@(_builderMethodInvocations.Count == 0)" OnClick="Clear">Clear</MudButton>
+                        <MudButton Variant="Variant.Outlined" Color="Color.Secondary" StartIcon="@Icons.Material.Filled.Save" Disabled="@(_builderMethodInvocations.Count == 0)" OnClick="@(() => SavePerson(_builderMethodInvocations))">Save</MudButton>
                     </MudStack>
                     <MudItem>
-                        <MudFileUpload Accept=".json" T="IBrowserFile" FilesChanged="UploadPerson" MaximumFileCount="1" Disabled="@(_builderMethodInputs.Count > 0)">
+                        <MudFileUpload Accept=".json" T="IBrowserFile" FilesChanged="UploadPerson" MaximumFileCount="1" Disabled="@(_builderMethodInvocations.Count > 0)">
                             <ActivatorContent>
                                 <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.UploadFile">Upload</MudButton>
                             </ActivatorContent>
@@ -81,7 +81,7 @@
                                 <MudText Typo="Typo.caption" Class="mud-list-item-secondary-text ellipsis-text">@historyItem.Description</MudText>
                             </MudItem>
                             <MudStack Row Class="" Spacing="0">
-                                <MudIconButton Icon="@Icons.Material.Filled.Save" aria-label="save" OnClick="@(() => SavePerson(historyItem.BuilderMethodInputs))" />
+                                <MudIconButton Icon="@Icons.Material.Filled.Save" aria-label="save" OnClick="@(() => SavePerson(historyItem))" />
                                 <MudIconButton Icon="@Icons.Material.Filled.PlayArrow" aria-label="use" OnClick="@(() => UsePersona(historyItem))" />
                                 <MudIconButton Icon="@Icons.Material.Filled.Delete" aria-label="delete" OnClick="@(() => _historyItems.Remove(historyItem))" />
                             </MudStack>

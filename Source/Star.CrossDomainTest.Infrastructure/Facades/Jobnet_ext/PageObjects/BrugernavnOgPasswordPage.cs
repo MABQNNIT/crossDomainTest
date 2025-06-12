@@ -1,7 +1,5 @@
 ﻿using Microsoft.Playwright;
 using NUnit.Framework;
-using Star.CrossDomainTest.Infrastructure.UiTest;
-using System.Composition;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 

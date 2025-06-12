@@ -6,9 +6,9 @@ using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.CodeLists;
-using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects.AdvanvedSearchBuilder;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.AdvanvedSearchBuilder;
 
 namespace Star.CrossDomainTest.Tests.Jobnet;
 
@@ -547,7 +547,4 @@ public class JobnetTest : TestBase
             }
         }
     }
-
 }
-
-

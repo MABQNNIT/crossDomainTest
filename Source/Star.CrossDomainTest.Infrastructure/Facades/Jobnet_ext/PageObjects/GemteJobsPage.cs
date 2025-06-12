@@ -1,6 +1,4 @@
 ﻿using Microsoft.Playwright;
-using NUnit.Framework;
-using static Microsoft.Playwright.Assertions;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 

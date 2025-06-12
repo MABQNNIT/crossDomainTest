@@ -17,7 +17,7 @@ public class MyPage : JobnetClassicPageObjectBase<MyPage>
 
     public async Task<MyPage> NavigateToMyPage()
     {
-        await Arguments.Page.GotoAsync("https://jobt12.jobnettest.dk/CV/Citizen/MyPage");
+        await Arguments.Page.GotoAsync($"{Arguments.BaseUri}CV/Citizen/MyPage");
 
         // Try to close popup if it appears
         try

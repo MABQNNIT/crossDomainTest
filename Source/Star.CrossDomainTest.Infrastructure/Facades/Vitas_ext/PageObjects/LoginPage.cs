@@ -1,5 +1,4 @@
 ﻿using Microsoft.Playwright;
-using Star.CrossDomainTest.Infrastructure.Helpers;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext.PageObjects;
 

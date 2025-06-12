@@ -5,7 +5,7 @@
 <MudDialogProvider CloseOnEscapeKey="true" />
 <MudSnackbarProvider />
 <MudLayout>
-    <MudAppBar Elevation="1" Color="Color.Primary" Fixed="false">
+    <MudAppBar Color="Color.Default" Elevation="1" Fixed="false">
         <MudText Typo="Typo.h5" Class="ml-3">XDT Person Builder</MudText>
         <MudSpacer />
         <MudIconButton Icon="@Icons.Material.Filled.MoreVert" Color="Color.Inherit" Edge="Edge.End" />
@@ -43,7 +43,7 @@
 
         _theme = new()
         {
-            PaletteLight = _lightPalette,
+            PaletteLight = _palleteLight1,
             PaletteDark = _darkPalette,
             LayoutProperties = new LayoutProperties()
         };
@@ -59,6 +59,33 @@
         _isDarkMode = !_isDarkMode;
     }
 
+    private readonly PaletteLight _palleteLight1 = new()
+    {
+        Primary = "#4F5D75",
+        Secondary = "#EF8354",
+        AppbarBackground = "#2D3142",
+        Tertiary = "#BFC0C0",
+        Background = "#f9f9f9"
+    };
+
+    private readonly PaletteLight _bootstrapPalette = new()
+    {
+        Primary = "#0d6efd",     // Bootstrap Primary
+        Secondary = "#6c757d",   // Bootstrap Secondary
+        Success = "#198754",     // Bootstrap Success
+        Info = "#0dcaf0",        // Bootstrap Info
+        Warning = "#ffc107",     // Bootstrap Warning
+        Error = "#dc3545",       // Bootstrap Danger
+        Dark = "#212529",        // Bootstrap Dark
+        Background = "#f9f9f9",  // Bootstrap Light background
+        //Surface = "#f8f9fa",     // Bootstrap Light surface
+        TextPrimary = "#212529", // Bootstrap text color
+        TextSecondary = "#6c757d",
+        AppbarBackground = "#333",
+        DrawerBackground = "#f8f9fa"
+    };
+
+
     private readonly PaletteLight _lightPalette = new()
     {
         Black = "#110e2d",
@@ -67,7 +94,7 @@
         DrawerBackground = "#ffffff",
         GrayLight = "#e8e8e8",
         GrayLighter = "#f9f9f9",
-        Background = "#f9f9f9",
+        Background = "#f9f9f9"
     };
 
     private readonly PaletteDark _darkPalette = new()

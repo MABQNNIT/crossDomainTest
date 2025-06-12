@@ -2,7 +2,7 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils
 {
-    internal interface IMedlemskabstilknytningTestPersonCreator : ITestPersonCreator
+    public interface IMedlemskabstilknytningTestPersonCreator : ITestPersonCreator
     {
         Task Create(IBuilderInput testPerson, ISecurityContext? securityContext = null);
         IMedlemskabstilknytningTestPersonCreator WithExternalOperator(string jobCenterCode, DateTime? startDate, DateTime? endDate, string cvr);

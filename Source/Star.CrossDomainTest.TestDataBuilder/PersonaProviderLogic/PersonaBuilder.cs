@@ -18,12 +18,9 @@ public class PersonaBuilder
             name = "Navneløs";
         }
 
-        string description = builderMethodInputs.Select(x => x.MethodName).StringJoin(", ");
-
         return new Persona
         {
             Name = name,
-            Description = description,
             BuilderMethodInvocations = builderMethodInputs.ToArray()
         };
     }

@@ -38,6 +38,7 @@ public partial class Home : ComponentBase
 
     protected override void OnInitialized()
     {
+
         _builderMethodDefinitions = BuilderMethodExtractor.Extract(typeof(TestPersonBuilder))
             .OrderBy(x => x.Name)
             .GroupBy(x => new { x.Name, x.ParentDomain })

@@ -1,5 +1,4 @@
-﻿//using Star.AuthAccessEngine.CrossDomainTest;
-using Star.Borgerindsats.CrossDomainTest;
+﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CodeLists;
 using Star.Borgerkommunikation.CrossDomainTest;
 using Star.CrossDomainTest.Infrastructure.Helpers.Cpr;
@@ -290,6 +289,12 @@ public class TestPersonBuilder : ITestPersonBuilder
 
         return this;
     }
+
+    public ITestPersonBuilder DemoCodeList(ContactGroupTypeCodeList mandatoryCodeList, ContactGroupTypeCodeList? nullableCodeList, ContactGroupTypeCodeList mandatoryCodeListWithDefaultValue = ContactGroupTypeCodeList.Kontanthjaelpsmodtager, ContactGroupTypeCodeList? nullableCodeListWithDefaultValue = ContactGroupTypeCodeList.Revalidering)
+    {
+        return this;
+    }
+
 
     public ITestPersonBuilder DemoGuid(Guid mandatoryGuid, Guid? nullableGuid)
     {

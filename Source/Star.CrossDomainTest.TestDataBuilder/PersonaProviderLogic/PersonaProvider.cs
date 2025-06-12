@@ -1,8 +1,18 @@
-﻿using Star.CrossDomainTest.Infrastructure;
+﻿using Star.Borgerindsats.CrossDomainTest;
+using Star.Borgerkommunikation.CrossDomainTest;
+using Star.CrossDomainTest.Infrastructure;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.CrossDomainTest.TestDataBuilder.BuilderInvocation;
 using Star.CrossDomainTest.TestDataBuilder.DomainModel;
+using Star.EksterneData.CrossDomainTest;
+using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.Framework.Security;
+using Star.JobSearch.CrossDomainTest;
+using Star.Kontaktforloeb.CrossDomainTest;
+using Star.Match.CrossDomainTest;
+using Star.VirksomhedsIndsats.CrossDomainTest;
+using Star.VisiteringOgStatus.CrossDomainTest;
+using Star.Ydelsesudstilling.CrossDomainTest;
 using System.ComponentModel;
 using System.Reflection;
 
@@ -16,57 +26,86 @@ internal class PersonaProvider : IPersonaProvider
 
         func.Invoke(new FakeDataCatalog(mock.Instance));
 
-        List<BuilderMethodInvocation> builderMethodInputs = new List<BuilderMethodInvocation>();
+        List<BuilderMethodInvocation> builderMethodInvocations = new List<BuilderMethodInvocation>();
 
         List<MethodInvocation> invocations = mock.GetMethodInvocations();
 
         foreach (var invocation in invocations)
         {
-            if (invocation.Arguments.Length == 1)
+            if (TryGetSubBuilderInvocations(invocation, out var subBuilderMethodInvocations))
             {
-                switch (invocation.Arguments[0])
-                {
-                    case Action<Borgerindsats.CrossDomainTest.IBorgerindsatsTestPersonCreator> action3:
-                        break;
-
-
-                }
-            }
-
-            if (invocation.Arguments.Length == 1 && invocation.Arguments[0] is Action<Borgerkommunikation.CrossDomainTest.IBorgerkommunikationTestPersonCreator> action1)
-            {
-                var subBuilderMock = FakeBuilderGenerator.Generate<Borgerkommunikation.CrossDomainTest.IBorgerkommunikationTestPersonCreator>();
-                action1.Invoke(subBuilderMock.Instance);
-
-                var subBuilderInvocations = subBuilderMock.GetMethodInvocations();
-
-                foreach (var subBuilderinvocation in subBuilderInvocations)
-                {
-                    builderMethodInputs.Add(GetBuilderMethodInput(subBuilderinvocation, StarApplication.Borgerkommunikation));
-                }
-            }
-            if (invocation.Arguments.Length == 1 && invocation.Arguments[0] is Action<Borgerindsats.CrossDomainTest.IBorgerindsatsTestPersonCreator> action2)
-            {
-                var subBuilderMock = FakeBuilderGenerator.Generate<Borgerindsats.CrossDomainTest.IBorgerindsatsTestPersonCreator>();
-                action2.Invoke(subBuilderMock.Instance);
-
-                var subBuilderInvocations = subBuilderMock.GetMethodInvocations();
-
-                foreach (var subBuilderinvocation in subBuilderInvocations)
-                {
-                    builderMethodInputs.Add(GetBuilderMethodInput(subBuilderinvocation, StarApplication.Borgerkommunikation));
-                }
+                builderMethodInvocations.AddRange(subBuilderMethodInvocations!);
             }
             else
             {
-                builderMethodInputs.Add(GetBuilderMethodInput(invocation, null));
+                builderMethodInvocations.Add(GetBuilderMethodInvocation(invocation, null));
             }
         }
 
-        return PersonaBuilder.BuildPersona(builderMethodInputs);
+        return PersonaBuilder.BuildPersona(builderMethodInvocations);
     }
 
-    private static BuilderMethodInvocation GetBuilderMethodInput(MethodInvocation invocation, StarApplication? application)
+    private static bool TryGetSubBuilderInvocations(MethodInvocation invocation, out IEnumerable<BuilderMethodInvocation>? subBuilderMethodInvocations)
+    {
+        if (invocation.Arguments.Length == 1)
+        {
+            switch (invocation.Arguments[0])
+            {
+                case Action<IBorgerindsatsTestPersonCreator> action:
+                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.Borgerindsats);
+                    return true;
+                case Action<IJobSearchTestPersonCreator> action:
+                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.JobSearch);
+                    return true;
+                case Action<IBorgerkommunikationTestPersonCreator> action:
+                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.Borgerkommunikation);
+                    return true;
+                case Action<IEksternKommunikationTestPersonCreator> action:
+                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.EksternKommunikation);
+                    return true;
+                case Action<IEksterneDataTestPersonCreator> action:
+                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.EksterneData);
+                    return true;
+                case Action<IKontaktforloebTestPersonCreator> action:
+                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.Kontaktforloeb);
+                    return true;
+                case Action<IVisiteringOgStatusTestPersonCreator> action:
+                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.VisiteringOgStatus);
+                    return true;
+                case Action<IMatchTestPersonCreator> action:
+                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.Match);
+                    return true;
+                case Action<IVirksomhedsIndsatsTestPersonCreator> action:
+                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.Virksomhedsindsats);
+                    return true;
+                case Action<IYdelsesudstillingTestPersonCreator> action:
+                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.Ydelsesudstilling);
+                    return true;
+                case Action<IMedlemskabstilknytningTestPersonCreator> action:
+                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.Medlemskabstilknytning);
+                    break;
+            }
+        }
+
+        subBuilderMethodInvocations = null;
+        return false;
+    }
+
+
+    private static IEnumerable<BuilderMethodInvocation> GetBuilderMethodInvocations<T>(Action<T> action1, StarApplication starApplication) where T : class
+    {
+        var subBuilderMock = FakeBuilderGenerator.Generate<T>();
+        action1.Invoke(subBuilderMock.Instance);
+
+        var subBuilderInvocations = subBuilderMock.GetMethodInvocations();
+
+        foreach (var subBuilderinvocation in subBuilderInvocations)
+        {
+            yield return GetBuilderMethodInvocation(subBuilderinvocation, starApplication);
+        }
+    }
+
+    private static BuilderMethodInvocation GetBuilderMethodInvocation(MethodInvocation invocation, StarApplication? application)
     {
         var parameters = invocation.Method.GetParameters();
 

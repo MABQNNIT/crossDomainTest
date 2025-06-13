@@ -7,4 +7,47 @@ network:
   endpoints:
     lss:
       name: landssupport
-      domain: starplatform.dk
+      domain: starcloud.dk
+    starTools:
+      name: tools
+      domain: starcloud.dk
+    stargateUi:
+      name: brugeradministration
+      domain: starcloud.dk
+    stargateBff:
+      name: brugeradministration
+      domain: starcloud.dk
+    taxonomyAdminUi:
+      name: taxonomyadmin
+      domain: starcloud.dk
+    taxonomyAdminBff:
+      name: taxonomyadmin
+      domain: starcloud.dk
+    jobagUi:
+      name: jobag
+      domain: starcloud.dk
+    jobagBff:
+      name: jobag
+      domain: starcloud.dk
+    jobnetUi:
+      name: jobnet
+      domain: starcloud.dk
+    jobnetBff:
+      name: jobnet
+      domain: starcloud.dk
+    starloginUi:
+      name: login
+      domain: starcloud.dk
+    vitasWeb:
+      name: vitasweb
+      domain: starcloud.dk
+    revi:
+      name: kommunalrevision
+      domain: starcloud.dk
+    # CMS
+    borgerCms:
+      name: borgercms
+      domain: starcloud.dk
+    virksomhedCms:
+      name: virksomhedcms
+      domain: starcloud.dk

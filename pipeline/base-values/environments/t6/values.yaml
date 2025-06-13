@@ -51,3 +51,44 @@ network:
     virksomhedCms:
       name: virksomhedcms
       domain: starcloud.dk
+
+    # Domains
+    ydelsesudstilling:
+      name: ydelsesudstilling
+      domain: starcloud.dk
+    taxonomy:
+      name: taxonomy
+      domain: starcloud.dk
+    eksternedata:
+      name: eksternedata
+      domain: starcloud.dk
+    eksternkommunikation:
+      name: eksternkommunikation
+      domain: starcloud.dk
+    komposit:
+      name: komposit
+      domain: starcloud.dk
+    kontaktforloeb:
+      name: kontaktforloeb
+      domain: starcloud.dk
+    match:
+      name: match
+      domain: starcloud.dk
+    jobsearch:
+      name: jobsearch
+      domain: starcloud.dk
+    virksomhedsindsats:
+      name: virksomhedsindsats
+      domain: starcloud.dk
+    virksomhedsordning:
+      name: virksomhedsordning
+      domain: starcloud.dk
+    borgerindsats:
+      name: borgerindsats
+      domain: starcloud.dk
+    borgerkommunikation:
+      name: borgerkommunikation
+      domain: starcloud.dk
+    visiteringogstatus:
+      name: visiteringogstatus
+      domain: starcloud.dk

@@ -1,4 +1,4 @@
-﻿using FrontPage = Star.CrossDomainTest.Infrastructure.Facades_ext.TaxonomyAdmin.PageObjects.FrontPage;
+﻿using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext.PageObjects;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext;
 
@@ -10,8 +10,8 @@ public class TaxonomyAdminTestContext : UiTestContextBase
 
     public async Task<FrontPage> GotoFrontPage()
     {
-        FrontPage fe = new(Arguments);
-        await fe.Goto();
-        return fe;
+        FrontPage frontPage = new FrontPage(Arguments);
+        await frontPage.Goto();
+        return frontPage;
     }
 }

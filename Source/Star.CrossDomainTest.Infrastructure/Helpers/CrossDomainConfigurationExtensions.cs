@@ -47,5 +47,22 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
                 Origin = origin
             };
         }
+
+        public static (string Username, string Password) GetVitasCredentials()
+        {
+            var username = GetVitasUsername();
+            var password = GetVitasPassword();
+            return (username, password);
+        }
+
+        public static string GetVitasUsername()
+        {
+            return Config.GetSection("Vitas").GetValue<string>("Username") ?? throw new ApplicationException("Vitas:Username not found in configuration");
+        }
+
+        public static string GetVitasPassword()
+        {
+            return Config.GetSection("Vitas").GetValue<string>("Password") ?? throw new ApplicationException("Vitas:Password not found in configuration");
+        }
     }
 }

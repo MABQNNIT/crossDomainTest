@@ -24,6 +24,18 @@ public class EnrollPage : LssPageObjectBase<EnrollPage>
         });
     }
 
+    public Task<StatusPage> EnrollWithUnemploymentDegree(ClientCategoryTypeCodeList clientCategory, int unemploymentDegree)
+    {
+        return Execute(async arguments =>
+        {
+            await arguments.Page.GetById("clientCategoryChoice").SelectOptionAsync(new SelectOptionValue { Value = ((int)clientCategory).ToString() });
+            await arguments.Page.GetById("unemploymentStatusChoice").SelectOptionAsync(new SelectOptionValue { Value = unemploymentDegree.ToString() });
+            await arguments.Page.GetById("enrollmentDate").FillAsync(DateTime.Today.ToString("dd-MM-yyyy"));
+            await arguments.Page.GetByRole(AriaRole.Button, new() { Name = "OK" }).ClickAsync();
+            return new StatusPage(arguments);
+        });
+    }
+
     public Task<JobcenterTilknytningPage> RedigerJobcentertilknytning()
     {
         return Execute(async arguments =>

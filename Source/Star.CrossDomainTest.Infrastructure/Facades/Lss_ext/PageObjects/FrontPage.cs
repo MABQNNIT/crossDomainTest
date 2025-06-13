@@ -30,4 +30,14 @@ public class FrontPage : LssPageObjectBase<FrontPage>
         await Arguments.Page.WaitForLoadStateAsync(LoadState.Load);
         return new AdvancedPersonSearchPage(Arguments);
     }
+
+    public Task<AdvancedPersonSearchPage> GotoAdvancedPersonSearch()
+    {
+        return Execute(async arguments =>
+        {
+            await Arguments.Page.GotoAsync("https://landssupportt12.startest.dk/PersonAdvancedSearch/PersonAdvancedSearch");
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 15000 });
+            return new AdvancedPersonSearchPage(arguments);
+        });
+    }
 }

@@ -42,4 +42,22 @@ public class CvPage : LssPageObjectBase<CvPage>
     {
         return GetTextByTestId("JobcenterId");
     }
+
+    public async Task<bool> VerifyCvExists()
+    {
+        // Check that we don't see the error message from the HTML you shared
+        var errorText = Arguments.Page.GetByText("Error during lookup of CV");
+        var hasError = await errorText.IsVisibleAsync();
+
+        if (hasError) return false;
+
+        // Check for the specific error message about CV not existing
+        var noExistText = Arguments.Page.GetByText("Cv does not exist for given cpr number");
+        var hasNoExistError = await noExistText.IsVisibleAsync();
+
+        if (hasNoExistError) return false;
+
+        // If no error messages, CV should be displayed
+        return true;
+    }
 }

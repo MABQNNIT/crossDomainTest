@@ -1,11 +1,7 @@
-﻿using System.Threading;
-using Microsoft.Playwright;
-using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext.PageObjects;
-using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
-using Star.JobSearch.CodeLists;
 
 namespace Star.CrossDomainTest.Tests.Vitas;
 

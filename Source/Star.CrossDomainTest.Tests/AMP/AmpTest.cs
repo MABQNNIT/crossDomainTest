@@ -1,9 +1,4 @@
-﻿using System.Threading.Tasks;
-using Microsoft.Playwright;
-using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext;
-using Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext.PageObjects;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+﻿using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.AMP;

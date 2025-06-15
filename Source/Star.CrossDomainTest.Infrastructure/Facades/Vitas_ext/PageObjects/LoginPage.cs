@@ -19,8 +19,7 @@ public class LoginPage : VitasPageObjectBase<LoginPage>
     {
         return ExecuteStatic(arguments, async args =>
         {
-            var vitasUrl = "vitas".GetExternalEnvironmentUrl();
-            await args.Page.GotoAsync(vitasUrl);
+            await args.Page.GotoAsync(args.BaseUri.ToString());
             await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 15000 });
             return new LoginPage(args);
         });

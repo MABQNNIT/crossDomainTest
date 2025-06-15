@@ -26,7 +26,7 @@ public class MyPage : JobnetClassicPageObjectBase<MyPage>
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"No popup window appeared or failed to close it: {ex.Message}");
+            Console.Out.WriteLine($"No popup window appeared or failed to close it: {ex.Message}");
         }
 
         return this;

@@ -1,11 +1,5 @@
-﻿using System.Threading;
-using Microsoft.Playwright;
-using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Facades.JobnetClassic_ext;
-using Star.CrossDomainTest.Infrastructure.Facades.JobnetClassic_ext.PageObjects;
-using Star.CrossDomainTest.Infrastructure.Helpers;
+﻿using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
-using Star.JobSearch.CodeLists;
 
 namespace Star.CrossDomainTest.Tests.JobnetClassic;
 

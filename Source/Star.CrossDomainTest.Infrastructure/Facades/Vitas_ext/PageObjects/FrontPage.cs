@@ -26,7 +26,7 @@ public class FrontPage : VitasPageObjectBase<FrontPage>
         catch (TimeoutException)
         {
             // Cookie popup might not appear or already handled, continue
-            Console.WriteLine("Cookie popup not found or already handled");
+            Console.Out.WriteLine("Cookie popup not found or already handled");
         }
     }
 

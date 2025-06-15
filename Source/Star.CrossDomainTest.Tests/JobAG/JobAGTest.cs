@@ -1,6 +1,4 @@
-﻿using System.Threading.Tasks;
-using Microsoft.Playwright;
-using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.JobAG;

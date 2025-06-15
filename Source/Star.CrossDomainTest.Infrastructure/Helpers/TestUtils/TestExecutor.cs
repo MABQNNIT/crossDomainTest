@@ -483,7 +483,7 @@ public class TestExecutor : IAsyncDisposable
         var page = await browserContext.NewPageAsync();
 
         // URL will be determined by the Network configuration, similar to LSS
-        string url = "taxonomyadmin".GetExternalEnvironmentUrl();
+        string url = "taxonomyAdminUi".GetExternalEnvironmentUrl();
 
         return new TaxonomyAdminTestContext(CreateArguments(page, url));
     }
@@ -607,7 +607,7 @@ public class TestExecutor : IAsyncDisposable
             [
                 CrossDomainConfigurationExtensions.GetStarUiCertificate("lss"),
                 CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal"),          
-                CrossDomainConfigurationExtensions.GetStarUiCertificate("taxonomyadmin")
+                CrossDomainConfigurationExtensions.GetStarUiCertificate("taxonomyAdminUi")
             ];
         }
         _context ??= await _browser.NewContextAsync(contextOptions);

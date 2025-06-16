@@ -1,4 +1,5 @@
-﻿using Star.Borgerindsats.CrossDomainTest;
+﻿using Star.AuthAccessEngine.CrossDomainTest;
+using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CrossDomainTest;
 using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 using Star.EksterneData.CrossDomainTest;
@@ -83,6 +84,7 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderMethodExtraction
                 var t when t == typeof(IKontaktforloebTestPersonCreator) => StarApplication.Kontaktforloeb,
                 var t when t == typeof(IVisiteringOgStatusTestPersonCreator) => StarApplication.VisiteringOgStatus,
                 var t when t == typeof(IVirksomhedsIndsatsTestPersonCreator) => StarApplication.Virksomhedsindsats,
+                var t when t == typeof(ITestIdentityCreator) => StarApplication.AuthAccessEngine,
                 _ => throw new NotSupportedException($"Ukendt type: {type.FullName}")
             };
         }

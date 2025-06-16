@@ -24,6 +24,96 @@
         max-width: 100%;
     }
 
+    .category-0{
+        background-color: #c4c4c4;
+        color:#000000;
+    }
+
+    .category-1{
+        background-color: #20c997;
+        color:#ffffff;
+    }
+
+    .category-2 {
+        background-color: #6610f2;
+        color: #ffffff;
+    }
+
+    .category-3 {
+        background-color: #5bc0de;
+        color: #000000;
+    }
+
+    .category-4 {
+        background-color: #fd7e14;
+        color: #ffffff;
+    }
+
+    .category-5 {
+        background-color: #dc3545;
+        color: #ffffff;
+    }
+
+    .category-6 {
+        background-color: #495057;
+        color: #ffffff;
+    }
+
+    .category-7 {
+        background-color: #0dcaf0;
+        color: #ffffff;
+    }
+
+    .category-8 {
+        background-color: #ffc107;
+        color: #000000;
+    }
+
+    .category-9 {
+        background-color: #74c69d;
+        color: #ffffff;
+    }
+
+    .category-icon-0 path {
+        color: #c4c4c4;
+    }
+
+    .category-icon-1 path {
+        color: #20c997;
+    }
+
+    .category-icon-2 path {
+        color: #6610f2;
+    }
+
+    .category-icon-3 path {
+        color: #5bc0de;
+    }
+
+    .category-icon-4 path {
+        color: #fd7e14;
+    }
+
+    .category-icon-5 path {
+        color: #dc3545;
+    }
+
+    .category-icon-6 path {
+        color: #495057;
+    }
+
+    .category-icon-7 path {
+        color: #0dcaf0;
+    }
+
+    .category-icon-8 path {
+        color: #ffc107;
+    }
+
+    .category-icon-9 path {
+        color: #74c69d;
+    }
+
 </style>
 
 <div id="blazor-error-ui" data-nosnippet>
@@ -43,7 +133,7 @@
 
         _theme = new()
         {
-            PaletteLight = _palleteLight1,
+            PaletteLight = _bootstrapPalette,
             PaletteDark = _darkPalette,
             LayoutProperties = new LayoutProperties()
         };
@@ -58,15 +148,6 @@
     {
         _isDarkMode = !_isDarkMode;
     }
-
-    private readonly PaletteLight _palleteLight1 = new()
-    {
-        Primary = "#4F5D75",
-        Secondary = "#EF8354",
-        AppbarBackground = "#2D3142",
-        Tertiary = "#BFC0C0",
-        Background = "#f9f9f9"
-    };
 
     private readonly PaletteLight _bootstrapPalette = new()
     {

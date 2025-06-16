@@ -10,6 +10,7 @@ using Star.CrossDomainTest.TestDataBuilder.BuilderInvocation;
 using Star.CrossDomainTest.TestDataBuilder.BuilderMethodExtraction;
 using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 using Star.CrossDomainTest.TestDataBuilder.PersonaProviderLogic;
+using Star.Foundation.Framework.Security;
 
 namespace Star.CrossDomainTest.WebApp2.Components.Pages;
 
@@ -19,7 +20,7 @@ public partial class Home : ComponentBase
     private List<BuilderMethodInvocation> _builderMethodInvocations = [];
     private List<Persona> _personas = [];
     private List<Persona> _historyItems = [];
-    public List<TreeItemData<string>> TreeItems { get; set; } = new();
+    public List<TreeItemData<MyTreeItemData>> TreeItems { get; set; } = new();
 
     [Inject]
     public required IJSRuntime JavaScriptExecutor { get; set; }
@@ -38,35 +39,74 @@ public partial class Home : ComponentBase
 
     protected override void OnInitialized()
     {
-
         _builderMethodDefinitions = BuilderMethodExtractor.Extract(typeof(TestPersonBuilder))
             .OrderBy(x => x.Name)
             .GroupBy(x => new { x.Name, x.ParentDomain })
             .Select(x => x.First())
             .ToList();
 
-        var root = new TreeNode("Common", null);
-        root.Expandable = true;
-        root.Expanded = true;
-        root.Children = new List<TreeItemData<string>>();
+        var root = new TreeItemData<MyTreeItemData>
+        {
+            Text = "Common",
+            Value = new MyTreeItemData
+            {
+                MethodDefinition = null,
+                Application = null,
+            },
+            Children = new List<TreeItemData<MyTreeItemData>>(),
+            Expandable = true,
+            Expanded = true,
+        };
+
         TreeItems.Add(root);
 
         foreach (var methodDefinition in _builderMethodDefinitions.Where(x => x.ParentDomain is null))
         {
-            root.Children.Add(new TreeNode(methodDefinition.Name, methodDefinition));
+            root.Children.Add(new TreeItemData<MyTreeItemData>
+            {
+                Text = methodDefinition.Name,
+                Value = new MyTreeItemData
+                {
+                    MethodDefinition = methodDefinition,
+                    Application = null
+                },
+                Expandable = true,
+            });
         }
 
         foreach (var group in _builderMethodDefinitions.Where(x => x.ParentDomain is not null).GroupBy(x => x.ParentDomain))
         {
-            var domainRoot = new TreeNode(group.Key.ToString(), null);
-            domainRoot.Expandable = true;
-            domainRoot.Expanded = false;
-            domainRoot.Children = new List<TreeItemData<string>>();
+            var domainRoot = new TreeItemData<MyTreeItemData>
+            {
+                Text = group.Key.ToString(),
+                Expanded = false,
+                Value = new MyTreeItemData
+                {
+                    MethodDefinition = null,
+                    Application = group.First().ParentDomain
+                },
+                Children = new List<TreeItemData<MyTreeItemData>>()
+            };
+
+            //var domainRoot = new TreeNode(group.Key.ToString(), group.First().ParentDomain, null);
+            //domainRoot.Expandable = true;
+            //domainRoot.Expanded = false;
+            //domainRoot.Children = new List<TreeItemData<string>>();
             TreeItems.Add(domainRoot);
 
             foreach (var methodDefinition in group)
             {
-                domainRoot.Children.Add(new TreeNode(methodDefinition.Name, methodDefinition));
+                domainRoot.Children.Add(new TreeItemData<MyTreeItemData>
+                {
+                    Text = methodDefinition.Name,
+                    Value = new MyTreeItemData
+                    {
+                        MethodDefinition = methodDefinition,
+                        Application = methodDefinition.ParentDomain
+                    }
+                });
+
+                //domainRoot.Children.Add(new TreeNode(methodDefinition.Name, methodDefinition.ParentDomain, methodDefinition));
             }
         }
 
@@ -86,42 +126,46 @@ public partial class Home : ComponentBase
         yield return PersonaProvider.GetPersona(x => x.GetFleksJobVisiteret());
     }
 
-    private async Task AddBuilderMethod(TreeItemData<string> item)
+    private async Task AddBuilderMethod(TreeItemData<MyTreeItemData> item)
     {
-        if (item is TreeNode node && node.MethodDefinition is not null)
+        var options = new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true };
+
+        if (item.Value is null || item.Value.MethodDefinition is null)
         {
-            var options = new DialogOptions { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true };
+            return;
+        }
 
-            BuilderMethodInvocation methodInput = new BuilderMethodInvocation
+        var node = item.Value;
+
+        BuilderMethodInvocation methodInput = new BuilderMethodInvocation
+        {
+            MethodId = node.MethodDefinition.UniqueId,
+            MethodName = node.MethodDefinition.Name,
+            Description = node.MethodDefinition.Description,
+            Parameters = node.MethodDefinition.Parameters.Select(x => new TestDataBuilder.BuilderInvocation.ParameterValue
             {
-                MethodId = node.MethodDefinition.UniqueId,
-                MethodName = node.MethodDefinition.Name,
-                Description = node.MethodDefinition.Description,
-                Parameters = node.MethodDefinition.Parameters.Select(x => new TestDataBuilder.BuilderInvocation.ParameterValue
-                {
-                    Name = x.Name,
-                    Value = DefaultValueProvider.GetDefaultValue(x),
-                    Required = !x.IsNullable,
-                    Type = x.ParameterType
-                }).ToList(),
-                Application = node.MethodDefinition.ParentDomain
-            };
+                Name = x.Name,
+                Value = DefaultValueProvider.GetDefaultValue(x),
+                Required = !x.IsNullable,
+                Type = x.ParameterType
+            }).ToList(),
+            Application = node.MethodDefinition.ParentDomain
+        };
 
-            var parameters = new DialogParameters
+        var parameters = new DialogParameters
             {
                 { "Method", methodInput }
             };
-            IDialogReference reference = await DialogService.ShowAsync<BuilderActionEditorDialog>(node.MethodDefinition.Description, parameters, options);
+        IDialogReference reference = await DialogService.ShowAsync<BuilderActionEditorDialog>(node.MethodDefinition.Description, parameters, options);
 
-            DialogResult? dialogResult = await reference.Result;
+        DialogResult? dialogResult = await reference.Result;
 
-            if (dialogResult is null || dialogResult.Canceled)
-            {
-                return;
-            }
-
-            _builderMethodInvocations.Add(methodInput);
+        if (dialogResult is null || dialogResult.Canceled)
+        {
+            return;
         }
+
+        _builderMethodInvocations.Add(methodInput);
     }
 
     public async Task ModifyBuilderMethod(BuilderMethodInvocation builderMethodInput)
@@ -166,20 +210,20 @@ public partial class Home : ComponentBase
     public async Task Build(Microsoft.AspNetCore.Components.Web.MouseEventArgs args)
     {
         var environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
-            .WithJobSearch()
-            .WithEksternKommunikation()
-            .WithEksterneData()
-            .WithKomposit()
-            .WithTaxonomy()
-            .WithBorgerkommunikation()
-            .WithVisiteringOgStatus()
-            .WithKontaktforloeb()
-            .WithBorgerindsats()
-            .WithVirksomhedsindsats()
-            .WithMatch()
-            .WithYdelsesudstilling()
-            .WithAuthAccessEngine()
-            .WithMedlemskabstilknytning();
+        //.WithJobSearch()
+        //.WithEksternKommunikation()
+        //.WithEksterneData()
+        //.WithKomposit()
+        //.WithTaxonomy()
+        //.WithBorgerkommunikation();
+        .WithVisiteringOgStatus();
+        //.WithKontaktforloeb()
+        //.WithBorgerindsats();
+        //.WithVirksomhedsindsats()
+        //.WithMatch()
+        //.WithYdelsesudstilling()
+        //.WithAuthAccessEngine()
+        //.WithMedlemskabstilknytning();
 
         IContainerEnvironment environment = await environmentBuilder.StartEnvironment(x => Task.CompletedTask);
 
@@ -203,17 +247,6 @@ public partial class Home : ComponentBase
         await persona.Save(async (fileName, bytes) => await JavaScriptExecutor.InvokeVoidAsync("downloadFile", fileName, "application/json", Convert.ToBase64String(bytes)));
     }
 
-    public class TreeNode : TreeItemData<string>
-    {
-        public BuilderMethodDefinition? MethodDefinition { get; }
-
-        public TreeNode(string text, BuilderMethodDefinition? methodDefinition) : base(text)
-        {
-            Text = text;
-            MethodDefinition = methodDefinition;
-        }
-    }
-
     private async Task UploadPerson(IBrowserFile file)
     {
         if (file == null || file.ContentType != "application/json")
@@ -232,4 +265,32 @@ public partial class Home : ComponentBase
             await DialogService.ShowMessageBox("Error", ex.ToString());
         }
     }
+
+    //private Color GetColor(StarApplication? starApplication)
+    //{
+    //    switch (starApplication)
+    //    {
+    //        case StarApplication: return Color.Fr
+    //    }
+    //}
 }
+
+public class MyTreeItemData
+{
+    public StarApplication? Application { get; init; }
+    public required BuilderMethodDefinition? MethodDefinition { get; init; }
+}
+
+public class TreeNode : TreeItemData<string>
+{
+    public TreeNode(string text, StarApplication? application, BuilderMethodDefinition? methodDefinition) : base(text)
+    {
+        Text = text;
+        Application = application;
+        MethodDefinition = methodDefinition;
+    }
+
+    public StarApplication? Application { get; }
+    public BuilderMethodDefinition? MethodDefinition { get; }
+}
+

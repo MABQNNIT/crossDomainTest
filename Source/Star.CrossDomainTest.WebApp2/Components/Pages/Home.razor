@@ -8,13 +8,18 @@
             <MudCardContent>
                 <MudText Typo="Typo.h5">Builder Methods</MudText>
             </MudCardContent>
-            <MudTreeView Items="@TreeItems" Class="pb-2 pr-2">
-                <ItemTemplate>
-                    @{
-                        var presenter = context as TreeNode;
-                    }
-                    <MudTreeViewItem @bind-Expanded="@context.Expanded" Items="@context.Children" Value="@context.Value"
-                                     Text="@context.Text" xEndText="@presenter?.MethodDefinition?.Description" EndTextTypo="@Typo.caption" OnClick="@(() => AddBuilderMethod(context))" />
+            <MudTreeView Items="@TreeItems" Class="pb-2 pr-2" T="MyTreeItemData">
+                <ItemTemplate Context="item">
+                    <MudTreeViewItem Items="item.Children" OnClick="@(() => AddBuilderMethod(item))" T="MyTreeItemData">
+                        <BodyContent>
+                            @if(item.Children?.Any() == true)
+                            {
+                                @* <MudIcon Size="Size.Small" Icon="@Icons.Material.Filled.Label" Class="@($"category-icon-{((int?)item.Value.Application ?? 0) % 10}")"></MudIcon> *@
+                            }
+                            <MudText Class="ps-2">@item.Text</MudText>
+                        </BodyContent>
+                    </MudTreeViewItem>
+
                 </ItemTemplate>
             </MudTreeView>
         </MudCard>
@@ -31,7 +36,7 @@
                     <MudListItem OnClick="@(() => ModifyBuilderMethod(method))">
                         <MudStack Justify="Justify.SpaceBetween" Row>                            
                             <MudItem Class="max-width-100 ellipsis-text" Style="max-width:100%">
-                                <MudChip T="string" Label="true" Color="Color.Secondary" Size="Size.Small" Class="ma-0">@(method.Application?.ToString() ?? "Common")</MudChip>
+                                <MudChip T="string" Label="true" Class="@($"category-{(((int?)method.Application) ?? 0) % 10} ma-0")" Size="Size.Small">@(method.Application?.ToString() ?? "Common")</MudChip>
                                 @method.MethodName
                                 @if (!string.IsNullOrEmpty(method.Description))
                                 {
@@ -58,7 +63,7 @@
                     <MudItem>
                         <MudFileUpload Accept=".json" T="IBrowserFile" FilesChanged="UploadPerson" MaximumFileCount="1" Disabled="@(_builderMethodInvocations.Count > 0)">
                             <ActivatorContent>
-                                <MudButton Variant="Variant.Outlined" Color="Color.Primary" StartIcon="@Icons.Material.Filled.UploadFile">Upload</MudButton>
+                                <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.UploadFile">Upload</MudButton>
                             </ActivatorContent>
                         </MudFileUpload>
                     </MudItem>

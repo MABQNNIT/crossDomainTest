@@ -1,4 +1,5 @@
-﻿using Star.Foundation.Framework.Codelists;
+﻿using Star.AuthAccessEngine.CodeLists;
+using Star.Foundation.Framework.Codelists;
 using System.Globalization;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils
@@ -25,39 +26,39 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils
 
         public static string GetUnknownIdentityProvider() => "UnknownIdentityProvider";
 
-        //public static string GetNameFor(IdentityTypeCodeList identityType)
-        //{
-        //    CodeListItem codeListItem = identityType.GetCodeListItem();
+        public static string GetNameFor(IdentityTypeCodeList identityType)
+        {
+            CodeListItem codeListItem = identityType.GetCodeListItem();
 
-        //    return codeListItem.Name;
-        //}
+            return codeListItem.Name;
+        }
 
-        //public static string GetNameFor(DomainCodeList domain)
-        //{
-        //    CodeListItem codeListItem = domain.GetCodeListItem();
+        public static string GetNameFor(DomainCodeList domain)
+        {
+            CodeListItem codeListItem = domain.GetCodeListItem();
 
-        //    return codeListItem.Name;
-        //}
+            return codeListItem.Name;
+        }
 
-        //public static string GetNameFor(ApplicationCodeList application)
-        //{
-        //    CodeListItem codeListItem = application.GetCodeListItem();
+        public static string GetNameFor(ApplicationCodeList application)
+        {
+            CodeListItem codeListItem = application.GetCodeListItem();
 
-        //    return codeListItem.Name;
-        //}
+            return codeListItem.Name;
+        }
 
-        //public static string GetNameFor(AccessScopeCodeList accessScope)
-        //{
-        //    CodeListItem codeListItem = accessScope.GetCodeListItem();
+        public static string GetNameFor(AccessScopeCodeList accessScope)
+        {
+            CodeListItem codeListItem = accessScope.GetCodeListItem();
 
-        //    return codeListItem.Name;
-        //}
+            return codeListItem.Name;
+        }
 
-        //public static string GetNameFor(BusinessRoleCodeList businessRole)
-        //{
-        //    CodeListItem codeListItem = businessRole.GetCodeListItem();
+        public static string GetNameFor(BusinessRoleCodeList businessRole)
+        {
+            CodeListItem codeListItem = businessRole.GetCodeListItem();
 
-        //    return codeListItem.Name;
-        //}
+            return codeListItem.Name;
+        }
     }
 }

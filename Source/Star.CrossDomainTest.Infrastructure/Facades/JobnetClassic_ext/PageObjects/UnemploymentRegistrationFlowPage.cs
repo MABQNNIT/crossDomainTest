@@ -33,12 +33,12 @@ public class UnemploymentRegistrationFlowPage : JobnetClassicPageObjectBase<Unem
         if (seekSocialSecurityBenefit)
         {
             await _socialSecurityBenefitRadio.ClickAsync();
-            Console.WriteLine("Selected: Jeg søger om kontanthjælp, uddannelseshjælp, selvforsørgelses- og hjemrejseydelse eller overgangsydelse");
+            Console.Out.WriteLine("Selected: Jeg søger om kontanthjælp, uddannelseshjælp, selvforsørgelses- og hjemrejseydelse eller overgangsydelse");
         }
         else
         {
             await _noBenefitRadio.ClickAsync();
-            Console.WriteLine("Selected: Jeg melder mig ledig uden at søge om en ydelse");
+            Console.Out.WriteLine("Selected: Jeg melder mig ledig uden at søge om en ydelse");
         }
 
         await _nextButton.ClickAsync();
@@ -55,12 +55,12 @@ public class UnemploymentRegistrationFlowPage : JobnetClassicPageObjectBase<Unem
         if (fullyUnemployed)
         {
             await _fullUnemploymentRadio.ClickAsync();
-            Console.WriteLine("Selected: Jeg er fuldt ledig");
+            Console.Out.WriteLine("Selected: Jeg er fuldt ledig");
         }
         else
         {
             await _partialUnemploymentRadio.ClickAsync();
-            Console.WriteLine("Selected: Jeg er delvist ledig");
+            Console.Out.WriteLine("Selected: Jeg er delvist ledig");
         }
 
         await _nextButton.ClickAsync();

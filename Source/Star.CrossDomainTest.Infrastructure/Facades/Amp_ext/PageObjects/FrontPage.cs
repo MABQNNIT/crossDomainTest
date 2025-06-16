@@ -1,6 +1,4 @@
-﻿using Microsoft.Playwright;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext.PageObjects;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext.PageObjects;
 
 public class FrontPage : AmpPortalPageObjectBase<FrontPage>
 {
@@ -19,7 +17,7 @@ public class FrontPage : AmpPortalPageObjectBase<FrontPage>
     /// <summary>
     /// Verifies that the page has loaded successfully
     /// </summary>
-    public async Task<bool> IsPageLoaded()
+    private async Task<bool> IsPageLoaded()
     {
         try
         {
@@ -51,6 +49,6 @@ public class FrontPage : AmpPortalPageObjectBase<FrontPage>
         }
 
         string title = await GetPageTitle();
-        Console.WriteLine($"AMP Portal page loaded successfully. Title: {title}");
+        Console.Out.WriteLine($"AMP Portal page loaded successfully. Title: {title}");
     }
 }

@@ -2,7 +2,7 @@
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext.PageObjects;
 
-public partial class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
+public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
 {
     private readonly ILocator _searchInput;
     private readonly ILocator _searchButton;
@@ -51,37 +51,37 @@ public partial class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
 
             if (certButtonVisible || testIdpVisible)
             {
-                Console.WriteLine("On login selection page...");
+                Console.Out.WriteLine("On login selection page...");
 
                 // Prefer certificate login (production-like)
                 if (certButtonVisible)
                 {
-                    Console.WriteLine("Clicking certificate login button...");
+                    Console.Out.WriteLine("Clicking certificate login button...");
                     await certificateLoginButton.ClickAsync();
                 }
                 else if (testIdpVisible)
                 {
-                    Console.WriteLine("Clicking Test IDP button...");
+                    Console.Out.WriteLine("Clicking Test IDP button...");
                     await testIdpButton.ClickAsync();
                 }
 
                 // Wait for authentication to complete and redirect back
-                Console.WriteLine("Waiting for authentication to complete...");
+                Console.Out.WriteLine("Waiting for authentication to complete...");
                 await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 30000 });
 
                 // Additional wait for page to stabilize
                 await Task.Delay(3000);
 
-                Console.WriteLine($"Current URL after auth: {Arguments.Page.Url}");
+                Console.Out.WriteLine($"Current URL after auth: {Arguments.Page.Url}");
             }
             else
             {
-                Console.WriteLine("No login buttons found - assuming already authenticated");
+                Console.Out.WriteLine("No login buttons found - assuming already authenticated");
             }
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"Login handling failed: {ex.Message}");
+            Console.Out.WriteLine($"Login handling failed: {ex.Message}");
             // Continue anyway
         }
     }

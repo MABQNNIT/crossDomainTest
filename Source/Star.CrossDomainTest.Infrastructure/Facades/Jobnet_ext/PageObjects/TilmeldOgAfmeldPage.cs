@@ -1,7 +1,6 @@
 ﻿using Microsoft.Playwright;
 using FluentAssertions;
-using NUnit.Framework;
-using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects.AdvanvedSearchBuilder;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.AdvanvedSearchBuilder;
 using static Microsoft.Playwright.Assertions;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
@@ -49,13 +48,13 @@ public class TilmeldOgAfmeldPage : JobnetPageObjectWithMenuBase<TilmeldOgAfmeldP
         {
             List<string> enrollmentErrors = new List<string>();
 
-            Expect(_enrollmentStatus).ToBeVisibleAsync();
+            await Expect(_enrollmentStatus).ToBeVisibleAsync();
             var enrollmentStatusText = _enrollmentStatus.InnerTextAsync().ToString();
             enrollmentStatusText.Should().NotBeNull();
             enrollmentStatusText.Should().NotBeEmpty();
 
-            Expect(_enrollAndDisenrollButton).ToBeVisibleAsync();
-            _enrollAndDisenrollButton.ClickAsync();
+            await Expect(_enrollAndDisenrollButton).ToBeVisibleAsync();
+            await _enrollAndDisenrollButton.ClickAsync();
 
             if (testCase.EnrollmentValue == "0" && testCase.InsuredValue == "1")
             {

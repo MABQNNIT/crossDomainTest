@@ -1,6 +1,5 @@
 ﻿using FluentAssertions;
 using Microsoft.Playwright;
-using NUnit.Framework;
 using static Microsoft.Playwright.Assertions;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
@@ -88,11 +87,11 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
 
                 if (int.TryParse(Regex.Match(optionText, @"\((\d+)\)").Groups[1].Value, out int numberOfJobAds))
                 {
-                    Console.WriteLine($"Number of job ads: {numberOfJobAds}");
+                    Console.Out.WriteLine($"Number of job ads: {numberOfJobAds}");
                 }
                 else
                 {
-                    Console.WriteLine("Failed to extract a valid number.");
+                    Console.Out.WriteLine("Failed to extract a valid number.");
                 }
                 await Arguments.Page.WaitForSelectorAsync("[class^='card-content']", new() { State = WaitForSelectorState.Attached });
 
@@ -108,11 +107,11 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
 
                 if (jobAdsNumber == 0)
                 {
-                    Console.WriteLine("¤Ingen ¤stillinger");
+                    Console.Out.WriteLine("¤Ingen ¤stillinger");
                 }
                 else
                 {
-                    Console.WriteLine(jobAdsNumber);
+                    Console.Out.WriteLine(jobAdsNumber);
                 }
 
                 if (jobAdsNumber == 1 && numberOfJobAds != 0)
@@ -145,11 +144,11 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
             string[] choosenOccupationElement = (string[])await Arguments.Page.GetByText(new Regex($@"Specialsygeplejerske \(\d+\)")).AllInnerTextsAsync();
             if (int.TryParse(Regex.Match(choosenOccupationElement[1], @"\((\d+)\)").Groups[1].Value, out int numberOfJobAds))
             {
-                Console.WriteLine($"Extracted number: {numberOfJobAds}");
+                Console.Out.WriteLine($"Extracted number: {numberOfJobAds}");
             }
             else
             {
-                Console.WriteLine("Failed to extract a valid number.");
+                Console.Out.WriteLine("Failed to extract a valid number.");
             }
             await Arguments.Page.WaitForSelectorAsync("[class^='card-content']", new() { State = WaitForSelectorState.Attached });
             ILocator jobAds = Arguments.Page.Locator("[class^='card-content']");
@@ -266,11 +265,11 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
                 if (match.Success)
                 {
                     adNumber = match.Groups[1].Value;
-                    Console.WriteLine($"Extracted number: {adNumber}");
+                    Console.Out.WriteLine($"Extracted number: {adNumber}");
                 }
                 else
                 {
-                    Console.WriteLine("Number not found in option text.");
+                    Console.Out.WriteLine("Number not found in option text.");
                 }
             }
 
@@ -352,7 +351,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
             {
 
                 var textContent = await ellipseslocator.Nth(i).TextContentAsync();
-                Console.WriteLine($"Text inside element {i + 1}: {textContent}");
+                Console.Out.WriteLine($"Text inside element {i + 1}: {textContent}");
 
                 textContent.Should().StartWith("...", $"because the text in element {i + 1} should start with ellipses");
                 textContent.Should().EndWith("...", $"because the text in element {i + 1} should end with ellipses");

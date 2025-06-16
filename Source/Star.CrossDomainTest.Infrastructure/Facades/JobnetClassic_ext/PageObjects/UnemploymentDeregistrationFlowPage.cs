@@ -23,7 +23,7 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
         if (!await _foundJobRadio.IsCheckedAsync())
         {
             await _foundJobRadio.ClickAsync();
-            Console.WriteLine("Selected: Jeg har fået arbejde på fuld tid i mindst 14 dage");
+            Console.Out.WriteLine("Selected: Jeg har fået arbejde på fuld tid i mindst 14 dage");
         }
 
         // Set today's date
@@ -39,7 +39,7 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
         {
             // First try clicking today in the date picker (most reliable)
             await _todayDatePicker.ClickAsync();
-            Console.WriteLine("Selected today's date from date picker");
+            Console.Out.WriteLine("Selected today's date from date picker");
         }
         catch (Exception)
         {
@@ -49,11 +49,11 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
                 string todayDate = DateTime.Today.ToString("dd-MM-yyyy");
                 await _dateInput.FillAsync(todayDate);
                 await _dateInput.PressAsync("Tab"); // Trigger validation
-                Console.WriteLine($"Set date directly: {todayDate}");
+                Console.Out.WriteLine($"Set date directly: {todayDate}");
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"Could not set date: {ex.Message}");
+                Console.Out.WriteLine($"Could not set date: {ex.Message}");
                 throw; // Re-throw since date is required
             }
         }
@@ -70,7 +70,7 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
             await _deregisterButton.WaitForAsync(new() { State = WaitForSelectorState.Visible });
 
             await _deregisterButton.ClickAsync();
-            Console.WriteLine("Clicked 'Afmeld mig' button");
+            Console.Out.WriteLine("Clicked 'Afmeld mig' button");
 
             await Task.Delay(3000);
             return new UnemploymentDeregistrationReceiptPage(arguments);

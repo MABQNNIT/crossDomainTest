@@ -1,6 +1,4 @@
-﻿using Microsoft.Playwright;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext.PageObjects;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext.PageObjects;
 
 public abstract class VitasPageObjectBase<T> where T : VitasPageObjectBase<T>
 {

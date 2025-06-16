@@ -17,7 +17,7 @@ public class MyPage : JobnetClassicPageObjectBase<MyPage>
 
     public async Task<MyPage> NavigateToMyPage()
     {
-        await Arguments.Page.GotoAsync("https://jobt12.jobnettest.dk/CV/Citizen/MyPage");
+        await Arguments.Page.GotoAsync($"{Arguments.BaseUri}CV/Citizen/MyPage");
 
         // Try to close popup if it appears
         try
@@ -26,7 +26,7 @@ public class MyPage : JobnetClassicPageObjectBase<MyPage>
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"No popup window appeared or failed to close it: {ex.Message}");
+            Console.Out.WriteLine($"No popup window appeared or failed to close it: {ex.Message}");
         }
 
         return this;

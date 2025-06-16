@@ -1,5 +1,4 @@
-﻿using NUnit.Framework.Internal;
-using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.Foundation.Framework.Extensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using System.Reflection;

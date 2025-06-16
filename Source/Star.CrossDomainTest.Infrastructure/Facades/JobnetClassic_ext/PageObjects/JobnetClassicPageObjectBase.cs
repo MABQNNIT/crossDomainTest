@@ -1,6 +1,4 @@
-﻿using Microsoft.Playwright;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.JobnetClassic_ext.PageObjects;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.JobnetClassic_ext.PageObjects;
 
 public abstract class JobnetClassicPageObjectBase<T> where T : JobnetClassicPageObjectBase<T>
 {

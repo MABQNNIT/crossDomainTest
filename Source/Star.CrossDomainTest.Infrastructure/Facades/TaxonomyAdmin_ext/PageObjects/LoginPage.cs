@@ -1,6 +1,4 @@
-﻿using Microsoft.Playwright;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext.PageObjects;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext.PageObjects;
 
 public partial class LoginPage : TaxonomyAdminPageObjectBase<LoginPage>
 {

@@ -1,5 +1,4 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
-using Star.Foundation.WebApiCore.Helpers;
 using System.Net;
 using System.Net.Http;
 

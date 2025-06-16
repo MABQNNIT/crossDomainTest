@@ -44,7 +44,7 @@ public class MyPage : JobnetClassicPageObjectBase<MyPage>
 
     public async Task<bool> IsLoggedIn()
     {
-        await _logoutLink.WaitForAsync();
+        await Task.Delay(1000);
         return await _logoutLink.IsVisibleAsync();
     }
 

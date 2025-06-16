@@ -15,6 +15,7 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
         _searchInput = Arguments.Page.GetByTestId("searchfield");
         _searchButton = Arguments.Page.GetByTestId("searchbutton");
         _resultsTable = Arguments.Page.GetByTestId("resulttable");
+        Console.Out.WriteLine(uiTestArguments.Page.ContentAsync().GetAwaiter().GetResult());
         _welcomeHeader = Arguments.Page.Locator("h1").Filter(new() { HasText = "Velkommen" });
     }
 
@@ -44,7 +45,7 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
             var testIdpButton = Arguments.Page.GetByTestId("login-button-idp");
 
             // Wait a moment to see if we're on the login page
-            await Task.Delay(2000);
+            await Task.Delay(1000);
 
             var certButtonVisible = await certificateLoginButton.IsVisibleAsync();
             var testIdpVisible = await testIdpButton.IsVisibleAsync();

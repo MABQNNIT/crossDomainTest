@@ -17,8 +17,7 @@ public class FrontPage : VitasPageObjectBase<FrontPage>
             await acceptCookiesButton.WaitForAsync(new() { Timeout = 10000 });
 
             // Make sure it's visible and clickable
-            await acceptCookiesButton.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 5000 });
-            await acceptCookiesButton.ClickAsync();
+            await acceptCookiesButton.SafeClickAsync();
 
             // Wait for popup to disappear
             await Arguments.Page.WaitForTimeoutAsync(2000);

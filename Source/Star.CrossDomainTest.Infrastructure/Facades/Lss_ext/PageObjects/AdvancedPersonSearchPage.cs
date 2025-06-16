@@ -25,8 +25,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
 
             // Set Jobcenter dropdown using the Chosen.js selector
             var jobcenterChosen = Arguments.Page.Locator("#jobCenterCode_chosen");
-            await jobcenterChosen.WaitForAsync(new() { Timeout = 10000 });
-            await jobcenterChosen.ClickAsync();
+            await jobcenterChosen.SafeClickAsync();
             await Task.Delay(1000);
 
             // Wait for the search input to be visible
@@ -43,15 +42,13 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
             var jobcenterOption = Arguments.Page.Locator("#jobCenterCode_chosen .chosen-results .active-result")
                 .Filter(new() { HasText = jobcenterName });
 
-            await jobcenterOption.WaitForAsync(new() { Timeout = 10000 });
-            await jobcenterOption.ClickAsync();
+            await jobcenterOption.SafeClickAsync();
 
             await Task.Delay(1000);
 
             // Click the search button - it's within the form
             var searchButton = Arguments.Page.Locator("input.actionButton[type='submit'][value='Søg']");
-            await searchButton.WaitForAsync(new() { Timeout = 10000 });
-            await searchButton.ClickAsync();
+            await searchButton.SafeClickAsync();
 
             // Wait for results to load
             await Task.Delay(3000);

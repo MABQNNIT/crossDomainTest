@@ -67,9 +67,7 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
             await Task.Delay(500);
 
             // Ensure button is enabled before clicking
-            await _deregisterButton.WaitForAsync(new() { State = WaitForSelectorState.Visible });
-
-            await _deregisterButton.ClickAsync();
+            await _deregisterButton.SafeClickAsync();
             Console.Out.WriteLine("Clicked 'Afmeld mig' button");
 
             await Task.Delay(3000);

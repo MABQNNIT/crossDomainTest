@@ -22,7 +22,7 @@ public class MyPage : JobnetClassicPageObjectBase<MyPage>
         // Try to close popup if it appears
         try
         {
-            await _closePopupButton.ClickAsync();
+            await _closePopupButton.SafeClickAsync();
         }
         catch (Exception ex)
         {
@@ -36,14 +36,15 @@ public class MyPage : JobnetClassicPageObjectBase<MyPage>
     {
         return Execute(async arguments =>
         {
-            await _plansAndSchedulesLink.ClickAsync();
-            await Task.Delay(2000);
+            await _plansAndSchedulesLink.SafeClickAsync();
+            await Task.Delay(200);
             return new PlansAndSchedulesPage(arguments);
         });
     }
 
     public async Task<bool> IsLoggedIn()
     {
+        await _logoutLink.WaitForAsync();
         return await _logoutLink.IsVisibleAsync();
     }
 

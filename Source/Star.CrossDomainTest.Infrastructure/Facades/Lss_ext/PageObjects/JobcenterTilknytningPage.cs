@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 
 public class JobcenterTilknytningPage : LssPageObjectBase<JobcenterTilknytningPage>
 {

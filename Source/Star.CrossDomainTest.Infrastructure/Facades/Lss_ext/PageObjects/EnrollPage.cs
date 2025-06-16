@@ -1,5 +1,4 @@
 ﻿using Microsoft.Playwright;
-using Star.CrossDomainTest.Infrastructure.Facades.Lss.PageObjects;
 using Star.VisiteringOgStatus.CodeLists;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;

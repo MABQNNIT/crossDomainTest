@@ -104,11 +104,10 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
         return Execute(async arguments =>
         {
             // Clear and fill the search input
-            await _searchInput.ClearAsync();
+            await _searchInput.SafeClickAsync();
             await _searchInput.FillAsync(searchTerm);
 
-            // Click the search button
-            await _searchButton.ClickAsync();
+            await _searchButton.SafeClickAsync();
 
             // Wait for search results to load
             await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 10000 });
@@ -116,19 +115,5 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
             // Return search results page
             return new SearchResultsPage(arguments);
         });
-    }
-
-    public async Task<bool> IsPageLoaded()
-    {
-        try
-        {
-            await _welcomeHeader.WaitForAsync(new() { Timeout = 5000 });
-            await _resultsTable.WaitForAsync(new() { Timeout = 5000 });
-            return true;
-        }
-        catch
-        {
-            return false;
-        }
     }
 }

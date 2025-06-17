@@ -47,7 +47,7 @@ public class FrontPage : JobnetClassicPageObjectBase<FrontPage>
         }
         catch (Exception ex)
         {
-            Console.Out.WriteLine($"Error getting available positions count: {ex.Message}");
+            await Console.Out.WriteLineAsync($"Error getting available positions count: {ex.Message}");
             throw;
         }
     }
@@ -66,7 +66,7 @@ public class FrontPage : JobnetClassicPageObjectBase<FrontPage>
                               "Expected count > 0. TODO: Follow vejledning for when Ankiro fails.");
         }
 
-        Console.Out.WriteLine($"Ankiro job status OK: {availablePositions} available positions found");
+        await Console.Out.WriteLineAsync($"Ankiro job status OK: {availablePositions} available positions found");
     }
 
     /// <summary>
@@ -96,7 +96,7 @@ public class FrontPage : JobnetClassicPageObjectBase<FrontPage>
         }
         catch (Exception ex)
         {
-            Console.Out.WriteLine($"Error getting new available positions count: {ex.Message}");
+            await Console.Out.WriteLineAsync($"Error getting new available positions count: {ex.Message}");
             throw;
         }
     }

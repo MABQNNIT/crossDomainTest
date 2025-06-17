@@ -44,7 +44,7 @@ public class GemteJobsPage : JobnetPageObjectWithMenuBase<GemteJobsPage>
                 var jobId = await job.Locator("[data-testid^='btn-favorite']").GetAttributeAsync("data-testid");
                 if (jobId == gemteJobId)
                 {
-                    Console.Out.WriteLine($"Found job with correct ID: {jobId}");
+                    await Console.Out.WriteLineAsync($"Found job with correct ID: {jobId}");
                     break;
                 }
             }

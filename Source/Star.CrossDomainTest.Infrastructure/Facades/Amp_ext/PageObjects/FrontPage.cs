@@ -49,6 +49,6 @@ public class FrontPage : AmpPortalPageObjectBase<FrontPage>
         }
 
         string title = await GetPageTitle();
-        Console.Out.WriteLine($"AMP Portal page loaded successfully. Title: {title}");
+        await Console.Out.WriteLineAsync($"AMP Portal page loaded successfully. Title: {title}");
     }
 }

@@ -52,37 +52,37 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
 
             if (certButtonVisible || testIdpVisible)
             {
-                Console.Out.WriteLine("On login selection page...");
+                await Console.Out.WriteLineAsync("On login selection page...");
 
                 // Prefer certificate login (production-like)
                 if (certButtonVisible)
                 {
-                    Console.Out.WriteLine("Clicking certificate login button...");
-                    await certificateLoginButton.ClickAsync();
+                    await Console.Out.WriteLineAsync("Clicking certificate login button...");
+                    await certificateLoginButton.SafeClickAsync();
                 }
                 else if (testIdpVisible)
                 {
-                    Console.Out.WriteLine("Clicking Test IDP button...");
-                    await testIdpButton.ClickAsync();
+                    await Console.Out.WriteLineAsync("Clicking Test IDP button...");
+                    await testIdpButton.SafeClickAsync();
                 }
 
                 // Wait for authentication to complete and redirect back
-                Console.Out.WriteLine("Waiting for authentication to complete...");
+                await Console.Out.WriteLineAsync("Waiting for authentication to complete...");
                 await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 30000 });
 
                 // Additional wait for page to stabilize
                 await Task.Delay(3000);
 
-                Console.Out.WriteLine($"Current URL after auth: {Arguments.Page.Url}");
+                await Console.Out.WriteLineAsync($"Current URL after auth: {Arguments.Page.Url}");
             }
             else
             {
-                Console.Out.WriteLine("No login buttons found - assuming already authenticated");
+                await Console.Out.WriteLineAsync("No login buttons found - assuming already authenticated");
             }
         }
         catch (Exception ex)
         {
-            Console.Out.WriteLine($"Login handling failed: {ex.Message}");
+            await Console.Out.WriteLineAsync($"Login handling failed: {ex.Message}");
             // Continue anyway
         }
     }

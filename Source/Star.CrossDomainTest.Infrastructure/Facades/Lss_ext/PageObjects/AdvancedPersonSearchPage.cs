@@ -127,7 +127,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
             }
             else
             {
-                Console.Out.WriteLine("Matching cell not found.");
+                await Console.Out.WriteLineAsync("Matching cell not found.");
             }
 
             var addressLocator = helpPage.Locator("table.detailView tr td:has-text('Adresse')").First;
@@ -206,14 +206,14 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
 
             if (attempt < maxRetries)
             {
-                Console.Out.WriteLine($"Retrying... ({attempt}/{maxRetries})");
+                await Console.Out.WriteLineAsync($"Retrying... ({attempt}/{maxRetries})");
 
                 // Call the same method with the original parameters, but increment the attempt count
                 return await GetRandomTestMitID(options, attempt, maxRetries);
             }
             else
             {
-                Console.Out.WriteLine("Max retries reached. Returning error message.");
+                await Console.Out.WriteLineAsync("Max retries reached. Returning error message.");
                 return "Error: Unable to fetch MitID after multiple attempts.";
             }
         }

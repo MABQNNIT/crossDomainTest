@@ -22,7 +22,7 @@ public class AmpPortalPageObjectBase<T> : PageObjectBase<T> where T : PageObject
         }
         catch (Exception ex)
         {
-            Console.Out.WriteLine($"Warning: Could not find main container: {ex.Message}");
+            await Console.Out.WriteLineAsync($"Warning: Could not find main container: {ex.Message}");
             // Continue anyway for simple page load verification
         }
     }

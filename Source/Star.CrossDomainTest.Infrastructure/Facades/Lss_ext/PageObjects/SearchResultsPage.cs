@@ -32,7 +32,7 @@ public class SearchResultsPage : LssPageObjectBase<SearchResultsPage>
 
         if (hasNoSearchMessage)
         {
-            Console.Out.WriteLine("No search has been performed yet");
+            await Console.Out.WriteLineAsync("No search has been performed yet");
             return 0;
         }
 
@@ -41,16 +41,16 @@ public class SearchResultsPage : LssPageObjectBase<SearchResultsPage>
 
         if (string.IsNullOrEmpty(resultsText))
         {
-            Console.Out.WriteLine("No results text found");
+            await Console.Out.WriteLineAsync("No results text found");
             return 0;
         }
 
-        Console.Out.WriteLine($"Results content: {resultsText}");
+        await Console.Out.WriteLineAsync($"Results content: {resultsText}");
 
         // Check for other no-results messages
         if (resultsText.Contains("Ingen resultater") || resultsText.Contains("0 resultater"))
         {
-            Console.Out.WriteLine("No search results found");
+            await Console.Out.WriteLineAsync("No search results found");
             return 0;
         }
 
@@ -60,7 +60,7 @@ public class SearchResultsPage : LssPageObjectBase<SearchResultsPage>
 
         if (cprCount > 0)
         {
-            Console.Out.WriteLine($"Found {cprCount} CPR numbers using pattern matching");
+            await Console.Out.WriteLineAsync($"Found {cprCount} CPR numbers using pattern matching");
             return cprCount;
         }
 
@@ -70,7 +70,7 @@ public class SearchResultsPage : LssPageObjectBase<SearchResultsPage>
 
         if (cprLinkCount > 0)
         {
-            Console.Out.WriteLine($"Found {cprLinkCount} CPR numbers in results table");
+            await Console.Out.WriteLineAsync($"Found {cprLinkCount} CPR numbers in results table");
             return cprLinkCount;
         }
 
@@ -80,7 +80,7 @@ public class SearchResultsPage : LssPageObjectBase<SearchResultsPage>
 
         if (cprCountSpecific > 0)
         {
-            Console.Out.WriteLine($"Found {cprCountSpecific} CPR numbers (01XXXXXXXX format)");
+            await Console.Out.WriteLineAsync($"Found {cprCountSpecific} CPR numbers (01XXXXXXXX format)");
             return cprCountSpecific;
         }
 
@@ -90,11 +90,11 @@ public class SearchResultsPage : LssPageObjectBase<SearchResultsPage>
 
         if (rowCount > 0)
         {
-            Console.Out.WriteLine($"Found {rowCount} data rows, assuming they contain CPR numbers");
+            await Console.Out.WriteLineAsync($"Found {rowCount} data rows, assuming they contain CPR numbers");
             return rowCount;
         }
 
-        Console.Out.WriteLine("No CPR numbers found using any method");
+        await Console.Out.WriteLineAsync("No CPR numbers found using any method");
         return 0;
     }
 

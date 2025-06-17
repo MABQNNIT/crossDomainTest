@@ -23,7 +23,7 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
         if (!await _foundJobRadio.IsCheckedAsync())
         {
             await _foundJobRadio.ClickAsync();
-            Console.Out.WriteLine("Selected: Jeg har fået arbejde på fuld tid i mindst 14 dage");
+            await Console.Out.WriteLineAsync("Selected: Jeg har fået arbejde på fuld tid i mindst 14 dage");
         }
 
         // Set today's date
@@ -39,7 +39,7 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
         {
             // First try clicking today in the date picker (most reliable)
             await _todayDatePicker.ClickAsync();
-            Console.Out.WriteLine("Selected today's date from date picker");
+            await Console.Out.WriteLineAsync("Selected today's date from date picker");
         }
         catch (Exception)
         {
@@ -49,11 +49,11 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
                 string todayDate = DateTime.Today.ToString("dd-MM-yyyy");
                 await _dateInput.FillAsync(todayDate);
                 await _dateInput.PressAsync("Tab"); // Trigger validation
-                Console.Out.WriteLine($"Set date directly: {todayDate}");
+                await Console.Out.WriteLineAsync($"Set date directly: {todayDate}");
             }
             catch (Exception ex)
             {
-                Console.Out.WriteLine($"Could not set date: {ex.Message}");
+                await Console.Out.WriteLineAsync($"Could not set date: {ex.Message}");
                 throw; // Re-throw since date is required
             }
         }
@@ -68,7 +68,7 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
 
             // Ensure button is enabled before clicking
             await _deregisterButton.SafeClickAsync();
-            Console.Out.WriteLine("Clicked 'Afmeld mig' button");
+            await Console.Out.WriteLineAsync("Clicked 'Afmeld mig' button");
 
             await Task.Delay(3000);
             return new UnemploymentDeregistrationReceiptPage(arguments);

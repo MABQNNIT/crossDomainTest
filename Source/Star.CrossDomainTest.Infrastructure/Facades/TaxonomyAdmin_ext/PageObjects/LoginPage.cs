@@ -1,29 +1,20 @@
-﻿using Microsoft.Playwright;
-using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
-
-namespace Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext.PageObjects;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext.PageObjects;
 
 public partial class LoginPage : TaxonomyAdminPageObjectBase<LoginPage>
 {
-    private readonly ILocator _testIdpButton;
-
     public LoginPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _testIdpButton = Arguments.Page.Locator("button").GetByText("Test IDP");
+        // Certificate authentication is handled automatically by browser context
+        // No need to locate specific buttons since LSS uses automatic cert auth
     }
 
-    public async Task VerifyButtonsExist()
+    public async Task<FrontPage> Login()
     {
-        await Assertions.Expect(_testIdpButton).ToBeVisibleAsync();
+        // Certificate authentication happens automatically like in LSS
+        // Just wait for the authentication to complete and redirect
+        await Arguments.Page.WaitForNavigationAsync();
+
+        // Return to the main page after successful login
+        return new FrontPage(Arguments);
     }
-
-    public async Task<LogIndsidePage> Login()
-    {
-        await _testIdpButton.ClickAsync();
-        await Arguments.Page.WaitForNavigationAsync(); // wait for navigation to the home page
-
-        return new LogIndsidePage(Arguments);
-    }
-
-
 }

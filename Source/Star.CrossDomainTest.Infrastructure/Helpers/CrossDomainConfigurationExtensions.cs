@@ -24,7 +24,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
         public static IEnumerable<string> GetTestCprNumbers()
         {
             var cprs = Config.GetValue<string>("TestUsersCprNumbers")!.Split(',');
-            if(cprs.Any())
+            if (cprs.Any())
             {
                 return cprs;
             }
@@ -37,15 +37,32 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
                 Path.Combine(AppContext.BaseDirectory,
                     @"..\..\..\..\Star.CrossDomainTest.Infrastructure\Resources\"));
 
-            string starUiCertPath = Config.GetSection("StarUiCert").GetValue<string>("CertificateFileName") ?? throw new ApplicationException("CertificateFileName");
-            string starUiCertPassword = Config.GetSection("StarUiCert").GetValue<string>("CertificatePassword") ?? throw new ApplicationException("CertificatePassword");
-            string origin = Config.GetSection("Network").GetSection(originApplicationName).GetValue<string>("ExternalUrl") ?? throw new ApplicationException("ExternalUrl for " + originApplicationName );
+            string starUiCertPath = Config.GetSection("StarUiCert").GetValue<string>("CertificateFileName") ?? throw new ApplicationException("Missing CertificateFileName");
+            string starUiCertPassword = Config.GetSection("StarUiCert").GetValue<string>("CertificatePassword") ?? throw new ApplicationException("Missing CertificatePassword");
+            string origin = Config.GetSection("Network").GetSection(originApplicationName).GetValue<string>("ExternalUrl") ?? throw new ApplicationException("Missing ExternalUrl for " + originApplicationName);
             return new ClientCertificate
             {
                 PfxPath = Path.Combine(certFolder, starUiCertPath),
                 Passphrase = starUiCertPassword,
                 Origin = origin
             };
+        }
+
+        public static (string Username, string Password) GetVitasCredentials()
+        {
+            var username = GetVitasUsername();
+            var password = GetVitasPassword();
+            return (username, password);
+        }
+
+        public static string GetVitasUsername()
+        {
+            return Config.GetSection("Vitas").GetValue<string>("Username") ?? throw new ApplicationException("Vitas:Username not found in configuration");
+        }
+
+        public static string GetVitasPassword()
+        {
+            return Config.GetSection("Vitas").GetValue<string>("Password") ?? throw new ApplicationException("Vitas:Password not found in configuration");
         }
     }
 }

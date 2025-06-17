@@ -66,30 +66,30 @@ internal static class HttpClientFactory
 
         private async Task LogRequest(HttpRequestMessage request)
         {
-            Console.WriteLine($"Request: {request.Method} {request.RequestUri}");
+            await Console.Out.WriteLineAsync($"Request: {request.Method} {request.RequestUri}");
             LogHeaders(request.Headers, request.Content?.Headers);
 
             if (request.Content != null)
             {
                 var requestBody = await request.Content.ReadAsStringAsync();
-                Console.WriteLine($"Request Body: {requestBody}");
+                await Console.Out.WriteLineAsync($"Request Body: {requestBody}");
             }
         }
 
         private async Task LogResponse(HttpResponseMessage response)
         {
-            Console.WriteLine($"Response: {response.StatusCode}");
+            await Console.Out.WriteLineAsync($"Response: {response.StatusCode}");
             LogHeaders(response.Headers, response.Content?.Headers);
 
             var responseBody = await response.Content.ReadAsStringAsync();
-            Console.WriteLine($"Response Body: {responseBody}");
+            await Console.Out.WriteLineAsync($"Response Body: {responseBody}");
         }
 
         private void LogHeaders(HttpHeaders headers, HttpHeaders contentHeaders)
         {
             foreach (var header in headers.Concat(contentHeaders ?? Enumerable.Empty<KeyValuePair<string, IEnumerable<string>>>()))
             {
-                Console.WriteLine($"{header.Key}: {string.Join(", ", header.Value)}");
+                Console.Out.WriteLine($"{header.Key}: {string.Join(", ", header.Value)}");
             }
         }
     }

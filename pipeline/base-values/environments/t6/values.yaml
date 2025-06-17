@@ -7,4 +7,88 @@ network:
   endpoints:
     lss:
       name: landssupport
-      domain: starplatform.dk
+      domain: starcloud.dk
+    starTools:
+      name: tools
+      domain: starcloud.dk
+    stargateUi:
+      name: brugeradministration
+      domain: starcloud.dk
+    stargateBff:
+      name: brugeradministration
+      domain: starcloud.dk
+    taxonomyAdminUi:
+      name: taxonomyadmin
+      domain: starcloud.dk
+    taxonomyAdminBff:
+      name: taxonomyadmin
+      domain: starcloud.dk
+    jobagUi:
+      name: jobag
+      domain: starcloud.dk
+    jobagBff:
+      name: jobag
+      domain: starcloud.dk
+    jobnetUi:
+      name: jobnet
+      domain: starcloud.dk
+    jobnetBff:
+      name: jobnet
+      domain: starcloud.dk
+    starloginUi:
+      name: login
+      domain: starcloud.dk
+    vitasWeb:
+      name: vitasweb
+      domain: starcloud.dk
+    revi:
+      name: kommunalrevision
+      domain: starcloud.dk
+    # CMS
+    borgerCms:
+      name: borgercms
+      domain: starcloud.dk
+    virksomhedCms:
+      name: virksomhedcms
+      domain: starcloud.dk
+
+    # Domains
+    ydelsesudstilling:
+      name: ydelsesudstilling
+      domain: starcloud.dk
+    taxonomy:
+      name: taxonomy
+      domain: starcloud.dk
+    eksternedata:
+      name: eksternedata
+      domain: starcloud.dk
+    eksternkommunikation:
+      name: eksternkommunikation
+      domain: starcloud.dk
+    komposit:
+      name: komposit
+      domain: starcloud.dk
+    kontaktforloeb:
+      name: kontaktforloeb
+      domain: starcloud.dk
+    match:
+      name: match
+      domain: starcloud.dk
+    jobsearch:
+      name: jobsearch
+      domain: starcloud.dk
+    virksomhedsindsats:
+      name: virksomhedsindsats
+      domain: starcloud.dk
+    virksomhedsordning:
+      name: virksomhedsordning
+      domain: starcloud.dk
+    borgerindsats:
+      name: borgerindsats
+      domain: starcloud.dk
+    borgerkommunikation:
+      name: borgerkommunikation
+      domain: starcloud.dk
+    visiteringogstatus:
+      name: visiteringogstatus
+      domain: starcloud.dk

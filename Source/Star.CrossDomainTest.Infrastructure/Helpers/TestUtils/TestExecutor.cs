@@ -6,6 +6,7 @@ using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
 using Star.CrossDomainTest.Infrastructure.Facades;
+using Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
@@ -14,6 +15,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext.Publisher;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.JobnetClassic_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Komposit;
 using Star.CrossDomainTest.Infrastructure.Facades.Komposit_ext;
@@ -27,6 +29,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext;
 using Star.CrossDomainTest.Infrastructure.Helpers.Cpr;
@@ -431,6 +434,31 @@ public class TestExecutor : IAsyncDisposable
     }
 
     /// <summary>
+    /// Gives access to VITAS for making UI tests in a strongly typed manner.
+    /// Requires that the VITAS web app is accessible from the environment.
+    /// </summary>
+    public async Task<VitasTestContext> CreateVitasContext()
+    {
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
+        IPage page = await browserContext.NewPageAsync();
+        string url = "vitas".GetExternalEnvironmentUrl();
+
+        return new VitasTestContext(CreateArguments(page, url));
+    }
+
+    /// <summary>
+    /// Gives access to AMP Portal for making UI tests in a strongly typed manner.
+    /// Requires that the AMP Portal web app is added to the environment.
+    /// </summary>
+    public async Task<AmpPortalTestContext> CreateAmpPortalContext()
+    {
+        var browserContext = await GetBrowserContext(addSfUiCert: true);
+        var page = await browserContext.NewPageAsync();
+
+        return new AmpPortalTestContext(CreateArguments(page, "amportal".GetExternalEnvironmentUrl()));
+    }
+
+    /// <summary>
     /// Gives access to LSS for making UI tests in a strongly typed manner.
     /// Requires that the LSS web app is added to the environment.
     /// </summary>
@@ -446,35 +474,41 @@ public class TestExecutor : IAsyncDisposable
     /// Gives access to Taxonomy Admin for making UI tests in a strongly typed manner.
     /// Requires that the Taxonomy Admin web app is added to the environment.
     /// </summary>
+    // Update the existing CreateTaxonomyAdminContext method in TestExecutor.cs
+    // to ensure it uses the same certificate authentication as LSS
     public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext()
+    {
+        // Use the same certificate setup as LSS (addSfUiCert: true)
+        var browserContext = await GetBrowserContext(addSfUiCert: true);
+        var page = await browserContext.NewPageAsync();
+
+        // URL will be determined by the Network configuration, similar to LSS
+        string url = "taxonomyAdminUi".GetExternalEnvironmentUrl();
+
+        return new TaxonomyAdminTestContext(CreateArguments(page, url));
+    }
+
+    /// <summary>
+    /// Gives access to Jobnet Classic for making UI tests in a strongly typed manner.
+    /// Requires that the Jobnet Classic web app is added to the environment.
+    /// </summary>
+    public async Task<JobnetClassicTestContext> CreateJobnetClassicContext()
     {
         var browserContext = await GetBrowserContext(addSfUiCert: false);
         var page = await browserContext.NewPageAsync();
-        string url = "https://taxonomyadmin.star.localhost";
 
-        return new TaxonomyAdminTestContext(CreateArguments(page, url));
+        return new JobnetClassicTestContext(CreateArguments(page, "jobnetClassic".GetExternalEnvironmentUrl()));
     }
 
     /// <summary>
     /// Gives access to Jobnet for making UI tests in a strongly typed manner.
     /// Requires that the Jobnet web app is added to the environment.
     /// </summary>
-    public async Task<JobnetTestContext> CreateJobnetContext()
-    {
-        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
-        IPage page = await browserContext.NewPageAsync();
-        string url = "https://jobnetui.star.localhost/";
-
-        return new JobnetTestContext(CreateArguments(page, url));
-    }
-
     public async Task<JobnetTestContext> CreateExternalJobnetContext()
     {
         IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true);
         IPage page = await browserContext.NewPageAsync();
-        string url = "https://jobnetui.star.localhost/";
-
-        return new JobnetTestContext(CreateArguments(page, "jobnet".GetExternalEnvironmentUrl()));
+        return new JobnetTestContext(CreateArguments(page, "jobnetUi".GetExternalEnvironmentUrl()));
     }
 
     /// <summary>
@@ -561,7 +595,8 @@ public class TestExecutor : IAsyncDisposable
             contextOptions.ClientCertificates =
             [
                 CrossDomainConfigurationExtensions.GetStarUiCertificate("lss"),
-                CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal")
+                CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal"),          
+                CrossDomainConfigurationExtensions.GetStarUiCertificate("taxonomyAdminUi")
             ];
         }
         _context ??= await _browser.NewContextAsync(contextOptions);

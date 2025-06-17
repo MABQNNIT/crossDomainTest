@@ -24,3 +24,8 @@ charts:
           category: Miljoesikring
           enabled: true
           summary: "QA tests for a staging environment"
+        regression:
+          name: UiTest
+          category: UiTest
+          enabled: false
+          summary: "UiTest"

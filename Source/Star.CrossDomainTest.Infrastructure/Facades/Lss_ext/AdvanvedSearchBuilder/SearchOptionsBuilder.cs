@@ -1,4 +1,4 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects.AdvanvedSearchBuilder;
+﻿namespace Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.AdvanvedSearchBuilder;
 
 public class SearchOptionsBuilder : IContactGroupSelector
 {
@@ -12,8 +12,9 @@ public class SearchOptionsBuilder : IContactGroupSelector
         return new SearchOptionsBuilder();
     }
 
-    SearchOptionsBuilder IContactGroupSelector.IngenKontaktgruppe()    {
-        
+    SearchOptionsBuilder IContactGroupSelector.IngenKontaktgruppe()
+    {
+
         return this;
     }
 

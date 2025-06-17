@@ -1,5 +1,5 @@
 ﻿using Microsoft.Playwright;
-using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects.AdvanvedSearchBuilder;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.AdvanvedSearchBuilder;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 
@@ -7,6 +7,55 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
 {
     public AdvancedPersonSearchPage(UiTestArguments args) : base(args)
     {
+    }
+
+
+    public Task<SearchResultsPage> SearchByJobcenter(string jobcenterName = "København (10100)")
+    {
+        return Execute(async arguments =>
+        {
+            // Wait for page to be fully loaded
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 15000 });
+            await Task.Delay(2000);
+
+            // Epand the search accordion if it's collapsed
+            var accordionHeader = Arguments.Page.Locator(".simpleAccordionHeader").First;
+            await accordionHeader.ClickAsync();
+            await Task.Delay(1000);
+
+            // Set Jobcenter dropdown using the Chosen.js selector
+            var jobcenterChosen = Arguments.Page.Locator("#jobCenterCode_chosen");
+            await jobcenterChosen.SafeClickAsync();
+            await Task.Delay(1000);
+
+            // Wait for the search input to be visible
+            var searchInput = Arguments.Page.Locator("#jobCenterCode_chosen .chosen-search-input");
+            await searchInput.WaitForAsync(new() { Timeout = 10000 });
+
+            // Type to search for the jobcenter - use just "København" to match
+            string searchTerm = jobcenterName.Split('(')[0].Trim(); // Extract just "København"
+            await searchInput.FillAsync(searchTerm);
+
+            await Task.Delay(1000);
+
+            // Select the specific jobcenter option from the results
+            var jobcenterOption = Arguments.Page.Locator("#jobCenterCode_chosen .chosen-results .active-result")
+                .Filter(new() { HasText = jobcenterName });
+
+            await jobcenterOption.SafeClickAsync();
+
+            await Task.Delay(1000);
+
+            // Click the search button - it's within the form
+            var searchButton = Arguments.Page.Locator("input.actionButton[type='submit'][value='Søg']");
+            await searchButton.SafeClickAsync();
+
+            // Wait for results to load
+            await Task.Delay(3000);
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 20000 });
+
+            return new SearchResultsPage(arguments);
+        });
     }
 
     public async Task<string> GetCprNumberAsync(SearchOptions options)
@@ -78,7 +127,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
             }
             else
             {
-                Console.WriteLine("Matching cell not found.");
+                await Console.Out.WriteLineAsync("Matching cell not found.");
             }
 
             var addressLocator = helpPage.Locator("table.detailView tr td:has-text('Adresse')").First;
@@ -157,14 +206,14 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
 
             if (attempt < maxRetries)
             {
-                Console.WriteLine($"Retrying... ({attempt}/{maxRetries})");
+                await Console.Out.WriteLineAsync($"Retrying... ({attempt}/{maxRetries})");
 
                 // Call the same method with the original parameters, but increment the attempt count
                 return await GetRandomTestMitID(options, attempt, maxRetries);
             }
             else
             {
-                Console.WriteLine("Max retries reached. Returning error message.");
+                await Console.Out.WriteLineAsync("Max retries reached. Returning error message.");
                 return "Error: Unable to fetch MitID after multiple attempts.";
             }
         }

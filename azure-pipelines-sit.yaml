@@ -6,7 +6,7 @@ trigger:
   branches:
     include:
       - "2025-2/master"
-      - "2025-2/test-starcloud"
+      - "2025-3/master"
 
 variables:
   - group: SIG

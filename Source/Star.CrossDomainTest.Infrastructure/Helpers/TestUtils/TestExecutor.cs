@@ -497,29 +497,18 @@ public class TestExecutor : IAsyncDisposable
         var browserContext = await GetBrowserContext(addSfUiCert: false);
         var page = await browserContext.NewPageAsync();
 
-        return new JobnetClassicTestContext(CreateArguments(page, "jobnetclassic".GetExternalEnvironmentUrl()));
+        return new JobnetClassicTestContext(CreateArguments(page, "jobnetClassic".GetExternalEnvironmentUrl()));
     }
 
     /// <summary>
     /// Gives access to Jobnet for making UI tests in a strongly typed manner.
     /// Requires that the Jobnet web app is added to the environment.
     /// </summary>
-    public async Task<JobnetTestContext> CreateJobnetContext()
-    {
-        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
-        IPage page = await browserContext.NewPageAsync();
-        string url = "https://jobnetui.star.localhost/";
-
-        return new JobnetTestContext(CreateArguments(page, url));
-    }
-
     public async Task<JobnetTestContext> CreateExternalJobnetContext()
     {
         IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true);
         IPage page = await browserContext.NewPageAsync();
-        string url = "https://jobnetui.star.localhost/";
-
-        return new JobnetTestContext(CreateArguments(page, "jobnet".GetExternalEnvironmentUrl()));
+        return new JobnetTestContext(CreateArguments(page, "jobnetUi".GetExternalEnvironmentUrl()));
     }
 
     /// <summary>

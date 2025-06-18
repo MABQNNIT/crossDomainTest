@@ -395,7 +395,7 @@ public class TestPersonBuilder : ITestPersonBuilder
             CreateTask(matchTestPersonCreator, _matchTestPersonCreatorActions),
             CreateTask(ydelsesudstillingTestPersonCreator, _ydelsesudstillingTestPersonCreatorActions),
             CreateTask(medlemskabstilknytningTestPersonCreator, _medlemskabstilknytningTestPersonCreatorActions),
-            //CreateTask(testIdentityCreator, _testIdentityCreatorActions)
+            CreateTask(testIdentityCreator, _testIdentityCreatorActions)
         };
 
         foreach (Task t in tasks.Where(x => x != null))

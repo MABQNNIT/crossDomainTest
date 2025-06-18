@@ -22,11 +22,11 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Star.EksternKommunikation.Events" Version="2025.3.18" />
-    <PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2025.3.8" />
-    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.3.7" />
-    <PackageReference Include="Star.Foundation.WebApiCore.TestSuite" Version="2025.3.11" />
-    <PackageReference Include="Star.Borgerkommunikation.Events" Version="2025.3.26" />
+    <PackageReference Include="Star.EksternKommunikation.Events" Version="2025.3.21" />
+    <PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2025.3.9" />
+    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.3.10" />
+    <PackageReference Include="Star.Foundation.WebApiCore.TestSuite" Version="2025.3.14" />
+    <PackageReference Include="Star.Borgerkommunikation.Events" Version="2025.3.31" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj" />

@@ -17,11 +17,11 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils
     public interface ITestPersonBuilder
     {
         Task<TestPerson> Build(IContainerEnvironment containerEnvironment);
-        ITestPersonBuilder DemoBool(bool mandatoryBool, bool? nullableBool, bool boolWithDefault = true, bool? nullableBoolWithDefault = true);
-        ITestPersonBuilder DemoCodeList(ContactGroupTypeCodeList mandatoryCodeList, ContactGroupTypeCodeList? nullableCodeList, ContactGroupTypeCodeList mandatoryCodeListWithDefaultValue = ContactGroupTypeCodeList.Kontanthjaelpsmodtager, ContactGroupTypeCodeList? nullableCodeListWithDefaultValue = ContactGroupTypeCodeList.Revalidering);
-        ITestPersonBuilder DemoDateTime(DateTime mandatoryDateTime, DateTime? nullableDateTime, DateOnly mandatoryDate, DateOnly? nullableDate);
-        ITestPersonBuilder DemoGuid(Guid mandatoryGuid, Guid? nullableGuid);
-        ITestPersonBuilder DemoString(string mandatoryString, string? nullableString, string mandatoryStringWithDefaultValue = "test", string? nullablemStringWithDefaultValue = "test");
+        //ITestPersonBuilder DemoBool(bool mandatoryBool, bool? nullableBool, bool boolWithDefault = true, bool? nullableBoolWithDefault = true);
+        //ITestPersonBuilder DemoCodeList(ContactGroupTypeCodeList mandatoryCodeList, ContactGroupTypeCodeList? nullableCodeList, ContactGroupTypeCodeList mandatoryCodeListWithDefaultValue = ContactGroupTypeCodeList.Kontanthjaelpsmodtager, ContactGroupTypeCodeList? nullableCodeListWithDefaultValue = ContactGroupTypeCodeList.Revalidering);
+        //ITestPersonBuilder DemoDateTime(DateTime mandatoryDateTime, DateTime? nullableDateTime, DateOnly mandatoryDate, DateOnly? nullableDate);
+        //ITestPersonBuilder DemoGuid(Guid mandatoryGuid, Guid? nullableGuid);
+        //ITestPersonBuilder DemoString(string mandatoryString, string? nullableString, string mandatoryStringWithDefaultValue = "test", string? nullablemStringWithDefaultValue = "test");
         ITestPersonBuilder InBorgerindsats(Action<IBorgerindsatsTestPersonCreator> action);
         ITestPersonBuilder InBorgerkommunikation(Action<IBorgerkommunikationTestPersonCreator> action);
         ITestPersonBuilder InEksterneData(Action<IEksterneDataTestPersonCreator> action);
@@ -34,7 +34,7 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils
         ITestPersonBuilder InYdelsesudstilling(Action<IYdelsesudstillingTestPersonCreator> action);
         ITestPersonBuilder WithAge(int age);
         ITestPersonBuilder WithAge(int minAge, int maxAge);
-        ITestPersonBuilder WithContactGroup(ContactGroupTypeCodeList contactGroup, DateTime startDate, DateTime? endDate);
+        ITestPersonBuilder WithContactGroup(ContactGroupTypeCodeList contactGroup, DateTime startDate, DateTime? endDate = null);
         ITestPersonBuilder WithCpr(string cpr);
         ITestPersonBuilder WithDefaultCv();
         ITestPersonBuilder WithExternalOperatorRun(string cvr = "12345678", string jobCenterCode = "10100", DateTime? startDate = null, DateTime? endDate = null);

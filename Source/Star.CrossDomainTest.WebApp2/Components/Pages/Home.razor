@@ -61,6 +61,7 @@
                         <MudButton Variant="Variant.Outlined" Color="Color.Secondary" StartIcon="@Icons.Material.Filled.Save" Disabled="@(_builderMethodInvocations.Count == 0)" OnClick="@(() => SavePerson(_builderMethodInvocations))">Save</MudButton>
                     </MudStack>
                     <MudItem>
+                        @* <MudButton Variant="Variant.Outlined" Color="Color.Secondary" OnClick="PickPersona">Pick Persona</MudButton> *@
                         <MudFileUpload Accept=".json" T="IBrowserFile" FilesChanged="UploadPerson" MaximumFileCount="1" Disabled="@(_builderMethodInvocations.Count > 0)">
                             <ActivatorContent>
                                 <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.UploadFile">Upload</MudButton>
@@ -128,6 +129,10 @@
         </MudCard>
     </MudItem>
 </MudGrid>
+
+<MudOverlay Visible="_isBuilding" DarkBackground="true">
+    <MudProgressCircular Color="Color.Surface" Indeterminate="true" />
+</MudOverlay>
 
 <script>
     window.downloadFile = (fileName, contentType, base64Data) => {

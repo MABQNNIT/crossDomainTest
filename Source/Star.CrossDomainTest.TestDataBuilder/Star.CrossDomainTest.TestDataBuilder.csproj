@@ -19,6 +19,7 @@
   <ItemGroup>
     <PackageReference Include="MudBlazor" Version="8.*" />
     <PackageReference Include="Castle.Core" Version="5.2.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite" Version="8.0.16" />
   </ItemGroup>
 
 </Project>

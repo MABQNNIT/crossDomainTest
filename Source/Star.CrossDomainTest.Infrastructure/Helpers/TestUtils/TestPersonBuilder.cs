@@ -277,7 +277,7 @@ public class TestPersonBuilder : ITestPersonBuilder
     }
 
     [Description("Kontaktgruppe")]
-    public ITestPersonBuilder WithContactGroup(ContactGroupTypeCodeList contactGroup, DateTime startDate, DateTime? endDate)
+    public ITestPersonBuilder WithContactGroup(ContactGroupTypeCodeList contactGroup, DateTime startDate, DateTime? endDate = null)
     {
         _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithContactGroup(contactGroup, startDate, endDate));
         _eksternKommunikationTestPersonCreatorActions.Add(creator => creator?.WithContactGroup(contactGroup, startDate, endDate));
@@ -372,7 +372,7 @@ public class TestPersonBuilder : ITestPersonBuilder
         IVirksomhedsIndsatsTestPersonCreator? virksomhedsIndsatsTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasVirksomhedsIndsats ? null : new VirksomhedsIndsatsTestPersonCreatorFactory().Create(containerEnvironment.VirksomhedsIndsats.Database.GetConnectionString(true));
         IMatchTestPersonCreator? matchTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasMatch ? null : new MatchTestPersonCreatorFactory().Create(containerEnvironment.Match.Database.GetConnectionString(true));
         IYdelsesudstillingTestPersonCreator? ydelsesudstillingTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasYdelsesudstilling ? null : new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironment.Ydelsesudstilling.Database.GetConnectionString(true));
-        ITestIdentityCreator? testIdentityCreator = !containerEnvironment.ActiveEnvironments.HasAuthAccessEngine ? null : new TestIdentityCreatorFactory().Create(containerEnvironment.AuthAccessEngine.Database.GetConnectionString(true));
+        //ITestIdentityCreator? testIdentityCreator = !containerEnvironment.ActiveEnvironments.HasAuthAccessEngine ? null : new TestIdentityCreatorFactory().Create(containerEnvironment.AuthAccessEngine.Database.GetConnectionString(true));
         IMedlemskabstilknytningTestPersonCreator? medlemskabstilknytningTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasMedlemskabstilknytning ? null : new MedlemskabstilknytningTestPersonCreator(containerEnvironment.Medlemskabstilknytning.Database.GetConnectionString(true));
 
         Task? CreateTask<T>(T? creator, List<Action<T?>> actions)

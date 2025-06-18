@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.JSInterop;
 using MudBlazor;
+using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
@@ -10,6 +11,7 @@ using Star.CrossDomainTest.TestDataBuilder.BuilderInvocation;
 using Star.CrossDomainTest.TestDataBuilder.BuilderMethodExtraction;
 using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 using Star.CrossDomainTest.TestDataBuilder.PersonaProviderLogic;
+using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Security;
 
 namespace Star.CrossDomainTest.WebApp2.Components.Pages;
@@ -39,7 +41,7 @@ public partial class Home : ComponentBase
 
     protected override void OnInitialized()
     {
-        _builderMethodDefinitions = BuilderMethodExtractor.Extract(typeof(TestPersonBuilder))
+        _builderMethodDefinitions = BuilderMethodExtractor.Extract(typeof(ITestPersonBuilder))
             .OrderBy(x => x.Name)
             .GroupBy(x => new { x.Name, x.ParentDomain })
             .Select(x => x.First())
@@ -189,6 +191,21 @@ public partial class Home : ComponentBase
         _builderMethodInvocations.Replace(builderMethodInput, copyOfbuilderMethodInput);
     }
 
+    public async Task PickPersona()
+    {
+        DialogOptions options = new() { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true };
+        IDialogReference reference = await DialogService.ShowAsync<PersonaPickerDialog>("adf", options);
+
+        DialogResult? dialogResult = await reference.Result;
+
+        if (dialogResult.Canceled)
+        {
+            return;
+        }
+
+        Persona persona = (Persona)dialogResult.Data;
+    }
+
     public void UsePersona(Persona persona)
     {
         _builderMethodInvocations = persona.BuilderMethodInvocations.ToList();
@@ -207,34 +224,64 @@ public partial class Home : ComponentBase
         }
     }
 
+    private bool _isBuilding = false;
+
     public async Task Build(Microsoft.AspNetCore.Components.Web.MouseEventArgs args)
     {
-        var environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
-        //.WithJobSearch()
-        //.WithEksternKommunikation()
-        //.WithEksterneData()
-        //.WithKomposit()
-        //.WithTaxonomy()
-        //.WithBorgerkommunikation();
-        .WithVisiteringOgStatus();
-        //.WithKontaktforloeb()
-        //.WithBorgerindsats();
-        //.WithVirksomhedsindsats()
-        //.WithMatch()
-        //.WithYdelsesudstilling()
-        //.WithAuthAccessEngine()
-        //.WithMedlemskabstilknytning();
+        try
+        {
+            _isBuilding = true;
+            await Task.Delay(100);
+            StateHasChanged();
 
-        IContainerEnvironment environment = await environmentBuilder.StartEnvironment(x => Task.CompletedTask);
+            var environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+                .WithJobSearch()
+                .WithEksternKommunikation()
+                .WithEksterneData()
+                .WithKomposit()
+                .WithTaxonomy()
+                .WithBorgerkommunikation()
+                .WithVisiteringOgStatus()
+                .WithKontaktforloeb()
+                .WithBorgerindsats()
+                .WithVirksomhedsindsats()
+                .WithMatch()
+                .WithYdelsesudstilling()
+                .WithMedlemskabstilknytning()
+                .WithAuthAccessEngine();
 
-        // Tasken kan ikke awaites direkte, da det giver deadlocks
-        TestPerson testPerson = await Task.Run(() => BuilderInvoker.Invoke(_builderMethodInvocations, environment));
+            IContainerEnvironment environment = await environmentBuilder.StartEnvironment(x => Task.CompletedTask);
 
-        _historyItems.Insert(0, PersonaBuilder.BuildPersona(_builderMethodInvocations.ToArray()));
+            //await SeedDatabase(environment);
 
-        _builderMethodInvocations.Clear();
+            // Tasken kan ikke awaites direkte, da det giver deadlocks
+            TestPerson testPerson = await Task.Run(() => BuilderInvoker.Invoke(_builderMethodInvocations, environment));
 
-        await DialogService.ShowMessageBox("Info", "Person successfully created");
+            _historyItems.Insert(0, PersonaBuilder.BuildPersona(_builderMethodInvocations.ToArray()));
+
+            _builderMethodInvocations.Clear();
+
+            _isBuilding = false;
+
+            await DialogService.ShowMessageBox("Info", "Person successfully created");
+        }
+        finally
+        {
+            _isBuilding = false;
+        }
+    }
+
+    private static async Task SeedDatabase(IContainerEnvironment environment)
+    {
+        var securityContext = new SecurityContextBuilder()
+            .WithCallingAuthority(OrganisationTypeCodeList.STAR, StarApplication.Borgerkommunikation)
+            .WithImpersonatedAuthority(OrganisationTypeCodeList.STAR, StarApplication.Borgerkommunikation)
+            .WithCaller("FullName", "Identifier")
+            .Build();
+
+        await new Star.Borgerkommunikation.CrossDomainTest.BorgerkommunikationStaticTestDataCreatorFactory()
+            .Create(environment.Borgerkommunikation.Database.GetConnectionString(true))
+            .Create(securityContext);
     }
 
     public async Task SavePerson(IEnumerable<BuilderMethodInvocation> builderMethodInvocations)

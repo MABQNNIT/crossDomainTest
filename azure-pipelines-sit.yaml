@@ -64,4 +64,4 @@ stages:
   - template: ./azure-pipelines-run.yaml
     parameters:
       IsScheduled: false
-      Environments: [t6]
+      Environments: [t6,t7,t8]

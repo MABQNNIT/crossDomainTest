@@ -263,7 +263,7 @@ public partial class Home : ComponentBase
 
             _isBuilding = false;
 
-            await DialogService.ShowMessageBox("Info", "Person successfully created");
+            await DialogService.ShowMessageBox("Info", "Person successfully created " + testPerson.CivilRegistrationIdentifier);
         }
         finally
         {

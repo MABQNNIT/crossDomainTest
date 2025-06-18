@@ -29,8 +29,8 @@
 		<PackageReference Include="Microsoft.Extensions.Http" Version="9.0.5" />
 		<PackageReference Include="Microsoft.Extensions.Http.Polly" Version="9.0.5" />
 		<PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
-		<PackageReference Include="Star.AuthAccessEngine.CodeLists" Version="2025.3.12" />
-		<PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="2025.3.12" />
+		<!--<PackageReference Include="Star.AuthAccessEngine.CodeLists" Version="2025.3.12" />
+		<PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="2025.3.12" />-->
 		<PackageReference Include="Star.Borgerindsats.ClientApi" Version="2025.3.34" />
 		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.3.34" />
 		<PackageReference Include="Star.Borgerkommunikation.ClientApi" Version="2025.3.31" />

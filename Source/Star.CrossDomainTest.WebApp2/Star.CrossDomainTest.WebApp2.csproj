@@ -14,9 +14,9 @@
   <ItemGroup>
     <PackageReference Include="MudBlazor" Version="8.*" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite" Version="8.0.16" />
-    <PackageReference Update="Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite">
-      <PrivateAssets>none</PrivateAssets>
-    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.16" />
     <PackageReference Include="Star.Foundation.Communication" Version="2025.3.14" />
   </ItemGroup>
 

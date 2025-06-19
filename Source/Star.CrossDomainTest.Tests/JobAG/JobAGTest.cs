@@ -8,10 +8,10 @@ namespace Star.CrossDomainTest.Tests.JobAG;
 [Category("UiTest")]
 public class JobAGTest : TestBase
 {
-    [Test, Owner(Team.Plan)]
+    [Test, Owner(Team.Virksomhed)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
-    public async Task VerifyAmpPortalPageLoads()
+    public async Task VerifyPage()
     {
     }
 }

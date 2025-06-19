@@ -26,5 +26,7 @@ namespace Star.CrossDomainTest.TestDataBuilder
 
             return PersonaSerializer.Deserialize(json);
         }
+
+        public override string ToString() => Name;
     }
 }

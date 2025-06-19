@@ -57,7 +57,7 @@ public partial class Home : ComponentBase
             },
             Children = new List<TreeItemData<MyTreeItemData>>(),
             Expandable = true,
-            Expanded = true,
+            Expanded = true
         };
 
         TreeItems.Add(root);
@@ -105,7 +105,8 @@ public partial class Home : ComponentBase
                     {
                         MethodDefinition = methodDefinition,
                         Application = methodDefinition.ParentDomain
-                    }
+                    },
+                    Expanded = false,
                 });
 
                 //domainRoot.Children.Add(new TreeNode(methodDefinition.Name, methodDefinition.ParentDomain, methodDefinition));
@@ -193,8 +194,8 @@ public partial class Home : ComponentBase
 
     public async Task PickPersona()
     {
-        DialogOptions options = new() { MaxWidth = MaxWidth.Medium, FullWidth = true, CloseButton = true };
-        IDialogReference reference = await DialogService.ShowAsync<PersonaPickerDialog>("adf", options);
+        DialogOptions options = new() { MaxWidth = MaxWidth.Small, FullWidth = true, CloseButton = true };
+        IDialogReference reference = await DialogService.ShowAsync<PersonaPickerDialog>("", options);
 
         DialogResult? dialogResult = await reference.Result;
 
@@ -203,11 +204,26 @@ public partial class Home : ComponentBase
             return;
         }
 
-        Persona persona = (Persona)dialogResult.Data;
+        if (dialogResult.Data is Persona persona)
+        {
+            _builderMethodInvocations = persona.BuilderMethodInvocations.ToList();
+        }
+        else
+        {
+            throw new ArgumentException();
+        }
     }
 
-    public void UsePersona(Persona persona)
+    public async Task UsePersona(Persona persona)
     {
+        if (_builderMethodInvocations.Any())
+        {
+            if (!await DialogService.ConfirmAsync("Confimation", "Replace existing builder methods?"))
+            {
+                return;
+            }
+        }
+
         _builderMethodInvocations = persona.BuilderMethodInvocations.ToList();
     }
 

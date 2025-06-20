@@ -14,7 +14,7 @@ pod:
 ######### NETWORK VALUES #########
 network:
   defaults:
-    domain: starplatform.dk # The default domain for the endpoints
+    domain: starcloud.dk # The default domain for the endpoints
 
     environment:
       extend: false
@@ -23,117 +23,117 @@ network:
     # IAM
     identityserverbackend:
       name: identityserver
-      domain: starplatform.dk
+      domain: starcloud.dk
     medlemskabstilknytning:
       name: medlemskabstilknytning
-      domain: starplatform.dk
+      domain: starcloud.dk
     authaccessengine:
       name: authaccessengine
-      domain: starplatform.dk
+      domain: starcloud.dk
     authaccessengineInternal:
       name: authaccessengine-internal
-      domain: starplatform.dk
+      domain: starcloud.dk
     starLoginCertificateOidc:
       name: certificatelogin
-      domain: starplatform.dk
+      domain: starcloud.dk
     nemLoginOidc:
       name: nemlogin
-      domain: starplatform.dk
+      domain: starcloud.dk
     starLoginKombitOidc:
       name: kombitlogin
-      domain: starplatform.dk
+      domain: starcloud.dk
     starLoginTestOidc:
       name: testlogin
-      domain: starplatform.dk
+      domain: starcloud.dk
 
     # Domains
     ydelsesudstilling:
       name: ydelsesudstilling
-      domain: starplatform.dk
+      domain: starcloud.dk
     taxonomy:
       name: taxonomy
-      domain: starplatform.dk
+      domain: starcloud.dk
     eksternedata:
       name: eksternedata
-      domain: starplatform.dk
+      domain: starcloud.dk
     eksternkommunikation:
       name: eksternkommunikation
-      domain: starplatform.dk
+      domain: starcloud.dk
     komposit:
       name: komposit
-      domain: starplatform.dk
+      domain: starcloud.dk
     kontaktforloeb:
       name: kontaktforloeb
-      domain: starplatform.dk
+      domain: starcloud.dk
     match:
       name: match
-      domain: starplatform.dk
+      domain: starcloud.dk
     jobsearch:
       name: jobsearch
-      domain: starplatform.dk
+      domain: starcloud.dk
     virksomhedsindsats:
       name: virksomhedsindsats
-      domain: starplatform.dk
+      domain: starcloud.dk
     virksomhedsordning:
       name: virksomhedsordning
-      domain: starplatform.dk
+      domain: starcloud.dk
     borgerindsats:
       name: borgerindsats
-      domain: starplatform.dk
+      domain: starcloud.dk
     borgerkommunikation:
       name: borgerkommunikation
-      domain: starplatform.dk
+      domain: starcloud.dk
     visiteringogstatus:
       name: visiteringogstatus
-      domain: starplatform.dk
+      domain: starcloud.dk
 
     # Frontends
     starTools:
       name: tools
-      domain: starplatform.dk
+      domain: starcloud.dk
     stargateUi:
       name: brugeradministration
-      domain: starplatform.dk
+      domain: starcloud.dk
     stargateBff:
       name: brugeradministration
-      domain: starplatform.dk
+      domain: starcloud.dk
     taxonomyAdminUi:
       name: taxonomyadmin
-      domain: starplatform.dk
+      domain: starcloud.dk
     taxonomyAdminBff:
       name: taxonomyadmin
-      domain: starplatform.dk
+      domain: starcloud.dk
     jobagUi:
       name: jobag
-      domain: starplatform.dk
+      domain: starcloud.dk
     jobagBff:
       name: jobag
-      domain: starplatform.dk
+      domain: starcloud.dk
     jobnetUi:
       name: jobnet
-      domain: starplatform.dk
+      domain: starcloud.dk
     jobnetBff:
       name: jobnet
-      domain: starplatform.dk
+      domain: starcloud.dk
     lss:
       name: landssupport
-      domain: starplatform.dk
+      domain: starcloud.dk
     starloginUi:
       name: login
-      domain: starplatform.dk
+      domain: starcloud.dk
     vitasWeb:
       name: vitasweb
-      domain: starplatform.dk
+      domain: starcloud.dk
     revi:
       name: kommunalrevision
-      domain: starplatform.dk
+      domain: starcloud.dk
     # CMS
     borgerCms:
       name: borgercms
-      domain: starplatform.dk
+      domain: starcloud.dk
     virksomhedCms:
       name: virksomhedcms
-      domain: starplatform.dk
+      domain: starcloud.dk
 
     # Classic
     dfdg:
@@ -186,7 +186,7 @@ certificates:
 apm:
   external:
     enabled: true
-    server: "https://apm-test.intern.starplatform.dk:8200"
+    server: "https://apm-test.intern.starcloud.dk:8200"
 
 ######### REDIS VALUES #########
 redis:

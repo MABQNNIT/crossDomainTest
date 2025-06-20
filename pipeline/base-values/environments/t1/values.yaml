@@ -3,8 +3,3 @@ network:
     environment:
       extend: true
       name: t1
-
-  endpoints:
-    lss:
-      name: landssupport
-      domain: startest.dk

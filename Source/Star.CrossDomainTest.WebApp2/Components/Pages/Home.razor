@@ -10,7 +10,7 @@
             </MudCardContent>
             <MudTreeView Items="@TreeItems" Class="pb-2 pr-2" T="MyTreeItemData">
                 <ItemTemplate Context="item">
-                    <MudTreeViewItem Items="item.Children" OnClick="@(() => AddBuilderMethod(item))" T="MyTreeItemData">
+                    <MudTreeViewItem Expanded="item.Expanded" Items="item.Children" OnClick="@(() => AddBuilderMethod(item))" T="MyTreeItemData">
                         <BodyContent>
                             @if(item.Children?.Any() == true)
                             {
@@ -45,7 +45,9 @@
                                 <MudText Typo="Typo.caption" Class="mud-list-item-secondary-text pt-1 ellipsis-text" >@method.ToString()</MudText>
                             </MudItem>
                             <MudItem Class="">
-                                <MudIconButton Icon="@Icons.Material.Filled.Delete" aria-label="delete" OnClick="@(() => RemoveBuilderMethod(method))" />
+                                <MudTooltip Text="Remove">
+                                    <MudIconButton Icon="@Icons.Material.Filled.Delete" aria-label="delete" OnClick="@(() => RemoveBuilderMethod(method))" />
+                                </MudTooltip>
                             </MudItem>
                         </MudStack>
                     </MudListItem>
@@ -59,7 +61,7 @@
                     <MudButton Variant="Variant.Outlined" Color="Color.Secondary" StartIcon="@Icons.Material.Filled.Delete" Disabled="@(_builderMethodInvocations.Count == 0)" OnClick="Clear">Clear</MudButton>
                     <MudButton Variant="Variant.Outlined" Color="Color.Secondary" StartIcon="@Icons.Material.Filled.Save" Disabled="@(_builderMethodInvocations.Count == 0)" OnClick="@(() => SavePerson(_builderMethodInvocations))">Save</MudButton>
                     <MudSpacer />
-                    <MudMenu Label="Pick persona" Variant="Variant.Filled" Color="Color.Primary" Disabled="@(_builderMethodInvocations.Count > 0)">
+                    <MudMenu StartIcon="@Icons.Material.Filled.Person" Label="Use persona" Variant="Variant.Filled" Color="Color.Primary" Disabled="@(_builderMethodInvocations.Count > 0)">
                         @foreach (var persona in _personas)
                         {
                             <MudMenuItem Label="@persona.Name" OnClick="@(() => UsePersona(persona))" />
@@ -86,13 +88,22 @@
                     <MudListItem>
                         <MudItem Class="d-flex justify-space-between flex-grow-1 gap-4 max-width-100" style="max-width:100%">
                             <MudItem Class="ellipsis-text">
-                                <MudText Typo="Typo.body1">@historyItem.Name</MudText>
-                                <MudText Typo="Typo.caption" Class="mud-list-item-secondary-text ellipsis-text">@historyItem.Description</MudText>
+                                <MudText Typo="Typo.body1">@historyItem.Persona.Name</MudText>
+                                <MudText Typo="Typo.caption" Class="mud-list-item-secondary-text ellipsis-text">@historyItem.Persona.Description</MudText>
                             </MudItem>
                             <MudStack Row Class="" Spacing="0">
-                                <MudIconButton Icon="@Icons.Material.Filled.Save" aria-label="save" OnClick="@(() => SavePerson(historyItem))" />
-                                <MudIconButton Icon="@Icons.Material.Filled.PlayArrow" aria-label="use" OnClick="@(() => UsePersona(historyItem))" />
-                                <MudIconButton Icon="@Icons.Material.Filled.Delete" aria-label="delete" OnClick="@(() => _historyItems.Remove(historyItem))" />
+                                <MudTooltip Text="Copy CPR">
+                                    <MudIconButton Icon="@Icons.Material.Filled.ContentCopy" aria-label="copy" OnClick="@(() => CopyToClipboard(historyItem.Cpr))" />
+                                </MudTooltip>
+                                <MudTooltip Text="Save Persona">
+                                    <MudIconButton Icon="@Icons.Material.Filled.Save" aria-label="save" OnClick="@(() => SavePerson(historyItem.Persona))" />
+                                </MudTooltip>
+                                <MudTooltip Text="Use Persona">
+                                    <MudIconButton Icon="@Icons.Material.Filled.PlayArrow" aria-label="use" OnClick="@(() => UsePersona(historyItem.Persona))" />
+                                </MudTooltip>
+                                <MudTooltip Text="Remove">
+                                    <MudIconButton Icon="@Icons.Material.Filled.Delete" aria-label="delete" OnClick="@(() => _historyItems.Remove(historyItem))" />
+                                </MudTooltip>
                             </MudStack>
                         </MudItem>
                     </MudListItem>
@@ -102,7 +113,7 @@
             </MudList>
             <MudCardActions>
                 <MudItem Class="pa-2">
-                    <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Delete" Color="Color.Secondary" Disabled="@(_historyItems.Count == 0)" Class="mr-2">Clear</MudButton>
+                    <MudButton Variant="Variant.Outlined" StartIcon="@Icons.Material.Filled.Delete" Color="Color.Secondary" Disabled="@(_historyItems.Count == 0)" Class="mr-2" OnClick="ClearHistory">Clear</MudButton>
                 </MudItem>
             </MudCardActions>
         </MudCard>
@@ -133,10 +144,6 @@
         </MudCard>
     </MudItem> *@
 </MudGrid>
-
-<MudOverlay Visible="_isBuilding" DarkBackground="true">
-    <MudProgressCircular Color="Color.Surface" Indeterminate="true" />
-</MudOverlay>
 
 <script>
     window.downloadFile = (fileName, contentType, base64Data) => {

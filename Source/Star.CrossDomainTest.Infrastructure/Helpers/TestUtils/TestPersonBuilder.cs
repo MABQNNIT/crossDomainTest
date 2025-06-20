@@ -252,7 +252,7 @@ public class TestPersonBuilder : ITestPersonBuilder
     [Description("CV")]
     public ITestPersonBuilder WithDefaultCv()
     {
-        _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithCv(cv => cv.WithEverydayLifeInfo()));
+        _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithCv(cv => cv.WithEverydayLifeInfo().WithJobTarget()));
         return this;
     }
 

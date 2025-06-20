@@ -119,11 +119,26 @@ internal class PersonaProvider : IPersonaProvider
             {
                 Name = parameters[i].Name,
                 Type = parameters[i].ParameterType,
-                Value = x,
+                Value = GetValue(x),
                 Required = parameters[i].IsNullable()
             })
             .ToArray()
         };
+    }
+
+    private static object? GetValue(object? input)
+    {
+        if (input is null)
+        {
+            return null;
+        }
+
+        if (input.GetType().IsEnum)
+        {
+            return (int)input;
+        }
+
+        return input;
     }
 
     private class FakeDataCatalog : DataCatalog

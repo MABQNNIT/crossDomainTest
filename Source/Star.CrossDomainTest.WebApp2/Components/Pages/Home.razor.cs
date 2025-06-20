@@ -21,7 +21,7 @@ public partial class Home : ComponentBase
     private List<BuilderMethodDefinition> _builderMethodDefinitions = [];
     private List<BuilderMethodInvocation> _builderMethodInvocations = [];
     private List<Persona> _personas = [];
-    private List<Persona> _historyItems = [];
+    private List<HistoryItem> _historyItems = [];
     public List<TreeItemData<MyTreeItemData>> TreeItems { get; set; } = new();
 
     [Inject]
@@ -192,38 +192,8 @@ public partial class Home : ComponentBase
         _builderMethodInvocations.Replace(builderMethodInput, copyOfbuilderMethodInput);
     }
 
-    public async Task PickPersona()
-    {
-        DialogOptions options = new() { MaxWidth = MaxWidth.Small, FullWidth = true, CloseButton = true };
-        IDialogReference reference = await DialogService.ShowAsync<PersonaPickerDialog>("", options);
-
-        DialogResult? dialogResult = await reference.Result;
-
-        if (dialogResult.Canceled)
-        {
-            return;
-        }
-
-        if (dialogResult.Data is Persona persona)
-        {
-            _builderMethodInvocations = persona.BuilderMethodInvocations.ToList();
-        }
-        else
-        {
-            throw new ArgumentException();
-        }
-    }
-
     public async Task UsePersona(Persona persona)
     {
-        if (_builderMethodInvocations.Any())
-        {
-            if (!await DialogService.ConfirmAsync("Confimation", "Replace existing builder methods?"))
-            {
-                return;
-            }
-        }
-
         _builderMethodInvocations = persona.BuilderMethodInvocations.ToList();
     }
 
@@ -240,13 +210,12 @@ public partial class Home : ComponentBase
         }
     }
 
-    private bool _isBuilding = false;
-
     public async Task Build(Microsoft.AspNetCore.Components.Web.MouseEventArgs args)
     {
         try
         {
-            _isBuilding = true;
+            await ShowLoadingDialog();
+
             await Task.Delay(100);
             StateHasChanged();
 
@@ -273,18 +242,34 @@ public partial class Home : ComponentBase
             // Tasken kan ikke awaites direkte, da det giver deadlocks
             TestPerson testPerson = await Task.Run(() => BuilderInvoker.Invoke(_builderMethodInvocations, environment));
 
-            _historyItems.Insert(0, PersonaBuilder.BuildPersona(_builderMethodInvocations.ToArray()));
+            var historyItem = new HistoryItem
+            {
+                Cpr = testPerson.CivilRegistrationIdentifier,
+                Persona = PersonaBuilder.BuildPersona(_builderMethodInvocations.ToArray())
+            };
+
+            _historyItems.Insert(0, historyItem);
 
             _builderMethodInvocations.Clear();
 
-            _isBuilding = false;
+            CloseLoadingDialog();
 
             await DialogService.ShowMessageBox("Info", "Person successfully created " + testPerson.CivilRegistrationIdentifier);
         }
         finally
         {
-            _isBuilding = false;
+            CloseLoadingDialog();
         }
+    }
+
+    public void ClearHistory()
+    {
+        _historyItems.Clear();
+    }
+
+    public async Task CopyToClipboard(string text)
+    {
+        await JavaScriptExecutor.InvokeVoidAsync("navigator.clipboard.writeText", text);
     }
 
     private static async Task SeedDatabase(IContainerEnvironment environment)
@@ -336,24 +321,47 @@ public partial class Home : ComponentBase
     //        case StarApplication: return Color.Fr
     //    }
     //}
-}
 
-public class MyTreeItemData
-{
-    public StarApplication? Application { get; init; }
-    public required BuilderMethodDefinition? MethodDefinition { get; init; }
-}
+    private IDialogReference? _loadingDialog;
 
-public class TreeNode : TreeItemData<string>
-{
-    public TreeNode(string text, StarApplication? application, BuilderMethodDefinition? methodDefinition) : base(text)
+
+    public async Task ShowLoadingDialog()
     {
-        Text = text;
-        Application = application;
-        MethodDefinition = methodDefinition;
+        var parameters = new DialogParameters();
+        var options = new DialogOptions
+        {
+            CloseOnEscapeKey = false,
+            BackdropClick = false,
+            NoHeader = true,
+            CloseButton = false,
+            FullWidth = false
+        };
+
+        _loadingDialog = await DialogService.ShowAsync<LoadingDialog>("", parameters, options);
     }
 
-    public StarApplication? Application { get; }
-    public BuilderMethodDefinition? MethodDefinition { get; }
-}
+    public void CloseLoadingDialog()
+    {
+        _loadingDialog?.Close();
+    }
 
+
+    public class MyTreeItemData
+    {
+        public StarApplication? Application { get; init; }
+        public required BuilderMethodDefinition? MethodDefinition { get; init; }
+    }
+
+    public class TreeNode : TreeItemData<string>
+    {
+        public TreeNode(string text, StarApplication? application, BuilderMethodDefinition? methodDefinition) : base(text)
+        {
+            Text = text;
+            Application = application;
+            MethodDefinition = methodDefinition;
+        }
+
+        public StarApplication? Application { get; }
+        public BuilderMethodDefinition? MethodDefinition { get; }
+    }
+}

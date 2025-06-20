@@ -1,6 +1,8 @@
-﻿namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
-{
+﻿using System.Diagnostics;
 
+namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
+{
+    [DebuggerDisplay("{Name} {Value}")]
     public class ParameterValue : ICloneable<ParameterValue>
     {
         public required string Name { get; set; }

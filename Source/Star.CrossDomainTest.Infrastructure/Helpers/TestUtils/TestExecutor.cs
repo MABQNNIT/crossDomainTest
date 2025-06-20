@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Configuration;
+﻿using Elastic.Apm.Api;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Playwright;
 using NUnit.Framework;
@@ -600,7 +601,7 @@ public class TestExecutor : IAsyncDisposable
             ];
         }
         _context ??= await _browser.NewContextAsync(contextOptions);
-
+        _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(70).TotalMilliseconds);
         return _context;
     }
 

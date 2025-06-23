@@ -123,8 +123,9 @@ public class LssTest : TestBase
     [Category("Miljoesikring")]
     public async Task EnrollCitizen()
     {
+
         var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
-        TestPersonBuilder builder = TestPersonBuilder.CreateFromCpr(cprs.First()); // Note to self: Bruge denne for CPR
+        ITestPersonBuilder builder = TestPersonBuilder.CreateFromCpr(cprs.First());
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
@@ -145,7 +146,7 @@ public class LssTest : TestBase
     [Category("Miljoesikring")]
     public async Task AdvancedPersonSearchTest()
     {
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             LssTestContext context = await executor.CreateLssContext();
@@ -165,7 +166,7 @@ public class LssTest : TestBase
             .WithBorgerkommunikation()
             .WithJobSearch();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog
+        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog
             .GetDagpengeModtager()
             .WithDefaultCv();
 
@@ -191,7 +192,7 @@ public class LssTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog
+        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog
             .GetDagpengeModtager()
             .WithDefaultCv();
 
@@ -225,7 +226,7 @@ public class LssTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog
+        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog
             .GetDagpengeModtager()
             .WithDefaultCv();
 

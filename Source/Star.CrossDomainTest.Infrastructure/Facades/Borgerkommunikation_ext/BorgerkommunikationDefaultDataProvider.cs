@@ -119,27 +119,6 @@
             throw new NotImplementedException();
         }
 
-        public UnemploymentFundV1Facade.CreateUnemploymentFundMembershipRequestDtoWrapper GetDefaultDataForCreateUnemploymentFundMembershipInUnemploymentFundV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public UnemploymentFundV1Facade.UpdateMembershipCancellationDtoWrapper GetDefaultDataForMembershipCancellationInUnemploymentFundV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public UnemploymentFundV1Facade.RecallMembershipRegistrationRequestDtoWrapper GetDefaultDataForRecallMembershipRegistrationInUnemploymentFundV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public UnemploymentFundV1Facade.UpdateMembershipRegistrationRequestDtoWrapper
-            GetDefaultDataForUpdateUnemploymentFundMembershipRegistrationInUnemploymentFundV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
         public UnemploymentFundMembershipV1Facade.CreateUnemploymentFundMembershipRequestDtoWrapper
             GetDefaultDataForCreateUnemploymentFundMembershipInUnemploymentFundMembershipV1Facade()
         {
@@ -227,6 +206,76 @@
         }
 
         public PersonkommentarV2Facade.UpdatePersonkommentarRequestDtoWrapper GetDefaultDataForUpdatePersonkommentarLegacyInPersonkommentarV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public FagprofessionelKontaktV2Facade.CreateFagprofessionelKontaktRequestDtoWrapper GetDefaultDataForCreateFagprofessionelKontaktInFagprofessionelKontaktV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public FagprofessionelKontaktV2Facade.CreateFagprofessionelKontaktForBorgerRequestDtoWrapper GetDefaultDataForCreateFagprofessionelKontaktForBorgerInFagprofessionelKontaktV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public FagprofessionelKontaktV2Facade.OpdateringFagprofessionelleKontakterRequestDtoWrapper GetDefaultDataForCreateFagprofessionelleKontakterInFagprofessionelKontaktV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public FagprofessionelKontaktV2Facade.DeleteFagprofessionelKontaktRequestDtoWrapper GetDefaultDataForDeleteFagprofessionelKontaktInFagprofessionelKontaktV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public FagprofessionelKontaktV2Facade.UpdateFagprofessionelKontaktRequestDtoWrapper GetDefaultDataForUpdateFagprofessionelKontaktInFagprofessionelKontaktV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public FagprofessionelKontaktV2Facade.UpdateFagprofessionelKontaktForBorgerRequestDtoWrapper GetDefaultDataForUpdateFagprofessionelKontaktForBorgerInFagprofessionelKontaktV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public FagprofessionelKontaktV2Facade.OpdateringFagprofessionelleKontakterRequestDtoWrapper GetDefaultDataForUpdateFagprofessionelleKontakterInFagprofessionelKontaktV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonGroupProjectV1Facade.CreateGroupProjectParticipatingAuthoritiesRequestDtoWrapper GetDefaultDataForCreateGroupProjectParticipatingAuthoritiesInPersonGroupProjectV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonGroupProjectV1Facade.CreatePersonGroupMarkingRequestDtoWrapper GetDefaultDataForCreatePersonGroupMarkingInPersonGroupProjectV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonGroupProjectV1Facade.CreatePersonGroupProjectRequestDtoWrapper GetDefaultDataForCreatePersonGroupProjectInPersonGroupProjectV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonGroupProjectV1Facade.DeleteGroupProjectParticipatingAuthorityRequestDtoWrapper GetDefaultDataForDeleteGroupProjectParticipatingAuthorityInPersonGroupProjectV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonGroupProjectV1Facade.GetPersonGroupProjectMarkingRequestDtoWrapper GetDefaultDataForGetPersonGroupProjectMarkingsInPersonGroupProjectV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonGroupProjectV1Facade.UpdatePersonGroupMarkingRequestDtoWrapper GetDefaultDataForUpdatePersonGroupMarkingInPersonGroupProjectV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonGroupProjectV1Facade.UpdatePersonGroupProjectRequestDtoWrapper GetDefaultDataForUpdatePersonGroupProjectInPersonGroupProjectV1Facade()
         {
             throw new NotImplementedException();
         }

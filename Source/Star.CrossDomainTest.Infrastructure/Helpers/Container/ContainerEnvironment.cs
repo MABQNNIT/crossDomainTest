@@ -14,7 +14,7 @@ internal class ContainerEnvironment : IContainerEnvironment
 
     public JobSearchEnvironment JobSearch { get; internal set; } = new(new(StarApplication.JobSearch), null);
     public EksterneDataEnvironment EksterneData { get; internal set; } = new(new DatabaseContext(StarApplication.EksterneData), new DatabaseContext("BiStaging"), null);
-    public EksternKommunikationEnvironment EksternKommunikation { get; internal set; } = new(new (StarApplication.EksternKommunikation));
+    public EksternKommunikationEnvironment EksternKommunikation { get; internal set; } = new(new(StarApplication.EksternKommunikation));
     public BorgerkommunikationEnvironment Borgerkommunikation { get; internal set; } = new(new(StarApplication.Borgerkommunikation));
     public VisiteringOgStatusEnvironment VisiteringOgStatus { get; internal set; } = new(new(StarApplication.VisiteringOgStatus));
     public KontaktforloebEnvironment Kontaktforloeb { get; internal set; } = new(new(StarApplication.Kontaktforloeb));
@@ -32,7 +32,7 @@ internal class ContainerEnvironment : IContainerEnvironment
     public IActiveEnvironments ActiveEnvironments { get; set; } = new ActiveEnvironments();
     //public DatabaseServer DatabaseServer { get; internal set; }
     public AuthAccessEngineEnvironment AuthAccessEngine { get; internal set; } = new(new("AuthAccessEngineDb"));
-    public MedlemskabstilknytningEnvironment Medlemskabstilknytning { get; internal set; } = new(new ("MedlemskabsTilknytningDb"));
+    public MedlemskabstilknytningEnvironment Medlemskabstilknytning { get; internal set; } = new(new("Medlemskabstilknytning"));
     public ApiGatewayEnvironment ApiGateway { get; internal set; } = new();
 
     public IEnumerable<IBusinessDomainEnvironment> GetBusinessDomains()

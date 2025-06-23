@@ -12,7 +12,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
         [Sequential]
         public Task PersonaTest_GetDagpengeModtager_ExpectNoError()
         {
-            return BuildPerson(TestPersonBuilder.DataCatalog.GetDagpengeModtager);
+            return BuildPerson((x, y) => TestPersonBuilder.DataCatalog.GetDagpengeModtager(null));
         }
 
         [Test, Owner(Team.Faellesteknisk)]
@@ -159,11 +159,11 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetOvergangsydelsesmodtager);
         }
 
-        private async Task BuildPerson(Func<string, string, TestPersonBuilder> getPersonBuilder)
+        private async Task BuildPerson(Func<string, string, ITestPersonBuilder> getPersonBuilder)
         {
             string jobCenter = "10100";
             string municipality = "101";
-            TestPersonBuilder builder = getPersonBuilder(jobCenter, municipality);
+            ITestPersonBuilder builder = getPersonBuilder(jobCenter, municipality);
 
             await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment))
             {

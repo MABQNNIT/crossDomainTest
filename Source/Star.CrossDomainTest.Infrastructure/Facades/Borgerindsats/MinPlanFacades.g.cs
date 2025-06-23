@@ -11,8 +11,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
         public MinPlanFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
             V1 = new MinPlanV1Facade(testPerson, securityContext, serviceProvider);
+            V2 = new MinPlanV2Facade(testPerson, securityContext, serviceProvider);
         }
 
         public MinPlanV1Facade V1 { get; }
+        public MinPlanV2Facade V2 { get; }
     }
 }

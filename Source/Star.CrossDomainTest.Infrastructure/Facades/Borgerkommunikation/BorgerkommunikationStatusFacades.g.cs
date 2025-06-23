@@ -14,11 +14,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
             V2 = new BorgerkommunikationStatusV2Facade(testPerson, securityContext, serviceProvider);
             V3 = new BorgerkommunikationStatusV3Facade(testPerson, securityContext, serviceProvider);
             V4 = new BorgerkommunikationStatusV4Facade(testPerson, securityContext, serviceProvider);
+            V5 = new BorgerkommunikationStatusV5Facade(testPerson, securityContext, serviceProvider);
         }
 
         public BorgerkommunikationStatusV1Facade V1 { get; }
         public BorgerkommunikationStatusV2Facade V2 { get; }
         public BorgerkommunikationStatusV3Facade V3 { get; }
         public BorgerkommunikationStatusV4Facade V4 { get; }
+        public BorgerkommunikationStatusV5Facade V5 { get; }
     }
 }

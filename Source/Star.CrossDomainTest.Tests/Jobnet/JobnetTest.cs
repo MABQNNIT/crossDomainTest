@@ -1,11 +1,16 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects.AdvanvedSearchBuilder;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.CodeLists;
+using NUnit.Framework;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects.AdvanvedSearchBuilder;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
-using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.AdvanvedSearchBuilder;
+using System.CodeDom.Compiler;
 
 namespace Star.CrossDomainTest.Tests.Jobnet;
 
@@ -22,7 +27,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -40,7 +45,7 @@ public class JobnetTest : TestBase
     public async Task TestJobnetCvOplysninger()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -64,10 +69,10 @@ public class JobnetTest : TestBase
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
     public async Task TestJobnetJoblog()
-    {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+                
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             LssTestContext lssContext = await executor.CreateLssContext();
@@ -108,7 +113,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -130,7 +135,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -151,7 +156,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -178,7 +183,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -197,7 +202,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -217,7 +222,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -240,16 +245,16 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginpage = await context.GotoLoginSide();
-            //await loginpage.AcceptCookies();
-            FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind();
-            await findJobUdenLogind.FilterAnsaettelsesVarighedFindJobUdenLogInd();
+            await findJobUdenLogind.FilterAnsættelsesVarighedFindJobUdenLogInd();
 
+            await findJobUdenLogind.FilterAnsættelsesVarighedFindJobUdenLogInd();
+            
         }
     }
 
@@ -260,7 +265,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -281,7 +286,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -302,7 +307,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -341,7 +346,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -361,7 +366,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -382,7 +387,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();        
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             LssTestContext lssContext = await executor.CreateLssContext();
@@ -395,16 +400,12 @@ public class JobnetTest : TestBase
             TestUser testUser = new TestUser(testMitIDUsername, "Test1234");
 
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
-            LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(testUser);
-            var gemtJobId = await findJobForside.OpretGemtJob();
-            Console.WriteLine(gemtJobId);
-            GemteJobsPage gemteJobsSide = await findJobForside.Menu.OpenGemteJob();
-            await gemteJobsSide.VerificerGemtJob(gemtJobId);
+            await findJobForside.SoegningFindJob();
 
-            //await findJobForside.AcceptCookies();
-        }
-    }
+            await findJobForside.SoegningFindJob();
+
+            GemteJobsPage gemteJobsSide = await findJobForside.Menu.OpenGemteJob();
+            
 
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]

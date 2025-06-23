@@ -55,12 +55,29 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
              }
         }
 
+        public async Task<GetContactInformationForPersonResponseDto> GetContactInformationForPerson()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetContactInformationForPersonAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
         public async Task<GetContactInformationResponseDto> GetPersonByEmailAddress(string emailAddressIdentifier)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetPersonByEmailAddressAsync(emailAddressIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetContactInformationResponseDto> GetPersonByMobilePhone(string mobilePhoneIdentifier)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetPersonByMobilePhoneAsync(mobilePhoneIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         protected override PersonContactInformationClient GetServiceClient(HttpClient httpClient) => new PersonContactInformationClient(httpClient);

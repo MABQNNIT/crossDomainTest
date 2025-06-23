@@ -1,4 +1,4 @@
-﻿using Star.AuthAccessEngine.CrossDomainTest;
+﻿//using Star.AuthAccessEngine.CrossDomainTest;
 using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CodeLists;
 using Star.Borgerkommunikation.CrossDomainTest;
@@ -19,7 +19,7 @@ using System.ComponentModel;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
-public class TestPersonBuilder
+public class TestPersonBuilder : ITestPersonBuilder
 {
     public static readonly DataCatalog DataCatalog = new();
     private string? _jobCenterCode = null;
@@ -37,45 +37,45 @@ public class TestPersonBuilder
     private readonly List<Action<IVirksomhedsIndsatsTestPersonCreator?>> _virksomhedsIndsatsTestPersonCreatorActions = new();
     private readonly List<Action<IMatchTestPersonCreator?>> _matchTestPersonCreatorActions = new();
     private readonly List<Action<IYdelsesudstillingTestPersonCreator?>> _ydelsesudstillingTestPersonCreatorActions = new();
-    private readonly List<Action<ITestIdentityCreator?>> _testIdentityCreatorActions = new();
+    //private readonly List<Action<ITestIdentityCreator?>> _testIdentityCreatorActions = new();
     private readonly List<Action<IMedlemskabstilknytningTestPersonCreator?>> _medlemskabstilknytningTestPersonCreatorActions = new();
 
     private TestPersonBuilder()
     {
     }
 
-    public static TestPersonBuilder Create()
+    public static ITestPersonBuilder Create()
     {
         return new TestPersonBuilder();
     }
 
-    public static TestPersonBuilder CreateFromCpr(string cpr)
+    public static ITestPersonBuilder CreateFromCpr(string cpr)
     {
         return new TestPersonBuilder().WithCpr(cpr);
     }
 
 
     //This factory is only made to improve readability in the test.
-    public static TestPersonBuilder NoTestPerson()
+    public static ITestPersonBuilder NoTestPerson()
     {
         return Create();
     }
 
     [Description("Cpr")]
-    public TestPersonBuilder WithCpr(string cpr)
+    public ITestPersonBuilder WithCpr(string cpr)
     {
         _cpr = cpr;
         return this;
     }
 
     [Description("Alder")]
-    public TestPersonBuilder WithAge(int age)
+    public ITestPersonBuilder WithAge(int age)
     {
         return WithAge(age, age);
     }
 
     [Description("Alder")]
-    public TestPersonBuilder WithAge(int minAge, int maxAge)
+    public ITestPersonBuilder WithAge(int minAge, int maxAge)
     {
         _minAge = minAge;
         _maxAge = maxAge;
@@ -83,7 +83,7 @@ public class TestPersonBuilder
     }
 
     [Description("Kommunetilknytning")]
-    public TestPersonBuilder WithMunicipality(string municipality)
+    public ITestPersonBuilder WithMunicipality(string municipality = "101")
     {
         _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithMunicipality(municipality));
         _eksternKommunikationTestPersonCreatorActions.Add(creator => creator?.WithMunicipality(municipality));
@@ -92,7 +92,7 @@ public class TestPersonBuilder
     }
 
     [Description("Person statuskode")]
-    public TestPersonBuilder WithPersonCivilRegistrationStatus(PersonCivilRegistrationStatusTypeCodeList personCivilRegistrationStatus)
+    public ITestPersonBuilder WithPersonCivilRegistrationStatus(PersonCivilRegistrationStatusTypeCodeList personCivilRegistrationStatus)
     {
         _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonCivilRegistrationStatusType(personCivilRegistrationStatus));
         _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithPersonCivilRegistrationStatusType(personCivilRegistrationStatus));
@@ -106,84 +106,84 @@ public class TestPersonBuilder
     }
 
     [Description("I JobSearch")]
-    public TestPersonBuilder InJobSearch(Action<IJobSearchTestPersonCreator> action)
+    public ITestPersonBuilder InJobSearch(Action<IJobSearchTestPersonCreator> action)
     {
         _jobSearchTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I EksternKommunikation")]
-    public TestPersonBuilder InEksternKommunikation(Action<IEksternKommunikationTestPersonCreator> action)
+    public ITestPersonBuilder InEksternKommunikation(Action<IEksternKommunikationTestPersonCreator> action)
     {
         _eksternKommunikationTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I EksterneData")]
-    public TestPersonBuilder InEksterneData(Action<IEksterneDataTestPersonCreator> action)
+    public ITestPersonBuilder InEksterneData(Action<IEksterneDataTestPersonCreator> action)
     {
         _eksterneDataTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I Borgerkommunikation")]
-    public TestPersonBuilder InBorgerkommunikation(Action<IBorgerkommunikationTestPersonCreator> action)
+    public ITestPersonBuilder InBorgerkommunikation(Action<IBorgerkommunikationTestPersonCreator> action)
     {
         _borgerKommunikationTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I VisiteringOgStatus")]
-    public TestPersonBuilder InVisiteringOgStatus(Action<IVisiteringOgStatusTestPersonCreator> action)
+    public ITestPersonBuilder InVisiteringOgStatus(Action<IVisiteringOgStatusTestPersonCreator> action)
     {
         _visiteringOgStatusTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I Kontaktforloeb")]
-    public TestPersonBuilder InKontaktforloeb(Action<IKontaktforloebTestPersonCreator> action)
+    public ITestPersonBuilder InKontaktforloeb(Action<IKontaktforloebTestPersonCreator> action)
     {
         _kontaktforloebTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I Borgerindsats")]
-    public TestPersonBuilder InBorgerindsats(Action<IBorgerindsatsTestPersonCreator> action)
+    public ITestPersonBuilder InBorgerindsats(Action<IBorgerindsatsTestPersonCreator> action)
     {
         _borgerindsatsTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I Virksomhedsindsats")]
-    public TestPersonBuilder InVirksomhedsIndsats(Action<IVirksomhedsIndsatsTestPersonCreator> action)
+    public ITestPersonBuilder InVirksomhedsIndsats(Action<IVirksomhedsIndsatsTestPersonCreator> action)
     {
         _virksomhedsIndsatsTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I Match")]
-    public TestPersonBuilder InMatch(Action<IMatchTestPersonCreator> action)
+    public ITestPersonBuilder InMatch(Action<IMatchTestPersonCreator> action)
     {
         _matchTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
     [Description("I Ydelsesudstilling")]
-    public TestPersonBuilder InYdelsesudstilling(Action<IYdelsesudstillingTestPersonCreator> action)
+    public ITestPersonBuilder InYdelsesudstilling(Action<IYdelsesudstillingTestPersonCreator> action)
     {
         _ydelsesudstillingTestPersonCreatorActions.Add(x => { if (x is not null) { action(x); } });
         return this;
     }
 
-    [Description("I AuthAccessEngine")]
-    public TestPersonBuilder InAuthAccessEngine(Action<ITestIdentityCreator> action)
-    {
-        _testIdentityCreatorActions.Add(x => { if (x is not null) { action(x); } });
-        return this;
-    }
+    //[Description("I AuthAccessEngine")]
+    //public ITestPersonBuilder InAuthAccessEngine(Action<ITestIdentityCreator> action)
+    //{
+    //    _testIdentityCreatorActions.Add(x => { if (x is not null) { action(x); } });
+    //    return this;
+    //}
 
     [Description("Anden aktør-henvisning")]
-    public TestPersonBuilder WithExternalOperatorRun(string cvr = "12345678", string jobCenterCode = "10100", DateTime? startDate = null, DateTime? endDate = null)
+    public ITestPersonBuilder WithExternalOperatorRun(string cvr = "12345678", string jobCenterCode = "10100", DateTime? startDate = null, DateTime? endDate = null)
     {
         DateTime startDateToInsert = startDate ?? DateTime.Today.AddMonths(-1);
         DateTime endDateToInsert = endDate ?? DateTime.Today.AddDays(1);
@@ -194,7 +194,7 @@ public class TestPersonBuilder
     }
 
     [Description("Jobcenter")]
-    public TestPersonBuilder WithJobCenter(string jobCenter = "10100")
+    public ITestPersonBuilder WithJobCenter(string jobCenter = "10100")
     {
         _jobCenterCode = jobCenter;
         _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithJobCenter(jobCenter));
@@ -211,27 +211,28 @@ public class TestPersonBuilder
     }
 
     [Description("Jobcenteradgang")]
-    public TestPersonBuilder WithJobCenterAccess(string jobCenter)
+    public ITestPersonBuilder WithJobCenterAccess(string jobCenter)
     {
-        var subjectSerialNumberJobCenter = TestExecutor.ExtractGuid(Constants.JobCenterClientCert.SubjectName);
-        InAuthAccessEngine(x => x
-            .WithSystem2SystemUser(true)
-            .WithIdentityKey(subjectSerialNumberJobCenter)
-            .WithDisplayName("System to System Test Identity")
-            .AsActiveIdentity()
-            .WithLastLogon(DateTime.Today.AddMinutes(-30))
-            .WithAccessAsJobcenter(jobCenter));
-        return this;
+        throw new NotImplementedException();
+        //var subjectSerialNumberJobCenter = TestExecutor.ExtractGuid(Constants.JobCenterClientCert.SubjectName);
+        //InAuthAccessEngine(x => x
+        //    .WithSystem2SystemUser(true)
+        //    .WithIdentityKey(subjectSerialNumberJobCenter)
+        //    .WithDisplayName("System to System Test Identity")
+        //    .AsActiveIdentity()
+        //    .WithLastLogon(DateTime.Today.AddMinutes(-30))
+        //    .WithAccessAsJobcenter(jobCenter));
+        //return this;
     }
 
     [Description("A-kasse")]
-    public TestPersonBuilder WithUnemploymentFund(string unemploymentFund = "42")
+    public ITestPersonBuilder WithUnemploymentFund(string unemploymentFund = "42")
     {
         return WithUnemploymentFund(unemploymentFund, DateTime.Today.AddDays(-1), null);
     }
 
     [Description("A-kasse")]
-    public TestPersonBuilder WithUnemploymentFund(string unemploymentFund, DateTime startDate, DateTime? endDate = null)
+    public ITestPersonBuilder WithUnemploymentFund(string unemploymentFund, DateTime startDate, DateTime? endDate = null)
     {
         _unemploymentFundCode = unemploymentFund;
 
@@ -249,35 +250,35 @@ public class TestPersonBuilder
     }
 
     [Description("CV")]
-    public TestPersonBuilder WithDefaultCv()
+    public ITestPersonBuilder WithDefaultCv()
     {
-        _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithCv(cv => cv.WithEverydayLifeInfo()));
+        _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithCv(cv => cv.WithEverydayLifeInfo().WithJobTarget()));
         return this;
     }
 
     [Description("Borgerens navn")]
-    public TestPersonBuilder WithPersonName(string givenName = "John", string? middleName = null, string surname = "Doe")
+    public ITestPersonBuilder WithPersonName(string givenName = "John", string? middleName = null, string surname = "Doe")
     {
         _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonName(givenName, middleName, surname));
         return this;
     }
 
     [Description("Adresse")]
-    public TestPersonBuilder WithPersonAddress(string streetName, string streetBuildingIdentifier, string postCodeIdentifier, string districtName)
-    {
-        _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonAddress(streetName: streetName, streetBuildingIdentifier: streetBuildingIdentifier, postCodeIdentifier: postCodeIdentifier, districtName: districtName));
-        return this;
-    }
-
-    [Description("Adresse")]
-    public TestPersonBuilder WithPersonAddress(string coName = "C/O", string mailDeliverySublocationIdentifier = "Rundetårn", string streetName = "Købmagergade", string streetNameAbbreviated = "Gågade", string streetBuildingIdentifier = "52A", string floorIdentifier = "ST", string suiteIdentifier = "th", string districtSubdivisionIdentifier = "Hovedstaden", short? postOfficeBoxIdentifier = 9999, string postCodeIdentifier = "1150", string districtName = "København K", short municipalityCode = 101, DateTime? protectedStartDate = null, DateTime? protectedEndDate = null, double? latitude = null, double? longitude = null)
+    public ITestPersonBuilder WithPersonAddress(string coName = "C/O", string mailDeliverySublocationIdentifier = "Rundetårn", string streetName = "Købmagergade", string streetNameAbbreviated = "Gågade", string streetBuildingIdentifier = "52A", string floorIdentifier = "ST", string suiteIdentifier = "th", string districtSubdivisionIdentifier = "Hovedstaden", short? postOfficeBoxIdentifier = 9999, string postCodeIdentifier = "1150", string districtName = "København K", short municipalityCode = 101, DateTime? protectedStartDate = null, DateTime? protectedEndDate = null, double? latitude = null, double? longitude = null)
     {
         _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonAddress(coName, mailDeliverySublocationIdentifier, streetName, streetNameAbbreviated, streetBuildingIdentifier, floorIdentifier, suiteIdentifier, districtSubdivisionIdentifier, postOfficeBoxIdentifier, postCodeIdentifier, districtName, municipalityCode, latitude, longitude, protectedStartDate, protectedEndDate));
         return this;
     }
 
+    [Description("Adresse")]
+    public ITestPersonBuilder WithPersonAddress(string streetName, string streetBuildingIdentifier, string postCodeIdentifier, string districtName)
+    {
+        _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonAddress(streetName: streetName, streetBuildingIdentifier: streetBuildingIdentifier, postCodeIdentifier: postCodeIdentifier, districtName: districtName));
+        return this;
+    }
+
     [Description("Kontaktgruppe")]
-    public TestPersonBuilder WithContactGroup(ContactGroupTypeCodeList contactGroup, DateTime startDate, DateTime? endDate)
+    public ITestPersonBuilder WithContactGroup(ContactGroupTypeCodeList contactGroup, DateTime startDate, DateTime? endDate = null)
     {
         _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithContactGroup(contactGroup, startDate, endDate));
         _eksternKommunikationTestPersonCreatorActions.Add(creator => creator?.WithContactGroup(contactGroup, startDate, endDate));
@@ -291,8 +292,35 @@ public class TestPersonBuilder
         return this;
     }
 
+    public ITestPersonBuilder DemoCodeList(ContactGroupTypeCodeList mandatoryCodeList, ContactGroupTypeCodeList? nullableCodeList, ContactGroupTypeCodeList mandatoryCodeListWithDefaultValue = ContactGroupTypeCodeList.Kontanthjaelpsmodtager, ContactGroupTypeCodeList? nullableCodeListWithDefaultValue = ContactGroupTypeCodeList.Revalidering)
+    {
+        return this;
+    }
+
+
+    public ITestPersonBuilder DemoGuid(Guid mandatoryGuid, Guid? nullableGuid)
+    {
+        return this;
+    }
+
+    public ITestPersonBuilder DemoBool(bool mandatoryBool, bool? nullableBool, bool boolWithDefault = true, bool? nullableBoolWithDefault = true)
+    {
+        return this;
+    }
+
+    public ITestPersonBuilder DemoDateTime(DateTime mandatoryDateTime, DateTime? nullableDateTime, DateOnly mandatoryDate, DateOnly? nullableDate)
+    {
+        return this;
+    }
+
+
+    public ITestPersonBuilder DemoString(string mandatoryString, string? nullableString, string mandatoryStringWithDefaultValue = "test", string? nullablemStringWithDefaultValue = "test")
+    {
+        return this;
+    }
+
     [Description("Personkategori")]
-    public TestPersonBuilder WithPersonCategory(PersonCategoryTypeCodeList personCategory, DateTime? incidentDate = null, Guid? externalIdentifier = null, string correctionComment = "Personkategori rettet")
+    public ITestPersonBuilder WithPersonCategory(PersonCategoryTypeCodeList personCategory, ContactGroupTypeCodeList? contactGroup = ContactGroupTypeCodeList.Kontanthjaelpsmodtager, DateTime? incidentDate = null, Guid? externalIdentifier = null, string correctionComment = "Personkategori rettet", bool deleteMe = true, bool? deleteMe2 = true, Guid? myGuid = null, DateOnly? myDateOnly = null, byte[]? myByteArray = null)
     {
         _kontaktforloebTestPersonCreatorActions.Add(creator => creator?.WithPersonkategori(personCategory, incidentDate, externalIdentifier));
         _borgerindsatsTestPersonCreatorActions.Add(creator => creator?.WithPersonkategori(personCategory, incidentDate, externalIdentifier));
@@ -300,18 +328,18 @@ public class TestPersonBuilder
         return this;
     }
 
-    [Description("System2System Identity")]
-    public TestPersonBuilder WithSystem2SystemIdentity(string subjectserialnumber = null)
-    {
-        _testIdentityCreatorActions.Add(creator => creator?
-            .WithSystem2SystemUser(true)
-            .WithIdentityKey(subjectserialnumber ?? Guid.NewGuid().ToString("D"))
-            .WithDisplayName("System to System Test Identity")
-            .AsActiveIdentity()
-            .WithLastLogon(DateTime.Today.AddMinutes(-30)));
+    //[Description("System2System Identity")]
+    //public ITestPersonBuilder WithSystem2SystemIdentity(string subjectserialnumber = null)
+    //{
+    //    _testIdentityCreatorActions.Add(creator => creator?
+    //        .WithSystem2SystemUser(true)
+    //        .WithIdentityKey(subjectserialnumber ?? Guid.NewGuid().ToString("D"))
+    //        .WithDisplayName("System to System Test Identity")
+    //        .AsActiveIdentity()
+    //        .WithLastLogon(DateTime.Today.AddMinutes(-30)));
 
-        return this;
-    }
+    //    return this;
+    //}
 
     public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment)
     {
@@ -345,7 +373,7 @@ public class TestPersonBuilder
         IVirksomhedsIndsatsTestPersonCreator? virksomhedsIndsatsTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasVirksomhedsIndsats ? null : new VirksomhedsIndsatsTestPersonCreatorFactory().Create(containerEnvironment.VirksomhedsIndsats.Database.GetConnectionString(true));
         IMatchTestPersonCreator? matchTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasMatch ? null : new MatchTestPersonCreatorFactory().Create(containerEnvironment.Match.Database.GetConnectionString(true));
         IYdelsesudstillingTestPersonCreator? ydelsesudstillingTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasYdelsesudstilling ? null : new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironment.Ydelsesudstilling.Database.GetConnectionString(true));
-        ITestIdentityCreator? testIdentityCreator = !containerEnvironment.ActiveEnvironments.HasAuthAccessEngine ? null : new TestIdentityCreatorFactory().Create(containerEnvironment.AuthAccessEngine.Database.GetConnectionString(true));
+        //ITestIdentityCreator? testIdentityCreator = !containerEnvironment.ActiveEnvironments.HasAuthAccessEngine ? null : new TestIdentityCreatorFactory().Create(containerEnvironment.AuthAccessEngine.Database.GetConnectionString(true));
         IMedlemskabstilknytningTestPersonCreator? medlemskabstilknytningTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasMedlemskabstilknytning ? null : new MedlemskabstilknytningTestPersonCreator(containerEnvironment.Medlemskabstilknytning.Database.GetConnectionString(true));
 
         Task? CreateTask<T>(T? creator, List<Action<T?>> actions)
@@ -368,7 +396,7 @@ public class TestPersonBuilder
             CreateTask(matchTestPersonCreator, _matchTestPersonCreatorActions),
             CreateTask(ydelsesudstillingTestPersonCreator, _ydelsesudstillingTestPersonCreatorActions),
             CreateTask(medlemskabstilknytningTestPersonCreator, _medlemskabstilknytningTestPersonCreatorActions),
-            CreateTask(testIdentityCreator, _testIdentityCreatorActions)
+            //CreateTask(testIdentityCreator, _testIdentityCreatorActions)
         };
 
         foreach (Task t in tasks.Where(x => x != null))

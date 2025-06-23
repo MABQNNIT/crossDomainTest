@@ -21,6 +21,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             Plan = new PlanFacades(testPerson, securityContext, serviceProvider);
             Rehabiliteringsforloeb = new RehabiliteringsforloebFacades(testPerson, securityContext, serviceProvider);
             Rehabiliteringsindstilling = new RehabiliteringsindstillingFacades(testPerson, securityContext, serviceProvider);
+            Udb = new UdbFacades(testPerson, securityContext, serviceProvider);
         }
 
         public AktivitetFacades Aktivitet { get; }
@@ -34,5 +35,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
         public PlanFacades Plan { get; }
         public RehabiliteringsforloebFacades Rehabiliteringsforloeb { get; }
         public RehabiliteringsindstillingFacades Rehabiliteringsindstilling { get; }
+        public UdbFacades Udb { get; }
     }
 }

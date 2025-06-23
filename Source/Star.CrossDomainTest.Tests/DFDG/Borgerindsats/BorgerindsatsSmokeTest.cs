@@ -10,7 +10,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
         [JiraIssue("TODO")]
         public async Task BorgerindsatsSimpleTest()
         {
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
             await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment))
             {

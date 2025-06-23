@@ -58,6 +58,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
              }
         }
 
+        public async Task DeleteJobAgent(Guid jobagentIdentifier)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.DeleteJobAgentAsync(jobagentIdentifier, activeOrganisation, requestUserMetadata, requestId));
+        }
+
         public async Task<GetJobAgentByIdentifierDto> GetJobAgent(Guid jobagentIdentifier)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
@@ -81,6 +90,38 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetJobAgentsByEmailAsync(email, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task UpdateJobAgent(Guid jobagentIdentifier, UpdateJobAgentRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            await Execute(x => x.UpdateJobAgentAsync(civilRegistrationIdentifier, jobagentIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task UpdateJobAgent(Guid jobagentIdentifier, Action<UpdateJobAgentRequestDtoWrapper>? action = null)
+        {
+            UpdateJobAgentRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForUpdateJobAgentInPersonJobAgentV1Facade();
+            action?.Invoke(input);
+            UpdateJobAgentRequestDto body = input.Build();
+
+            await UpdateJobAgent(jobagentIdentifier, body);
+        }
+
+        public class UpdateJobAgentRequestDtoWrapper
+        {
+             public string Title { get; set; }
+             public Boolean IsLinkedToWIDK { get; set; }
+             public JobAgentDto JobAgent { get; set; }
+             public SearchParametersDto SearchParameters { get; set; }
+
+             public UpdateJobAgentRequestDto Build()
+             {
+                 return new UpdateJobAgentRequestDto(JobAgent, SearchParameters, Title, IsLinkedToWIDK);
+             }
         }
 
         protected override PersonJobAgentClient GetServiceClient(HttpClient httpClient) => new PersonJobAgentClient(httpClient);

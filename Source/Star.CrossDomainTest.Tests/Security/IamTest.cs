@@ -14,7 +14,7 @@ internal class IamTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {

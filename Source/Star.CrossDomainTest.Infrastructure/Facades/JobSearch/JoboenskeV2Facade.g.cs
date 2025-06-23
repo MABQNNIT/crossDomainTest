@@ -129,7 +129,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
 
              public JoboenskeUpdateDto Build()
              {
-                 return new JoboenskeUpdateDto(HarUddannelse, MaanederMedErfaring, AarSidstBrugt);
+                 return new JoboenskeUpdateDto(AarSidstBrugt, HarUddannelse, MaanederMedErfaring);
              }
         }
 

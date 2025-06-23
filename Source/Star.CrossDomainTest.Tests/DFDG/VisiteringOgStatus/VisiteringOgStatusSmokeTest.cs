@@ -14,7 +14,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
@@ -29,7 +29,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
+            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
                 .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Now.AddDays(-10), DateTime.Now.AddDays(30));
 
             await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);

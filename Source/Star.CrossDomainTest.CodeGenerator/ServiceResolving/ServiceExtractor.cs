@@ -23,9 +23,53 @@ namespace Star.CrossDomainTest.CodeGenerator.ServiceResolving
         {
             string name = clientType.Name.Replace("Client", string.Empty);
             int version = ExtractVersionNumber(clientType);
-            var operations = ExtractOperations(clientType).ToList();
+            var operations = ExtractOperations(clientType)
+                .GroupBy(GetComparableMethodSignature)
+                .Select(ChooseMostRelevantOperation)
+                .ToList();
 
             return new Service(name, version, operations);
+        }
+
+        private static string GetComparableMethodSignature(Operation operation)
+        {
+            var comparableArguments = operation.Arguments
+                .OrderBy(x => x.Name)
+                .Where(x => x.Type != typeof(CancellationToken))
+                .Where(x => x.Name != "activeOrganisation")
+                .Where(x => x.Name != "requestUserMetadata")
+                .ToList();
+
+            return $"{operation.Name}({string.Join(",", comparableArguments.Select(x => x.Name))})";
+        }
+
+        private static bool ContainsSecurityHeaders(Operation operation)
+        {
+            bool containsActiveOrganisation = operation.Arguments.Any(x => x.Name == "activeOrganisation");
+            bool containsRequestUserMetadata = operation.Arguments.Any(x => x.Name == "requestUserMetadata");
+            return containsActiveOrganisation && containsRequestUserMetadata;
+        }
+
+        private static bool ContainsCancellationToken(Operation operation)
+        {
+            return operation.Arguments.Any(x => x.Type == typeof(CancellationToken));
+        }
+
+        private static Operation ChooseMostRelevantOperation(IEnumerable<Operation> operations)
+        {
+            var result = operations.Where(ContainsSecurityHeaders).FirstOrDefault(ContainsCancellationToken);
+
+            if (result is null)
+            {
+                result = operations.FirstOrDefault(ContainsSecurityHeaders);
+            }
+
+            if (result is null)
+            {
+                result = operations.First();
+            }
+
+            return result;
         }
 
         private static IEnumerable<Operation> ExtractOperations(Type clientType)
@@ -35,8 +79,11 @@ namespace Star.CrossDomainTest.CodeGenerator.ServiceResolving
             {
                 Operation operation = ExtractOperation(method);
 
-                if (operation.Arguments.Last().Type != typeof(CancellationToken))
+                if (operation.Arguments.LastOrDefault()?.Type != typeof(CancellationToken)
+                    && operation.Arguments.Any(x => x.Name == "activeOrganisation"))
                 {
+
+
                     yield return operation;
                 }
             }

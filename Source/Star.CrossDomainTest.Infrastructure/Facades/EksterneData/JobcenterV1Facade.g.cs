@@ -57,7 +57,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
 
              public CreateSubJobcenterRequestDto Build()
              {
-                 return new CreateSubJobcenterRequestDto(AdresseStruktur, Faxnummer, Hjemmeside, JobcenterIntroduktionstekst, JobcenterNavn, JobcenterTelefontiderSamling, JobcenterAabningstider, Telefonnummer);
+                 return new CreateSubJobcenterRequestDto(AdresseStruktur, Faxnummer, Hjemmeside, JobcenterAabningstider, JobcenterIntroduktionstekst, JobcenterNavn, JobcenterTelefontiderSamling, Telefonnummer);
              }
         }
 
@@ -125,7 +125,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
 
              public UpdateJobcenterOplysningerRequestDto Build()
              {
-                 return new UpdateJobcenterOplysningerRequestDto(AdresseStruktur, Faxnummer, Hjemmeside, JobcenterIntroduktionstekst, JobcenterNavn, JobcenterTelefontiderSamling, JobcenterAabningstider, Telefonnummer);
+                 return new UpdateJobcenterOplysningerRequestDto(AdresseStruktur, Faxnummer, Hjemmeside, JobcenterAabningstider, JobcenterIntroduktionstekst, JobcenterNavn, JobcenterTelefontiderSamling, Telefonnummer);
              }
         }
 

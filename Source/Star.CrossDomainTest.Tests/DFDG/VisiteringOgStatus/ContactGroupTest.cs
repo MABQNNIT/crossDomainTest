@@ -1,11 +1,6 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Facades.JobSearch_ext;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
-using Star.Foundation.Framework.ErrorHandling;
-using Star.Foundation.WebApiCore.OioTypes.SimpleTypes;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
-using Star.JobSearch.ClientApi.V2.Joboenske;
-using Star.JobSearch.ClientApi.V3.Cv;
 using Star.Kontaktforloeb.ClientApi.Shared;
 using Star.VisiteringOgStatus.ClientApi.V1.PersonVisitering;
 using PlanVersionHaendelsesTypeCodeList = Star.Borgerindsats.ClientApi.Shared.PlanVersionHaendelsesTypeCodeList;

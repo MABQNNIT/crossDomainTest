@@ -1,0 +1,14 @@
+pool:
+  vmImage: ubuntu-22.04
+
+variables:
+  - group: lib-service-connections
+  - name: ContainerRegistry
+    value: starplatform ACR
+
+stages:
+  - template: ./azure-pipelines-run.yaml
+    parameters:
+      IsScheduled: true
+      Version: ~2025.2.1
+      Environments: [t6]

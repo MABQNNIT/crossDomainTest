@@ -58,6 +58,7 @@ parameters:
 stages:
   - template: Stages/General/AnalyzeTestPublish.yml@Templates
     parameters:
+      SolutionFilePath: Source/Star.CrossDomainTest.sln
       Services: ${{ parameters.Services }}
       Charts: ${{ parameters.Charts }}
 

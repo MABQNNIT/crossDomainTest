@@ -1,5 +1,6 @@
 ﻿using Microsoft.Playwright;
 using NUnit.Framework;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
@@ -67,7 +68,7 @@ public class BrugernavnOgPasswordPage : JobnetPageObjectWithMenuBase<BrugernavnO
     }
     public Task AcceptCookies()
     {
-        if (!Arguments.IsHeadLess)
+        if (TestExecutor.ShowRunningBrowser)
         {
         }
 

@@ -1,5 +1,4 @@
-﻿using Elastic.Apm.Api;
-using Microsoft.Extensions.Configuration;
+﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Playwright;
 using NUnit.Framework;
@@ -74,7 +73,7 @@ public class TestExecutor : IAsyncDisposable
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
-    private const bool IsHeadLess = true;
+    public const bool ShowRunningBrowser = true;
 
     /// <summary>
     /// Clients should use TestExecutor.Create(...) to create a new instance of TestExecutor.
@@ -566,7 +565,7 @@ public class TestExecutor : IAsyncDisposable
             throw new InvalidOperationException(nameof(_browser) + " cannot be null");
         }
 
-        return new UiTestArguments(this, _playwright, _browser, page, new Uri(baseUri), IsHeadLess);
+        return new UiTestArguments(this, _playwright, _browser, page, new Uri(baseUri));
     }
 
     /// <summary>
@@ -583,7 +582,7 @@ public class TestExecutor : IAsyncDisposable
         _playwright ??= await Playwright.CreateAsync();
         _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()
         {
-            Headless = IsHeadLess
+            Headless = !ShowRunningBrowser
         });
         var contextOptions = new BrowserNewContextOptions()
         {

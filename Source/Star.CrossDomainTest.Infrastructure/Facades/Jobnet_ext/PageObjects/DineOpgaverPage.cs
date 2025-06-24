@@ -1,5 +1,6 @@
 ﻿using Microsoft.Playwright;
 using NUnit.Framework;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
@@ -67,13 +68,11 @@ public class DineOpgaverPage : JobnetPageObjectWithMenuBase<DineOpgaverPage>
     }
     public Task AcceptCookies()
     {
-        if (!Arguments.IsHeadLess)
+        if (TestExecutor.ShowRunningBrowser)
         {
         }
 
         return Task.CompletedTask;
     }
-
-
 }
 

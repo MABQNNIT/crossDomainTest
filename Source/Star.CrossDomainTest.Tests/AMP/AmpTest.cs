@@ -22,27 +22,18 @@ public class AmpTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            try
-            {
-                // Create AMP Portal context using the new architecture
-                var ampPortalContext = await executor.CreateAmpPortalContext();
+            // Create AMP Portal context using the new architecture
+            var ampPortalContext = await executor.CreateAmpPortalContext();
 
-                // Navigate to front page
-                var frontPage = await ampPortalContext.GotoFrontPage();
+            // Navigate to front page
+            var frontPage = await ampPortalContext.GotoFrontPage();
 
-                // Verify the page loaded successfully
-                await frontPage.VerifyPageLoadedSuccessfully();
+            // Verify the page loaded successfully
+            await frontPage.VerifyPageLoadedSuccessfully();
 
-                // Get and verify the page title
-                string pageTitle = await frontPage.GetPageTitle();
-                Assert.That(string.IsNullOrEmpty(pageTitle), Is.False, "Page title should not be empty");
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Test failed: {ex.Message}");
-                Console.WriteLine(ex.StackTrace);
-                throw;
-            }
+            // Get and verify the page title
+            string pageTitle = await frontPage.GetPageTitle();
+            Assert.That(string.IsNullOrEmpty(pageTitle), Is.False, "Page title should not be empty");
         }
     }
 }

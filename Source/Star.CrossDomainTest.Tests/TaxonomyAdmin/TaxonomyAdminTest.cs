@@ -11,7 +11,7 @@ namespace Star.CrossDomainTest.Tests.TaxonomyAdmin;
 [Category("UiTest")]
 public class TaxonomyAdminTest : TestBase
 {
-    [Test, Ignore("Does not run"), Owner(Team.Plan)] 
+    [Test, Owner(Team.Plan)] 
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
     public async Task LoginToTaxonomyAdminWithCertificateAndSearchPositions()

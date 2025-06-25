@@ -73,7 +73,20 @@ public class TestExecutor : IAsyncDisposable
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
-    public const bool ShowRunningBrowser = false;
+    public static bool ShowRunningBrowser = GetShowRunningBrowserFromConfig();
+
+    private static bool GetShowRunningBrowserFromConfig()
+    {
+        IConfiguration config = ConfigurationHelper.GetStarConfigurationRoot();
+        //This variable is used from azure pipeline. Change return value from this method as you prefer - but always let the configuration take precedence
+        string? value = config["ShowRunningBrowser"];
+
+        if (bool.TryParse(value, out bool result))
+        {
+            return result;
+        }
+        return true;
+    }
 
     /// <summary>
     /// Clients should use TestExecutor.Create(...) to create a new instance of TestExecutor.

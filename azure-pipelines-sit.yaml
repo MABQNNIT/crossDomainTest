@@ -5,7 +5,7 @@ trigger:
   batch: true
   branches:
     include:
-      - "2025-2/master"
+      - "2025-3/master"
 
 variables:
   - group: SIG
@@ -64,4 +64,4 @@ stages:
   - template: ./azure-pipelines-run.yaml
     parameters:
       IsScheduled: false
-      Environments: [t6,t9,t13,t15]
+      Environments: [t5,t10,t11,t14]

@@ -52,7 +52,7 @@ stages:
           - bash: |
               Namespaces=""
 
-              echo "Before Environments: ${{ parameters.Environments }}"
+              # echo "Before Environments: ${{ parameters.Environments }}"
               echo "After Environments: $Environments"
 
               for Environment in $Environments; do

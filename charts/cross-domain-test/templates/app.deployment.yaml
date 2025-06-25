@@ -9,6 +9,7 @@
 
 appsettings: |-
   {
+    "ShowInBrowser": "{{ .App.settings.custom.variables.showInBrowser }}",
     "DFDGCertInfo": {
       "CertificateFileName": "{{ .Values.volume.pfxCertificates.mountPath }}/{{ $SysOrgDfdgCertificate.name }}.pfx",
       "CertificatePassword": "{{ `{{ .dfdgCertificatePassword }}` }}"

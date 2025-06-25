@@ -14,6 +14,8 @@ charts:
 
       custom:
         enabled: true
+        variables: 
+          showInBrowser: false 
 
     tests:
       project: Star.CrossDomainTest.Tests.dll

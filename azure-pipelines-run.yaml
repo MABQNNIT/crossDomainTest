@@ -79,10 +79,10 @@ stages:
             name: CreateTestNamespace
             displayName: Create Test Namespace
             env:
-              Environments: ${{ join(';', parameters.Environments) }}
+              Environments: ${{ join(' ', parameters.Environments) }}
 
           - bash: |
-              export Namespaces=$(CreateTestNamespace.Namespaces)
+              Namespaces="$(CreateTestNamespace.Namespaces)"
 
               echo "Namespaces: $Namespaces"
 

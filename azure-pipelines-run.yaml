@@ -52,6 +52,8 @@ stages:
           - bash: |
               Namespaces=""
 
+              echo "Environments: ${{ join(' ', parameters.Environments) }}"
+
               for Environment in ${{ join(' ', parameters.Environments) }}; do
                 # Create random prefix for the namespace
                 RANDOM_PREFIX=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 8 | head -n 1 | tr '[:upper:]' '[:lower:]')

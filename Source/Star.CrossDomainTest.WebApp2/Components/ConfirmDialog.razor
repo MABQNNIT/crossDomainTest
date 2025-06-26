@@ -1,0 +1,25 @@
+﻿<MudDialog DefaultFocus="DefaultFocus.LastChild">
+    <TitleContent>
+        <MudText Typo="@Typo.h5">@MudDialog.Title</MudText>
+    </TitleContent>
+    <DialogContent>
+        @Message
+    </DialogContent>
+    <DialogActions>
+        <MudItem Class="pr-4 pb-2">
+            <MudButton Variant="Variant.Filled" OnClick="Cancel" Class="mr-2">No</MudButton>
+            <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="Submit">Yes</MudButton>
+        </MudItem>
+    </DialogActions>
+</MudDialog>
+@code {
+    [CascadingParameter]
+    public required IMudDialogInstance MudDialog { get; set; }
+
+    [Parameter]
+    public required string Message { get; set; }
+
+    private void Submit() => MudDialog.Close(DialogResult.Ok(true));
+
+    private void Cancel() => MudDialog.Cancel();
+}

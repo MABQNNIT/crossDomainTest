@@ -10,7 +10,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
     {
         public BorgerkommunikationFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
         {
-            Akassemedlemskab = new AkassemedlemskabFacades(testPerson, securityContext, serviceProvider);
             AndenAktoerHenvisning = new AndenAktoerHenvisningFacades(testPerson, securityContext, serviceProvider);
             BorgerFlytte = new BorgerFlytteFacades(testPerson, securityContext, serviceProvider);
             BorgerkommunikationStatus = new BorgerkommunikationStatusFacades(testPerson, securityContext, serviceProvider);
@@ -20,15 +19,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
             Gaesteadgang = new GaesteadgangFacades(testPerson, securityContext, serviceProvider);
             Jobcentertilknytning = new JobcentertilknytningFacades(testPerson, securityContext, serviceProvider);
             PersonContactInformation = new PersonContactInformationFacades(testPerson, securityContext, serviceProvider);
+            PersonGroupProject = new PersonGroupProjectFacades(testPerson, securityContext, serviceProvider);
             Personkommentar = new PersonkommentarFacades(testPerson, securityContext, serviceProvider);
             PersonNotificationReminder = new PersonNotificationReminderFacades(testPerson, securityContext, serviceProvider);
             TemporaryAddress = new TemporaryAddressFacades(testPerson, securityContext, serviceProvider);
             Tilkendegivelse = new TilkendegivelseFacades(testPerson, securityContext, serviceProvider);
-            UnemploymentFund = new UnemploymentFundFacades(testPerson, securityContext, serviceProvider);
             UnemploymentFundMembership = new UnemploymentFundMembershipFacades(testPerson, securityContext, serviceProvider);
         }
 
-        public AkassemedlemskabFacades Akassemedlemskab { get; }
         public AndenAktoerHenvisningFacades AndenAktoerHenvisning { get; }
         public BorgerFlytteFacades BorgerFlytte { get; }
         public BorgerkommunikationStatusFacades BorgerkommunikationStatus { get; }
@@ -38,11 +36,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         public GaesteadgangFacades Gaesteadgang { get; }
         public JobcentertilknytningFacades Jobcentertilknytning { get; }
         public PersonContactInformationFacades PersonContactInformation { get; }
+        public PersonGroupProjectFacades PersonGroupProject { get; }
         public PersonkommentarFacades Personkommentar { get; }
         public PersonNotificationReminderFacades PersonNotificationReminder { get; }
         public TemporaryAddressFacades TemporaryAddress { get; }
         public TilkendegivelseFacades Tilkendegivelse { get; }
-        public UnemploymentFundFacades UnemploymentFund { get; }
         public UnemploymentFundMembershipFacades UnemploymentFundMembership { get; }
     }
 }

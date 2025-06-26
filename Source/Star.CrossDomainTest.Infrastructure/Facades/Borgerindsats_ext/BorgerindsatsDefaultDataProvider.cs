@@ -23,26 +23,26 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
             ICollection<EksternReferenceDto> eksternReferenceDtos = new List<EksternReferenceDto>() { eksternReferenceDto1, eksternReferenceDto2 };
             KontaktpersonDto kontaktpersonDto = new KontaktpersonDto("Kurt", "dwight@shrute-farms.com", "Dwight", "Kurt", "72217400");
             AktivitetStamdataDto aktivitetStamdata = null!;
-                //new AktivitetStamdataDto(
-                //null,
-                //adresseDto,
-                //"Skal lære at møde til tiden",
-                //"Kontrol af mødedisciplin",
-                //AktivitetsStatusTypeCodeList.Aftalt,
-                //AktivitetsStatusAarsagsTypeCodeList.UdeblevetFraStartEllerMoede,
-                
-                //"STAR",
-                //aktivitetsudbyderDto,
-                //ansvarligMyndighedDto,
-                //eksternReferenceDtos,
-                //DateTime.Now,
-                //false,
-                //kontaktpersonDto,
-                //15,
-                //null,
-                //DateTime.Now.AddDays(14),
-                //DateTime.Now.AddDays(7),
-                //30);
+            //new AktivitetStamdataDto(
+            //null,
+            //adresseDto,
+            //"Skal lære at møde til tiden",
+            //"Kontrol af mødedisciplin",
+            //AktivitetsStatusTypeCodeList.Aftalt,
+            //AktivitetsStatusAarsagsTypeCodeList.UdeblevetFraStartEllerMoede,
+
+            //"STAR",
+            //aktivitetsudbyderDto,
+            //ansvarligMyndighedDto,
+            //eksternReferenceDtos,
+            //DateTime.Now,
+            //false,
+            //kontaktpersonDto,
+            //15,
+            //null,
+            //DateTime.Now.AddDays(14),
+            //DateTime.Now.AddDays(7),
+            //30);
 
             VirksomhedsrettetAktivitetDto virksomhedsrettetAktivitetDto = new VirksomhedsrettetAktivitetDto(
                 AktiveringspuljeTypeCodeList.VoksenlaerlingBeskaeftigelseUfaglaert,
@@ -343,5 +343,25 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
         public AktivitetV2Facade.CreateAktivitetRequestDtoWrapper GetDefaultDataForCreateAktivitetInAktivitetV2Facade() => throw new NotImplementedException();
 
         public AktivitetV2Facade.UpdateAktivitetRequestDtoWrapper GetDefaultDataForUpdateAktivitetInAktivitetV2Facade() => throw new NotImplementedException();
+
+        public AktivitetV3Facade.CreateAktivitetRequestDtoWrapper GetDefaultDataForCreateAktivitetInAktivitetV3Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public AktivitetV3Facade.UpdateAktivitetRequestDtoWrapper GetDefaultDataForUpdateAktivitetInAktivitetV3Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UdbV1Facade.CloseUdbSubscriptionRequestDtoWrapper GetDefaultDataForCloseSubscriptionInUdbV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public UdbV1Facade.CreateUdbSubscriptionRequestDtoWrapper GetDefaultDataForCreateSubscriptionInUdbV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

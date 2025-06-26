@@ -6,57 +6,57 @@ namespace Star.CrossDomainTest.Infrastructure
 {
     public class DataCatalog
     {
-        public TestPersonBuilder GetDagpengeModtager(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetDagpengeModtager(ITestPersonBuilder? builder = null, string jobCenter = "10100", string municipality = "101")
         {
-            return CreateDefaultPersonaBuilder("Dennis", "Dagpenge", ContactGroupTypeCodeList.Dagpengemodtager, jobCenter, municipality)
+            return CreateDefaultPersonaBuilder("Dennis", "Dagpenge", ContactGroupTypeCodeList.Dagpengemodtager, jobCenter, municipality, builder)
                 .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null);
         }
 
-        public TestPersonBuilder GetKontanthjaelpsmodtager(string jobCenter = "20100", string municipality = "201")
+        public ITestPersonBuilder GetKontanthjaelpsmodtager(string jobCenter = "20100", string municipality = "201")
         {
             return CreateDefaultPersonaBuilder("Konnie", "Kontanthjælp", ContactGroupTypeCodeList.Kontanthjaelpsmodtager, jobCenter, municipality)
                 .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null); //TODO: Skal denne property være med?
         }
 
-        public TestPersonBuilder GetKontanthjaelpsmodtagerIkkeVisiteret(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetKontanthjaelpsmodtagerIkkeVisiteret(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Konnie", "Kontanthjælp", ContactGroupTypeCodeList.Kontanthjaelpsmodtager, jobCenter, municipality)
                 .WithPersonCategory(PersonCategoryTypeCodeList.IkkeVisiteret);
         }
 
-        public TestPersonBuilder GetKontanthjaelpsModtagerAktivitetsparat(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetKontanthjaelpsModtagerAktivitetsparat(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Karl", "Kontanthjælp", ContactGroupTypeCodeList.Kontanthjaelpsmodtager, jobCenter, municipality)
                 .WithPersonCategory(PersonCategoryTypeCodeList.Aktivitetsparat);
         }
 
-        public TestPersonBuilder GetSygedagpengemodtagerFraLedighed(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetSygedagpengemodtagerFraLedighed(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Sanne", "Sygedagpengemodtager", ContactGroupTypeCodeList.SygedagpengemodtagerFraLedighed, jobCenter, municipality)
                 .InVisiteringOgStatus(x => x.WithAbsence(DateTime.Today.AddDays(-30), DateTime.Today.AddDays(10), Guid.NewGuid(), AbsenceTypeCodeList.SygdomSygemelding));
             //TODO: Der mangler NemRefusionIdentifier - dette findes ikke i builderen endnu
         }
 
-        public TestPersonBuilder GetSygedagpengemodtagerFraBeskaeftigelse(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetSygedagpengemodtagerFraBeskaeftigelse(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Søren", "Sygedagpengemodtager", ContactGroupTypeCodeList.SygedagpengemodtagerFraBeskaeftigelse, jobCenter, municipality)
                 .InVisiteringOgStatus(x => x.WithAbsence(DateTime.Today.AddDays(-30), DateTime.Today.AddDays(10), Guid.NewGuid(), AbsenceTypeCodeList.SygdomSygemelding));
             //TODO: Der mangler NemRefusionIdentifier - dette findes ikke i builderen endnu
         }
 
-        public TestPersonBuilder GetRehabilitent(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetRehabilitent(string jobCenter = "10100", string municipality = "101")
         {
             //TODO: Denne persona kan først defineres, når Rehabiliteringsplan er implementeret i personbuilder i Borgerindsats
             throw new NotImplementedException();
         }
 
-        public TestPersonBuilder GetIntegrationsKontrakt(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetIntegrationsKontrakt(string jobCenter = "10100", string municipality = "101")
         {
             //TODO: Denne persona kan først defineres, når Integrationskontrakt er implementeret i personbuilder i Borgerindsats
             throw new NotImplementedException();
         }
 
-        public TestPersonBuilder GetDagpengemodtagerMedForsoeg(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetDagpengemodtagerMedForsoeg(string jobCenter = "10100", string municipality = "101")
         {
             //TODO: Hvilken Guid skal anvendes i WithAbsence
             return CreateDefaultPersonaBuilder("Dina", "DagpengemodtagerMedForsoeg", ContactGroupTypeCodeList.Dagpengemodtager, jobCenter, municipality)
@@ -64,72 +64,72 @@ namespace Star.CrossDomainTest.Infrastructure
                 .InVisiteringOgStatus(x => x.WithAbsence(DateTime.Today.AddDays(-30), DateTime.Today.AddDays(30), Guid.NewGuid(), AbsenceTypeCodeList.KontaktforloebErHosAKassen));
         }
 
-        public TestPersonBuilder GetSelvforsoergende(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetSelvforsoergende(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Selma", "Selvforsørger", ContactGroupTypeCodeList.SelvforsoergedeUdlaendingeOmfattetAfSelvforsoergelsesHjemsendelsesEllerIntegrationsprogrammet, jobCenter, municipality);
         }
 
-        public TestPersonBuilder GetIndvandrereOmfattetAfIntroduktionsforloebet(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetIndvandrereOmfattetAfIntroduktionsforloebet(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Ida", "Introduktionsforløb", ContactGroupTypeCodeList.IndvandrereOmfattetAfIntroduktionsforloebet, jobCenter, municipality);
         }
 
-        public TestPersonBuilder GetBeskaeftigede(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetBeskaeftigede(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Brian", "Beskæftiget", ContactGroupTypeCodeList.Beskaeftigede, jobCenter, municipality);
         }
 
-        public TestPersonBuilder GetHjemrejseydelsesmodtager(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetHjemrejseydelsesmodtager(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Henning", "Hjemrejseydelsesmodtager", ContactGroupTypeCodeList.IntegrationsydelsesmodtagerOmfattetAfSelvforsoergelsesHjemsendelsesEllerIntegrationsprogrammet, jobCenter, municipality);
         }
 
-        public TestPersonBuilder GetFleksJobAnsat(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetFleksJobAnsat(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Flemming", "Fleksjobansat", ContactGroupTypeCodeList.Fleksjobansat, jobCenter, municipality);
         }
 
-        public TestPersonBuilder GetFleksJobVisiteret(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetFleksJobVisiteret(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Freja", "Fleksjobvisiteret", ContactGroupTypeCodeList.Fleksjobvisiteret, jobCenter, municipality);
         }
 
-        public TestPersonBuilder GetUddannelseshjaelpModtager(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetUddannelseshjaelpModtager(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Ulla", "Uddannelseshjælp", ContactGroupTypeCodeList.ModtagerAfUddannelseshjaelp, jobCenter, municipality)
                 .WithPersonCategory(PersonCategoryTypeCodeList.Aktivitetsparat);
         }
 
-        public TestPersonBuilder GetJobParatKontakthjaelpsmodtager(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetJobParatKontakthjaelpsmodtager(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Jesper", "Jobparat", ContactGroupTypeCodeList.Kontanthjaelpsmodtager, jobCenter, municipality)
                 .WithPersonCategory(PersonCategoryTypeCodeList.Jobparat);
         }
 
-        public TestPersonBuilder GetUdenYdelse(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetUdenYdelse(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Ulrik", "UdenYdelse", ContactGroupTypeCodeList.UdenYdelse, jobCenter, municipality);
         }
 
-        public TestPersonBuilder GetRevalidering(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetRevalidering(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Rene", "Revalidering", ContactGroupTypeCodeList.Revalidering, jobCenter, municipality)
                 .WithUnemploymentFund("14"); // TODO: Skal denne være med?
         }
 
-        public TestPersonBuilder GetForRevalidering(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetForRevalidering(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Freddy", "ForRevalidering", ContactGroupTypeCodeList.ForRevalidering, jobCenter, municipality);
         }
 
-        public TestPersonBuilder GetOvergangsydelsesmodtager(string jobCenter = "10100", string municipality = "101")
+        public ITestPersonBuilder GetOvergangsydelsesmodtager(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Ole", "Overgangsydelsesmodtager", ContactGroupTypeCodeList.OvergangsydelsesmodtagerOmfattetAfIntroduktionsprogramEfterINL, jobCenter, municipality);
         }
 
-        private static TestPersonBuilder CreateDefaultPersonaBuilder(string firstName, string lastName, ContactGroupTypeCodeList contactGroup, string jobCenter = "10100", string municipality = "101")
+        private ITestPersonBuilder CreateDefaultPersonaBuilder(string firstName, string lastName, ContactGroupTypeCodeList contactGroup, string jobCenter = "10100", string municipality = "101", ITestPersonBuilder? builder = null)
         {
-            return TestPersonBuilder.Create()
+            return CreateBuilder()
                 .WithJobCenter(jobCenter)
                 .WithMunicipality(municipality)
                 .WithPersonName(firstName, null, lastName)
@@ -137,5 +137,7 @@ namespace Star.CrossDomainTest.Infrastructure
                 .WithContactGroup(contactGroup, DateTime.Today.AddDays(-30), null)
                 .InBorgerkommunikation(x => x.WithMasterData(PersonCivilRegistrationStatusTypeCodeList.RegistreretMedBopaelIDanskFolkeregister));
         }
+
+        protected virtual ITestPersonBuilder CreateBuilder() => TestPersonBuilder.Create();
     }
 }

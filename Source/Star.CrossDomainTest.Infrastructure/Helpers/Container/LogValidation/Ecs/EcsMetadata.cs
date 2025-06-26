@@ -1,4 +1,3 @@
-using Star.Foundation.WebApiCore.Helpers;
 using System.Text.Json.Serialization;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;

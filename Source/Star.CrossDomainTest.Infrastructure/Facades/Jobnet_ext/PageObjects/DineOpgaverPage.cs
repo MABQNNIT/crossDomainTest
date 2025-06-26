@@ -86,13 +86,11 @@ public class DineOpgaverPage : JobnetPageObjectWithMenuBase<DineOpgaverPage>
     }
     public Task AcceptCookies()
     {
-        if (!Arguments.IsHeadLess)
+        if (TestExecutor.ShowRunningBrowser)
         {
         }
 
         return Task.CompletedTask;
     }
-
-
 }
 

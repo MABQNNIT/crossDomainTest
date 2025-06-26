@@ -6,6 +6,7 @@ using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
 using Star.CrossDomainTest.Infrastructure.Facades;
+using Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
@@ -14,6 +15,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext.Publisher;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.JobnetClassic_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Komposit;
 using Star.CrossDomainTest.Infrastructure.Facades.Komposit_ext;
@@ -27,6 +29,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext;
 using Star.CrossDomainTest.Infrastructure.Helpers.Cpr;
@@ -70,7 +73,7 @@ public class TestExecutor : IAsyncDisposable
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
-    private const bool IsHeadLess = false;
+    public const bool ShowRunningBrowser = false;
 
     /// <summary>
     /// Clients should use TestExecutor.Create(...) to create a new instance of TestExecutor.
@@ -104,18 +107,18 @@ public class TestExecutor : IAsyncDisposable
     /// <summary>
     /// After this method has been called you have a ready-to-use environment with all the test data that you have requested by the builder.
     /// </summary>
-    public static async Task<TestExecutor> Create(TestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
+    public static async Task<TestExecutor> Create(ITestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
         IContainerEnvironment environment = await StartReusableEnvironment(environmentBuilder);
         return await CreateFromExistingEnvironmentInternal(environment, builder);
     }
 
-    public static async Task<TestExecutor> CreateForMiljoesikring(TestPersonBuilder builder)
+    public static async Task<TestExecutor> CreateForMiljoesikring(ITestPersonBuilder builder)
     {
         return await Create(builder, ContainerEnvironmentBuilderFactory.Create());
     }
 
-    public static Task<TestExecutor> CreateFromExistingEnvironment(TestPersonBuilder builder, IContainerEnvironment? environment)
+    public static Task<TestExecutor> CreateFromExistingEnvironment(ITestPersonBuilder builder, IContainerEnvironment? environment)
     {
         if (environment is null)
         {
@@ -125,7 +128,7 @@ public class TestExecutor : IAsyncDisposable
         return CreateFromExistingEnvironmentInternal(environment, builder);
     }
 
-    private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, TestPersonBuilder builder)
+    private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, ITestPersonBuilder builder)
     {
         TestPerson testPerson = await builder.Build(environment);
 
@@ -431,6 +434,31 @@ public class TestExecutor : IAsyncDisposable
     }
 
     /// <summary>
+    /// Gives access to VITAS for making UI tests in a strongly typed manner.
+    /// Requires that the VITAS web app is accessible from the environment.
+    /// </summary>
+    public async Task<VitasTestContext> CreateVitasContext()
+    {
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
+        IPage page = await browserContext.NewPageAsync();
+        string url = "vitas".GetExternalEnvironmentUrl();
+
+        return new VitasTestContext(CreateArguments(page, url));
+    }
+
+    /// <summary>
+    /// Gives access to AMP Portal for making UI tests in a strongly typed manner.
+    /// Requires that the AMP Portal web app is added to the environment.
+    /// </summary>
+    public async Task<AmpPortalTestContext> CreateAmpPortalContext()
+    {
+        var browserContext = await GetBrowserContext(addSfUiCert: true);
+        var page = await browserContext.NewPageAsync();
+
+        return new AmpPortalTestContext(CreateArguments(page, "amportal".GetExternalEnvironmentUrl()));
+    }
+
+    /// <summary>
     /// Gives access to LSS for making UI tests in a strongly typed manner.
     /// Requires that the LSS web app is added to the environment.
     /// </summary>
@@ -446,35 +474,41 @@ public class TestExecutor : IAsyncDisposable
     /// Gives access to Taxonomy Admin for making UI tests in a strongly typed manner.
     /// Requires that the Taxonomy Admin web app is added to the environment.
     /// </summary>
+    // Update the existing CreateTaxonomyAdminContext method in TestExecutor.cs
+    // to ensure it uses the same certificate authentication as LSS
     public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext()
+    {
+        // Use the same certificate setup as LSS (addSfUiCert: true)
+        var browserContext = await GetBrowserContext(addSfUiCert: true);
+        var page = await browserContext.NewPageAsync();
+
+        // URL will be determined by the Network configuration, similar to LSS
+        string url = "taxonomyAdminUi".GetExternalEnvironmentUrl();
+
+        return new TaxonomyAdminTestContext(CreateArguments(page, url));
+    }
+
+    /// <summary>
+    /// Gives access to Jobnet Classic for making UI tests in a strongly typed manner.
+    /// Requires that the Jobnet Classic web app is added to the environment.
+    /// </summary>
+    public async Task<JobnetClassicTestContext> CreateJobnetClassicContext()
     {
         var browserContext = await GetBrowserContext(addSfUiCert: false);
         var page = await browserContext.NewPageAsync();
-        string url = "https://taxonomyadmin.star.localhost";
 
-        return new TaxonomyAdminTestContext(CreateArguments(page, url));
+        return new JobnetClassicTestContext(CreateArguments(page, "jobnetClassic".GetExternalEnvironmentUrl()));
     }
 
     /// <summary>
     /// Gives access to Jobnet for making UI tests in a strongly typed manner.
     /// Requires that the Jobnet web app is added to the environment.
     /// </summary>
-    public async Task<JobnetTestContext> CreateJobnetContext()
-    {
-        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
-        IPage page = await browserContext.NewPageAsync();
-        string url = "https://jobnetui.star.localhost/";
-
-        return new JobnetTestContext(CreateArguments(page, url));
-    }
-
     public async Task<JobnetTestContext> CreateExternalJobnetContext()
     {
         IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true);
         IPage page = await browserContext.NewPageAsync();
-        string url = "https://jobnetui.star.localhost/";
-
-        return new JobnetTestContext(CreateArguments(page, "jobnet".GetExternalEnvironmentUrl()));
+        return new JobnetTestContext(CreateArguments(page, "jobnetUi".GetExternalEnvironmentUrl()));
     }
 
     /// <summary>
@@ -531,7 +565,7 @@ public class TestExecutor : IAsyncDisposable
             throw new InvalidOperationException(nameof(_browser) + " cannot be null");
         }
 
-        return new UiTestArguments(this, _playwright, _browser, page, new Uri(baseUri), IsHeadLess);
+        return new UiTestArguments(this, _playwright, _browser, page, new Uri(baseUri));
     }
 
     /// <summary>
@@ -548,7 +582,7 @@ public class TestExecutor : IAsyncDisposable
         _playwright ??= await Playwright.CreateAsync();
         _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()
         {
-            Headless = IsHeadLess
+            Headless = !ShowRunningBrowser
         });
         var contextOptions = new BrowserNewContextOptions()
         {
@@ -561,11 +595,12 @@ public class TestExecutor : IAsyncDisposable
             contextOptions.ClientCertificates =
             [
                 CrossDomainConfigurationExtensions.GetStarUiCertificate("lss"),
-                CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal")
+                CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal"),          
+                CrossDomainConfigurationExtensions.GetStarUiCertificate("taxonomyAdminUi")
             ];
         }
         _context ??= await _browser.NewContextAsync(contextOptions);
-
+        _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(70).TotalMilliseconds);
         return _context;
     }
 

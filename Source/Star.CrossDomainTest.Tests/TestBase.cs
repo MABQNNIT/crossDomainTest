@@ -1,5 +1,4 @@
-﻿using NUnit.Framework.Internal;
-using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using Star.CrossDomainTest.Infrastructure.Attributes;
 using System.Reflection;
 
 namespace Star.CrossDomainTest.Tests

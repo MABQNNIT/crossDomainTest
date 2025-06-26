@@ -79,6 +79,6 @@ public abstract class PageObjectBase<T> where T : PageObjectBase<T>
 
     public virtual async Task Goto()
     {
-        await Arguments.Page.GotoAsync(Arguments.BaseUri.ToString());
+        await Arguments.Page.GotoAsync(Arguments.BaseUri.ToString()).WaitAsync(TimeSpan.FromSeconds(5));
     }
 }

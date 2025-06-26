@@ -14,7 +14,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
         public async Task Citizen_WithPlanAndResettingInterview_ExpectNewMinPlan()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithKontaktforloeb();
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
             await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
             await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
@@ -35,7 +35,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
         public async Task Citizen_WithPlanAndCloseContactGroup_ExpectErValidFlagSetToFalse()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithVisiteringOgStatus();
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
             await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
             await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
@@ -70,7 +70,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
         public async Task GetPdfWithGetMinPlan()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithKomposit().WithBorgerkommunikation().WithKontaktforloeb().WithTaxonomy();
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
@@ -92,7 +92,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
         public async Task Citizen_WithKG7AndFlexjob_ExpectChangeToKG10()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithVisiteringOgStatus();
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetFleksJobVisiteret();
+            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetFleksJobVisiteret();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {

@@ -1,7 +1,5 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
-using Star.Foundation.Framework.ErrorHandling;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.Komposit;
@@ -12,7 +10,7 @@ public class KompositTest : ReusableEnvironmentTestBase
     [JiraIssue("TODO")]
     public async Task Komposit_GetAllCodeLists_ExpectSuccess()
     {
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment);
 
@@ -24,7 +22,7 @@ public class KompositTest : ReusableEnvironmentTestBase
     [JiraIssue("TODO")]
     public async Task Komposit_GetAllErrorCodes_ExpectSuccess()
     {
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment))
         {
@@ -39,7 +37,7 @@ public class KompositTest : ReusableEnvironmentTestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
         Guid identifier = Guid.NewGuid();
 

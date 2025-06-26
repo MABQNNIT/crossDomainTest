@@ -1,0 +1,5 @@
+network:
+  defaults:
+    environment:
+      extend: true
+      name: t10

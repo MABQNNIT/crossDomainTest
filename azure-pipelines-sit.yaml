@@ -5,7 +5,7 @@ trigger:
   batch: true
   branches:
     include:
-      - "2025-2/master"
+      - "2025-3/master"
 
 variables:
   - group: SIG
@@ -57,10 +57,11 @@ parameters:
 stages:
   - template: Stages/General/AnalyzeTestPublish.yml@Templates
     parameters:
+      SolutionFilePath: Source/Star.CrossDomainTest.sln
       Services: ${{ parameters.Services }}
       Charts: ${{ parameters.Charts }}
 
   - template: ./azure-pipelines-run.yaml
     parameters:
       IsScheduled: false
-      Environments: [t6]
+      Environments: [t5,t10,t11,t14]

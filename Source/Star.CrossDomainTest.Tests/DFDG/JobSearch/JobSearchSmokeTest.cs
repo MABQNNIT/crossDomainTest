@@ -13,7 +13,7 @@ public class JobSearchSmokeTest : TestBase
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
             .WithJobSearch();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -31,7 +31,7 @@ public class JobSearchSmokeTest : TestBase
             .WithMockServerDfdg(scriptSubFolder: "Simple1")
             .WithJobSearch();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
+        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
             .WithDefaultCv();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
@@ -52,7 +52,7 @@ public class JobSearchSmokeTest : TestBase
             .WithMockServerAnkiroSearch(scriptSubFolder: "Simple1")
             .WithJobSearch();
 
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
+        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
             .WithDefaultCv();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))

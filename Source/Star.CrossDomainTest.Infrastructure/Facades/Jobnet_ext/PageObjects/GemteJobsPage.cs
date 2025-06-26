@@ -1,6 +1,4 @@
 ﻿using Microsoft.Playwright;
-using NUnit.Framework;
-using static Microsoft.Playwright.Assertions;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
@@ -46,7 +44,7 @@ public class GemteJobsPage : JobnetPageObjectWithMenuBase<GemteJobsPage>
                 var jobId = await job.Locator("[data-testid^='btn-favorite']").GetAttributeAsync("data-testid");
                 if (jobId == gemteJobId)
                 {
-                    Console.WriteLine($"Found job with correct ID: {jobId}");
+                    await Console.Out.WriteLineAsync($"Found job with correct ID: {jobId}");
                     break;
                 }
             }

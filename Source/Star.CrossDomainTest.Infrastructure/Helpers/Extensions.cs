@@ -1,6 +1,4 @@
 ﻿using Microsoft.Playwright;
-using Star.AuthAccessEngine.CodeLists;
-using Star.AuthAccessEngine.CrossDomainTest;
 using Star.Foundation.Framework.CodeListEnums;
 using System.Reflection;
 
@@ -52,23 +50,23 @@ internal static class Extensions
         await label.ClickAsync();
     }
 
-    public static ITestIdentityCreator WithAccessRoleStar(this ITestIdentityCreator creator)
-    {
-        foreach (StarApplication starApplication in Enum.GetValues<StarApplication>())
-        {
-            creator = creator.WithAccessRole(AccessRoleCodeList.STAR, OrganisationTypeCodeList.STAR, ((int)starApplication).ToString());
-        }
+    //public static ITestIdentityCreator WithAccessRoleStar(this ITestIdentityCreator creator)
+    //{
+    //    foreach (StarApplication starApplication in Enum.GetValues<StarApplication>())
+    //    {
+    //        creator = creator.WithAccessRole(AccessRoleCodeList.STAR, OrganisationTypeCodeList.STAR, ((int)starApplication).ToString());
+    //    }
 
-        return creator;
-    }
+    //    return creator;
+    //}
 
-    public static ITestIdentityCreator WithAccessRole(this ITestIdentityCreator creator, AccessRoleCodeList accessRole, OrganisationTypeCodeList organisationType, IEnumerable<string> organisationCodes)
-    {
-        foreach (string organisationCode in organisationCodes)
-        {
-            creator = creator.WithAccessRole(accessRole, organisationType, organisationCode);
-        }
+    //public static ITestIdentityCreator WithAccessRole(this ITestIdentityCreator creator, AccessRoleCodeList accessRole, OrganisationTypeCodeList organisationType, IEnumerable<string> organisationCodes)
+    //{
+    //    foreach (string organisationCode in organisationCodes)
+    //    {
+    //        creator = creator.WithAccessRole(accessRole, organisationType, organisationCode);
+    //    }
 
-        return creator;
-    }
+    //    return creator;
+    //}
 }

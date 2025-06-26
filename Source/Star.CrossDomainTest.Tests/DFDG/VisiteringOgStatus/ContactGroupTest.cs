@@ -1,11 +1,6 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Facades.JobSearch_ext;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
-using Star.Foundation.Framework.ErrorHandling;
-using Star.Foundation.WebApiCore.OioTypes.SimpleTypes;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
-using Star.JobSearch.ClientApi.V2.Joboenske;
-using Star.JobSearch.ClientApi.V3.Cv;
 using Star.Kontaktforloeb.ClientApi.Shared;
 using Star.VisiteringOgStatus.ClientApi.V1.PersonVisitering;
 using PlanVersionHaendelsesTypeCodeList = Star.Borgerindsats.ClientApi.Shared.PlanVersionHaendelsesTypeCodeList;
@@ -24,7 +19,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
             Guid indkaldelseIdentifier = Guid.NewGuid();
             DateTime moedeStart = DateTime.Now.AddDays(10);
 
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
+            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
                 .InVisiteringOgStatus(x => x.WithAbsence(DateTime.Now.AddDays(-20), null, null, AbsenceTypeCodeList.Deltidsbeskaeftigelse))
                 .InKontaktforloeb(x => x?.WithCustomIndkaldelse(y => y.WithIdentifier(indkaldelseIdentifier)
                     .WithOprindeligeIndkaldendeMyndighed(Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.JobCenter, 10101)
@@ -99,7 +94,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
             Guid indkaldelseIdentifier = Guid.NewGuid();
             DateTime moedeStart = DateTime.Now.AddDays(10);
 
-            TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
             await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
 

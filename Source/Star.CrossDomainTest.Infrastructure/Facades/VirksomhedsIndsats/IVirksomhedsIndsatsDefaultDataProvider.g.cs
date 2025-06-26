@@ -20,6 +20,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         CvSearchProfileV1Facade.UpdateLastUsedDateTimeRequestDtoWrapper GetDefaultDataForUpdateLastUsedDateTimeInCvSearchProfileV1Facade();
         DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade();
         DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade();
+        EuresNdcpCvV1Facade.InsertRequestDtoWrapper GetDefaultDataForAddCvInEuresNdcpCvV1Facade();
+        EuresNdcpCvV1Facade.UpdateRequestDtoWrapper GetDefaultDataForUpdateCvInEuresNdcpCvV1Facade();
+        EuresNdcpJvV1Facade.InsertRequestDtoWrapper GetDefaultDataForAddJobInEuresNdcpJvV1Facade();
+        EuresNdcpJvV1Facade.UpdateRequestDtoWrapper GetDefaultDataForUpdateJobInEuresNdcpJvV1Facade();
         ForbiddenWordV1Facade.CreateForbiddenWordRequestDtoWrapper GetDefaultDataForCreateForbiddenWordInForbiddenWordV1Facade();
         ForbiddenWordV1Facade.UpdateForbiddenWordRequestDtoWrapper GetDefaultDataForUpdateForbiddenWordInForbiddenWordV1Facade();
         JobAdV2Facade.CreateJobAdRequestDtoWrapper GetDefaultDataForCreateJobAdInJobAdV2Facade();

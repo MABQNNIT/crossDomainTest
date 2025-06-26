@@ -26,6 +26,24 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
             _endpointProvider = serviceProvider.GetRequiredService<IBorgerkommunikationEndpointProvider>();
         }
 
+        public async Task<GetPersonContactAndNotificationDataResponseDto> GetPersonContactAndNotificationData()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetPersonContactAndNotificationDataAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetPersonContactAndNotificationDataHistoryResponseDto> GetPersonContactAndNotificationDataHistory()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetPersonContactAndNotificationDataHistoryAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
         public async Task SavePersonNotificationData(SavePersonNotificationReminderDto body)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;

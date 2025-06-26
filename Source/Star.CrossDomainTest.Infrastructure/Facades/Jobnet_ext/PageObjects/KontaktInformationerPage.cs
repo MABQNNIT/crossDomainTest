@@ -1,7 +1,6 @@
 ﻿using Microsoft.Playwright;
 using NUnit.Framework;
-using Star.CrossDomainTest.Infrastructure.UiTest;
-using System.Composition;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
@@ -69,7 +68,7 @@ public class KontaktInformationerPage : JobnetPageObjectWithMenuBase<KontaktInfo
     }
     public Task AcceptCookies()
     {
-        if (!Arguments.IsHeadLess)
+        if (TestExecutor.ShowRunningBrowser)
         {
         }
 

@@ -1,6 +1,4 @@
-﻿using System.Net.Http;
-
-namespace Star.CrossDomainTest.Infrastructure.Helpers.CustomHttpClient;
+﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.CustomHttpClient;
 
 internal interface ICustomHandler
 {

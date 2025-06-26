@@ -1,7 +1,7 @@
 #docker build --build-arg HEADED=0 -t playwright-tests .
 #docker run --rm -e CERTPASSWORD="xxx" playwright-tests
 
-FROM mcr.microsoft.com/playwright/dotnet:v1.51.0-jammy
+FROM mcr.microsoft.com/playwright/dotnet:v1.52.0-jammy
 
 WORKDIR /app
 

@@ -1,10 +1,5 @@
-﻿using Microsoft.AspNetCore.Components.Forms;
-using Microsoft.Playwright;
-using static System.Net.Mime.MediaTypeNames;
-using System.Net.NetworkInformation;
+﻿using Microsoft.Playwright;
 using NUnit.Framework;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-using Star.CrossDomainTest.Infrastructure.UiTest;
 using static Microsoft.Playwright.Assertions;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;

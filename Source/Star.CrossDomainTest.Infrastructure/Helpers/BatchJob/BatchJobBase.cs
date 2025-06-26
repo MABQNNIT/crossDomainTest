@@ -1,5 +1,4 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
-using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.Foundation.Framework.Cqs.BatchJob;
 

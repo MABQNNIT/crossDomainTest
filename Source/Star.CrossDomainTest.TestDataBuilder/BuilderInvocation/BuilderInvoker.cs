@@ -1,0 +1,77 @@
+﻿using Star.Borgerindsats.CrossDomainTest;
+using Star.Borgerkommunikation.CrossDomainTest;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+using Star.CrossDomainTest.TestDataBuilder.DomainModel;
+using Star.EksterneData.CrossDomainTest;
+using Star.EksternKommunikation.CrossDomainTest;
+using Star.Foundation.Framework.Security;
+using Star.JobSearch.CrossDomainTest;
+using Star.Kontaktforloeb.CrossDomainTest;
+using Star.Match.CrossDomainTest;
+using Star.VirksomhedsIndsats.CrossDomainTest;
+using Star.VisiteringOgStatus.CrossDomainTest;
+using Star.Ydelsesudstilling.CrossDomainTest;
+using System.Reflection;
+
+namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
+{
+    internal class BuilderInvoker : IBuilderInvoker
+    {
+        public Task<Infrastructure.Helpers.TestUtils.TestPerson> Invoke(IEnumerable<BuilderMethodInvocation> methodsCalls, IContainerEnvironment environment)
+        {
+            return InvokeBuilder(methodsCalls.ToArray(), environment);
+        }
+
+        private Task<Infrastructure.Helpers.TestUtils.TestPerson> InvokeBuilder(IEnumerable<BuilderMethodInvocation> builderMethodInputs, IContainerEnvironment environment)
+        {
+            ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+            foreach (BuilderMethodInvocation builderMethodInput in builderMethodInputs.Where(x => x.Application is null))
+            {
+                MethodInfo method = builder.GetType().GetMethods().Single(x => x.ToString()!.Hash() == builderMethodInput.MethodId);
+
+                object?[] arguments = ArgumentBuilder.BuildArguments(builderMethodInput.Parameters, method.GetParameters());
+                method.Invoke(builder, arguments);
+            }
+
+            foreach (BuilderMethodInvocation methodCall in builderMethodInputs.Where(x => x.Application is not null))
+            {
+                switch (methodCall.Application)
+                {
+                    case StarApplication.Borgerindsats:
+                        builder.InBorgerindsats(ReflectionActionBuilder.BuildAction<IBorgerindsatsTestPersonCreator>(methodCall));
+                        break;
+                    case StarApplication.JobSearch:
+                        builder.InJobSearch(ReflectionActionBuilder.BuildAction<IJobSearchTestPersonCreator>(methodCall));
+                        break;
+                    case StarApplication.Borgerkommunikation:
+                        builder.InBorgerkommunikation(ReflectionActionBuilder.BuildAction<IBorgerkommunikationTestPersonCreator>(methodCall));
+                        break;
+                    case StarApplication.EksternKommunikation:
+                        builder.InEksternKommunikation(ReflectionActionBuilder.BuildAction<IEksternKommunikationTestPersonCreator>(methodCall));
+                        break;
+                    case StarApplication.EksterneData:
+                        builder.InEksterneData(ReflectionActionBuilder.BuildAction<IEksterneDataTestPersonCreator>(methodCall));
+                        break;
+                    case StarApplication.Kontaktforloeb:
+                        builder.InKontaktforloeb(ReflectionActionBuilder.BuildAction<IKontaktforloebTestPersonCreator>(methodCall));
+                        break;
+                    case StarApplication.VisiteringOgStatus:
+                        builder.InVisiteringOgStatus(ReflectionActionBuilder.BuildAction<IVisiteringOgStatusTestPersonCreator>(methodCall));
+                        break;
+                    case StarApplication.Match:
+                        builder.InMatch(ReflectionActionBuilder.BuildAction<IMatchTestPersonCreator>(methodCall));
+                        break;
+                    case StarApplication.Virksomhedsindsats:
+                        builder.InVirksomhedsIndsats(ReflectionActionBuilder.BuildAction<IVirksomhedsIndsatsTestPersonCreator>(methodCall));
+                        break;
+                    case StarApplication.Ydelsesudstilling:
+                        builder.InYdelsesudstilling(ReflectionActionBuilder.BuildAction<IYdelsesudstillingTestPersonCreator>(methodCall));
+                        break;
+                }
+            }
+
+            return builder.Build(environment);
+        }
+    }
+}

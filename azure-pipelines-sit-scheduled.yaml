@@ -2,42 +2,42 @@ pool:
   vmImage: ubuntu-22.04
 
 schedules:
-  - cron: "30 2 * * *" # Daily at 02:30
-    displayName: t1,t2,t3,t4,t8,t9
+  # - cron: "30 2 * * *" # Daily at 02:30
+  #   displayName: t1,t2,t3,t4,t8,t9
+  #   branches:
+  #     include:
+  #       - "2025-2/master"
+  #   always: true
+  - cron: "15 * * * *" # Every hour at 20 minutes
+    displayName: t5,t6,t9,t10,t13,t14
     branches:
       include:
         - "2025-2/master"
     always: true
-  - cron: "15 * * * *" # Every hour at 15 minutes
-    displayName: t6
-    branches:
-      include:
-        - "2025-2/master"
-    always: true
-  - cron: "05 5 * * *" # 5 minutes past 5am
-    displayName: t7,t11,t12
-    branches:
-      include:
-        - "2025-2/master"
-    always: true
-  - cron: "45 11 * * *" # 45 minutes past 11am
-    displayName: t7,t11,t12
-    branches:
-      include:
-        - "2025-2/master"
-    always: true
-  - cron: "15 18 * * *" # 15 minutes past 6pm
-    displayName: t7,t11,t12
-    branches:
-      include:
-        - "2025-2/master"
-    always: true
-  - cron: "15 23 * * *" # 15 minutes past 11pm
-    displayName: t7,t11,t12
-    branches:
-      include:
-        - "2025-2/master"
-    always: true
+  # - cron: "05 5 * * *" # 5 minutes past 5am
+  #   displayName: t7,t11,t12
+  #   branches:
+  #     include:
+  #       - "2025-2/master"
+  #   always: true
+  # - cron: "45 11 * * *" # 45 minutes past 11am
+  #   displayName: t7,t11,t12
+  #   branches:
+  #     include:
+  #       - "2025-2/master"
+  #   always: true
+  # - cron: "15 18 * * *" # 15 minutes past 6pm
+  #   displayName: t7,t11,t12
+  #   branches:
+  #     include:
+  #       - "2025-2/master"
+  #   always: true
+  # - cron: "15 23 * * *" # 15 minutes past 11pm
+  #   displayName: t7,t11,t12
+  #   branches:
+  #     include:
+  #       - "2025-2/master"
+  #   always: true
 
 variables:
   - group: lib-service-connections

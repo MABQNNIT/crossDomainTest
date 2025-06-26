@@ -510,6 +510,38 @@ public class JobnetTest : TestBase
     }
 
 
+    [Test, Owner(Team.Jobsoegning)]
+    //[Ignore("Not running")]
+    [JiraIssue("TODO")]
+    //[TestCaseSource(typeof(SearchOptionsTestCases), nameof(SearchOptionsTestCases.Cases))]
+    public async Task TestJobnetDineOpgaver()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            LssTestContext lssContext = await executor.CreateLssContext();
+            FrontPage frontPage = await lssContext.GotoFrontPage();
+
+            AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearchPage();
+            //SearchOptions options = SearchOptionsBuilder.Create().AsDagpengeModtager().WithEnrollmentValue("1").Build();
+            //var testMitIDUsername = await searchPage.GetRandomTestMitID();
+
+            TestUser testUser = new TestUser("Thorlek811", "Test1234");
+
+            JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
+            LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
+            FindJobPage findJobForside = await loginPage.LogInAs(testUser);
+            //await findJobForside.AcceptCookies();
+            DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
+            //string stilling = "bager " + Guid.NewGuid();            
+            DineOpgaverPage dineOpgaver = await ditJobnetPage.OpenDineOpgaver();
+            dineOpgaver.FindOpgaver();
+            //await tilmeldOgAfmeld.TilmeldTestBorger(testCase, testUser);
+        }
+    }
+
     public static class SearchOptionsTestCases
     {
         public static IEnumerable<TestCaseData> Cases

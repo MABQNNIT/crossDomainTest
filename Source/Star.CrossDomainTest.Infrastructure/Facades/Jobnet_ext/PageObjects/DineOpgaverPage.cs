@@ -1,5 +1,6 @@
 ﻿using Microsoft.Playwright;
 using NUnit.Framework;
+using FluentAssertions;
 using Star.CrossDomainTest.Infrastructure.UiTest;
 using System.Composition;
 
@@ -7,7 +8,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
 public class DineOpgaverPage : JobnetPageObjectWithMenuBase<DineOpgaverPage>
 {
-    private readonly ILocator _bookMeetingButton, _immediateBookingButton, _immediateBookingCard, _expiredOccupationsButton, _jobmatchCvButton, _informationCvButton;
+    private readonly ILocator _bookMeetingButton, _immediateBookingButton, 
+        _immediateBookingCard, _expiredOccupationsButton, _jobmatchCvButton, 
+        _informationCvButton, _taskCard;
 
     public DineOpgaverPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
@@ -17,6 +20,7 @@ public class DineOpgaverPage : JobnetPageObjectWithMenuBase<DineOpgaverPage>
         _expiredOccupationsButton = Arguments.Page.GetByTestId("");
         _jobmatchCvButton = Arguments.Page.GetByTestId("");
         _informationCvButton = Arguments.Page.GetByTestId("");
+        _taskCard = Arguments.Page.Locator(".card-content");
     }
 
     public Task GennemfoerOgTjekOpgavekortStraksbooking()
@@ -47,6 +51,19 @@ public class DineOpgaverPage : JobnetPageObjectWithMenuBase<DineOpgaverPage>
             await (_immediateBookingCard.IsHiddenAsync()); //Hvordan verificerer vi at kortet ikke er der?
             var count = await _immediateBookingButton.CountAsync();
             Assert.That(count, Is.EqualTo(0));
+        });
+    }
+    public Task FindOpgaver()
+    {
+        return Execute(async arguments =>
+        {
+            var opgaveKort = _taskCard;
+            var opgaveAntal = await opgaveKort.CountAsync();
+            if (opgaveAntal > 0) 
+            { 
+
+                await opgaveKort.First.IsVisibleAsync();       
+    }
         });
     }
 

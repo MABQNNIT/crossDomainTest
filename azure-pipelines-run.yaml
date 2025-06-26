@@ -89,6 +89,12 @@ stages:
                 Version=$(Version)
                 TestResultsHostPath="$(Common.TestResultsDirectory)/$Environment"
 
+
+                yq -i '
+                  .deploy.helm.releases += [
+                  ]
+                ' skaffold.resources.yaml
+
                 yq -i '
                   .deploy.helm.releases += [{
                     "name": "cross-domain-test",
@@ -101,6 +107,33 @@ stages:
                     "valuesFiles": [
                       "./base-values/global.yaml",
                       "./base-values/environments/'"$Environment"'/values.yaml"
+                    ],
+                    "dependsOn": [
+                      "star-config",
+                      "ca-bundler"
+                    ]
+                  },
+                  {
+                    "name": "star-config",
+                    "remoteChart": "oci://starplatform.azurecr.io/helm/star-config",
+                    "version": ">=2025.2.0 <2025.3.0-0",
+                    "namespace": "'"$Namespace"'",
+                    "valuesFiles": [
+                      "./base-values/global.yaml",
+                      "./base-values/environments/'"$Environment"'/values.yaml"
+                    ]
+                  },
+                  {
+                    "name": "ca-bundler",
+                    "remoteChart": "oci://starplatform.azurecr.io/helm/ca-bundler",
+                    "version": ">=2025.2.0 <2025.3.0-0",
+                    "namespace": "'"$Namespace"'",
+                    "valuesFiles": [
+                      "./base-values/global.yaml",
+                      "./base-values/environments/'"$Environment"'/values.yaml"
+                    ],
+                    "dependsOn": [
+                      "star-config"
                     ]
                   }]
                 ' skaffold.yaml

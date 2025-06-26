@@ -38,6 +38,9 @@ stages:
 
               curl -Lo skaffold https://storage.googleapis.com/skaffold/releases/latest/skaffold-linux-amd64 && \
                 sudo install skaffold /usr/local/bin/
+
+              sudo wget https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -O /usr/bin/yq
+              sudo chmod +x /usr/bin/yq
             name: InstallAzureCLI
             displayName: Install Azure CLI
 
@@ -54,3 +57,61 @@ stages:
 
           - bash: |
               skaffold version
+              Jobs=""
+
+              for Environment in $Environments; do
+                # Create random prefix for the namespace
+                RANDOM_PREFIX=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 8 | head -n 1 | tr '[:upper:]' '[:lower:]')
+
+                # Set namespace name
+                Namespace="cdx-${RANDOM_PREFIX}"
+
+                # # Create namespace
+                # kubectl create namespace $Namespace
+
+                # # Add pod security labels
+                # kubectl label namespace $Namespace pod-security.kubernetes.io/enforce=privileged pod-security.kubernetes.io/audit=privileged pod-security.kubernetes.io/warn=privileged
+
+                # kubectl get secret regcred -n argocd -o yaml | \
+                #   sed "s/namespace: argocd/namespace: $Namespace/" | \
+                #   kubectl apply -n $Namespace -f -
+
+                Jobs="$Jobs;$Environment:$Namespace"
+              done
+
+              Jobs=$(echo "$Jobs" | sed 's/;/ /g');
+
+              cd pipeline;
+
+              for Job in $Jobs; do
+                Environment=$(echo $Job | cut -d':' -f1)
+                Namespace=$(echo $Job | cut -d':' -f2)
+                Version=$(Version)
+                TestResultsHostPath="$(Common.TestResultsDirectory)/$Environment"
+
+                yq -i '
+                  .deploy.helm.releases += [{
+                    "name": "cross-domain-test",
+                    "remoteChart": "oci://starplatform.azurecr.io/helm/cross-domain-test",
+                    "version": "'"$Version"'",
+                    "namespace": "'"$Namespace"'",
+                    "setValueTemplates": {
+                      "volume.testResults.hostPath": "'"$TestResultsHostPath"'"
+                    },
+                    "valuesFiles": [
+                      "./base-values/global.yaml",
+                      "./base-values/environments/'"$Environment"'/values.yaml"
+                    ]
+                  }]
+                ' skaffold.yaml
+                
+              done
+
+
+              cat skaffold.yaml
+
+            name: Deploy
+            displayName: Deploy
+            continueOnError: true
+            env:
+              Environments: ${{ join(' ', parameters.Environments) }}

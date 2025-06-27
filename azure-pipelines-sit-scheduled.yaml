@@ -1,6 +1,8 @@
 pool:
   vmImage: ubuntu-22.04
 
+trigger: none
+
 schedules:
   # - cron: "30 2 * * *" # Daily at 02:30
   #   displayName: t1,t2,t3,t4,t8,t9
@@ -9,7 +11,7 @@ schedules:
   #       - "2025-2/master"
   #   always: true
   - cron: "15 * * * *" # Every hour at 20 minutes
-    displayName: t5,t6,t9,t10,t13,t14
+    displayName: t1,t2,t6,t9,t12,t13,t15
     branches:
       include:
         - "2025-2/master"
@@ -49,4 +51,5 @@ stages:
     parameters:
       IsScheduled: true
       Version: ~2025.2.1
+      VersionRange: ">=2025.2.0 <2025.3.0-0"
       Environments: ${{ split(variables['Build.CronSchedule.DisplayName'], ',') }}

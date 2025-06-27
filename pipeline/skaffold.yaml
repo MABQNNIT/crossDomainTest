@@ -1,29 +1,15 @@
 kind: Config
-apiVersion: skaffold/v4beta11
+apiVersion: skaffold/v4beta13
 metadata:
   name: cross-domain-test
 deploy:
   helm:
-    releases:
-      - name: cross-domain-test
-        version: ~2025.2.1
-        namespace: "{{ .Namespace }}"
-        setValueTemplates:
-          volume.testResults.hostPath: "{{ .TestResultsHostPath }}"
-          charts.crossDomainTest.container.image.name: "{{ .IMAGE_FULLY_QUALIFIED_cross_domain_test }}"
-          healthCheck: "null"
-        valuesFiles:
-          - ../pipeline/base-values/global.yaml
-          - ../pipeline/base-values/environments/{{ .Environment }}/values.yaml
+    concurrency: 0
+    releases: []
     flags:
       upgrade:
-        - --install
         - --wait
         - --wait-for-jobs
-        - --timeout
-        - 5m
       install:
         - --wait
         - --wait-for-jobs
-        - --timeout
-        - 5m

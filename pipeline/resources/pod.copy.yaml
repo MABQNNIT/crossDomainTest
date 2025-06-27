@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: volume-copy-pod
+spec:
+  containers:
+    - name: busybox
+      image: busybox
+      command: ["sleep", "5000000"]
+      volumeMounts:
+        - name: test-results-pvc
+          mountPath: /app/test-results/
+          readOnly: false
+  volumes:
+    - name: test-results-pvc
+      persistentVolumeClaim:
+        claimName: test-results-pvc
+  restartPolicy: Never

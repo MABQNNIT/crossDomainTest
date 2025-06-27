@@ -169,6 +169,7 @@ stages:
               - task: PublishTestResults@2
                 displayName: "Test Results ${{ Environment }}"
                 inputs:
+                  testRunTitle: "Test Results ${{ Environment }}"
                   testResultsFormat: "VSTest"
                   testResultsFiles: "$(Common.TestResultsDirectory)/${{ Environment }}/**/*.trx"
 

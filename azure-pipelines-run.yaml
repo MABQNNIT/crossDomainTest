@@ -146,7 +146,7 @@ stages:
 
                 mkdir -p $TestResultsHostPath
 
-                kubectl apply -f ./resources/pod.copy.yaml -n $Namespace
+                kubectl apply -f ./resources/pod.copy.yaml -n $Namespace --wait
 
                 kubectl cp -n $Namespace volume-copy-pod:/app/test-results/ $TestResultsHostPath
 
@@ -158,3 +158,21 @@ stages:
             continueOnError: true
             env:
               Environments: ${{ join(' ', parameters.Environments) }}
+
+      # - job: PublishTestResults
+      #   displayName: Publish Test Results
+      #   steps:
+      #     - task: PublishTestResults@2
+      #       displayName: "Test Results $(Environment)"
+      #       inputs:
+      #         testResultsFormat: "VSTest"
+      #         testResultsFiles: "$(Common.TestResultsDirectory)/**/*.trx"
+
+      # - job: PublishVideos
+      #   displayName: Publish Videos
+      #   steps:
+      #     - task: PublishPipelineArtifact@1
+      #       displayName: "Playwright Videos"
+      #       inputs:
+      #         targetPath: $(Common.TestResultsDirectory)/**/*.webm
+      #         artifact: playwright-artifacts

@@ -1,5 +1,5 @@
 kind: Config
-apiVersion: skaffold/v4beta11
+apiVersion: skaffold/v4beta12
 metadata:
   name: cross-domain-test
 deploy:

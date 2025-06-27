@@ -51,4 +51,5 @@ stages:
     parameters:
       IsScheduled: true
       Version: ~2025.2.1
+      VersionRange: ">=2025.2.0 <2025.3.0-0"
       Environments: ${{ split(variables['Build.CronSchedule.DisplayName'], ',') }}

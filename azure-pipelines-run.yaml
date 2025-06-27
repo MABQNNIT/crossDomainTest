@@ -98,7 +98,7 @@ stages:
 
                 yq -i '
                   .deploy.helm.releases += [{
-                    "name": "cross-domain-test",
+                    "name": "cross-domain-test-'"$Environment"'",
                     "remoteChart": "oci://starplatform.azurecr.io/helm/cross-domain-test",
                     "version": "'"$Version"'",
                     "namespace": "'"$Namespace"'",
@@ -107,12 +107,12 @@ stages:
                       "./base-values/environments/'"$Environment"'/values.yaml"
                     ],
                     "dependsOn": [
-                      "star-config",
-                      "ca-bundler"
+                      "star-config-'"$Environment"'",
+                      "ca-bundler-'"$Environment"'"
                     ]
                   },
                   {
-                    "name": "star-config",
+                    "name": "star-config-'"$Environment"'",
                     "remoteChart": "oci://starplatform.azurecr.io/helm/star-config",
                     "version": "'"$VersionRange"'",
                     "namespace": "'"$Namespace"'",
@@ -122,7 +122,7 @@ stages:
                     ]
                   },
                   {
-                    "name": "ca-bundler",
+                    "name": "ca-bundler-'"$Environment"'",
                     "remoteChart": "oci://starplatform.azurecr.io/helm/ca-bundler",
                     "version": "'"$VersionRange"'",
                     "namespace": "'"$Namespace"'",
@@ -131,7 +131,7 @@ stages:
                       "./base-values/environments/'"$Environment"'/values.yaml"
                     ],
                     "dependsOn": [
-                      "star-config"
+                      "star-config-'"$Environment"'"
                     ]
                   }]
                 ' skaffold.yaml
@@ -165,18 +165,12 @@ stages:
               Environments: ${{ join(' ', parameters.Environments) }}
               VersionRange: ${{ parameters.VersionRange }}
 
-      - job: PublishTestResults
-        displayName: Publish Test Results
-        steps:
           - task: PublishTestResults@2
             displayName: "Test Results $(Environment)"
             inputs:
               testResultsFormat: "VSTest"
               testResultsFiles: "$(Common.TestResultsDirectory)/**/*.trx"
 
-      - job: PublishVideos
-        displayName: Publish Videos
-        steps:
           - task: PublishPipelineArtifact@1
             displayName: "Playwright Videos"
             inputs:

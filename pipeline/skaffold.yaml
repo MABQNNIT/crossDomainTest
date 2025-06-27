@@ -1,11 +1,11 @@
 kind: Config
-apiVersion: skaffold/v4beta12
+apiVersion: skaffold/v4beta13
 metadata:
   name: cross-domain-test
 deploy:
   helm:
-    releases: []
     concurrency: 0
+    releases: []
     flags:
       upgrade:
         - --wait

@@ -165,14 +165,16 @@ stages:
               Environments: ${{ join(' ', parameters.Environments) }}
               VersionRange: ${{ parameters.VersionRange }}
 
-          - task: PublishTestResults@2
-            displayName: "Test Results $(Environment)"
-            inputs:
-              testResultsFormat: "VSTest"
-              testResultsFiles: "$(Common.TestResultsDirectory)/**/*.trx"
+          - ${{ each Environment in parameters.Environments }}:
+              - task: PublishTestResults@2
+                displayName: "Test Results ${{ Environment }}"
+                inputs:
+                  testResultsFormat: "VSTest"
+                  testResultsFiles: "$(Common.TestResultsDirectory)/${{ Environment }}/**/*.trx"
 
-          - task: PublishPipelineArtifact@1
-            displayName: "Playwright Videos"
-            inputs:
-              targetPath: $(Common.TestResultsDirectory)/**/*.webm
-              artifact: playwright-artifacts
+              - task: PublishPipelineArtifact@1
+                displayName: "Playwright Videos ${{ Environment }}"
+                inputs:
+                  publishLocation: "pipeline"
+                  targetPath: "$(Common.TestResultsDirectory)/${{ Environment }}/videos"
+                  artifact: playwright-artifacts

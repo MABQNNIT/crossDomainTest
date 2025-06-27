@@ -169,7 +169,7 @@ stages:
               - task: PublishTestResults@2
                 displayName: "Test Results ${{ Environment }}"
                 inputs:
-                  testRunTitle: "Test Results ${{ Environment }}"
+                  testRunTitle: "${{ Environment }}"
                   testResultsFormat: "VSTest"
                   testResultsFiles: "$(Common.TestResultsDirectory)/${{ Environment }}/**/*.trx"
 
@@ -178,4 +178,4 @@ stages:
                 inputs:
                   publishLocation: "pipeline"
                   targetPath: "$(Common.TestResultsDirectory)/${{ Environment }}/videos"
-                  artifact: playwright-artifacts-${{ Environment }}
+                  artifact: ${{ Environment }}

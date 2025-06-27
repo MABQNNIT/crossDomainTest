@@ -5,6 +5,9 @@ parameters:
   - name: Version
     type: string
     default: ~2025.2.1
+  - name: VersionRange
+    type: string
+    default: ">=2025.3.0 <2025.4.0-0"
   - name: Environments
     type: object
     default:
@@ -66,15 +69,15 @@ stages:
                 # Set namespace name
                 Namespace="cdx-${RANDOM_PREFIX}"
 
-                # # Create namespace
-                # kubectl create namespace $Namespace
+                # Create namespace
+                kubectl create namespace $Namespace
 
-                # # Add pod security labels
-                # kubectl label namespace $Namespace pod-security.kubernetes.io/enforce=privileged pod-security.kubernetes.io/audit=privileged pod-security.kubernetes.io/warn=privileged
+                # Add pod security labels
+                kubectl label namespace $Namespace pod-security.kubernetes.io/enforce=privileged pod-security.kubernetes.io/audit=privileged pod-security.kubernetes.io/warn=privileged
 
-                # kubectl get secret regcred -n argocd -o yaml | \
-                #   sed "s/namespace: argocd/namespace: $Namespace/" | \
-                #   kubectl apply -n $Namespace -f -
+                kubectl get secret regcred -n argocd -o yaml | \
+                  sed "s/namespace: argocd/namespace: $Namespace/" | \
+                  kubectl apply -n $Namespace -f -
 
                 Jobs="$Jobs;$Environment:$Namespace"
               done
@@ -87,13 +90,11 @@ stages:
                 Environment=$(echo $Job | cut -d':' -f1)
                 Namespace=$(echo $Job | cut -d':' -f2)
                 Version=$(Version)
+                VersionRange=$(VersionRange)
                 TestResultsHostPath="$(Common.TestResultsDirectory)/$Environment"
 
-
-                yq -i '
-                  .deploy.helm.releases += [
-                  ]
-                ' skaffold.resources.yaml
+                kubectl apply -k ./resources/configmaps/ -n $Namespace
+                kubectl apply -k ./resources/volumes/ -n $Namespace
 
                 yq -i '
                   .deploy.helm.releases += [{
@@ -101,9 +102,6 @@ stages:
                     "remoteChart": "oci://starplatform.azurecr.io/helm/cross-domain-test",
                     "version": "'"$Version"'",
                     "namespace": "'"$Namespace"'",
-                    "setValueTemplates": {
-                      "volume.testResults.hostPath": "'"$TestResultsHostPath"'"
-                    },
                     "valuesFiles": [
                       "./base-values/global.yaml",
                       "./base-values/environments/'"$Environment"'/values.yaml"
@@ -116,7 +114,7 @@ stages:
                   {
                     "name": "star-config",
                     "remoteChart": "oci://starplatform.azurecr.io/helm/star-config",
-                    "version": ">=2025.2.0 <2025.3.0-0",
+                    "version": "'"$VersionRange"'",
                     "namespace": "'"$Namespace"'",
                     "valuesFiles": [
                       "./base-values/global.yaml",
@@ -126,7 +124,7 @@ stages:
                   {
                     "name": "ca-bundler",
                     "remoteChart": "oci://starplatform.azurecr.io/helm/ca-bundler",
-                    "version": ">=2025.2.0 <2025.3.0-0",
+                    "version": "'"$VersionRange"'",
                     "namespace": "'"$Namespace"'",
                     "valuesFiles": [
                       "./base-values/global.yaml",
@@ -137,11 +135,23 @@ stages:
                     ]
                   }]
                 ' skaffold.yaml
-                
+
+                skaffold run
               done
 
+              for Job in $Jobs; do
+                Environment=$(echo $Job | cut -d':' -f1)
+                Namespace=$(echo $Job | cut -d':' -f2)
+                TestResultsHostPath="$(Common.TestResultsDirectory)/$Environment"
 
-              cat skaffold.yaml
+                mkdir -p $TestResultsHostPath
+
+                kubectl apply -f ./resources/pod.copy.yaml -n $Namespace
+
+                kubectl cp -n $Namespace volume-copy-pod:/app/test-results/ $TestResultsHostPath
+
+                ls -la $TestResultsHostPath
+              done
 
             name: Deploy
             displayName: Deploy

@@ -143,7 +143,7 @@ stages:
                 Environment=$(echo $Job | cut -d':' -f1)
                 Namespace=$(echo $Job | cut -d':' -f2)
                 
-                kubectl wait --for=condition=complete job/cross-domain-test-$Environment -n $Namespace --timeout=30m
+                kubectl wait --for=condition=complete job/cross-domain-test -n $Namespace --timeout=30m
               done
 
               for Job in $Jobs; do

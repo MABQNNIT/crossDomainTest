@@ -5,6 +5,7 @@ metadata:
 deploy:
   helm:
     releases: []
+    concurrency: 0
     flags:
       upgrade:
         - --wait

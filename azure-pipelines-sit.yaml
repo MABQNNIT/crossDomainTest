@@ -5,7 +5,7 @@ trigger:
   batch: true
   branches:
     include:
-      - "2025-3/master"
+      - "2025-2/*"
 
 variables:
   - group: SIG
@@ -33,7 +33,7 @@ resources:
     - repository: Templates
       type: git
       name: pipelineTemplates
-      ref: refs/heads/new-versioning
+      ref: refs/heads/none-sonarcloud
 
 parameters:
   - name: Charts
@@ -44,6 +44,7 @@ parameters:
         chartPath: charts/cross-domain-test
         images:
           - cross-domain-test
+
   - name: Services
     type: object
     default:
@@ -64,4 +65,5 @@ stages:
   - template: ./azure-pipelines-run.yaml
     parameters:
       IsScheduled: false
-      Environments: [t5,t10,t11,t14]
+      VersionRange: ">=2025.2.0 <2025.3.0-0"
+      Environments: [t6, t9, t13, t15]

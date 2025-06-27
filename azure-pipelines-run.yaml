@@ -98,7 +98,7 @@ stages:
 
                 yq -i '
                   .deploy.helm.releases += [{
-                    "name": "cross-domain-test",
+                    "name": "cross-domain-test-'"$Environment"'",
                     "remoteChart": "oci://starplatform.azurecr.io/helm/cross-domain-test",
                     "version": "'"$Version"'",
                     "namespace": "'"$Namespace"'",
@@ -107,12 +107,12 @@ stages:
                       "./base-values/environments/'"$Environment"'/values.yaml"
                     ],
                     "dependsOn": [
-                      "star-config",
-                      "ca-bundler"
+                      "star-config-'"$Environment"'",
+                      "ca-bundler-'"$Environment"'"
                     ]
                   },
                   {
-                    "name": "star-config",
+                    "name": "star-config-'"$Environment"'",
                     "remoteChart": "oci://starplatform.azurecr.io/helm/star-config",
                     "version": "'"$VersionRange"'",
                     "namespace": "'"$Namespace"'",
@@ -122,7 +122,7 @@ stages:
                     ]
                   },
                   {
-                    "name": "ca-bundler",
+                    "name": "ca-bundler-'"$Environment"'",
                     "remoteChart": "oci://starplatform.azurecr.io/helm/ca-bundler",
                     "version": "'"$VersionRange"'",
                     "namespace": "'"$Namespace"'",
@@ -131,7 +131,7 @@ stages:
                       "./base-values/environments/'"$Environment"'/values.yaml"
                     ],
                     "dependsOn": [
-                      "star-config"
+                      "star-config-'"$Environment"'"
                     ]
                   }]
                 ' skaffold.yaml
@@ -146,11 +146,16 @@ stages:
 
                 mkdir -p $TestResultsHostPath
 
-                kubectl apply -f ./resources/pod.copy.yaml -n $Namespace --wait
+                kubectl apply -f ./resources/pod.copy.yaml -n $Namespace
+
+                # Wait for pod to be running
+                kubectl wait --for=jsonpath='{.status.phase}'=Running pod/volume-copy-pod -n $Namespace
 
                 kubectl cp -n $Namespace volume-copy-pod:/app/test-results/ $TestResultsHostPath
 
                 ls -la $TestResultsHostPath
+
+                kubectl delete namespace $Namespace
               done
 
             name: Deploy
@@ -158,6 +163,7 @@ stages:
             continueOnError: true
             env:
               Environments: ${{ join(' ', parameters.Environments) }}
+              VersionRange: ${{ parameters.VersionRange }}
 
       # - job: PublishTestResults
       #   displayName: Publish Test Results

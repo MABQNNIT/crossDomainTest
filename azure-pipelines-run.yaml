@@ -90,7 +90,7 @@ stages:
                 Environment=$(echo $Job | cut -d':' -f1)
                 Namespace=$(echo $Job | cut -d':' -f2)
                 Version=$(Version)
-                VersionRange=$(VersionRange)
+                VersionRange=$VersionRange
                 TestResultsHostPath="$(Common.TestResultsDirectory)/$Environment"
 
                 kubectl apply -k ./resources/configmaps/ -n $Namespace
@@ -136,6 +136,8 @@ stages:
                   }]
                 ' skaffold.yaml
 
+                cat skaffold.yaml
+
                 skaffold run
               done
 
@@ -177,4 +179,4 @@ stages:
                 inputs:
                   publishLocation: "pipeline"
                   targetPath: "$(Common.TestResultsDirectory)/${{ Environment }}/videos"
-                  artifact: playwright-artifacts
+                  artifact: playwright-artifacts-${{ Environment }}

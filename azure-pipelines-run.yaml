@@ -135,11 +135,9 @@ stages:
                     ]
                   }]
                 ' skaffold.yaml
-
-                cat skaffold.yaml
-
-                skaffold run
               done
+
+              skaffold run
 
               for Job in $Jobs; do
                 Environment=$(echo $Job | cut -d':' -f1)

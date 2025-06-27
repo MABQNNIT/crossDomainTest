@@ -2,7 +2,7 @@
 
 public class TestPerson
 {
-    public TestPerson(string civilRegistrationIdentifier, string? jobCenter, string? unemploymentFund)
+    internal TestPerson(string civilRegistrationIdentifier, string? jobCenter, string? unemploymentFund)
     {
         CivilRegistrationIdentifier = civilRegistrationIdentifier;
         JobCenter = jobCenter;

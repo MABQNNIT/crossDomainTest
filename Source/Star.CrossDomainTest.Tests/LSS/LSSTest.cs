@@ -1,6 +1,5 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
-using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.AdvanvedSearchBuilder;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
@@ -19,6 +18,26 @@ public class LssTest : TestBase
     /// </summary>
     /// <returns></returns>
     [Test, Owner(Team.Plan)]
+    [JiraIssue("TODO")]
+    [Category("Miljoesikring")]
+    public async Task LssNewLoginTest()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            LssTestContext context = await executor.CreateLssContext();
+            await context.GotoFrontPage();
+            await context.LogIn();
+        }
+    }
+
+    /// <summary>
+        /// TEK-4323
+        /// </summary>
+        /// <returns></returns>
+        [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
     public async Task CompleteEnrollmentAndCvFlow()

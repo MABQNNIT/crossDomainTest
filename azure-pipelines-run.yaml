@@ -7,7 +7,7 @@ parameters:
     default: ~2025.2.1
   - name: VersionRange
     type: string
-    default: ">=2025.3.0 <2025.4.0-0"
+    default: ""
   - name: Environments
     type: object
     default:
@@ -152,8 +152,6 @@ stages:
                 kubectl wait --for=jsonpath='{.status.phase}'=Running pod/volume-copy-pod -n $Namespace --timeout=10m
 
                 kubectl cp -n $Namespace volume-copy-pod:/app/test-results/ $TestResultsHostPath
-
-                ls -la $TestResultsHostPath
 
                 kubectl delete namespace $Namespace
               done

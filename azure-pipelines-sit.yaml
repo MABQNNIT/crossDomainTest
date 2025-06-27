@@ -44,6 +44,7 @@ parameters:
         chartPath: charts/cross-domain-test
         images:
           - cross-domain-test
+
   - name: Services
     type: object
     default:
@@ -55,15 +56,14 @@ parameters:
         appType: dotnet
 
 stages:
-  # - template: Stages/General/AnalyzeTestPublish.yml@Templates
-  #   parameters:
-  #     SolutionFilePath: Source/Star.CrossDomainTest.sln
-  #     Services: ${{ parameters.Services }}
-  #     Charts: ${{ parameters.Charts }}
+  - template: Stages/General/AnalyzeTestPublish.yml@Templates
+    parameters:
+      SolutionFilePath: Source/Star.CrossDomainTest.sln
+      Services: ${{ parameters.Services }}
+      Charts: ${{ parameters.Charts }}
 
   - template: ./azure-pipelines-run.yaml
     parameters:
-      IsScheduled: true
-      Version: 2025.2.18-optimize-pipeline.2
+      IsScheduled: false
       VersionRange: ">=2025.3.0 <2025.4.0-0"
-      Environments: [t5, t11]
+      Environments: [t6]

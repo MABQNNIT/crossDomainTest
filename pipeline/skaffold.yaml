@@ -6,10 +6,10 @@ deploy:
   helm:
     concurrency: 0
     releases: []
-    flags:
-      upgrade:
-        - --wait
-        - --wait-for-jobs
-      install:
-        - --wait
-        - --wait-for-jobs
+    # flags:
+    #   upgrade:
+    #     - --wait
+    #     - --wait-for-jobs
+    #   install:
+    #     - --wait
+    #     - --wait-for-jobs

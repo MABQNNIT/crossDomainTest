@@ -15,6 +15,9 @@ charts:
       custom:
         enabled: true
 
+        variables:
+          usersCPRNumbersRef: test-users-cpr-numbers
+
     tests:
       project: Star.CrossDomainTest.Tests.dll
 

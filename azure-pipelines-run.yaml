@@ -142,8 +142,18 @@ stages:
               for Job in $Jobs; do
                 Environment=$(echo $Job | cut -d':' -f1)
                 Namespace=$(echo $Job | cut -d':' -f2)
-                
-                kubectl wait --for=condition=complete pod -l app.kubernetes.io/name=cross-domain-test -n $Namespace --timeout=30m
+
+                while true; do
+                  status=$(kubectl get pod -l app.kubernetes.io/name=cross-domain-test -n "$Namespace" -o jsonpath="{.items[0].status.phase}")
+                  if [[ "$status" == "Succeeded" ]]; then
+                    echo "Pod completed successfully."
+                  elif [[ "$status" == "Failed" ]]; then
+                    echo "Pod failed."
+                  else
+                    echo "Pod status: $status. Waiting..."
+                    sleep 1
+                  fi
+                done
               done
 
               for Job in $Jobs; do

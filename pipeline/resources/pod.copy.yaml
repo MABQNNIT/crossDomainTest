@@ -4,8 +4,9 @@ metadata:
   name: volume-copy-pod
 spec:
   containers:
-    - name: busybox
-      image: busybox
+    - name: alpine
+      image: alpine
+      imagePullPolicy: IfNotPresent
       command: ["sleep", "5000000"]
       volumeMounts:
         - name: test-results-pvc

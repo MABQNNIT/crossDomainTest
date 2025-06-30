@@ -36,6 +36,11 @@ stages:
             clean: true
             fetchDepth: 0
 
+          - task: NodeTool@0
+            displayName: "Install Node.js"
+            inputs:
+              versionSpec: "20.x"
+
           - bash: |
               curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
 
@@ -196,3 +201,20 @@ stages:
                   publishLocation: "pipeline"
                   targetPath: "$(Common.TestResultsDirectory)/${{ Environment }}/videos"
                   artifact: ${{ Environment }}
+
+          - bash: |
+              cd Source/Star.CrossDomainTest.Notify.Slack
+              npm install
+
+              export ENVIRONMENTS="$Environments"
+              export TEST_RESULTS_PATH="$(Common.TestResultsDirectory)"
+              export SLACK_TOKEN="$(SLACK_TOKEN)"
+              export SLACK_CHANNEL_ID="C091FKLKDAL"
+              export AZURE_PIPELINE_URL="https://dev.azure.com/STARPLATFORM/STAR/_build/results?buildId=$(Build.BuildId)&view=results"
+
+              node src/index.js
+
+            name: NotifySlack
+            displayName: Notify Slack
+            env:
+              Environments: ${{ join(',', parameters.Environments) }}

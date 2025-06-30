@@ -152,7 +152,6 @@ stages:
                     echo "Pod failed."
                     break
                   else
-                    echo "Pod status: $status. Waiting..."
                     sleep 1
                   fi
                 done

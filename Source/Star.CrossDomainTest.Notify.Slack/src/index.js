@@ -105,13 +105,13 @@ async function main() {
                 await slackClient.chat.update({
                     channel: environmentVariables.slackChannelId,
                     ts: message.id,
-                    text: `${searchText} - :green_circle:`,
+                    text: `${searchText} - :large_green_circle:`,
                 });
 
                 // Add reply to message with timestamp for the successful tests
                 await slackClient.chat.postMessage({
                     channel: environmentVariables.slackChannelId,
-                    text: `${testResult.time.start} - ${testResult.time.end} - :green_circle:`,
+                    text: `${testResult.time.start} - ${testResult.time.end} - :large_green_circle: \nAlle tests kørte uden fejl`,
                     thread_ts: message.id,
                 });
             }

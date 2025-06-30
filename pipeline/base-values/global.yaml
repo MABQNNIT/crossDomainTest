@@ -11,6 +11,15 @@ pod:
     securityContext:
       enabled: false
 
+  resources:
+    requests:
+      memory: 500Mi
+    limits:
+      memory: 5000Mi
+
+    image:
+      pullPolicy: IfNotPresent
+
 ######### NETWORK VALUES #########
 network:
   defaults:

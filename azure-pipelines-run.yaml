@@ -36,6 +36,11 @@ stages:
             clean: true
             fetchDepth: 0
 
+          - task: NodeTool@0
+            displayName: "Install Node.js"
+            inputs:
+              versionSpec: "20.x"
+
           - bash: |
               curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
 
@@ -142,6 +147,25 @@ stages:
               for Job in $Jobs; do
                 Environment=$(echo $Job | cut -d':' -f1)
                 Namespace=$(echo $Job | cut -d':' -f2)
+
+                while true; do
+                  status=$(kubectl get pod -l app.kubernetes.io/name=cross-domain-test -n "$Namespace" -o jsonpath="{.items[0].status.phase}")
+                  if [[ "$status" == "Succeeded" ]]; then
+                    echo "Pod completed successfully."
+                    break
+                  elif [[ "$status" == "Failed" ]]; then
+                    echo "Pod failed."
+                    break
+                  else
+                    echo "Pod status: $status. Waiting..."
+                    sleep 1
+                  fi
+                done
+              done
+
+              for Job in $Jobs; do
+                Environment=$(echo $Job | cut -d':' -f1)
+                Namespace=$(echo $Job | cut -d':' -f2)
                 TestResultsHostPath="$(Common.TestResultsDirectory)/$Environment"
 
                 mkdir -p $TestResultsHostPath
@@ -177,3 +201,20 @@ stages:
                   publishLocation: "pipeline"
                   targetPath: "$(Common.TestResultsDirectory)/${{ Environment }}/videos"
                   artifact: ${{ Environment }}
+
+          - bash: |
+              cd Source/Star.CrossDomainTest.Notify.Slack
+              npm install
+
+              export ENVIRONMENTS="$Environments"
+              export TEST_RESULTS_PATH="$(Common.TestResultsDirectory)"
+              export SLACK_TOKEN="$(SLACK_TOKEN)"
+              export SLACK_CHANNEL_ID="C091FKLKDAL"
+              export AZURE_PIPELINE_URL="https://dev.azure.com/STARPLATFORM/STAR/_build/results?buildId=$(Build.BuildId)&view=results"
+
+              node src/index.js
+
+            name: NotifySlack
+            displayName: Notify Slack
+            env:
+              Environments: ${{ join(',', parameters.Environments) }}

@@ -66,4 +66,4 @@ stages:
     parameters:
       IsScheduled: false
       VersionRange: ">=2025.2.0 <2025.3.0-0"
-      Environments: [t1, t2, t6, t9, t12, t13, t15]
+      Environments: [t8, t12]

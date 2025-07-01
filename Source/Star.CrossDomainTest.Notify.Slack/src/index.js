@@ -17,10 +17,11 @@ function getDayMonthYear() {
     return `${date.getDate()}/${date.getMonth() + 1} - ${date.getFullYear()}`;
 }
 
-async function getLatestMessages(limit) {
+async function getLatestMessages(limit, oldestTimestamp) {
     const result = await slackClient.conversations.history({
         channel: environmentVariables.slackChannelId,
         limit: limit,
+        oldest: oldestTimestamp,
     });
 
     return result.messages;
@@ -52,17 +53,22 @@ async function findOrCreateMessage(allMessages, searchText) {
     }
 }
 
+function getUnixTimestamp(daysAgo) {
+    const date = new Date();
+    date.setDate(date.getDate() - daysAgo);
+    return Math.floor(date.getTime() / 1000);
+}
+
 async function main() {
     try {
+        const unixTimestamp = getUnixTimestamp(1);
 
-        const allMessages = await getLatestMessages(5000);
+        const allMessages = await getLatestMessages(100, unixTimestamp);
 
         const date = getDayMonthYear();
 
         for (const environment of environmentVariables.environments) {
             const testResult = await getEnvironmentTestResults(`${environmentVariables.testResultsPath}/${environment}/testResults.trx`);
-
-            console.log(testResult);
 
             const searchText = `${environment} - ${date}`;
 
@@ -111,7 +117,7 @@ async function main() {
                 // Add reply to message with timestamp for the successful tests
                 await slackClient.chat.postMessage({
                     channel: environmentVariables.slackChannelId,
-                    text: `${testResult.time.start} - ${testResult.time.end} - :large_green_circle: \nAlle tests kørte uden fejl`,
+                    text: `${testResult.time.start} - ${testResult.time.end} - :large_green_circle: \nAlle tests kørte uden fejl\n<${environmentVariables.azurePipelineUrl}|Se pipeline>`,
                     thread_ts: message.id,
                 });
             }

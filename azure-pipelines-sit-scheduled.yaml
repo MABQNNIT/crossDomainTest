@@ -1,6 +1,8 @@
 pool:
   vmImage: ubuntu-22.04
 
+trigger: none
+
 schedules:
   # - cron: "30 2 * * *" # Daily at 02:30
   #   displayName: t1,t2,t3,t4,t8,t9
@@ -9,10 +11,10 @@ schedules:
   #       - "2025-2/master"
   #   always: true
   - cron: "15 * * * *" # Every hour at 20 minutes
-    displayName: t5,t6,t9,t10,t13,t14
+    displayName: t4,t5,t6,t10,t11,t14
     branches:
       include:
-        - "2025-2/master"
+        - "2025-3/master"
     always: true
   # - cron: "05 5 * * *" # 5 minutes past 5am
   #   displayName: t7,t11,t12
@@ -48,5 +50,6 @@ stages:
   - template: ./azure-pipelines-run.yaml
     parameters:
       IsScheduled: true
-      Version: ~2025.2.1
+      Version: ~2025.3.1
+      VersionRange: ">=2025.3.0 <2025.4.0-0"
       Environments: ${{ split(variables['Build.CronSchedule.DisplayName'], ',') }}

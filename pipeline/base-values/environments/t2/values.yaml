@@ -3,3 +3,10 @@ network:
     environment:
       extend: true
       name: t2
+
+# The pod configuration
+pod:
+  settings:
+    custom:
+      variables:
+        usersCPRNumbersRef: test-users-cpr-numbers-t2

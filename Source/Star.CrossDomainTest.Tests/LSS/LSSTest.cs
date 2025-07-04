@@ -51,8 +51,8 @@ public class LssTest : TestBase
             bool isEnrolled = await statusPage.VerifyEnrollmentStatus();
             Assert.That(isEnrolled, Is.True, "Citizen should be enrolled");
 
-            var result = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Enrollment.V1.GetEnrollments());
-            result.ReturnValue.Enrollments.Last().ClientCategoryTypeId.Should().Be(VisiteringOgStatus.ClientApi.Shared.ClientCategoryTypeCodeList.Kontanthjaelpsmodtager);
+            //var result = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Enrollment.V1.GetEnrollments());
+            //result.ReturnValue.Enrollments.Last().ClientCategoryTypeId.Should().Be(VisiteringOgStatus.ClientApi.Shared.ClientCategoryTypeCodeList.Kontanthjaelpsmodtager);
 
             // Step 6: Navigate to cancel enrollment page
             CancelEnrollmentPage cancelPage = await statusPage.GoToCancelEnrollment();

@@ -39,7 +39,7 @@ secrets:
       key: {{ $SysOrgDfdgCertificate.passwordRef }}
   - secretKey: testUsersCprNumbers
     remoteRef:
-      key: test-users-cpr-numbers
+      key: {{ .App.settings.custom.variables.usersCPRNumbersRef }}
 {{- end -}}
 
 {{- $Custom := include "appsettings.secret" $BaseValues -}}

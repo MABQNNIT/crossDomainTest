@@ -5,120 +5,216 @@ parameters:
   - name: Version
     type: string
     default: ~2025.2.1
+  - name: VersionRange
+    type: string
+    default: ""
   - name: Environments
     type: object
     default:
       - t6
 
 stages:
-  - ${{ each Environment in parameters.Environments }}:
-      - stage: Deploy${{ Environment }}
-        pool: Cross-Domain-Test
-        ${{ if eq(parameters.IsScheduled, false) }}:
-          dependsOn:
-            - InitializePipeline
-            - PushCharts
+  - stage: Deploy
+    pool: Cross-Domain-Test
+    ${{ if eq(parameters.IsScheduled, false) }}:
+      dependsOn:
+        - InitializePipeline
+        - PushCharts
 
-        variables:
-          ${{ if eq(parameters.IsScheduled, false) }}:
-            Version: $[ stageDependencies.InitializePipeline.InitBranchVersion.outputs['GetVersion.NextVersion'] ]
-          ${{ else }}:
-            Version: ${{ parameters.Version }}
+    variables:
+      ${{ if eq(parameters.IsScheduled, false) }}:
+        Version: $[ stageDependencies.InitializePipeline.InitBranchVersion.outputs['GetVersion.NextVersion'] ]
+      ${{ else }}:
+        Version: ${{ parameters.Version }}
 
-        jobs:
-          - job: Testing
-            displayName: Testing ${{ Environment }}
-            steps:
-              - checkout: self
-                persistCredentials: true
-                clean: true
-                fetchDepth: 0
+    jobs:
+      - job: Testing
+        displayName: Testing
+        steps:
+          - checkout: self
+            persistCredentials: true
+            clean: true
+            fetchDepth: 0
 
-              - bash: |
-                  curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
-                name: InstallAzureCLI
-                displayName: Install Azure CLI
+          - task: NodeTool@0
+            displayName: "Install Node.js"
+            inputs:
+              versionSpec: "20.x"
 
-              - task: AzureCLI@2
-                name: LoginToHelmRepository
-                displayName: Login to Helm Repository
+          - bash: |
+              curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
+
+              curl -Lo skaffold https://storage.googleapis.com/skaffold/releases/latest/skaffold-linux-amd64 && \
+                sudo install skaffold /usr/local/bin/
+
+              sudo wget https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -O /usr/bin/yq
+              sudo chmod +x /usr/bin/yq
+            name: InstallAzureCLI
+            displayName: Install Azure CLI
+
+          - task: AzureCLI@2
+            name: LoginToHelmRepository
+            displayName: Login to Helm Repository
+            inputs:
+              azureSubscription: starplatform-helm-releases
+              scriptType: "bash"
+              scriptLocation: "inlineScript"
+              inlineScript: |
+                echo "Logging into Helm repository..."
+                echo "$(helm-pass)" | helm registry login -u starplatform --password-stdin https://starplatform.azurecr.io
+
+          - bash: |
+              skaffold version
+              Jobs=""
+
+              for Environment in $Environments; do
+                # Create random prefix for the namespace
+                RANDOM_PREFIX=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 8 | head -n 1 | tr '[:upper:]' '[:lower:]')
+
+                # Set namespace name
+                Namespace="cdx-${RANDOM_PREFIX}"
+
+                # Create namespace
+                kubectl create namespace $Namespace
+
+                # Add pod security labels
+                kubectl label namespace $Namespace pod-security.kubernetes.io/enforce=privileged pod-security.kubernetes.io/audit=privileged pod-security.kubernetes.io/warn=privileged
+
+                kubectl get secret regcred -n argocd -o yaml | \
+                  sed "s/namespace: argocd/namespace: $Namespace/" | \
+                  kubectl apply -n $Namespace -f -
+
+                Jobs="$Jobs;$Environment:$Namespace"
+              done
+
+              Jobs=$(echo "$Jobs" | sed 's/;/ /g');
+
+              cd pipeline;
+
+              for Job in $Jobs; do
+                Environment=$(echo $Job | cut -d':' -f1)
+                Namespace=$(echo $Job | cut -d':' -f2)
+                Version=$(Version)
+                VersionRange=$VersionRange
+                TestResultsHostPath="$(Common.TestResultsDirectory)/$Environment"
+
+                kubectl apply -k ./resources/configmaps/ -n $Namespace
+                kubectl apply -k ./resources/volumes/ -n $Namespace
+
+                yq -i '
+                  .deploy.helm.releases += [{
+                    "name": "cross-domain-test-'"$Environment"'",
+                    "remoteChart": "oci://starplatform.azurecr.io/helm/cross-domain-test",
+                    "version": "'"$Version"'",
+                    "namespace": "'"$Namespace"'",
+                    "valuesFiles": [
+                      "./base-values/global.yaml",
+                      "./base-values/environments/'"$Environment"'/values.yaml"
+                    ],
+                    "dependsOn": [
+                      "star-config-'"$Environment"'",
+                      "ca-bundler-'"$Environment"'"
+                    ]
+                  },
+                  {
+                    "name": "star-config-'"$Environment"'",
+                    "remoteChart": "oci://starplatform.azurecr.io/helm/star-config",
+                    "version": "'"$VersionRange"'",
+                    "namespace": "'"$Namespace"'",
+                    "valuesFiles": [
+                      "./base-values/global.yaml",
+                      "./base-values/environments/'"$Environment"'/values.yaml"
+                    ]
+                  },
+                  {
+                    "name": "ca-bundler-'"$Environment"'",
+                    "remoteChart": "oci://starplatform.azurecr.io/helm/ca-bundler",
+                    "version": "'"$VersionRange"'",
+                    "namespace": "'"$Namespace"'",
+                    "valuesFiles": [
+                      "./base-values/global.yaml",
+                      "./base-values/environments/'"$Environment"'/values.yaml"
+                    ],
+                    "dependsOn": [
+                      "star-config-'"$Environment"'"
+                    ]
+                  }]
+                ' skaffold.yaml
+              done
+
+              skaffold run
+
+              for Job in $Jobs; do
+                Environment=$(echo $Job | cut -d':' -f1)
+                Namespace=$(echo $Job | cut -d':' -f2)
+
+                while true; do
+                  status=$(kubectl get pod -l app.kubernetes.io/name=cross-domain-test -n "$Namespace" -o jsonpath="{.items[0].status.phase}")
+                  if [[ "$status" == "Succeeded" ]]; then
+                    echo "Pod completed successfully."
+                    break
+                  elif [[ "$status" == "Failed" ]]; then
+                    echo "Pod failed."
+                    break
+                  else
+                    echo "Pod status: $status. Waiting..."
+                    sleep 1
+                  fi
+                done
+              done
+
+              for Job in $Jobs; do
+                Environment=$(echo $Job | cut -d':' -f1)
+                Namespace=$(echo $Job | cut -d':' -f2)
+                TestResultsHostPath="$(Common.TestResultsDirectory)/$Environment"
+
+                mkdir -p $TestResultsHostPath
+
+                kubectl apply -n $Namespace -f ./resources/pod.copy.yaml
+
+                # Wait for pod to be running
+                kubectl wait --for=jsonpath='{.status.phase}'=Running pod/volume-copy-pod -n $Namespace --timeout=10m
+
+                kubectl cp -n $Namespace volume-copy-pod:/app/test-results/ $TestResultsHostPath
+
+                kubectl delete namespace $Namespace
+              done
+
+            name: Deploy
+            displayName: Deploy
+            continueOnError: true
+            env:
+              Environments: ${{ join(' ', parameters.Environments) }}
+              VersionRange: ${{ parameters.VersionRange }}
+
+          - ${{ each Environment in parameters.Environments }}:
+              - task: PublishTestResults@2
+                displayName: "Test Results ${{ Environment }}"
                 inputs:
-                  azureSubscription: starplatform-helm-releases
-                  scriptType: "bash"
-                  scriptLocation: "inlineScript"
-                  inlineScript: |
-                    echo "Logging into Helm repository..."
-                    echo "$(helm-pass)" | helm registry login -u starplatform --password-stdin https://starplatform.azurecr.io
+                  testRunTitle: "${{ Environment }}"
+                  testResultsFormat: "VSTest"
+                  testResultsFiles: "$(Common.TestResultsDirectory)/${{ Environment }}/**/*.trx"
 
-              - bash: |
-                  # Create random prefix for the namespace
-                  RANDOM_PREFIX=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 8 | head -n 1 | tr '[:upper:]' '[:lower:]')
+              - task: PublishPipelineArtifact@1
+                displayName: "Playwright Videos ${{ Environment }}"
+                inputs:
+                  publishLocation: "pipeline"
+                  targetPath: "$(Common.TestResultsDirectory)/${{ Environment }}/videos"
+                  artifact: ${{ Environment }}
 
-                  # Set namespace name
-                  Namespace="cdx-${RANDOM_PREFIX}"
+          - bash: |
+              cd Source/Star.CrossDomainTest.Notify.Slack
+              npm install
 
-                  # Create namespace
-                  kubectl create namespace $Namespace
+              export ENVIRONMENTS="$Environments"
+              export TEST_RESULTS_PATH="$(Common.TestResultsDirectory)"
+              export SLACK_TOKEN="$(SLACK_TOKEN)"
+              export SLACK_CHANNEL_ID="C091FKLKDAL"
+              export AZURE_PIPELINE_URL="https://dev.azure.com/STARPLATFORM/STAR/_build/results?buildId=$(Build.BuildId)&view=results"
 
-                  # Add pod security labels
-                  kubectl label namespace $Namespace pod-security.kubernetes.io/enforce=privileged pod-security.kubernetes.io/audit=privileged pod-security.kubernetes.io/warn=privileged
+              node src/index.js
 
-                  kubectl get secret regcred -n argocd -o yaml | \
-                    sed "s/namespace: argocd/namespace: $Namespace/" | \
-                    kubectl apply -n $Namespace -f -
-
-                  # Set namespace as output variable
-                  echo "##vso[task.setvariable variable=Namespace;isOutput=true]$Namespace"
-                name: CreateTestNamespace
-                displayName: Create Test Namespace
-
-              - bash: |
-                  cd pipeline
-                  chmod +x deploy-resources.sh
-                  chmod +x deploy-main.sh
-
-                  # Set the namespace variable
-                  export Namespace=$(CreateTestNamespace.Namespace)
-                  export TestResultsHostPath="$(Common.TestResultsDirectory)/$Environment"
-                  export TestResultsHostPathTwo="$(Build.ArtifactStagingDirectory)/$Environment"
-                  export Starplatform_Nuget_Apikey=$(System.AccessToken)
-                  export Version=$(Version)
-
-                  echo "TestResultsHostPath: $TestResultsHostPath"
-                  echo "TestResultsHostPathTwo: $TestResultsHostPathTwo"
-                  echo "Namespace: $Namespace"
-                  echo "Environment: $Environment"
-
-                  ./deploy-resources.sh
-                  ./deploy-main.sh
-
-                name: Deploy
-                displayName: Deploy
-                continueOnError: true
-                env:
-                  Environment: ${{ Environment }}
-
-              - bash: |
-                  # Get logs from all pods with the cross-domain-test label
-                  echo "Fetching logs from cross-domain-test pods..."
-                  kubectl logs -l app.kubernetes.io/name=cross-domain-test -n $(CreateTestNamespace.Namespace) --all-containers=true --tail=-1
-                name: ShowTestOutput
-                displayName: Show test output
-                continueOnError: true
-
-              - bash: |
-                  kubectl delete namespace $(CreateTestNamespace.Namespace)
-                name: CleanUp
-                displayName: Clean Up
-
-          #     - task: PublishTestResults@2
-          #       displayName: "Test Results $(Environment)"
-          #       inputs:
-          #         testResultsFormat: "VSTest"
-          #         testResultsFiles: "$(Common.TestResultsDirectory)/**/*.trx"
-
-          # - task: PublishPipelineArtifact@1
-          #   displayName: "Playwright Videos"
-          #   inputs:
-          #     targetPath: $(Build.ArtifactStagingDirectory)/**/*.webm
-          #     artifact: playwright-artifacts
+            name: NotifySlack
+            displayName: Notify Slack
+            env:
+              Environments: ${{ join(',', parameters.Environments) }}

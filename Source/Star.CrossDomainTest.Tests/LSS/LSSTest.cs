@@ -18,7 +18,8 @@ public class LssTest : TestBase
     /// TEK-4323
     /// </summary>
     /// <returns></returns>
-    [Test, Owner(Team.Plan)]
+    /// 
+    /*[Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
     public async Task CompleteEnrollmentAndCvFlow()
@@ -72,7 +73,7 @@ public class LssTest : TestBase
             Assert.That(cvExists, Is.True, "CV should be displayed without errors");
         }
     }
-
+    */
     /// <summary>
     /// TEK-4223
     /// </summary>

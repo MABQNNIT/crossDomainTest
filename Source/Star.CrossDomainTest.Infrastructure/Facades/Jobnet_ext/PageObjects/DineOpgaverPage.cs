@@ -3,6 +3,7 @@ using NUnit.Framework;
 using FluentAssertions;
 using Star.CrossDomainTest.Infrastructure.UiTest;
 using System.Composition;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 

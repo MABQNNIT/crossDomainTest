@@ -6,6 +6,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.CodeLists;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.AdvanvedSearchBuilder;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 
 namespace Star.CrossDomainTest.Tests.Jobnet;
 
@@ -127,6 +128,8 @@ public class JobnetTest : TestBase
     [JiraIssue("JOBS-6524")]
     public async Task TestDitJobmatchJSJS()
     {
+
+
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
         ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
@@ -502,7 +505,7 @@ public class JobnetTest : TestBase
     public async Task TestJobnetDineOpgaver()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {

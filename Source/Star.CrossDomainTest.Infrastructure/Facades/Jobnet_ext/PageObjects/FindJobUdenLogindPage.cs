@@ -9,7 +9,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
     private readonly ILocator _searchfieldTypeAhead, _searchfieldCityOrArea, _searchButton, _sortBy, _moreFilterOptions, _employmentType,
                                 _employmentTerms, _workHours, _workHoursSlider, _workHoursSliderRhs, _workHoursSliderLhs, _occupationArea,
                                 _occupationGroup, _occupationName, _geographicType, _markedText;
-    private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponse200BFF;
+    private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponse200BFF, _waitJobAds;
 
 
     public FindJobUdenLogindPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
@@ -32,7 +32,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
         _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
         _waitCallResponse200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/FindJob/Search?") && response.Status == 200);
-
+        _waitJobAds = Arguments.Page.WaitForSelectorAsync(".card-content");
     }
 
     public Task SoegningFindJobUdenLogInd(string stilling = "Elektriker", string by = "Odense")
@@ -249,8 +249,8 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
             {
                 await _workHoursSliderLhs.PressAsync("ArrowRight");
             }
-            await _waitCallResponse200BFF;
-            await _waitDOMContentLoaded;
+            await _waitJobAds;
+            //await _waitDOMContentLoaded;
             // Locate the <option> element under the select
             var optionLocator = Arguments.Page.Locator("select#arbejdstid-dropdown-find-job option").Filter(new LocatorFilterOptions
             {

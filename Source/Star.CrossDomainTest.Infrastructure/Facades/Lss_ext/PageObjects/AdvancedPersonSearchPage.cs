@@ -282,7 +282,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
                 Console.WriteLine($"Retrying... ({attempt}/{maxRetries})");
 
                 // Call the same method with the original parameters, but increment the attempt count
-                return await GetRandomTestMitID(options, attempt, maxRetries);
+                return await GetRandomTestMitIDFromTestPersonBuilder(cpr, attempt, maxRetries);
             }
             else
             {
@@ -298,7 +298,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
         // No search results → Create a new identity
         await helpPage.GotoAsync("https://mitidsimulator.test-devtest4-nemlog-in.dk/Home/Create");
         await helpPage.GetByRole(AriaRole.Button, new PageGetByRoleOptions() { Name = "Autofill" }).ClickAsync();
-        await helpPage.Locator("#cpr").FillAsync(random8Digit);
+        await helpPage.Locator("#cpr").FillAsync(cpr);
 
         await helpPage.WaitForFunctionAsync($"!!document.querySelector('#cpr') && document.querySelector('#cpr').value.trim().length > 0");
 

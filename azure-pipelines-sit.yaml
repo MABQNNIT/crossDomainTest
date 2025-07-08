@@ -64,6 +64,6 @@ stages:
 
   - template: ./azure-pipelines-run.yaml
     parameters:
-      IsScheduled: true
+      IsScheduled: false
       VersionRange: ">=2025.3.0 <2025.4.0-0"
       Environments: [t6]

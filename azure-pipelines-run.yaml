@@ -203,7 +203,7 @@ stages:
                   artifact: ${{ Environment }}
 
           # Only run NotifySlack if IsScheduled is true
-          - ${{ if eq(parameters.IsScheduled, true) }}:
+          - ${{ if eq(parameters.IsScheduled, false) }}:
               - bash: |
                   cd Source/Star.CrossDomainTest.Notify.Slack
                   npm install

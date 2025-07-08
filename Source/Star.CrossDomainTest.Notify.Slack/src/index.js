@@ -1,4 +1,3 @@
-
 const { WebClient } = require('@slack/web-api');
 const { getEnvironmentTestResults } = require('./utils');
 
@@ -64,7 +63,7 @@ async function findOrCreateMessage(allMessages, searchText, slackChannelId) {
 
 async function main() {
     try {
-        let allMessages;
+        let allMessages = {};
         for (const strategy in environmentStrategies) {
             const slackChannelId = environmentStrategies[strategy].slackChannelId;
             allMessages[slackChannelId] = await getLatestMessages(100, slackChannelId);

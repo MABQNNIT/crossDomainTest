@@ -209,7 +209,6 @@ stages:
               export ENVIRONMENTS="$Environments"
               export TEST_RESULTS_PATH="$(Common.TestResultsDirectory)"
               export SLACK_TOKEN="$(SLACK_TOKEN)"
-              export SLACK_CHANNEL_ID="C091FKLKDAL"
               export AZURE_PIPELINE_URL="https://dev.azure.com/STARPLATFORM/STAR/_build/results?buildId=$(Build.BuildId)&view=results"
 
               node src/index.js

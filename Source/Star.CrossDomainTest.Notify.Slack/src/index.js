@@ -81,14 +81,14 @@ async function main() {
                 }
             }
             if (!slackChannelId) {
-                break;
+                continue;
             }
             
             const testResult = await getEnvironmentTestResults(`${environmentVariables.testResultsPath}/${environment}/testResults.trx`);
 
             const searchText = `${environment} - ${date}`;
 
-            const message = await findOrCreateMessage(allMessages, searchText, slackChannelId);
+            const message = await findOrCreateMessage(allMessages[slackChannelId], searchText, slackChannelId);
 
             const failedTests = testResult.counts.failed > 0;
 

@@ -145,6 +145,7 @@ public class JobnetTest : TestBase
             await findJobForside.AcceptCookies();
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
+            await ditJobmatchPage.SletAlleJsjs();
             await ditJobmatchPage.TilfoejRedigerSletJegSoegerJobSom();
         }
     }

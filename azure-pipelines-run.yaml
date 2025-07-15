@@ -132,7 +132,7 @@ stages:
                     "valuesFiles": [
                       "./base-values/global.yaml",
                       "./base-values/environments/'"$Environment"'/values.yaml"
-                    ],
+                    ]
                   }]
                 ' skaffold.ca-bundler.yaml
               done

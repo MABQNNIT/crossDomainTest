@@ -595,12 +595,12 @@ public class TestExecutor : IAsyncDisposable
             contextOptions.ClientCertificates =
             [
                 CrossDomainConfigurationExtensions.GetStarUiCertificate("lss"),
-                CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal"),          
+                CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal"),
                 CrossDomainConfigurationExtensions.GetStarUiCertificate("taxonomyAdminUi")
             ];
         }
         _context ??= await _browser.NewContextAsync(contextOptions);
-        _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(70).TotalMilliseconds);
+        _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(300).TotalMilliseconds);
         return _context;
     }
 

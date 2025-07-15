@@ -4,6 +4,7 @@ isLocal: false
 
 # The store for Azure Key Vault
 secretStore: cluster-starplatform-store
+storageClass: hcloud-volumes
 
 # The pod configuration
 pod:

@@ -114,7 +114,7 @@ stages:
 
               skaffold -f skaffold.star-config.yaml run
 
-              sleep 10
+              sleep 60
 
               # Deploy ca-bundler
               for Job in $Jobs; do
@@ -139,7 +139,9 @@ stages:
 
               skaffold -f skaffold.ca-bundler.yaml run
 
-              sleep 10
+              sleep 20
+
+              skaffold -f skaffold.ca-bundler.yaml delete
 
               # Deploy cross-domain-test
               for Job in $Jobs; do
@@ -163,7 +165,7 @@ stages:
                 ' skaffold.yaml
               done
 
-              skaffold run
+              skaffold run        
 
               for Job in $Jobs; do
                 Environment=$(echo $Job | cut -d':' -f1)

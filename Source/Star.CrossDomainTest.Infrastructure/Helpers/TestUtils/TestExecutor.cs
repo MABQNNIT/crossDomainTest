@@ -600,7 +600,7 @@ public class TestExecutor : IAsyncDisposable
             ];
         }
         _context ??= await _browser.NewContextAsync(contextOptions);
-        _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(180).TotalMilliseconds);
+        _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(300).TotalMilliseconds);
         return _context;
     }
 

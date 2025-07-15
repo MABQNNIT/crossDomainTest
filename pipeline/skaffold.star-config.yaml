@@ -1,0 +1,15 @@
+kind: Config
+apiVersion: skaffold/v4beta13
+metadata:
+  name: cross-domain-test-star-config
+deploy:
+  helm:
+    concurrency: 0
+    releases: []
+    flags:
+      upgrade:
+        - --wait
+        - --wait-for-jobs
+      install:
+        - --wait
+        - --wait-for-jobs

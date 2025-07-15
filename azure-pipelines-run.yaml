@@ -41,17 +41,6 @@ stages:
             inputs:
               versionSpec: "20.x"
 
-          - bash: |
-              curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
-
-              curl -Lo skaffold https://storage.googleapis.com/skaffold/releases/latest/skaffold-linux-amd64 && \
-                sudo install skaffold /usr/local/bin/
-
-              sudo wget https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -O /usr/bin/yq
-              sudo chmod +x /usr/bin/yq
-            name: InstallAzureCLI
-            displayName: Install Azure CLI
-
           - task: AzureCLI@2
             name: LoginToHelmRepository
             displayName: Login to Helm Repository

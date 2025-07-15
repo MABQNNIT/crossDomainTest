@@ -161,10 +161,16 @@ stages:
 
                 kubectl apply -n $Namespace -f ./resources/pod.copy.yaml
 
+                echo "Reached here"
+
                 # Wait for pod to be running
                 kubectl wait --for=jsonpath='{.status.phase}'=Running pod/volume-copy-pod -n $Namespace --timeout=10m
 
+                echo "Reached here 2"
+
                 kubectl cp -n $Namespace volume-copy-pod:/app/test-results/ $TestResultsHostPath
+
+                echo "Reached here 3"
 
                 kubectl delete namespace $Namespace
               done

@@ -130,7 +130,7 @@ stages:
                     "remoteChart": "oci://starplatform.azurecr.io/helm/cross-domain-test",
                     "version": "'"$Version"'",
                     "namespace": "'"$Namespace"'",
-                    "setValuesTemplates": {
+                    "setValueTemplates": {
                       "nodeAffinity.hostname": "'"$HostName"'",
                       "volume.testResults.hostPath": "'"$TestResultsHostPath"'"
                     },

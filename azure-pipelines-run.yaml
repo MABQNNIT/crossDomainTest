@@ -126,7 +126,7 @@ stages:
           #       Namespace=$(echo $Job | cut -d':' -f2)
           #       Version=$(Version)
           #       VersionRange=$VersionRange
-          #       TestResultsHostPath="$(Common.TestResultsDirectory)/$Environment"
+          #       TestResultsHostPath="$(Agent.TempDirectory)/$Environment"
           #       HostName=$(hostname)
 
           #       yq -i '
@@ -187,13 +187,13 @@ stages:
           #       inputs:
           #         testRunTitle: "${{ Environment }}"
           #         testResultsFormat: "VSTest"
-          #         testResultsFiles: "$(Common.TestResultsDirectory)/${{ Environment }}/**/*.trx"
+          #         testResultsFiles: "$(Agent.TempDirectory)/${{ Environment }}/**/*.trx"
 
           #     - task: PublishPipelineArtifact@1
           #       displayName: "Playwright Videos ${{ Environment }}"
           #       inputs:
           #         publishLocation: "pipeline"
-          #         targetPath: "$(Common.TestResultsDirectory)/${{ Environment }}/videos"
+          #         targetPath: "$(Agent.TempDirectory)/${{ Environment }}/videos"
           #         artifact: ${{ Environment }}
 
           # - bash: |
@@ -201,7 +201,7 @@ stages:
           #     npm install
 
           #     export ENVIRONMENTS="$Environments"
-          #     export TEST_RESULTS_PATH="$(Common.TestResultsDirectory)"
+          #     export TEST_RESULTS_PATH="$(Agent.TempDirectory)"
           #     export SLACK_TOKEN="$(SLACK_TOKEN)"
           #     export SLACK_CHANNEL_ID="C091FKLKDAL"
           #     export AZURE_PIPELINE_URL="https://dev.azure.com/STARPLATFORM/STAR/_build/results?buildId=$(Build.BuildId)&view=results"

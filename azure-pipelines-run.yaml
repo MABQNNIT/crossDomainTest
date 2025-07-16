@@ -101,7 +101,7 @@ stages:
                   .deploy.helm.releases += [{
                     "name": "star-config-'"$Environment"'",
                     "remoteChart": "oci://starplatform.azurecr.io/helm/star-config",
-                    "version": "'"$VersionRange"'",
+                    "version": "2025.2.5-update-bundler",
                     "namespace": "'"$Namespace"'",
                     "valuesFiles": [
                       "./base-values/global.yaml",
@@ -128,7 +128,7 @@ stages:
                   .deploy.helm.releases += [{
                     "name": "cross-domain-test-'"$Environment"'",
                     "remoteChart": "oci://starplatform.azurecr.io/helm/cross-domain-test",
-                    "version": "'"$Version"'",
+                    "version": "2025.2.26-test-agents.4",
                     "namespace": "'"$Namespace"'",
                     "setValueTemplates": {
                       "nodeAffinity.hostname": "'"$HostName"'",

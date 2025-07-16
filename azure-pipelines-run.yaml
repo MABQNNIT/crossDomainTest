@@ -128,7 +128,7 @@ stages:
                   .deploy.helm.releases += [{
                     "name": "cross-domain-test-'"$Environment"'",
                     "remoteChart": "oci://starplatform.azurecr.io/helm/cross-domain-test",
-                    "version": "2025.2.26-test-agents.4",
+                    "version": "'"$Version"'",
                     "namespace": "'"$Namespace"'",
                     "setValueTemplates": {
                       "nodeAffinity.hostname": "'"$HostName"'",

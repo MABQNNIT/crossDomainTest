@@ -11,7 +11,7 @@ version: 0.0.0
 
 dependencies:
   - name: star-lib
-    version: 2025.2.3-update-bundler
+    version: 2025.2.4-update-bundler
     repository: oci://starplatform.azurecr.io/helm
     alias: common
     import-values:

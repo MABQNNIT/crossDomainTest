@@ -101,7 +101,7 @@ stages:
                   .deploy.helm.releases += [{
                     "name": "star-config-'"$Environment"'",
                     "remoteChart": "oci://starplatform.azurecr.io/helm/star-config",
-                    "version": "2025.2.5-update-bundler",
+                    "version": "2025.2.6-update-bundler",
                     "namespace": "'"$Namespace"'",
                     "valuesFiles": [
                       "./base-values/global.yaml",

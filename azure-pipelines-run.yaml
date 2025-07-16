@@ -53,202 +53,157 @@ stages:
                 echo "$(helm-pass)" | helm registry login -u starplatform --password-stdin https://starplatform.azurecr.io
 
           - bash: |
-              HostName=$(hostname)
+              skaffold version
+              Jobs=""
 
-              echo "$HostName"
+              for Environment in $Environments; do
+                # Create random prefix for the namespace
+                RANDOM_PREFIX=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 8 | head -n 1 | tr '[:upper:]' '[:lower:]')
 
-              kubectl get nodes -o wide
+                # Set namespace name
+                Namespace="cdx-${RANDOM_PREFIX}"
 
-              exit 0;
-            name: GetNodes
-            displayName: GetNodes
+                # Create namespace
+                kubectl create namespace $Namespace
 
-          # - bash: |
-          #     skaffold version
-          #     Jobs=""
+                # Add pod security labels
+                kubectl label namespace $Namespace pod-security.kubernetes.io/enforce=privileged pod-security.kubernetes.io/audit=privileged pod-security.kubernetes.io/warn=privileged
 
-          #     for Environment in $Environments; do
-          #       # Create random prefix for the namespace
-          #       RANDOM_PREFIX=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 8 | head -n 1 | tr '[:upper:]' '[:lower:]')
+                kubectl get secret regcred -n argocd -o yaml | \
+                  sed "s/namespace: argocd/namespace: $Namespace/" | \
+                  kubectl apply -n $Namespace -f -
 
-          #       # Set namespace name
-          #       Namespace="cdx-${RANDOM_PREFIX}"
+                Jobs="$Jobs;$Environment:$Namespace"
+              done
 
-          #       # Create namespace
-          #       kubectl create namespace $Namespace
+              Jobs=$(echo "$Jobs" | sed 's/;/ /g');
 
-          #       # Add pod security labels
-          #       kubectl label namespace $Namespace pod-security.kubernetes.io/enforce=privileged pod-security.kubernetes.io/audit=privileged pod-security.kubernetes.io/warn=privileged
+              cd pipeline;
 
-          #       kubectl get secret regcred -n argocd -o yaml | \
-          #         sed "s/namespace: argocd/namespace: $Namespace/" | \
-          #         kubectl apply -n $Namespace -f -
+              # Apply volumes and configmaps
+              for Job in $Jobs; do
+                Environment=$(echo $Job | cut -d':' -f1)
+                Namespace=$(echo $Job | cut -d':' -f2)
 
-          #       Jobs="$Jobs;$Environment:$Namespace"
-          #     done
+                kubectl apply -k ./resources/configmaps/ -n $Namespace
+              done
 
-          #     Jobs=$(echo "$Jobs" | sed 's/;/ /g');
+              sleep 10
 
-          #     cd pipeline;
+              # Deploy star-config
+              for Job in $Jobs; do
+                Environment=$(echo $Job | cut -d':' -f1)
+                Namespace=$(echo $Job | cut -d':' -f2)
+                Version=$(Version)
+                VersionRange=$VersionRange
 
-          #     # Apply volumes and configmaps
-          #     for Job in $Jobs; do
-          #       Environment=$(echo $Job | cut -d':' -f1)
-          #       Namespace=$(echo $Job | cut -d':' -f2)
+                yq -i '
+                  .deploy.helm.releases += [{
+                    "name": "star-config-'"$Environment"'",
+                    "remoteChart": "oci://starplatform.azurecr.io/helm/star-config",
+                    "version": "'"$VersionRange"'",
+                    "namespace": "'"$Namespace"'",
+                    "valuesFiles": [
+                      "./base-values/global.yaml",
+                      "./base-values/environments/'"$Environment"'/values.yaml"
+                    ]
+                  }]
+                ' skaffold.star-config.yaml
+              done
 
-          #       kubectl apply -k ./resources/configmaps/ -n $Namespace
-          #       kubectl apply -k ./resources/volumes/ -n $Namespace
-          #     done
+              skaffold -f skaffold.star-config.yaml run
 
-          #     sleep 10
+              sleep 60
 
-          #     # Deploy star-config
-          #     for Job in $Jobs; do
-          #       Environment=$(echo $Job | cut -d':' -f1)
-          #       Namespace=$(echo $Job | cut -d':' -f2)
-          #       Version=$(Version)
-          #       VersionRange=$VersionRange
+              # Deploy cross-domain-test
+              for Job in $Jobs; do
+                Environment=$(echo $Job | cut -d':' -f1)
+                Namespace=$(echo $Job | cut -d':' -f2)
+                Version=$(Version)
+                VersionRange=$VersionRange
+                TestResultsHostPath="$(Common.TestResultsDirectory)/$Environment"
+                HostName=$(hostname)
 
-          #       yq -i '
-          #         .deploy.helm.releases += [{
-          #           "name": "star-config-'"$Environment"'",
-          #           "remoteChart": "oci://starplatform.azurecr.io/helm/star-config",
-          #           "version": "'"$VersionRange"'",
-          #           "namespace": "'"$Namespace"'",
-          #           "valuesFiles": [
-          #             "./base-values/global.yaml",
-          #             "./base-values/environments/'"$Environment"'/values.yaml"
-          #           ]
-          #         }]
-          #       ' skaffold.star-config.yaml
-          #     done
+                yq -i '
+                  .deploy.helm.releases += [{
+                    "name": "cross-domain-test-'"$Environment"'",
+                    "remoteChart": "oci://starplatform.azurecr.io/helm/cross-domain-test",
+                    "version": "'"$Version"'",
+                    "namespace": "'"$Namespace"'",
+                    "setValuesTemplates": {
+                      "nodeAffinity.hostname": "'"$HostName"'",
+                      "volume.testResults.hostPath": "'"$TestResultsHostPath"'"
+                    },
+                    "valuesFiles": [
+                      "./base-values/global.yaml",
+                      "./base-values/environments/'"$Environment"'/values.yaml"
+                    ]
+                  }]
+                ' skaffold.yaml
+              done
 
-          #     skaffold -f skaffold.star-config.yaml run
+              skaffold run
 
-          #     sleep 60
+              for Job in $Jobs; do
+                Environment=$(echo $Job | cut -d':' -f1)
+                Namespace=$(echo $Job | cut -d':' -f2)
 
-          #     # Deploy ca-bundler
-          #     for Job in $Jobs; do
-          #       Environment=$(echo $Job | cut -d':' -f1)
-          #       Namespace=$(echo $Job | cut -d':' -f2)
-          #       Version=$(Version)
-          #       VersionRange=$VersionRange
+                while true; do
+                  status=$(kubectl get pod -l app.kubernetes.io/name=cross-domain-test -n "$Namespace" -o jsonpath="{.items[0].status.phase}")
+                  if [[ "$status" == "Succeeded" ]]; then
+                    echo "All tests in $Environment succeeded without errors."
+                    break
+                  elif [[ "$status" == "Failed" ]]; then
+                    echo "Tests in $Environment failed."
+                    break
+                  else
+                    echo "Waiting for tests to complete in $Environment..."
+                    sleep 1
+                  fi
+                done
+              done
 
-          #       yq -i '
-          #         .deploy.helm.releases += [{
-          #           "name": "ca-bundler-'"$Environment"'",
-          #           "remoteChart": "oci://starplatform.azurecr.io/helm/ca-bundler",
-          #           "version": "'"$VersionRange"'",
-          #           "namespace": "'"$Namespace"'",
-          #           "valuesFiles": [
-          #             "./base-values/global.yaml",
-          #             "./base-values/environments/'"$Environment"'/values.yaml"
-          #           ]
-          #         }]
-          #       ' skaffold.ca-bundler.yaml
-          #     done
+              for Job in $Jobs; do
+                Namespace=$(echo $Job | cut -d':' -f2)
 
-          #     skaffold -f skaffold.ca-bundler.yaml run
+                kubectl delete namespace $Namespace
+              done
 
-          #     skaffold -f skaffold.ca-bundler.yaml delete
+            name: Deploy
+            displayName: Deploy
+            continueOnError: true
+            env:
+              Environments: ${{ join(' ', parameters.Environments) }}
+              VersionRange: ${{ parameters.VersionRange }}
 
-          #     sleep 15
+          - ${{ each Environment in parameters.Environments }}:
+              - task: PublishTestResults@2
+                displayName: "Test Results ${{ Environment }}"
+                inputs:
+                  testRunTitle: "${{ Environment }}"
+                  testResultsFormat: "VSTest"
+                  testResultsFiles: "$(Common.TestResultsDirectory)/${{ Environment }}/**/*.trx"
 
-          #     # Deploy cross-domain-test
-          #     for Job in $Jobs; do
-          #       Environment=$(echo $Job | cut -d':' -f1)
-          #       Namespace=$(echo $Job | cut -d':' -f2)
-          #       Version=$(Version)
-          #       VersionRange=$VersionRange
-          #       TestResultsHostPath="$(Common.TestResultsDirectory)/$Environment"
+              - task: PublishPipelineArtifact@1
+                displayName: "Playwright Videos ${{ Environment }}"
+                inputs:
+                  publishLocation: "pipeline"
+                  targetPath: "$(Common.TestResultsDirectory)/${{ Environment }}/videos"
+                  artifact: ${{ Environment }}
 
-          #       yq -i '
-          #         .deploy.helm.releases += [{
-          #           "name": "cross-domain-test-'"$Environment"'",
-          #           "remoteChart": "oci://starplatform.azurecr.io/helm/cross-domain-test",
-          #           "version": "'"$Version"'",
-          #           "namespace": "'"$Namespace"'",
-          #           "valuesFiles": [
-          #             "./base-values/global.yaml",
-          #             "./base-values/environments/'"$Environment"'/values.yaml"
-          #           ]
-          #         }]
-          #       ' skaffold.yaml
-          #     done
+          - bash: |
+              cd Source/Star.CrossDomainTest.Notify.Slack
+              npm install
 
-          #     skaffold run
+              export ENVIRONMENTS="$Environments"
+              export TEST_RESULTS_PATH="$(Common.TestResultsDirectory)"
+              export SLACK_TOKEN="$(SLACK_TOKEN)"
+              export SLACK_CHANNEL_ID="C091FKLKDAL"
+              export AZURE_PIPELINE_URL="https://dev.azure.com/STARPLATFORM/STAR/_build/results?buildId=$(Build.BuildId)&view=results"
 
-          #     for Job in $Jobs; do
-          #       Environment=$(echo $Job | cut -d':' -f1)
-          #       Namespace=$(echo $Job | cut -d':' -f2)
+              node src/index.js
 
-          #       while true; do
-          #         status=$(kubectl get pod -l app.kubernetes.io/name=cross-domain-test -n "$Namespace" -o jsonpath="{.items[0].status.phase}")
-          #         if [[ "$status" == "Succeeded" ]]; then
-          #           echo "All tests in $Environment succeeded without errors."
-          #           break
-          #         elif [[ "$status" == "Failed" ]]; then
-          #           echo "Tests in $Environment failed."
-          #           break
-          #         else
-          #           echo "Waiting for tests to complete in $Environment..."
-          #           sleep 1
-          #         fi
-          #       done
-          #     done
-
-          #     for Job in $Jobs; do
-          #       Environment=$(echo $Job | cut -d':' -f1)
-          #       Namespace=$(echo $Job | cut -d':' -f2)
-          #       TestResultsHostPath="$(Common.TestResultsDirectory)/$Environment"
-
-          #       mkdir -p $TestResultsHostPath
-
-          #       kubectl apply -n $Namespace -f ./resources/pod.copy.yaml
-
-          #       # Wait for pod to be running
-          #       kubectl wait --for=jsonpath='{.status.phase}'=Running pod/volume-copy-pod -n $Namespace --timeout=10m
-
-          #       kubectl cp -n $Namespace volume-copy-pod:/app/test-results/ $TestResultsHostPath
-
-          #       kubectl delete namespace $Namespace
-          #     done
-
-          #   name: Deploy
-          #   displayName: Deploy
-          #   continueOnError: true
-          #   env:
-          #     Environments: ${{ join(' ', parameters.Environments) }}
-          #     VersionRange: ${{ parameters.VersionRange }}
-
-          # - ${{ each Environment in parameters.Environments }}:
-          #     - task: PublishTestResults@2
-          #       displayName: "Test Results ${{ Environment }}"
-          #       inputs:
-          #         testRunTitle: "${{ Environment }}"
-          #         testResultsFormat: "VSTest"
-          #         testResultsFiles: "$(Common.TestResultsDirectory)/${{ Environment }}/**/*.trx"
-
-          #     - task: PublishPipelineArtifact@1
-          #       displayName: "Playwright Videos ${{ Environment }}"
-          #       inputs:
-          #         publishLocation: "pipeline"
-          #         targetPath: "$(Common.TestResultsDirectory)/${{ Environment }}/videos"
-          #         artifact: ${{ Environment }}
-
-          # - bash: |
-          #     cd Source/Star.CrossDomainTest.Notify.Slack
-          #     npm install
-
-          #     export ENVIRONMENTS="$Environments"
-          #     export TEST_RESULTS_PATH="$(Common.TestResultsDirectory)"
-          #     export SLACK_TOKEN="$(SLACK_TOKEN)"
-          #     export SLACK_CHANNEL_ID="C091FKLKDAL"
-          #     export AZURE_PIPELINE_URL="https://dev.azure.com/STARPLATFORM/STAR/_build/results?buildId=$(Build.BuildId)&view=results"
-
-          #     node src/index.js
-
-          #   name: NotifySlack
-          #   displayName: Notify Slack
-          #   env:
-          #     Environments: ${{ join(',', parameters.Environments) }}
+            name: NotifySlack
+            displayName: Notify Slack
+            env:
+              Environments: ${{ join(',', parameters.Environments) }}

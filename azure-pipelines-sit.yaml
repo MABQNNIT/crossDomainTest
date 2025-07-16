@@ -62,8 +62,9 @@ stages:
       Services: ${{ parameters.Services }}
       Charts: ${{ parameters.Charts }}
 
-  - template: ./azure-pipelines-run.yaml
-    parameters:
-      IsScheduled: false
-      VersionRange: ">=2025.2.0 <2025.3.0-0"
-      Environments: [t8, t12]
+  # - template: ./azure-pipelines-run.yaml
+  #   parameters:
+  #     IsScheduled: true
+  #     Version: 2025.2.26-test-agents.1
+  #     VersionRange: ">=2025.2.0 <2025.3.0-0"
+  #     Environments: [t8, t12]

@@ -1,4 +1,3 @@
-
 const { WebClient } = require('@slack/web-api');
 const { getEnvironmentTestResults } = require('./utils');
 
@@ -6,8 +5,18 @@ const environmentVariables = {
     environments: process.env.ENVIRONMENTS?.split(',') ?? ["t6"],
     testResultsPath: process.env.TEST_RESULTS_PATH,
     slackToken: process.env.SLACK_TOKEN,
-    slackChannelId: process.env.SLACK_CHANNEL_ID,
     azurePipelineUrl: process.env.AZURE_PIPELINE_URL,
+}
+
+const environmentStrategies = {
+    stafet: {
+        environments: ["t5", "t6", "t10", "t13", "t14", "t15"],
+        slackChannelId: "C094PJ90W22", // #miljøsikring-test-stafet
+    },
+    stable: {
+        environments: ["t1", "t2", "t3", "t4", "t7", "t8", "t9", "t11", "t12"],
+        slackChannelId: "C091FKLKDAL", // #miljøsikring-test
+    }
 }
 
 const slackClient = new WebClient(environmentVariables.slackToken);
@@ -17,9 +26,9 @@ function getDayMonthYear() {
     return `${date.getDate()}/${date.getMonth() + 1} - ${date.getFullYear()}`;
 }
 
-async function getLatestMessages(limit) {
+async function getLatestMessages(limit, slackChannelId) {
     const result = await slackClient.conversations.history({
-        channel: environmentVariables.slackChannelId,
+        channel: slackChannelId,
         limit: limit
     });
 
@@ -30,7 +39,7 @@ function findMessageByText(messages, searchText) {
     return messages.find(msg => msg.text && msg.text.trim().includes(searchText));
 }
 
-async function findOrCreateMessage(allMessages, searchText) {
+async function findOrCreateMessage(allMessages, searchText, slackChannelId) {
     const foundMessage = findMessageByText(allMessages, searchText);
 
     if (foundMessage) {
@@ -41,7 +50,7 @@ async function findOrCreateMessage(allMessages, searchText) {
     } else {
         // If message not found, create a new one
         const newMessage = await slackClient.chat.postMessage({
-            channel: environmentVariables.slackChannelId,
+            channel: slackChannelId,
             text: searchText,
         });
 
@@ -54,23 +63,39 @@ async function findOrCreateMessage(allMessages, searchText) {
 
 async function main() {
     try {
-        const allMessages = await getLatestMessages(100);
+        let allMessages = {};
+        for (const strategy in environmentStrategies) {
+            const slackChannelId = environmentStrategies[strategy].slackChannelId;
+            allMessages[slackChannelId] = await getLatestMessages(100, slackChannelId);
+        }
 
         const date = getDayMonthYear();
 
         for (const environment of environmentVariables.environments) {
+            // Determine slack channel based on environment strategy
+            let slackChannelId;
+            for (const strategy in environmentStrategies) {
+                if (environmentStrategies[strategy].environments.includes(environment)) {
+                    slackChannelId = environmentStrategies[strategy].slackChannelId;
+                    break;
+                }
+            }
+            if (!slackChannelId) {
+                continue;
+            }
+            
             const testResult = await getEnvironmentTestResults(`${environmentVariables.testResultsPath}/${environment}/testResults.trx`);
 
             const searchText = `${environment} - ${date}`;
 
-            const message = await findOrCreateMessage(allMessages, searchText);
+            const message = await findOrCreateMessage(allMessages[slackChannelId], searchText, slackChannelId);
 
             const failedTests = testResult.counts.failed > 0;
 
             // If any tests failed, update message with red circle
             if (failedTests) {
                 await slackClient.chat.update({
-                    channel: environmentVariables.slackChannelId,
+                    channel: slackChannelId,
                     ts: message.id,
                     text: `${searchText} - :red_circle:`,
                 });
@@ -92,7 +117,7 @@ async function main() {
 
                 // Add reply to message with timestamp for the failed tests
                 await slackClient.chat.postMessage({
-                    channel: environmentVariables.slackChannelId,
+                    channel: slackChannelId,
                     text: threadMessage,
                     thread_ts: message.id,
                 });
@@ -100,14 +125,14 @@ async function main() {
             } else {
                 // If no tests failed, update message with green circle
                 await slackClient.chat.update({
-                    channel: environmentVariables.slackChannelId,
+                    channel: slackChannelId,
                     ts: message.id,
                     text: `${searchText} - :large_green_circle:`,
                 });
 
                 // Add reply to message with timestamp for the successful tests
                 await slackClient.chat.postMessage({
-                    channel: environmentVariables.slackChannelId,
+                    channel: slackChannelId,
                     text: `${testResult.time.start} - ${testResult.time.end} - :large_green_circle: \nAlle tests kørte uden fejl\n<${environmentVariables.azurePipelineUrl}|Se pipeline>`,
                     thread_ts: message.id,
                 });

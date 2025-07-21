@@ -595,7 +595,7 @@ public class TestExecutor : IAsyncDisposable
             contextOptions.ClientCertificates =
             [
                 CrossDomainConfigurationExtensions.GetStarUiCertificate("lss"),
-                CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal"),          
+                CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal"),
                 CrossDomainConfigurationExtensions.GetStarUiCertificate("taxonomyAdminUi")
             ];
         }

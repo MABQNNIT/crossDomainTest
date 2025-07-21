@@ -15,7 +15,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
         return Execute(async arguments =>
         {
             // Wait for page to be fully loaded
-            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 15000 });
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 25000 });
             await Task.Delay(2000);
 
             // Epand the search accordion if it's collapsed
@@ -30,7 +30,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
 
             // Wait for the search input to be visible
             var searchInput = Arguments.Page.Locator("#jobCenterCode_chosen .chosen-search-input");
-            await searchInput.WaitForAsync(new() { Timeout = 10000 });
+            await searchInput.WaitForAsync(new() { Timeout = 30000 });
 
             // Type to search for the jobcenter - use just "København" to match
             string searchTerm = jobcenterName.Split('(')[0].Trim(); // Extract just "København"

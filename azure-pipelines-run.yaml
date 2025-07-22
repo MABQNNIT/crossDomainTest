@@ -101,7 +101,7 @@ stages:
                   .deploy.helm.releases += [{
                     "name": "star-config-'"$Environment"'",
                     "remoteChart": "oci://starplatform.azurecr.io/helm/star-config",
-                    "version": "2025.2.6-update-bundler",
+                    "version": "'"$VersionRange"'",
                     "namespace": "'"$Namespace"'",
                     "valuesFiles": [
                       "./base-values/global.yaml",
@@ -113,7 +113,7 @@ stages:
 
               skaffold -f skaffold.star-config.yaml run
 
-              sleep 60
+              sleep 45
 
               # Deploy cross-domain-test
               for Job in $Jobs; do

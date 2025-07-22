@@ -191,19 +191,20 @@ stages:
                   targetPath: "$(Agent.TempDirectory)/${{ Environment }}/videos"
                   artifact: ${{ Environment }}
 
-          - bash: |
-              cd Source/Star.CrossDomainTest.Notify.Slack
-              npm install
+          - ${{ if eq(parameters.IsScheduled, true) }}:
+              - bash: |
+                  cd Source/Star.CrossDomainTest.Notify.Slack
+                  npm install
 
-              export ENVIRONMENTS="$Environments"
-              export TEST_RESULTS_PATH="$(Agent.TempDirectory)"
-              export SLACK_TOKEN="$(SLACK_TOKEN)"
-              export SLACK_CHANNEL_ID="C091FKLKDAL"
-              export AZURE_PIPELINE_URL="https://dev.azure.com/STARPLATFORM/STAR/_build/results?buildId=$(Build.BuildId)&view=results"
+                  export ENVIRONMENTS="$Environments"
+                  export TEST_RESULTS_PATH="$(Agent.TempDirectory)"
+                  export SLACK_TOKEN="$(SLACK_TOKEN)"
+                  export SLACK_CHANNEL_ID="C091FKLKDAL"
+                  export AZURE_PIPELINE_URL="https://dev.azure.com/STARPLATFORM/STAR/_build/results?buildId=$(Build.BuildId)&view=results"
 
-              node src/index.js
+                  node src/index.js
 
-            name: NotifySlack
-            displayName: Notify Slack
-            env:
-              Environments: ${{ join(',', parameters.Environments) }}
+                name: NotifySlack
+                displayName: Notify Slack
+                env:
+                  Environments: ${{ join(',', parameters.Environments) }}

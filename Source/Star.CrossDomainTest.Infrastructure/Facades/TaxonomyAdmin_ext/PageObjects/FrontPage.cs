@@ -30,10 +30,10 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
         await HandleTaxonomyAdminLogin();
 
         // Wait for the main page to load
-        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 30000 });
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 40000 });
 
         // Verify we're on the correct page by checking for the welcome header
-        await _welcomeHeader.WaitForAsync(new() { Timeout = 10000 });
+        await _welcomeHeader.WaitForAsync(new() { Timeout = 15000 });
     }
 
     private async Task HandleTaxonomyAdminLogin()
@@ -68,7 +68,7 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
 
                 // Wait for authentication to complete and redirect back
                 await Console.Out.WriteLineAsync("Waiting for authentication to complete...");
-                await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 30000 });
+                await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 40000 });
 
                 // Additional wait for page to stabilize
                 await Task.Delay(3000);

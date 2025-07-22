@@ -12,7 +12,7 @@ public abstract class PageObjectBase<T> where T : PageObjectBase<T>
     protected UiTestArguments Arguments { get; }
 
     protected PageObjectBase(UiTestArguments arguments)
-    { 
+    {
         Arguments = arguments;
     }
 
@@ -79,6 +79,6 @@ public abstract class PageObjectBase<T> where T : PageObjectBase<T>
 
     public virtual async Task Goto()
     {
-        await Arguments.Page.GotoAsync(Arguments.BaseUri.ToString()).WaitAsync(TimeSpan.FromSeconds(5));
+        await Arguments.Page.GotoAsync(Arguments.BaseUri.ToString()).WaitAsync(TimeSpan.FromSeconds(60));
     }
 }

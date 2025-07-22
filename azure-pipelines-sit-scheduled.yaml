@@ -11,10 +11,10 @@ schedules:
   #       - "2025-2/master"
   #   always: true
   - cron: "15 * * * *" # Every hour at 20 minutes
-    displayName: t4,t5,t6,t10,t11,t14
+    displayName: t1,t2,t3,t7,t8,t9,t12,t13,t15
     branches:
       include:
-        - "2025-3/master"
+        - "2025-2/master"
     always: true
   # - cron: "05 5 * * *" # 5 minutes past 5am
   #   displayName: t7,t11,t12
@@ -50,6 +50,6 @@ stages:
   - template: ./azure-pipelines-run.yaml
     parameters:
       IsScheduled: true
-      Version: ~2025.3.1
-      VersionRange: ">=2025.3.0 <2025.4.0-0"
+      Version: ~2025.2.1
+      VersionRange: ">=2025.2.0 <2025.3.0-0"
       Environments: ${{ split(variables['Build.CronSchedule.DisplayName'], ',') }}

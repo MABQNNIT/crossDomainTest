@@ -41,17 +41,6 @@ stages:
             inputs:
               versionSpec: "20.x"
 
-          - bash: |
-              curl -sL https://aka.ms/InstallAzureCLIDeb | sudo bash
-
-              curl -Lo skaffold https://storage.googleapis.com/skaffold/releases/latest/skaffold-linux-amd64 && \
-                sudo install skaffold /usr/local/bin/
-
-              sudo wget https://github.com/mikefarah/yq/releases/latest/download/yq_linux_amd64 -O /usr/bin/yq
-              sudo chmod +x /usr/bin/yq
-            name: InstallAzureCLI
-            displayName: Install Azure CLI
-
           - task: AzureCLI@2
             name: LoginToHelmRepository
             displayName: Login to Helm Repository
@@ -91,32 +80,25 @@ stages:
 
               cd pipeline;
 
+              # Apply volumes and configmaps
+              for Job in $Jobs; do
+                Environment=$(echo $Job | cut -d':' -f1)
+                Namespace=$(echo $Job | cut -d':' -f2)
+
+                kubectl apply -k ./resources/configmaps/ -n $Namespace
+              done
+
+              sleep 10
+
+              # Deploy star-config
               for Job in $Jobs; do
                 Environment=$(echo $Job | cut -d':' -f1)
                 Namespace=$(echo $Job | cut -d':' -f2)
                 Version=$(Version)
                 VersionRange=$VersionRange
-                TestResultsHostPath="$(Common.TestResultsDirectory)/$Environment"
-
-                kubectl apply -k ./resources/configmaps/ -n $Namespace
-                kubectl apply -k ./resources/volumes/ -n $Namespace
 
                 yq -i '
                   .deploy.helm.releases += [{
-                    "name": "cross-domain-test-'"$Environment"'",
-                    "remoteChart": "oci://starplatform.azurecr.io/helm/cross-domain-test",
-                    "version": "'"$Version"'",
-                    "namespace": "'"$Namespace"'",
-                    "valuesFiles": [
-                      "./base-values/global.yaml",
-                      "./base-values/environments/'"$Environment"'/values.yaml"
-                    ],
-                    "dependsOn": [
-                      "star-config-'"$Environment"'",
-                      "ca-bundler-'"$Environment"'"
-                    ]
-                  },
-                  {
                     "name": "star-config-'"$Environment"'",
                     "remoteChart": "oci://starplatform.azurecr.io/helm/star-config",
                     "version": "'"$VersionRange"'",
@@ -125,18 +107,36 @@ stages:
                       "./base-values/global.yaml",
                       "./base-values/environments/'"$Environment"'/values.yaml"
                     ]
-                  },
-                  {
-                    "name": "ca-bundler-'"$Environment"'",
-                    "remoteChart": "oci://starplatform.azurecr.io/helm/ca-bundler",
-                    "version": "'"$VersionRange"'",
+                  }]
+                ' skaffold.star-config.yaml
+              done
+
+              skaffold -f skaffold.star-config.yaml run
+
+              sleep 45
+
+              # Deploy cross-domain-test
+              for Job in $Jobs; do
+                Environment=$(echo $Job | cut -d':' -f1)
+                Namespace=$(echo $Job | cut -d':' -f2)
+                Version=$(Version)
+                VersionRange=$VersionRange
+                TestResultsHostPath="$(Agent.TempDirectory)/$Environment"
+                HostName=$(hostname)
+
+                yq -i '
+                  .deploy.helm.releases += [{
+                    "name": "cross-domain-test-'"$Environment"'",
+                    "remoteChart": "oci://starplatform.azurecr.io/helm/cross-domain-test",
+                    "version": "'"$Version"'",
                     "namespace": "'"$Namespace"'",
+                    "setValueTemplates": {
+                      "nodeAffinity.hostname": "'"$HostName"'",
+                      "volume.testResults.hostPath": "'"$TestResultsHostPath"'"
+                    },
                     "valuesFiles": [
                       "./base-values/global.yaml",
                       "./base-values/environments/'"$Environment"'/values.yaml"
-                    ],
-                    "dependsOn": [
-                      "star-config-'"$Environment"'"
                     ]
                   }]
                 ' skaffold.yaml
@@ -151,31 +151,20 @@ stages:
                 while true; do
                   status=$(kubectl get pod -l app.kubernetes.io/name=cross-domain-test -n "$Namespace" -o jsonpath="{.items[0].status.phase}")
                   if [[ "$status" == "Succeeded" ]]; then
-                    echo "Pod completed successfully."
+                    echo "All tests in $Environment succeeded without errors."
                     break
                   elif [[ "$status" == "Failed" ]]; then
-                    echo "Pod failed."
+                    echo "Tests in $Environment failed."
                     break
                   else
-                    echo "Pod status: $status. Waiting..."
+                    echo "Waiting for tests to complete in $Environment..."
                     sleep 1
                   fi
                 done
               done
 
               for Job in $Jobs; do
-                Environment=$(echo $Job | cut -d':' -f1)
                 Namespace=$(echo $Job | cut -d':' -f2)
-                TestResultsHostPath="$(Common.TestResultsDirectory)/$Environment"
-
-                mkdir -p $TestResultsHostPath
-
-                kubectl apply -n $Namespace -f ./resources/pod.copy.yaml
-
-                # Wait for pod to be running
-                kubectl wait --for=jsonpath='{.status.phase}'=Running pod/volume-copy-pod -n $Namespace --timeout=10m
-
-                kubectl cp -n $Namespace volume-copy-pod:/app/test-results/ $TestResultsHostPath
 
                 kubectl delete namespace $Namespace
               done
@@ -193,24 +182,24 @@ stages:
                 inputs:
                   testRunTitle: "${{ Environment }}"
                   testResultsFormat: "VSTest"
-                  testResultsFiles: "$(Common.TestResultsDirectory)/${{ Environment }}/**/*.trx"
+                  testResultsFiles: "$(Agent.TempDirectory)/${{ Environment }}/**/*.trx"
 
               - task: PublishPipelineArtifact@1
                 displayName: "Playwright Videos ${{ Environment }}"
                 inputs:
                   publishLocation: "pipeline"
-                  targetPath: "$(Common.TestResultsDirectory)/${{ Environment }}/videos"
+                  targetPath: "$(Agent.TempDirectory)/${{ Environment }}/videos"
                   artifact: ${{ Environment }}
 
-          # Only run NotifySlack if IsScheduled is true
           - ${{ if eq(parameters.IsScheduled, true) }}:
               - bash: |
                   cd Source/Star.CrossDomainTest.Notify.Slack
                   npm install
 
                   export ENVIRONMENTS="$Environments"
-                  export TEST_RESULTS_PATH="$(Common.TestResultsDirectory)"
+                  export TEST_RESULTS_PATH="$(Agent.TempDirectory)"
                   export SLACK_TOKEN="$(SLACK_TOKEN)"
+                  export SLACK_CHANNEL_ID="C091FKLKDAL"
                   export AZURE_PIPELINE_URL="https://dev.azure.com/STARPLATFORM/STAR/_build/results?buildId=$(Build.BuildId)&view=results"
 
                   node src/index.js

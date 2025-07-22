@@ -56,15 +56,14 @@ parameters:
         appType: dotnet
 
 stages:
-  # - template: Stages/General/AnalyzeTestPublish.yml@Templates
-  #   parameters:
-  #     SolutionFilePath: Source/Star.CrossDomainTest.sln
-  #     Services: ${{ parameters.Services }}
-  #     Charts: ${{ parameters.Charts }}
+  - template: Stages/General/AnalyzeTestPublish.yml@Templates
+    parameters:
+      SolutionFilePath: Source/Star.CrossDomainTest.sln
+      Services: ${{ parameters.Services }}
+      Charts: ${{ parameters.Charts }}
 
   - template: ./azure-pipelines-run.yaml
     parameters:
-      IsScheduled: true
-      Version: 2025.2.26-test-agents.7
+      IsScheduled: false
       VersionRange: ">=2025.2.0 <2025.3.0-0"
       Environments: [t8, t12]

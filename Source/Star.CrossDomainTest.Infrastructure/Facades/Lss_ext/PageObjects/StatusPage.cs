@@ -39,7 +39,7 @@ public class StatusPage : LssPageObjectBase<StatusPage>
             {
                 var accordionHeader = accordionContainer.Locator(".simpleAccordionHeader");
                 await accordionHeader.ClickAsync();
-                await Arguments.Page.WaitForTimeoutAsync(7000);
+                await Arguments.Page.WaitForTimeoutAsync(30000);
             }
         }
 

@@ -27,7 +27,7 @@ stages:
           - bash: |
               TASK=$(yq -r '.tasks[] | select(.id == "'"$TaskId"'") | .' ./tasks.yaml)
 
-              Environments=$(echo "$TASK" | yq -r '.environments[] | .name')
+              Environments=$(echo "$TASK" | yq -r '.environments[]')
               # Environments=$(echo $TASK | yq -r '.environments[] | .name' | tr '\n' ',' | sed 's/,$//')
 
               echo "##vso[task.setvariable variable=Environments;isOutput=true]$Environments"
@@ -70,36 +70,6 @@ stages:
                 echo "Logging into Helm repository..."
                 echo "$(helm-pass)" | helm registry login -u starplatform --password-stdin https://starplatform.azurecr.io
 
-          - ${{ if eq(parameters.TaskId, 'null') }}:
-              - bash: |
-                  TASK=$(yq -r '.tasks[] | select(.id == "'"$TaskId"'") | .' ./tasks.yaml)
-
-                  Environments=$(echo $TASK | yq -r '.environments[] | .name')
-                  # Environments=$(echo $TASK | yq -r '.environments[] | .name' | tr '\n' ',' | sed 's/,$//')
-
-                  echo "##vso[task.setvariable variable=Environments;isOutput=true]$Environments"
-                displayName: "Check Task Type"
-                env:
-                  TaskId: ${{ variables['Build.CronSchedule.DisplayName'] }}
-
-          - ${{ else }}:
-              - bash: |
-                  TASK=$(yq -r '.tasks[] | select(.id == "'"$TaskId"'") | .' ./tasks.yaml)
-
-                  Environments=$(echo "$TASK" | yq -r '.environments[] | .name')
-                  # Environments=$(echo $TASK | yq -r '.environments[] | .name' | tr '\n' ',' | sed 's/,$//')
-
-                  echo "##vso[task.setvariable variable=Environments;isOutput=true]$Environments"
-                displayName: "Check Task Type"
-                name: CheckTaskType
-                env:
-                  TaskId: ${{ parameters.TaskId }}
-
-          # - template: resources/test.yaml
-
-          - ${{ each Environment in variables.Environments }}:
-              - bash: |
-                  echo "##vso[task.setvariable variable=Environment;isOutput=true]$Environment"
-                displayName: "Check Environment"
-                env:
-                  Environment: ${{ Environment }}
+          - template: resources/test.yaml
+            parameters:
+              Environments: ${{ variables.Environments }}

@@ -6,11 +6,6 @@ trigger:
     include:
       - "2025-2/new-schedules"
 
-parameters:
-  - name: TaskId
-    type: string
-    default: "null"
-
 schedules:
   - cron: "00 23 * * *" # Daily at 23:00
     displayName: external-next-sync
@@ -59,7 +54,38 @@ variables:
   - name: ContainerRegistry
     value: starplatform ACR
 
+parameters:
+  - name: TaskId
+    type: string
+    default: "sf-test-2025-3"
+
+  - name: Charts
+    type: object
+    default:
+      - pipelineChartName: CrossDomainTest
+        chartName: cross-domain-test
+        chartPath: charts/cross-domain-test
+        images:
+          - cross-domain-test
+
+  - name: Services
+    type: object
+    default:
+      - pipelineServiceName: CrossDomainTest
+        imageName: cross-domain-test
+        dockerfilePath: Source/Star.CrossDomainTest.Tests/Dockerfile
+        dockerContextPath: ./Source
+        projectFilePath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
+        appType: dotnet
+
 stages:
+  - ${{ if eq(variables['Build.Reason'], 'BatchedCI') }}:
+      - template: Stages/General/AnalyzeTestPublish.yml@Templates
+        parameters:
+          SolutionFilePath: Source/Star.CrossDomainTest.sln
+          Services: ${{ parameters.Services }}
+          Charts: ${{ parameters.Charts }}
+
   - template: ./azure-pipelines-run.yaml
     parameters:
       TaskId: ${{ parameters.TaskId }}

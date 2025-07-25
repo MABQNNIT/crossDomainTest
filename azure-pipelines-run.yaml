@@ -17,7 +17,7 @@ stages:
 
     jobs:
       - job: CheckTaskType
-        displayName: Testing
+        displayName: Initialize
         steps:
           - checkout: self
             persistCredentials: true
@@ -28,6 +28,8 @@ stages:
               TASK=$(yq -r '.tasks[] | select(.id == "'"$TaskId"'") | .' ./tasks.yaml)
 
               Environments=$(echo $TASK | yq -r '.environments[] | .name' | tr '\n' ',' | sed 's/,$//')
+
+              echo "Environments: $Environments"
 
               echo "##vso[task.setvariable variable=Environments;isOutput=true]$Environments"
             displayName: "Check Task Type"

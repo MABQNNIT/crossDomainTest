@@ -31,7 +31,7 @@ stages:
                   # Environments=$(echo "$TASK" | yq -r '.environments[] | .name')
                   Environments=$(echo $TASK | yq -r '.environments[] | .name' | tr '\n' ',' | sed 's/,$//')
 
-                  echo "##vso[task.setvariable variable=Environments;isOutput=true]$Environments"
+                  echo "##vso[task.setvariable variable=Environments;isOutput=true]Hello"
                 displayName: "Check Task Type"
                 name: GetEnvironments
                 env:

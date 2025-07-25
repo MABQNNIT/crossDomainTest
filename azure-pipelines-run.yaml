@@ -24,18 +24,6 @@ stages:
             clean: true
             fetchDepth: 0
 
-          - ${{ if eq(parameters.TaskId, 'null') }}:
-              - bash: |
-                  TASK=$(yq -r '.tasks[] | select(.id == "'"$TaskId"'") | .' ./tasks.yaml)
-
-                  Environments=$(echo $TASK | yq -r '.environments[] | .name')
-                  # Environments=$(echo $TASK | yq -r '.environments[] | .name' | tr '\n' ',' | sed 's/,$//')
-
-                  echo "##vso[task.setvariable variable=Environments;isOutput=true]$Environments"
-                displayName: "Check Task Type"
-                env:
-                  TaskId: ${{ variables['Build.CronSchedule.DisplayName'] }}
-
           - ${{ else }}:
               - bash: |
                   TASK=$(yq -r '.tasks[] | select(.id == "'"$TaskId"'") | .' ./tasks.yaml)
@@ -47,12 +35,16 @@ stages:
                 displayName: "Check Task Type"
                 name: GetEnvironments
                 env:
-                  TaskId: ${{ parameters.TaskId }}
+                  ${{ if eq(Build.Reason, 'Schedule') }}:
+                    TaskId: ${{ variables['Build.CronSchedule.DisplayName'] }}
+                  ${{ else }}:
+                    TaskId: ${{ parameters.TaskId }}
 
       - job: Testing
         displayName: Testing
         variables:
           Environments: $[ dependencies.CheckTaskType.outputs['GetEnvironments.Environments'] ]
+
         dependsOn:
           - CheckTaskType
         steps:

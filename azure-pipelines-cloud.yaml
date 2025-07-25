@@ -2,6 +2,7 @@ pool:
   vmImage: ubuntu-22.04
 
 trigger:
+  batch: true
   branches:
     include:
       - "2025-2/new-schedules"

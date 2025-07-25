@@ -48,8 +48,7 @@ stages:
 
           - ${{ if eq(parameters.TaskId, 'null') }}:
               - bash: |
-                  # Check which task type is running. Get it from ./tasks.yaml
-                  TASK_TYPE=$(yq -r '.tasks[] | select(.id == "$TaskId") | .type' ./tasks.yaml)
+                  TASK_TYPE=$(yq -r '.tasks[] | select(.id == "'"$TaskId"'") | .type' ./tasks.yaml)
 
                   echo "Task type: $TASK_TYPE"
 
@@ -59,10 +58,7 @@ stages:
 
           - ${{ else }}:
               - bash: |
-                  echo "Task ID: $TaskId"
-
-                  # Check which task type is running. Get it from ./tasks.yaml
-                  TASK_TYPE=$(yq -r '.tasks[] | select(.id == "$TaskId") | .type' ./tasks.yaml)
+                  TASK_TYPE=$(yq -r '.tasks[] | select(.id == "'"$TaskId"'") | .type' ./tasks.yaml)
 
                   echo "Task type: $TASK_TYPE"
                 displayName: "Check Task Type"

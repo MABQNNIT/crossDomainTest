@@ -59,6 +59,8 @@ stages:
 
           - ${{ else }}:
               - bash: |
+                  echo "Task ID: $TaskId"
+
                   # Check which task type is running. Get it from ./tasks.yaml
                   TASK_TYPE=$(yq -r '.tasks[] | select(.id == "$TaskId") | .type' ./tasks.yaml)
 

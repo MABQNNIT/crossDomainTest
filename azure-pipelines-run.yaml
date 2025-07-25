@@ -24,26 +24,25 @@ stages:
             clean: true
             fetchDepth: 0
 
-          - ${{ else }}:
-              - bash: |
-                  TASK=$(yq -r '.tasks[] | select(.id == "'"$TaskId"'") | .' ./tasks.yaml)
+          - bash: |
+              TASK=$(yq -r '.tasks[] | select(.id == "'"$TaskId"'") | .' ./tasks.yaml)
 
-                  # Environments=$(echo "$TASK" | yq -r '.environments[] | .name')
-                  Environments=$(echo $TASK | yq -r '.environments[] | .name' | tr '\n' ',' | sed 's/,$//')
+              Environments=$(echo "$TASK" | yq -r '.environments[] | .name')
+              # Environments=$(echo $TASK | yq -r '.environments[] | .name' | tr '\n' ',' | sed 's/,$//')
 
-                  echo "##vso[task.setvariable variable=Environments;isOutput=true]Hello"
-                displayName: "Check Task Type"
-                name: GetEnvironments
-                env:
-                  ${{ if eq(variables['Build.Reason'], 'Schedule') }}:
-                    TaskId: ${{ variables['Build.CronSchedule.DisplayName'] }}
-                  ${{ else }}:
-                    TaskId: ${{ parameters.TaskId }}
+              echo "##vso[task.setvariable variable=Environments;isOutput=true]$Environments"
+            displayName: "Check Task Type"
+            name: GetEnvironments
+            env:
+              ${{ if eq(variables['Build.Reason'], 'Schedule') }}:
+                TaskId: ${{ variables['Build.CronSchedule.DisplayName'] }}
+              ${{ else }}:
+                TaskId: ${{ parameters.TaskId }}
 
       - job: Testing
         displayName: Testing
         variables:
-          Environments: $[ split(dependencies.CheckTaskType.outputs['GetEnvironments.Environments'], ',') ]
+          Environments: $[ dependencies.CheckTaskType.outputs['GetEnvironments.Environments'] ]
 
         dependsOn:
           - CheckTaskType

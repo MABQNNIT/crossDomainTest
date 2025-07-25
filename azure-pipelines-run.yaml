@@ -35,7 +35,7 @@ stages:
                 displayName: "Check Task Type"
                 name: GetEnvironments
                 env:
-                  ${{ if eq(Build.Reason, 'Schedule') }}:
+                  ${{ if eq(variables['Build.Reason'], 'Schedule') }}:
                     TaskId: ${{ variables['Build.CronSchedule.DisplayName'] }}
                   ${{ else }}:
                     TaskId: ${{ parameters.TaskId }}

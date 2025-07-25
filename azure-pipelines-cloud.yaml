@@ -1,0 +1,65 @@
+pool:
+  vmImage: ubuntu-22.04
+
+trigger:
+  branches:
+    include:
+      - "2025-2/new-schedules"
+
+parameters:
+  - name: TaskId
+    type: string
+    default: "null"
+
+schedules:
+  - cron: "00 23 * * *" # Daily at 23:00
+    displayName: external-next-sync
+    branches:
+      include:
+        - "2025-3/master"
+    always: true
+
+  - cron: "00 5,11,18,23 * * *" # Daily at 5, 11, 18 and 23
+    displayName: patch-sync
+    branches:
+      include:
+        - "2025-2/master"
+    always: true
+
+  - cron: "00 * * * *" # Every hour
+    displayName: sf-test-2025-2
+    branches:
+      include:
+        - "2025-2/master"
+    always: true
+
+  - cron: "00 * * * *" # Every hour
+    displayName: sf-test-2025-3
+    branches:
+      include:
+        - "2025-3/master"
+    always: true
+
+  - cron: "00 * * * *" # Every hour
+    displayName: team-test-2025-2
+    branches:
+      include:
+        - "2025-2/master"
+    always: true
+
+  - cron: "00 * * * *" # Every hour
+    displayName: team-test-2025-3
+    branches:
+      include:
+        - "2025-3/master"
+    always: true
+
+variables:
+  - group: lib-service-connections
+  - name: ContainerRegistry
+    value: starplatform ACR
+
+stages:
+  - template: ./azure-pipelines-run.yaml
+    parameters:
+      TaskId: ${{ parameters.TaskId }}

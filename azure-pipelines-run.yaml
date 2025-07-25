@@ -27,7 +27,7 @@ stages:
           - bash: |
               TASK=$(yq -r '.tasks[] | select(.id == "'"$TaskId"'") | .' ./tasks.yaml)
 
-              Environments=$(echo $TASK | yq -r '.environments[] | .name' | tr '\n' ',' | sed 's/,$//')
+              Environments=$(echo "$TASK" | yq -r '.environments[] | .name' | tr '\n' ',' | sed 's/,$//')
 
               echo "Environments: $Environments"
 

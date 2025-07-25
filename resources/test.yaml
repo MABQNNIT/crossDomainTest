@@ -5,7 +5,7 @@ parameters:
 
 steps:
   - bash: |
-      echo "${{ parameters.Environments }}"
+      echo "$Environments"
     displayName: "Check Environments"
     name: CheckEnvironments
     env:

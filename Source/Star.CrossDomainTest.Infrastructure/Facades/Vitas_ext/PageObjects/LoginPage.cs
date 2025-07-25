@@ -10,9 +10,9 @@ public class LoginPage : VitasPageObjectBase<LoginPage>
 
     public LoginPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _userNameInput = Arguments.Page.Locator("#userNameInput");
-        _passwordInput = Arguments.Page.Locator("#passwordInput");
-        _signInButton = Arguments.Page.Locator("#submitButton");
+        _userNameInput = Arguments.Page.Locator("#Username");
+        _passwordInput = Arguments.Page.Locator("#Password");
+        _signInButton = Arguments.Page.Locator("button[type='submit']");
     }
 
     public static Task<LoginPage> NavigateTo(UiTestArguments arguments)
@@ -33,12 +33,8 @@ public class LoginPage : VitasPageObjectBase<LoginPage>
             var username = CrossDomainConfigurationExtensions.GetVitasUsername();
             var password = CrossDomainConfigurationExtensions.GetVitasPassword();
 
-            // Fill username (add VITAS\ prefix if not already present)
-            var formattedUsername = username.StartsWith("vitas\\", StringComparison.OrdinalIgnoreCase)
-                ? username
-                : $"vitas\\{username}";
-
-            await _userNameInput.FillAsync(formattedUsername);
+            // Fill username (removed VITAS\ prefix addition, as the form appears to expect plain username based on page structure)
+            await _userNameInput.FillAsync(username);
 
             // Fill password
             await _passwordInput.FillAsync(password);

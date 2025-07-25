@@ -19,7 +19,7 @@ public class VitasTest : TestBase
     public async Task TestVitasLoginAndCheckCounters()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             VitasTestContext context = await executor.CreateVitasContext();

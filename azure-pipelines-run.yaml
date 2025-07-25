@@ -63,12 +63,13 @@ stages:
 
                   echo "##vso[task.setvariable variable=Environments;isOutput=true]$Environments"
                 displayName: "Check Task Type"
+                name: CheckTaskType
                 env:
                   TaskId: ${{ parameters.TaskId }}
 
           # - template: resources/test.yaml
 
-          - ${{ each Environment in variables.Environments }}:
+          - ${{ each Environment in CheckTaskType.outputs['Environments'] }}:
               - bash: |
                   echo "##vso[task.setvariable variable=Environment;isOutput=true]$Environment"
                 displayName: "Check Environment"

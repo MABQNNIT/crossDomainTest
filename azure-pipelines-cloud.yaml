@@ -7,6 +7,13 @@ trigger:
     include:
       - "2025-2/new-schedules"
 
+resources:
+  repositories:
+    - repository: Templates
+      type: git
+      name: pipelineTemplates
+      ref: refs/heads/none-sonarcloud
+
 schedules:
   - cron: "00 23 * * *" # Daily at 23:00
     displayName: external-next-sync

@@ -10,13 +10,13 @@ parameters:
 stages:
   - stage: Deploy
     pool: Cross-Domain-Test
-    ${{ if eq(parameters.IsScheduled, false) }}:
+    ${{ if eq(variables['Build.Reason'], 'BatchedCI') }}:
       dependsOn:
         - InitializePipeline
         - PushCharts
 
     variables:
-      ${{ if eq(parameters.IsScheduled, false) }}:
+      ${{ if eq(variables['Build.Reason'], 'BatchedCI') }}:
         Version: $[ stageDependencies.InitializePipeline.InitBranchVersion.outputs['GetVersion.NextVersion'] ]
 
     jobs:

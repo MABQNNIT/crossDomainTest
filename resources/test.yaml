@@ -6,12 +6,19 @@ parameters:
 steps:
   - bash: |
       echo "${{ parameters.Task.name }}"
+
+      Environments=$(echo "${{ parameters.Task.environments[] | .name }}" | tr '\n' ',' | sed 's/,$//')
+
+      echo "Environments: $Environments"
+
     displayName: "Check Task"
     name: CheckTask
 
   # - bash: |
   #     skaffold version
   #     Jobs=""
+
+  #     Environments=$(echo "${{ parameters.Task.environments[] | .name }}" | tr '\n' ',' | sed 's/,$//')
 
   #     for Environment in $Environments; do
   #       # Create random prefix for the namespace

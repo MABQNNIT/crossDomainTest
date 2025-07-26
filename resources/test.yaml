@@ -109,11 +109,12 @@ steps:
           status=$(kubectl get pod -l app.kubernetes.io/name=cross-domain-test -n "$Namespace" -o jsonpath="{.items[0].status.phase}")
           if [[ "$status" == "Succeeded" ]]; then
             echo "All tests in $Environment succeeded without errors."
-            Results=$(echo "$Results" | yq -i '.environments += [{"name": "'"$Environment"'", "status": "Succeeded"}]')
+            echo "##vso[task.setvariable variable=TestResults.$Environment.status;isOutput=true]Succeeded"
             break
           elif [[ "$status" == "Failed" ]]; then
             echo "Tests in $Environment failed."
             Results=$(echo "$Results" | yq -i '.environments += [{"name": "'"$Environment"'", "status": "Failed"}]')
+            echo "##vso[task.setvariable variable=TestResults.$Environment.status;isOutput=true]Failed"
             break
           else
             echo "Waiting for tests to complete in $Environment..."

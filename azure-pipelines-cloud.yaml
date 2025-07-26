@@ -13,6 +13,10 @@ resources:
       type: git
       name: pipelineTemplates
       ref: refs/heads/none-sonarcloud
+    - repository: InfrastructureGitopsTemplate
+      type: git
+      name: infrastructureGitopsTemplate
+      ref: refs/heads/main
 
 schedules:
   - cron: "00 23 * * *" # Daily at 23:00

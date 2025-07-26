@@ -56,7 +56,16 @@ stages:
                   - Testing
                 steps:
                   - checkout: infrastructureGitopsTemplate
+                  - task: AzureCLI@2
+                    displayName: "Login to Azure"
+                    inputs:
+                      azureSubscription: starplatform-helm-releases
+                      scriptType: "bash"
+                      scriptLocation: "inlineScript"
+                      inlineScript: |
+                        az acr login --name starplatform
 
+                        argocd login argo.star.kitkube.dk --grpc-web --username admin --password $(ARGO_PASSWORD)
                   - ${{ if eq(Sync.source.type, 'registry') }}:
                       - task: AzureCLI@2
                         displayName: "Login to Azure"
@@ -64,10 +73,23 @@ stages:
                           azureSubscription: starplatform-helm-releases
                           scriptType: "bash"
                           scriptLocation: "inlineScript"
+                          env:
+                            Task: ${{ convertToJson(parameters.Task) }}
+                            Sync: ${{ convertToJson(Sync) }}
                           inlineScript: |
-                            az acr login --name starplatform
+                            ENVIRONMENT=$(echo "$Sync" | yq -r '.environment')
 
-                            argocd login argo.star.kitkube.dk --grpc-web --username admin --password $(ARGO_PASSWORD)
+                            CHARTS=$(yq '.spec.generators[0].list.elements[] | .name' $OVERLAY_DIR/$ENVIRONMENT/patches/base.yaml)
+
+                            for CHART in $CHARTS; do
+                              TAG=$(az acr repository show-tags --name starplatform --repository helm/eksternkommunikation --output tsv 2>/dev/null | grep -E '2025\.2\..*-patch-r02\..*' | sort -V | tail -n 1)
+
+                              if [ ! -z "$TAG" ]; then
+                                yq -i '(.spec.generators[0].list.elements[] | select(.name == "'"$CHART"'") | .targetRevision) |= "'"$TAG"'"' "$OVERLAY_DIR/$ENVIRONMENT/patches/base.yaml"
+                              fi
+                            done
+
+                            cat $OVERLAY_DIR/$ENVIRONMENT/patches/base.yaml
                   - ${{ else }}:
                       - bash: |
                           FROM_ENVIRONMENT=$(echo "$Sync" | yq -r '.source.environment')
@@ -80,17 +102,6 @@ stages:
 
                           # Get all charts from TO_ENVIRONMENT in GitOps repo
                           TO_CHARTS=$(yq '.spec.generators[0].list.elements[] | .name' $OVERLAY_DIR/$TO_ENVIRONMENT/patches/base.yaml)
-
-                          ---- From Environment ----
-                          echo "$FROM_ENVIRONMENT"
-                          echo "---- To Environment ----"
-                          echo "$TO_ENVIRONMENT"
-                          echo "---- From Charts ----"
-                          echo "$FROM_CHARTS"
-                          echo "---- To Charts ----"
-                          echo "$TO_CHARTS"
-                          echo "---- Results ----"
-                          echo "$Results"
 
                           CHARTS='{"charts":[]}'
 
@@ -111,11 +122,15 @@ stages:
 
                           # Loop through all charts in TO_CHARTS and update the target revision with the CHARTS revision
                           for CHART in $TO_CHARTS; do
-                              IS_FOUND=$(echo "$CHARTS" | yq -r ".charts[] | select(.name == \"$CHART\")")
+                              CHART_INFO=$(echo "$CHARTS" | yq -r ".charts[] | select(.name == \"$CHART\")")
 
-                              if [ ! -z "$IS_FOUND" ]; then
-                                  REVISION=$(echo "$IS_FOUND" | yq -r ".revision")
-                                  yq -i '(.spec.generators[0].list.elements[] | select(.name == "'"$CHART"'") | .targetRevision) |= "'"$REVISION"'"' "$OVERLAY_DIR/$TO_ENVIRONMENT/patches/base.yaml"
+                              if [ ! -z "$CHART_INFO" ]; then
+                                  FOUND=$(echo "$CHART_INFO" | yq -r ".found")
+                                  REVISION=$(echo "$CHART_INFO" | yq -r ".revision")
+
+                                  if [ "$FOUND" == "true" ]; then
+                                    yq -i '(.spec.generators[0].list.elements[] | select(.name == "'"$CHART"'") | .targetRevision) |= "'"$REVISION"'"' "$OVERLAY_DIR/$TO_ENVIRONMENT/patches/base.yaml"
+                                  fi
                               fi
                           done
 

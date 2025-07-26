@@ -64,9 +64,9 @@ variables:
 
 parameters:
   - name: TaskIds
-    type: string
+    type: object
     default:
-      - "sf-test-2025-3"
+      - sf-test-2025-3
 
   - name: Tasks
     type: object

@@ -51,7 +51,7 @@ stages:
               - job: Syncing
                 displayName: Syncing ${{ Sync.environment }}
                 condition: |
-                  eq(dependencies.Testing.outputs['Testing.TestResults.${{ Sync.source.environment }}.status'], 'Succeeded')
+                  eq(dependencies.Testing.outputs['Deploy.TestResults.${{ Sync.source.environment }}.status'], 'Succeeded')
                 dependsOn:
                   - Testing
                 steps:

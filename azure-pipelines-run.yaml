@@ -17,7 +17,7 @@ stages:
 
     jobs:
       - job: Testing
-        displayName: ${{ parameters.Task.name }}
+        displayName: Testing ${{ parameters.Task.name }}
         steps:
           - checkout: self
             persistCredentials: true
@@ -45,3 +45,52 @@ stages:
           - template: resources/test.yaml
             parameters:
               Task: ${{ parameters.Task }}
+
+      - ${{ if ne(parameters.Task.sync, null) }}:
+          - ${{ each Sync in parameters.Task.sync }}:
+              - job: Syncing
+                displayName: Syncing ${{ Sync.environment }}
+                variables:
+                  Results: $[ dependencies.Testing.outputs['Testing.TestResults'] ]
+                dependsOn:
+                  - Testing
+                steps:
+                  - checkout: infrastructureGitopsTemplate
+
+                  - bash: |
+                      FROM_ENVIRONMENT=$(echo "$Sync" | yq -r '.source.environment')
+                      TO_ENVIRONMENT=$(echo "$Sync" | yq -r '.environment')
+
+                      OVERLAY_DIR="repos/operations/infrastructureGitopsTemplate/environments/overlays/starcloud-test/"
+
+                      # Get all charts from FROM_ENVIRONMENT in GitOps repo
+                      FROM_CHARTS=$(yq '.spec.generators[0].list.elements[] | .name' $OVERLAY_DIR/$FROM_ENVIRONMENT/patches/base.yaml)
+
+                      # Get all charts from TO_ENVIRONMENT in GitOps repo
+                      TO_CHARTS=$(yq '.spec.generators[0].list.elements[] | .name' $OVERLAY_DIR/$TO_ENVIRONMENT/patches/base.yaml)
+
+                      ---- From Environment ----
+                      echo "$FROM_ENVIRONMENT"
+                      echo "---- To Environment ----"
+                      echo "$TO_ENVIRONMENT"
+                      echo "---- From Charts ----"
+                      echo "$FROM_CHARTS"
+                      echo "---- To Charts ----"
+                      echo "$TO_CHARTS"
+                      echo "---- Results ----"
+                      echo "$Results"
+
+                    displayName: Syncing ${{ Sync.environment }}
+                    env:
+                      Task: ${{ convertToJson(parameters.Task) }}
+                      Sync: ${{ convertToJson(Sync) }}
+
+                  # - ${{ if eq(Sync.source.type, 'registry') }}:
+                  #     - task: AzureCLI@2
+                  #       displayName: "Login to Azure"
+                  #       inputs:
+                  #         azureSubscription: starplatform-helm-releases
+                  #         scriptType: "bash"
+                  #         scriptLocation: "inlineScript"
+                  #         inlineScript: |
+                  #           az acr login --name starplatform

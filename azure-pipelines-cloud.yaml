@@ -66,7 +66,7 @@ parameters:
   - name: TaskIds
     type: object
     default:
-      - sf-test-2025-3
+      - external-next-sync
 
   - name: Tasks
     type: object
@@ -87,15 +87,15 @@ parameters:
         name: External Next Sync
         versionRange: ">=2025.3.0 <2025.4.0-0"
         sync:
-          - environment: t3
-            source:
-              type: environment
-              environment: t11
-              successRequired: true
+          # - environment: t3
+          #   source:
+          #     type: test
+          #     environment: t11
+          #     successRequired: true
 
           - environment: t4
             source:
-              type: environment
+              type: test
               environment: t11
               successRequired: true
 

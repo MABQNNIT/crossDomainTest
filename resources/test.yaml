@@ -132,18 +132,18 @@ steps:
 
   - ${{ each Environment in parameters.Task.environments }}:
       - task: PublishTestResults@2
-        displayName: "Test Results ${{ Environment }}"
+        displayName: "Test Results ${{ Environment.name }}"
         inputs:
-          testRunTitle: "${{ Environment }}"
+          testRunTitle: "${{ Environment.name }}"
           testResultsFormat: "VSTest"
-          testResultsFiles: "$(Agent.TempDirectory)/${{ Environment }}/**/*.trx"
+          testResultsFiles: "$(Agent.TempDirectory)/${{ Environment.name }}/**/*.trx"
 
       - task: PublishPipelineArtifact@1
-        displayName: "Playwright Videos ${{ Environment }}"
+        displayName: "Playwright Videos ${{ Environment.name }}"
         inputs:
           publishLocation: "pipeline"
-          targetPath: "$(Agent.TempDirectory)/${{ Environment }}/videos"
-          artifact: ${{ Environment }}
+          targetPath: "$(Agent.TempDirectory)/${{ Environment.name }}/videos"
+          artifact: ${{ Environment.name }}
 
   - bash: |
       cd Source/Star.CrossDomainTest.Notify.Slack

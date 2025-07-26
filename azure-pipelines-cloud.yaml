@@ -73,10 +73,11 @@ parameters:
     default:
       patch-sync:
         name: Patch Sync
+        versionRange: ">=2025.2.0 <2025.3.0-0"
         sync:
           - name: t7
             source:
-              type: repository
+              type: registry
               version: '2025\.2\..*-patch-r02\..*'
 
         environments:
@@ -84,6 +85,7 @@ parameters:
 
       external-next-sync:
         name: External Next Sync
+        versionRange: ">=2025.3.0 <2025.4.0-0"
         sync:
           - name: t3
             source:
@@ -102,6 +104,7 @@ parameters:
 
       sf-test-2025-2:
         name: Miljøsikring 2025-2
+        versionRange: ">=2025.2.0 <2025.3.0-0"
         environments:
           - name: t1
           - name: t2
@@ -111,6 +114,7 @@ parameters:
 
       sf-test-2025-3:
         name: Miljøsikring 2025-3
+        versionRange: ">=2025.3.0 <2025.4.0-0"
         environments:
           - name: t3
           - name: t4
@@ -119,11 +123,13 @@ parameters:
 
       team-test-2025-2:
         name: Team Miljøsikring 2025-2
+        versionRange: ">=2025.2.0 <2025.3.0-0"
         environments:
           - name: t13
 
       team-test-2025-3:
         name: Team Miljøsikring 2025-3
+        versionRange: ">=2025.3.0 <2025.4.0-0"
         environments:
           - name: t5
           - name: t6

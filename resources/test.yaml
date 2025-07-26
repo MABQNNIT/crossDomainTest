@@ -1,15 +1,13 @@
 parameters:
-  - name: Environments
+  - name: Task
     type: object
-    default: []
+    default: {}
 
 steps:
   - bash: |
-      echo "$Environments"
-    displayName: "Check Environments"
-    name: CheckEnvironments
-    env:
-      Environments: ${{ join(' ', parameters.Environments) }}
+      echo "${{ parameters.Task }}"
+    displayName: "Check Task"
+    name: CheckTask
 
   # - bash: |
   #     skaffold version

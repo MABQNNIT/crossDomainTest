@@ -1,7 +1,7 @@
 parameters:
-  - name: TaskId
-    type: string
-    default: "null"
+  - name: Task
+    type: object
+    default: {}
 
 stages:
   - stage: Deploy
@@ -16,37 +16,8 @@ stages:
         Version: $[ stageDependencies.InitializePipeline.InitBranchVersion.outputs['GetVersion.NextVersion'] ]
 
     jobs:
-      - job: CheckTaskType
-        displayName: Initialize
-        steps:
-          - checkout: self
-            persistCredentials: true
-            clean: true
-            fetchDepth: 0
-
-          - bash: |
-              TASK=$(yq -r '.tasks[] | select(.id == "'"$TaskId"'") | .' ./tasks.yaml)
-
-              Environments=$(echo "$TASK" | yq -r '.environments[] | .name' | tr '\n' ',' | sed 's/,$//')
-
-              echo "Environments: $Environments"
-
-              echo "##vso[task.setvariable variable=Environments;isOutput=true]$Environments"
-            displayName: "Check Task Type"
-            name: GetEnvironments
-            env:
-              ${{ if eq(variables['Build.Reason'], 'Schedule') }}:
-                TaskId: ${{ variables['Build.CronSchedule.DisplayName'] }}
-              ${{ else }}:
-                TaskId: ${{ parameters.TaskId }}
-
       - job: Testing
-        displayName: Testing
-        # variables:
-        #   Environments: ${{ dependencies.CheckTaskType.outputs['GetEnvironments.Environments'] }}
-
-        dependsOn:
-          - CheckTaskType
+        displayName: ${{ parameters.Task.name }}
         steps:
           - checkout: self
             persistCredentials: true
@@ -73,4 +44,4 @@ stages:
 
           - template: resources/test.yaml
             parameters:
-              Environments: ${{ split(dependencies.CheckTaskType.outputs['GetEnvironments.Environments'], ',') }}
+              Task: ${{ parameters.Task }}

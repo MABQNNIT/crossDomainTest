@@ -63,9 +63,75 @@ variables:
     value: starplatform ACR
 
 parameters:
-  - name: TaskId
+  - name: TaskIds
     type: string
-    default: "sf-test-2025-3"
+    default:
+      - "sf-test-2025-3"
+
+  - name: Tasks
+    type: object
+    default:
+      patch-sync:
+        name: Patch Sync
+        sync:
+          - name: t7
+            source:
+              type: repository
+              version: '2025\.2\..*-patch-r02\..*'
+
+        environments:
+          - name: t7
+
+      external-next-sync:
+        name: External Next Sync
+        sync:
+          - name: t3
+            source:
+              type: environment
+              environment: t11
+              successRequired: true
+
+          - name: t4
+            source:
+              type: environment
+              environment: t11
+              successRequired: true
+
+        environments:
+          - name: t11
+
+      sf-test-2025-2:
+        name: Miljøsikring 2025-2
+        environments:
+          - name: t1
+          - name: t2
+          - name: t7
+          - name: t8
+          - name: t12
+
+      sf-test-2025-3:
+        name: Miljøsikring 2025-3
+        environments:
+          - name: t3
+          - name: t4
+          - name: t9
+          - name: t11
+
+      team-test-2025-2:
+        name: Team Miljøsikring 2025-2
+        environments:
+          - name: t13
+
+      team-test-2025-3:
+        name: Team Miljøsikring 2025-3
+        environments:
+          - name: t5
+          - name: t6
+          - name: t9
+          - name: t10
+          - name: t11
+          - name: t14
+          - name: t15
 
   - name: Charts
     type: object
@@ -94,6 +160,12 @@ stages:
           Services: ${{ parameters.Services }}
           Charts: ${{ parameters.Charts }}
 
-  - template: ./azure-pipelines-run.yaml
-    parameters:
-      TaskId: ${{ parameters.TaskId }}
+  - ${{ if eq(variables['Build.Reason'], 'Schedule') }}:
+      - template: ./azure-pipelines-run.yaml
+        parameters:
+          Task: ${{ parameters.Tasks[variables['Build.CronSchedule.DisplayName']] }}
+  - ${{ else }}:
+      - ${{ each TaskId in parameters.TaskIds }}:
+          - template: ./azure-pipelines-run.yaml
+            parameters:
+              Task: ${{ parameters.Tasks[TaskId] }}

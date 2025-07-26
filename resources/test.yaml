@@ -7,12 +7,16 @@ steps:
   - bash: |
       echo "${{ parameters.Task.name }}"
 
-      Environments=$(echo "${{ parameters.Task.environments[] | .name }}" | tr '\n' ',' | sed 's/,$//')
+      Environments=$(echo "$Task" | yq -r '.environments[] | .name')
 
-      echo "Environments: $Environments"
+      for Environment in $Environments; do
+        echo "Environment: $Environment"
+      done
 
     displayName: "Check Task"
     name: CheckTask
+    env:
+      Task: ${{ convertToJson(parameters.Task) }}
 
   # - bash: |
   #     skaffold version

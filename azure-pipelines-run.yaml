@@ -63,7 +63,7 @@ stages:
                       scriptType: "bash"
                       scriptLocation: "inlineScript"
                       inlineScript: |
-                        az acr login --name starplatform
+                        # az acr login --name starplatform
 
                         argocd login argo.star.kitkube.dk --grpc-web --username admin --password $(ARGO_PASSWORD)
                   - ${{ if eq(Sync.source.type, 'registry') }}:

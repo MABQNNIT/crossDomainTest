@@ -46,7 +46,7 @@ stages:
             parameters:
               Task: ${{ parameters.Task }}
 
-      - ${{ if ne(parameters.Task.sync, null) }}:
+      - ${{ if ne(parameters.Task.sync, '') }}:
           - ${{ each Sync in parameters.Task.sync }}:
               - job: Syncing
                 displayName: Syncing ${{ Sync.environment }}

@@ -8,7 +8,7 @@ steps:
       skaffold version
       Jobs=""
 
-      Environments=$(echo "$Task" | yq -r '.environments[] | .name')
+      Environments=$(echo "$Task" | yq -r '.tests[] | .environment')
       VersionRange=$(echo "$Task" | yq -r '.versionRange')
 
       for Environment in $Environments; do
@@ -99,6 +99,8 @@ steps:
 
       skaffold run
 
+      Results='{"environments":[]}'
+
       for Job in $Jobs; do
         Environment=$(echo $Job | cut -d':' -f1)
         Namespace=$(echo $Job | cut -d':' -f2)
@@ -107,9 +109,11 @@ steps:
           status=$(kubectl get pod -l app.kubernetes.io/name=cross-domain-test -n "$Namespace" -o jsonpath="{.items[0].status.phase}")
           if [[ "$status" == "Succeeded" ]]; then
             echo "All tests in $Environment succeeded without errors."
+            Results=$(echo "$Results" | yq -i '.environments += [{"name": "'"$Environment"'", "status": "Succeeded"}]')
             break
           elif [[ "$status" == "Failed" ]]; then
             echo "Tests in $Environment failed."
+            Results=$(echo "$Results" | yq -i '.environments += [{"name": "'"$Environment"'", "status": "Failed"}]')
             break
           else
             echo "Waiting for tests to complete in $Environment..."
@@ -124,32 +128,35 @@ steps:
         kubectl delete namespace $Namespace
       done
 
+      # Set output variable
+      echo "##vso[task.setvariable variable=TestResults;isOutput=true]$Results"
+
     name: Deploy
     displayName: Deploy
     continueOnError: true
     env:
       Task: ${{ convertToJson(parameters.Task) }}
 
-  - ${{ each Environment in parameters.Task.environments }}:
+  - ${{ each Test in parameters.Task.tests }}:
       - task: PublishTestResults@2
-        displayName: "Test Results ${{ Environment.name }}"
+        displayName: "Test Results ${{ Test.environment }}"
         inputs:
-          testRunTitle: "${{ Environment.name }}"
+          testRunTitle: "${{ Test.environment }}"
           testResultsFormat: "VSTest"
-          testResultsFiles: "$(Agent.TempDirectory)/${{ Environment.name }}/**/*.trx"
+          testResultsFiles: "$(Agent.TempDirectory)/${{ Test.environment }}/**/*.trx"
 
       - task: PublishPipelineArtifact@1
-        displayName: "Playwright Videos ${{ Environment.name }}"
+        displayName: "Videos ${{ Test.environment }}"
         inputs:
           publishLocation: "pipeline"
-          targetPath: "$(Agent.TempDirectory)/${{ Environment.name }}/videos"
-          artifact: ${{ Environment.name }}
+          targetPath: "$(Agent.TempDirectory)/${{ Test.environment }}/videos"
+          artifact: ${{ Test.environment }}
 
   - bash: |
       cd Source/Star.CrossDomainTest.Notify.Slack
       npm install
 
-      export ENVIRONMENTS=$(echo "$Task" | yq -r '.environments[] | .name' | tr '\n' ',' | sed 's/,$//')
+      export ENVIRONMENTS=$(echo "$Task" | yq -r '.tests[] | .environment' | tr '\n' ',' | sed 's/,$//')
       export TEST_RESULTS_PATH="$(Agent.TempDirectory)"
       export SLACK_TOKEN="$(SLACK_TOKEN)"
       export SLACK_CHANNEL_ID="C091FKLKDAL"

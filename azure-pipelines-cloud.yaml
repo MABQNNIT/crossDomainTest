@@ -75,69 +75,69 @@ parameters:
         name: Patch Sync
         versionRange: ">=2025.2.0 <2025.3.0-0"
         sync:
-          - name: t7
+          - environment: t7
             source:
               type: registry
               version: '2025\.2\..*-patch-r02\..*'
 
-        environments:
+        tests:
           - name: t7
 
       external-next-sync:
         name: External Next Sync
         versionRange: ">=2025.3.0 <2025.4.0-0"
         sync:
-          - name: t3
+          - environment: t3
             source:
               type: environment
               environment: t11
               successRequired: true
 
-          - name: t4
+          - environment: t4
             source:
               type: environment
               environment: t11
               successRequired: true
 
-        environments:
-          - name: t11
+        tests:
+          - environment: t11
 
       sf-test-2025-2:
         name: Miljøsikring 2025-2
         versionRange: ">=2025.2.0 <2025.3.0-0"
-        environments:
-          - name: t1
-          - name: t2
-          - name: t7
-          - name: t8
-          - name: t12
+        tests:
+          - environment: t1
+          - environment: t2
+          - environment: t7
+          - environment: t8
+          - environment: t12
 
       sf-test-2025-3:
         name: Miljøsikring 2025-3
         versionRange: ">=2025.3.0 <2025.4.0-0"
-        environments:
-          - name: t3
-          - name: t4
-          - name: t9
-          - name: t11
+        tests:
+          - environment: t3
+          - environment: t4
+          - environment: t9
+          - environment: t11
 
       team-test-2025-2:
         name: Team Miljøsikring 2025-2
         versionRange: ">=2025.2.0 <2025.3.0-0"
-        environments:
-          - name: t13
+        tests:
+          - environment: t13
 
       team-test-2025-3:
         name: Team Miljøsikring 2025-3
         versionRange: ">=2025.3.0 <2025.4.0-0"
-        environments:
-          - name: t5
-          - name: t6
-          - name: t9
-          - name: t10
-          - name: t11
-          - name: t14
-          - name: t15
+        tests:
+          - environment: t5
+          - environment: t6
+          - environment: t9
+          - environment: t10
+          - environment: t11
+          - environment: t14
+          - environment: t15
 
   - name: Charts
     type: object

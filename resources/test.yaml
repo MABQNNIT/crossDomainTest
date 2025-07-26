@@ -5,7 +5,7 @@ parameters:
 
 steps:
   - bash: |
-      echo "${{ parameters.Task }}"
+      echo "${{ parameters.Task.name }}"
     displayName: "Check Task"
     name: CheckTask
 

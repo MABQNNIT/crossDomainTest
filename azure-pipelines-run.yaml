@@ -61,7 +61,7 @@ stages:
                       FROM_ENVIRONMENT=$(echo "$Sync" | yq -r '.source.environment')
                       TO_ENVIRONMENT=$(echo "$Sync" | yq -r '.environment')
 
-                      OVERLAY_DIR="repos/operations/infrastructureGitopsTemplate/environments/overlays/starcloud-test/"
+                      OVERLAY_DIR="environments/overlays/starcloud-test/"
 
                       # Get all charts from FROM_ENVIRONMENT in GitOps repo
                       FROM_CHARTS=$(yq '.spec.generators[0].list.elements[] | .name' $OVERLAY_DIR/$FROM_ENVIRONMENT/patches/base.yaml)

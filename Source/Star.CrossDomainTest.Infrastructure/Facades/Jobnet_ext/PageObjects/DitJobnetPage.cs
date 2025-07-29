@@ -52,8 +52,7 @@ public class DitJobnetPage : JobnetPageObjectWithMenuBase<DitJobnetPage>
         return Execute(async arguments =>
         {
             await _yourJobnetTopmenu.ClickAsync();
-            await _yourPlansAndAgreementSidemenu.ClickAsync();
-            await _yourTasksSidemenu.ClickAsync();
+            await _yourPlansAndAgreementSidemenu.ClickAsync();            
             return new DineOpgaverPage(Arguments);
         });
     }

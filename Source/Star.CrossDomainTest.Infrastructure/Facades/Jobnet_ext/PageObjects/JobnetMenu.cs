@@ -11,6 +11,7 @@ public class JobnetMenu : JobnetPageObjectBase<JobnetMenu>
         _joblogTopmenu = Arguments.Page.GetByTestId("link-joblog-topmenu");
         _savedJobTopmenu = Arguments.Page.GetByTestId("link-gemt-topmenu");
         _findJobTopmenu = Arguments.Page.GetByTestId("link-findjob-topmenu");
+        
 
         //log ud
         _logOutButton = Arguments.Page.GetByTestId("btn-logud");

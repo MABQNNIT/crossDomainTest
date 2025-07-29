@@ -6,6 +6,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.CodeLists;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.AdvanvedSearchBuilder;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 
 namespace Star.CrossDomainTest.Tests.Jobnet;
 
@@ -127,6 +128,8 @@ public class JobnetTest : TestBase
     [JiraIssue("JOBS-6524")]
     public async Task TestDitJobmatchJSJS()
     {
+
+
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
         ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
@@ -491,6 +494,39 @@ public class JobnetTest : TestBase
             HjaelpOgSupportPage hjaelpOgSupport = await loginPage.OpenHjaelpOgSupport();
             await hjaelpOgSupport.OpretSupportSagForFirma();
             //await findJobForside.AcceptCookies();
+        }
+    }
+
+
+    [Test, Owner(Team.Jobsoegning)]
+    //[Ignore("Not running")]
+    [JiraIssue("TODO")]
+    //[TestCaseSource(typeof(SearchOptionsTestCases), nameof(SearchOptionsTestCases.Cases))]
+    public async Task TestJobnetDineOpgaver()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            LssTestContext lssContext = await executor.CreateLssContext();
+            FrontPage frontPage = await lssContext.GotoFrontPage();
+
+            AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearchPage();
+            //SearchOptions options = SearchOptionsBuilder.Create().AsDagpengeModtager().WithEnrollmentValue("1").Build();
+            //var testMitIDUsername = await searchPage.GetRandomTestMitID();
+
+            TestUser testUser = new TestUser("Thorlek811", "Test1234");
+
+            JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
+            LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
+            FindJobPage findJobForside = await loginPage.LogInAs(testUser);
+            //await findJobForside.AcceptCookies();
+            DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
+            //string stilling = "bager " + Guid.NewGuid();            
+            DineOpgaverPage dineOpgaver = await ditJobnetPage.OpenDineOpgaver();
+            dineOpgaver.FindOpgaver();
+            //await tilmeldOgAfmeld.TilmeldTestBorger(testCase, testUser);
         }
     }
 

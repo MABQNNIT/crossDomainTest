@@ -30,8 +30,8 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
-            await findJobForside.AcceptCookies();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             await loginPage.Menu.LogUd();
         }
     }
@@ -48,8 +48,8 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
-            await findJobForside.AcceptCookies();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             DineCvOplysningerPage dineCvOplysningerPage = await ditJobnetPage.OpenDineCvOplysninger();
             await dineCvOplysningerPage.OpretObligatoriskeDele();
@@ -83,8 +83,8 @@ public class JobnetTest : TestBase
 
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(testUser);
-            await findJobForside.AcceptCookies();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(testUser);            
             JoblogPage joblog = await findJobForside.Menu.OpenJoblog();
             //string stilling = "bager " + Guid.NewGuid();
             await joblog.OpretJoblogObligatoriskeFelterOgFiler(/*stilling*/);
@@ -116,8 +116,8 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
-            await findJobForside.AcceptCookies();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             JoblogPage joblog = await findJobForside.Menu.OpenJoblog();
             await joblog.OpretAndenAktivitetObligatoriskeFelter();
             await joblog.RedigerAndenAktivitetObligatoriskeFelter();
@@ -141,8 +141,8 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
-            await findJobForside.AcceptCookies();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
             await ditJobmatchPage.SletAlleJsjs();
@@ -163,8 +163,9 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
+            await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
-            await findJobForside.AcceptCookies();
+            
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
             IEnumerable<JobConditionTypeCodeList[]> combinations = DitJobmatchHelper.GetValidCombinations();
@@ -190,6 +191,7 @@ public class JobnetTest : TestBase
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginpage = await context.GotoLoginSide();
+            await loginpage.AcceptCookies();
             FindJobPage findJobForside = await loginpage.LogInAs(TestUsers.Tore);
             await findJobForside.AcceptCookies();
             await findJobForside.SoegningFindJob();
@@ -435,8 +437,8 @@ public class JobnetTest : TestBase
 
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(testUser);
-            await findJobForside.AcceptCookies();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(testUser);            
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             //string stilling = "bager " + Guid.NewGuid();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
@@ -470,8 +472,8 @@ public class JobnetTest : TestBase
 
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
-            await findJobForside.AcceptCookies();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             HjaelpOgSupportPage hjaelpOgSupport = await loginPage.OpenHjaelpOgSupport();
             await hjaelpOgSupport.OpretSupportSagForBorger();
             
@@ -500,8 +502,8 @@ public class JobnetTest : TestBase
 
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
-            await findJobForside.AcceptCookies();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             HjaelpOgSupportPage hjaelpOgSupport = await loginPage.OpenHjaelpOgSupport();
             await hjaelpOgSupport.OpretSupportSagForFirma();
             
@@ -531,8 +533,8 @@ public class JobnetTest : TestBase
 
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(testUser);
-            await findJobForside.AcceptCookies();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(testUser);            
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             //string stilling = "bager " + Guid.NewGuid();            
             DineOpgaverPage dineOpgaver = await ditJobnetPage.OpenDineOpgaver();

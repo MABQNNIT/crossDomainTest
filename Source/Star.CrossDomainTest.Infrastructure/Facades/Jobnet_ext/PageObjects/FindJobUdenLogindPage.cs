@@ -14,7 +14,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
 
     public FindJobUdenLogindPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _searchfieldTypeAhead = Arguments.Page.Locator("[data-testid='testId-AsyncAutocomplete'] input[role='combobox']");
+        _searchfieldTypeAhead = Arguments.Page.GetByTestId("input-searchfield-stilling-eller-virksomhed").Locator("input");
         _searchButton = Arguments.Page.GetByTestId("btn-searchbutton-findjob");
         _sortBy = Arguments.Page.Locator("#findjobsortdropdown");
         _moreFilterOptions = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Vis flere søgemuligheder" });
@@ -340,6 +340,8 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
                 // Verify that the <mark> elements contain the expected text
                 await Expect(markedTexts.Nth(i)).ToHaveTextAsync(searchWordString, new() { IgnoreCase = true });
             }
+
+            await _waitJobAds;
 
             var ellipseslocator = Arguments.Page.Locator("[class^='jobadcard_description-paragraph']");
 

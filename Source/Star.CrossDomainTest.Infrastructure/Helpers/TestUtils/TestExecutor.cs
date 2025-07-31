@@ -596,11 +596,22 @@ public class TestExecutor : IAsyncDisposable
             [
                 CrossDomainConfigurationExtensions.GetStarUiCertificate("lss"),
                 CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal"),
-                CrossDomainConfigurationExtensions.GetStarUiCertificate("taxonomyAdminUi")
+                CrossDomainConfigurationExtensions.GetStarUiCertificate("taxonomyAdminUi"),
+                CrossDomainConfigurationExtensions.GetStarUiCertificate("starLoginCertificateOidc"),
+                CrossDomainConfigurationExtensions.GetStarUiCertificate("starloginUi")
             ];
         }
         _context ??= await _browser.NewContextAsync(contextOptions);
         _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(120).TotalMilliseconds);
+        _context.RequestFailed += (_, request) =>
+        {
+            Console.Error.WriteLine($"❌ Request failed: {request.Url} - {request.Failure}");
+        };
+        _context.Request += (_, req) =>
+        {
+            var uri = new Uri(req.Url);
+            Console.Out.WriteLine($"➡️ Request to origin: {uri.Scheme}://{uri.Host}:{uri.Port}");
+        };
         return _context;
     }
 

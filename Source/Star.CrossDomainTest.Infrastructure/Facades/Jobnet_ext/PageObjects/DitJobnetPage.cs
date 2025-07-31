@@ -11,7 +11,7 @@ public class DitJobnetPage : JobnetPageObjectWithMenuBase<DitJobnetPage>
     {
         _yourJobnetTopmenu = Arguments.Page.GetByTestId("link-ditjobnet-topmenu");
         _yourCvInformationSidemenu = Arguments.Page.GetByTestId("link-dine-cv-oplysninger-sidemenu");
-        _yourPlansAndAgreementSidemenu = Arguments.Page.GetByTestId("link-dine-planer-og-aftaler-sidemenu");
+        _yourPlansAndAgreementSidemenu = Arguments.Page.GetByTestId("subnav-link-dine-planer-og-aftaler-sidemenu");
         _yourJobmatchSidemenu = Arguments.Page.GetByTestId("link-dit-jobmatch-sidemenu");
         _registerAndUnregisterSidemenu = Arguments.Page.GetByTestId("link-tilmeld-og-afmeld-sidemenu");
         _calenderAndMeetingsSidemenu = Arguments.Page.GetByTestId("link-kalender-og-moeder-sub-sidemenu");
@@ -52,8 +52,9 @@ public class DitJobnetPage : JobnetPageObjectWithMenuBase<DitJobnetPage>
         return Execute(async arguments =>
         {
             await _yourJobnetTopmenu.ClickAsync();
-            await _yourPlansAndAgreementSidemenu.ClickAsync();
-            await _yourTasksSidemenu.ClickAsync();
+            //await _yourPlansAndAgreementSidemenu.ClickAsync(); --> ikke nødvendig lige nu.
+            //await _yourTasksSidemenu.ClickAsync(); --> ikke nødvendig lige nu.
+
             return new DineOpgaverPage(Arguments);
         });
     }

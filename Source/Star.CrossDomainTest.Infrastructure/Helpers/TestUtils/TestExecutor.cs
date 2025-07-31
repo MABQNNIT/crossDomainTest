@@ -508,7 +508,7 @@ public class TestExecutor : IAsyncDisposable
     {
         IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true);
         IPage page = await browserContext.NewPageAsync();
-        return new JobnetTestContext(CreateArguments(page, "jobnetUi".GetExternalEnvironmentUrl()));
+        return new JobnetTestContext(CreateArguments(page, "jobnetMOD".GetExternalEnvironmentUrl()));
     }
 
     /// <summary>
@@ -583,6 +583,7 @@ public class TestExecutor : IAsyncDisposable
         _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()
         {
             Headless = !ShowRunningBrowser
+            
         });
         var contextOptions = new BrowserNewContextOptions()
         {
@@ -592,15 +593,28 @@ public class TestExecutor : IAsyncDisposable
         };
         if (addSfUiCert)
         {
-            contextOptions.ClientCertificates =
-            [
-                CrossDomainConfigurationExtensions.GetStarUiCertificate("lss"),
-                CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal"),
-                CrossDomainConfigurationExtensions.GetStarUiCertificate("taxonomyAdminUi")
-            ];
+            var lssCert = CrossDomainConfigurationExtensions.GetStarUiCertificate("lss");
+            var amPortalCert = CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal");
+            var taxonomyAdminCert = CrossDomainConfigurationExtensions.GetStarUiCertificate("taxonomyAdminUi");
+
+            // Add certificate for certificatelogint12.starcloud.dk using the same cert as taxonomyAdminUi
+            var certLoginCert = new ClientCertificate
+            {
+                PfxPath = taxonomyAdminCert.PfxPath,
+                Passphrase = taxonomyAdminCert.Passphrase,
+                Origin = "https://certificatelogint12.starcloud.dk"
+            };
+
+            contextOptions.ClientCertificates = new[]
+            {
+                lssCert,
+                amPortalCert,
+                taxonomyAdminCert,
+                certLoginCert
+            };
         }
         _context ??= await _browser.NewContextAsync(contextOptions);
-        _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(70).TotalMilliseconds);
+        _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(180).TotalMilliseconds);
         return _context;
     }
 

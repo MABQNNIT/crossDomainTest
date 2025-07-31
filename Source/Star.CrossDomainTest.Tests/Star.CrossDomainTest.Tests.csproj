@@ -4,14 +4,6 @@
     <Nullable>enable</Nullable>
     <IsPackable>false</IsPackable>
   </PropertyGroup>
-  <ItemGroup>
-    <Compile Remove="JobAg\**" />
-    <Compile Remove="Vitas\**" />
-    <EmbeddedResource Remove="JobAg\**" />
-    <EmbeddedResource Remove="Vitas\**" />
-    <None Remove="JobAg\**" />
-    <None Remove="Vitas\**" />
-  </ItemGroup>
   <ItemGroup>    
     <PackageReference Include="FluentAssertions" Version="7.0.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />

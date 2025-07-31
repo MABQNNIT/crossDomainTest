@@ -88,6 +88,7 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
     {
         return Execute(async arguments =>
         {
+            await _waitNetworkIdle;
             var allJsjsElements = await _deleteOccupationJsjs.AllAsync();
             for (var i = 0; i < allJsjsElements.Count; i++)
             {

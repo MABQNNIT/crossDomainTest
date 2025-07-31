@@ -1,5 +1,6 @@
 ﻿using Microsoft.Playwright;
 
+
 namespace Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 
 public class CancelEnrollmentPage : LssPageObjectBase<CancelEnrollmentPage>

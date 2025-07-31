@@ -1,12 +1,14 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using Microsoft.VisualStudio.TestPlatform.ObjectModel;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
-using Star.Foundation.WebApiCore.TestSuite.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
-using Star.JobSearch.CodeLists;
-using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects.AdvanvedSearchBuilder;
-using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.AdvanvedSearchBuilder;
+using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
+using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+using Star.Foundation.WebApiCore.TestSuite.Attributes;
+using Star.JobSearch.CodeLists;
+
 
 namespace Star.CrossDomainTest.Tests.Jobnet;
 
@@ -23,14 +25,14 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
-            //await findJobForside.AcceptCookies();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             await loginPage.Menu.LogUd();
         }
     }
@@ -41,14 +43,14 @@ public class JobnetTest : TestBase
     public async Task TestJobnetCvOplysninger()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
-            //await findJobForside.AcceptCookies();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             DineCvOplysningerPage dineCvOplysningerPage = await ditJobnetPage.OpenDineCvOplysninger();
             await dineCvOplysningerPage.OpretObligatoriskeDele();
@@ -67,7 +69,7 @@ public class JobnetTest : TestBase
     public async Task TestJobnetJoblog()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
@@ -82,8 +84,8 @@ public class JobnetTest : TestBase
 
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(testUser);
-            //await findJobForside.AcceptCookies();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(testUser);            
             JoblogPage joblog = await findJobForside.Menu.OpenJoblog();
             //string stilling = "bager " + Guid.NewGuid();
             await joblog.OpretJoblogObligatoriskeFelterOgFiler(/*stilling*/);
@@ -109,14 +111,14 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
-            //await findJobForside.AcceptCookies();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             JoblogPage joblog = await findJobForside.Menu.OpenJoblog();
             await joblog.OpretAndenAktivitetObligatoriskeFelter();
             await joblog.RedigerAndenAktivitetObligatoriskeFelter();
@@ -129,17 +131,21 @@ public class JobnetTest : TestBase
     [JiraIssue("JOBS-6524")]
     public async Task TestDitJobmatchJSJS()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create().WithBorgerindsats().WithKomposit().WithBorgerkommunikation().WithKontaktforloeb().WithTaxonomy();
-        TestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+
+
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        //.WithJobnet();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
-            //await findJobForside.AcceptCookies();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
+            await ditJobmatchPage.SletAlleJsjs();
             await ditJobmatchPage.TilfoejRedigerSletJegSoegerJobSom();
         }
     }
@@ -151,14 +157,15 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
+            await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
-            //await findJobForside.AcceptCookies();
+            
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
             IEnumerable<JobConditionTypeCodeList[]> combinations = DitJobmatchHelper.GetValidCombinations();
@@ -178,14 +185,15 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginpage = await context.GotoLoginSide();
+            await loginpage.AcceptCookies();
             FindJobPage findJobForside = await loginpage.LogInAs(TestUsers.Tore);
-            //await findJobForside.AcceptCookies();
+            await findJobForside.AcceptCookies();
             await findJobForside.SoegningFindJob();
         }
     }
@@ -197,13 +205,13 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginpage = await context.GotoLoginSide();
-            //await loginpage.AcceptCookies();
+            await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind();
             await findJobUdenLogind.SoegningFindJobUdenLogInd();
             //Thread.Sleep(3000);
@@ -224,7 +232,7 @@ public class JobnetTest : TestBase
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginpage = await context.GotoLoginSide();
             FindJobPage findJobForside = await loginpage.LogInAs(TestUsers.Tore); //Testbruger med straksbooking skal oprettes som testdata
-            //await loginpage.AcceptCookies();
+            await loginpage.AcceptCookies();
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             DineOpgaverPage dineOpgaverPage = await ditJobnetPage.OpenDineOpgaver();            
             await dineOpgaverPage.GennemfoerOgTjekOpgavekortStraksbooking();
@@ -240,13 +248,13 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginpage = await context.GotoLoginSide();
-            //await loginpage.AcceptCookies();
+            await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind();
             await findJobUdenLogind.FilterAnsaettelsesVarighedFindJobUdenLogInd();
 
@@ -260,13 +268,13 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginpage = await context.GotoLoginSide();
-            //await loginpage.AcceptCookies();
+            await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind();
             await findJobUdenLogind.FilterFagområdeFindJobUdenLogInd();
 
@@ -281,13 +289,13 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginpage = await context.GotoLoginSide();
-            //await loginpage.AcceptCookies();
+            await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind();
             await findJobUdenLogind.FilterGeografiskInddelingFindJobUdenLogInd();
 
@@ -302,13 +310,13 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginpage = await context.GotoLoginSide();
-            //await loginpage.AcceptCookies();
+            await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind();
             await findJobUdenLogind.FilterArbejdstidTimeangivelseFindJobUdenLogInd();
 
@@ -321,13 +329,13 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginpage = await context.GotoLoginSide();
-            //await loginpage.AcceptCookies();
+            await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind();
             await findJobUdenLogind.FilterAnsaettelsesVilkårFindJobUdenLogInd();
 
@@ -341,13 +349,13 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginpage = await context.GotoLoginSide();
-            //await loginpage.AcceptCookies();
+            await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind();
             await findJobUdenLogind.SorteringFindJobUdenLogInd();
 
@@ -361,13 +369,13 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginpage = await context.GotoLoginSide();
-            //await loginpage.AcceptCookies();
+            await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind();
             await findJobUdenLogind.SøgningMarkeretMedFedFindJobUdenLogInd();
 
@@ -382,7 +390,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();        
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             LssTestContext lssContext = await executor.CreateLssContext();
@@ -396,21 +404,12 @@ public class JobnetTest : TestBase
 
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
+            await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(testUser);
             var gemtJobId = await findJobForside.OpretGemtJob();
             Console.WriteLine(gemtJobId);
             GemteJobsPage gemteJobsSide = await findJobForside.Menu.OpenGemteJob();
-            await gemteJobsSide.VerificerGemtJob(gemtJobId);
-
-
-
-            //await findJobForside.AcceptCookies();
-
-
-
-
-
-
+            await gemteJobsSide.VerificerGemtJob(gemtJobId);   
 
 
         }
@@ -419,11 +418,11 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
-    [TestCaseSource(typeof(SearchOptionsTestCases), nameof(SearchOptionsTestCases.Cases))]
+    [TestCaseSource(typeof(SearchOptionsTestCases), nameof(SearchOptionsTestCases.EnrollmentCases))]
     public async Task TestJobnetTilmeld(SearchOptions testCase)
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -438,8 +437,8 @@ public class JobnetTest : TestBase
 
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(testUser);
-            //await findJobForside.AcceptCookies();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(testUser);            
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             //string stilling = "bager " + Guid.NewGuid();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
@@ -457,7 +456,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();        
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             //usikker på om det er nødvendigt med data driven login
@@ -473,10 +472,11 @@ public class JobnetTest : TestBase
 
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
-            await loginPage.LogInAs(TestUsers.Tore);
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             HjaelpOgSupportPage hjaelpOgSupport = await loginPage.OpenHjaelpOgSupport();
             await hjaelpOgSupport.OpretSupportSagForBorger();
-            //await findJobForside.AcceptCookies();
+            
         }
     }
 
@@ -487,7 +487,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();        
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             //usikker på om det er nødvendigt med data driven login
@@ -502,10 +502,12 @@ public class JobnetTest : TestBase
 
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
-            await loginPage.LogInAs(TestUsers.Tore);           
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             HjaelpOgSupportPage hjaelpOgSupport = await loginPage.OpenHjaelpOgSupport();
             await hjaelpOgSupport.OpretSupportSagForFirma();
-            //await findJobForside.AcceptCookies();
+            
+
         }
     }
 
@@ -513,11 +515,11 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
-    //[TestCaseSource(typeof(SearchOptionsTestCases), nameof(SearchOptionsTestCases.Cases))]
-    public async Task TestJobnetDineOpgaver()
+    [TestCaseSource(typeof(SearchOptionsTestCases), nameof(SearchOptionsTestCases.YourTasksCases))]
+    public async Task TestJobnetDineOpgaver(SearchOptions testCase)
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        TestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -526,25 +528,25 @@ public class JobnetTest : TestBase
 
             AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearchPage();
             //SearchOptions options = SearchOptionsBuilder.Create().AsDagpengeModtager().WithEnrollmentValue("1").Build();
-            //var testMitIDUsername = await searchPage.GetRandomTestMitID();
+            var testMitIDUsername = await searchPage.GetRandomTestMitID(testCase);
 
-            TestUser testUser = new TestUser("Thorlek811", "Test1234");
+            TestUser testUser = new TestUser(testMitIDUsername, "Test1234");
 
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
-            FindJobPage findJobForside = await loginPage.LogInAs(testUser);
-            //await findJobForside.AcceptCookies();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(testUser);            
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             //string stilling = "bager " + Guid.NewGuid();            
             DineOpgaverPage dineOpgaver = await ditJobnetPage.OpenDineOpgaver();
-            dineOpgaver.FindOpgaver();
-            //await tilmeldOgAfmeld.TilmeldTestBorger(testCase, testUser);
+            await dineOpgaver.FindOpgaver();
+            
         }
     }
 
     public static class SearchOptionsTestCases
     {
-        public static IEnumerable<TestCaseData> Cases
+        public static IEnumerable<TestCaseData> EnrollmentCases
         {
             get
             {
@@ -573,6 +575,38 @@ public class JobnetTest : TestBase
                         .WithBirthdateTo("01-01-1995")
                         .Build()
                 ).SetName("TestJobnetTilmeldKontanthjælpsmodtager");
+            }
+        }
+
+        public static IEnumerable<TestCaseData> YourTasksCases
+        {
+            get
+            {
+                yield return new TestCaseData(
+                    SearchOptionsBuilder.Create().IngenKontaktgruppe()
+                        .WithEnrollmentValue("0")
+                        .WithInsuredValue("1")
+                        .WithHasJobnetAccount("0")
+                        .WithHasIntegrationContract("0")
+                        .WithHasUnemploymentCounters("0")
+                        .WithHasNotAbsence("1")
+                        .WithBirthdateFrom("01-01-1960")
+                        .WithBirthdateTo("01-01-1995")
+                        .Build()
+                ).SetName("TestJobnetDineOpgaverDagpengemodtagerFørsteGang");
+
+                yield return new TestCaseData(
+                    SearchOptionsBuilder.Create().IngenKontaktgruppe()
+                        .WithEnrollmentValue("0")
+                        .WithInsuredValue("0")
+                        .WithHasJobnetAccount("0")
+                        .WithHasIntegrationContract("0")
+                        .WithHasUnemploymentCounters("0")
+                        .WithHasNotAbsence("1")
+                        .WithBirthdateFrom("01-01-1960")
+                        .WithBirthdateTo("01-01-1995")
+                        .Build()
+                ).SetName("TestJobnetDineOpgaverKontanthjælpsmodtager");
             }
         }
     }

@@ -48,10 +48,10 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         
         //Om arbejdspladsen
         _createJoblogCompanyname = Arguments.Page.GetByTestId("input-opret-joblog-name");
-        var createJoblogCompanyPostalCode = Arguments.Page.GetByTestId("input-opret-joblog-virksomhed-postnummer");
-        _createJoblogCompanyPostalCode = createJoblogCompanyPostalCode.GetByRole(AriaRole.Combobox);
-        _createJoblogCompanyCity = Arguments.Page.GetByTestId("input-opret-joblog-virksomhed-by");
-        
+        //var createJoblogCompanyPostalCode = Arguments.Page.Locator("[data-testid='testId-AsyncAutocomplete'] input[role='combobox']");
+        _createJoblogCompanyPostalCode = Arguments.Page.Locator("[data-testid='testId-AsyncAutocomplete'] input[role='combobox']"); //createJoblogCompanyPostalCode.GetByRole(AriaRole.Combobox);
+        _createJoblogCompanyCity = Arguments.Page.Locator("[id='postal-district-typeahead'");
+
         //Om din jobsøgning
         //Hvor langt er du med at søge dette job?
         _createJoblogSearchStatusNotApplied = Arguments.Page.GetByTestId("input-opret-joblog-searchStatus-IkkeSoegt");
@@ -87,8 +87,8 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         
         //Om arbejdspladsen
         _updateJoblogCompanyname = Arguments.Page.GetByTestId("input-rediger-joblog-name");
-        var updateJoblogCompanyPostalCode = Arguments.Page.GetByTestId("input-opret-joblog-virksomhed-postnummer");
-        _updateJoblogCompanyPostalCode = updateJoblogCompanyPostalCode.GetByRole(AriaRole.Combobox);
+        //var updateJoblogCompanyPostalCode = Arguments.Page.GetByTestId("input-opret-joblog-virksomhed-postnummer");
+        _updateJoblogCompanyPostalCode = Arguments.Page.Locator("[data-testid='testId-AsyncAutocomplete'] input[role='combobox']");//updateJoblogCompanyPostalCode.GetByRole(AriaRole.Combobox);
         _updateJoblogCompanyCity = Arguments.Page.GetByTestId("input-opret-joblog-virksomhed-by");
         
         //Om din jobsøgning

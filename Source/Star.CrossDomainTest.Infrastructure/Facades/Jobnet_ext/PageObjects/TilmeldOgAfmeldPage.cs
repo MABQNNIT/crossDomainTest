@@ -151,9 +151,8 @@ public class TilmeldOgAfmeldPage : JobnetPageObjectWithMenuBase<TilmeldOgAfmeldP
                 enrollmentErrors.Add($"The user {testUser.Username} was not able to enroll as a dagpengemodtager");
                 //closeButtons = await Arguments.Page.Locator("button.modal-close.function-link").AllAsync();
                 await _modalCloseButton.ClickAsync();
-                await _waitLoadStateLoad;
-                //HUSK AT ÆNDRE NÅR CMS TURTLE TEKST FJERNES!
-                await this.Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "¤Ja, luk formular" }).ClickAsync();
+                await _waitLoadStateLoad;               
+                await this.Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Ja, luk formular" }).ClickAsync();
                 await Arguments.Page.GetByTestId("btn-logud").ClickAsync();
                 await Arguments.Page.GetByTestId("btn-bekraeft-logud").ClickAsync();
                 await _waitLoadStateLoad;
@@ -161,9 +160,8 @@ public class TilmeldOgAfmeldPage : JobnetPageObjectWithMenuBase<TilmeldOgAfmeldP
             }
             //closeButtons = await Arguments.Page.Locator("button.modal-close.function-link").AllAsync();
             await _modalCloseButton.ClickAsync();
-            await _waitLoadStateLoad;
-            //HUSK AT ÆNDRE NÅR CMS TURTLE TEKST FJERNES!
-            await this.Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "¤Ja, luk formular" }).ClickAsync();
+            await _waitLoadStateLoad;            
+            await this.Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Ja, luk formular" }).ClickAsync();
             await Arguments.Page.GetByTestId("btn-logud").ClickAsync();
             await Arguments.Page.GetByTestId("btn-bekraeft-logud").ClickAsync();
             await _waitLoadStateLoad;

@@ -1,9 +1,20 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext.PageObjects;
+﻿using Microsoft.Playwright;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext.PageObjects;
 
 public class FrontPage : AmpPortalPageObjectBase<FrontPage>
 {
     public FrontPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
+    }
+
+    public override async Task Goto()
+    {
+        // Navigate to the URL (from config)
+        await Arguments.Page.GotoAsync(Arguments.BaseUri.ToString());
+
+        // Wait for the main page to load
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 40000 });
     }
 
     /// <summary>

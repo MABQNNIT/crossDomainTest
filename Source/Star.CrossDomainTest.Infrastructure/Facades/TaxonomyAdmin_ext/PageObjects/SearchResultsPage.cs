@@ -11,7 +11,6 @@ public class SearchResultsPage : TaxonomyAdminPageObjectBase<SearchResultsPage>
         try
         {
             await Arguments.Page.WaitForSelectorAsync("h1:has-text('Søgeresultater')", new() { Timeout = 30000 });
-            await Task.Delay(5000); // Wait for table to load, matching SearchForPosition
             var rowCount = await Arguments.Page.Locator("table.table--zebra tbody tr").CountAsync();
             if (rowCount == 0)
             {

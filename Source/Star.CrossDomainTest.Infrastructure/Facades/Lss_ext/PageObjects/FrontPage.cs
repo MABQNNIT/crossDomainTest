@@ -13,6 +13,15 @@ public class FrontPage : LssPageObjectBase<FrontPage>
         _searchButton = Arguments.Page.GetByTestId("PersonSearchButton").First;
     }
 
+    public override async Task Goto()
+    {
+        // Navigate to the URL (from config)
+        await Arguments.Page.GotoAsync(Arguments.BaseUri.ToString());
+
+        // Wait for the main page to load
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 40000 });
+    }
+
     public async Task<StatusPage> LookupPerson(string? cpr = null)
     {
         await _searchCprInput.FillAsync(cpr ?? Arguments.TestExecutor.TestPerson.CivilRegistrationIdentifier);

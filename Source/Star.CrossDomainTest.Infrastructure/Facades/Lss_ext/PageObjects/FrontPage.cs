@@ -24,7 +24,6 @@ public class FrontPage : LssPageObjectBase<FrontPage>
 
     public async Task<StatusPage> LookupPerson(string? cpr = null)
     {
-        await _searchCprInput.WaitForAsync(new() { Timeout = 10000 });
         await _searchCprInput.FillAsync(cpr ?? Arguments.TestExecutor.TestPerson.CivilRegistrationIdentifier);
         await _searchButton.ClickAsync();
         return new StatusPage(Arguments);

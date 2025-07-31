@@ -35,6 +35,15 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         _waitLoadstateLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.Load);
     }
 
+    public override async Task Goto()
+    {
+        // Navigate to the URL (from config)
+        await Arguments.Page.GotoAsync(Arguments.BaseUri.ToString());
+
+        // Wait for the main page to load
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 40000 });
+    }
+
     public async Task<FindJobPage> LogInAs(TestUser user)
     {
         await _logInButton.ClickAsync();

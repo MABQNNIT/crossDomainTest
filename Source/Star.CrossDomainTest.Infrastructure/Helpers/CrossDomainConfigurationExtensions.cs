@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Playwright;
 using Star.Foundation.Framework.Configuration;
+using System.Security.Cryptography.X509Certificates;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers
 {
@@ -40,11 +41,12 @@ namespace Star.CrossDomainTest.Infrastructure.Helpers
             string starUiCertPath = Config.GetSection("StarUiCert").GetValue<string>("CertificateFileName") ?? throw new ApplicationException("Missing CertificateFileName");
             string starUiCertPassword = Config.GetSection("StarUiCert").GetValue<string>("CertificatePassword") ?? throw new ApplicationException("Missing CertificatePassword");
             string origin = Config.GetSection("Network").GetSection(originApplicationName).GetValue<string>("ExternalUrl") ?? throw new ApplicationException("Missing ExternalUrl for " + originApplicationName);
+            
             return new ClientCertificate
             {
                 PfxPath = Path.Combine(certFolder, starUiCertPath),
                 Passphrase = starUiCertPassword,
-                Origin = origin
+                Origin = origin,
             };
         }
 

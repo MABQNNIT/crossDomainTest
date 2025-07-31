@@ -49,7 +49,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
         //Om arbejdspladsen
         _createJoblogCompanyname = Arguments.Page.GetByTestId("input-opret-joblog-name");
         //var createJoblogCompanyPostalCode = Arguments.Page.Locator("[data-testid='testId-AsyncAutocomplete'] input[role='combobox']");
-        _createJoblogCompanyPostalCode = Arguments.Page.Locator("[data-testid='testId-AsyncAutocomplete'] input[role='combobox']"); //createJoblogCompanyPostalCode.GetByRole(AriaRole.Combobox);
+        _createJoblogCompanyPostalCode = Arguments.Page.GetByTestId("postal-district-typeahead"); //createJoblogCompanyPostalCode.GetByRole(AriaRole.Combobox);
         _createJoblogCompanyCity = Arguments.Page.Locator("[id='postal-district-typeahead'");
 
         //Om din jobsøgning
@@ -144,7 +144,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
     }
 
     public Task OpretJoblogObligatoriskeFelterOgFiler(string stilling = "Bager", string dato = "25-10-2024", string virksomhedsnavn = "Novo", string postnummer = "8000",
-                            string by = "aarhus", string ansøgningsdato = "04-04-2024")
+                            string ansøgningsdato = "04-04-2024")
     {
         return Execute(async arguments =>
         {
@@ -163,7 +163,8 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             await _createJoblogSubmissionDeadline.FillAsync(DateTime.Now.AddDays(7).ToString("dd-MM-yyyy"));
             await _createJoblogWorktimeFulltime.ClickAsync();
             await _createJoblogCompanyname.FillAsync(virksomhedsnavn);
-            await _createJoblogCompanyPostalCode.FillAsync(postnummer);
+            await _createJoblogCompanyPostalCode.ClickAsync();
+            await Arguments.Page.FillAsync(":focus", postnummer);
             await _waitCallResponseGetPostalDistricy200BFF;
             await _waitDOMContentLoaded;
             await Arguments.Page.Locator("[role='option']").Filter(new LocatorFilterOptions

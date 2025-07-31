@@ -89,11 +89,12 @@ public class DineOpgaverPage : JobnetPageObjectWithMenuBase<DineOpgaverPage>
     public Task FindOpgaver()
     {
         return Execute(async arguments =>
-        {
-            var taskCards = await _findTaskCards.AllAsync();
+        {           
             
             await _waitCallResponseYourTasks200BFF;
             await _waitForLoadedContent;
+
+            var taskCards = await _findTaskCards.AllAsync();
 
             taskCards.Count.Should().BeGreaterThan(0, "der er ingen opgaver at finde på siden Dine Opgaver. Kontroller at der er opgaver tilgængelige i testmiljøet.");
             //Assert.That(taskCards.Count, Is.GreaterThan(0), "Der er ingen opgaver at finde på siden Dine Opgaver. Kontroller at der er opgaver tilgængelige i testmiljøet.");

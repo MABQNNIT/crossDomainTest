@@ -604,7 +604,7 @@ public class TestExecutor : IAsyncDisposable
             contextOptions.ClientCertificates = origins.Select(CrossDomainConfigurationExtensions.GetStarUiCertificate).ToArray();
         }
         _context ??= await _browser.NewContextAsync(contextOptions);
-        _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(120).TotalMilliseconds);
+        _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(20).TotalMilliseconds);
         _context.RequestFailed += (_, request) =>
         {
             Console.Error.WriteLine($"❌ Request failed: {request.Url} - {request.Failure}");

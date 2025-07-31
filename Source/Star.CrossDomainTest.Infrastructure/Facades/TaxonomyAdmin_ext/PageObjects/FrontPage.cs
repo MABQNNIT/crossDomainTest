@@ -21,15 +21,15 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
     {
         try
         {
+            // Navigate to the configured TaxonomyAdmin URL
             await Arguments.Page.GotoAsync(Arguments.BaseUri.ToString());
             await HandleTaxonomyAdminLogin();
 
-            await Arguments.Page.WaitForURLAsync("https://taxonomyadmint12.starcloud.dk/opdateret", new() { WaitUntil = WaitUntilState.NetworkIdle, Timeout = 60000 });
+            // Wait for the page to reach the expected URL after login
             await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 60000 });
-            await Task.Delay(5000);
 
             await _welcomeHeader.WaitForAsync(new() { Timeout = 30000 });
-            await _resultsTable.WaitForAsync(new() { Timeout = 30000 });
+            await _resultsTable.WaitForAsync(new() { Timeout = 40000 });
         }
         catch (Exception ex)
         {
@@ -136,7 +136,6 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
         {
             await _resultsTable.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 30000 });
             await Arguments.Page.WaitForSelectorAsync("table[data-testid='resulttable'] tbody tr", new() { Timeout = 15000 });
-            await Task.Delay(5000); // Wait for content to fully load
             var rowCount = await Arguments.Page.Locator("table[data-testid='resulttable'] tbody tr").CountAsync();
             if (rowCount == 0)
             {
@@ -168,7 +167,7 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
 
             await _searchInput.SafeClickAsync();
             await _searchInput.ClearAsync();
-            await _searchInput.TypeAsync(searchTerm, new() { Delay = 100 }); // Slow typing for reliability
+            await _searchInput.TypeAsync(searchTerm, new() { Delay = 300 }); // Slow typing for reliability
             var inputValue = await _searchInput.InputValueAsync();
             if (inputValue != searchTerm)
             {

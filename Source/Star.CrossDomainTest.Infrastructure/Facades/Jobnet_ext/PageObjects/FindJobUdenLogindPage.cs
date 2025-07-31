@@ -9,12 +9,12 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
     private readonly ILocator _searchfieldTypeAhead, _searchfieldCityOrArea, _searchButton, _sortBy, _moreFilterOptions, _employmentType,
                                 _employmentTerms, _workHours, _workHoursSlider, _workHoursSliderRhs, _workHoursSliderLhs, _occupationArea,
                                 _occupationGroup, _occupationName, _geographicType, _markedText;
-    private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponse200BFF;
+    private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponse200BFF, _waitJobAds;
 
 
     public FindJobUdenLogindPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _searchfieldTypeAhead = Arguments.Page.Locator("[data-testid='testId-AsyncAutocomplete'] input[role='combobox']");
+        _searchfieldTypeAhead = Arguments.Page.GetByTestId("input-searchfield-stilling-eller-virksomhed").Locator("input");
         _searchButton = Arguments.Page.GetByTestId("btn-searchbutton-findjob");
         _sortBy = Arguments.Page.Locator("#findjobsortdropdown");
         _moreFilterOptions = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Vis flere søgemuligheder" });
@@ -32,7 +32,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
         _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
         _waitCallResponse200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/FindJob/Search?") && response.Status == 200);
-
+        _waitJobAds = Arguments.Page.WaitForSelectorAsync(".card-content");
     }
 
     public Task SoegningFindJobUdenLogInd(string stilling = "Elektriker", string by = "Odense")
@@ -249,8 +249,8 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
             {
                 await _workHoursSliderLhs.PressAsync("ArrowRight");
             }
-            await _waitCallResponse200BFF;
-            await _waitDOMContentLoaded;
+            await _waitJobAds;
+            //await _waitDOMContentLoaded;
             // Locate the <option> element under the select
             var optionLocator = Arguments.Page.Locator("select#arbejdstid-dropdown-find-job option").Filter(new LocatorFilterOptions
             {
@@ -340,6 +340,8 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
                 // Verify that the <mark> elements contain the expected text
                 await Expect(markedTexts.Nth(i)).ToHaveTextAsync(searchWordString, new() { IgnoreCase = true });
             }
+
+            await _waitJobAds;
 
             var ellipseslocator = Arguments.Page.Locator("[class^='jobadcard_description-paragraph']");
 

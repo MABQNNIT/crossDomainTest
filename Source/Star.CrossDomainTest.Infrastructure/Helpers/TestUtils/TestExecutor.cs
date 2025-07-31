@@ -508,7 +508,7 @@ public class TestExecutor : IAsyncDisposable
     {
         IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true);
         IPage page = await browserContext.NewPageAsync();
-        return new JobnetTestContext(CreateArguments(page, "jobnetUi".GetExternalEnvironmentUrl()));
+        return new JobnetTestContext(CreateArguments(page, "jobnetMOD".GetExternalEnvironmentUrl()));
     }
 
     /// <summary>
@@ -583,6 +583,7 @@ public class TestExecutor : IAsyncDisposable
         _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()
         {
             Headless = !ShowRunningBrowser
+            
         });
         var contextOptions = new BrowserNewContextOptions()
         {

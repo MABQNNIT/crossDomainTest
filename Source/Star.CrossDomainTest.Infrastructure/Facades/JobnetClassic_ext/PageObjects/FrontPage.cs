@@ -65,8 +65,6 @@ public class FrontPage : JobnetClassicPageObjectBase<FrontPage>
             throw new Exception($"Ankiro job appears to have failed. Available positions count: {availablePositions}. " +
                               "Expected count > 0. TODO: Follow vejledning for when Ankiro fails.");
         }
-
-        await Console.Out.WriteLineAsync($"Ankiro job status OK: {availablePositions} available positions found");
     }
 
     /// <summary>
@@ -96,7 +94,6 @@ public class FrontPage : JobnetClassicPageObjectBase<FrontPage>
         }
         catch (Exception ex)
         {
-            await Console.Out.WriteLineAsync($"Error getting new available positions count: {ex.Message}");
             throw;
         }
     }

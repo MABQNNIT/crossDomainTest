@@ -15,7 +15,7 @@ public class LoginPage : JobnetClassicPageObjectBase<LoginPage>
         _loginButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Log ind" });
     }
 
-    public Task<MyPage> LoginWithCredentials(string username = "IngerbethCorynne", string password = "o7lsijwq")
+    public Task<MyPage> LoginWithCredentials(string username = "GnanasekarTailiebe", string password = "tfm1d3ov")
     {
         return Execute(async arguments =>
         {

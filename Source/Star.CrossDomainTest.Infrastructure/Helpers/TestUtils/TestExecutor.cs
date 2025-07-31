@@ -593,14 +593,15 @@ public class TestExecutor : IAsyncDisposable
         };
         if (addSfUiCert)
         {
-            contextOptions.ClientCertificates =
-            [
-                CrossDomainConfigurationExtensions.GetStarUiCertificate("lss"),
-                CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal"),
-                CrossDomainConfigurationExtensions.GetStarUiCertificate("taxonomyAdminUi"),
-                CrossDomainConfigurationExtensions.GetStarUiCertificate("starLoginCertificateOidc"),
-                CrossDomainConfigurationExtensions.GetStarUiCertificate("starloginUi")
-            ];
+            var origins = new[]
+            {
+                "lss",
+                "amportal",
+                "taxonomyAdminUi",
+                "starLoginCertificateOidc",
+                "starloginUi"
+            };
+            contextOptions.ClientCertificates = origins.Select(CrossDomainConfigurationExtensions.GetStarUiCertificate).ToArray();
         }
         _context ??= await _browser.NewContextAsync(contextOptions);
         _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(120).TotalMilliseconds);

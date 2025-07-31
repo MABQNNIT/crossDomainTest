@@ -593,28 +593,27 @@ public class TestExecutor : IAsyncDisposable
         };
         if (addSfUiCert)
         {
-            var lssCert = CrossDomainConfigurationExtensions.GetStarUiCertificate("lss");
-            var amPortalCert = CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal");
-            var taxonomyAdminCert = CrossDomainConfigurationExtensions.GetStarUiCertificate("taxonomyAdminUi");
-
-            // Add certificate for certificatelogint12.starcloud.dk using the same cert as taxonomyAdminUi
-            var certLoginCert = new ClientCertificate
+            var origins = new[]
             {
-                PfxPath = taxonomyAdminCert.PfxPath,
-                Passphrase = taxonomyAdminCert.Passphrase,
-                Origin = "https://certificatelogint12.starcloud.dk"
+                "lss",
+                "amportal",
+                "taxonomyAdminUi",
+                "starLoginCertificateOidc",
+                "starloginUi"
             };
-
-            contextOptions.ClientCertificates = new[]
-            {
-                lssCert,
-                amPortalCert,
-                taxonomyAdminCert,
-                certLoginCert
-            };
+            contextOptions.ClientCertificates = origins.Select(CrossDomainConfigurationExtensions.GetStarUiCertificate).ToArray();
         }
         _context ??= await _browser.NewContextAsync(contextOptions);
-        _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(180).TotalMilliseconds);
+        _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(120).TotalMilliseconds);
+        _context.RequestFailed += (_, request) =>
+        {
+            Console.Error.WriteLine($"❌ Request failed: {request.Url} - {request.Failure}");
+        };
+        _context.Request += (_, req) =>
+        {
+            var uri = new Uri(req.Url);
+            Console.Out.WriteLine($"➡️ Request to origin: {uri.Scheme}://{uri.Host}:{uri.Port}");
+        };
         return _context;
     }
 

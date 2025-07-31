@@ -10,6 +10,10 @@ public class LssTestContext : UiTestContextBase
 
     public async Task<FrontPage> GotoFrontPage()
     {
+        ValgAfLogIndPage valgAfLogInd = new ValgAfLogIndPage(Arguments);
+        var certificatePage = await valgAfLogInd.LogIndMedCertifikat();
+        await certificatePage.LoginAsDfdg();
+
         FrontPage fe = new FrontPage(Arguments);
         await fe.Goto();
         return fe;

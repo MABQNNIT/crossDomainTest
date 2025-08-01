@@ -16,7 +16,7 @@ public class LoginPage : JobnetClassicPageObjectBase<LoginPage>
         _loginButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Log ind" });
     }
 
-    public Task<MyPage> LoginWithCredentials(string? username = null, string? password = null)
+    public Task<MyPage> LoginWithCredentials()
     {
         return Execute(async arguments =>
         {
@@ -25,8 +25,8 @@ public class LoginPage : JobnetClassicPageObjectBase<LoginPage>
 
             // Load credentials from the environment-specific section
             string section = $"JobnetClassic";
-            username ??= config[$"{section}:Username"];
-            password ??= config[$"{section}:Password"];
+            string username = config[$"{section}:Username"];
+            string password = config[$"{section}:Password"];
 
             if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
             {

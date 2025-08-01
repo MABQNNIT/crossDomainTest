@@ -20,22 +20,17 @@ public class LoginPage : JobnetClassicPageObjectBase<LoginPage>
     {
         return Execute(async arguments =>
         {
-            // Extract environment from BaseUri ("t12" from "jobt12.jobnettest.dk")
-            var url = arguments.BaseUri.ToString();
-            var match = Regex.Match(url, @"t(\d+)");
-            string env = match.Success ? $"t{match.Groups[1].Value}" : "t1";  // Default to t1 if not found
-
             // Get configuration
             var config = ConfigurationHelper.GetStarConfigurationRoot();
 
             // Load credentials from the environment-specific section
-            string section = $"JobnetClassic_{env}";
+            string section = $"JobnetClassic";
             username ??= config[$"{section}:Username"];
             password ??= config[$"{section}:Password"];
 
             if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
             {
-                throw new InvalidOperationException($"JobnetClassic credentials not found for environment '{env}'.");
+                throw new InvalidOperationException($"JobnetClassic credentials not found.");
             }
 
             await _usernameInput.ClickAsync();

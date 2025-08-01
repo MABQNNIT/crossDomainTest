@@ -42,20 +42,14 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
         try
         {
             var certificateLoginButton = Arguments.Page.GetByTestId("btn-login-certifikat");
-            var testIdpButton = Arguments.Page.GetByTestId("login-button-idp");
 
             await certificateLoginButton.WaitForAsync(new() { Timeout = 10000 });
+
             var certButtonVisible = await certificateLoginButton.IsVisibleAsync();
-            var testIdpVisible = await testIdpButton.IsVisibleAsync();
 
             if (certButtonVisible)
             {
                 await certificateLoginButton.SafeClickAsync();
-                await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 60000 });
-            }
-            else if (testIdpVisible)
-            {
-                await testIdpButton.SafeClickAsync();
                 await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 60000 });
             }
             else
@@ -71,54 +65,28 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
                 await orgDropdown.WaitForAsync(new() { Timeout = 15000 });
                 await orgSubmitButton.WaitForAsync(new() { Timeout = 15000 });
 
-                var isButtonEnabled = await orgSubmitButton.IsEnabledAsync();
-                var isButtonVisible = await orgSubmitButton.IsVisibleAsync();
-                var buttonHtml = await orgSubmitButton.GetAttributeAsync("outerHTML");
-
+                // Click to focus the dropdown
                 await orgDropdown.ClickAsync();
-                await orgDropdown.TypeAsync("Star StarTools");
-                var starToolsOption = Arguments.Page.Locator("div[id*='react-select']").Filter(new() { HasText = "Star StarTools" });
-                await starToolsOption.WaitForAsync(new() { Timeout = 10000 });
-                await starToolsOption.ClickAsync();
 
-                var options = await Arguments.Page.Locator("div[id*='react-select']").AllInnerTextsAsync();
+                // Type the search term to filter options
+                await orgDropdown.TypeAsync("Star DFDG", new() { Delay = 100 });
 
-                var orgCodeValue = await Arguments.Page.Locator("input[name='organisationCode']").GetAttributeAsync("value");
-                if (orgCodeValue != "25")
-                {
-                    throw new Exception($"Unexpected organisation code: {orgCodeValue}, expected 25.");
-                }
+                // Wait for the filtered option to appear and select it
+                var specificOption = Arguments.Page.Locator("div[id*='react-select']").Filter(new() { HasText = "Star DFDG" });
+                await specificOption.WaitForAsync(new() { Timeout = 10000 });
+                await specificOption.ClickAsync();
 
-                for (int i = 0; i < 3; i++)
-                {
-                    try
-                    {
-                        await orgSubmitButton.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 15000 });
-                        if (await orgSubmitButton.IsEnabledAsync())
-                        {
-                            var postRequestTask = Arguments.Page.WaitForRequestAsync("**/ExternalLogin/Callback**", new() { Timeout = 60000 });
-                            await orgSubmitButton.ClickAsync(new() { Force = true, Timeout = 15000 });
-                            var postRequest = await postRequestTask;
-                            break;
-                        }
-                        await Task.Delay(2000);
-                    }
-                    catch (Exception ex)
-                    {
-                        try
-                        {
-                            await Arguments.Page.EvaluateAsync("() => document.querySelector('button.button-primary').click()");
-                            var postRequestTask = Arguments.Page.WaitForRequestAsync("**/ExternalLogin/Callback**", new() { Timeout = 30000 });
-                            var postRequest = await postRequestTask;
-                            break;
-                        }
-                        catch (Exception jsEx)
-                        {
-                            if (i == 2) throw;
-                        }
-                        await Task.Delay(2000);
-                    }
-                }
+                // Brief delay to allow any UI updates after selection
+                await Task.Delay(1000);
+
+                // Wait for the submit button to be visible and enabled
+                await orgSubmitButton.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 15000 });
+
+                // Click login
+                bool clickedSuccessfully = false;
+                var postRequestTask = Arguments.Page.WaitForRequestAsync("**/ExternalLogin/Callback**", new() { Timeout = 60000 });
+                await orgSubmitButton.ClickAsync(new() { Timeout = 15000 });
+                await postRequestTask;
 
                 await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 60000 });
                 await Arguments.Page.WaitForURLAsync(url => !url.Contains("choose-organisation"), new() { Timeout = 60000 });

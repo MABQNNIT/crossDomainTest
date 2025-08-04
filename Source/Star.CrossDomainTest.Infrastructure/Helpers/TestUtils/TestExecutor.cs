@@ -14,6 +14,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext.Publisher;
+using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.JobnetClassic_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch_ext;
@@ -434,6 +435,19 @@ public class TestExecutor : IAsyncDisposable
     }
 
     /// <summary>
+    /// Gives access to JobAG for making UI tests in a strongly typed manner.
+    /// Requires that the JobAG web app is accessible from the environment.
+    /// </summary>
+    public async Task<JobAGTestContext> CreateJobAGContext()
+    {
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
+        IPage page = await browserContext.NewPageAsync();
+        string url = "jobag".GetExternalEnvironmentUrl();
+
+        return new JobAGTestContext(CreateArguments(page, url));
+    }
+
+    /// <summary>
     /// Gives access to VITAS for making UI tests in a strongly typed manner.
     /// Requires that the VITAS web app is accessible from the environment.
     /// </summary>
@@ -583,7 +597,6 @@ public class TestExecutor : IAsyncDisposable
         _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()
         {
             Headless = !ShowRunningBrowser
-            
         });
         var contextOptions = new BrowserNewContextOptions()
         {

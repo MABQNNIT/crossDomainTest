@@ -472,7 +472,7 @@ public class JobnetTest : TestBase
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
             await loginPage.AcceptCookies();
-            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
+            //FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             HjaelpOgSupportPage hjaelpOgSupport = await loginPage.OpenHjaelpOgSupport();
             await hjaelpOgSupport.OpretSupportSagForBorger();
             
@@ -502,7 +502,7 @@ public class JobnetTest : TestBase
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
             await loginPage.AcceptCookies();
-            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
+            //FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             HjaelpOgSupportPage hjaelpOgSupport = await loginPage.OpenHjaelpOgSupport();
             await hjaelpOgSupport.OpretSupportSagForFirma();
             

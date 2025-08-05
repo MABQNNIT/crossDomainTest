@@ -61,7 +61,7 @@ public class TilmeldOgAfmeldPage : JobnetPageObjectWithMenuBase<TilmeldOgAfmeldP
                 await _enrollmentModal.Locator("input[type='radio'][value='dagpenge']").ClickAsync();
             }
 
-            if (testCase.EnrollmentValue == "0" && testCase.InsuredValue == "1")
+            if (testCase.EnrollmentValue == "0" && testCase.InsuredValue == "0")
             {
                 await _enrollmentModal.Locator("input[type='radio'][value='kontanthjaelpOgAndreYdelser']").ClickAsync();
             }

@@ -4,81 +4,116 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobnetClassic_ext.PageObje
 
 public class UnemploymentRegistrationFlowPage : JobnetClassicPageObjectBase<UnemploymentRegistrationFlowPage>
 {
-    private readonly ILocator _nextButton;
-    private readonly ILocator _saveButton;
-    private readonly ILocator _fullUnemploymentRadio;
-    private readonly ILocator _partialUnemploymentRadio;
-    private readonly ILocator _socialSecurityBenefitRadio;
-    private readonly ILocator _noBenefitRadio;
+    private readonly ILocator _unemploymentBenefitRadio; // Dagpenge
+    private readonly ILocator _socialSecurityBenefitRadio; // Kontanthjælp, etc.
+    private readonly ILocator _noBenefitRadio; // No benefit
+    private readonly ILocator _nextButton; // Næste button
+    private readonly ILocator _fullUnemploymentRadio; // Fully unemployed
+    private readonly ILocator _partialUnemploymentRadio; // Partially unemployed
+    private readonly ILocator _saveButton; // Save registration button
 
     public UnemploymentRegistrationFlowPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _nextButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Næste" });
-        _saveButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Gem" });
-
-        // Radio buttons for benefit type (first step)
-        _socialSecurityBenefitRadio = Arguments.Page.Locator("#BenefitType_2"); // Kontanthjælp option
-        _noBenefitRadio = Arguments.Page.Locator("#BenefitType_6"); // No benefit option
-
-        // Radio buttons for unemployment level (second step)
-        _fullUnemploymentRadio = Arguments.Page.Locator("#Level_1"); // Fuldt ledig
-        _partialUnemploymentRadio = Arguments.Page.Locator("#Level_2"); // Delvist ledig
+        _unemploymentBenefitRadio = Arguments.Page.Locator("#BenefitType_1"); // Jeg søger om dagpenge
+        _socialSecurityBenefitRadio = Arguments.Page.Locator("#BenefitType_3"); // Jeg søger om kontanthjælp
+        _noBenefitRadio = Arguments.Page.Locator("#BenefitType_6"); // Uden ydelse
+        _nextButton = Arguments.Page.Locator("#DirectionNext"); // Næste button
+        _fullUnemploymentRadio = Arguments.Page.Locator("input[name='Level'][value='Full']"); // Fully unemployed
+        _partialUnemploymentRadio = Arguments.Page.Locator("input[name='Level'][value='Partial']"); // Partially unemployed
+        _saveButton = Arguments.Page.Locator("#DirectionNext"); // Corrected selector for "Gem"
     }
 
-    /// <summary>
-    /// Step 1: Select benefit type and proceed to next step
-    /// </summary>
-    public async Task<UnemploymentRegistrationFlowPage> SelectBenefitTypeAndContinue(bool seekSocialSecurityBenefit = true)
-    {
-        if (seekSocialSecurityBenefit)
-        {
-            await _socialSecurityBenefitRadio.ClickAsync();
-            await Console.Out.WriteLineAsync("Selected: Jeg søger om kontanthjælp, uddannelseshjælp, selvforsørgelses- og hjemrejseydelse eller overgangsydelse");
-        }
-        else
-        {
-            await _noBenefitRadio.ClickAsync();
-            await Console.Out.WriteLineAsync("Selected: Jeg melder mig ledig uden at søge om en ydelse");
-        }
-
-        await _nextButton.ClickAsync();
-        await Task.Delay(2000);
-
-        return this;
-    }
-
-    /// <summary>
-    /// Step 2: Select unemployment level and proceed to next step
-    /// </summary>
     public async Task<UnemploymentRegistrationFlowPage> SelectUnemploymentLevelAndContinue(bool fullyUnemployed = true)
     {
-        if (fullyUnemployed)
+        try
         {
-            await _fullUnemploymentRadio.ClickAsync();
-            await Console.Out.WriteLineAsync("Selected: Jeg er fuldt ledig");
+            // Wait for the unemployment level form to load
+            await _fullUnemploymentRadio.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 10000 });
+
+            // Select full or partial unemployment
+            if (fullyUnemployed)
+            {
+                await _fullUnemploymentRadio.CheckAsync();
+            }
+            else
+            {
+                await _partialUnemploymentRadio.CheckAsync();
+            }
+
+            // Click Next button
+            await _nextButton.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 5000 });
+            await _nextButton.ClickAsync();
+
+            await Task.Delay(2000);
+            return this;
         }
-        else
+        catch (Exception ex)
         {
-            await _partialUnemploymentRadio.ClickAsync();
-            await Console.Out.WriteLineAsync("Selected: Jeg er delvist ledig");
+            throw;
         }
-
-        await _nextButton.ClickAsync();
-        await Task.Delay(2000);
-
-        return this;
     }
 
-    /// <summary>
-    /// Final step: Save/submit the registration
-    /// </summary>
+    public async Task<UnemploymentRegistrationFlowPage> SelectBenefitTypeAndContinue(bool seekSocialSecurityBenefit = false)
+    {
+        try
+        {
+            // Wait for the form to be visible
+            await _nextButton.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 10000 });
+
+            // Select the appropriate radio button
+            if (seekSocialSecurityBenefit)
+            {
+                await _socialSecurityBenefitRadio.CheckAsync();
+            }
+            else
+            {
+                await _unemploymentBenefitRadio.CheckAsync();
+            }
+
+            // Wait for the button to be enabled
+            await _nextButton.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 5000 });
+            if (!await _nextButton.IsEnabledAsync())
+            {
+                throw new Exception("Next button is disabled, cannot proceed.");
+            }
+
+            // Click the Next button
+            await _nextButton.ClickAsync();
+
+            // Wait for navigation or page update
+            await Task.Delay(2000);
+            return this;
+        }
+        catch (Exception ex)
+        {
+            throw new Exception($"Exception: {ex.Message}");
+        }
+    }
+
     public Task<UnemploymentRegistrationReceiptPage> SaveRegistration()
     {
         return Execute(async arguments =>
         {
-            await _saveButton.ClickAsync();
-            await Task.Delay(3000); // Wait for processing
-            return new UnemploymentRegistrationReceiptPage(arguments);
+            try
+            {
+                // Wait for save button to be visible and enabled
+                await _saveButton.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 10000 });
+                if (!await _saveButton.IsEnabledAsync())
+                {
+                    throw new Exception("Save button is disabled, cannot proceed.");
+                }
+
+                var responseTask = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/CV/Citizen/Enrollment/Receipt") && response.Status == 200, new() { Timeout = 30000 });
+                await _saveButton.ClickAsync();
+                var response = await responseTask;
+
+                await Task.Delay(3000);
+                return new UnemploymentRegistrationReceiptPage(arguments);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Exception: {ex.Message}");
+            }
         });
     }
 }

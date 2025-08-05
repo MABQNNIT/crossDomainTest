@@ -19,14 +19,28 @@ public class MyPage : JobnetClassicPageObjectBase<MyPage>
     {
         await Arguments.Page.GotoAsync($"{Arguments.BaseUri}CV/Citizen/MyPage");
 
-        // Try to close popup if it appears
+        // Wait for popup to appear if it does, and handle it
         try
         {
-            await _closePopupButton.SafeClickAsync();
+            await _closePopupButton.WaitForAsync(new LocatorWaitForOptions
+            {
+                State = WaitForSelectorState.Visible,
+                Timeout = 20000
+            });
+
+            // Locate and check the "Vis ikke igen" checkbox
+            var dontShowAgainCheckbox = Arguments.Page.GetByLabel("Vis ikke igen");
+            if (await dontShowAgainCheckbox.IsVisibleAsync())
+            {
+                await dontShowAgainCheckbox.CheckAsync();
+            }
+
+            // Click the close button
+            await _closePopupButton.ClickAsync();
         }
         catch (Exception ex)
         {
-            await Console.Out.WriteLineAsync($"No popup window appeared or failed to close it: {ex.Message}");
+            throw;
         }
 
         return this;

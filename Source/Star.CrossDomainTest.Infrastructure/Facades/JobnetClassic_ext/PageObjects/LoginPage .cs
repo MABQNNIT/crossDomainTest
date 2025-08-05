@@ -1,4 +1,5 @@
 ﻿using Microsoft.Playwright;
+using Star.Foundation.Framework.Configuration;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobnetClassic_ext.PageObjects;
 
@@ -15,25 +16,32 @@ public class LoginPage : JobnetClassicPageObjectBase<LoginPage>
         _loginButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Log ind" });
     }
 
-    public Task<MyPage> LoginWithCredentials(string username = "IngerbethCorynne", string password = "o7lsijwq")
+    public Task<MyPage> LoginWithCredentials()
     {
         return Execute(async arguments =>
         {
+            // Get configuration
+            var config = ConfigurationHelper.GetStarConfigurationRoot();
+
+            // Load credentials from the environment-specific section
+            string section = $"JobnetClassic";
+            string username = config[$"{section}:Username"];
+            string password = config[$"{section}:Password"];
+
+            if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
+            {
+                throw new InvalidOperationException($"JobnetClassic credentials not found.");
+            }
+
             await _usernameInput.ClickAsync();
             await _usernameInput.FillAsync(username);
 
             await _passwordInput.ClickAsync();
             await _passwordInput.FillAsync(password);
 
-            await _loginButton.ClickAsync(new LocatorClickOptions
-            {
-                Timeout = 30000
-            });
+            await _loginButton.ClickAsync(new LocatorClickOptions { Timeout = 30000 });
 
-            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new PageWaitForLoadStateOptions
-            {
-                Timeout = 60000
-            });
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new PageWaitForLoadStateOptions { Timeout = 30000 });
 
             return new MyPage(arguments);
         });

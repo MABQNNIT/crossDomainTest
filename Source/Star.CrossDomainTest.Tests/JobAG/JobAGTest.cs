@@ -15,6 +15,7 @@ public class JobAGTest : TestBase
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
+    [Ignore("Fungerar fint på t14 men ikke andre t-miljøer")]
     public async Task VerifyJobAGLoginWithNemLogIn()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();

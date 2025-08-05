@@ -9,34 +9,46 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
     {
     }
 
-
     public Task<SearchResultsPage> SearchByJobcenter(string jobcenterName = "København (10100)")
     {
         return Execute(async arguments =>
         {
-            // Wait for page to be fully loaded
-            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 25000 });
-            await Task.Delay(2000);
+            // Wait for page to be fully loaded with safe timeout
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 30000 });
 
-            // Epand the search accordion if it's collapsed
+            // Expand the search accordion
             var accordionHeader = Arguments.Page.Locator(".simpleAccordionHeader").First;
             await accordionHeader.ClickAsync();
-            await Task.Delay(1000);
+
+            // Wait for accordion content to be visible
+            var accordionContent = Arguments.Page.Locator(".simpleAccordionContent").First;
+            await accordionContent.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 15000 });
 
             // Set Jobcenter dropdown using the Chosen.js selector
             var jobcenterChosen = Arguments.Page.Locator("#jobCenterCode_chosen");
             await jobcenterChosen.ClickAsync();
-            await Task.Delay(1000);
 
-            // Wait for the search input to be visible
+            // Wait for dropdown to open
+            await Arguments.Page.WaitForSelectorAsync("#jobCenterCode_chosen .chosen-drop", new()
+            {
+                State = WaitForSelectorState.Visible,
+                Timeout = 15000
+            });
+
+            // Wait for the search input to be visible with safe timeout
             var searchInput = Arguments.Page.Locator("#jobCenterCode_chosen .chosen-search-input");
-            await searchInput.WaitForAsync(new() { Timeout = 30000 });
+            await searchInput.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 45000 });
 
-            // Type to search for the jobcenter - use just "København" to match
+            // Type to search for the jobcenter
             string searchTerm = jobcenterName.Split('(')[0].Trim(); // Extract just "København"
             await searchInput.FillAsync(searchTerm);
 
-            await Task.Delay(1000);
+            // Wait for filtered options to appear
+            await Arguments.Page.WaitForSelectorAsync("#jobCenterCode_chosen .chosen-results .active-result", new()
+            {
+                State = WaitForSelectorState.Visible,
+                Timeout = 15000
+            });
 
             // Select the specific jobcenter option from the results
             var jobcenterOption = Arguments.Page.Locator("#jobCenterCode_chosen .chosen-results .active-result")
@@ -44,15 +56,24 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
 
             await jobcenterOption.ClickAsync();
 
-            await Task.Delay(1000);
+            // Wait for selection to be confirmed
+            await Arguments.Page.WaitForSelectorAsync("#jobCenterCode_chosen .chosen-single", new()
+            {
+                State = WaitForSelectorState.Visible,
+                Timeout = 10000
+            });
 
-            // Click the search button - it's within the form
+            // Click the search button
             var searchButton = Arguments.Page.Locator("input.actionButton[type='submit'][value='Søg']");
             await searchButton.ClickAsync();
 
             // Wait for results to load
-            await Task.Delay(3000);
-            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 20000 });
+            await Arguments.Page.WaitForSelectorAsync(".simpleAccordionContainer:has-text('Resultater')", new()
+            {
+                State = WaitForSelectorState.Visible,
+                Timeout = 45000
+            });
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 30000 });
 
             return new SearchResultsPage(arguments);
         });

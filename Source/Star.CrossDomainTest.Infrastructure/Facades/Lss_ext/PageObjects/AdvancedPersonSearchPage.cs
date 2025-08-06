@@ -9,50 +9,71 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
     {
     }
 
-
     public Task<SearchResultsPage> SearchByJobcenter(string jobcenterName = "København (10100)")
     {
         return Execute(async arguments =>
         {
-            // Wait for page to be fully loaded
-            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 25000 });
-            await Task.Delay(2000);
+            // Wait for page to be fully loaded with safe timeout
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 30000 });
 
-            // Epand the search accordion if it's collapsed
+            // Expand the search accordion
             var accordionHeader = Arguments.Page.Locator(".simpleAccordionHeader").First;
             await accordionHeader.ClickAsync();
-            await Task.Delay(1000);
+
+            // Wait for accordion content to be visible
+            var accordionContent = Arguments.Page.Locator(".simpleAccordionContent").First;
+            await accordionContent.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 15000 });
 
             // Set Jobcenter dropdown using the Chosen.js selector
             var jobcenterChosen = Arguments.Page.Locator("#jobCenterCode_chosen");
-            await jobcenterChosen.SafeClickAsync();
-            await Task.Delay(1000);
+            await jobcenterChosen.ClickAsync();
 
-            // Wait for the search input to be visible
+            // Wait for dropdown to open
+            await Arguments.Page.WaitForSelectorAsync("#jobCenterCode_chosen .chosen-drop", new()
+            {
+                State = WaitForSelectorState.Visible,
+                Timeout = 15000
+            });
+
+            // Wait for the search input to be visible with safe timeout
             var searchInput = Arguments.Page.Locator("#jobCenterCode_chosen .chosen-search-input");
-            await searchInput.WaitForAsync(new() { Timeout = 30000 });
+            await searchInput.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 45000 });
 
-            // Type to search for the jobcenter - use just "København" to match
+            // Type to search for the jobcenter
             string searchTerm = jobcenterName.Split('(')[0].Trim(); // Extract just "København"
             await searchInput.FillAsync(searchTerm);
 
-            await Task.Delay(1000);
+            // Wait for filtered options to appear
+            await Arguments.Page.WaitForSelectorAsync("#jobCenterCode_chosen .chosen-results .active-result", new()
+            {
+                State = WaitForSelectorState.Visible,
+                Timeout = 15000
+            });
 
             // Select the specific jobcenter option from the results
             var jobcenterOption = Arguments.Page.Locator("#jobCenterCode_chosen .chosen-results .active-result")
                 .Filter(new() { HasText = jobcenterName });
 
-            await jobcenterOption.SafeClickAsync();
+            await jobcenterOption.ClickAsync();
 
-            await Task.Delay(1000);
+            // Wait for selection to be confirmed
+            await Arguments.Page.WaitForSelectorAsync("#jobCenterCode_chosen .chosen-single", new()
+            {
+                State = WaitForSelectorState.Visible,
+                Timeout = 10000
+            });
 
-            // Click the search button - it's within the form
+            // Click the search button
             var searchButton = Arguments.Page.Locator("input.actionButton[type='submit'][value='Søg']");
-            await searchButton.SafeClickAsync();
+            await searchButton.ClickAsync();
 
             // Wait for results to load
-            await Task.Delay(3000);
-            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 20000 });
+            await Arguments.Page.WaitForSelectorAsync(".simpleAccordionContainer:has-text('Resultater')", new()
+            {
+                State = WaitForSelectorState.Visible,
+                Timeout = 45000
+            });
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 30000 });
 
             return new SearchResultsPage(arguments);
         });
@@ -226,6 +247,153 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
         await helpPage.GotoAsync("https://mitidsimulator.test-devtest4-nemlog-in.dk/Home/Create");
         await helpPage.GetByRole(AriaRole.Button, new PageGetByRoleOptions() { Name = "Autofill" }).ClickAsync();
         await helpPage.Locator("#cpr").FillAsync(random8Digit);
+
+        await helpPage.WaitForFunctionAsync($"!!document.querySelector('#cpr') && document.querySelector('#cpr').value.trim().length > 0");
+
+        await helpPage.Locator("#Password").FillAsync("Test1234");
+        await helpPage.Locator("#isPerson-label").ClickAsync(new LocatorClickOptions() { Force = true });
+        await helpPage.GetByRole(AriaRole.Button, new PageGetByRoleOptions() { Name = "Create Identity" }).ClickAsync();
+        await helpPage.Locator("#modal-submit").ClickAsync();
+
+        // Extract username from new identity
+        var usernameElement = await helpPage.Locator("div#details label.form-label:text-is('Username') + p").InnerTextAsync();
+        await helpPage.CloseAsync();
+        return usernameElement.Trim();
+    }
+
+    public async Task<string> GetRandomTestMitIDForTestPersonBuilder(string cpr, int attempt = 1, int maxRetries = 3)
+    {        
+        
+        var helpPage = Arguments.Page;
+        // Navigate to the specified site
+        await helpPage.GotoAsync("https://mitidsimulator.test-devtest4-nemlog-in.dk/");
+
+        // Fill in the input field with the random 8Digit number
+        await helpPage.Locator("input.form-input[name='searchValue']").FillAsync(cpr);
+        await helpPage.Locator("input.form-input[name='searchValue']").PressAsync("Enter");
+        // Click the submit button            
+        await helpPage.ClickAsync("#searchBtn");
+        await helpPage.WaitForSelectorAsync("#main", new PageWaitForSelectorOptions() { State = WaitForSelectorState.Attached });
+
+        // Wait for search results table to appear
+        var searchResultsTable = helpPage.Locator("#main");
+        await searchResultsTable.WaitForAsync(new LocatorWaitForOptions() { State = WaitForSelectorState.Attached });
+
+        // Locate the first row's Username (first <td> in <tr>)
+        var usernameLocator = helpPage.Locator("table[aria-label='Search result'] tbody tr td:first-child");
+
+        // Check if the first result is visible
+        if (await usernameLocator.CountAsync() > 0)
+        {
+            string username = await usernameLocator.InnerTextAsync();
+            var detailsLink = helpPage.GetByRole(AriaRole.Link, new PageGetByRoleOptions() { Name = "Details" });
+
+            await detailsLink.ClickAsync();
+
+            if (await helpPage.Locator("div#details label.form-label:text-is('Private MitID') + p").InnerTextAsync() == "Yes" && !string.IsNullOrWhiteSpace(await helpPage.Locator("div#details label.form-label:text-is('Cpr-number') + p").InnerTextAsync()))
+            {
+                // Extract the Username text from the first row
+
+                await helpPage.CloseAsync();
+                return username;
+
+            }
+
+            if (attempt < maxRetries)
+            {
+                await Console.Out.WriteLineAsync($"Retrying... ({attempt}/{maxRetries})");
+
+                // Call the same method with the original parameters, but increment the attempt count
+                return await GetRandomTestMitIDForTestPersonBuilder(cpr, attempt, maxRetries);
+            }
+            else
+            {
+                await Console.Out.WriteLineAsync("Max retries reached. Returning error message.");
+                return "Error: Unable to fetch MitID after multiple attempts.";
+            }
+        }
+
+        // Wait for "No identities found" message (if no search results exist)
+        var noIdentitiesLocator = helpPage.Locator("p:has-text('No identities found')");
+        await noIdentitiesLocator.WaitForAsync(new LocatorWaitForOptions() { State = WaitForSelectorState.Attached });
+
+        // No search results → Create a new identity
+        await helpPage.GotoAsync("https://mitidsimulator.test-devtest4-nemlog-in.dk/Home/Create");
+        await helpPage.GetByRole(AriaRole.Button, new PageGetByRoleOptions() { Name = "Autofill" }).ClickAsync();
+        await helpPage.Locator("#cpr").FillAsync(cpr);
+
+        await helpPage.WaitForFunctionAsync($"!!document.querySelector('#cpr') && document.querySelector('#cpr').value.trim().length > 0");
+
+        await helpPage.Locator("#Password").FillAsync("Test1234");
+        await helpPage.Locator("#isPerson-label").ClickAsync(new LocatorClickOptions() { Force = true });
+        await helpPage.GetByRole(AriaRole.Button, new PageGetByRoleOptions() { Name = "Create Identity" }).ClickAsync();
+        await helpPage.Locator("#modal-submit").ClickAsync();
+
+        // Extract username from new identity
+        var usernameElement = await helpPage.Locator("div#details label.form-label:text-is('Username') + p").InnerTextAsync();
+        await helpPage.CloseAsync();
+        return usernameElement.Trim();
+    }
+
+    public async Task<string> GetRandomTestMitIDFromTestPersonBuilder(string cpr, int attempt = 1, int maxRetries = 3)
+    {        
+        var helpPage = Arguments.Page;
+        // Navigate to the specified site
+        await helpPage.GotoAsync("https://mitidsimulator.test-devtest4-nemlog-in.dk/");
+
+        // Fill in the input field with the random 8Digit number
+        await helpPage.Locator("input.form-input[name='searchValue']").FillAsync(cpr);
+        await helpPage.Locator("input.form-input[name='searchValue']").PressAsync("Enter");
+        // Click the submit button            
+        await helpPage.ClickAsync("#searchBtn");
+        await helpPage.WaitForSelectorAsync("#main", new PageWaitForSelectorOptions() { State = WaitForSelectorState.Attached });
+
+        // Wait for search results table to appear
+        var searchResultsTable = helpPage.Locator("#main");
+        await searchResultsTable.WaitForAsync(new LocatorWaitForOptions() { State = WaitForSelectorState.Attached });
+
+        // Locate the first row's Username (first <td> in <tr>)
+        var usernameLocator = helpPage.Locator("table[aria-label='Search result'] tbody tr td:first-child");
+
+        // Check if the first result is visible
+        if (await usernameLocator.CountAsync() > 0)
+        {
+            string username = await usernameLocator.InnerTextAsync();
+            var detailsLink = helpPage.GetByRole(AriaRole.Link, new PageGetByRoleOptions() { Name = "Details" });
+
+            await detailsLink.ClickAsync();
+
+            if (await helpPage.Locator("div#details label.form-label:text-is('Private MitID') + p").InnerTextAsync() == "Yes" && !string.IsNullOrWhiteSpace(await helpPage.Locator("div#details label.form-label:text-is('Cpr-number') + p").InnerTextAsync()))
+            {
+                // Extract the Username text from the first row
+
+                await helpPage.CloseAsync();
+                return username;
+
+            }
+
+            if (attempt < maxRetries)
+            {
+                Console.WriteLine($"Retrying... ({attempt}/{maxRetries})");
+
+                // Call the same method with the original parameters, but increment the attempt count
+                return await GetRandomTestMitIDFromTestPersonBuilder(cpr, attempt, maxRetries);
+            }
+            else
+            {
+                Console.WriteLine("Max retries reached. Returning error message.");
+                return "Error: Unable to fetch MitID after multiple attempts.";
+            }
+        }
+
+        // Wait for "No identities found" message (if no search results exist)
+        var noIdentitiesLocator = helpPage.Locator("p:has-text('No identities found')");
+        await noIdentitiesLocator.WaitForAsync(new LocatorWaitForOptions() { State = WaitForSelectorState.Attached });
+
+        // No search results → Create a new identity
+        await helpPage.GotoAsync("https://mitidsimulator.test-devtest4-nemlog-in.dk/Home/Create");
+        await helpPage.GetByRole(AriaRole.Button, new PageGetByRoleOptions() { Name = "Autofill" }).ClickAsync();
+        await helpPage.Locator("#cpr").FillAsync(cpr);
 
         await helpPage.WaitForFunctionAsync($"!!document.querySelector('#cpr') && document.querySelector('#cpr').value.trim().length > 0");
 

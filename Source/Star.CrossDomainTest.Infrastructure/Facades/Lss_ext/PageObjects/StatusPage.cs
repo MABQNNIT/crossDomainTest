@@ -17,18 +17,54 @@ public class StatusPage : LssPageObjectBase<StatusPage>
         _cancelEnrollmentLink = Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Afmeld", Exact = true });
     }
 
-    public async Task<CancelEnrollmentPage> GoToCancelEnrollment()
+    public async Task CleanupExistingEnrollments()
     {
-        await _cancelEnrollmentLink.ClickAsync();
-        return new CancelEnrollmentPage(Arguments);
-    }
-    public async Task<bool> VerifyEnrollmentStatus()
-    {
-        // Navigate back to status page
+        // Navigate to status page first
         await Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Status" }).ClickAsync();
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
 
-        // Find and expand the Tilmeldinger accordion if needed
+        // Expand Tilmeldinger accordion
+        await ExpandTilmeldingerAccordion();
+
+        // Get today's date for filtering recent enrollments
+        string todayDate = DateTime.Now.ToString("dd-MM-yyyy");
+        string yesterdayDate = DateTime.Now.AddDays(-1).ToString("dd-MM-yyyy");
+
+        // Find active enrollments (those without end dates from recent days)
+        var activeEnrollmentRows = Arguments.Page.Locator("tr.bold")
+            .Filter(new()
+            {
+                HasTextRegex = new Regex($"({todayDate}|{yesterdayDate})")
+            })
+            .Filter(new() { HasText = "Dagpengemodtager" });
+
+        var rowCount = await activeEnrollmentRows.CountAsync();
+
+        for (int i = 0; i < rowCount; i++)
+        {
+            var row = activeEnrollmentRows.Nth(i);
+            var endDateCell = row.Locator("td").Nth(5); // Slutdato column
+            var endDateText = await endDateCell.InnerTextAsync();
+
+            // If end date is empty, this enrollment is active - cancel it
+            if (string.IsNullOrWhiteSpace(endDateText.Trim()))
+            {
+                // Navigate to cancel enrollment
+                var cancelPage = await GoToCancelEnrollment();
+                await cancelPage.CancelEnrollment(1); // 1 = "I arbejde"
+
+                // Return to status page for next iteration
+                await Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Status" }).ClickAsync();
+                await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+                await ExpandTilmeldingerAccordion();
+
+                break; // Process one at a time to avoid stale element issues
+            }
+        }
+    }
+
+    private async Task ExpandTilmeldingerAccordion()
+    {
         var accordionContainer = Arguments.Page.Locator(".simpleAccordionContainer")
             .Filter(new() { HasTextRegex = new Regex("^Tilmeldinger$") });
 
@@ -39,25 +75,58 @@ public class StatusPage : LssPageObjectBase<StatusPage>
             {
                 var accordionHeader = accordionContainer.Locator(".simpleAccordionHeader");
                 await accordionHeader.ClickAsync();
-                await Arguments.Page.WaitForTimeoutAsync(30000);
+
+                // Wait for the AJAX content to load
+                await Arguments.Page.WaitForSelectorAsync(".listView tbody tr", new()
+                {
+                    Timeout = 45000 // Safe for deployment
+                });
+
+                // Wait for network to be idle (AJAX requests complete)
+                await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
+                {
+                    Timeout = 30000 // Safe for deployment
+                });
+
+                // Give it a moment for all content to render
+                await Arguments.Page.WaitForTimeoutAsync(5000); // Increased for deployment safety
             }
         }
+    }
+
+    public async Task<CancelEnrollmentPage> GoToCancelEnrollment()
+    {
+        await _cancelEnrollmentLink.ClickAsync();
+        return new CancelEnrollmentPage(Arguments);
+    }
+
+    public async Task<bool> VerifyEnrollmentStatus()
+    {
+        // Navigate back to status page
+        await Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Status" }).ClickAsync();
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
+        {
+            Timeout = 30000 // Safe for deployment
+        });
+
+        // Expand accordion
+        await ExpandTilmeldingerAccordion();
 
         // Get today's date in the format used in the table (dd-MM-yyyy)
         string todayDate = DateTime.Now.ToString("dd-MM-yyyy");
 
-        // Look for our new enrollment: today's date + Dagpengemodtager + empty end date
-        var activeEnrollmentRow = Arguments.Page.Locator("tr.bold")
+        // Use specific selector to find recent enrollments
+        var recentEnrollmentRows = Arguments.Page.Locator("tr.bold")
             .Filter(new() { HasText = todayDate })
             .Filter(new() { HasText = "Dagpengemodtager" });
 
-        var rowCount = await activeEnrollmentRow.CountAsync();
+        var rowCount = await recentEnrollmentRows.CountAsync();
         if (rowCount == 0) return false;
 
         // Check if any matching row has an empty end date (active enrollment)
         for (int i = 0; i < rowCount; i++)
         {
-            var row = activeEnrollmentRow.Nth(i);
+            var row = recentEnrollmentRows.Nth(i);
             var endDateCell = row.Locator("td").Nth(5); // Slutdato column
             var endDateText = await endDateCell.InnerTextAsync();
 

@@ -18,6 +18,7 @@ public class LssTest : TestBase
     /// TEK-4323
     /// </summary>
     /// <returns></returns>
+    /// 
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
@@ -37,37 +38,37 @@ public class LssTest : TestBase
             // Step 2: Search for person using CPR (uses the configured test CPR)
             StatusPage statusPage = await frontPage.LookupPerson("1311961884");
 
-            // Step 3: Navigate to enrollment page
+            // Step 3: CLEANUP - Ensure clean slate by canceling any existing enrollments
+            await statusPage.CleanupExistingEnrollments();
+
+            // Step 4: Navigate to enrollment page
             EnrollPage enrollPage = await statusPage.GoToEnroll();
 
-            // Step 4: Enroll citizen with specific settings
+            // Step 5: Enroll citizen with specific settings
             // 1 = Dagpengemodtager, 0 = Fuldt ledig
             statusPage = await enrollPage.EnrollWithUnemploymentDegree(
                 ClientCategoryTypeCodeList.Dagpengemodtager, // This maps to value 1 in the dropdown
                 0 // Fuldt ledig
             );
 
-            // Step 5: Verify citizen is enrolled
+            // Step 6: Verify citizen is enrolled
             bool isEnrolled = await statusPage.VerifyEnrollmentStatus();
             Assert.That(isEnrolled, Is.True, "Citizen should be enrolled");
 
-            //var result = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Enrollment.V1.GetEnrollments());
-            //result.ReturnValue.Enrollments.Last().ClientCategoryTypeId.Should().Be(VisiteringOgStatus.ClientApi.Shared.ClientCategoryTypeCodeList.Kontanthjaelpsmodtager);
-
-            // Step 6: Navigate to cancel enrollment page
+            // Step 7: Navigate to cancel enrollment page
             CancelEnrollmentPage cancelPage = await statusPage.GoToCancelEnrollment();
 
-            // Step 7: Cancel enrollment (1 = "I arbejde")
+            // Step 8: Cancel enrollment (1 = "I arbejde")
             statusPage = await cancelPage.CancelEnrollment(1);
 
-            // Step 8: Verify citizen is no longer enrolled
+            // Step 9: Verify citizen is no longer enrolled
             bool isStillEnrolled = await statusPage.VerifyEnrollmentStatus();
             Assert.That(isStillEnrolled, Is.False, "Citizen should not be enrolled after cancellation");
 
-            // Step 9: Navigate to CV page
+            // Step 10: Navigate to CV page
             CvPage cvPage = await statusPage.VisCv();
 
-            // Step 10: Verify CV is displayed without errors
+            // Step 11: Verify CV is displayed without errors
             bool cvExists = await cvPage.VerifyCvExists();
             Assert.That(cvExists, Is.True, "CV should be displayed without errors");
         }
@@ -95,7 +96,7 @@ public class LssTest : TestBase
             FrontPage frontPage = await context.GotoFrontPage();
 
             // Step 2: Navigate to Advanced Person Search
-            AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearch();
+            AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearchPage();
 
             // Step 3: Perform search by jobcenter
             SearchResultsPage resultsPage = await searchPage.SearchByJobcenter("København (10100)");

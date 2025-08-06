@@ -13,7 +13,7 @@ public class FindJobPage : JobnetPageObjectWithMenuBase<FindJobPage>
 
     public FindJobPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _searchfieldOccupationOrFirm = Arguments.Page.Locator("[data-testid='testId-AsyncAutocomplete'] input[role='combobox']");
+        _searchfieldOccupationOrFirm = Arguments.Page.GetByTestId("input-searchfield-stilling-eller-virksomhed").Locator("input");
         //_searchfieldCityOrArea = Arguments.Page.GetByTestId("input-searchfield-by-eller-omraade");
         _searchButton = Arguments.Page.GetByTestId("btn-searchbutton-findjob");
         _sortBy = Arguments.Page.GetByTestId("input-sorter-annoncevisning");

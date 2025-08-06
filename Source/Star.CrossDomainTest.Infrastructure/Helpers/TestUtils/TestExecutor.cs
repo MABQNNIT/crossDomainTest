@@ -14,6 +14,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext.Publisher;
+using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.JobnetClassic_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch_ext;
@@ -434,6 +435,19 @@ public class TestExecutor : IAsyncDisposable
     }
 
     /// <summary>
+    /// Gives access to JobAG for making UI tests in a strongly typed manner.
+    /// Requires that the JobAG web app is accessible from the environment.
+    /// </summary>
+    public async Task<JobAGTestContext> CreateJobAGContext()
+    {
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
+        IPage page = await browserContext.NewPageAsync();
+        string url = "jobag".GetExternalEnvironmentUrl();
+
+        return new JobAGTestContext(CreateArguments(page, url));
+    }
+
+    /// <summary>
     /// Gives access to VITAS for making UI tests in a strongly typed manner.
     /// Requires that the VITAS web app is accessible from the environment.
     /// </summary>
@@ -508,7 +522,7 @@ public class TestExecutor : IAsyncDisposable
     {
         IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true);
         IPage page = await browserContext.NewPageAsync();
-        return new JobnetTestContext(CreateArguments(page, "jobnetUi".GetExternalEnvironmentUrl()));
+        return new JobnetTestContext(CreateArguments(page, "jobnetMOD".GetExternalEnvironmentUrl()));
     }
 
     /// <summary>
@@ -592,28 +606,27 @@ public class TestExecutor : IAsyncDisposable
         };
         if (addSfUiCert)
         {
-            var lssCert = CrossDomainConfigurationExtensions.GetStarUiCertificate("lss");
-            var amPortalCert = CrossDomainConfigurationExtensions.GetStarUiCertificate("amportal");
-            var taxonomyAdminCert = CrossDomainConfigurationExtensions.GetStarUiCertificate("taxonomyAdminUi");
-
-            // Add certificate for certificatelogint12.starcloud.dk using the same cert as taxonomyAdminUi
-            var certLoginCert = new ClientCertificate
+            var origins = new[]
             {
-                PfxPath = taxonomyAdminCert.PfxPath,
-                Passphrase = taxonomyAdminCert.Passphrase,
-                Origin = "https://certificatelogint12.starcloud.dk"
+                "lss",
+                "amportal",
+                "taxonomyAdminUi",
+                "starLoginCertificateOidc",
+                "starloginUi"
             };
-
-            contextOptions.ClientCertificates = new[]
-            {
-                lssCert,
-                amPortalCert,
-                taxonomyAdminCert,
-                certLoginCert
-            };
+            contextOptions.ClientCertificates = origins.Select(CrossDomainConfigurationExtensions.GetStarUiCertificate).ToArray();
         }
         _context ??= await _browser.NewContextAsync(contextOptions);
-        _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(180).TotalMilliseconds);
+        _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(120).TotalMilliseconds);
+        _context.RequestFailed += (_, request) =>
+        {
+            Console.Error.WriteLine($"❌ Request failed: {request.Url} - {request.Failure}");
+        };
+        _context.Request += (_, req) =>
+        {
+            var uri = new Uri(req.Url);
+            Console.Out.WriteLine($"➡️ Request to origin: {uri.Scheme}://{uri.Host}:{uri.Port}");
+        };
         return _context;
     }
 

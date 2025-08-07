@@ -76,6 +76,8 @@ public class TestExecutor : IAsyncDisposable
     private IBrowserContext? _context;
     public const bool ShowRunningBrowser = false;
 
+    private const int DEFAULT_UI_TIMEOUT_SECONDS = 120;
+
     /// <summary>
     /// Clients should use TestExecutor.Create(...) to create a new instance of TestExecutor.
     /// </summary>
@@ -478,7 +480,8 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public async Task<LssTestContext> CreateLssContext()
     {
-        var browserContext = await GetBrowserContext(addSfUiCert: true);
+        // Use 10 minute timeout for LSS due to slow deployment environments
+        var browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 600);
         var page = await browserContext.NewPageAsync();
 
         return new LssTestContext(CreateArguments(page, "lss".GetExternalEnvironmentUrl()));
@@ -508,12 +511,12 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public async Task<JobnetClassicTestContext> CreateJobnetClassicContext()
     {
-        var browserContext = await GetBrowserContext(addSfUiCert: false);
+        // Use 10 minute timeout for JobnetClassic due to slow deployment environments
+        var browserContext = await GetBrowserContext(addSfUiCert: false, timeoutSeconds: 600);
         var page = await browserContext.NewPageAsync();
 
         return new JobnetClassicTestContext(CreateArguments(page, "jobnetClassic".GetExternalEnvironmentUrl()));
     }
-
     /// <summary>
     /// Gives access to Jobnet for making UI tests in a strongly typed manner.
     /// Requires that the Jobnet web app is added to the environment.
@@ -585,7 +588,7 @@ public class TestExecutor : IAsyncDisposable
     /// <summary>
     /// If you need to support more that the chromium browser, then you need to extend this method
     /// </summary>
-    private async Task<IBrowserContext> GetBrowserContext(bool addSfUiCert)
+    private async Task<IBrowserContext> GetBrowserContext(bool addSfUiCert, int timeoutSeconds = DEFAULT_UI_TIMEOUT_SECONDS)
     {
         //consider to handle more browser types: _playwright.Chromium (IBrowserType)
         TestContext testContext = TestContext.CurrentContext;
@@ -617,7 +620,7 @@ public class TestExecutor : IAsyncDisposable
             contextOptions.ClientCertificates = origins.Select(CrossDomainConfigurationExtensions.GetStarUiCertificate).ToArray();
         }
         _context ??= await _browser.NewContextAsync(contextOptions);
-        _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(120).TotalMilliseconds);
+        _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(timeoutSeconds).TotalMilliseconds);
         _context.RequestFailed += (_, request) =>
         {
             Console.Error.WriteLine($"❌ Request failed: {request.Url} - {request.Failure}");

@@ -103,7 +103,11 @@ public class FrontPage : JobnetClassicPageObjectBase<FrontPage>
         return Execute(async arguments =>
         {
             await _usernamePasswordLoginLink.ClickAsync();
-            await Task.Delay(5000);
+
+            // Wait for navigation to complete and page to be ready
+            // Extended timeout for slow deployment environments
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new PageWaitForLoadStateOptions { Timeout = 60000 });
+
             return new LoginPage(arguments);
         });
     }

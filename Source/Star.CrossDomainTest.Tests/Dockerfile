@@ -35,5 +35,3 @@ WORKDIR /app
 # Star.CrossDomainTest.Tests.EksterneData.EventPublishing.PublishBorgerstamdataOpdateretEvent_WithAddressChange_ExpectAdressUpdatedAtPersonsCV
 # Star.CrossDomainTest.Tests.EksterneData.EventPublishing.PublishingEventForAddressUpdatedTest.PublishBorgerstamdataOpdateretEvent_WithAddressChange_ExpectAdressUpdatedAtPersonsCV
 # ENTRYPOINT ["dotnet", "test", "Star.CrossDomainTest.Tests.dll", "--logger", "trx;logfilename=testResults.trx", "--results-directory", "/app/test-results", "--filter", "Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus.VisiteringOgStatusSmokeTest.VisiteringOgStatusSimpleTest" ]
-
-FROM build as debugrelease

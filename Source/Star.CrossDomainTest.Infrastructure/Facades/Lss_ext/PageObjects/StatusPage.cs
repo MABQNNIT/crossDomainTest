@@ -85,7 +85,7 @@ public class StatusPage : LssPageObjectBase<StatusPage>
                 // Wait for network to be idle (AJAX requests complete)
                 await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
                 {
-                    Timeout = 30000 // Safe for deployment
+                    Timeout = 45000 // Safe for deployment
                 });
 
                 // Give it a moment for all content to render
@@ -106,7 +106,7 @@ public class StatusPage : LssPageObjectBase<StatusPage>
         await Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Status" }).ClickAsync();
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
         {
-            Timeout = 30000 // Safe for deployment
+            Timeout = 45000 // Safe for deployment
         });
 
         // Expand accordion

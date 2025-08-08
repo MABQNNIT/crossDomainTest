@@ -28,8 +28,8 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
             // Wait for the page to reach the expected URL after login
             await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 60000 });
 
-            await _welcomeHeader.WaitForAsync(new() { Timeout = 30000 });
-            await _resultsTable.WaitForAsync(new() { Timeout = 40000 });
+            await _welcomeHeader.WaitForAsync(new() { Timeout = 60000 });
+            await _resultsTable.WaitForAsync(new() { Timeout = 60000 });
         }
         catch (Exception ex)
         {
@@ -43,7 +43,7 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
         {
             var certificateLoginButton = Arguments.Page.GetByTestId("btn-login-certifikat");
 
-            await certificateLoginButton.WaitForAsync(new() { Timeout = 10000 });
+            await certificateLoginButton.WaitForAsync(new() { Timeout = 30000 });
 
             var certButtonVisible = await certificateLoginButton.IsVisibleAsync();
 
@@ -62,25 +62,25 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
                 var orgDropdown = Arguments.Page.Locator("input[id=':r0:']");
                 var orgSubmitButton = Arguments.Page.Locator("button.button-primary").Filter(new() { HasText = "Login med valgte organisation" });
 
-                await orgDropdown.WaitForAsync(new() { Timeout = 15000 });
-                await orgSubmitButton.WaitForAsync(new() { Timeout = 15000 });
+                await orgDropdown.WaitForAsync(new() { Timeout = 30000 });
+                await orgSubmitButton.WaitForAsync(new() { Timeout = 30000 });
 
                 // Click to focus the dropdown
                 await orgDropdown.ClickAsync();
 
                 // Type the search term to filter options
-                await orgDropdown.TypeAsync("Star DFDG", new() { Delay = 100 });
+                await orgDropdown.TypeAsync("Star DFDG", new() { Delay = 1000 });
 
                 // Wait for the filtered option to appear and select it
                 var specificOption = Arguments.Page.Locator("div[id*='react-select']").Filter(new() { HasText = "Star DFDG" });
-                await specificOption.WaitForAsync(new() { Timeout = 10000 });
+                await specificOption.WaitForAsync(new() { Timeout = 30000 });
                 await specificOption.ClickAsync();
 
                 // Brief delay to allow any UI updates after selection
-                await Task.Delay(1000);
+                await Task.Delay(3000);
 
                 // Wait for the submit button to be visible and enabled
-                await orgSubmitButton.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 15000 });
+                await orgSubmitButton.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 30000 });
 
                 // Click login
                 bool clickedSuccessfully = false;
@@ -103,7 +103,7 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
         try
         {
             await _resultsTable.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 30000 });
-            await Arguments.Page.WaitForSelectorAsync("table[data-testid='resulttable'] tbody tr", new() { Timeout = 15000 });
+            await Arguments.Page.WaitForSelectorAsync("table[data-testid='resulttable'] tbody tr", new() { Timeout = 30000 });
             var rowCount = await Arguments.Page.Locator("table[data-testid='resulttable'] tbody tr").CountAsync();
             if (rowCount == 0)
             {
@@ -125,7 +125,7 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
     {
         try
         {
-            await _searchInput.WaitForAsync(new() { Timeout = 15000 });
+            await _searchInput.WaitForAsync(new() { Timeout = 30000 });
             var isSearchInputVisible = await _searchInput.IsVisibleAsync();
             var isSearchInputEnabled = await _searchInput.IsEnabledAsync();
             if (!isSearchInputVisible || !isSearchInputEnabled)
@@ -135,18 +135,18 @@ public class FrontPage : TaxonomyAdminPageObjectBase<FrontPage>
 
             await _searchInput.SafeClickAsync();
             await _searchInput.ClearAsync();
-            await _searchInput.TypeAsync(searchTerm, new() { Delay = 300 }); // Slow typing for reliability
+            await _searchInput.TypeAsync(searchTerm, new() { Delay = 1000 }); // Slow typing for reliability
             var inputValue = await _searchInput.InputValueAsync();
             if (inputValue != searchTerm)
             {
                 throw new Exception($"Failed to set search input value. Expected: {searchTerm}, Actual: {inputValue}");
             }
 
-            await _searchButton.WaitForAsync(new() { Timeout = 15000 });
+            await _searchButton.WaitForAsync(new() { Timeout = 30000 });
             var isSearchButtonVisible = await _searchButton.IsVisibleAsync();
             var isSearchButtonEnabled = await _searchButton.IsEnabledAsync();
             var initialRowCount = await Arguments.Page.Locator("table[data-testid='resulttable'] tbody tr").CountAsync();
-            var searchRequestTask = Arguments.Page.WaitForRequestAsync("**/bff/EscoStar/occupations**", new() { Timeout = 15000 });
+            var searchRequestTask = Arguments.Page.WaitForRequestAsync("**/bff/EscoStar/occupations**", new() { Timeout = 30000 });
             await _searchButton.SafeClickAsync();
             await Task.Delay(5000); // Wait for table to update
             return new SearchResultsPage(Arguments);

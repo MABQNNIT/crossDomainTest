@@ -84,8 +84,8 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         return Execute(async arguments =>
         {
             await _waitLoadstateLoaded;
-            await Arguments.Page.Locator("a[title='Jobnet forside']").ClickAsync();
-            await _waitLoadstateLoaded;
+            //await Arguments.Page.Locator("a[title='Jobnet forside']").ClickAsync();
+            //await _waitLoadstateLoaded;
             await _supportAndHelp.ClickAsync();            
             return new HjaelpOgSupportPage(Arguments);
         });

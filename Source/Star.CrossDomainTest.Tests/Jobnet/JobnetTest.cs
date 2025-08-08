@@ -192,8 +192,7 @@ public class JobnetTest : TestBase
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
-            FindJobPage findJobForside = await loginpage.LogInAs(TestUsers.Tore);
-            await findJobForside.AcceptCookies();
+            FindJobPage findJobForside = await loginpage.LogInAs(TestUsers.Tore);            
             await findJobForside.SoegningFindJob();
         }
     }
@@ -214,7 +213,7 @@ public class JobnetTest : TestBase
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind();
             await findJobUdenLogind.SoegningFindJobUdenLogInd();
-            //Thread.Sleep(3000);
+            
         }
     }
     /*
@@ -473,7 +472,7 @@ public class JobnetTest : TestBase
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
             await loginPage.AcceptCookies();
-            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
+            //FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             HjaelpOgSupportPage hjaelpOgSupport = await loginPage.OpenHjaelpOgSupport();
             await hjaelpOgSupport.OpretSupportSagForBorger();
             
@@ -503,7 +502,7 @@ public class JobnetTest : TestBase
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
             await loginPage.AcceptCookies();
-            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
+            //FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             HjaelpOgSupportPage hjaelpOgSupport = await loginPage.OpenHjaelpOgSupport();
             await hjaelpOgSupport.OpretSupportSagForFirma();
             

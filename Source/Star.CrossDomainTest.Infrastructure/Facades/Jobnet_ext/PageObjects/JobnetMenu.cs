@@ -4,6 +4,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 public class JobnetMenu : JobnetPageObjectBase<JobnetMenu>
 {
     private readonly ILocator _yourJobnetTopmenu, _joblogTopmenu, _savedJobTopmenu, _findJobTopmenu, _logOutButton, _confirmLogout;
+
+    private readonly Task _waitForMenu;
     public JobnetMenu(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         //topmenu-punkter
@@ -16,6 +18,9 @@ public class JobnetMenu : JobnetPageObjectBase<JobnetMenu>
         //log ud
         _logOutButton = Arguments.Page.GetByTestId("btn-logud");
         _confirmLogout = Arguments.Page.GetByTestId("btn-bekraeft-logud");
+
+        // Wait for the menu to be ready
+        _waitForMenu = Arguments.Page.WaitForSelectorAsync("[data-testid='link-ditjobnet-topmenu']", new() { State = WaitForSelectorState.Visible });
     }
 
     public Task<LogIndsidePage> LogUd()
@@ -32,6 +37,7 @@ public class JobnetMenu : JobnetPageObjectBase<JobnetMenu>
     {
         return Execute(async arguments =>
         {
+            await _waitForMenu; // Ensure the menu is loaded before clicking
             await _yourJobnetTopmenu.ClickAsync();
             return new DitJobnetPage(Arguments);
         });
@@ -41,6 +47,7 @@ public class JobnetMenu : JobnetPageObjectBase<JobnetMenu>
     {
         return Execute(async arguments =>
         {
+            await _waitForMenu; // Ensure the menu is loaded before clicking
             await _joblogTopmenu.ClickAsync();
             return new JoblogPage(Arguments);
         });
@@ -50,6 +57,7 @@ public class JobnetMenu : JobnetPageObjectBase<JobnetMenu>
     {
         return Execute(async arguments =>
         {
+            await _waitForMenu; // Ensure the menu is loaded before clicking
             await _savedJobTopmenu.ClickAsync();
             return new GemteJobsPage(Arguments);
         });
@@ -59,6 +67,7 @@ public class JobnetMenu : JobnetPageObjectBase<JobnetMenu>
     {
         return Execute(async arguments =>
         {
+            await _waitForMenu; // Ensure the menu is loaded before clicking
             await _findJobTopmenu.ClickAsync();
             return new DitJobnetPage(Arguments);
         });

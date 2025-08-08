@@ -8,6 +8,11 @@ public class MyPage : JobnetClassicPageObjectBase<MyPage>
     private readonly ILocator _closePopupButton;
     private readonly ILocator _plansAndSchedulesLink;
 
+    // Extended timeouts for slow deployment environments
+    private const int POPUP_TIMEOUT_MS = 20000; // 20 seconds for popup
+    private const int NAVIGATION_TIMEOUT_MS = 60000; // 60 seconds for navigation
+    private const int ELEMENT_TIMEOUT_MS = 30000; // 30 seconds for element visibility
+
     public MyPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         _logoutLink = Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Log ud" });
@@ -17,7 +22,11 @@ public class MyPage : JobnetClassicPageObjectBase<MyPage>
 
     public async Task<MyPage> NavigateToMyPage()
     {
-        await Arguments.Page.GotoAsync($"{Arguments.BaseUri}CV/Citizen/MyPage");
+        await Arguments.Page.GotoAsync($"{Arguments.BaseUri}CV/Citizen/MyPage", new PageGotoOptions
+        {
+            WaitUntil = WaitUntilState.NetworkIdle,
+            Timeout = NAVIGATION_TIMEOUT_MS
+        });
 
         // Wait for popup to appear if it does, and handle it
         try
@@ -25,7 +34,7 @@ public class MyPage : JobnetClassicPageObjectBase<MyPage>
             await _closePopupButton.WaitForAsync(new LocatorWaitForOptions
             {
                 State = WaitForSelectorState.Visible,
-                Timeout = 20000
+                Timeout = POPUP_TIMEOUT_MS
             });
 
             // Locate and check the "Vis ikke igen" checkbox
@@ -37,11 +46,32 @@ public class MyPage : JobnetClassicPageObjectBase<MyPage>
 
             // Click the close button
             await _closePopupButton.ClickAsync();
+
+            // Wait for the popup to disappear
+            await _closePopupButton.WaitForAsync(new LocatorWaitForOptions
+            {
+                State = WaitForSelectorState.Hidden,
+                Timeout = 15000
+            });
+        }
+        catch (TimeoutException)
+        {
+            // Popup didn't appear within timeout, continue normally
+            await Console.Out.WriteLineAsync("No popup appeared on MyPage, continuing...");
         }
         catch (Exception ex)
         {
-            throw;
+            // Log the error and throw with more context
+            await Console.Out.WriteLineAsync($"Error handling popup on MyPage: {ex.Message}");
+            throw new Exception($"Failed to handle popup on MyPage: {ex.Message}", ex);
         }
+
+        // Wait for the page to be fully ready by checking for logout link
+        await _logoutLink.WaitForAsync(new LocatorWaitForOptions
+        {
+            State = WaitForSelectorState.Visible,
+            Timeout = ELEMENT_TIMEOUT_MS
+        });
 
         return this;
     }
@@ -50,16 +80,44 @@ public class MyPage : JobnetClassicPageObjectBase<MyPage>
     {
         return Execute(async arguments =>
         {
+            // Wait for the link to be visible and clickable
+            await _plansAndSchedulesLink.WaitForAsync(new LocatorWaitForOptions
+            {
+                State = WaitForSelectorState.Visible,
+                Timeout = ELEMENT_TIMEOUT_MS
+            });
+
+            // Use SafeClickAsync which likely has its own wait logic
             await _plansAndSchedulesLink.SafeClickAsync();
-            await Task.Delay(200);
+
+            // Wait for navigation to complete
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new PageWaitForLoadStateOptions
+            {
+                Timeout = NAVIGATION_TIMEOUT_MS
+            });
+
             return new PlansAndSchedulesPage(arguments);
         });
     }
 
     public async Task<bool> IsLoggedIn()
     {
-        await Task.Delay(1000);
-        return await _logoutLink.IsVisibleAsync();
+        try
+        {
+            // Wait for the logout link to be either visible or hidden
+            await _logoutLink.WaitForAsync(new LocatorWaitForOptions
+            {
+                State = WaitForSelectorState.Attached,
+                Timeout = 15000
+            });
+
+            return await _logoutLink.IsVisibleAsync();
+        }
+        catch (TimeoutException)
+        {
+            // Element not found within timeout
+            return false;
+        }
     }
 
     public async Task Logout()
@@ -67,6 +125,12 @@ public class MyPage : JobnetClassicPageObjectBase<MyPage>
         if (await IsLoggedIn())
         {
             await _logoutLink.ClickAsync();
+
+            // Wait for logout to complete (page navigation)
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new PageWaitForLoadStateOptions
+            {
+                Timeout = NAVIGATION_TIMEOUT_MS
+            });
         }
     }
 }

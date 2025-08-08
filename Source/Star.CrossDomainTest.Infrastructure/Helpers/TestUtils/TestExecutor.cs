@@ -496,7 +496,7 @@ public class TestExecutor : IAsyncDisposable
     public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext()
     {
         // Use the same certificate setup as LSS (addSfUiCert: true)
-        var browserContext = await GetBrowserContext(addSfUiCert: true);
+        var browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 600);
         var page = await browserContext.NewPageAsync();
 
         // URL will be determined by the Network configuration, similar to LSS

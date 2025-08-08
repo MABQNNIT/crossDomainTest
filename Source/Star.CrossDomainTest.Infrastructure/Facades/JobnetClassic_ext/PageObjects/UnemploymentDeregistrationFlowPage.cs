@@ -9,6 +9,11 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
     private readonly ILocator _dateInput;
     private readonly ILocator _todayDatePicker;
 
+    // Extended timeouts for slow deployment environments
+    private const int ELEMENT_TIMEOUT_MS = 30000; // 30 seconds for element visibility
+    private const int NAVIGATION_TIMEOUT_MS = 60000; // 60 seconds for navigation
+    private const int SHORT_TIMEOUT_MS = 5000; // 5 seconds for quick checks
+
     public UnemploymentDeregistrationFlowPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         _deregisterButton = Arguments.Page.Locator("#btnSubmit"); // "Afmeld mig" button
@@ -19,16 +24,32 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
 
     public async Task<UnemploymentDeregistrationFlowPage> SelectDeregistrationReasonAndDate(string reason = "job")
     {
+        // Wait for the radio button to be visible and ready
+        await _foundJobRadio.WaitForAsync(new LocatorWaitForOptions
+        {
+            State = WaitForSelectorState.Visible,
+            Timeout = ELEMENT_TIMEOUT_MS
+        });
+
         // Ensure the radio button is selected (might already be selected from NavigateToDeregistration)
         if (!await _foundJobRadio.IsCheckedAsync())
         {
             await _foundJobRadio.ClickAsync();
+
+            // Wait for any dynamic content triggered by radio button selection
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
         }
 
         // Set today's date
         await SetTodaysDate();
 
-        await Task.Delay(1000);
+        // Wait for the form to process the date input
+        // Date pickers often trigger validation or other JavaScript
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new PageWaitForLoadStateOptions
+        {
+            Timeout = SHORT_TIMEOUT_MS
+        });
+
         return this;
     }
 
@@ -36,21 +57,54 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
     {
         try
         {
-            // First try clicking today in the date picker (most reliable)
+            // Wait for date input to be visible and ready
+            await _dateInput.WaitForAsync(new LocatorWaitForOptions
+            {
+                State = WaitForSelectorState.Visible,
+                Timeout = ELEMENT_TIMEOUT_MS
+            });
+
+            // Click the date input to open the date picker
+            await _dateInput.ClickAsync();
+
+            // Wait for the date picker to appear
+            await _todayDatePicker.WaitForAsync(new LocatorWaitForOptions
+            {
+                State = WaitForSelectorState.Visible,
+                Timeout = SHORT_TIMEOUT_MS
+            });
+
+            // Click today's date in the picker
             await _todayDatePicker.ClickAsync();
+
+            // Wait for the date picker to close
+            await _todayDatePicker.WaitForAsync(new LocatorWaitForOptions
+            {
+                State = WaitForSelectorState.Hidden,
+                Timeout = SHORT_TIMEOUT_MS
+            });
         }
-        catch (Exception)
+        catch (TimeoutException)
         {
             // Fallback: try filling the input field directly
             try
             {
+                await Console.Out.WriteLineAsync("Date picker not available, filling date directly");
+
                 string todayDate = DateTime.Today.ToString("dd-MM-yyyy");
+                await _dateInput.ClearAsync();
                 await _dateInput.FillAsync(todayDate);
                 await _dateInput.PressAsync("Tab");
+
+                // Wait for validation to complete
+                await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new PageWaitForLoadStateOptions
+                {
+                    Timeout = SHORT_TIMEOUT_MS
+                });
             }
             catch (Exception ex)
             {
-                throw; // Re-throw since date is required
+                throw new Exception($"Failed to set date: {ex.Message}", ex);
             }
         }
     }
@@ -59,13 +113,49 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
     {
         return Execute(async arguments =>
         {
-            // Wait for any validation to complete
-            await Task.Delay(500);
+            // Wait for the deregister button to be visible and enabled
+            await _deregisterButton.WaitForAsync(new LocatorWaitForOptions
+            {
+                State = WaitForSelectorState.Visible,
+                Timeout = ELEMENT_TIMEOUT_MS
+            });
 
-            // Ensure button is enabled before clicking
+            // Wait for button to be enabled (not disabled)
+            // Some forms disable the submit button until validation passes
+            await Arguments.Page.WaitForFunctionAsync(
+                @"() => {
+                    const button = document.querySelector('#btnSubmit');
+                    return button && !button.disabled;
+                }",
+                null,
+                new PageWaitForFunctionOptions { Timeout = ELEMENT_TIMEOUT_MS }
+            );
+
+            // Use SafeClickAsync which likely has additional wait logic
             await _deregisterButton.SafeClickAsync();
 
-            await Task.Delay(3000);
+            // Wait for navigation to complete after submission
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new PageWaitForLoadStateOptions
+            {
+                Timeout = NAVIGATION_TIMEOUT_MS
+            });
+
+            // Optionally wait for a specific element on the receipt page
+            try
+            {
+                // Wait for success message or similar element that indicates receipt page loaded
+                await Arguments.Page.GetByText("afmeldt", new() { Exact = false })
+                    .WaitForAsync(new LocatorWaitForOptions
+                    {
+                        State = WaitForSelectorState.Visible,
+                        Timeout = ELEMENT_TIMEOUT_MS
+                    });
+            }
+            catch (TimeoutException)
+            {
+                await Console.Out.WriteLineAsync("Receipt page loaded but success message not immediately visible");
+            }
+
             return new UnemploymentDeregistrationReceiptPage(arguments);
         });
     }

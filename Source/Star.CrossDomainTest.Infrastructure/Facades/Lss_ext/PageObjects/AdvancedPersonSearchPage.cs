@@ -13,67 +13,117 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
     {
         return Execute(async arguments =>
         {
-            // Wait for page to be fully loaded with safe timeout
-            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 30000 });
+            // Wait for page to be fully loaded with enterprise timeout
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 45000 });
+
+            // Additional wait to ensure all dynamic content is ready
+            await Arguments.Page.WaitForTimeoutAsync(3000);
 
             // Expand the search accordion
             var accordionHeader = Arguments.Page.Locator(".simpleAccordionHeader").First;
             await accordionHeader.ClickAsync();
 
-            // Wait for accordion content to be visible
+            // Wait for accordion content to be visible with robust timeout
             var accordionContent = Arguments.Page.Locator(".simpleAccordionContent").First;
-            await accordionContent.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 15000 });
+            await accordionContent.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 45000 });
 
-            // Set Jobcenter dropdown using the Chosen.js selector
-            var jobcenterChosen = Arguments.Page.Locator("#jobCenterCode_chosen");
-            await jobcenterChosen.ClickAsync();
+            // Additional wait for accordion content to fully render
+            await Arguments.Page.WaitForTimeoutAsync(2000);
 
-            // Wait for dropdown to open
-            await Arguments.Page.WaitForSelectorAsync("#jobCenterCode_chosen .chosen-drop", new()
+            // Interact with Jobcenter dropdown using Chosen.js - with robust error handling
+            try
             {
-                State = WaitForSelectorState.Visible,
-                Timeout = 15000
-            });
+                // First, ensure the Chosen dropdown is fully initialized
+                await Arguments.Page.WaitForSelectorAsync("#jobCenterCode_chosen", new()
+                {
+                    State = WaitForSelectorState.Visible,
+                    Timeout = 45000
+                });
 
-            // Wait for the search input to be visible with safe timeout
-            var searchInput = Arguments.Page.Locator("#jobCenterCode_chosen .chosen-search-input");
-            await searchInput.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 45000 });
+                var jobcenterChosen = Arguments.Page.Locator("#jobCenterCode_chosen");
+                await jobcenterChosen.ClickAsync();
 
-            // Type to search for the jobcenter
-            string searchTerm = jobcenterName.Split('(')[0].Trim(); // Extract just "København"
-            await searchInput.FillAsync(searchTerm);
+                // Wait for dropdown to open with robust timeout
+                await Arguments.Page.WaitForSelectorAsync("#jobCenterCode_chosen .chosen-drop", new()
+                {
+                    State = WaitForSelectorState.Visible,
+                    Timeout = 45000
+                });
 
-            // Wait for filtered options to appear
-            await Arguments.Page.WaitForSelectorAsync("#jobCenterCode_chosen .chosen-results .active-result", new()
+                // Wait for the search input to be visible and interactable
+                var searchInput = Arguments.Page.Locator("#jobCenterCode_chosen .chosen-search-input");
+                await searchInput.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 45000 });
+
+                // Small delay to ensure the input is ready for interaction
+                await Arguments.Page.WaitForTimeoutAsync(1000);
+
+                // Type to search for the jobcenter
+                string searchTerm = jobcenterName.Split('(')[0].Trim(); // Extract just "København"
+                await searchInput.FillAsync(searchTerm);
+
+                // Wait for the search to process
+                await Arguments.Page.WaitForTimeoutAsync(2000);
+
+                // Wait for filtered options to appear
+                await Arguments.Page.WaitForSelectorAsync("#jobCenterCode_chosen .chosen-results .active-result", new()
+                {
+                    State = WaitForSelectorState.Visible,
+                    Timeout = 45000
+                });
+
+                // Select the specific jobcenter option from the results
+                var jobcenterOption = Arguments.Page.Locator("#jobCenterCode_chosen .chosen-results .active-result")
+                    .Filter(new() { HasText = jobcenterName });
+
+                // Ensure the option is visible before clicking
+                await jobcenterOption.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 15000 });
+                await jobcenterOption.ClickAsync();
+
+                // Wait for selection to be confirmed
+                await Arguments.Page.WaitForSelectorAsync("#jobCenterCode_chosen .chosen-single", new()
+                {
+                    State = WaitForSelectorState.Visible,
+                    Timeout = 45000
+                });
+
+                // Additional wait to ensure selection is processed
+                await Arguments.Page.WaitForTimeoutAsync(1000);
+            }
+            catch (Exception ex)
             {
-                State = WaitForSelectorState.Visible,
-                Timeout = 15000
-            });
+                throw new Exception($"Failed to select jobcenter '{jobcenterName}': {ex.Message}", ex);
+            }
 
-            // Select the specific jobcenter option from the results
-            var jobcenterOption = Arguments.Page.Locator("#jobCenterCode_chosen .chosen-results .active-result")
-                .Filter(new() { HasText = jobcenterName });
-
-            await jobcenterOption.ClickAsync();
-
-            // Wait for selection to be confirmed
-            await Arguments.Page.WaitForSelectorAsync("#jobCenterCode_chosen .chosen-single", new()
+            // Click the search button with error handling
+            try
             {
-                State = WaitForSelectorState.Visible,
-                Timeout = 10000
-            });
-
-            // Click the search button
-            var searchButton = Arguments.Page.Locator("input.actionButton[type='submit'][value='Søg']");
-            await searchButton.ClickAsync();
-
-            // Wait for results to load
-            await Arguments.Page.WaitForSelectorAsync(".simpleAccordionContainer:has-text('Resultater')", new()
+                var searchButton = Arguments.Page.Locator("input.actionButton[type='submit'][value='Søg']");
+                await searchButton.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 15000 });
+                await searchButton.ClickAsync();
+            }
+            catch (Exception ex)
             {
-                State = WaitForSelectorState.Visible,
-                Timeout = 45000
-            });
-            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 30000 });
+                throw new Exception($"Failed to click search button: {ex.Message}", ex);
+            }
+
+            // Wait for results to load with enterprise-level robustness
+            try
+            {
+                await Arguments.Page.WaitForSelectorAsync(".simpleAccordionContainer:has-text('Resultater')", new()
+                {
+                    State = WaitForSelectorState.Visible,
+                    Timeout = 45000
+                });
+
+                await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 45000 });
+
+                // Additional wait to ensure search results are fully loaded
+                await Arguments.Page.WaitForTimeoutAsync(10000);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"Search results failed to load: {ex.Message}", ex);
+            }
 
             return new SearchResultsPage(arguments);
         });

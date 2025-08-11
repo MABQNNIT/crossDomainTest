@@ -481,7 +481,7 @@ public class TestExecutor : IAsyncDisposable
     public async Task<LssTestContext> CreateLssContext()
     {
         // Use 10 minute timeout for LSS due to slow deployment environments
-        var browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 600);
+        var browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 480);
         var page = await browserContext.NewPageAsync();
 
         return new LssTestContext(CreateArguments(page, "lss".GetExternalEnvironmentUrl()));
@@ -496,7 +496,7 @@ public class TestExecutor : IAsyncDisposable
     public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext()
     {
         // Use the same certificate setup as LSS (addSfUiCert: true)
-        var browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 600);
+        var browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 180);
         var page = await browserContext.NewPageAsync();
 
         // URL will be determined by the Network configuration, similar to LSS
@@ -512,7 +512,7 @@ public class TestExecutor : IAsyncDisposable
     public async Task<JobnetClassicTestContext> CreateJobnetClassicContext()
     {
         // Use 10 minute timeout for JobnetClassic due to slow deployment environments
-        var browserContext = await GetBrowserContext(addSfUiCert: false, timeoutSeconds: 600);
+        var browserContext = await GetBrowserContext(addSfUiCert: false, timeoutSeconds: 360);
         var page = await browserContext.NewPageAsync();
 
         return new JobnetClassicTestContext(CreateArguments(page, "jobnetClassic".GetExternalEnvironmentUrl()));
@@ -599,7 +599,7 @@ public class TestExecutor : IAsyncDisposable
         _playwright ??= await Playwright.CreateAsync();
         _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()
         {
-            Headless = !ShowRunningBrowser
+            Headless = false //!ShowRunningBrowser
         });
         var contextOptions = new BrowserNewContextOptions()
         {

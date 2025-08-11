@@ -27,10 +27,23 @@ public class EnrollPage : LssPageObjectBase<EnrollPage>
     {
         return Execute(async arguments =>
         {
+            // Fill out the enrollment form
             await arguments.Page.GetById("clientCategoryChoice").SelectOptionAsync(new SelectOptionValue { Value = ((int)clientCategory).ToString() });
             await arguments.Page.GetById("unemploymentStatusChoice").SelectOptionAsync(new SelectOptionValue { Value = unemploymentDegree.ToString() });
             await arguments.Page.GetById("enrollmentDate").FillAsync(DateTime.Today.ToString("dd-MM-yyyy"));
+
+            // Submit the enrollment
             await arguments.Page.GetByRole(AriaRole.Button, new() { Name = "OK" }).ClickAsync();
+
+            // Wait for the enrollment to process and navigate back to status page
+            await arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
+            {
+                Timeout = 45000 // Safe for deployment
+            });
+
+            // This addresses the race condition where UI updates before backend processing finishes
+            await arguments.Page.WaitForTimeoutAsync(3000);
+
             return new StatusPage(arguments);
         });
     }

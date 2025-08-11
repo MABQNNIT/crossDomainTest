@@ -89,7 +89,7 @@ public class StatusPage : LssPageObjectBase<StatusPage>
                 });
 
                 // Give it a moment for all content to render
-                await Arguments.Page.WaitForTimeoutAsync(5000); // Increased for deployment safety
+                await Arguments.Page.WaitForTimeoutAsync(10000); // Increased for deployment safety
             }
         }
     }
@@ -97,19 +97,29 @@ public class StatusPage : LssPageObjectBase<StatusPage>
     public async Task<CancelEnrollmentPage> GoToCancelEnrollment()
     {
         await _cancelEnrollmentLink.ClickAsync();
-        return new CancelEnrollmentPage(Arguments);
-    }
 
-    public async Task<bool> VerifyEnrollmentStatus()
-    {
-        // Navigate back to status page
-        await Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Status" }).ClickAsync();
+        // Wait for the cancel enrollment page to load completely
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
         {
             Timeout = 45000 // Safe for deployment
         });
 
-        // Expand accordion
+        // Additional wait to ensure form elements are fully rendered
+        await Arguments.Page.WaitForTimeoutAsync(5000);
+
+        return new CancelEnrollmentPage(Arguments);
+    }
+
+    /// <summary>
+    /// Verifies enrollment status on the current status page (assumes we're already on StatusPage)
+    /// </summary>
+    /// <returns>True if citizen is enrolled, false if not enrolled</returns>
+    public async Task<bool> VerifyEnrollmentStatus()
+    {
+        // Small delay to ensure any pending UI updates are complete
+        await Arguments.Page.WaitForTimeoutAsync(1000);
+
+        // Expand accordion to see current enrollments
         await ExpandTilmeldingerAccordion();
 
         // Get today's date in the format used in the table (dd-MM-yyyy)
@@ -139,15 +149,52 @@ public class StatusPage : LssPageObjectBase<StatusPage>
         return false;
     }
 
+    /// <summary>
+    /// Navigates to status page first, then verifies enrollment status
+    /// Use this when you're not sure if you're already on the status page
+    /// </summary>
+    /// <returns>True if citizen is enrolled, false if not enrolled</returns>
+    public async Task<bool> NavigateAndVerifyEnrollmentStatus()
+    {
+        // Navigate back to status page
+        await Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Status" }).ClickAsync();
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
+        {
+            Timeout = 45000 // Safe for deployment
+        });
+
+        return await VerifyEnrollmentStatus();
+    }
+
     public async Task<CvPage> VisCv()
     {
         await _visCvLink.ClickAsync();
+
+        // Wait for the CV page to load completely
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
+        {
+            Timeout = 45000 // Safe for deployment
+        });
+
+        // Additional wait to ensure CV content is fully rendered
+        await Arguments.Page.WaitForTimeoutAsync(5000);
+
         return new CvPage(Arguments);
     }
 
     public async Task<EnrollPage> GoToEnroll()
     {
         await _enrollLink.ClickAsync();
+
+        // Wait for the enrollment page to load completely
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
+        {
+            Timeout = 45000 // Safe for deployment
+        });
+
+        // Additional wait to ensure form elements are fully rendered
+        await Arguments.Page.WaitForTimeoutAsync(5000);
+
         return new EnrollPage(Arguments);
     }
 

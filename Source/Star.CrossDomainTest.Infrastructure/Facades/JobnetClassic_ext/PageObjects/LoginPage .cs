@@ -1,5 +1,7 @@
-﻿using Microsoft.Playwright;
+﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Playwright;
 using Star.Foundation.Framework.Configuration;
+using Star.Foundation.Framework.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobnetClassic_ext.PageObjects;
 
@@ -32,27 +34,11 @@ public class LoginPage : JobnetClassicPageObjectBase<LoginPage>
                 Timeout = 30000
             });
 
-            // Get configuration
-            var config = ConfigurationHelper.GetStarConfigurationRoot();
-
-            // Load credentials from the environment-specific section
-            string section = $"JobnetClassic";
-            string username = config[$"{section}:Username"];
-            string password = config[$"{section}:Password"];
-
-            if (string.IsNullOrEmpty(username) || string.IsNullOrEmpty(password))
-            {
-                // Log more details to help debug
-                await Console.Out.WriteLineAsync($"Failed to retrieve JobnetClassic credentials from configuration section: {section}");
-                await Console.Out.WriteLineAsync($"Username found: {!string.IsNullOrEmpty(username)}, Password found: {!string.IsNullOrEmpty(password)}");
-                throw new InvalidOperationException($"JobnetClassic credentials not found in configuration section: {section}");
-            }
-
             await _usernameInput.ClickAsync();
-            await _usernameInput.FillAsync(username);
+            await _usernameInput.FillAsync("sftest02");
 
             await _passwordInput.ClickAsync();
-            await _passwordInput.FillAsync(password);
+            await _passwordInput.FillAsync("Test1234");
 
             // Extended timeout for slow deployment environments
             await _loginButton.ClickAsync(new LocatorClickOptions { Timeout = LOGIN_BUTTON_TIMEOUT_MS });

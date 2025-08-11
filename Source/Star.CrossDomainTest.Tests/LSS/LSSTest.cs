@@ -61,15 +61,14 @@ public class LssTest : TestBase
             // Step 8: Cancel enrollment (1 = "I arbejde")
             statusPage = await cancelPage.CancelEnrollment(1);
 
-            // Step 9: Verify citizen is no longer enrolled
+            // Step 9: Verify citizen is no longer enrolled (we're already on StatusPage)
             bool isStillEnrolled = await statusPage.VerifyEnrollmentStatus();
-            Assert.That(isStillEnrolled, Is.False, "Citizen should not be enrolled after cancellation");
 
-            // Step 10: Navigate to CV page
+            // Step 10: Navigate to CV page and verify it exists
             CvPage cvPage = await statusPage.VisCv();
-
-            // Step 11: Verify CV is displayed without errors
             bool cvExists = await cvPage.VerifyCvExists();
+
+            Assert.That(isStillEnrolled, Is.False, "Citizen should not be enrolled after cancellation");
             Assert.That(cvExists, Is.True, "CV should be displayed without errors");
         }
     }

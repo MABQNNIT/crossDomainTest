@@ -17,7 +17,6 @@ public class FrontPage : LssPageObjectBase<FrontPage>
     {
         // Navigate to the URL (from config)
         await Arguments.Page.GotoAsync(Arguments.BaseUri.ToString());
-
         // Wait for the main page to load
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 40000 });
     }
@@ -26,16 +25,42 @@ public class FrontPage : LssPageObjectBase<FrontPage>
     {
         await _searchCprInput.FillAsync(cpr ?? Arguments.TestExecutor.TestPerson.CivilRegistrationIdentifier);
         await _searchButton.ClickAsync();
+
+        // Wait for status page to load
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
+        {
+            Timeout = 45000
+        });
+
         return new StatusPage(Arguments);
     }
 
     public async Task<AdvancedPersonSearchPage> GotoAdvancedPersonSearchPage()
     {
+        // Click on "Søgning" cell link
         await Arguments.Page.GetByRole(AriaRole.Cell, new() { Name = "Søgning", Exact = true }).Locator("a").ClickAsync();
-        await Arguments.Page.WaitForLoadStateAsync(LoadState.Load);
 
-        await Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Personer (udvidet søgning)" }).ClickAsync();
-        await Arguments.Page.WaitForLoadStateAsync(LoadState.Load);
+        // Wait for intermediate page to load
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
+        {
+            Timeout = 45000
+        });
+
+        // Wait a moment for any dynamic content
+        await Arguments.Page.WaitForTimeoutAsync(2000);
+
+        // Click on "Personer (udvidet søgning)" link
+        await Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Personer (udvidet søgning)" }).ClickAsync();
+
+        // Wait for advanced search page to load completely
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
+        {
+            Timeout = 45000
+        });
+
+        // Additional wait for form elements to be ready
+        await Arguments.Page.WaitForTimeoutAsync(3000);
+
         return new AdvancedPersonSearchPage(Arguments);
     }
 }

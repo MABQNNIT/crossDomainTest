@@ -599,7 +599,7 @@ public class TestExecutor : IAsyncDisposable
         _playwright ??= await Playwright.CreateAsync();
         _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()
         {
-            Headless = false //!ShowRunningBrowser
+            Headless = !ShowRunningBrowser
         });
         var contextOptions = new BrowserNewContextOptions()
         {

@@ -12,25 +12,78 @@ public class CancelEnrollmentPage : LssPageObjectBase<CancelEnrollmentPage>
     {
         return Execute(async arguments =>
         {
-            // Set removal date to today
-            await arguments.Page.GetById("removalDate").FillAsync(DateTime.Today.ToString("dd-MM-yyyy"));
-
-            // Set removal reason
-            await arguments.Page.GetById("removalCause").SelectOptionAsync(new SelectOptionValue { Value = removalReason.ToString() });
-
-            // Submit the cancellation
-            await arguments.Page.GetByRole(AriaRole.Button, new() { Name = "OK" }).ClickAsync();
-
-            // Wait for the cancellation to process and navigate back to status page
-            await arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
+            try
             {
-                Timeout = 45000 // Safe for deployment
-            });
+                var removalDateField = arguments.Page.Locator("#removalDate");
+                await removalDateField.WaitForAsync(new LocatorWaitForOptions
+                {
+                    State = WaitForSelectorState.Visible,
+                    Timeout = 60000 // Extended timeout for slow pipeline environments
+                });
 
-            // This addresses the race condition where UI updates before backend processing finishes
-            await arguments.Page.WaitForTimeoutAsync(3000);
+                // Additional wait to ensure field is interactable
+                await arguments.Page.WaitForTimeoutAsync(2000);
 
-            return new StatusPage(arguments);
+                // Set removal date to today with retry logic
+                var dateString = DateTime.Today.ToString("dd-MM-yyyy");
+                await removalDateField.FillAsync(dateString);
+
+                // Verify the date was actually set
+                var fieldValue = await removalDateField.InputValueAsync();
+                if (fieldValue != dateString)
+                {
+                    // Retry once if the value wasn't set properly
+                    await arguments.Page.WaitForTimeoutAsync(1000);
+                    await removalDateField.ClearAsync();
+                    await removalDateField.FillAsync(dateString);
+                }
+
+                var removalCauseField = arguments.Page.Locator("#removalCause");
+                await removalCauseField.WaitForAsync(new LocatorWaitForOptions
+                {
+                    State = WaitForSelectorState.Visible,
+                    Timeout = 30000
+                });
+
+                // Set removal reason with error handling
+                await removalCauseField.SelectOptionAsync(new SelectOptionValue { Value = removalReason.ToString() });
+
+                // Wait for form to be ready for submission
+                await arguments.Page.WaitForTimeoutAsync(1000);
+
+                // Wait for OK button
+                var okButton = arguments.Page.GetByRole(AriaRole.Button, new() { Name = "OK" });
+                await okButton.WaitForAsync(new LocatorWaitForOptions
+                {
+                    State = WaitForSelectorState.Visible,
+                    Timeout = 30000
+                });
+
+                // Submit the cancellation
+                await okButton.ClickAsync();
+
+                // Wait for the cancellation to process with extended timeout for pipeline environments
+                await arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
+                {
+                    Timeout = 90000 // Extended timeout for slow pipeline environments
+                });
+
+                // Additional wait to ensure backend processing is complete
+                // This addresses the race condition where UI updates before backend processing finishes
+                await arguments.Page.WaitForTimeoutAsync(5000);
+
+                return new StatusPage(arguments);
+            }
+            catch (TimeoutException ex)
+            {
+                throw new Exception($"CancelEnrollment failed due to timeout. This often indicates slow deployment environment. " +
+                    $"Error details: {ex.Message}. " +
+                    $"Current URL: {arguments.Page.Url}", ex);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception($"CancelEnrollment failed: {ex.Message}. Current URL: {arguments.Page.Url}", ex);
+            }
         });
     }
 }

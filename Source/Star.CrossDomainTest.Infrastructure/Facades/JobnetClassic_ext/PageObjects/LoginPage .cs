@@ -46,7 +46,38 @@ public class LoginPage : JobnetClassicPageObjectBase<LoginPage>
             // Extended timeout for page load after login
             await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new PageWaitForLoadStateOptions { Timeout = PAGE_LOAD_TIMEOUT_MS });
 
-            return new MyPage(arguments);
+            // Verify login was successful by checking for logout link or login error
+            var myPage = new MyPage(arguments);
+            var logoutLink = Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Log ud" });
+            var loginError = Arguments.Page.Locator(".error, .alert-danger, [class*='error'], [class*='invalid']");
+            
+            try
+            {
+                // Wait for either logout link (success) or error message (failure)
+                await Task.WhenAny(
+                    logoutLink.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 10000 }),
+                    loginError.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 10000 })
+                );
+                
+                // Check if login error is present
+                if (await loginError.IsVisibleAsync())
+                {
+                    var errorText = await loginError.TextContentAsync() ?? "Unknown login error";
+                    throw new Exception($"Login failed: {errorText}");
+                }
+                
+                // Check if logout link is present (indicates successful login)
+                if (!await logoutLink.IsVisibleAsync())
+                {
+                    throw new Exception("Login failed: No logout link found after login attempt. Check credentials or page structure.");
+                }
+            }
+            catch (TimeoutException)
+            {
+                throw new Exception("Login failed: Neither logout link nor error message appeared within timeout. Login may have failed or page structure changed.");
+            }
+
+            return myPage;
         });
     }
 }

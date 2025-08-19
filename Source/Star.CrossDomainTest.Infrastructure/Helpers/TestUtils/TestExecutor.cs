@@ -442,7 +442,7 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public async Task<JobAGTestContext> CreateJobAGContext()
     {
-        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true);
         IPage page = await browserContext.NewPageAsync();
         string url = "jobagUi".GetExternalEnvironmentUrl();
 

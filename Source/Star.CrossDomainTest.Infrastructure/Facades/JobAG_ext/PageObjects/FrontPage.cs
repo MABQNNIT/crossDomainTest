@@ -1,4 +1,5 @@
-﻿using Microsoft.Playwright;
+﻿using Elasticsearch.Net.Specification.WatcherApi;
+using Microsoft.Playwright;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 using Star.VirksomhedsIndsats.Events.Jobannonce.Model;
 
@@ -176,19 +177,19 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
 
     public async Task<bool> CreateJobAdByForm()
     {
-        Task<bool> isCreated = Task.FromResult(false);
+        Task<bool> formResult = Task.FromResult(false);
 
         await Execute(async args =>
         {
-            // Step 1
+            // Form - Step 1
             await args.Page.GetByText("Statslig administrativ enhed").ClickAsync();
             await args.Page.WaitForTimeoutAsync(3000);
             await NavigateToNextStep(args);
 
-            // Step 2
+            // Form - Step 2
             await NavigateToNextStep(args);
 
-            // Step 3
+            // Form - Step 3
             await args.Page.Locator(".css-u9a68f").ClickAsync();
             await args.Page.GetByRole(AriaRole.Option, new() { Name = "Administrationschef", Exact = true }).ClickAsync();
 
@@ -198,18 +199,18 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
 
             var jobBodyInputText = args.Page.Locator("div.tiptap.ProseMirror.form-input._editor_1sukb_1");
             await jobBodyInputText.ClickAsync();
-            await InputText(jobBodyInputText, "Test");
+            await InputText(jobBodyInputText, "Vi søger en administrationschef med masser af kompetencer");
             await NavigateToNextStep(args);
 
-            // Step 4
+            // Form - Step 4
             await args.Page.Locator("label").Filter(new() { HasText = "Dagarbejde" }).ClickAsync();
             await NavigateToNextStep(args);
 
-            // Step 5
+            // Form - Step 5
             await args.Page.GetByRole(AriaRole.Button, new() { Name = "Tilføj kontaktperson" }).ClickAsync();
             await NavigateToNextStep(args);
 
-            // Step 6
+            // Form - Step 6
             var emailField = args.Page.Locator("input[name='application.emailAddress']");
             var webPageField = args.Page.Locator("input[name='application.url']");
             var phoneField = args.Page.Locator("input[name='application.phoneNumber']");
@@ -225,15 +226,15 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
             await InputText(phoneField, "12345678");
             await NavigateToNextStep(args);
 
-            // Step 7
+            // Form - Step 7
             await args.Page.Locator("button.button-primary[type='submit']").ClickAsync();
             await args.Page.WaitForTimeoutAsync(5000);
 
             // Confirm Job Ad is created 
-            isCreated = args.Page.Locator("div.alert.alert-success").IsVisibleAsync();
+            formResult = GetResult(args);
         });
 
-        return await isCreated;
+        return await formResult;
     }
 
     public async Task NavigateToJobOrder()
@@ -251,11 +252,10 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
 
         await Execute(async args =>
         {
-            // Step 1
             await args.Page.Locator(".css-u9a68f").ClickAsync();
             await args.Page.GetByRole(AriaRole.Option, new() { Name = "Administrationschef", Exact = true }).ClickAsync();
 
-            await args.Page.Locator("div").Filter(new() { HasTextRegex = new Regex("^Jobcenter$") }).GetByLabel("Ansvarlig").CheckAsync();
+            await args.Page.Locator("input[name='organisationType'][value='8']").ClickAsync();
 
             await args.Page.WaitForTimeoutAsync(1500);
 
@@ -267,7 +267,7 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
 
             var jobDescription = args.Page.GetByTestId("testId-TextArea");
             await jobDescription.ClickAsync();
-            await InputText(jobDescription, "Test");
+            await InputText(jobDescription, "Vi søger en administrationschef med masser af kompetencer");
 
             await args.Page.GetByLabel("Arbejdstid", new() { Exact = true }).SelectOptionAsync(new[] { "Fuldtid" });
 
@@ -276,14 +276,18 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
             await args.Page.GetByRole(AriaRole.Button, new() { Name = "Send jobordre" }).Nth(1).ClickAsync();
 
             await args.Page.WaitForTimeoutAsync(1500);
-
-            // Confirm Job Ad is created 
-            isCreated = args.Page.Locator("div.alert.alert-success").IsVisibleAsync();
+            isCreated = GetResult(args);
         });
 
         return await isCreated;
     }
 
+    private async static Task<bool> GetResult(UiTestArguments args)
+    {
+
+        // Confirm Job Ad is created 
+        return await args.Page.Locator("div.alert.alert-success").IsVisibleAsync();
+    }
 
     public async Task<bool> IsLoggedIn()
     {

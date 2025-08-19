@@ -444,7 +444,7 @@ public class TestExecutor : IAsyncDisposable
     {
         IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
         IPage page = await browserContext.NewPageAsync();
-        string url = "jobag".GetExternalEnvironmentUrl();
+        string url = "jobag-ui".GetExternalEnvironmentUrl();
 
         return new JobAGTestContext(CreateArguments(page, url));
     }
@@ -457,7 +457,7 @@ public class TestExecutor : IAsyncDisposable
     {
         IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
         IPage page = await browserContext.NewPageAsync();
-        string url = "vitas".GetExternalEnvironmentUrl();
+        string url = "vitas-web".GetExternalEnvironmentUrl();
 
         return new VitasTestContext(CreateArguments(page, url));
     }
@@ -599,7 +599,7 @@ public class TestExecutor : IAsyncDisposable
         _playwright ??= await Playwright.CreateAsync();
         _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()
         {
-            Headless = false //!ShowRunningBrowser
+            Headless = !ShowRunningBrowser
         });
         var contextOptions = new BrowserNewContextOptions()
         {

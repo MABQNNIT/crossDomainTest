@@ -34,7 +34,7 @@ public class JobAGTest : TestBase
 
                 // Step 3: Click "Log ind" to go to login, select nemlogin if present
                 var (valgAfLogIndPage, nemLogIndPage) = await frontPage.ClickLogInd();
-                
+
                 // TODO : Different flows for different t-environments has to be fixed. For T12 there is an additional step in the login process.
                 //await valgAfLogIndPage.LogIndMedNemLogin();
 
@@ -95,6 +95,7 @@ public class JobAGTest : TestBase
     }
 
     [Test, Owner(Team.Virksomhed)]
+    [Category("Miljoesikring")]
     public async Task CreateJobAd()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
@@ -102,25 +103,20 @@ public class JobAGTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobAGTestContext context = await executor.CreateJobAGContext();
-            try
-            {
-                // Step 1: Navigate to organisation page as company.
-                FrontPage frontPage = await NavigateToOrganisationPage(context, JobAgUser.Company);
 
-                // Step 2: Navigate to Create Job Ad
-                await frontPage.NavigateToCreateJobAd();
+            // Step 1: Navigate to organisation page as company.
+            FrontPage frontPage = await NavigateToOrganisationPage(context, JobAgUser.Company);
 
-                // Step 3: Validate Search Results
-                bool createJobAd = await frontPage.CreateJobAdByForm();
-                Assert.That(createJobAd, Is.True, "Reciept from created job ad should have been recieved");
+            // Step 2: Navigate to Create Job Ad
+            await frontPage.NavigateToCreateJobAd();
 
-                // Step 4: Logout
-                await frontPage.LogOut();
-            }
-            catch (Exception ex)
-            {
-                throw;
-            }
+            // Step 3: Validate Search Results
+            bool createJobAd = await frontPage.CreateJobAdByForm();
+            Assert.That(createJobAd, Is.True, "Reciept from created job ad should have been recieved");
+
+            // Step 4: Logout
+            await frontPage.LogOut();
+
         }
     }
 

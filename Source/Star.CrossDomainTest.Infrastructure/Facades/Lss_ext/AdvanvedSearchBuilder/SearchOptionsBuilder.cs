@@ -114,9 +114,9 @@ public class SearchOptionsBuilder : IContactGroupSelector
         return this;
     }
 
-    public SearchOptionsBuilder WithRows(string rows)
+    public SearchOptionsBuilder WithRows(int rows)
     {
-        _options = _options with { Rows = rows };
+        _options = _options with { Rows = rows.ToString() };
         return this;
     }
 

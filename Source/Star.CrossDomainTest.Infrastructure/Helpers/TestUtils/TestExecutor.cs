@@ -525,7 +525,7 @@ public class TestExecutor : IAsyncDisposable
     {
         IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true);
         IPage page = await browserContext.NewPageAsync();
-        return new JobnetTestContext(CreateArguments(page, "jobnetMOD".GetExternalEnvironmentUrl()));
+        return new JobnetTestContext(CreateArguments(page, "jobnetUi".GetExternalEnvironmentUrl()));
     }
 
     /// <summary>
@@ -623,12 +623,12 @@ public class TestExecutor : IAsyncDisposable
         _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(timeoutSeconds).TotalMilliseconds);
         _context.RequestFailed += (_, request) =>
         {
-            Console.Error.WriteLine($"❌ Request failed: {request.Url} - {request.Failure}");
+            //Console.Error.WriteLine($"❌ Request failed: {request.Url} - {request.Failure}");
         };
         _context.Request += (_, req) =>
         {
-            var uri = new Uri(req.Url);
-            Console.Out.WriteLine($"➡️ Request to origin: {uri.Scheme}://{uri.Host}:{uri.Port}");
+            //var uri = new Uri(req.Url);
+            //Console.Out.WriteLine($"➡️ Request to origin: {uri.Scheme}://{uri.Host}:{uri.Port}");
         };
         return _context;
     }

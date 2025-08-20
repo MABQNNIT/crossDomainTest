@@ -1,4 +1,5 @@
-﻿using Microsoft.VisualStudio.TestPlatform.ObjectModel;
+﻿using Microsoft.Playwright;
+using Microsoft.VisualStudio.TestPlatform.ObjectModel;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
@@ -540,6 +541,46 @@ public class JobnetTest : TestBase
             DineOpgaverPage dineOpgaver = await ditJobnetPage.OpenDineOpgaver();
             await dineOpgaver.FindOpgaver();
             
+        }
+    }
+
+    [Test, Owner(Team.Kontaktforloeb)]
+    [JiraIssue("KON-8637")]
+    [Category("Miljoesikring")]
+    public async Task TestRaskmelding()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
+        {
+            LssTestContext lssContext = await executor.CreateLssContext();
+            FrontPage frontPage = await lssContext.GotoFrontPage();
+
+            //  Find person, der er Dagpengemodtager og sygemeldt (har fravaer 11)
+            //  Af hensyn til time-out, henter vi kun eet soegeresultat
+
+            AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearchPage();
+            SearchOptions options = SearchOptionsBuilder.Create().AsDagpengeModtager().WithAbsence("11").WithRows(1).Build();
+            var testMitIDUsername = await searchPage.GetRandomTestMitID(options);
+
+            TestUser testUser = new TestUser(testMitIDUsername, "Test1234");
+
+            JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
+            LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(testUser);
+            DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
+            MeldDigSygRaskPage meldDigSygRaskPage = await ditJobnetPage.OpenMeldDigSygRask();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+            meldDigSygRaskPage = await meldDigSygRaskPage.ClickMeldDigRaskButton();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+            meldDigSygRaskPage = await meldDigSygRaskPage.ClickGemOgFortsaetButton();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+            meldDigSygRaskPage = await meldDigSygRaskPage.ClickBekraeftRaskmeldingButton();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+            meldDigSygRaskPage = await meldDigSygRaskPage.ClickFortsaetButton();
+            await Task.Delay(TimeSpan.FromSeconds(5));
         }
     }
 

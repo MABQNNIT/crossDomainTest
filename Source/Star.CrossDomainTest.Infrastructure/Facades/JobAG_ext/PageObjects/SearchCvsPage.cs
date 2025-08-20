@@ -1,9 +1,19 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
+﻿using Microsoft.Playwright;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
 public class SearchCvsPage : JobAGPageObjectBase<SearchCvsPage>
 {
+    private readonly string Path = "/cv/cv-soegning";
+
     public SearchCvsPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
 
+    }
+
+    public override async Task Goto()
+    {
+        await Arguments.Page.GotoAsync($"{Arguments.BaseUri.ToString()}{Path}");
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
     }
 
     public async Task<bool> CanSearchCvs()

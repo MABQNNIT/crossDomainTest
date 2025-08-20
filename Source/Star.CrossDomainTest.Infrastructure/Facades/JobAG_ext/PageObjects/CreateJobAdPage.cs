@@ -3,10 +3,18 @@
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
 public class CreateJobAdPage : JobAGPageObjectBase<CreateJobAdPage>
 {
+    private readonly string Path = "/jobannoncer/opret/arbejdsstedet";
+
     private readonly ILocator _nextButton;
     public CreateJobAdPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         _nextButton = uiTestArguments.Page.Locator("a.button.button-primary[href]");
+    }
+
+    public override async Task Goto()
+    {
+        await Arguments.Page.GotoAsync($"{Arguments.BaseUri.ToString()}{Path}");
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
     }
 
     public async Task<bool> CreateJobAdByForm()
@@ -15,55 +23,56 @@ public class CreateJobAdPage : JobAGPageObjectBase<CreateJobAdPage>
 
         await Execute(async args =>
         {
-            // Form - Step 1
+            // Form - Step 1 - Arbejdsstedet
             await args.Page.GetByText("Statslig administrativ enhed").ClickAsync();
-            await args.Page.WaitForTimeoutAsync(3000);
+            await Task.Delay(2500);
             await NavigateToNextStep(args);
 
-            // Form - Step 2
+            // Form - Step 2 - International rekruttering
             await NavigateToNextStep(args);
 
-            // Form - Step 3
+            // Form - Step 3 - Beskrivelse af stillingen
             await args.Page.Locator(".css-u9a68f").ClickAsync();
 
-            await args.Page.GetByRole(AriaRole.Option).Nth(1).ClickAsync();
+            var jobRole = args.Page.GetByRole(AriaRole.Option).Nth(1);
+            await ClickAndWait(() => jobRole.ClickAsync(), 1);
 
-            var jobHeaderInputText = args.Page.Locator("input.form-input.OccupationDescription_fullWidthFormInput__o0WG1");
-            await jobHeaderInputText.ClickAsync();
-            await InputText(jobHeaderInputText, "Administrationschef søges til afdeling");
+            var jobTitle = args.Page.Locator("input.form-input.OccupationDescription_fullWidthFormInput__o0WG1"); // Add Job Header
+            await ClickAndWait(() => jobTitle.ClickAsync(), 1);
+            await InputTextAndWait(jobTitle, "Administrationschef søges til afdeling");
 
-            var jobBodyInputText = args.Page.Locator("div.tiptap.ProseMirror.form-input._editor_1sukb_1");
-            await jobBodyInputText.ClickAsync();
-            await InputText(jobBodyInputText, "Vi søger en medarbejder med masser af kompetencer");
+            var jobDescription = args.Page.Locator("div.tiptap.ProseMirror.form-input._editor_1sukb_1"); // Add Job Description
+            await ClickAndWait(() => jobDescription.ClickAsync(), 1);
+            await InputTextAndWait(jobDescription, "Vi søger en medarbejder med masser af kompetencer");
             await NavigateToNextStep(args);
 
-            // Form - Step 4
-            await args.Page.Locator("label").Filter(new() { HasText = "Dagarbejde" }).ClickAsync();
+            // Form - Step 4 - Krav, vilkaar mv
             await NavigateToNextStep(args);
 
-            // Form - Step 5
-            await args.Page.GetByRole(AriaRole.Button, new() { Name = "Tilføj kontaktperson" }).ClickAsync();
+            // Form - Step 5 - Kontaktpersoner
+            var contactPerson = args.Page.Locator("form .button.button-secondary[type=button]:not(._stack_1y5va_1 button)"); // Add contact person
+            await ClickAndWait(() => contactPerson.ClickAsync(), 1);
             await NavigateToNextStep(args);
 
-            // Form - Step 6
+            // Form - Step 6 - Annoncering
             var emailField = args.Page.Locator("input[name='application.emailAddress']");
             var webPageField = args.Page.Locator("input[name='application.url']");
             var phoneField = args.Page.Locator("input[name='application.phoneNumber']");
 
-            await emailField.ClickAsync();
-            await InputText(emailField, "test@star.dk");
+            await ClickAndWait(() => emailField.ClickAsync(), 1);
+            await InputTextAndWait(emailField, "test@star.dk");
 
-            await webPageField.ClickAsync();
-            await InputText(webPageField, "https://star.dk");
+            await ClickAndWait(() => webPageField.ClickAsync(), 1);
+            await InputTextAndWait(webPageField, "https://star.dk");
 
-
-            await phoneField.ClickAsync();
-            await InputText(phoneField, "12345678");
+            await ClickAndWait(() => phoneField.ClickAsync(), 1);
+            await InputTextAndWait(phoneField, "12345678");
             await NavigateToNextStep(args);
 
-            // Form - Step 7
-            await args.Page.Locator("button.button-primary[type='submit']").ClickAsync();
-            await args.Page.WaitForTimeoutAsync(5000);
+            // Form - Step 7 - Send til godkendelse
+            var submitButton = args.Page.Locator("button.button-primary[type='submit']");
+            await ClickAndWait(() => submitButton.ClickAsync(), 1);
+            await Task.Delay(5000);
 
             // Confirm Job Ad is created 
             formResult = GetFormResult(args);
@@ -75,9 +84,7 @@ public class CreateJobAdPage : JobAGPageObjectBase<CreateJobAdPage>
     private async Task NavigateToNextStep(UiTestArguments args)
     {
         await _nextButton.WaitForAsync(new() { Timeout = 10000 });
-        await _nextButton.ClickAsync();
-
-        await args.Page.WaitForTimeoutAsync(2500);
-        await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 60000 });
+        await ClickAndWait(() =>  _nextButton.ClickAsync(), 1, 2500);
+        await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
     }
 }

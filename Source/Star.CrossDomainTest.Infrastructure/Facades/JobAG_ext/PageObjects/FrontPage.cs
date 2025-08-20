@@ -5,23 +5,16 @@ using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
 public class FrontPage : JobAGPageObjectBase<FrontPage>
 {
-    private readonly ILocator _logUdButton;
-    private readonly UrlMapper _urlMapper;
 
     public FrontPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _logUdButton = uiTestArguments.Page.Locator("section a.nav-link[href]");
-        _urlMapper = new UrlMapper(uiTestArguments);
+
     }
 
-    public static async Task<FrontPage> NavigateTo(UiTestArguments arguments)
+    public override async Task Goto()
     {
-        return await ExecuteStatic(arguments, async args =>
-        {
-            await args.Page.GotoAsync(args.BaseUri.ToString());
-            await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 60000 });
-            return new FrontPage(args);
-        });
+        await Arguments.Page.GotoAsync(Arguments.BaseUri.ToString());
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
     }
 
     public async Task AcceptCookies()
@@ -42,17 +35,16 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
         });
     }
 
-    public async Task<(ValgAfLogIndPage, NemLogIndPage)> ClickLogInd()
+    public async Task<NemLogIndPage> ClickLogInd()
     {
         return await Execute(async args =>
         {
-            var logIndLink = args.Page.GetByRole(AriaRole.Link, new() { Name = "Log ind", Exact = true });
+            var logIndLink = args.Page.GetByRole(AriaRole.Link, new() { Name = "Log ind", Exact = true }); // Add better exact
             await logIndLink.ClickAsync();
-            await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 60000 });
-            var valgAfLogIndPage = new ValgAfLogIndPage(args);
+            await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
             var nemLogIndPage = new NemLogIndPage(args);
 
-            return (valgAfLogIndPage, nemLogIndPage);
+            return nemLogIndPage;
         });
     }
 
@@ -127,35 +119,35 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
     {
         await Execute(async args =>
         {
-            await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 60000 });
-            await _logUdButton.WaitForAsync(new() { Timeout = 10000 });
+            await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
+            await _logOutButton.WaitForAsync(new() { Timeout = 10000 });
         });
     }
 
     public async Task<bool> IsLoggedIn()
     {
-        return await _logUdButton.IsVisibleAsync();
+        return await _logOutButton.IsVisibleAsync();
     }
 
     public async Task<SearchCvsPage> NavigateToCvSearch()
     {
-        await Arguments.Page.GotoAsync(_urlMapper.CvSearchPage);
-        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 60000 });
-        return new SearchCvsPage(Arguments);
+        var searchCvsPage = new SearchCvsPage(Arguments);
+        await searchCvsPage.Goto();
+        return searchCvsPage;
     }
 
     public async Task<CreateJobAdPage> NavigateToCreateJobAd()
     {
-        await Arguments.Page.GotoAsync(_urlMapper.CreateJobAdPage);
-        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 60000 });
-        return new CreateJobAdPage(Arguments);
+        var createJobAdPage = new CreateJobAdPage(Arguments);
+        await createJobAdPage.Goto();
+        return createJobAdPage;
     }
 
     public async Task<CreateJobOrderPage> NavigateToJobOrder()
     {
-        await Arguments.Page.GotoAsync(_urlMapper.CreateJobOrderPage);
-        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 60000 });
-        return new CreateJobOrderPage(Arguments);
+        var createJobOrderPage = new CreateJobOrderPage(Arguments);
+        await createJobOrderPage.Goto();
+        return createJobOrderPage;
     }
 
 

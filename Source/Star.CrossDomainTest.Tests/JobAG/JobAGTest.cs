@@ -13,31 +13,8 @@ namespace Star.CrossDomainTest.Tests.JobAG;
 [Category("UiTest")]
 public class JobAGTest : TestBase
 {
-    [Test, Owner(Team.Plan)]
-    [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
-    [Ignore("Fungerar fint på t14 men ikke andre t-miljøer")]
-    public async Task VerifyJobAGLoppginWithNemLogIn()
-    {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
-        {
-            JobAGTestContext context = await executor.CreateJobAGContext();
-
-            // Step 1: Navigate to Organisation Page with user (Company or STAR Supporter)
-            FrontPage frontPage = await NavigateToOrganisationPage(context, JobAgUser.Company);
-
-            // Step 2: Assert
-            bool isLoggedIn = await frontPage.IsLoggedIn();
-            Assert.That(isLoggedIn, Is.True, "Should be logged in as 'Log ud' button is not present");
-
-            // Step 3: Log out
-            await frontPage.LogOut();
-        }
-    }
-
     [Test, Owner(Team.Virksomhed)]
+    [JiraIssue("VIRK-14559")]
     [Category("Miljoesikring")]
     public async Task SearchCVs()
     {
@@ -63,6 +40,7 @@ public class JobAGTest : TestBase
     }
 
     [Test, Owner(Team.Virksomhed)]
+    [JiraIssue("VIRK-14559")]
     [Category("Miljoesikring")]
     public async Task CreateJobAd()
     {
@@ -88,6 +66,7 @@ public class JobAGTest : TestBase
     }
 
     [Test, Owner(Team.Virksomhed)]
+    [JiraIssue("VIRK-14559")]
     [Category("Miljoesikring")]
     public async Task CreateJobOrder()
     {
@@ -96,25 +75,20 @@ public class JobAGTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobAGTestContext context = await executor.CreateJobAGContext();
-            try
-            {
-                // Step 1: Navigate to organisation page as company.
-                FrontPage frontPage = await NavigateToOrganisationPage(context, JobAgUser.Company);
 
-                // Step 2: Navigate to Create Job Ad
-                CreateJobOrderPage createJobOrderPage = await frontPage.NavigateToJobOrder();
+            // Step 1: Navigate to organisation page as company.
+            FrontPage frontPage = await NavigateToOrganisationPage(context, JobAgUser.Company);
 
-                // Step 3: Validate Search Results
-                bool createJobAd = await createJobOrderPage.CreateJobOrderByForm();
-                Assert.That(createJobAd, Is.True, "Reciept from created job order should have been recieved");
+            // Step 2: Navigate to Create Job Ad
+            CreateJobOrderPage createJobOrderPage = await frontPage.NavigateToJobOrder();
 
-                // Step 4: Logout
-                await createJobOrderPage.LogOut();
-            }
-            catch (Exception ex)
-            {
-                throw;
-            }
+            // Step 3: Validate Search Results
+            bool createJobAd = await createJobOrderPage.CreateJobOrderByForm();
+            Assert.That(createJobAd, Is.True, "Reciept from created job order should have been recieved");
+
+            // Step 4: Logout
+            await createJobOrderPage.LogOut();
+
         }
     }
 
@@ -127,7 +101,7 @@ public class JobAGTest : TestBase
         await frontPage.AcceptCookies();
 
         // Step 3: Click "Log ind" to go to login, select nemlogin if present
-        var (valgAfLogIndPage, nemLogIndPage) = await frontPage.ClickLogInd();
+        var nemLogIndPage = await frontPage.ClickLogInd();
 
         // Step 4: Proceed to NemLog-in (clicks NemID button, loads page with tabs)
         await nemLogIndPage.OpenTestLogin();
@@ -142,6 +116,10 @@ public class JobAGTest : TestBase
         // Step 6: Handle organization selection if present (after submit)
         await frontPage.HandleOrganizationSelectionIfPresent(asUser);
         await frontPage.WaitForLoggedInState();
+
+        // Step 7: Assert we are logged in
+        bool isLoggedIn = await frontPage.IsLoggedIn();
+        Assert.That(isLoggedIn, Is.True, "Should be logged in as 'Log ud' button is not present");
 
         return frontPage;
     }

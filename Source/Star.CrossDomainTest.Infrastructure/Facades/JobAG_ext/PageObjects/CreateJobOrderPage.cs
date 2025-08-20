@@ -3,8 +3,16 @@
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
 public class CreateJobOrderPage : JobAGPageObjectBase<CreateJobOrderPage>
 {
+    private readonly string Path = "/jobordrer/opret";
+
     public CreateJobOrderPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
+    }
+
+    public override async Task Goto()
+    {
+        await Arguments.Page.GotoAsync($"{Arguments.BaseUri.ToString()}{Path}");
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
     }
 
     public async Task<bool> CreateJobOrderByForm()
@@ -13,29 +21,35 @@ public class CreateJobOrderPage : JobAGPageObjectBase<CreateJobOrderPage>
 
         await Execute(async args =>
         {
-            await args.Page.Locator(".css-u9a68f").ClickAsync();
+            await args.Page.Locator(".css-u9a68f").ClickAsync(); // Input Job Role
 
-            await args.Page.GetByRole(AriaRole.Option).Nth(1).ClickAsync();
+            var jobRole = args.Page.GetByRole(AriaRole.Option).Nth(1);
 
-            await args.Page.Locator("input[name='organisationType'][value='8']").ClickAsync();
+            await ClickAndWait(() => jobRole.ClickAsync(), 1);
+
+            var organisationType = args.Page.Locator("input[name='organisationType'][value='8']");
+
+            await ClickAndWait(() => organisationType.ClickAsync(), 1); // Input Organisation Type
 
             await args.Page.WaitForTimeoutAsync(1500);
 
-            await args.Page.GetByLabel("Ansvarlig jobcenter").SelectOptionAsync(new[] { "15100" });
+            await args.Page.GetByLabel("Ansvarlig jobcenter").SelectOptionAsync(new[] { "15100" }); // Input Jobcenter
 
             var numOfPositions = args.Page.Locator("input[name='numberOfPositions']");
-            await numOfPositions.ClickAsync();
-            await InputText(numOfPositions, "3");
+            await ClickAndWait(() => numOfPositions.ClickAsync(), 1);
+            await InputTextAndWait(numOfPositions, "3"); // Input number of positions needed for the job
 
             var jobDescription = args.Page.GetByTestId("testId-TextArea");
-            await jobDescription.ClickAsync();
-            await InputText(jobDescription, "Vi søger en medarbejder med masser af kompetencer");
+            await ClickAndWait(() => jobDescription.ClickAsync(), 1);
+            await InputTextAndWait(jobDescription, "Vi søger en medarbejder med masser af kompetencer"); // Input Job Description
 
-            await args.Page.GetByLabel("Arbejdstid", new() { Exact = true }).SelectOptionAsync(new[] { "Fuldtid" });
+            await args.Page.GetByLabel("Arbejdstid", new() { Exact = true }).SelectOptionAsync(new[] { "Fuldtid" }); // Input Work Hours
 
             await args.Page.WaitForTimeoutAsync(1500);
 
-            await args.Page.GetByRole(AriaRole.Button, new() { Name = "Send jobordre" }).Nth(1).ClickAsync();
+            var submitButton = args.Page.Locator(".button.button-primary[type=submit]").Nth(0);
+
+            await ClickAndWait(() => submitButton.ClickAsync(), 1); // Submit Form
 
             await args.Page.WaitForTimeoutAsync(1500);
 

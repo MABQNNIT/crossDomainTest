@@ -94,7 +94,6 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
     {
         await _waitAcceptCookiesPopUp;
         await _acceptRequiredCookiesButton.ClickAsync();
-        await Task.CompletedTask;
     }
 }
 

@@ -33,7 +33,6 @@ public class MeldDigSygRaskPage : JobnetPageObjectWithMenuBase<MeldDigSygRaskPag
     {
         return Execute(async arguments =>
         {
-            //await _waitDOMContentLoaded; // Vent paa at GUI-elementet er synligt
             await _meldDigRaskButton.ClickAsync();
             return new MeldDigSygRaskPage(Arguments);
         });

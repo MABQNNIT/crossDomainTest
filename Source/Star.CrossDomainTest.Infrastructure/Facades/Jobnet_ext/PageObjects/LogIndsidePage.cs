@@ -6,13 +6,13 @@ public record TestUser(string Username, string Password);
 
 public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
 {
-    private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton, _logInButton, _nemIdLoginButton,_usernamePasswordLoginButton, _loginSavebutton,
+    private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton, _logInButton, _nemIdLoginButton, _usernamePasswordLoginButton, _loginSavebutton,
                               _loginRegretButton, _contactJobcenter, _registerAsUnemployed, _supportAndHelp, _cprInputField;
     private readonly IPage _page;
 
     private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitLoadstateLoaded, _waitAcceptCookiesPopUp;
 
-    public LogIndsidePage(UiTestArguments uiTestArguments) : base(uiTestArguments)  
+    public LogIndsidePage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         _findYourNewJobSearchField = Arguments.Page.GetByTestId("input-soegefelt-logindside");
         _searchButton = Arguments.Page.GetByTestId("btn-soegknap-logindside");
@@ -26,11 +26,10 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         _loginSavebutton = Arguments.Page.GetByTestId("btn-gem-cpr-login");
         _loginRegretButton = Arguments.Page.GetByTestId("btn-fortryd-cpr-login");
         _acceptRequiredCookiesButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Accepter alle cookies" });
-        _waitAcceptCookiesPopUp  = Arguments.Page.WaitForSelectorAsync("#cc-b-acceptall");
-    
+        _waitAcceptCookiesPopUp = Arguments.Page.WaitForSelectorAsync("#cc-b-acceptall");
 
-    //waits
-    _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        //waits
+        _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
         _waitLoadstateLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.Load);
     }
@@ -50,7 +49,7 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         await _nemIdLoginButton.ClickAsync();
         /*ValgAfLogIndPage valgAfLogIndPage = new (Arguments); --> dette step er fjernet, da vi nu går direkte til NemID login
         await valgAfLogIndPage.LogIndMedNemLogin();*/
-        NemLogIndPage nemLogIndPage = new (Arguments);
+        NemLogIndPage nemLogIndPage = new(Arguments);
         await nemLogIndPage.OpenTestLogin();
         await nemLogIndPage.UdfyldloginOplysninger(user);
         await nemLogIndPage.SubmitLogInd();
@@ -86,7 +85,7 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
             await _waitLoadstateLoaded;
             //await Arguments.Page.Locator("a[title='Jobnet forside']").ClickAsync();
             //await _waitLoadstateLoaded;
-            await _supportAndHelp.ClickAsync();            
+            await _supportAndHelp.ClickAsync();
             return new HjaelpOgSupportPage(Arguments);
         });
     }
@@ -95,6 +94,7 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
     {
         await _waitAcceptCookiesPopUp;
         await _acceptRequiredCookiesButton.ClickAsync();
+        await Task.CompletedTask;
     }
 }
 

@@ -144,7 +144,12 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
             await SelectDropdownIfProvided(options.PersonCategoryIndex, "personCategory");
             await SelectDropdownIfProvided(options.ClientCategoryIndex, "clientCategory");
             await SelectDropdownIfProvided(options.ContactGroupIndex, "contactGroup");
-            await SelectDropdownIfProvided(options.Absence, "absenceType");
+            if (options.Absence is not null)
+            {
+                await helpPage.Locator("#hasNoAbsence").First.CheckAsync();                
+                //await page.GetByRole(AriaRole.Listitem).Filter(new() { HasText = "Ikke angivet" }).ClickAsync();
+                await SelectDropdownIfProvided(options.Absence, "absenceType");
+            }           
 
             await CheckCheckboxIfProvided(options.EnrollmentValue, "enrollment");
             await CheckCheckboxIfProvided(options.InsuredValue, "insured");

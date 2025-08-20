@@ -556,8 +556,8 @@ public class JobnetTest : TestBase
             LssTestContext lssContext = await executor.CreateLssContext();
             FrontPage frontPage = await lssContext.GotoFrontPage();
 
-            // Find person, der er Dagpengemodtager og sygemeldt (har fravaer 11)
-            // Af hensyn til time-out, henter vi kun eet soegeresultat
+            //  Find person, der er Dagpengemodtager og sygemeldt (har fravaer 11)
+            //  Af hensyn til time-out, henter vi kun eet soegeresultat
 
             AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearchPage();
             SearchOptions options = SearchOptionsBuilder.Create().AsDagpengeModtager().WithAbsence("11").WithRows(1).Build();

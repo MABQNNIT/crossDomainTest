@@ -1,25 +1,20 @@
 ﻿using Microsoft.Playwright;
+using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.Helpers;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
-
 public class FrontPage : JobAGPageObjectBase<FrontPage>
 {
-    private readonly ILocator _logUdButton;
 
     public FrontPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _logUdButton = Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Log ud", Exact = true });
+
     }
 
-    public static async Task<FrontPage> NavigateTo(UiTestArguments arguments)
+    public override async Task Goto()
     {
-        return await ExecuteStatic(arguments, async args =>
-        {
-            await args.Page.GotoAsync(args.BaseUri.ToString());
-            await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 60000 });
-            return new FrontPage(args);
-        });
+        await Arguments.Page.GotoAsync(Arguments.BaseUri.ToString());
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
     }
 
     public async Task AcceptCookies()
@@ -40,22 +35,33 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
         });
     }
 
-    public async Task<(ValgAfLogIndPage, NemLogIndPage)> ClickLogInd()
+    public async Task<NemLogIndPage> ClickLogInd()
     {
         return await Execute(async args =>
         {
-            var logIndLink = args.Page.GetByRole(AriaRole.Link, new() { Name = "Log ind", Exact = true });
+            var logIndLink = args.Page.GetByRole(AriaRole.Link, new() { Name = "Log ind", Exact = true }); // Add better exact
             await logIndLink.ClickAsync();
-            await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 60000 });
-            var valgAfLogIndPage =  new ValgAfLogIndPage(args);
+            await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
             var nemLogIndPage = new NemLogIndPage(args);
 
-            return (valgAfLogIndPage, nemLogIndPage);
+            return nemLogIndPage;
         });
     }
 
-    public async Task HandleOrganizationSelectionIfPresent()
+    public async Task HandleOrganizationSelectionIfPresent(JobAgUser user)
     {
+        string selectionText = string.Empty;
+
+        switch (user)
+        {
+            case JobAgUser.Company:
+                selectionText = "Virksomhed CVR";
+                break;
+            case JobAgUser.JGM:
+                selectionText = "Star JGM";
+                break;
+        }
+
         await Execute(async args =>
         {
             await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
@@ -64,20 +70,14 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
 
             if (args.Page.Url.Contains("choose-organisation"))
             {
-                var orgDropdownInput = args.Page.Locator("input[id=':r0:']");
                 var orgSubmitButton = args.Page.Locator("button:has-text('Login med valgte organisation')");
 
-                await orgDropdownInput.WaitForAsync(new() { Timeout = 15000 });
                 await orgSubmitButton.WaitForAsync(new() { Timeout = 15000 });
-
-                // 1. First, focus on the dropdown input
-                await orgDropdownInput.FocusAsync();
-                await args.Page.WaitForTimeoutAsync(3000); // Small delay
 
                 // 2. Click on the control to open the dropdown
                 var controlDiv = args.Page.Locator("div.css-jwdyoq-control"); // Adjust class if needed based on HTML
                 await controlDiv.ClickAsync();
-                await args.Page.WaitForTimeoutAsync(3000); // Wait for dropdown to open
+                await args.Page.WaitForTimeoutAsync(1500); // Wait for dropdown to open
 
                 // Wait for options to appear
                 await args.Page.Locator("div[role='option']").First.WaitForAsync(new() { Timeout = 10000 });
@@ -90,7 +90,7 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
                 {
                     var opt = options.Nth(i);
                     string? text = await opt.TextContentAsync();
-                    if (text != null && text.StartsWith("Virksomhed CVR:"))
+                    if (text != null && text.StartsWith(selectionText))
                     {
                         await opt.ClickAsync();
                         selected = true;
@@ -119,19 +119,36 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
     {
         await Execute(async args =>
         {
-            await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 60000 });
-            await _logUdButton.WaitForAsync(new() { Timeout = 10000 });
+            await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
+            await _logOutButton.WaitForAsync(new() { Timeout = 10000 });
         });
     }
 
     public async Task<bool> IsLoggedIn()
     {
-        return await _logUdButton.IsVisibleAsync();
+        return await _logOutButton.IsVisibleAsync();
     }
 
-    public async Task LogOut()
+    public async Task<SearchCvsPage> NavigateToCvSearch()
     {
-        await _logUdButton.ClickAsync();
-        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 60000 });
+        var searchCvsPage = new SearchCvsPage(Arguments);
+        await searchCvsPage.Goto();
+        return searchCvsPage;
     }
+
+    public async Task<CreateJobAdPage> NavigateToCreateJobAd()
+    {
+        var createJobAdPage = new CreateJobAdPage(Arguments);
+        await createJobAdPage.Goto();
+        return createJobAdPage;
+    }
+
+    public async Task<CreateJobOrderPage> NavigateToJobOrder()
+    {
+        var createJobOrderPage = new CreateJobOrderPage(Arguments);
+        await createJobOrderPage.Goto();
+        return createJobOrderPage;
+    }
+
+
 }

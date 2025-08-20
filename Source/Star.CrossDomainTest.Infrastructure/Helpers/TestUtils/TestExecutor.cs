@@ -442,9 +442,9 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public async Task<JobAGTestContext> CreateJobAGContext()
     {
-        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true);
         IPage page = await browserContext.NewPageAsync();
-        string url = "jobag".GetExternalEnvironmentUrl();
+        string url = "jobagUi".GetExternalEnvironmentUrl();
 
         return new JobAGTestContext(CreateArguments(page, url));
     }
@@ -457,7 +457,7 @@ public class TestExecutor : IAsyncDisposable
     {
         IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
         IPage page = await browserContext.NewPageAsync();
-        string url = "vitas".GetExternalEnvironmentUrl();
+        string url = "vitasWeb".GetExternalEnvironmentUrl();
 
         return new VitasTestContext(CreateArguments(page, url));
     }

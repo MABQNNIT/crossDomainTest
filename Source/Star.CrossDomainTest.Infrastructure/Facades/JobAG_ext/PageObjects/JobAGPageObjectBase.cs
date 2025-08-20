@@ -1,59 +1,38 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
+﻿using Microsoft.Playwright;
 
-public abstract class JobAGPageObjectBase<T> where T : JobAGPageObjectBase<T>
+namespace Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
+
+public class JobAGPageObjectBase<T> : PageObjectBase<T> where T : PageObjectBase<T>
 {
-    protected UiTestArguments Arguments { get; }
+    protected override string ExpectedTitleFragment => "Forside | Jobnet for Arbejdsgivere";
 
-    protected JobAGPageObjectBase(UiTestArguments uiTestArguments)
+    public readonly ILocator _logOutButton;
+
+    public readonly int _loadStateTimeout;
+
+    public JobAGPageObjectBase(UiTestArguments args) : base(args)
     {
-        Arguments = uiTestArguments;
+        _logOutButton = Arguments.Page.Locator("section a.nav-link[href]");
+        _loadStateTimeout = 40000;
     }
 
-    protected async Task<TResult> Execute<TResult>(Func<UiTestArguments, Task<TResult>> action)
+    /// <summary>
+    /// Execute as last step of the test
+    /// </summary>
+    /// <returns></returns>
+    public async Task LogOut()
     {
-        try
-        {
-            return await action(Arguments);
-        }
-        catch (Exception ex)
-        {
-            throw;
-        }
+        await _logOutButton.ClickAsync();
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
     }
 
-    protected async Task Execute(Func<UiTestArguments, Task> action)
+    /// <summary>
+    /// Gets the result from submitted forms
+    /// </summary>
+    /// <param name="args"></param>
+    /// <returns>true/false</returns>
+    public async Task<bool> GetFormResult(UiTestArguments args)
     {
-        try
-        {
-            await action(Arguments);
-        }
-        catch (Exception ex)
-        {
-            throw;
-        }
-    }
-
-    protected static async Task<TResult> ExecuteStatic<TResult>(UiTestArguments arguments, Func<UiTestArguments, Task<TResult>> action)
-    {
-        try
-        {
-            return await action(arguments);
-        }
-        catch (Exception ex)
-        {
-            throw;
-        }
-    }
-
-    protected static async Task ExecuteStatic(UiTestArguments arguments, Func<UiTestArguments, Task> action)
-    {
-        try
-        {
-            await action(arguments);
-        }
-        catch (Exception ex)
-        {
-            throw;
-        }
+        return await args.Page.Locator("div.alert.alert-success").IsVisibleAsync();
     }
 }

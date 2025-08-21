@@ -20,7 +20,7 @@ public class StatusPage : LssPageObjectBase<StatusPage>
 
     public async Task CleanupExistingEnrollments()
     {
-        // Enterprise-level navigation to status page with retry logic
+        // Navigation to status page with retry logic
         await NavigateToStatusPageSafely();
 
         // Expand Tilmeldinger accordion with robust error handling
@@ -63,7 +63,7 @@ public class StatusPage : LssPageObjectBase<StatusPage>
     }
 
     /// <summary>
-    /// Enterprise-level method to safely navigate to Status page with retry logic
+    /// Method to safely navigate to Status page with retry logic
     /// </summary>
     private async Task NavigateToStatusPageSafely()
     {
@@ -258,7 +258,7 @@ public class StatusPage : LssPageObjectBase<StatusPage>
     /// <returns>True if citizen is enrolled, false if not enrolled</returns>
     public async Task<bool> NavigateAndVerifyEnrollmentStatus()
     {
-        // Navigate back to status page using enterprise-level safe navigation
+        // Navigate back to status pagelevel safe navigation-
         await NavigateToStatusPageSafely();
 
         return await VerifyEnrollmentStatus();

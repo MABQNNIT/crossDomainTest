@@ -195,16 +195,13 @@ public class UnemploymentRegistrationFlowPage : JobnetClassicPageObjectBase<Unem
                         response.Url.Contains("/CV/Citizen/Enrollment/Receipt") && response.Status == 200, 
                         new() { Timeout = 60000 }); // Extended timeout for pipeline
 
-                    Console.WriteLine("🔄 Clicking Save button...");
                     await _saveButton.ClickAsync();
                     
-                    Console.WriteLine("⏳ Waiting for enrollment receipt response...");
                     var response = await responseTask;
 
                     // Wait for page to fully load after save
                     await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 45000 });
                     
-                    Console.WriteLine("✅ Registration saved successfully");
                     return new UnemploymentRegistrationReceiptPage(arguments);
                 }
                 catch (Exception ex)
@@ -212,13 +209,11 @@ public class UnemploymentRegistrationFlowPage : JobnetClassicPageObjectBase<Unem
                     lastException = ex;
                     if (attempt < maxRetries)
                     {
-                        Console.WriteLine($"⚠️ Attempt {attempt} failed to save registration: {ex.Message}. Retrying in 3 seconds...");
                         await Arguments.Page.WaitForTimeoutAsync(3000);
                     }
                 }
             }
 
-            Console.WriteLine($"❌ Failed to save registration after {maxRetries} attempts");
             throw new Exception($"Failed to save unemployment registration after {maxRetries} attempts. Last error: {lastException?.Message}", lastException);
         });
     }

@@ -10,7 +10,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
     }
 
     /// <summary>
-    /// Enterprise-level method to safely expand search accordion with retry logic
+    ///Method to safely expand search accordion with retry logic
     /// </summary>
     private async Task ExpandSearchAccordionSafely()
     {
@@ -66,7 +66,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
     {
         return Execute(async arguments =>
         {
-            // Wait for page to be fully loaded with enterprise timeout
+            // Wait for page to be fully loaded with timeout
             await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 45000 });
 
             // Additional wait to ensure all dynamic content is ready
@@ -151,7 +151,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
                 throw new Exception($"Failed to click search button: {ex.Message}", ex);
             }
 
-            // Wait for results to load with enterprise-level robustness
+            // Wait for results to load with robustness
             try
             {
                 await Arguments.Page.WaitForSelectorAsync(".simpleAccordionContainer:has-text('Resultater')", new()

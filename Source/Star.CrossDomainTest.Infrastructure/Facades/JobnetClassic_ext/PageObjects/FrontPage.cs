@@ -20,7 +20,7 @@ public class FrontPage : JobnetClassicPageObjectBase<FrontPage>
     /// <summary>
     /// Checks that the number of available positions (ledige stillinger) is greater than 0
     /// This indirectly verifies that Ankiro job has run successfully
-    /// ENTERPRISE VERSION: Includes retry logic and robust error handling for slow pipeline environments
+    /// Includes retry logic and robust error handling for slow pipeline environments
     /// </summary>
     public async Task<int> GetAvailablePositionsCount()
     {
@@ -51,7 +51,6 @@ public class FrontPage : JobnetClassicPageObjectBase<FrontPage>
 
                 if (int.TryParse(cleanCountText, out int count))
                 {
-                    Console.WriteLine($"✅ Successfully retrieved available positions count: {count}");
                     return count;
                 }
                 else
@@ -64,13 +63,11 @@ public class FrontPage : JobnetClassicPageObjectBase<FrontPage>
                 lastException = ex;
                 if (attempt < maxRetries)
                 {
-                    Console.WriteLine($"⚠️ Attempt {attempt} failed to get available positions count: {ex.Message}. Retrying in 2 seconds...");
                     await Arguments.Page.WaitForTimeoutAsync(2000);
                 }
             }
         }
 
-        Console.WriteLine($"❌ Failed to get available positions count after {maxRetries} attempts");
         throw new Exception($"Failed to get available positions count after {maxRetries} attempts. Last error: {lastException?.Message}", lastException);
     }
 
@@ -131,7 +128,6 @@ public class FrontPage : JobnetClassicPageObjectBase<FrontPage>
                 Timeout = 45000 // Extended timeout for pipeline environments
             });
 
-            Console.WriteLine("🔗 Clicking username/password login link...");
             await _usernamePasswordLoginLink.ClickAsync();
 
             // Wait for navigation to complete and page to be ready
@@ -147,7 +143,6 @@ public class FrontPage : JobnetClassicPageObjectBase<FrontPage>
                         State = WaitForSelectorState.Visible,
                         Timeout = 30000
                     });
-                Console.WriteLine("✅ Successfully navigated to login page");
             }
             catch (Exception)
             {

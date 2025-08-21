@@ -24,9 +24,8 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
             try
             {
                 var acceptButton = args.Page.Locator("#cc-b-acceptall");
-                await acceptButton.WaitForAsync(new() { Timeout = 5000 });
-                await acceptButton.ClickAsync();
-                await args.Page.WaitForTimeoutAsync(2000);
+                await acceptButton.WaitForAsync(new() { Timeout = 120000 });
+                await ClickAndWait(() => acceptButton.ClickAsync(), 2000);
             }
             catch (TimeoutException)
             {
@@ -66,7 +65,7 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
         {
             await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
             await args.Page.WaitForSelectorAsync("h1.h1:has-text('Vælg organisation')");
-            await args.Page.WaitForTimeoutAsync(1000); // Small delay
+            await Task.Delay(1000); // Small delay
 
             if (args.Page.Url.Contains("choose-organisation"))
             {
@@ -76,11 +75,10 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
 
                 // 2. Click on the control to open the dropdown
                 var controlDiv = args.Page.Locator("div.css-jwdyoq-control"); // Adjust class if needed based on HTML
-                await controlDiv.ClickAsync();
-                await args.Page.WaitForTimeoutAsync(1500); // Wait for dropdown to open
+                await ClickAndWait(() => controlDiv.ClickAsync(), 1500); // Wait for dropdown to open
 
                 // Wait for options to appear
-                await args.Page.Locator("div[role='option']").First.WaitForAsync(new() { Timeout = 10000 });
+                await args.Page.Locator("div[role='option']").First.WaitForAsync(new() { Timeout = 15000 });
 
                 // Find and select the first option that starts with "Virksomhed CVR:"
                 var options = args.Page.Locator("div[role='option']");
@@ -104,7 +102,7 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
                 }
 
                 // Wait a moment after selection
-                await args.Page.WaitForTimeoutAsync(1000);
+                await Task.Delay(1000);
 
                 // Now click the "Login med valgte organisation" button
                 await orgSubmitButton.ClickAsync();
@@ -120,7 +118,7 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
         await Execute(async args =>
         {
             await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
-            await _logOutButton.WaitForAsync(new() { Timeout = 10000 });
+            await _logOutButton.WaitForAsync(new() { Timeout = 15000 });
         });
     }
 

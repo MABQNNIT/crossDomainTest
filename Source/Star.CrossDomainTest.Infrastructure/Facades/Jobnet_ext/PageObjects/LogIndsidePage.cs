@@ -45,16 +45,33 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
 
     public async Task<FindJobPage> LogInAs(TestUser user)
     {
-        await _logInButton.ClickAsync();
-        await _nemIdLoginButton.ClickAsync();
-        /*ValgAfLogIndPage valgAfLogIndPage = new (Arguments); --> dette step er fjernet, da vi nu går direkte til NemID login
-        await valgAfLogIndPage.LogIndMedNemLogin();*/
-        NemLogIndPage nemLogIndPage = new(Arguments);
-        await nemLogIndPage.OpenTestLogin();
-        await nemLogIndPage.UdfyldloginOplysninger(user);
-        await nemLogIndPage.SubmitLogInd();
-        return new FindJobPage(Arguments);
+        if (user.Password.Length >= 15)
+        {
+            await _logInButton.ClickAsync();
+            await _usernamePasswordLoginButton.ClickAsync();
+            /*ValgAfLogIndPage valgAfLogIndPage = new (Arguments); --> dette step er fjernet, da vi nu går direkte til NemID login
+            await valgAfLogIndPage.LogIndMedNemLogin();*/
+            UsernamePassowordIndPage UAPLogIndPage = new(Arguments);            
+            await UAPLogIndPage.UdfyldloginOplysninger(user);
+            await UAPLogIndPage.SubmitLogInd();
+            return new FindJobPage(Arguments);
+        }
+        else 
+        {
+            await _logInButton.ClickAsync();
+            await _nemIdLoginButton.ClickAsync();
+            /*ValgAfLogIndPage valgAfLogIndPage = new (Arguments); --> dette step er fjernet, da vi nu går direkte til NemID login
+            await valgAfLogIndPage.LogIndMedNemLogin();*/
+            NemLogIndPage nemLogIndPage = new(Arguments);
+
+            await nemLogIndPage.OpenTestLogin();
+            await nemLogIndPage.UdfyldloginOplysninger(user);
+            await nemLogIndPage.SubmitLogInd();
+            return new FindJobPage(Arguments);
+        }
     }
+
+
 
     public Task<FindJobUdenLogindPage> OpenFindJobUdenLogind(string stilling = "")
     {

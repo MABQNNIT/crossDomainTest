@@ -174,8 +174,9 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
         });
     }
 
-    public async Task<string> GetCprNumberAsync(SearchOptions options)
+    public async Task<string> GetCprNumberAsync(SearchOptions options, int attempt = 1, int maxRetries = 3)
     {
+
         var helpPage = Arguments.Page;
     RETRY_LOOP:
         bool addressIsUnknown = true;
@@ -193,14 +194,16 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
             {
                 await helpPage.Locator("#hasNoAbsence").First.CheckAsync();
                 await SelectDropdownIfProvided(options.Absence, "absenceType");
+
             }           
 
             await CheckCheckboxIfProvided(options.EnrollmentValue, "enrollment");
             await CheckCheckboxIfProvided(options.InsuredValue, "insured");
-            await CheckCheckboxIfProvided(options.HasJobnetAccount, "hasCv");
-            await CheckCheckboxIfProvided(options.HasIntegrationContract, "hasIntegrationContract");
+            //await CheckCheckboxIfProvided(options.HasJobnetAccount, "hasCv");
+            await CheckCheckboxIfProvided(options.HasNoContactGroup, "hasNoContactGroup");
+            //await CheckCheckboxIfProvided(options.HasIntegrationContract, "hasIntegrationContract");
             await CheckCheckboxIfProvided(options.HasUnemploymentCounters, "hasBenefitsGrading");
-            await CheckCheckboxIfProvided(options.HasNotAbsence, "hasNotAbsence");
+            await CheckCheckboxIfProvided(options.HasNoAbsence, "hasNoAbsence");
 
             // Birthdate range
             if (!string.IsNullOrEmpty(options.BirthdateFrom))
@@ -255,9 +258,28 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
 
             if (addressText.Contains("Ukendt vejnavn"))
             {
+                string currentUrl = helpPage.Url;
+                var uri = new Uri(currentUrl);
+
+                // scheme + host + optional port
+                string baseUrl = $"{uri.Scheme}://{uri.Authority}";
+
+
                 addressIsUnknown = true;
-                await helpPage.CloseAsync();
-                goto RETRY_LOOP;
+                await helpPage.GotoAsync(baseUrl + "/PersonAdvancedSearch/PersonAdvancedSearch");
+                
+                // If we have reached the maximum number of retries, throw an exception
+                if (attempt >= maxRetries)
+                {
+                    throw new Exception("Maximum number of retries reached. Unable to find a valid address.");
+                }
+                else
+                {
+                    attempt++;
+                    goto RETRY_LOOP;
+                    
+                }
+                    
             }
 
             await helpPage.GotoAsync("https://mitidsimulator.test-devtest4-nemlog-in.dk/");
@@ -361,8 +383,8 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
     }
 
     public async Task<string> GetRandomTestMitIDForTestPersonBuilder(string cpr, int attempt = 1, int maxRetries = 3)
-    {        
-        
+    {
+
         var helpPage = Arguments.Page;
         // Navigate to the specified site
         await helpPage.GotoAsync("https://mitidsimulator.test-devtest4-nemlog-in.dk/");
@@ -435,7 +457,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
     }
 
     public async Task<string> GetRandomTestMitIDFromTestPersonBuilder(string cpr, int attempt = 1, int maxRetries = 3)
-    {        
+    {
         var helpPage = Arguments.Page;
         // Navigate to the specified site
         await helpPage.GotoAsync("https://mitidsimulator.test-devtest4-nemlog-in.dk/");

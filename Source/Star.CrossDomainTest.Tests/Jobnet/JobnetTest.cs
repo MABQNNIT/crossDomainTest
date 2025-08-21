@@ -17,8 +17,8 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 [TestFixture]
 [Category("UiTest")]
 
-public class JobnetTest : TestBase
-{
+public class JobnetTest : TestBase{
+    
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
@@ -594,12 +594,14 @@ public class JobnetTest : TestBase
                     SearchOptionsBuilder.Create().IngenKontaktgruppe()
                         .WithEnrollmentValue("0")
                         .WithInsuredValue("1")
-                        .WithHasJobnetAccount("0")
-                        .WithHasIntegrationContract("0")
+                        //.WithHasJobnetAccount("0")
+                        .WithHasNoContactGroupIndex("0")
+                        //.WithHasIntegrationContract("0")
                         .WithHasUnemploymentCounters("0")
-                        .WithHasNotAbsence("1")
-                        .WithBirthdateFrom("01-01-1960")
-                        .WithBirthdateTo("01-01-1995")
+                        .WithHasNoAbsence("1")
+                        //.WithBirthdateFrom("06-05-1990")
+                        //.WithBirthdateTo("06-05-1995")
+                        .WithRows("10")
                         .Build()
                 ).SetName("TestJobnetTilmeldDagpengemodtager");
 
@@ -607,12 +609,15 @@ public class JobnetTest : TestBase
                     SearchOptionsBuilder.Create().IngenKontaktgruppe()
                         .WithEnrollmentValue("0")
                         .WithInsuredValue("0")
-                        .WithHasJobnetAccount("0")
-                        .WithHasIntegrationContract("0")
+                        //.WithHasJobnetAccount("0")
+                        .WithHasNoContactGroupIndex("0")
+                        //.WithHasIntegrationContract("0")
+                        .WithHasNoContactGroupIndex("2")
                         .WithHasUnemploymentCounters("0")
-                        .WithHasNotAbsence("1")
-                        .WithBirthdateFrom("01-01-1960")
-                        .WithBirthdateTo("01-01-1995")
+                        .WithHasNoAbsence("1")
+                        //.WithBirthdateFrom("06-05-1990")
+                        //.WithBirthdateTo("06-05-1995")
+                        .WithRows("10")
                         .Build()
                 ).SetName("TestJobnetTilmeldKontanthjælpsmodtager");
             }
@@ -626,12 +631,14 @@ public class JobnetTest : TestBase
                     SearchOptionsBuilder.Create().IngenKontaktgruppe()
                         .WithEnrollmentValue("0")
                         .WithInsuredValue("1")
-                        .WithHasJobnetAccount("0")
-                        .WithHasIntegrationContract("0")
+                        //.WithHasJobnetAccount("0")
+                        .WithHasNoContactGroupIndex("0")
+                        //.WithHasIntegrationContract("0")
                         .WithHasUnemploymentCounters("0")
-                        .WithHasNotAbsence("1")
-                        .WithBirthdateFrom("01-01-1960")
-                        .WithBirthdateTo("01-01-1995")
+                        .WithHasNoAbsence("1")
+                        //.WithBirthdateFrom("06-05-2003")
+                        //.WithBirthdateTo("06-05-2005")
+                        .WithRows("10")
                         .Build()
                 ).SetName("TestJobnetDineOpgaverDagpengemodtagerFørsteGang");
 
@@ -639,12 +646,14 @@ public class JobnetTest : TestBase
                     SearchOptionsBuilder.Create().IngenKontaktgruppe()
                         .WithEnrollmentValue("0")
                         .WithInsuredValue("0")
-                        .WithHasJobnetAccount("0")
-                        .WithHasIntegrationContract("0")
+                        //.WithHasJobnetAccount("0")
+                        .WithHasNoContactGroupIndex("0")
+                        //.WithHasIntegrationContract("0")
                         .WithHasUnemploymentCounters("0")
-                        .WithHasNotAbsence("1")
-                        .WithBirthdateFrom("01-01-1960")
-                        .WithBirthdateTo("01-01-1995")
+                        .WithHasNoAbsence("1")
+                        //.WithBirthdateFrom("06-05-2003")
+                        //.WithBirthdateTo("06-05-2005")
+                        .WithRows("10")
                         .Build()
                 ).SetName("TestJobnetDineOpgaverKontanthjælpsmodtager");
             }

@@ -481,7 +481,9 @@ public class TestExecutor : IAsyncDisposable
     public async Task<LssTestContext> CreateLssContext()
     {
         // Use 10 minute timeout for LSS due to slow deployment environments
+
         var browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 900);
+
         var page = await browserContext.NewPageAsync();
 
         return new LssTestContext(CreateArguments(page, "lss".GetExternalEnvironmentUrl()));
@@ -523,7 +525,7 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public async Task<JobnetTestContext> CreateExternalJobnetContext()
     {
-        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true);
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 60);
         IPage page = await browserContext.NewPageAsync();
         return new JobnetTestContext(CreateArguments(page, "jobnetUi".GetExternalEnvironmentUrl()));
     }

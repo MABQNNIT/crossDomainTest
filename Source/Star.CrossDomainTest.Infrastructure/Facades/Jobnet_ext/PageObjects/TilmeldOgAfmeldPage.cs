@@ -86,10 +86,12 @@ public class TilmeldOgAfmeldPage : JobnetPageObjectWithMenuBase<TilmeldOgAfmeldP
                 inputLocator.FillAsync("Personalekonsulent");
                 await _waitCallResponseOccupationSearch200BFF;
                 await Arguments.Page.WaitForSelectorAsync("[role='option']", new() { State = WaitForSelectorState.Attached });
-                Arguments.Page.Locator("[role='option']").Filter(new LocatorFilterOptions
+                await Arguments.Page.Keyboard.PressAsync("Tab");
+                
+                /*Arguments.Page.Locator("[role='option']").Filter(new LocatorFilterOptions
                 {
                     HasText = "Personalekonsulent" // Replace with the text you're looking for
-                }).ClickAsync();
+                }).PressAsync("Tab");*/
                 await _waitDOMContentLoaded;
 
                 await Arguments.Page.WaitForSelectorAsync("[data-testid='input-EnrollmentJsJsStep_hasEducation']", new() { State = WaitForSelectorState.Attached });

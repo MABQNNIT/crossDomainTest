@@ -600,8 +600,7 @@ public class JobnetTest : TestBase{
                         .WithHasUnemploymentCounters("0")
                         .WithHasNoAbsence("1")
                         //.WithBirthdateFrom("06-05-1990")
-                        //.WithBirthdateTo("06-05-1995")
-                        .WithRows("10")
+                        //.WithBirthdateTo("06-05-1995")                        
                         .Build()
                 ).SetName("TestJobnetTilmeldDagpengemodtager");
 
@@ -616,8 +615,7 @@ public class JobnetTest : TestBase{
                         .WithHasUnemploymentCounters("0")
                         .WithHasNoAbsence("1")
                         //.WithBirthdateFrom("06-05-1990")
-                        //.WithBirthdateTo("06-05-1995")
-                        .WithRows("10")
+                        //.WithBirthdateTo("06-05-1995")                        
                         .Build()
                 ).SetName("TestJobnetTilmeldKontanthjælpsmodtager");
             }
@@ -637,8 +635,7 @@ public class JobnetTest : TestBase{
                         .WithHasUnemploymentCounters("0")
                         .WithHasNoAbsence("1")
                         //.WithBirthdateFrom("06-05-2003")
-                        //.WithBirthdateTo("06-05-2005")
-                        .WithRows("10")
+                        //.WithBirthdateTo("06-05-2005")                        
                         .Build()
                 ).SetName("TestJobnetDineOpgaverDagpengemodtagerFørsteGang");
 
@@ -652,8 +649,7 @@ public class JobnetTest : TestBase{
                         .WithHasUnemploymentCounters("0")
                         .WithHasNoAbsence("1")
                         //.WithBirthdateFrom("06-05-2003")
-                        //.WithBirthdateTo("06-05-2005")
-                        .WithRows("10")
+                        //.WithBirthdateTo("06-05-2005")                        
                         .Build()
                 ).SetName("TestJobnetDineOpgaverKontanthjælpsmodtager");
             }

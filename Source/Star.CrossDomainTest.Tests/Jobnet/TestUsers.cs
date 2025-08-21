@@ -6,5 +6,9 @@ public static class TestUsers
 {
     public static readonly TestUser 
         //Titina = new("Titina2911", "Test1234"),
-        Tore = new("Tore28590", "Test1234");
+        Tore = new("Tore28590", "Test1234"),
+        
+        UAP_KG1 = new("MahsomaFajri", "Test12345678910!");
+
+    
 }

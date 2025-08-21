@@ -46,54 +46,84 @@ public class EnrollPage : LssPageObjectBase<EnrollPage>
                 // Extended wait to ensure backend processing is complete in slow pipeline environments
                 await arguments.Page.WaitForTimeoutAsync(5000);
 
-                // After enrollment submission, we need to explicitly navigate to Status page
-                // because we might be on a confirmation page or intermediate page
-                const int maxRetries = 3;
-                Exception? lastException = null;
-
-                for (int attempt = 1; attempt <= maxRetries; attempt++)
+                // Handle post-enrollment navigation robustly
+                // After enrollment, LSS may redirect us to different pages (/home, confirmation, etc.)
+                Console.WriteLine($"📍 Post-enrollment: Current URL is {arguments.Page.Url}");
+                
+                // Handle different post-enrollment scenarios
+                if (arguments.Page.Url.Contains("/home"))
                 {
-                    try
+                    Console.WriteLine("🏠 Detected redirect to /home - Status link should be in navigation");
+                    
+                    // On home page, Status link is in the main navigation
+                    var statusLink = arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Status" });
+                    
+                    // Wait for the page to be fully loaded before looking for Status link
+                    await arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded, new()
                     {
-                        // Wait for Status link to be available with extended timeout
-                        var statusLink = arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Status" });
-                        await statusLink.WaitForAsync(new LocatorWaitForOptions
-                        {
-                            State = WaitForSelectorState.Visible,
-                            Timeout = 90000 // Extended timeout for slow pipeline environments
-                        });
-
-                        // Click the Status link to navigate to status page
-                        await statusLink.ClickAsync();
-
-                        // Wait for navigation to complete
-                        await arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
-                        {
-                            Timeout = 90000 // Extended timeout for slow pipeline environments
-                        });
-
-                        // Additional wait to ensure page is fully rendered
-                        await arguments.Page.WaitForTimeoutAsync(3000);
-
-                        break; // Success - exit retry loop
-                    }
-                    catch (Exception ex)
+                        Timeout = 45000
+                    });
+                    
+                    // Wait for Status link to be available
+                    await statusLink.WaitForAsync(new LocatorWaitForOptions
                     {
-                        lastException = ex;
-                        Console.WriteLine($"EnrollWithUnemploymentDegree Status navigation attempt {attempt}/{maxRetries} failed: {ex.Message}");
-                        
-                        if (attempt < maxRetries)
+                        State = WaitForSelectorState.Visible,
+                        Timeout = 45000
+                    });
+                    
+                    // Click Status to navigate to status page
+                    await statusLink.ClickAsync();
+                    
+                    // Wait for navigation to complete
+                    await arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
+                    {
+                        Timeout = 45000
+                    });
+                }
+                else
+                {
+                    Console.WriteLine("📄 On different page - using standard Status navigation");
+                    
+                    // Try standard Status link approach
+                    const int maxRetries = 3;
+                    Exception? lastException = null;
+
+                    for (int attempt = 1; attempt <= maxRetries; attempt++)
+                    {
+                        try
                         {
-                            // Wait before retry with exponential backoff
-                            await arguments.Page.WaitForTimeoutAsync(3000 * attempt);
+                            var statusLink = arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Status" });
+                            await statusLink.WaitForAsync(new LocatorWaitForOptions
+                            {
+                                State = WaitForSelectorState.Visible,
+                                Timeout = 30000
+                            });
+
+                            await statusLink.ClickAsync();
+                            await arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
+                            {
+                                Timeout = 45000
+                            });
+
+                            break; // Success
+                        }
+                        catch (Exception ex)
+                        {
+                            lastException = ex;
+                            Console.WriteLine($"Status navigation attempt {attempt}/{maxRetries} failed: {ex.Message}");
+                            
+                            if (attempt < maxRetries)
+                            {
+                                await arguments.Page.WaitForTimeoutAsync(2000 * attempt);
+                            }
                         }
                     }
-                }
 
-                if (lastException != null)
-                {
-                    throw new Exception($"Failed to navigate to Status page after enrollment after {maxRetries} attempts. " +
-                        $"Current URL: {arguments.Page.Url}. Last error: {lastException.Message}", lastException);
+                    if (lastException != null)
+                    {
+                        throw new Exception($"Failed to navigate to Status page after {maxRetries} attempts. " +
+                            $"Current URL: {arguments.Page.Url}. Last error: {lastException.Message}", lastException);
+                    }
                 }
 
                 return new StatusPage(arguments);

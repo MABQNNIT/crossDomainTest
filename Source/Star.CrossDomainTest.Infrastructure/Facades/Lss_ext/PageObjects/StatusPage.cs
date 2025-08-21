@@ -1,4 +1,5 @@
 ﻿using Microsoft.Playwright;
+using System.Text.RegularExpressions;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 
@@ -19,11 +20,10 @@ public class StatusPage : LssPageObjectBase<StatusPage>
 
     public async Task CleanupExistingEnrollments()
     {
-        // Navigate to status page first
-        await Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Status" }).ClickAsync();
-        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        // Navigation to status page with retry logic
+        await NavigateToStatusPageSafely();
 
-        // Expand Tilmeldinger accordion
+        // Expand Tilmeldinger accordion with robust error handling
         await ExpandTilmeldingerAccordion();
 
         // Get today's date for filtering recent enrollments
@@ -54,8 +54,7 @@ public class StatusPage : LssPageObjectBase<StatusPage>
                 await cancelPage.CancelEnrollment(1); // 1 = "I arbejde"
 
                 // Return to status page for next iteration
-                await Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Status" }).ClickAsync();
-                await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+                await NavigateToStatusPageSafely();
                 await ExpandTilmeldingerAccordion();
 
                 break; // Process one at a time to avoid stale element issues
@@ -63,35 +62,138 @@ public class StatusPage : LssPageObjectBase<StatusPage>
         }
     }
 
-    private async Task ExpandTilmeldingerAccordion()
+    /// <summary>
+    /// Method to safely navigate to Status page with retry logic
+    /// </summary>
+    private async Task NavigateToStatusPageSafely()
     {
-        var accordionContainer = Arguments.Page.Locator(".simpleAccordionContainer")
-            .Filter(new() { HasTextRegex = new Regex("^Tilmeldinger$") });
+        const int maxRetries = 3;
+        Exception? lastException = null;
 
-        if (await accordionContainer.IsVisibleAsync())
+        for (int attempt = 1; attempt <= maxRetries; attempt++)
         {
-            var accordionContent = accordionContainer.Locator(".simpleAccordionContent");
-            if (!await accordionContent.IsVisibleAsync())
+            try
             {
-                var accordionHeader = accordionContainer.Locator(".simpleAccordionHeader");
-                await accordionHeader.ClickAsync();
-
-                // Wait for the AJAX content to load
-                await Arguments.Page.WaitForSelectorAsync(".listView tbody tr", new()
+                // Wait for Status link to be available with extended timeout
+                var statusLink = Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Status" });
+                await statusLink.WaitForAsync(new LocatorWaitForOptions
                 {
-                    Timeout = 45000 // Safe for deployment
+                    State = WaitForSelectorState.Visible,
+                    Timeout = 60000 // Extended timeout for slow pipeline environments
                 });
 
-                // Wait for network to be idle (AJAX requests complete)
+                // Click the Status link
+                await statusLink.ClickAsync();
+
+                // Wait for navigation to complete with extended timeout
                 await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
                 {
-                    Timeout = 45000 // Safe for deployment
+                    Timeout = 90000 // Extended timeout for slow pipeline environments
                 });
 
-                // Give it a moment for all content to render
-                await Arguments.Page.WaitForTimeoutAsync(10000); // Increased for deployment safety
+                // Additional wait to ensure page is fully rendered
+                await Arguments.Page.WaitForTimeoutAsync(10000);
+
+                // Verify we're on the status page by checking for the specific "Tilmeldinger" accordion
+                // This is more specific than generic accordion containers and avoids strict mode violations
+                var tilmeldingerAccordion = Arguments.Page.Locator(".simpleAccordionContainer")
+                    .Filter(new() { HasTextRegex = new Regex("^Tilmeldinger$") });
+                await tilmeldingerAccordion.WaitForAsync(new LocatorWaitForOptions
+                {
+                    State = WaitForSelectorState.Attached, // Use Attached instead of Visible to be less strict
+                    Timeout = 30000
+                });
+
+                return; // Success - exit retry loop
+            }
+            catch (Exception ex)
+            {
+                lastException = ex;
+                Console.WriteLine($"NavigateToStatusPageSafely attempt {attempt}/{maxRetries} failed: {ex.Message}");
+                
+                if (attempt < maxRetries)
+                {
+                    // Wait before retry with exponential backoff
+                    await Arguments.Page.WaitForTimeoutAsync(2000 * attempt);
+                }
             }
         }
+
+        throw new Exception($"Failed to navigate to Status page after {maxRetries} attempts. " +
+            $"This often indicates slow deployment environment or page structure changes. " +
+            $"Last error: {lastException?.Message}", lastException);
+    }
+
+    private async Task ExpandTilmeldingerAccordion()
+    {
+        const int maxRetries = 3;
+        Exception? lastException = null;
+
+        for (int attempt = 1; attempt <= maxRetries; attempt++)
+        {
+            try
+            {
+                var accordionContainer = Arguments.Page.Locator(".simpleAccordionContainer")
+                    .Filter(new() { HasTextRegex = new Regex("^Tilmeldinger$") });
+
+                // Wait for accordion container to be visible with extended timeout
+                await accordionContainer.WaitForAsync(new LocatorWaitForOptions
+                {
+                    State = WaitForSelectorState.Visible,
+                    Timeout = 60000 // Extended timeout for slow pipeline environments
+                });
+
+                if (await accordionContainer.IsVisibleAsync())
+                {
+                    var accordionContent = accordionContainer.Locator(".simpleAccordionContent");
+                    if (!await accordionContent.IsVisibleAsync())
+                    {
+                        var accordionHeader = accordionContainer.Locator(".simpleAccordionHeader");
+                        
+                        // Wait for header to be clickable
+                        await accordionHeader.WaitForAsync(new LocatorWaitForOptions
+                        {
+                            State = WaitForSelectorState.Visible,
+                            Timeout = 30000
+                        });
+
+                        await accordionHeader.ClickAsync();
+
+                        // Wait for the AJAX content to load with extended timeout
+                        await Arguments.Page.WaitForSelectorAsync(".listView tbody tr", new()
+                        {
+                            Timeout = 90000 // Extended timeout for slow pipeline environments
+                        });
+
+                        // Wait for network to be idle (AJAX requests complete)
+                        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
+                        {
+                            Timeout = 90000 // Extended timeout for slow pipeline environments
+                        });
+
+                        // Give it extra time for all content to render in slow environments
+                        await Arguments.Page.WaitForTimeoutAsync(15000); // Increased for deployment safety
+                    }
+                }
+
+                return; // Success - exit retry loop
+            }
+            catch (Exception ex)
+            {
+                lastException = ex;
+                Console.WriteLine($"ExpandTilmeldingerAccordion attempt {attempt}/{maxRetries} failed: {ex.Message}");
+                
+                if (attempt < maxRetries)
+                {
+                    // Wait before retry with exponential backoff
+                    await Arguments.Page.WaitForTimeoutAsync(3000 * attempt);
+                }
+            }
+        }
+
+        throw new Exception($"Failed to expand Tilmeldinger accordion after {maxRetries} attempts. " +
+            $"This often indicates slow deployment environment or page structure changes. " +
+            $"Last error: {lastException?.Message}", lastException);
     }
 
     public async Task<CancelEnrollmentPage> GoToCancelEnrollment()
@@ -156,12 +258,8 @@ public class StatusPage : LssPageObjectBase<StatusPage>
     /// <returns>True if citizen is enrolled, false if not enrolled</returns>
     public async Task<bool> NavigateAndVerifyEnrollmentStatus()
     {
-        // Navigate back to status page
-        await Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Status" }).ClickAsync();
-        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
-        {
-            Timeout = 45000 // Safe for deployment
-        });
+        // Navigate back to status pagelevel safe navigation-
+        await NavigateToStatusPageSafely();
 
         return await VerifyEnrollmentStatus();
     }

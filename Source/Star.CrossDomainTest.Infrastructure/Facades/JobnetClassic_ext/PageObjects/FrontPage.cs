@@ -20,36 +20,55 @@ public class FrontPage : JobnetClassicPageObjectBase<FrontPage>
     /// <summary>
     /// Checks that the number of available positions (ledige stillinger) is greater than 0
     /// This indirectly verifies that Ankiro job has run successfully
+    /// Includes retry logic and robust error handling for slow pipeline environments
     /// </summary>
     public async Task<int> GetAvailablePositionsCount()
     {
-        try
+        const int maxRetries = 3;
+        Exception? lastException = null;
+
+        for (int attempt = 1; attempt <= maxRetries; attempt++)
         {
-            // Get the text content of the available positions count
-            string? countText = await _availablePositionsCount.TextContentAsync();
-
-            if (string.IsNullOrWhiteSpace(countText))
+            try
             {
-                throw new Exception("Could not find available positions count on front page");
+                // ENTERPRISE FIX: Wait for element to be available with extended timeout
+                await _availablePositionsCount.WaitForAsync(new LocatorWaitForOptions
+                {
+                    State = WaitForSelectorState.Visible,
+                    Timeout = 45000 // Extended timeout for pipeline environments
+                });
+
+                // Get the text content of the available positions count
+                string? countText = await _availablePositionsCount.TextContentAsync();
+
+                if (string.IsNullOrWhiteSpace(countText))
+                {
+                    throw new Exception("Available positions element found but text content is empty");
+                }
+
+                // Remove any formatting (dots, commas) and parse to int
+                string cleanCountText = countText.Replace(".", "").Replace(",", "").Trim();
+
+                if (int.TryParse(cleanCountText, out int count))
+                {
+                    return count;
+                }
+                else
+                {
+                    throw new Exception($"Could not parse available positions count: '{countText}' (cleaned: '{cleanCountText}')");
+                }
             }
-
-            // Remove any formatting (dots, commas) and parse to int
-            string cleanCountText = countText.Replace(".", "").Replace(",", "").Trim();
-
-            if (int.TryParse(cleanCountText, out int count))
+            catch (Exception ex)
             {
-                return count;
-            }
-            else
-            {
-                throw new Exception($"Could not parse available positions count: '{countText}' (cleaned: '{cleanCountText}')");
+                lastException = ex;
+                if (attempt < maxRetries)
+                {
+                    await Arguments.Page.WaitForTimeoutAsync(2000);
+                }
             }
         }
-        catch (Exception ex)
-        {
-            await Console.Out.WriteLineAsync($"Error getting available positions count: {ex.Message}");
-            throw;
-        }
+
+        throw new Exception($"Failed to get available positions count after {maxRetries} attempts. Last error: {lastException?.Message}", lastException);
     }
 
     /// <summary>
@@ -102,11 +121,33 @@ public class FrontPage : JobnetClassicPageObjectBase<FrontPage>
     {
         return Execute(async arguments =>
         {
+            // ENTERPRISE FIX: Wait for login link to be available and clickable
+            await _usernamePasswordLoginLink.WaitForAsync(new LocatorWaitForOptions
+            {
+                State = WaitForSelectorState.Visible,
+                Timeout = 45000 // Extended timeout for pipeline environments
+            });
+
             await _usernamePasswordLoginLink.ClickAsync();
 
             // Wait for navigation to complete and page to be ready
             // Extended timeout for slow deployment environments
             await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new PageWaitForLoadStateOptions { Timeout = 60000 });
+
+            // ENTERPRISE FIX: Verify we're actually on the login page by waiting for username field
+            try
+            {
+                await Arguments.Page.GetByRole(AriaRole.Textbox, new() { Name = "Indtast brugernavn" })
+                    .WaitForAsync(new LocatorWaitForOptions
+                    {
+                        State = WaitForSelectorState.Visible,
+                        Timeout = 30000
+                    });
+            }
+            catch (Exception)
+            {
+                throw new Exception("Failed to navigate to login page - username field not found");
+            }
 
             return new LoginPage(arguments);
         });

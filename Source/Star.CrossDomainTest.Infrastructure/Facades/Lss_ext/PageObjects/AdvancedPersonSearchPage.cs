@@ -9,26 +9,71 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
     {
     }
 
+    /// <summary>
+    ///Method to safely expand search accordion with retry logic
+    /// </summary>
+    private async Task ExpandSearchAccordionSafely()
+    {
+        const int maxRetries = 3;
+        Exception? lastException = null;
+
+        for (int attempt = 1; attempt <= maxRetries; attempt++)
+        {
+            try
+            {
+                // Wait for accordion header to be available with extended timeout
+                var accordionHeader = Arguments.Page.Locator(".simpleAccordionHeader").First;
+                await accordionHeader.WaitForAsync(new LocatorWaitForOptions
+                {
+                    State = WaitForSelectorState.Visible,
+                    Timeout = 60000 // Extended timeout for slow pipeline environments
+                });
+
+                await accordionHeader.ClickAsync();
+
+                // Wait for accordion content to be visible with robust timeout
+                var accordionContent = Arguments.Page.Locator(".simpleAccordionContent").First;
+                await accordionContent.WaitForAsync(new LocatorWaitForOptions
+                {
+                    State = WaitForSelectorState.Visible,
+                    Timeout = 90000 // Extended timeout for slow pipeline environments
+                });
+
+                // Additional wait for accordion content to fully render
+                await Arguments.Page.WaitForTimeoutAsync(5000); // Extra time for slow deployments
+
+                return; // Success - exit retry loop
+            }
+            catch (Exception ex)
+            {
+                lastException = ex;
+                Console.WriteLine($"ExpandSearchAccordionSafely attempt {attempt}/{maxRetries} failed: {ex.Message}");
+                
+                if (attempt < maxRetries)
+                {
+                    // Wait before retry with exponential backoff
+                    await Arguments.Page.WaitForTimeoutAsync(3000 * attempt);
+                }
+            }
+        }
+
+        throw new Exception($"Failed to expand search accordion after {maxRetries} attempts. " +
+            $"This often indicates slow deployment environment or page structure changes. " +
+            $"Last error: {lastException?.Message}", lastException);
+    }
+
     public Task<SearchResultsPage> SearchByJobcenter(string jobcenterName = "København (10100)")
     {
         return Execute(async arguments =>
         {
-            // Wait for page to be fully loaded with enterprise timeout
+            // Wait for page to be fully loaded with timeout
             await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 45000 });
 
             // Additional wait to ensure all dynamic content is ready
             await Arguments.Page.WaitForTimeoutAsync(3000);
 
-            // Expand the search accordion
-            var accordionHeader = Arguments.Page.Locator(".simpleAccordionHeader").First;
-            await accordionHeader.ClickAsync();
-
-            // Wait for accordion content to be visible with robust timeout
-            var accordionContent = Arguments.Page.Locator(".simpleAccordionContent").First;
-            await accordionContent.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 45000 });
-
-            // Additional wait for accordion content to fully render
-            await Arguments.Page.WaitForTimeoutAsync(2000);
+            // Accordion expansion with retry logic
+            await ExpandSearchAccordionSafely();
 
             // Interact with Jobcenter dropdown using Chosen.js - with robust error handling
             try
@@ -106,7 +151,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
                 throw new Exception($"Failed to click search button: {ex.Message}", ex);
             }
 
-            // Wait for results to load with enterprise-level robustness
+            // Wait for results to load with robustness
             try
             {
                 await Arguments.Page.WaitForSelectorAsync(".simpleAccordionContainer:has-text('Resultater')", new()

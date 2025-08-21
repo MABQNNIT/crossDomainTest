@@ -55,65 +55,132 @@ public class UnemploymentRegistrationFlowPage : JobnetClassicPageObjectBase<Unem
 
     public async Task<UnemploymentRegistrationFlowPage> SelectBenefitTypeAndContinue(bool seekSocialSecurityBenefit = false)
     {
-        try
+        const int maxRetries = 3;
+        Exception? lastException = null;
+
+        for (int attempt = 1; attempt <= maxRetries; attempt++)
         {
-            // Wait for the form to be visible
-            await _nextButton.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 10000 });
-
-            // Select the appropriate radio button
-            if (seekSocialSecurityBenefit)
+            try
             {
-                await _socialSecurityBenefitRadio.CheckAsync();
+                Console.WriteLine($"🎯 Attempt {attempt}: Selecting benefit type: {(seekSocialSecurityBenefit ? "Social Security" : "Unemployment")}");
+                
+                // ENTERPRISE FIX: Wait for the form to be visible with extended timeout
+                await _nextButton.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 45000 });
+
+                // Select the appropriate radio button with proper validation
+                var selectedRadio = seekSocialSecurityBenefit ? _socialSecurityBenefitRadio : _unemploymentBenefitRadio;
+                
+                await selectedRadio.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 30000 });
+                await selectedRadio.CheckAsync();
+
+                // ENTERPRISE FIX: Verify the selection was made
+                bool isChecked = await selectedRadio.IsCheckedAsync();
+                if (!isChecked)
+                {
+                    throw new Exception($"Failed to select radio button for {(seekSocialSecurityBenefit ? "social security" : "unemployment")} benefit");
+                }
+
+                Console.WriteLine("✅ Benefit type selected successfully");
+
+                // Wait for the button to be enabled with extended timeout
+                await _nextButton.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 30000 });
+                
+                // ENTERPRISE FIX: Wait for button to be enabled with retry logic
+                int enabledWaitCount = 0;
+                while (!await _nextButton.IsEnabledAsync() && enabledWaitCount < 10)
+                {
+                    await Arguments.Page.WaitForTimeoutAsync(500);
+                    enabledWaitCount++;
+                }
+
+                if (!await _nextButton.IsEnabledAsync())
+                {
+                    throw new Exception("Next button is disabled after selection, cannot proceed");
+                }
+
+                Console.WriteLine("🔄 Clicking Next button...");
+                await _nextButton.ClickAsync();
+
+                // ENTERPRISE FIX: Wait for proper navigation completion
+                await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 45000 });
+                
+                Console.WriteLine("✅ Successfully proceeded to next step");
+                return this;
             }
-            else
+            catch (Exception ex)
             {
-                await _unemploymentBenefitRadio.CheckAsync();
+                lastException = ex;
+                if (attempt < maxRetries)
+                {
+                    Console.WriteLine($"⚠️ Attempt {attempt} failed: {ex.Message}. Retrying in 2 seconds...");
+                    await Arguments.Page.WaitForTimeoutAsync(2000);
+                }
             }
-
-            // Wait for the button to be enabled
-            await _nextButton.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 5000 });
-            if (!await _nextButton.IsEnabledAsync())
-            {
-                throw new Exception("Next button is disabled, cannot proceed.");
-            }
-
-            // Click the Next button
-            await _nextButton.ClickAsync();
-
-            // Wait for navigation or page update
-            await Task.Delay(2000);
-            return this;
         }
-        catch (Exception ex)
-        {
-            throw new Exception($"Exception: {ex.Message}");
-        }
+
+        Console.WriteLine($"❌ Failed to select benefit type and continue after {maxRetries} attempts");
+        throw new Exception($"Failed to select benefit type and continue after {maxRetries} attempts. Last error: {lastException?.Message}", lastException);
     }
 
     public Task<UnemploymentRegistrationReceiptPage> SaveRegistration()
     {
         return Execute(async arguments =>
         {
-            try
+            const int maxRetries = 3;
+            Exception? lastException = null;
+
+            for (int attempt = 1; attempt <= maxRetries; attempt++)
             {
-                // Wait for save button to be visible and enabled
-                await _saveButton.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 10000 });
-                if (!await _saveButton.IsEnabledAsync())
+                try
                 {
-                    throw new Exception("Save button is disabled, cannot proceed.");
+                    Console.WriteLine($"💾 Attempt {attempt}: Saving unemployment registration...");
+                    
+                    // ENTERPRISE FIX: Wait for save button to be visible and enabled with extended timeout
+                    await _saveButton.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 45000 });
+                    
+                    // ENTERPRISE FIX: Wait for button to be enabled with retry logic
+                    int enabledWaitCount = 0;
+                    while (!await _saveButton.IsEnabledAsync() && enabledWaitCount < 20)
+                    {
+                        await Arguments.Page.WaitForTimeoutAsync(500);
+                        enabledWaitCount++;
+                    }
+
+                    if (!await _saveButton.IsEnabledAsync())
+                    {
+                        throw new Exception("Save button is disabled after waiting, cannot proceed");
+                    }
+
+                    // ENTERPRISE FIX: Set up response monitoring with extended timeout for slow environments
+                    var responseTask = Arguments.Page.WaitForResponseAsync(response => 
+                        response.Url.Contains("/CV/Citizen/Enrollment/Receipt") && response.Status == 200, 
+                        new() { Timeout = 60000 }); // Extended timeout for pipeline
+
+                    Console.WriteLine("🔄 Clicking Save button...");
+                    await _saveButton.ClickAsync();
+                    
+                    Console.WriteLine("⏳ Waiting for enrollment receipt response...");
+                    var response = await responseTask;
+
+                    // ENTERPRISE FIX: Wait for page to fully load after save
+                    await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 45000 });
+                    
+                    Console.WriteLine("✅ Registration saved successfully");
+                    return new UnemploymentRegistrationReceiptPage(arguments);
                 }
-
-                var responseTask = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/CV/Citizen/Enrollment/Receipt") && response.Status == 200, new() { Timeout = 30000 });
-                await _saveButton.ClickAsync();
-                var response = await responseTask;
-
-                await Task.Delay(3000);
-                return new UnemploymentRegistrationReceiptPage(arguments);
+                catch (Exception ex)
+                {
+                    lastException = ex;
+                    if (attempt < maxRetries)
+                    {
+                        Console.WriteLine($"⚠️ Attempt {attempt} failed to save registration: {ex.Message}. Retrying in 3 seconds...");
+                        await Arguments.Page.WaitForTimeoutAsync(3000);
+                    }
+                }
             }
-            catch (Exception ex)
-            {
-                throw new Exception($"Exception: {ex.Message}");
-            }
+
+            Console.WriteLine($"❌ Failed to save registration after {maxRetries} attempts");
+            throw new Exception($"Failed to save unemployment registration after {maxRetries} attempts. Last error: {lastException?.Message}", lastException);
         });
     }
 }

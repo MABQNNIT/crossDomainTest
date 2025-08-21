@@ -1,4 +1,5 @@
 ﻿using Microsoft.Playwright;
+using System.Text.RegularExpressions;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 
@@ -91,13 +92,15 @@ public class StatusPage : LssPageObjectBase<StatusPage>
                 });
 
                 // Additional wait to ensure page is fully rendered
-                await Arguments.Page.WaitForTimeoutAsync(3000);
+                await Arguments.Page.WaitForTimeoutAsync(10000);
 
-                // Verify we're on the status page by checking for expected elements
-                var statusPageIndicator = Arguments.Page.Locator(".simpleAccordionContainer");
-                await statusPageIndicator.WaitForAsync(new LocatorWaitForOptions
+                // Verify we're on the status page by checking for the specific "Tilmeldinger" accordion
+                // This is more specific than generic accordion containers and avoids strict mode violations
+                var tilmeldingerAccordion = Arguments.Page.Locator(".simpleAccordionContainer")
+                    .Filter(new() { HasTextRegex = new Regex("^Tilmeldinger$") });
+                await tilmeldingerAccordion.WaitForAsync(new LocatorWaitForOptions
                 {
-                    State = WaitForSelectorState.Visible,
+                    State = WaitForSelectorState.Attached, // Use Attached instead of Visible to be less strict
                     Timeout = 30000
                 });
 

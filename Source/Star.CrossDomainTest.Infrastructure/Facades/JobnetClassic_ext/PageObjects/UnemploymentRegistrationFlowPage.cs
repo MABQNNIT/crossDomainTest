@@ -25,32 +25,71 @@ public class UnemploymentRegistrationFlowPage : JobnetClassicPageObjectBase<Unem
 
     public async Task<UnemploymentRegistrationFlowPage> SelectUnemploymentLevelAndContinue(bool fullyUnemployed = true)
     {
-        try
+        const int maxRetries = 3;
+        Exception? lastException = null;
+
+        for (int attempt = 1; attempt <= maxRetries; attempt++)
         {
-            // Wait for the unemployment level form to load
-            await _fullUnemploymentRadio.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 10000 });
-
-            // Select full or partial unemployment
-            if (fullyUnemployed)
+            try
             {
-                await _fullUnemploymentRadio.CheckAsync();
+                Console.WriteLine($"🎯 Attempt {attempt}: Selecting unemployment level: {(fullyUnemployed ? "Full" : "Partial")}");
+                
+                // Wait for the unemployment level form to load with extended timeout
+                await _fullUnemploymentRadio.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 45000 });
+
+                // Select full or partial unemployment with proper validation
+                var selectedRadio = fullyUnemployed ? _fullUnemploymentRadio : _partialUnemploymentRadio;
+                
+                await selectedRadio.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 30000 });
+                await selectedRadio.CheckAsync();
+
+                // Verify the selection was made
+                bool isChecked = await selectedRadio.IsCheckedAsync();
+                if (!isChecked)
+                {
+                    throw new Exception($"Failed to select {(fullyUnemployed ? "full" : "partial")} unemployment radio button");
+                }
+
+                Console.WriteLine("✅ Unemployment level selected successfully");
+
+                // Wait for Next button to be available and enabled
+                await _nextButton.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 30000 });
+                
+                // Wait for button to be enabled with retry logic
+                int enabledWaitCount = 0;
+                while (!await _nextButton.IsEnabledAsync() && enabledWaitCount < 10)
+                {
+                    await Arguments.Page.WaitForTimeoutAsync(500);
+                    enabledWaitCount++;
+                }
+
+                if (!await _nextButton.IsEnabledAsync())
+                {
+                    throw new Exception("Next button is disabled after unemployment level selection, cannot proceed");
+                }
+
+                Console.WriteLine("🔄 Clicking Next button...");
+                await _nextButton.ClickAsync();
+
+                // Wait for proper navigation completion instead of arbitrary Task.Delay
+                await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 45000 });
+                
+                Console.WriteLine("✅ Successfully proceeded to next step");
+                return this;
             }
-            else
+            catch (Exception ex)
             {
-                await _partialUnemploymentRadio.CheckAsync();
+                lastException = ex;
+                if (attempt < maxRetries)
+                {
+                    Console.WriteLine($"⚠️ Attempt {attempt} failed: {ex.Message}. Retrying in 2 seconds...");
+                    await Arguments.Page.WaitForTimeoutAsync(2000);
+                }
             }
-
-            // Click Next button
-            await _nextButton.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 5000 });
-            await _nextButton.ClickAsync();
-
-            await Task.Delay(2000);
-            return this;
         }
-        catch (Exception ex)
-        {
-            throw;
-        }
+
+        Console.WriteLine($"❌ Failed to select unemployment level and continue after {maxRetries} attempts");
+        throw new Exception($"Failed to select unemployment level and continue after {maxRetries} attempts. Last error: {lastException?.Message}", lastException);
     }
 
     public async Task<UnemploymentRegistrationFlowPage> SelectBenefitTypeAndContinue(bool seekSocialSecurityBenefit = false)
@@ -64,7 +103,7 @@ public class UnemploymentRegistrationFlowPage : JobnetClassicPageObjectBase<Unem
             {
                 Console.WriteLine($"🎯 Attempt {attempt}: Selecting benefit type: {(seekSocialSecurityBenefit ? "Social Security" : "Unemployment")}");
                 
-                // ENTERPRISE FIX: Wait for the form to be visible with extended timeout
+                // Wait for the form to be visible with extended timeout
                 await _nextButton.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 45000 });
 
                 // Select the appropriate radio button with proper validation
@@ -73,7 +112,7 @@ public class UnemploymentRegistrationFlowPage : JobnetClassicPageObjectBase<Unem
                 await selectedRadio.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 30000 });
                 await selectedRadio.CheckAsync();
 
-                // ENTERPRISE FIX: Verify the selection was made
+                // Verify the selection was made
                 bool isChecked = await selectedRadio.IsCheckedAsync();
                 if (!isChecked)
                 {
@@ -85,7 +124,7 @@ public class UnemploymentRegistrationFlowPage : JobnetClassicPageObjectBase<Unem
                 // Wait for the button to be enabled with extended timeout
                 await _nextButton.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 30000 });
                 
-                // ENTERPRISE FIX: Wait for button to be enabled with retry logic
+                // Wait for button to be enabled with retry logic
                 int enabledWaitCount = 0;
                 while (!await _nextButton.IsEnabledAsync() && enabledWaitCount < 10)
                 {
@@ -101,7 +140,7 @@ public class UnemploymentRegistrationFlowPage : JobnetClassicPageObjectBase<Unem
                 Console.WriteLine("🔄 Clicking Next button...");
                 await _nextButton.ClickAsync();
 
-                // ENTERPRISE FIX: Wait for proper navigation completion
+                // Wait for proper navigation completion
                 await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 45000 });
                 
                 Console.WriteLine("✅ Successfully proceeded to next step");
@@ -135,10 +174,10 @@ public class UnemploymentRegistrationFlowPage : JobnetClassicPageObjectBase<Unem
                 {
                     Console.WriteLine($"💾 Attempt {attempt}: Saving unemployment registration...");
                     
-                    // ENTERPRISE FIX: Wait for save button to be visible and enabled with extended timeout
+                    // Wait for save button to be visible and enabled with extended timeout
                     await _saveButton.WaitForAsync(new LocatorWaitForOptions { State = WaitForSelectorState.Visible, Timeout = 45000 });
                     
-                    // ENTERPRISE FIX: Wait for button to be enabled with retry logic
+                    // Wait for button to be enabled with retry logic
                     int enabledWaitCount = 0;
                     while (!await _saveButton.IsEnabledAsync() && enabledWaitCount < 20)
                     {
@@ -151,7 +190,7 @@ public class UnemploymentRegistrationFlowPage : JobnetClassicPageObjectBase<Unem
                         throw new Exception("Save button is disabled after waiting, cannot proceed");
                     }
 
-                    // ENTERPRISE FIX: Set up response monitoring with extended timeout for slow environments
+                    // Set up response monitoring with extended timeout for slow environments
                     var responseTask = Arguments.Page.WaitForResponseAsync(response => 
                         response.Url.Contains("/CV/Citizen/Enrollment/Receipt") && response.Status == 200, 
                         new() { Timeout = 60000 }); // Extended timeout for pipeline
@@ -162,7 +201,7 @@ public class UnemploymentRegistrationFlowPage : JobnetClassicPageObjectBase<Unem
                     Console.WriteLine("⏳ Waiting for enrollment receipt response...");
                     var response = await responseTask;
 
-                    // ENTERPRISE FIX: Wait for page to fully load after save
+                    // Wait for page to fully load after save
                     await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 45000 });
                     
                     Console.WriteLine("✅ Registration saved successfully");

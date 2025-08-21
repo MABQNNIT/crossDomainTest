@@ -104,12 +104,12 @@ public class MyPage : JobnetClassicPageObjectBase<MyPage>
     {
         try
         {
-            // Use a shorter timeout and just check visibility directly
-            // If the element is not found quickly, assume not logged in
+            // Use a reasonable timeout for pipeline environments
+            // If the element is not found, assume not logged in
             await _logoutLink.WaitForAsync(new LocatorWaitForOptions
             {
                 State = WaitForSelectorState.Visible,
-                Timeout = 5000  // Reduced from 15000 to 5000
+                Timeout = 15000  // Increased back to 15000 for pipeline reliability
             });
 
             return await _logoutLink.IsVisibleAsync();

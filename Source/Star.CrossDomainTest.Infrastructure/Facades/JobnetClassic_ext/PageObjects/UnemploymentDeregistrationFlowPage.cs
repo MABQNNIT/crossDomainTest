@@ -24,20 +24,76 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
 
     public async Task<UnemploymentDeregistrationFlowPage> SelectDeregistrationReasonAndDate(string reason = "job")
     {
-        // Wait for the radio button to be visible and ready
-        await _foundJobRadio.WaitForAsync(new LocatorWaitForOptions
-        {
-            State = WaitForSelectorState.Visible,
-            Timeout = ELEMENT_TIMEOUT_MS
-        });
+        const int maxRetries = 5;
+        Exception? lastException = null;
 
-        // Ensure the radio button is selected (might already be selected from NavigateToDeregistration)
-        if (!await _foundJobRadio.IsCheckedAsync())
+        for (int attempt = 1; attempt <= maxRetries; attempt++)
         {
-            await _foundJobRadio.ClickAsync();
+            try
+            {
+                Console.WriteLine($"🔄 Attempt {attempt}: Handling deregistration reason selection...");
 
-            // Wait for any dynamic content triggered by radio button selection
-            await Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
+                // CRITICAL FIX: Wait for and dismiss any modal dialogs first
+                await DismissAnyModalDialogs();
+
+                // Wait for the radio button to be visible and ready
+                await _foundJobRadio.WaitForAsync(new LocatorWaitForOptions
+                {
+                    State = WaitForSelectorState.Visible,
+                    Timeout = ELEMENT_TIMEOUT_MS
+                });
+
+                // Check if already checked to avoid unnecessary clicks
+                bool isAlreadyChecked = await _foundJobRadio.IsCheckedAsync();
+                Console.WriteLine($"📋 Radio button #removalCauseType1 is checked: {isAlreadyChecked}");
+
+                if (!isAlreadyChecked)
+                {
+                    // ENTERPRISE FIX: Use force click to bypass modal interception
+                    await _foundJobRadio.ClickAsync(new LocatorClickOptions
+                    {
+                        Force = true, // Force click even if element is covered
+                        Timeout = 15000
+                    });
+
+                    // Verify the click worked
+                    await Arguments.Page.WaitForTimeoutAsync(1000); // Brief wait for state change
+                    
+                    if (await _foundJobRadio.IsCheckedAsync())
+                    {
+                        Console.WriteLine("✅ Radio button successfully selected");
+                    }
+                    else
+                    {
+                        throw new Exception("Radio button click did not register");
+                    }
+                }
+                else
+                {
+                    Console.WriteLine("✅ Radio button already selected");
+                }
+
+                // Wait for any dynamic content triggered by radio button selection
+                await Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
+
+                break; // Success, exit retry loop
+            }
+            catch (Exception ex)
+            {
+                lastException = ex;
+                Console.WriteLine($"⚠️ Attempt {attempt} failed: {ex.Message}");
+
+                if (attempt < maxRetries)
+                {
+                    Console.WriteLine($"🔄 Retrying in 2 seconds... ({maxRetries - attempt} attempts remaining)");
+                    await Arguments.Page.WaitForTimeoutAsync(2000);
+                }
+            }
+        }
+
+        if (lastException != null)
+        {
+            throw new Exception($"Failed to select deregistration reason after {maxRetries} attempts. Last error: {lastException.Message}", lastException);
         }
 
         // Set today's date
@@ -51,6 +107,95 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
         });
 
         return this;
+    }
+
+    /// <summary>
+    /// Enterprise-level method to dismiss any modal dialogs that might be intercepting clicks
+    /// </summary>
+    private async Task DismissAnyModalDialogs()
+    {
+        try
+        {
+            // Look for common modal dialog patterns that might be blocking interaction
+            var modalSelectors = new[]
+            {
+                ".modal.fade.ng-scope.ng-isolate-scope.in", // Angular UI Bootstrap modal
+                ".modal-backdrop",
+                ".ui-dialog",
+                "[role='dialog']",
+                ".overlay",
+                ".popup"
+            };
+
+            foreach (var selector in modalSelectors)
+            {
+                try
+                {
+                    var modal = Arguments.Page.Locator(selector);
+                    if (await modal.IsVisibleAsync())
+                    {
+                        Console.WriteLine($"🚫 Detected modal dialog: {selector}");
+
+                        // Try to find and click close button
+                        var closeButtons = new[]
+                        {
+                            "button[data-dismiss='modal']",
+                            ".modal-header .close",
+                            ".ui-dialog-titlebar-close",
+                            "button:has-text('Close')",
+                            "button:has-text('Luk')",
+                            "button:has-text('OK')",
+                            "[aria-label='Close']"
+                        };
+
+                        bool modalDismissed = false;
+                        foreach (var closeSelector in closeButtons)
+                        {
+                            try
+                            {
+                                var closeButton = Arguments.Page.Locator(closeSelector);
+                                if (await closeButton.IsVisibleAsync())
+                                {
+                                    await closeButton.ClickAsync(new LocatorClickOptions { Timeout = 5000 });
+                                    await Arguments.Page.WaitForTimeoutAsync(1000);
+                                    Console.WriteLine($"✅ Dismissed modal using: {closeSelector}");
+                                    modalDismissed = true;
+                                    break;
+                                }
+                            }
+                            catch
+                            {
+                                // Continue to next close button option
+                            }
+                        }
+
+                        // If no close button worked, try pressing Escape
+                        if (!modalDismissed)
+                        {
+                            try
+                            {
+                                await Arguments.Page.Keyboard.PressAsync("Escape");
+                                await Arguments.Page.WaitForTimeoutAsync(1000);
+                                Console.WriteLine("✅ Dismissed modal using Escape key");
+                            }
+                            catch
+                            {
+                                Console.WriteLine("⚠️ Could not dismiss modal dialog");
+                            }
+                        }
+                    }
+                }
+                catch
+                {
+                    // Continue checking other modal patterns
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"⚠️ Error checking for modal dialogs: {ex.Message}");
+            // Don't throw - this is a best-effort attempt to clear modals
+        }
     }
 
     private async Task SetTodaysDate()

@@ -31,9 +31,7 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
         {
             try
             {
-                Console.WriteLine($"🔄 Attempt {attempt}: Handling deregistration reason selection...");
-
-                // CRITICAL FIX: Wait for and dismiss any modal dialogs first
+                // Wait for and dismiss any modal dialogs first
                 await DismissAnyModalDialogs();
 
                 // Wait for the radio button to be visible and ready
@@ -123,8 +121,6 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
                     var modal = Arguments.Page.Locator(selector);
                     if (await modal.IsVisibleAsync())
                     {
-                        Console.WriteLine($"🚫 Detected modal dialog: {selector}");
-
                         // Try to find and click close button
                         var closeButtons = new[]
                         {
@@ -147,7 +143,6 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
                                 {
                                     await closeButton.ClickAsync(new LocatorClickOptions { Timeout = 5000 });
                                     await Arguments.Page.WaitForTimeoutAsync(1000);
-                                    Console.WriteLine($"✅ Dismissed modal using: {closeSelector}");
                                     modalDismissed = true;
                                     break;
                                 }
@@ -161,16 +156,8 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
                         // If no close button worked, try pressing Escape
                         if (!modalDismissed)
                         {
-                            try
-                            {
-                                await Arguments.Page.Keyboard.PressAsync("Escape");
-                                await Arguments.Page.WaitForTimeoutAsync(1000);
-                                Console.WriteLine("✅ Dismissed modal using Escape key");
-                            }
-                            catch
-                            {
-                                Console.WriteLine("⚠️ Could not dismiss modal dialog");
-                            }
+                            await Arguments.Page.Keyboard.PressAsync("Escape");
+                            await Arguments.Page.WaitForTimeoutAsync(1000);
                         }
                     }
                 }
@@ -182,8 +169,6 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
         }
         catch (Exception ex)
         {
-            Console.WriteLine($"⚠️ Error checking for modal dialogs: {ex.Message}");
-            // Don't throw - this is a best-effort attempt to clear modals
         }
     }
 

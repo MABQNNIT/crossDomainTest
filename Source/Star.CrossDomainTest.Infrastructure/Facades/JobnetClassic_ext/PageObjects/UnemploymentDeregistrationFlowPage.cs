@@ -45,11 +45,10 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
 
                 // Check if already checked to avoid unnecessary clicks
                 bool isAlreadyChecked = await _foundJobRadio.IsCheckedAsync();
-                Console.WriteLine($"📋 Radio button #removalCauseType1 is checked: {isAlreadyChecked}");
 
                 if (!isAlreadyChecked)
                 {
-                    // ENTERPRISE FIX: Use force click to bypass modal interception
+                    // Use force click to bypass modal interception
                     await _foundJobRadio.ClickAsync(new LocatorClickOptions
                     {
                         Force = true, // Force click even if element is covered
@@ -57,20 +56,12 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
                     });
 
                     // Verify the click worked
-                    await Arguments.Page.WaitForTimeoutAsync(1000); // Brief wait for state change
+                    await Arguments.Page.WaitForTimeoutAsync(3000); // Brief wait for state change
                     
-                    if (await _foundJobRadio.IsCheckedAsync())
-                    {
-                        Console.WriteLine("✅ Radio button successfully selected");
-                    }
-                    else
+                    if (!await _foundJobRadio.IsCheckedAsync())
                     {
                         throw new Exception("Radio button click did not register");
                     }
-                }
-                else
-                {
-                    Console.WriteLine("✅ Radio button already selected");
                 }
 
                 // Wait for any dynamic content triggered by radio button selection
@@ -81,11 +72,9 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
             catch (Exception ex)
             {
                 lastException = ex;
-                Console.WriteLine($"⚠️ Attempt {attempt} failed: {ex.Message}");
 
                 if (attempt < maxRetries)
                 {
-                    Console.WriteLine($"🔄 Retrying in 2 seconds... ({maxRetries - attempt} attempts remaining)");
                     await Arguments.Page.WaitForTimeoutAsync(2000);
                 }
             }

@@ -99,7 +99,7 @@ public class UnemploymentDeregistrationFlowPage : JobnetClassicPageObjectBase<Un
     }
 
     /// <summary>
-    /// Enterprise-level method to dismiss any modal dialogs that might be intercepting clicks
+    /// Method to dismiss any modal dialogs that might be intercepting clicks
     /// </summary>
     private async Task DismissAnyModalDialogs()
     {

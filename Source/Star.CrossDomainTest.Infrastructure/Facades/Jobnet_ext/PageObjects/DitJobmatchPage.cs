@@ -70,7 +70,7 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         //waits
         _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
-        _waitCallResponse200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/FindJob/Search?") && response.Status == 200);
+        _waitCallResponse200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/OccupationSearch?searchString") && response.Status == 200);
 
     }
 

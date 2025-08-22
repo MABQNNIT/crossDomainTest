@@ -1,4 +1,5 @@
-﻿using Microsoft.VisualStudio.TestPlatform.ObjectModel;
+﻿using Microsoft.Playwright;
+using Microsoft.VisualStudio.TestPlatform.ObjectModel;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
@@ -16,8 +17,8 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 [TestFixture]
 [Category("UiTest")]
 
-public class JobnetTest : TestBase
-{
+public class JobnetTest : TestBase{
+    
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
@@ -192,8 +193,7 @@ public class JobnetTest : TestBase
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
-            FindJobPage findJobForside = await loginpage.LogInAs(TestUsers.Tore);
-            await findJobForside.AcceptCookies();
+            FindJobPage findJobForside = await loginpage.LogInAs(TestUsers.Tore);            
             await findJobForside.SoegningFindJob();
         }
     }
@@ -214,7 +214,7 @@ public class JobnetTest : TestBase
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind();
             await findJobUdenLogind.SoegningFindJobUdenLogInd();
-            //Thread.Sleep(3000);
+            
         }
     }
     /*
@@ -473,7 +473,7 @@ public class JobnetTest : TestBase
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
             await loginPage.AcceptCookies();
-            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
+            //FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             HjaelpOgSupportPage hjaelpOgSupport = await loginPage.OpenHjaelpOgSupport();
             await hjaelpOgSupport.OpretSupportSagForBorger();
             
@@ -503,7 +503,7 @@ public class JobnetTest : TestBase
             JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
             await loginPage.AcceptCookies();
-            FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
+            //FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);            
             HjaelpOgSupportPage hjaelpOgSupport = await loginPage.OpenHjaelpOgSupport();
             await hjaelpOgSupport.OpretSupportSagForFirma();
             
@@ -544,6 +544,46 @@ public class JobnetTest : TestBase
         }
     }
 
+    [Test, Owner(Team.Kontaktforloeb)]
+    [JiraIssue("KON-8637")]
+    [Category("Miljoesikring")]
+    public async Task TestRaskmelding()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
+        {
+            LssTestContext lssContext = await executor.CreateLssContext();
+            FrontPage frontPage = await lssContext.GotoFrontPage();
+
+            //  Find person, der er Dagpengemodtager og sygemeldt (har fravaer 11)
+            //  Af hensyn til time-out, henter vi kun eet soegeresultat
+
+            AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearchPage();
+            SearchOptions options = SearchOptionsBuilder.Create().AsDagpengeModtager().WithAbsence("11").WithRows(1).Build();
+            var testMitIDUsername = await searchPage.GetRandomTestMitID(options);
+
+            TestUser testUser = new TestUser(testMitIDUsername, "Test1234");
+
+            JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
+            LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(testUser);
+            DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
+            MeldDigSygRaskPage meldDigSygRaskPage = await ditJobnetPage.OpenMeldDigSygRask();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+            meldDigSygRaskPage = await meldDigSygRaskPage.ClickMeldDigRaskButton();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+            meldDigSygRaskPage = await meldDigSygRaskPage.ClickGemOgFortsaetButton();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+            meldDigSygRaskPage = await meldDigSygRaskPage.ClickBekraeftRaskmeldingButton();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+            meldDigSygRaskPage = await meldDigSygRaskPage.ClickFortsaetButton();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+        }
+    }
+
     public static class SearchOptionsTestCases
     {
         public static IEnumerable<TestCaseData> EnrollmentCases
@@ -554,12 +594,13 @@ public class JobnetTest : TestBase
                     SearchOptionsBuilder.Create().IngenKontaktgruppe()
                         .WithEnrollmentValue("0")
                         .WithInsuredValue("1")
-                        .WithHasJobnetAccount("0")
-                        .WithHasIntegrationContract("0")
+                        //.WithHasJobnetAccount("0")
+                        .WithHasNoContactGroupIndex("0")
+                        //.WithHasIntegrationContract("0")
                         .WithHasUnemploymentCounters("0")
-                        .WithHasNotAbsence("1")
-                        .WithBirthdateFrom("01-01-1960")
-                        .WithBirthdateTo("01-01-1995")
+                        .WithHasNoAbsence("1")
+                        //.WithBirthdateFrom("06-05-1990")
+                        //.WithBirthdateTo("06-05-1995")                        
                         .Build()
                 ).SetName("TestJobnetTilmeldDagpengemodtager");
 
@@ -567,12 +608,14 @@ public class JobnetTest : TestBase
                     SearchOptionsBuilder.Create().IngenKontaktgruppe()
                         .WithEnrollmentValue("0")
                         .WithInsuredValue("0")
-                        .WithHasJobnetAccount("0")
-                        .WithHasIntegrationContract("0")
+                        //.WithHasJobnetAccount("0")
+                        .WithHasNoContactGroupIndex("0")
+                        //.WithHasIntegrationContract("0")
+                        .WithHasNoContactGroupIndex("2")
                         .WithHasUnemploymentCounters("0")
-                        .WithHasNotAbsence("1")
-                        .WithBirthdateFrom("01-01-1960")
-                        .WithBirthdateTo("01-01-1995")
+                        .WithHasNoAbsence("1")
+                        //.WithBirthdateFrom("06-05-1990")
+                        //.WithBirthdateTo("06-05-1995")                        
                         .Build()
                 ).SetName("TestJobnetTilmeldKontanthjælpsmodtager");
             }
@@ -586,12 +629,13 @@ public class JobnetTest : TestBase
                     SearchOptionsBuilder.Create().IngenKontaktgruppe()
                         .WithEnrollmentValue("0")
                         .WithInsuredValue("1")
-                        .WithHasJobnetAccount("0")
-                        .WithHasIntegrationContract("0")
+                        //.WithHasJobnetAccount("0")
+                        .WithHasNoContactGroupIndex("0")
+                        //.WithHasIntegrationContract("0")
                         .WithHasUnemploymentCounters("0")
-                        .WithHasNotAbsence("1")
-                        .WithBirthdateFrom("01-01-1960")
-                        .WithBirthdateTo("01-01-1995")
+                        .WithHasNoAbsence("1")
+                        //.WithBirthdateFrom("06-05-2003")
+                        //.WithBirthdateTo("06-05-2005")                        
                         .Build()
                 ).SetName("TestJobnetDineOpgaverDagpengemodtagerFørsteGang");
 
@@ -599,12 +643,13 @@ public class JobnetTest : TestBase
                     SearchOptionsBuilder.Create().IngenKontaktgruppe()
                         .WithEnrollmentValue("0")
                         .WithInsuredValue("0")
-                        .WithHasJobnetAccount("0")
-                        .WithHasIntegrationContract("0")
+                        //.WithHasJobnetAccount("0")
+                        .WithHasNoContactGroupIndex("0")
+                        //.WithHasIntegrationContract("0")
                         .WithHasUnemploymentCounters("0")
-                        .WithHasNotAbsence("1")
-                        .WithBirthdateFrom("01-01-1960")
-                        .WithBirthdateTo("01-01-1995")
+                        .WithHasNoAbsence("1")
+                        //.WithBirthdateFrom("06-05-2003")
+                        //.WithBirthdateTo("06-05-2005")                        
                         .Build()
                 ).SetName("TestJobnetDineOpgaverKontanthjælpsmodtager");
             }

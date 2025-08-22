@@ -9,7 +9,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
     private readonly ILocator _searchfieldTypeAhead, _searchfieldCityOrArea, _searchButton, _sortBy, _moreFilterOptions, _employmentType,
                                 _employmentTerms, _workHours, _workHoursSlider, _workHoursSliderRhs, _workHoursSliderLhs, _occupationArea,
                                 _occupationGroup, _occupationName, _geographicType, _markedText;
-    private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponse200BFF, _waitJobAds;
+    private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponse200BFF, _waitForFiltersLoad, _waitJobAds;
 
 
     public FindJobUdenLogindPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
@@ -32,6 +32,16 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
         _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
         _waitCallResponse200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/FindJob/Search?") && response.Status == 200);
+        _waitForFiltersLoad = Arguments.Page.WaitForFunctionAsync(@"
+() => {
+    return Array.from(document.querySelectorAll('#employment-terms-dropdown option'))
+        .filter(o => o.value)
+        .some(o => {
+            const match = o.textContent.match(/\((\d+)\)/);
+            return match && parseInt(match[1]) > 0;
+        });
+}
+"); ;
         _waitJobAds = Arguments.Page.WaitForSelectorAsync(".card-content");
     }
 
@@ -67,6 +77,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
             await Expect(_employmentTerms).ToBeVisibleAsync();
             await _waitNetworkIdle;
             await _waitDOMContentLoaded;
+            await _waitForFiltersLoad;
 
             var optionTexts = await _employmentTerms
      .Locator("option:not([disabled])")
@@ -84,6 +95,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
                 await Expect(_employmentTerms).ToBeVisibleAsync();
                 await _employmentTerms.SelectOptionAsync(optionValue);
                 await Expect(_employmentTerms).ToHaveValueAsync(optionValue);
+
 
                 if (int.TryParse(Regex.Match(optionText, @"\((\d+)\)").Groups[1].Value, out int numberOfJobAds))
                 {

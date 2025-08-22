@@ -9,26 +9,71 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
     {
     }
 
+    /// <summary>
+    ///Method to safely expand search accordion with retry logic
+    /// </summary>
+    private async Task ExpandSearchAccordionSafely()
+    {
+        const int maxRetries = 3;
+        Exception? lastException = null;
+
+        for (int attempt = 1; attempt <= maxRetries; attempt++)
+        {
+            try
+            {
+                // Wait for accordion header to be available with extended timeout
+                var accordionHeader = Arguments.Page.Locator(".simpleAccordionHeader").First;
+                await accordionHeader.WaitForAsync(new LocatorWaitForOptions
+                {
+                    State = WaitForSelectorState.Visible,
+                    Timeout = 60000 // Extended timeout for slow pipeline environments
+                });
+
+                await accordionHeader.ClickAsync();
+
+                // Wait for accordion content to be visible with robust timeout
+                var accordionContent = Arguments.Page.Locator(".simpleAccordionContent").First;
+                await accordionContent.WaitForAsync(new LocatorWaitForOptions
+                {
+                    State = WaitForSelectorState.Visible,
+                    Timeout = 90000 // Extended timeout for slow pipeline environments
+                });
+
+                // Additional wait for accordion content to fully render
+                await Arguments.Page.WaitForTimeoutAsync(5000); // Extra time for slow deployments
+
+                return; // Success - exit retry loop
+            }
+            catch (Exception ex)
+            {
+                lastException = ex;
+                Console.WriteLine($"ExpandSearchAccordionSafely attempt {attempt}/{maxRetries} failed: {ex.Message}");
+                
+                if (attempt < maxRetries)
+                {
+                    // Wait before retry with exponential backoff
+                    await Arguments.Page.WaitForTimeoutAsync(3000 * attempt);
+                }
+            }
+        }
+
+        throw new Exception($"Failed to expand search accordion after {maxRetries} attempts. " +
+            $"This often indicates slow deployment environment or page structure changes. " +
+            $"Last error: {lastException?.Message}", lastException);
+    }
+
     public Task<SearchResultsPage> SearchByJobcenter(string jobcenterName = "København (10100)")
     {
         return Execute(async arguments =>
         {
-            // Wait for page to be fully loaded with enterprise timeout
+            // Wait for page to be fully loaded with timeout
             await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 45000 });
 
             // Additional wait to ensure all dynamic content is ready
             await Arguments.Page.WaitForTimeoutAsync(3000);
 
-            // Expand the search accordion
-            var accordionHeader = Arguments.Page.Locator(".simpleAccordionHeader").First;
-            await accordionHeader.ClickAsync();
-
-            // Wait for accordion content to be visible with robust timeout
-            var accordionContent = Arguments.Page.Locator(".simpleAccordionContent").First;
-            await accordionContent.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 45000 });
-
-            // Additional wait for accordion content to fully render
-            await Arguments.Page.WaitForTimeoutAsync(2000);
+            // Accordion expansion with retry logic
+            await ExpandSearchAccordionSafely();
 
             // Interact with Jobcenter dropdown using Chosen.js - with robust error handling
             try
@@ -106,7 +151,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
                 throw new Exception($"Failed to click search button: {ex.Message}", ex);
             }
 
-            // Wait for results to load with enterprise-level robustness
+            // Wait for results to load with robustness
             try
             {
                 await Arguments.Page.WaitForSelectorAsync(".simpleAccordionContainer:has-text('Resultater')", new()
@@ -129,8 +174,9 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
         });
     }
 
-    public async Task<string> GetCprNumberAsync(SearchOptions options)
+    public async Task<string> GetCprNumberAsync(SearchOptions options, int attempt = 1, int maxRetries = 3)
     {
+
         var helpPage = Arguments.Page;
     RETRY_LOOP:
         bool addressIsUnknown = true;
@@ -144,14 +190,20 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
             await SelectDropdownIfProvided(options.PersonCategoryIndex, "personCategory");
             await SelectDropdownIfProvided(options.ClientCategoryIndex, "clientCategory");
             await SelectDropdownIfProvided(options.ContactGroupIndex, "contactGroup");
-            await SelectDropdownIfProvided(options.Absence, "absenceType");
+            if (options.Absence is not null)
+            {
+                await helpPage.Locator("#hasNoAbsence").First.CheckAsync();
+                await SelectDropdownIfProvided(options.Absence, "absenceType");
+
+            }           
 
             await CheckCheckboxIfProvided(options.EnrollmentValue, "enrollment");
             await CheckCheckboxIfProvided(options.InsuredValue, "insured");
-            await CheckCheckboxIfProvided(options.HasJobnetAccount, "hasCv");
-            await CheckCheckboxIfProvided(options.HasIntegrationContract, "hasIntegrationContract");
+            //await CheckCheckboxIfProvided(options.HasJobnetAccount, "hasCv");
+            await CheckCheckboxIfProvided(options.HasNoContactGroup, "hasNoContactGroup");
+            //await CheckCheckboxIfProvided(options.HasIntegrationContract, "hasIntegrationContract");
             await CheckCheckboxIfProvided(options.HasUnemploymentCounters, "hasBenefitsGrading");
-            await CheckCheckboxIfProvided(options.HasNotAbsence, "hasNotAbsence");
+            await CheckCheckboxIfProvided(options.HasNoAbsence, "hasNoAbsence");
 
             // Birthdate range
             if (!string.IsNullOrEmpty(options.BirthdateFrom))
@@ -206,9 +258,28 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
 
             if (addressText.Contains("Ukendt vejnavn"))
             {
+                string currentUrl = helpPage.Url;
+                var uri = new Uri(currentUrl);
+
+                // scheme + host + optional port
+                string baseUrl = $"{uri.Scheme}://{uri.Authority}";
+
+
                 addressIsUnknown = true;
-                await helpPage.CloseAsync();
-                goto RETRY_LOOP;
+                await helpPage.GotoAsync(baseUrl + "/PersonAdvancedSearch/PersonAdvancedSearch");
+                
+                // If we have reached the maximum number of retries, throw an exception
+                if (attempt >= maxRetries)
+                {
+                    throw new Exception("Maximum number of retries reached. Unable to find a valid address.");
+                }
+                else
+                {
+                    attempt++;
+                    goto RETRY_LOOP;
+                    
+                }
+                    
             }
 
             await helpPage.GotoAsync("https://mitidsimulator.test-devtest4-nemlog-in.dk/");
@@ -312,8 +383,8 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
     }
 
     public async Task<string> GetRandomTestMitIDForTestPersonBuilder(string cpr, int attempt = 1, int maxRetries = 3)
-    {        
-        
+    {
+
         var helpPage = Arguments.Page;
         // Navigate to the specified site
         await helpPage.GotoAsync("https://mitidsimulator.test-devtest4-nemlog-in.dk/");
@@ -386,7 +457,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
     }
 
     public async Task<string> GetRandomTestMitIDFromTestPersonBuilder(string cpr, int attempt = 1, int maxRetries = 3)
-    {        
+    {
         var helpPage = Arguments.Page;
         // Navigate to the specified site
         await helpPage.GotoAsync("https://mitidsimulator.test-devtest4-nemlog-in.dk/");

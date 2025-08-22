@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Playwright;
 using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 
 namespace Star.CrossDomainTest.Infrastructure.UiTest;
@@ -73,6 +74,20 @@ public abstract class PageObjectBase<T> where T : PageObjectBase<T>
             await fn();
             await Task.Delay(delayInMs);
         }
+    }
+
+    /// <summary>
+    /// Fills texts on the input element and waits one second
+    /// </summary>
+    /// <param name="inputElement"></param>
+    /// <param name="text"></param>
+    /// <returns>Textbox with content</returns>
+    protected async Task InputTextAndWait(ILocator inputElement, string text, int delayInMs = 1000)
+    {
+        await inputElement.WaitForAsync(new() { Timeout = 10000 });
+        await inputElement.FillAsync(text);
+
+        await Task.Delay(delayInMs);
     }
 
     protected abstract string ExpectedTitleFragment { get; }

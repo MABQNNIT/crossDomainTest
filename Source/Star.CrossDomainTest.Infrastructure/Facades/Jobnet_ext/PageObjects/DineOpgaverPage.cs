@@ -14,7 +14,7 @@ public class DineOpgaverPage : JobnetPageObjectWithMenuBase<DineOpgaverPage>
     private readonly ILocator _bookMeetingButton, _immediateBookingButton, _immediateBookingCard, _expiredOccupationsButton, _jobmatchCvButton, _informationCvButton
         , _findTaskCards;
 
-    private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponseYourTasks200BFF, _waitCallResponseGetPostalDistricy200BFF;
+    private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponseYourTasks200BFF, _waitCallResponseGetPostalDistricy200BFF, _waitForLoadedContent;
 
 
     public DineOpgaverPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
@@ -33,6 +33,7 @@ public class DineOpgaverPage : JobnetPageObjectWithMenuBase<DineOpgaverPage>
         _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
         _waitCallResponseYourTasks200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/YourTasks") && response.Status == 200);
         _waitCallResponseGetPostalDistricy200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("bff/EksterneData/GetPostalDistricts?") && response.Status == 200);
+        _waitForLoadedContent = Arguments.Page.WaitForSelectorAsync("[class^='card-content']", new() { State = WaitForSelectorState.Attached });
 
     }
 
@@ -88,9 +89,13 @@ public class DineOpgaverPage : JobnetPageObjectWithMenuBase<DineOpgaverPage>
     public Task FindOpgaver()
     {
         return Execute(async arguments =>
-        {
-            var taskCards = await _findTaskCards.AllAsync();
+        {           
+            
             await _waitCallResponseYourTasks200BFF;
+            await _waitForLoadedContent;
+
+            var taskCards = await _findTaskCards.AllAsync();
+
             taskCards.Count.Should().BeGreaterThan(0, "der er ingen opgaver at finde på siden Dine Opgaver. Kontroller at der er opgaver tilgængelige i testmiljøet.");
             //Assert.That(taskCards.Count, Is.GreaterThan(0), "Der er ingen opgaver at finde på siden Dine Opgaver. Kontroller at der er opgaver tilgængelige i testmiljøet.");
         });

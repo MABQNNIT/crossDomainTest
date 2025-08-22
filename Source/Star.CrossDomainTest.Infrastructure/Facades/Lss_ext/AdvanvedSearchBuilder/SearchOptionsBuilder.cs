@@ -54,6 +54,12 @@ public class SearchOptionsBuilder : IContactGroupSelector
         return this;
     }
 
+    public SearchOptionsBuilder WithHasNoContactGroupIndex(string hasNoContactGroup)
+    {
+        _options = _options with { HasNoContactGroup = hasNoContactGroup };
+        return this;
+    }
+
     public SearchOptionsBuilder WithContactGroupIndex(string contactGroupIndex)
     {
         _options = _options with { ContactGroupIndex = contactGroupIndex };
@@ -72,17 +78,17 @@ public class SearchOptionsBuilder : IContactGroupSelector
         return this;
     }
 
-    public SearchOptionsBuilder WithHasJobnetAccount(string hasJobnetAccount)
+    /*public SearchOptionsBuilder WithHasJobnetAccount(string hasJobnetAccount)
     {
         _options = _options with { HasJobnetAccount = hasJobnetAccount };
         return this;
     }
-
+    
     public SearchOptionsBuilder WithHasIntegrationContract(string hasIntegrationContract)
     {
         _options = _options with { HasIntegrationContract = hasIntegrationContract };
         return this;
-    }
+    }*/
 
     public SearchOptionsBuilder WithHasUnemploymentCounters(string hasUnemploymentCounters)
     {
@@ -90,9 +96,9 @@ public class SearchOptionsBuilder : IContactGroupSelector
         return this;
     }
 
-    public SearchOptionsBuilder WithHasNotAbsence(string hasNotAbsence)
+    public SearchOptionsBuilder WithHasNoAbsence(string hasNoAbsence)
     {
-        _options = _options with { HasNotAbsence = hasNotAbsence };
+        _options = _options with { HasNoAbsence = hasNoAbsence };
         return this;
     }
 
@@ -114,9 +120,9 @@ public class SearchOptionsBuilder : IContactGroupSelector
         return this;
     }
 
-    public SearchOptionsBuilder WithRows(string rows)
+    public SearchOptionsBuilder WithRows(int rows)
     {
-        _options = _options with { Rows = rows };
+        _options = _options with { Rows = rows.ToString() };
         return this;
     }
 

@@ -1,7 +1,6 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Playwright;
 using Star.Foundation.Framework.Configuration;
-using System.Security.Cryptography.X509Certificates;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers
 {

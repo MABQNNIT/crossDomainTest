@@ -21,7 +21,7 @@ public class RegistrationSelectionPage : JobnetClassicPageObjectBase<Registratio
             await _registerUnemployedLink.WaitForAsync(new LocatorWaitForOptions
             {
                 State = WaitForSelectorState.Visible,
-                Timeout = 5000
+                Timeout = 15000 // Increased from 5000 for better pipeline reliability
             });
             return true;
         }

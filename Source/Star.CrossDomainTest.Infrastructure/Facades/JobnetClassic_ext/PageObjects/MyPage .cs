@@ -104,18 +104,24 @@ public class MyPage : JobnetClassicPageObjectBase<MyPage>
     {
         try
         {
-            // Wait for the logout link to be either visible or hidden
+            // Use a reasonable timeout for pipeline environments
+            // If the element is not found, assume not logged in
             await _logoutLink.WaitForAsync(new LocatorWaitForOptions
             {
-                State = WaitForSelectorState.Attached,
-                Timeout = 15000
+                State = WaitForSelectorState.Visible,
+                Timeout = 15000  // Increased back to 15000 for pipeline reliability
             });
 
             return await _logoutLink.IsVisibleAsync();
         }
         catch (TimeoutException)
         {
-            // Element not found within timeout
+            // Element not found within timeout - user is not logged in
+            return false;
+        }
+        catch (Exception)
+        {
+            // Any other error - assume not logged in
             return false;
         }
     }

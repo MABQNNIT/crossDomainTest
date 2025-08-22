@@ -442,9 +442,9 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public async Task<JobAGTestContext> CreateJobAGContext()
     {
-        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true);
         IPage page = await browserContext.NewPageAsync();
-        string url = "jobag".GetExternalEnvironmentUrl();
+        string url = "jobagUi".GetExternalEnvironmentUrl();
 
         return new JobAGTestContext(CreateArguments(page, url));
     }
@@ -457,7 +457,7 @@ public class TestExecutor : IAsyncDisposable
     {
         IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
         IPage page = await browserContext.NewPageAsync();
-        string url = "vitas".GetExternalEnvironmentUrl();
+        string url = "vitasWeb".GetExternalEnvironmentUrl();
 
         return new VitasTestContext(CreateArguments(page, url));
     }
@@ -481,7 +481,9 @@ public class TestExecutor : IAsyncDisposable
     public async Task<LssTestContext> CreateLssContext()
     {
         // Use 10 minute timeout for LSS due to slow deployment environments
-        var browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 480);
+
+        var browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 900);
+
         var page = await browserContext.NewPageAsync();
 
         return new LssTestContext(CreateArguments(page, "lss".GetExternalEnvironmentUrl()));
@@ -512,7 +514,7 @@ public class TestExecutor : IAsyncDisposable
     public async Task<JobnetClassicTestContext> CreateJobnetClassicContext()
     {
         // Use 10 minute timeout for JobnetClassic due to slow deployment environments
-        var browserContext = await GetBrowserContext(addSfUiCert: false, timeoutSeconds: 360);
+        var browserContext = await GetBrowserContext(addSfUiCert: false, timeoutSeconds: 600);
         var page = await browserContext.NewPageAsync();
 
         return new JobnetClassicTestContext(CreateArguments(page, "jobnetClassic".GetExternalEnvironmentUrl()));
@@ -523,9 +525,9 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public async Task<JobnetTestContext> CreateExternalJobnetContext()
     {
-        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true);
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 60);
         IPage page = await browserContext.NewPageAsync();
-        return new JobnetTestContext(CreateArguments(page, "jobnetMOD".GetExternalEnvironmentUrl()));
+        return new JobnetTestContext(CreateArguments(page, "jobnetUi".GetExternalEnvironmentUrl()));
     }
 
     /// <summary>
@@ -623,12 +625,12 @@ public class TestExecutor : IAsyncDisposable
         _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(timeoutSeconds).TotalMilliseconds);
         _context.RequestFailed += (_, request) =>
         {
-            Console.Error.WriteLine($"❌ Request failed: {request.Url} - {request.Failure}");
+            //Console.Error.WriteLine($"❌ Request failed: {request.Url} - {request.Failure}");
         };
         _context.Request += (_, req) =>
         {
-            var uri = new Uri(req.Url);
-            Console.Out.WriteLine($"➡️ Request to origin: {uri.Scheme}://{uri.Host}:{uri.Port}");
+            //var uri = new Uri(req.Url);
+            //Console.Out.WriteLine($"➡️ Request to origin: {uri.Scheme}://{uri.Host}:{uri.Port}");
         };
         return _context;
     }

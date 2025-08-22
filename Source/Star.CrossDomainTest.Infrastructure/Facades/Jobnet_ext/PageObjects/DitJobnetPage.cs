@@ -6,7 +6,7 @@ public class DitJobnetPage : JobnetPageObjectWithMenuBase<DitJobnetPage>
 {
     private readonly ILocator _yourJobnetTopmenu, _yourCvInformationSidemenu, _yourPlansAndAgreementSidemenu, 
                               _yourJobmatchSidemenu, _registerAndUnregisterSidemenu, _calenderAndMeetingsSidemenu, 
-                              _yourTasksSidemenu, _enrollmentAndDisenrollmentSideMenu;
+                              _yourTasksSidemenu, _enrollmentAndDisenrollmentSideMenu, _meldDigSygRask;
     public DitJobnetPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         _yourJobnetTopmenu = Arguments.Page.GetByTestId("link-ditjobnet-topmenu");
@@ -16,7 +16,7 @@ public class DitJobnetPage : JobnetPageObjectWithMenuBase<DitJobnetPage>
         _registerAndUnregisterSidemenu = Arguments.Page.GetByTestId("link-tilmeld-og-afmeld-sidemenu");
         _calenderAndMeetingsSidemenu = Arguments.Page.GetByTestId("link-kalender-og-moeder-sub-sidemenu");
         _yourTasksSidemenu = Arguments.Page.GetByTestId("link-dine-opgaver-sub-sidemenu");
-        
+        _meldDigSygRask = Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Meld dig syg/rask" });
     }
     public Task<DineCvOplysningerPage> OpenDineCvOplysninger()
     {
@@ -66,6 +66,16 @@ public class DitJobnetPage : JobnetPageObjectWithMenuBase<DitJobnetPage>
             await _yourJobnetTopmenu.ClickAsync();
             await _registerAndUnregisterSidemenu.ClickAsync();            
             return new TilmeldOgAfmeldPage(Arguments);
+        });
+    }
+
+    public Task<MeldDigSygRaskPage> OpenMeldDigSygRask()
+    {
+        return Execute(async arguments =>
+        {
+            await _meldDigSygRask.WaitForAsync();
+            await _meldDigSygRask.ClickAsync();
+            return new MeldDigSygRaskPage(Arguments);
         });
     }
 }

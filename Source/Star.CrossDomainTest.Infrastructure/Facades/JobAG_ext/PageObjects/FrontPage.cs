@@ -17,23 +17,6 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
     }
 
-    public async Task AcceptCookies()
-    {
-        await Execute(async args =>
-        {
-            try
-            {
-                var acceptButton = args.Page.Locator("#cc-b-acceptall");
-                await acceptButton.WaitForAsync(new() { Timeout = 120000 });
-                await ClickAndWait(() => acceptButton.ClickAsync(), 2000);
-            }
-            catch (TimeoutException)
-            {
-                throw;
-            }
-        });
-    }
-
     public async Task<NemLogIndPage> ClickLogInd()
     {
         return await Execute(async args =>
@@ -75,7 +58,7 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
 
                 // 2. Click on the control to open the dropdown
                 var controlDiv = args.Page.Locator("div.css-jwdyoq-control"); // Adjust class if needed based on HTML
-                await ClickAndWait(() => controlDiv.ClickAsync(), 1500); // Wait for dropdown to open
+                await ClickAndWait(() => controlDiv.ClickAsync(), 1, 2000); // Wait for dropdown to open
 
                 // Wait for options to appear
                 await args.Page.Locator("div[role='option']").First.WaitForAsync(new() { Timeout = 15000 });

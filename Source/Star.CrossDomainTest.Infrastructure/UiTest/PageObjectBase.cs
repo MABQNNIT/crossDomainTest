@@ -92,6 +92,27 @@ public abstract class PageObjectBase<T> where T : PageObjectBase<T>
 
     protected abstract string ExpectedTitleFragment { get; }
 
+    /// <summary>
+    /// Checks for cookie consent dialog and accepts cookie policy if it's visible
+    /// </summary>
+    /// <returns></returns>
+    public virtual async Task AcceptCookies()
+    {
+        try
+        {
+            var hasCookieDialog = await Arguments.Page.Locator("dialog:has(button#cc-b-acceptall)").IsVisibleAsync();
+            if (hasCookieDialog)
+            {
+                var acceptButton = Arguments.Page.Locator("#cc-b-acceptall");
+                await ClickAndWait(() => acceptButton.ClickAsync(), 1, 2000);
+            }
+        }
+        catch(TimeoutException)
+        {
+            //Attempt to continue, if timeout should occur.
+        }
+    }
+
     public virtual async Task Goto()
     {
         await Arguments.Page.GotoAsync(Arguments.BaseUri.ToString()).WaitAsync(TimeSpan.FromSeconds(60));

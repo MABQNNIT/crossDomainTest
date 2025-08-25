@@ -71,8 +71,7 @@ public class CreateJobAdPage : JobAGPageObjectBase<CreateJobAdPage>
 
             // Form - Step 7 - Send til godkendelse
             var submitButton = args.Page.Locator("button.button-primary[type='submit']");
-            await ClickAndWait(() => submitButton.ClickAsync(), 1);
-            await Task.Delay(5000);
+            await ClickAndWait(() => submitButton.ClickAsync(), 1, 8000);
 
             // Confirm Job Ad is created 
             formResult = GetFormResult(args);

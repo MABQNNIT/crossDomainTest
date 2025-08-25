@@ -6,11 +6,11 @@ public record TestUser(string Username, string Password);
 
 public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
 {
-    private readonly ILocator _findYourNewJobSearchField, _searchButton, _acceptRequiredCookiesButton, _logInButton, _nemIdLoginButton, _usernamePasswordLoginButton, _loginSavebutton,
+    private readonly ILocator _findYourNewJobSearchField, _searchButton, _logInButton, _nemIdLoginButton, _usernamePasswordLoginButton, _loginSavebutton,
                               _loginRegretButton, _contactJobcenter, _registerAsUnemployed, _supportAndHelp, _cprInputField;
     private readonly IPage _page;
 
-    private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitLoadstateLoaded, _waitAcceptCookiesPopUp;
+    private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitLoadstateLoaded;
 
     public LogIndsidePage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
@@ -25,8 +25,6 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         _cprInputField = Arguments.Page.GetByTestId("input-indtast-cpr-felt");
         _loginSavebutton = Arguments.Page.GetByTestId("btn-gem-cpr-login");
         _loginRegretButton = Arguments.Page.GetByTestId("btn-fortryd-cpr-login");
-        _acceptRequiredCookiesButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Accepter alle cookies" });
-        _waitAcceptCookiesPopUp = Arguments.Page.WaitForSelectorAsync("#cc-b-acceptall");
 
         //waits
         _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
@@ -105,12 +103,6 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
             await _supportAndHelp.ClickAsync();
             return new HjaelpOgSupportPage(Arguments);
         });
-    }
-
-    public async Task AcceptCookies()
-    {
-        await _waitAcceptCookiesPopUp;
-        await _acceptRequiredCookiesButton.ClickAsync();
     }
 }
 

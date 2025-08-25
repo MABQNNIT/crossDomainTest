@@ -49,9 +49,7 @@ public class CreateJobOrderPage : JobAGPageObjectBase<CreateJobOrderPage>
 
             var submitButton = args.Page.Locator(".button.button-primary[type=submit]").Nth(0);
 
-            await ClickAndWait(() => submitButton.ClickAsync(), 1); // Submit Form
-
-            await args.Page.WaitForTimeoutAsync(1500);
+            await ClickAndWait(() => submitButton.ClickAsync(), 1, 8000); // Submit Form
 
             isCreated = GetFormResult(args);
         });

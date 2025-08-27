@@ -41,7 +41,7 @@ parameters:
     default:
       - pipelineServiceName: CrossDomainTestTestDataBuilder
         appType: dotnet
-        projectFilePath: Source\Star.CrossDomainTest.TestDataBuilder/Star.CrossDomainTest.TestDataBuilder.csproj
+        projectFilePath: Source/Star.CrossDomainTest.TestDataBuilder/Star.CrossDomainTest.TestDataBuilder.csproj
 
   - name: Charts
     type: object

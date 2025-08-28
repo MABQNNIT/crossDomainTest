@@ -2,6 +2,8 @@
 using Star.Foundation.Framework.Configuration;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using System.Text.RegularExpressions;
+using Star.CrossDomainTest.Common;
+
 namespace Star.CrossDomainTest.Tests.JobnetClassic;
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]

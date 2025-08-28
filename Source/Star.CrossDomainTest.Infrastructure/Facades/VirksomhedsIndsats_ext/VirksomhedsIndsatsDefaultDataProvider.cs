@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats_ext
+﻿using DynamicTextV1Facade = Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats.DynamicTextV1Facade;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats_ext
 {
     internal class VirksomhedsIndsatsDefaultDataProvider : IVirksomhedsIndsatsDefaultDataProvider
     {
@@ -32,6 +34,11 @@
             throw new NotImplementedException();
         }
 
+        public JobAdProcessingV3Facade.UpdateJobAdApprovalStatusRequestDtoWrapper GetDefaultDataForUpdateJobAdApprovalStatusInJobAdProcessingV3Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public JobOrderV2Facade.CreateJobOrderRequestDtoWrapper GetDefaultDataForCreateJobOrderInJobOrderV2Facade()
         {
             throw new NotImplementedException();
@@ -45,6 +52,16 @@
         public CvSearchProfileV1Facade.UpdateLastUsedDateTimeRequestDtoWrapper GetDefaultDataForUpdateLastUsedDateTimeInCvSearchProfileV1Facade()
         {
             throw new NotImplementedException();
+        }
+
+        DynamicTextV1Facade.CreateDynamicTextDtoWrapper IVirksomhedsIndsatsDefaultDataProvider.GetDefaultDataForCreateTextInDynamicTextV1Facade()
+        {
+            return GetDefaultDataForCreateTextInDynamicTextV1Facade();
+        }
+
+        DynamicTextV1Facade.UpdateDynamicTextDtoWrapper IVirksomhedsIndsatsDefaultDataProvider.GetDefaultDataForUpdateTextInDynamicTextV1Facade()
+        {
+            return GetDefaultDataForUpdateTextInDynamicTextV1Facade();
         }
 
         public DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade()
@@ -118,6 +135,16 @@
         }
 
         public JobAdProcessingV2Facade.UpdateJobAdApprovalStatusRequestDtoWrapper GetDefaultDataForUpdateJobAdApprovalStatusInJobAdProcessingV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public JobAdProcessingV3Facade.ParkJobAdRequestDtoWrapper GetDefaultDataForParkJobAdInJobAdProcessingV3Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public JobAdProcessingV3Facade.StartProcessingRequestDtoWrapper GetDefaultDataForStartProcessingInJobAdProcessingV3Facade()
         {
             throw new NotImplementedException();
         }

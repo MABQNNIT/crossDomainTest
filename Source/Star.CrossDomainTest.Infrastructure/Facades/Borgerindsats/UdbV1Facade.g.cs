@@ -93,6 +93,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             return await Execute(x => x.GetSubscriptionAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task<GetUdbEventsResponseDto> GetUdbEvents(string educationSourceCode)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetUdbEventsAsync(civilRegistrationIdentifier, educationSourceCode, activeOrganisation, requestUserMetadata));
+        }
+
         protected override UdbClient GetServiceClient(HttpClient httpClient) => new UdbClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();

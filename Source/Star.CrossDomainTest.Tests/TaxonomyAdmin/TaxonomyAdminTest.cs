@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Helpers;

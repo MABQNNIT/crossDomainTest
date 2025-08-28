@@ -26,6 +26,24 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
             _endpointProvider = serviceProvider.GetRequiredService<IEksterneDataEndpointProvider>();
         }
 
+        public async Task<GetCitizenAnnualReportResponseDto> GetCitizenAnnualReport(int incomeYear)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetCitizenAnnualReportAsync(civilRegistrationIdentifier, incomeYear, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetCitizenDetailedIncomeResponseDto> GetCitizenDetailedIncome(int incomeYear, int startMonth, int endMonth, IEnumerable<string> oplIdentifier)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetCitizenDetailedIncomeAsync(civilRegistrationIdentifier, incomeYear, startMonth, endMonth, oplIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
         public async Task<GetCitizenIncomeResponseDto> GetCitizenIncome(int incomeYear, int startMonth, int endMonth)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
@@ -33,6 +51,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetCitizenIncomeAsync(civilRegistrationIdentifier, incomeYear, startMonth, endMonth, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetCitizenSummarizedIncomeResponseDto> GetCitizenSummarizedIncome(int incomeYear, int startMonth, int endMonth)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetCitizenSummarizedIncomeAsync(civilRegistrationIdentifier, incomeYear, startMonth, endMonth, activeOrganisation, requestUserMetadata));
         }
 
         protected override EIndkomstClient GetServiceClient(HttpClient httpClient) => new EIndkomstClient(httpClient);

@@ -67,13 +67,20 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
              public JobAnnouncementTypeCodeList? JobAnnouncementType { get; set; }
              public DistanceSearchDto DistanceSearch { get; set; }
              public AnkiroSearchProfileTypeCodeList SearchProfileType { get; set; }
-             public Boolean SearchWithSimilarOccupations { get; set; }
              public AnkiroSearchCodeList WorkPlaceStatic { get; set; }
 
              public GetJobAdSearchRequestDto Build()
              {
-                 return new GetJobAdSearchRequestDto(DistanceSearch, AliasIdentifiers, OccupationAreas, ParttimeJob, OccupationGroups, WorkPlaceStatic, RemoveFillerWords, WorkHourMax, HotJob, JobAnnouncementType, CountryNames, WorkHourMin, PostalCodes, RegionNames, ResultsPerPage, PageNumber, SearchProfileType, SearchString, SearchWithSimilarOccupations, SortValue, Occupations, EmploymentType, IdsToExclude);
+                 return new GetJobAdSearchRequestDto(DistanceSearch, AliasIdentifiers, OccupationAreas, ParttimeJob, OccupationGroups, WorkPlaceStatic, RemoveFillerWords, WorkHourMax, HotJob, JobAnnouncementType, CountryNames, WorkHourMin, PostalCodes, RegionNames, ResultsPerPage, PageNumber, SearchProfileType, SearchString, SortValue, Occupations, EmploymentType, IdsToExclude);
              }
+        }
+
+        public async Task<GetJobAdsCountResponseDto> GetJobAdsCount(int pageNumber, int resultsPerPage, string searchString, Boolean removeFillerWords, SortTypeCodeList sortValue, IEnumerable<string> idsToExclude, AnkiroSearchCodeList hotJob, int? workHourMin, int? workHourMax, IEnumerable<string> regionNames, IEnumerable<string> countryNames, IEnumerable<PostalDistrictTypeCodeList> postalCodes, IEnumerable<string> occupationAreas, IEnumerable<string> occupationGroups, IEnumerable<string> occupations, IEnumerable<string> aliasIdentifiers, AnkiroSearchCodeList employmentType, AnkiroSearchCodeList parttimeJob, JobAnnouncementTypeCodeList? jobAnnouncementType, double longitude, double latitude, double searchInGeoDistance, AnkiroSearchProfileTypeCodeList searchProfileType, AnkiroSearchCodeList workPlaceStatic)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetJobAdsCountAsync(pageNumber, resultsPerPage, searchString, removeFillerWords, sortValue, idsToExclude, hotJob, workHourMin, workHourMax, regionNames, countryNames, postalCodes, occupationAreas, occupationGroups, occupations, aliasIdentifiers, employmentType, parttimeJob, jobAnnouncementType, longitude, latitude, searchInGeoDistance, searchProfileType, workPlaceStatic, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetJobAdUrlDto> GetJobAdUrl(string jobAdExternalIdentifier)
@@ -82,6 +89,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetJobAdUrlAsync(jobAdExternalIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<GetTypeaheadSuggestionsResponseDto> GetTypeaheadSuggestions(string searchText, int maxSuggestions, AnkiroSearchProfileTypeCodeList searchProfileType)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetTypeaheadSuggestionsAsync(searchText, maxSuggestions, searchProfileType, activeOrganisation, requestUserMetadata));
         }
 
         protected override JobannonceClient GetServiceClient(HttpClient httpClient) => new JobannonceClient(httpClient);

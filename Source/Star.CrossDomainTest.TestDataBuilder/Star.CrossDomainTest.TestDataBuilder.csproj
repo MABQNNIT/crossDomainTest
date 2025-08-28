@@ -13,16 +13,26 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<ProjectReference Include="..\Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj" PrivateAssets="All" />
-	</ItemGroup>
-
-	<ItemGroup>
 		<!--<PackageReference Include="MudBlazor" Version="8.*" />-->
 		<PackageReference Include="Castle.Core" Version="5.2.1" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite" Version="8.0.16" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.16" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.16" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.16" />
+		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.4.6" />
+		<PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.7" />
+		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.4.2" />
+		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.4.2" />
+		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.3" />
+		<PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2025.4.6" />
+		<PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.2" />
+		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.6" />
+		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.2" />
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\Star.CrossDomainTest.Common\Star.CrossDomainTest.Common.csproj" />
+	  <ProjectReference Include="..\Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj" />
 	</ItemGroup>
 	<PropertyGroup>
 		<TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);CopyProjectReferencesToPackage</TargetsForTfmSpecificBuildOutput>

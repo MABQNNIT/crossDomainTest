@@ -99,6 +99,16 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
             throw new NotImplementedException();
         }
 
+        public DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public FristV1Facade.CreateFristRequestDtoWrapper GetDefaultDataForCreateFristInFristV1Facade()
         {
             throw new NotImplementedException();

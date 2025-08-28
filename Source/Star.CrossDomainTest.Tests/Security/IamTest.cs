@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.EksternKommunikation.Events.Security.V1;
 using Star.Foundation.Framework.CodeListEnums;

@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.AMP;

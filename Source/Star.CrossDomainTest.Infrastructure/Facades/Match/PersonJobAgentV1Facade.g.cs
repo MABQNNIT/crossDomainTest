@@ -48,13 +48,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
         public class CreateJobAgentRequestDtoWrapper
         {
              public string Title { get; set; }
-             public Boolean IsLinkedToWIDK { get; set; }
+             public Boolean IsLinkedToWidk { get; set; }
              public JobAgentDto JobAgent { get; set; }
              public SearchParametersDto SearchParameters { get; set; }
 
              public CreateJobAgentRequestDto Build()
              {
-                 return new CreateJobAgentRequestDto(JobAgent, SearchParameters, Title, IsLinkedToWIDK);
+                 return new CreateJobAgentRequestDto(JobAgent, SearchParameters, Title, IsLinkedToWidk);
              }
         }
 
@@ -73,6 +73,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
             return await Execute(x => x.GetJobAgentAsync(jobagentIdentifier, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<string> GetJobAgentRelayUrl(Guid jobAgentRelayUrlIdentifier)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetJobAgentRelayUrlAsync(jobAgentRelayUrlIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetJobAgentsDto> GetJobAgents()
@@ -114,13 +122,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
         public class UpdateJobAgentRequestDtoWrapper
         {
              public string Title { get; set; }
-             public Boolean IsLinkedToWIDK { get; set; }
+             public Boolean IsLinkedToWidk { get; set; }
              public JobAgentDto JobAgent { get; set; }
              public SearchParametersDto SearchParameters { get; set; }
 
              public UpdateJobAgentRequestDto Build()
              {
-                 return new UpdateJobAgentRequestDto(JobAgent, SearchParameters, Title, IsLinkedToWIDK);
+                 return new UpdateJobAgentRequestDto(JobAgent, SearchParameters, Title, IsLinkedToWidk);
              }
         }
 

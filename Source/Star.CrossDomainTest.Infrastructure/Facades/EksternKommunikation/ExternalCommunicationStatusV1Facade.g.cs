@@ -35,6 +35,71 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
             return await Execute(x => x.GetPersonNemSmsSubscriptionAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task<NotificationStatusEmailResponseDto> NotificationStatusEmail(NotificationStatusEmailRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.NotificationStatusEmailAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<NotificationStatusEmailResponseDto> NotificationStatusEmail(Action<NotificationStatusEmailRequestDtoWrapper>? action = null)
+        {
+            NotificationStatusEmailRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForNotificationStatusEmailInExternalCommunicationStatusV1Facade();
+            action?.Invoke(input);
+            NotificationStatusEmailRequestDto body = input.Build();
+
+            return await NotificationStatusEmail(body);
+        }
+
+        public class NotificationStatusEmailRequestDtoWrapper
+        {
+             public CitizenNotificationMessageTypeCodeList? CitizenNotificationMessageType { get; set; }
+             public DateTime? SearchStartDate { get; set; }
+             public DateTime? SearchEndDate { get; set; }
+             public Boolean? SentValidator { get; set; }
+             public string EmailAddress { get; set; }
+
+             public NotificationStatusEmailRequestDto Build()
+             {
+                 return new NotificationStatusEmailRequestDto(CitizenNotificationMessageType, EmailAddress, SentValidator, SearchEndDate, SearchStartDate);
+             }
+        }
+
+        public async Task<NotificationStatusSmsResponseDto> NotificationStatusSms(NotificationStatusSmsRequestDto body)
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.NotificationStatusSmsAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<NotificationStatusSmsResponseDto> NotificationStatusSms(Action<NotificationStatusSmsRequestDtoWrapper>? action = null)
+        {
+            NotificationStatusSmsRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForNotificationStatusSmsInExternalCommunicationStatusV1Facade();
+            action?.Invoke(input);
+            NotificationStatusSmsRequestDto body = input.Build();
+
+            return await NotificationStatusSms(body);
+        }
+
+        public class NotificationStatusSmsRequestDtoWrapper
+        {
+             public CitizenNotificationMessageTypeCodeList? CitizenNotificationMessageType { get; set; }
+             public DateTime? SearchStartDate { get; set; }
+             public DateTime? SearchEndDate { get; set; }
+             public Boolean? SentValidator { get; set; }
+
+             public NotificationStatusSmsRequestDto Build()
+             {
+                 return new NotificationStatusSmsRequestDto(CitizenNotificationMessageType, SentValidator, SearchEndDate, SearchStartDate);
+             }
+        }
+
         protected override ExternalCommunicationStatusClient GetServiceClient(HttpClient httpClient) => new ExternalCommunicationStatusClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();

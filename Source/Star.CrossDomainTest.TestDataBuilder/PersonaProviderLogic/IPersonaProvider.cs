@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure;
+﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Infrastructure;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.TestDataBuilder.PersonaProviderLogic

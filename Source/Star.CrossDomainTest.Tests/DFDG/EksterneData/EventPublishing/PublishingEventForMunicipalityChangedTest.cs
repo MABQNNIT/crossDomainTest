@@ -1,4 +1,5 @@
 ﻿using Star.Borgerkommunikation.ClientApi.V1.Jobcentertilknytning;
+using Star.CrossDomainTest.Common;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.Framework.CodeListEnums;

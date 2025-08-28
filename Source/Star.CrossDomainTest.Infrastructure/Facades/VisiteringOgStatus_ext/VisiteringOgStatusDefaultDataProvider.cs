@@ -22,6 +22,21 @@
             throw new NotImplementedException();
         }
 
+        public HelbredsbegraensningV2Facade.CreateHelbredsbegraensningRequestDtoWrapper GetDefaultDataForCreateHelbredsbegraensningInHelbredsbegraensningV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public HelbredsbegraensningV2Facade.UpdateHelbredsbegraensningRequestDtoWrapper GetDefaultDataForUpdateHelbredsbegraensningInHelbredsbegraensningV2Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonSearchV1Facade.PersonAdvancedSearchRequestDtoWrapper GetDefaultDataForGetPersonAdvancedSearchInPersonSearchV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public PersonVisiteringV1Facade.CreateKontaktgruppeRequestDtoWrapper GetDefaultDataForCreateKontaktgruppeInPersonVisiteringV1Facade()
         {
             PersonVisiteringV1Facade.CreateKontaktgruppeRequestDtoWrapper wrapper = new PersonVisiteringV1Facade.CreateKontaktgruppeRequestDtoWrapper();
@@ -171,6 +186,11 @@
         }
 
         public IllnessRegistrationV1Facade.UpdateIllnessRegistrationRequestDtoWrapper GetDefaultDataForUpdateIllnessRegistrationInIllnessRegistrationV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public PersonSearchV1Facade.FindPersonRequestDtoWrapper GetDefaultDataForFindPersonInPersonSearchV1Facade()
         {
             throw new NotImplementedException();
         }

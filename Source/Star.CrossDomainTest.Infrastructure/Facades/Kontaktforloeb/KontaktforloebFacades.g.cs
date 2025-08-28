@@ -14,6 +14,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
             BorgerBooking = new BorgerBookingFacades(testPerson, securityContext, serviceProvider);
             BorgerBookingTestSetup = new BorgerBookingTestSetupFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
+            DynamicText = new DynamicTextFacades(testPerson, securityContext, serviceProvider);
             Frist = new FristFacades(testPerson, securityContext, serviceProvider);
             Indkaldelse = new IndkaldelseFacades(testPerson, securityContext, serviceProvider);
             JobnetBooking = new JobnetBookingFacades(testPerson, securityContext, serviceProvider);
@@ -24,6 +25,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
         public BorgerBookingFacades BorgerBooking { get; }
         public BorgerBookingTestSetupFacades BorgerBookingTestSetup { get; }
         public CodeListsFacades CodeLists { get; }
+        public DynamicTextFacades DynamicText { get; }
         public FristFacades Frist { get; }
         public IndkaldelseFacades Indkaldelse { get; }
         public JobnetBookingFacades JobnetBooking { get; }

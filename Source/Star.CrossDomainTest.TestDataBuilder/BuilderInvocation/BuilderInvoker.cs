@@ -13,6 +13,7 @@ using Star.VirksomhedsIndsats.CrossDomainTest;
 using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.Ydelsesudstilling.CrossDomainTest;
 using System.Reflection;
+using Star.CrossDomainTest.Common;
 
 namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
 {

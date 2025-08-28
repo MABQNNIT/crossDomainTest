@@ -52,7 +52,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
 
              public CreateEarlyPensionRequestDto Build()
              {
-                 return new CreateEarlyPensionRequestDto(EarlyPensionInfo, CompensationPayment);
+                 return new CreateEarlyPensionRequestDto(CompensationPayment, EarlyPensionInfo);
              }
         }
 

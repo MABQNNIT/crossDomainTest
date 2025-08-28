@@ -18,6 +18,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             Helbredsbegraensning = new HelbredsbegraensningFacades(testPerson, securityContext, serviceProvider);
             IllnessRecoveryInformation = new IllnessRecoveryInformationFacades(testPerson, securityContext, serviceProvider);
             IllnessRegistration = new IllnessRegistrationFacades(testPerson, securityContext, serviceProvider);
+            PersonSearch = new PersonSearchFacades(testPerson, securityContext, serviceProvider);
             PersonVisitering = new PersonVisiteringFacades(testPerson, securityContext, serviceProvider);
             Sanktion = new SanktionFacades(testPerson, securityContext, serviceProvider);
             Screening = new ScreeningFacades(testPerson, securityContext, serviceProvider);
@@ -35,6 +36,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
         public HelbredsbegraensningFacades Helbredsbegraensning { get; }
         public IllnessRecoveryInformationFacades IllnessRecoveryInformation { get; }
         public IllnessRegistrationFacades IllnessRegistration { get; }
+        public PersonSearchFacades PersonSearch { get; }
         public PersonVisiteringFacades PersonVisitering { get; }
         public SanktionFacades Sanktion { get; }
         public ScreeningFacades Screening { get; }

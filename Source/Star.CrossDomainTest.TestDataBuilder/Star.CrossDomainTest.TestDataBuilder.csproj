@@ -5,19 +5,19 @@
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 
-		<!-- Sørg for at NuGet må tage .pdb/.xml med i lib/ -->
+		<!-- Tillad PDB/XML i lib/ -->
 		<AllowedOutputExtensionsInPackageBuildOutputFolder>
 			$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb;.xml
 		</AllowedOutputExtensionsInPackageBuildOutputFolder>
 
-		<!-- Hook vores custom target ind i pack-flowet for TFM-specifikt output -->
+		<!-- Hook vores target ind i TFM-specifikt outputflow -->
 		<TargetsForTfmSpecificBuildOutput>
 			$(TargetsForTfmSpecificBuildOutput);IncludeCommonBinaryInPackage
 		</TargetsForTfmSpecificBuildOutput>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<!-- DINE direkte NuGet-dependencies (bliver kun listet som dependencies i nupkg) -->
+		<!-- DINE direkte NuGet-dependencies (bliver kun listet som dependencies i .nupkg) -->
 		<PackageReference Include="Castle.Core" Version="5.2.1" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite" Version="8.0.16" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.16" />
@@ -35,30 +35,26 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<!-- Vi refererer projektet for at kunne bygge imod det, men gør det "privat"
-         så det IKKE bliver til en NuGet-dependency. Vi lægger i stedet DLL’en fysisk i pakken. -->
+		<!-- Vi bygger imod Common via ProjectReference, men gør den privat,
+         så den ikke ender som NuGet-dependency. Vi lægger DLL’en fysisk i pakken i stedet. -->
 		<ProjectReference Include="..\Star.CrossDomainTest.Common\Star.CrossDomainTest.Common.csproj"
 						  PrivateAssets="all" />
 	</ItemGroup>
 
-	<!-- TARGET: Læg KUN Star.CrossDomainTest.Common.* (dll/pdb/xml) ind i nupkg'en -->
+	<!-- TARGET: Læg KUN Star.CrossDomainTest.Common.* ind i nupkg'en -->
 	<Target Name="IncludeCommonBinaryInPackage" DependsOnTargets="ResolveReferences">
 		<ItemGroup>
-			<!-- Tag copy-local outputs der stammer fra ProjectReference og matcher Common -->
-			<ItemGroup>
-				<_CommonFiles Include="@(ReferenceCopyLocalPaths)"
-				              Condition="'%(_CommonFiles.ReferenceSourceTarget)' == 'ProjectReference' and
-                           '%(_CommonFiles.Filename)' == 'Star.CrossDomainTest.Common'" />
-			</ItemGroup>
+			<!-- Filtrer copy-local outputs: kun ProjectReference + Filename = Star.CrossDomainTest.Common -->
+			<_CommonFiles Include="@(ReferenceCopyLocalPaths
+          ->WithMetadataValue('ReferenceSourceTarget','ProjectReference')
+          ->WithMetadataValue('Filename','Star.CrossDomainTest.Common'))" />
 		</ItemGroup>
 
-		<!-- Debug (kan fjernes) -->
+		<!-- (valgfri) debug-print -->
 		<Message Text="Including in package: %(_CommonFiles.Identity) -> %(_CommonFiles.DestinationSubDirectory)"
-				 Importance="High"
-				 Condition="'@(_CommonFiles)' != ''" />
+				 Importance="High" Condition="'@(_CommonFiles)' != ''" />
 
 		<ItemGroup>
-			<!-- Læg i samme subfolder som build normalt ville (typisk tom = lib/<tfm>) -->
 			<BuildOutputInPackage Include="@(_CommonFiles)"
 								  TargetPath="%(_CommonFiles.DestinationSubDirectory)" />
 		</ItemGroup>

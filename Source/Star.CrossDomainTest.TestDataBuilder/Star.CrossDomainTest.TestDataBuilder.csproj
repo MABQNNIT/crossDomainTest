@@ -1,30 +1,65 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-  <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
 
-  <ItemGroup>
-    <PackageReference Include="Castle.Core" Version="5.2.1" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite" Version="8.0.16" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.16" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.16" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.16" />
-    <PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.4.6" />
-    <PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.7" />
-    <PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.4.2" />
-    <PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.4.2" />
-    <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.3" />
-    <PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2025.4.6" />
-    <PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.2" />
-    <PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.6" />
-    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.2" />
-  </ItemGroup>
+		<!-- Sørg for at NuGet må tage .pdb/.xml med i lib/ -->
+		<AllowedOutputExtensionsInPackageBuildOutputFolder>
+			$(AllowedOutputExtensionsInPackageBuildOutputFolder);.pdb;.xml
+		</AllowedOutputExtensionsInPackageBuildOutputFolder>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Star.CrossDomainTest.Common\Star.CrossDomainTest.Common.csproj" />
-  </ItemGroup>
+		<!-- Hook vores custom target ind i pack-flowet for TFM-specifikt output -->
+		<TargetsForTfmSpecificBuildOutput>
+			$(TargetsForTfmSpecificBuildOutput);IncludeCommonBinaryInPackage
+		</TargetsForTfmSpecificBuildOutput>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- DINE direkte NuGet-dependencies (bliver kun listet som dependencies i nupkg) -->
+		<PackageReference Include="Castle.Core" Version="5.2.1" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite" Version="8.0.16" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.16" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.16" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.16" />
+		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.4.6" />
+		<PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.7" />
+		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.4.2" />
+		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.4.2" />
+		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.3" />
+		<PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2025.4.6" />
+		<PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.2" />
+		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.6" />
+		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.2" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Vi refererer projektet for at kunne bygge imod det, men gør det "privat"
+         så det IKKE bliver til en NuGet-dependency. Vi lægger i stedet DLL’en fysisk i pakken. -->
+		<ProjectReference Include="..\Star.CrossDomainTest.Common\Star.CrossDomainTest.Common.csproj"
+						  PrivateAssets="all" />
+	</ItemGroup>
+
+	<!-- TARGET: Læg KUN Star.CrossDomainTest.Common.* (dll/pdb/xml) ind i nupkg'en -->
+	<Target Name="IncludeCommonBinaryInPackage" DependsOnTargets="ResolveReferences">
+		<ItemGroup>
+			<!-- Tag copy-local outputs der stammer fra ProjectReference og matcher Common -->
+			<_CommonFiles Include="@(ReferenceCopyLocalPaths)"
+						  Condition="'%(_CommonFiles.ReferenceSourceTarget)' == 'ProjectReference'
+                               and $([System.String]::Copy('%(_CommonFiles.Filename)')).StartsWith('Star.CrossDomainTest.Common')" />
+		</ItemGroup>
+
+		<!-- Debug (kan fjernes) -->
+		<Message Text="Including in package: %(_CommonFiles.Identity) -> %(_CommonFiles.DestinationSubDirectory)"
+				 Importance="High"
+				 Condition="'@(_CommonFiles)' != ''" />
+
+		<ItemGroup>
+			<!-- Læg i samme subfolder som build normalt ville (typisk tom = lib/<tfm>) -->
+			<BuildOutputInPackage Include="@(_CommonFiles)"
+								  TargetPath="%(_CommonFiles.DestinationSubDirectory)" />
+		</ItemGroup>
+	</Target>
 
 </Project>

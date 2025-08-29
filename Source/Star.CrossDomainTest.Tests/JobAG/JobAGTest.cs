@@ -11,12 +11,12 @@ public static class JobAGTestConfig
 {
     public static string GetJobAGUsername()
     {
-        return "Thordis732";
+        return "Thordis732" ?? throw new ApplicationException("JobAG:Username not found in configuration");
     }
 
     public static string GetJobAGPassword()
     {
-        return "Test1234";
+        return "Test1234" ?? throw new ApplicationException("JobAG:Username not found in configuration"); ;
     }
 }
 

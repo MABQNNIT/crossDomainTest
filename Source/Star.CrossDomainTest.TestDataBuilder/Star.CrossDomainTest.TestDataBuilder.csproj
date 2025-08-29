@@ -4,16 +4,19 @@
 		<TargetFramework>net9.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
-	</PropertyGroup>
 
-	<PropertyGroup>
-		<TargetFramework>net9.0</TargetFramework>
-		<Nullable>enable</Nullable>
-		<ImplicitUsings>enable</ImplicitUsings>
+	
+
+		<!-- VIGTIGT: Gør alle NuGet-afhængigheder copy-local, så de figurerer i ReferenceCopyLocalPaths -->
+		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+
+		<!-- Tillad eget build-output-target for TFM -->
+		<TargetsForTfmSpecificBuildOutput>
+			$(TargetsForTfmSpecificBuildOutput);CopyResolvedDependenciesToPackage
+		</TargetsForTfmSpecificBuildOutput>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<!--<PackageReference Include="MudBlazor" Version="8.*" />-->
 		<PackageReference Include="Castle.Core" Version="5.2.1" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite" Version="8.0.16" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.16" />
@@ -31,21 +34,22 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\Star.CrossDomainTest.Common\Star.CrossDomainTest.Common.csproj" />
+		<ProjectReference Include="..\Star.CrossDomainTest.Common\Star.CrossDomainTest.Common.csproj" />
 	</ItemGroup>
-	<PropertyGroup>
-		<TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);CopyProjectReferencesToPackage</TargetsForTfmSpecificBuildOutput>
-	</PropertyGroup>
-	<Target Name="CopyProjectReferencesToPackage" DependsOnTargets="BuildOnlySettings;ResolveReferences">
+
+	<!-- LAVER: inkluderer ALT hvad der er copy-local (NuGet + ProjectRefs) i pakken -->
+	<Target Name="CopyResolvedDependenciesToPackage" DependsOnTargets="ResolveReferences">
+		<!-- ReferenceCopyLocalPaths indeholder assemblies som faktisk bliver kopieret til output -->
 		<ItemGroup>
-			<!-- Filter out unnecessary files -->
-			<_ReferenceCopyLocalPaths Include="@(ReferenceCopyLocalPaths-&gt;WithMetadataValue('ReferenceSourceTarget', 'ProjectReference')-&gt;WithMetadataValue('PrivateAssets', 'All'))" />
+			<_AllCopyLocal Include="@(ReferenceCopyLocalPaths)" />
 		</ItemGroup>
-		<!-- Print batches for debug purposes -->
-		<Message Text="Batch for .nupkg: ReferenceCopyLocalPaths = @(_ReferenceCopyLocalPaths), ReferenceCopyLocalPaths.DestinationSubDirectory = %(_ReferenceCopyLocalPaths.DestinationSubDirectory) Filename = %(_ReferenceCopyLocalPaths.Filename) Extension = %(_ReferenceCopyLocalPaths.Extension)" Importance="High" Condition="'@(_ReferenceCopyLocalPaths)' != ''" />
+
+		<!-- Debug udskrift hvis du vil se hvad der kommer med -->
+		<Message Text="Packing: %(_AllCopyLocal.Filename)%(_AllCopyLocal.Extension) -> %(_AllCopyLocal.DestinationSubDirectory)" Importance="High" Condition="'@(_AllCopyLocal)' != ''" />
+
+		<!-- Læg dem i samme subfolderstruktur som build normalt ville -->
 		<ItemGroup>
-			<!-- Add file to package with consideration of sub folder. If empty, the root folder is chosen. -->
-			<BuildOutputInPackage Include="@(_ReferenceCopyLocalPaths)" TargetPath="%(_ReferenceCopyLocalPaths.DestinationSubDirectory)" />
+			<BuildOutputInPackage Include="@(_AllCopyLocal)" TargetPath="%(_AllCopyLocal.DestinationSubDirectory)" />
 		</ItemGroup>
 	</Target>
 

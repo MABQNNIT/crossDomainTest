@@ -32,30 +32,30 @@
 		<PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
 		<!--<PackageReference Include="Star.AuthAccessEngine.CodeLists" Version="2025.3.12" />
 		<PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="2025.3.12" />-->
-		<PackageReference Include="Star.Borgerindsats.ClientApi" Version="2025.4.6" />
-		<PackageReference Include="Star.Borgerkommunikation.ClientApi" Version="2025.4.7" />
-		<PackageReference Include="Star.EksterneData.ClientApi" Version="2025.4.2" />
-		<PackageReference Include="Star.EksterneData.CodeLists" Version="2025.4.2" />
+		<PackageReference Include="Star.Borgerindsats.ClientApi" Version="2025.4.7" />
+		<PackageReference Include="Star.Borgerkommunikation.ClientApi" Version="2025.4.9" />
+		<PackageReference Include="Star.EksterneData.ClientApi" Version="2025.4.3" />
+		<PackageReference Include="Star.EksterneData.CodeLists" Version="2025.4.3" />
 		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2025.4.2" />
 		<PackageReference Include="Star.EksternKommunikation.Events" Version="2025.4.2" />
-		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.3.70" />
-		<PackageReference Include="Star.Foundation.DynamicText" Version="2025.3.70" />
-		<PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2025.3.70" />
-		<PackageReference Include="Star.Foundation.Framework" Version="2025.3.70" />
-		<PackageReference Include="Star.Foundation.Security" Version="2025.3.70" />
-		<PackageReference Include="Star.Foundation.DataAccess" Version="2025.3.70" />
-		<PackageReference Include="Star.Foundation.WebApiCore" Version="2025.3.70" />
-		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.3" />
-		<PackageReference Include="Star.JobSearch.ClientApi" Version="2025.4.3" />
+		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.3.71" />
+		<PackageReference Include="Star.Foundation.DynamicText" Version="2025.3.71" />
+		<PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2025.3.71" />
+		<PackageReference Include="Star.Foundation.Framework" Version="2025.3.71" />
+		<PackageReference Include="Star.Foundation.Security" Version="2025.3.71" />
+		<PackageReference Include="Star.Foundation.DataAccess" Version="2025.3.71" />
+		<PackageReference Include="Star.Foundation.WebApiCore" Version="2025.3.71" />
+		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.4" />
+		<PackageReference Include="Star.JobSearch.ClientApi" Version="2025.4.4" />
 		<PackageReference Include="Star.Kontaktforloeb.ClientApi" Version="2025.4.6" />
 		<PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2025.4.6" />
-		<PackageReference Include="Star.Match.ClientApi" Version="2025.4.2" />
-		<PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.2" />
+		<PackageReference Include="Star.Match.ClientApi" Version="2025.4.3" />
+		<PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.3" />
 		<PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2025.3.24" />
-		<PackageReference Include="Star.VirksomhedsIndsats.ClientApi" Version="2025.4.13" />
-		<PackageReference Include="Star.VirksomhedsIndsats.CodeLists" Version="2025.4.13" />
-		<PackageReference Include="Star.VirksomhedsIndsats.Events" Version="2025.4.13" />
-		<PackageReference Include="Star.VisiteringOgStatus.ClientApi" Version="2025.4.6" />
+		<PackageReference Include="Star.VirksomhedsIndsats.ClientApi" Version="2025.4.15" />
+		<PackageReference Include="Star.VirksomhedsIndsats.CodeLists" Version="2025.4.15" />
+		<PackageReference Include="Star.VirksomhedsIndsats.Events" Version="2025.4.15" />
+		<PackageReference Include="Star.VisiteringOgStatus.ClientApi" Version="2025.4.7" />
 		<PackageReference Include="Star.Ydelsesudstilling.ClientApi" Version="2025.4.2" />
 		<PackageReference Include="Star.Komposit.ClientApi" Version="2025.4.4" />
 	</ItemGroup>
@@ -74,6 +74,7 @@
 	</ItemGroup>
 	<ItemGroup>
 		<Folder Include="Facades\Komposit\" />
+		<Folder Include="Helpers\" />
 	</ItemGroup>
 	<ItemGroup>
 	  <ProjectReference Include="..\Star.CrossDomainTest.Common\Star.CrossDomainTest.Common.csproj" />

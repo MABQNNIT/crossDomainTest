@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation

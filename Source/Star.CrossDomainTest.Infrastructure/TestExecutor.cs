@@ -33,14 +33,19 @@ using Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext;
-using Star.CrossDomainTest.Infrastructure.Helpers.Cpr;
-using Star.CrossDomainTest.Infrastructure.Helpers.Event;
-using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Configuration;
 using Star.Foundation.Framework.Extensions;
 using System.Net.Http;
+using Star.CrossDomainTest.Common.Helpers;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container.EnvironmentTypes;
+using Star.CrossDomainTest.Common.Helpers.Cpr;
+using Star.CrossDomainTest.Common.Helpers.Event;
+using Star.CrossDomainTest.Common.Helpers.EventMonitor;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
+using Star.CrossDomainTest.Common.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
@@ -219,7 +224,7 @@ public class TestExecutor : IAsyncDisposable
         }
         else
         {
-            services.AddSingleton<IEventMonitor, EventMonitor.EventMonitor>();
+            services.AddSingleton<IEventMonitor, EventMonitor>();
         }
         services.AddTransient<BorgerindsatsBatchJobFacade>();
         services.AddTransient<BorgerkommunikationBatchJobFacade>();
@@ -444,7 +449,7 @@ public class TestExecutor : IAsyncDisposable
     {
         IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true);
         IPage page = await browserContext.NewPageAsync();
-        string url = "jobagUi".GetExternalEnvironmentUrl();
+        string url = CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("jobagUi");
 
         return new JobAGTestContext(CreateArguments(page, url));
     }
@@ -457,7 +462,7 @@ public class TestExecutor : IAsyncDisposable
     {
         IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
         IPage page = await browserContext.NewPageAsync();
-        string url = "vitasWeb".GetExternalEnvironmentUrl();
+        string url = CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("vitasWeb");
 
         return new VitasTestContext(CreateArguments(page, url));
     }
@@ -471,7 +476,7 @@ public class TestExecutor : IAsyncDisposable
         var browserContext = await GetBrowserContext(addSfUiCert: true);
         var page = await browserContext.NewPageAsync();
 
-        return new AmpPortalTestContext(CreateArguments(page, "amportal".GetExternalEnvironmentUrl()));
+        return new AmpPortalTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("amportal")));
     }
 
     /// <summary>
@@ -486,7 +491,7 @@ public class TestExecutor : IAsyncDisposable
 
         var page = await browserContext.NewPageAsync();
 
-        return new LssTestContext(CreateArguments(page, "lss".GetExternalEnvironmentUrl()));
+        return new LssTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("lss")));
     }
 
     /// <summary>
@@ -502,7 +507,7 @@ public class TestExecutor : IAsyncDisposable
         var page = await browserContext.NewPageAsync();
 
         // URL will be determined by the Network configuration, similar to LSS
-        string url = "taxonomyAdminUi".GetExternalEnvironmentUrl();
+        string url = CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("taxonomyAdminUi");
 
         return new TaxonomyAdminTestContext(CreateArguments(page, url));
     }
@@ -517,7 +522,7 @@ public class TestExecutor : IAsyncDisposable
         var browserContext = await GetBrowserContext(addSfUiCert: false, timeoutSeconds: 600);
         var page = await browserContext.NewPageAsync();
 
-        return new JobnetClassicTestContext(CreateArguments(page, "jobnetClassic".GetExternalEnvironmentUrl()));
+        return new JobnetClassicTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("jobnetClassic")));
     }
     /// <summary>
     /// Gives access to Jobnet for making UI tests in a strongly typed manner.
@@ -527,7 +532,7 @@ public class TestExecutor : IAsyncDisposable
     {
         IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 60);
         IPage page = await browserContext.NewPageAsync();
-        return new JobnetTestContext(CreateArguments(page, "jobnetUi".GetExternalEnvironmentUrl()));
+        return new JobnetTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("jobnetUi")));
     }
 
     /// <summary>

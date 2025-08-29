@@ -10,6 +10,8 @@ using System.Collections.Generic;
 using System.Net.Http;
 using System.Threading.Tasks;
 using System.CodeDom.Compiler;
+using Star.CrossDomainTest.Common.Helpers;
+using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.Foundation.Framework.Extensions;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats

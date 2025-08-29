@@ -1,6 +1,6 @@
 ﻿using Star.Foundation.Framework.Cqs.BatchJob;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.BatchJob;
+namespace Star.CrossDomainTest.Common.Helpers.BatchJob;
 
 public class BatchJobExecutionResult
 {

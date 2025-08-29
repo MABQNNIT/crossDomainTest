@@ -1,6 +1,6 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
+﻿using Star.CrossDomainTest.Common.Helpers.Container.CustomEndpoint;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+namespace Star.CrossDomainTest.Common.Helpers.Container.EnvironmentTypes;
 
 public record DockerMockedServer<T>(string Name, int ExternalHttpPort, int ExternalHttpsPort, T Endpoint) : ILocalEndpoint
     where T : ICustomMockServerEndpoint

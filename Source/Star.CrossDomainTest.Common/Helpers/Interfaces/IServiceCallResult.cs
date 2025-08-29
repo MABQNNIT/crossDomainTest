@@ -1,4 +1,4 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+﻿namespace Star.CrossDomainTest.Common.Helpers.Interfaces;
 
 public interface IServiceCallResult : IActionCompletedResult
 {

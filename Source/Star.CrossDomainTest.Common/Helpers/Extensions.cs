@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers;
+namespace Star.CrossDomainTest.Common.Helpers;
 
 internal static class Extensions
 {

@@ -1,11 +1,11 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Star.CrossDomainTest.Infrastructure.Helpers.BatchJob;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+using Star.CrossDomainTest.Common.Helpers.BatchJob;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Security;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+namespace Star.CrossDomainTest.Common.Helpers.TestUtils;
 
 public abstract class TestContextBase<T, TBatchJobFacade>
     where T : IImpersonatedTestContext

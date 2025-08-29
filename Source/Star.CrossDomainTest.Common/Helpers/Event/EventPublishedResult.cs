@@ -1,6 +1,6 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+﻿using Star.CrossDomainTest.Common.Helpers.Interfaces;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Event;
+namespace Star.CrossDomainTest.Common.Helpers.Event;
 
 public class EventPublishedResult : IActionCompletedResult
 {

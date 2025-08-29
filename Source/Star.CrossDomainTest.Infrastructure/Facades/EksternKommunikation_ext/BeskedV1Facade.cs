@@ -1,5 +1,6 @@
 ﻿#nullable enable
 #pragma warning disable CS8618 //Non-nullable property
+using Star.CrossDomainTest.Common.Helpers;
 using Star.EksternKommunikation.ClientApi.Shared;
 using Star.EksternKommunikation.ClientApi.V1.Besked;
 

@@ -1,10 +1,12 @@
 ﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.AdvanvedSearchBuilder;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.ClientApi.Shared;
 

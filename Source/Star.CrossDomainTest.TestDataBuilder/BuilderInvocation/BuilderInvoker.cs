@@ -1,6 +1,5 @@
 ﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CrossDomainTest;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 using Star.EksterneData.CrossDomainTest;
@@ -14,17 +13,19 @@ using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.Ydelsesudstilling.CrossDomainTest;
 using System.Reflection;
 using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using TestPerson = Star.CrossDomainTest.Common.Helpers.TestUtils.TestPerson;
 
 namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
 {
     internal class BuilderInvoker : IBuilderInvoker
     {
-        public Task<Infrastructure.Helpers.TestUtils.TestPerson> Invoke(IEnumerable<BuilderMethodInvocation> methodsCalls, IContainerEnvironment environment)
+        public Task<TestPerson> Invoke(IEnumerable<BuilderMethodInvocation> methodsCalls, IContainerEnvironment environment)
         {
             return InvokeBuilder(methodsCalls.ToArray(), environment);
         }
 
-        private Task<Infrastructure.Helpers.TestUtils.TestPerson> InvokeBuilder(IEnumerable<BuilderMethodInvocation> builderMethodInputs, IContainerEnvironment environment)
+        private Task<TestPerson> InvokeBuilder(IEnumerable<BuilderMethodInvocation> builderMethodInputs, IContainerEnvironment environment)
         {
             ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
             foreach (BuilderMethodInvocation builderMethodInput in builderMethodInputs.Where(x => x.Application is null))

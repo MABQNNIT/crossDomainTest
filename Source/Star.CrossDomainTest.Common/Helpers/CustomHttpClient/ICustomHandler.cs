@@ -1,4 +1,4 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.CustomHttpClient;
+﻿namespace Star.CrossDomainTest.Common.Helpers.CustomHttpClient;
 
 internal interface ICustomHandler
 {

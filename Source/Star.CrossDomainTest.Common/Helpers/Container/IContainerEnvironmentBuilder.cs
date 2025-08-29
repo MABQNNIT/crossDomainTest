@@ -1,4 +1,4 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿namespace Star.CrossDomainTest.Common.Helpers.Container;
 
 public interface IContainerEnvironmentBuilder
 {

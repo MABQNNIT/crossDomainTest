@@ -1,4 +1,4 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Cpr
+﻿namespace Star.CrossDomainTest.Common.Helpers.Cpr
 {
     internal static class FakeCprRegistry
     {

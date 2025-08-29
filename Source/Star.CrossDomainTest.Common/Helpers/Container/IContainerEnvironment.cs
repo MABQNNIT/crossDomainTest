@@ -1,7 +1,7 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+﻿using Star.CrossDomainTest.Common.Helpers.Container.CustomEndpoint;
+using Star.CrossDomainTest.Common.Helpers.Container.EnvironmentTypes;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+namespace Star.CrossDomainTest.Common.Helpers.Container;
 
 public interface IContainerEnvironment
 {

@@ -1,11 +1,10 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Star.CrossDomainTest.Infrastructure.Helpers.CustomHttpClient;
-using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
-using System.Net.Http;
+using Star.CrossDomainTest.Common.Helpers.CustomHttpClient;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
+using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers;
+namespace Star.CrossDomainTest.Common.Helpers;
 
 public abstract class ServiceFacadeBase<TService>
 {

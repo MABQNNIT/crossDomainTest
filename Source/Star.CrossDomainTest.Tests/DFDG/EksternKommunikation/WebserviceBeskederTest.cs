@@ -1,7 +1,8 @@
 ﻿using Newtonsoft.Json.Linq;
 using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.EksternKommunikation.ClientApi.Shared;
 using Star.EksternKommunikation.ClientApi.V1.Abonnement;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;

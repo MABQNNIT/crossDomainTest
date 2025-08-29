@@ -1,6 +1,6 @@
 ﻿using Microsoft.Data.SqlClient;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
+namespace Star.CrossDomainTest.Common.Helpers.Container.SqlServer;
 
 /// <summary>
 /// This class wraps sql server extented events which can record all sql calls for further inspection. There are many configuration options.

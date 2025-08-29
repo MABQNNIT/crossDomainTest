@@ -1,9 +1,7 @@
 ﻿using Star.Borgerkommunikation.CodeLists;
-using Star.CrossDomainTest.Common;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.VisiteringOgStatus.CodeLists;
 
-namespace Star.CrossDomainTest.Infrastructure
+namespace Star.CrossDomainTest.Common
 {
     public class DataCatalog
     {

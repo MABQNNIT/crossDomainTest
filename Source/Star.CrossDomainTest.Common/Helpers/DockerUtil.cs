@@ -1,7 +1,7 @@
 ﻿using System.Diagnostics;
 using System.Text.RegularExpressions;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers;
+namespace Star.CrossDomainTest.Common.Helpers;
 
 public static class DockerUtil
 {

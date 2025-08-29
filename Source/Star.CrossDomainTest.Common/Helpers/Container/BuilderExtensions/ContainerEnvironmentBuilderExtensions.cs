@@ -1,9 +1,9 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
-using System.Security.Cryptography.X509Certificates;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
-using static Star.CrossDomainTest.Infrastructure.Helpers.Extensions;
+﻿using System.Security.Cryptography.X509Certificates;
+using Star.CrossDomainTest.Common.Helpers.Container.CustomEndpoint;
+using Star.CrossDomainTest.Common.Helpers.Container.EnvironmentTypes;
+using static Star.CrossDomainTest.Common.Helpers.Extensions;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+namespace Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
 
 public static class ContainerEnvironmentBuilderExtensions
 {

@@ -1,12 +1,11 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
-using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
-using System.Net;
-using System.Net.Http;
+﻿using System.Net;
 using System.Net.Http.Headers;
 using System.Security.Authentication;
 using System.Security.Cryptography.X509Certificates;
+using Star.CrossDomainTest.Common.Helpers.Exceptions;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.CustomHttpClient;
+namespace Star.CrossDomainTest.Common.Helpers.CustomHttpClient;
 
 internal static class HttpClientFactory
 {

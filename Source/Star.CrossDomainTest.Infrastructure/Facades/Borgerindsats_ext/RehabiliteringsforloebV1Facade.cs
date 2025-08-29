@@ -2,6 +2,7 @@
 #pragma warning disable CS8618 //Non-nullable property
 using Star.Borgerindsats.ClientApi.Shared;
 using Star.Borgerindsats.ClientApi.V1.Rehabiliteringsforloeb;
+using Star.CrossDomainTest.Common.Helpers;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
 {

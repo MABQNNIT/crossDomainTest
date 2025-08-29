@@ -1,6 +1,6 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
+﻿using Star.CrossDomainTest.Common.Helpers.EventMonitor;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container
+namespace Star.CrossDomainTest.Common.Helpers.Container
 {
     public delegate IContainer BuildBatchJobContainerDelegate(string batchJobName, Guid correlationId);
 }

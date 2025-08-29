@@ -16,6 +16,7 @@ using Star.Ydelsesudstilling.CrossDomainTest;
 using System.ComponentModel;
 using System.Reflection;
 using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.TestDataBuilder.PersonaProviderLogic;
 

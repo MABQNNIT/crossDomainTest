@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;
+namespace Star.CrossDomainTest.Common.Helpers.Container.LogValidation.Ecs;
 
 public class EcsLogEntry
 {

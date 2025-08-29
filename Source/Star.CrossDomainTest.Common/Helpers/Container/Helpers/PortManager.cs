@@ -1,4 +1,4 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
+﻿namespace Star.CrossDomainTest.Common.Helpers.Container.Helpers;
 
 public class PortManager
 {

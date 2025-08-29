@@ -1,4 +1,4 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
+﻿namespace Star.CrossDomainTest.Common.Helpers.Container.CustomEndpoint;
 
 public interface ICustomMockServerEndpoint
 {

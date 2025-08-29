@@ -1,10 +1,9 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
-using System.Net;
-using System.Net.Http;
+﻿using System.Net;
 using System.Text.Json;
+using Star.CrossDomainTest.Common.Helpers.Exceptions;
 using Star.Foundation.Framework.Security;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.CustomHttpClient;
+namespace Star.CrossDomainTest.Common.Helpers.CustomHttpClient;
 
 internal class CustomHandler : DelegatingHandler, ICustomHandler
 {

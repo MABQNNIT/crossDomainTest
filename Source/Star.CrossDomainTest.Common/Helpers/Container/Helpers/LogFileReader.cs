@@ -1,10 +1,10 @@
 ﻿using System.Text;
 using System.Text.Json;
 using Microsoft.Extensions.Logging;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.LogValidation.Ecs;
-using Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
+using Star.CrossDomainTest.Common.Helpers.Container.LogValidation.Ecs;
+using Star.CrossDomainTest.Common.Helpers.EventMonitor;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
+namespace Star.CrossDomainTest.Common.Helpers.Container.Helpers;
 
 internal class LogFileReader : ILogReader
 {

@@ -1,12 +1,12 @@
 ﻿using System.Text.Json;
 using System.Text.RegularExpressions;
 using Microsoft.Extensions.Logging;
-using Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
-using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
+using Star.CrossDomainTest.Common.Helpers.EventMonitor;
+using Star.CrossDomainTest.Common.Helpers.Exceptions;
 using Star.Foundation.Framework.EventBroker.Events;
 using Star.Foundation.Framework.Security;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Event;
+namespace Star.CrossDomainTest.Common.Helpers.Event;
 
 public class EventWaiter
 {

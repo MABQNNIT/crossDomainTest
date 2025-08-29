@@ -1,11 +1,11 @@
 ﻿using System.Text.Json;
 using System.Text.RegularExpressions;
 using Star.Borgerindsats.DataAccess;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.CrossDomainTest.Infrastructure.Helpers.Event;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Event;
 using Star.Foundation.Framework.Security;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
+namespace Star.CrossDomainTest.Common.Helpers.EventMonitor;
 
 //THIS IS ONLY FOR TEMP PURPOSES
 public interface IContainer

@@ -1,6 +1,6 @@
 ﻿using Star.Foundation.Framework.Cqs.BatchJob;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+namespace Star.CrossDomainTest.Common.Helpers.Interfaces;
 
 public interface IBatchJobResult// : IActionCompletedResult
 {

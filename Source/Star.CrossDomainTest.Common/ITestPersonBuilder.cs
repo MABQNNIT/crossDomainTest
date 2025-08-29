@@ -3,7 +3,7 @@
 using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CodeLists;
 using Star.Borgerkommunikation.CrossDomainTest;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.JobSearch.CrossDomainTest;
@@ -13,7 +13,7 @@ using Star.VirksomhedsIndsats.CrossDomainTest;
 using Star.VisiteringOgStatus.CodeLists;
 using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.Ydelsesudstilling.CrossDomainTest;
-using TestPerson = Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestPerson;
+using TestPerson = Star.CrossDomainTest.Common.Helpers.TestUtils.TestPerson;
 
 namespace Star.CrossDomainTest.Common
 {

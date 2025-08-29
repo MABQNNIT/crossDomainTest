@@ -1,7 +1,7 @@
 ﻿using System.Text;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
+namespace Star.CrossDomainTest.Common.Helpers.EventMonitor;
 
 internal static class LogReader
 {

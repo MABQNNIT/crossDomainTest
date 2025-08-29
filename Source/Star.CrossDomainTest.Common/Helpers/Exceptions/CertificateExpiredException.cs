@@ -1,4 +1,4 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
+﻿namespace Star.CrossDomainTest.Common.Helpers.Exceptions;
 
 public class CertificateExpiredException : Exception
 {

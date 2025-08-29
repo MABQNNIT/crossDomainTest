@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
+namespace Star.CrossDomainTest.Common.Helpers.Container.Helpers;
 
 public interface ILogReader
 {

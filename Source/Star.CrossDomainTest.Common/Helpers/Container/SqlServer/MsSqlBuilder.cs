@@ -1,4 +1,4 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.SqlServer;
+﻿namespace Star.CrossDomainTest.Common.Helpers.Container.SqlServer;
 
 public sealed class MsSqlBuilder
 {

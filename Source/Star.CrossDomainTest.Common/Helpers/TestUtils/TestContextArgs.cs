@@ -1,8 +1,8 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
-using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+namespace Star.CrossDomainTest.Common.Helpers.TestUtils;
 
 public record TestContextArgs<TBatchJobFacade>(TestPerson TestPerson, IServiceProvider ServiceProvider, IContainerEnvironment Environment, TBatchJobFacade BatchJobFacade)
     where TBatchJobFacade : IBatchJobFacade

@@ -1,6 +1,6 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+﻿using Star.CrossDomainTest.Common.Helpers.Interfaces;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Cpr;
+namespace Star.CrossDomainTest.Common.Helpers.Cpr;
 
 public class RandomCprGenerator : ICprGenerator
 {

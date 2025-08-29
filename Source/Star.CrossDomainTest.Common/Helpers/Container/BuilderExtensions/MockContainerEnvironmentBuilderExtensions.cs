@@ -1,8 +1,8 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
+﻿using Star.CrossDomainTest.Common.Helpers.Container.CustomEndpoint;
+using Star.CrossDomainTest.Common.Helpers.Container.EnvironmentTypes;
+using Star.CrossDomainTest.Common.Helpers.Container.Helpers;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions
+namespace Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions
 {
     public static class MockContainerEnvironmentBuilderExtensions
     {

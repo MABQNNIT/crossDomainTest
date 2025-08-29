@@ -1,5 +1,6 @@
 ﻿#nullable enable
 #pragma warning disable CS8618 //Non-nullable property
+using Star.CrossDomainTest.Common.Helpers;
 using Star.VisiteringOgStatus.ClientApi.Shared;
 using Star.VisiteringOgStatus.ClientApi.V1.Aktivitetstillaeg;
 

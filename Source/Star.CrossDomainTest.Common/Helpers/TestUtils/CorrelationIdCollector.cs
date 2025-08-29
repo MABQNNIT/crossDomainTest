@@ -1,6 +1,6 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+﻿using Star.CrossDomainTest.Common.Helpers.Interfaces;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+namespace Star.CrossDomainTest.Common.Helpers.TestUtils;
 
 public class CorrelationIdCollector : ICorrelationIdCollector
 {

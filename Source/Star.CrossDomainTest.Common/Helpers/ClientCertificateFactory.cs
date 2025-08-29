@@ -1,10 +1,10 @@
 ﻿using System.Security.Cryptography.X509Certificates;
 using Microsoft.Extensions.DependencyInjection;
-using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Security;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers;
+namespace Star.CrossDomainTest.Common.Helpers;
 
 public static class ClientCertificateFactory
 {

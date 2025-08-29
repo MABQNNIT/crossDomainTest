@@ -1,4 +1,4 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+﻿namespace Star.CrossDomainTest.Common.Helpers.TestUtils;
 
 public class TestPerson
 {

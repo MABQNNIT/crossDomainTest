@@ -1,6 +1,6 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Event;
+﻿using Star.CrossDomainTest.Common.Helpers.Event;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
+namespace Star.CrossDomainTest.Common.Helpers.Exceptions;
 
 public class EventConsumeFailedException : Exception
 {

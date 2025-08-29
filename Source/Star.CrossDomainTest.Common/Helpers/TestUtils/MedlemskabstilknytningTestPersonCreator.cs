@@ -2,7 +2,7 @@
 using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.Security;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+namespace Star.CrossDomainTest.Common.Helpers.TestUtils;
 
 public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTestPersonCreator
 {

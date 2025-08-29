@@ -1,8 +1,8 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+﻿using System.Globalization;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.Foundation.Framework.Utilities;
-using System.Globalization;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Cpr
+namespace Star.CrossDomainTest.Common.Helpers.Cpr
 {
     public class FakeCprGenerator : ICprGenerator
     {

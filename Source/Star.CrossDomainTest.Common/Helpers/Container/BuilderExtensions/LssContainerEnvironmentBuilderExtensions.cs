@@ -1,4 +1,4 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions
+﻿namespace Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions
 {
     public static class LssContainerEnvironmentBuilderExtensions
     {

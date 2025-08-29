@@ -1,4 +1,4 @@
-﻿namespace Star.CrossDomainTest.Infrastructure;
+﻿namespace Star.CrossDomainTest.Common;
 
 public class Constants
 {

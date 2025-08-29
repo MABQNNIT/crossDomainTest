@@ -2,6 +2,7 @@
 using Star.Foundation.Framework.Extensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using System.Reflection;
+using Star.CrossDomainTest.Common;
 
 namespace Star.CrossDomainTest.Tests.FrameworkInternal;
 

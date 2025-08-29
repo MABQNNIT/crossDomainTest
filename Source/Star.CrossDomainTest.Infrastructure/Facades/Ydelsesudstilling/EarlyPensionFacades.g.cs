@@ -2,6 +2,7 @@
 using Star.Foundation.Framework.Security;
 using System;
 using System.CodeDom.Compiler;
+using Star.CrossDomainTest.Common.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
 {

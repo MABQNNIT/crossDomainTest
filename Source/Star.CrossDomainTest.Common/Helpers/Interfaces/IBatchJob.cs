@@ -1,7 +1,7 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.BatchJob;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+﻿using Star.CrossDomainTest.Common.Helpers.BatchJob;
+using Star.CrossDomainTest.Common.Helpers.Container;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+namespace Star.CrossDomainTest.Common.Helpers.Interfaces;
 
 public interface IBatchJob
 {

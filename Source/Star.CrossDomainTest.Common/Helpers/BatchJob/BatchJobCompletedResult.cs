@@ -1,7 +1,7 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+﻿using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.Foundation.Framework.Cqs.BatchJob;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.BatchJob;
+namespace Star.CrossDomainTest.Common.Helpers.BatchJob;
 
 internal class BatchJobCompletedResult : IBatchJobResult
 {

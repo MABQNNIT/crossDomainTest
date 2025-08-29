@@ -1,8 +1,8 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Container.CustomEndpoint;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.EnvironmentTypes;
+﻿using Star.CrossDomainTest.Common.Helpers.Container.CustomEndpoint;
+using Star.CrossDomainTest.Common.Helpers.Container.EnvironmentTypes;
 using Star.Foundation.Framework.Security;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+namespace Star.CrossDomainTest.Common.Helpers.Container;
 
 internal class ContainerEnvironment : IContainerEnvironment
 {

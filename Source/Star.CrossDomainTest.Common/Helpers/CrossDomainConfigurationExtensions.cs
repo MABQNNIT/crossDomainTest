@@ -1,8 +1,8 @@
 ﻿using Microsoft.Extensions.Configuration;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.Foundation.Framework.Configuration;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers
+namespace Star.CrossDomainTest.Common.Helpers
 {
     public static class CrossDomainConfigurationExtensions
     {

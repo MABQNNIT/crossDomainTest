@@ -1,8 +1,8 @@
 using Microsoft.Extensions.Logging;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.Helpers;
+using Star.CrossDomainTest.Common.Helpers.Container.Helpers;
 using Star.Foundation.Framework.Security;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Container;
+namespace Star.CrossDomainTest.Common.Helpers.Container;
 
 internal class ContainerEnvironmentBuilder : IContainerEnvironmentBuilder
 {

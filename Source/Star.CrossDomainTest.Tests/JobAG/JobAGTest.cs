@@ -107,8 +107,8 @@ public class JobAGTest : TestBase
         await nemLogIndPage.OpenTestLogin();
 
         // Step 5: Enter credentials (now on the simulator form)
-        var username = CrossDomainConfigurationExtensions.GetJobAGUsername();
-        var password = CrossDomainConfigurationExtensions.GetJobAGPassword();
+        var username = JobAGTestContext.GetJobAGUsername();
+        var password = JobAGTestContext.GetJobAGPassword();
         TestUser user = new TestUser(username, password);
         await nemLogIndPage.UdfyldloginOplysninger(user);
         await nemLogIndPage.SubmitLogInd();

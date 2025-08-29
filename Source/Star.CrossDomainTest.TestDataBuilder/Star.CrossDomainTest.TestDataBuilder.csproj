@@ -1,11 +1,9 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
-
 	<PropertyGroup>
 		<TargetFramework>net9.0</TargetFramework>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 	</PropertyGroup>
-	<!-- Hook vores target ind i pack-flowet pr. TFM -->
 	<PropertyGroup>
 		<!-- Sørg for at vores target kører i pack-flowet -->
 		<TargetsForTfmSpecificBuildOutput>

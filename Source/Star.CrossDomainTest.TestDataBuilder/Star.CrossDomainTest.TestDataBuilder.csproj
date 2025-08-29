@@ -3,12 +3,9 @@
 		<TargetFramework>net9.0</TargetFramework>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
-	</PropertyGroup>
-	<PropertyGroup>
-		<!-- Sørg for at vores target kører i pack-flowet -->
-		<TargetsForTfmSpecificBuildOutput>
-			$(TargetsForTfmSpecificBuildOutput);IncludeCommonBinaryInPackage
-		</TargetsForTfmSpecificBuildOutput>
+		<DebugType>embedded</DebugType>
+		<EmbedAllSources>true</EmbedAllSources>
+		<DebugSymbols>true</DebugSymbols>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -31,37 +28,22 @@
 
 	<ItemGroup>
 		<!-- Byg imod Common, men gør den privat så den ikke bliver en dependency -->
-		<ProjectReference Include="..\Star.CrossDomainTest.Common\Star.CrossDomainTest.Common.csproj"
-		                  PrivateAssets="all" />
+		<ProjectReference Include="..\Star.CrossDomainTest.Common\Star.CrossDomainTest.Common.csproj" PrivateAssets="all" />
 	</ItemGroup>
-
-	<Target Name="IncludeCommonBinaryInPackage"
-	        DependsOnTargets="ResolveReferences;ResolveProjectReferences">
-
-		<!-- 1) Find den konkrete DLL-sti for projektreferencen -->
+	<PropertyGroup>
+		<TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);CopyProjectReferencesToPackage</TargetsForTfmSpecificBuildOutput>
+	</PropertyGroup>
+	<Target Name="CopyProjectReferencesToPackage" DependsOnTargets="BuildOnlySettings;ResolveReferences">
 		<ItemGroup>
-			<!-- Materialiser som et nyt item (_CommonDll) med fuld sti -->
-			<_CommonDll Include="@(ProjectReferenceWithTargetPath->WithMetadataValue('Filename','Star.CrossDomainTest.Common')->'%(FullPath)')" />
+			<!-- Filter out unnecessary files -->
+			<_ReferenceCopyLocalPaths Include="@(ReferenceCopyLocalPaths-&gt;WithMetadataValue('ReferenceSourceTarget', 'ProjectReference')-&gt;WithMetadataValue('PrivateAssets', 'All'))" />
 		</ItemGroup>
-
-		<!-- 2) Afled PDB/XML ved item-transform (ingen metoder i Condition) -->
+		<!-- Print batches for debug purposes -->
+		<Message Text="Batch for .nupkg: ReferenceCopyLocalPaths = @(_ReferenceCopyLocalPaths), ReferenceCopyLocalPaths.DestinationSubDirectory = %(_ReferenceCopyLocalPaths.DestinationSubDirectory) Filename = %(_ReferenceCopyLocalPaths.Filename) Extension = %(_ReferenceCopyLocalPaths.Extension)" Importance="High" Condition="'@(_ReferenceCopyLocalPaths)' != ''" />
 		<ItemGroup>
-			<_CommonPdb Include="@(_CommonDll->'%(RootDir)%(Directory)%(Filename).pdb')"
-			            Condition="Exists('%(Identity)')" />
-			<_CommonXml Include="@(_CommonDll->'%(RootDir)%(Directory)%(Filename).xml')"
-			            Condition="Exists('%(Identity)')" />
+			<!-- Add file to package with consideration of sub folder. If empty, the root folder is chosen. -->
+			<BuildOutputInPackage Include="@(_ReferenceCopyLocalPaths)" TargetPath="%(_ReferenceCopyLocalPaths.DestinationSubDirectory)" />
 		</ItemGroup>
-
-		<!-- 3) Føj filerne til pakken (brug KUN de materialiserede items) -->
-		<ItemGroup>
-			<TfmSpecificPackageFile Include="@(_CommonDll)" PackagePath="lib/$(TargetFramework)/" />
-			<TfmSpecificPackageFile Include="@(_CommonPdb)" PackagePath="lib/$(TargetFramework)/" />
-			<TfmSpecificPackageFile Include="@(_CommonXml)" PackagePath="lib/$(TargetFramework)/" />
-		</ItemGroup>
-
-		<!-- (valgfri) debug -->
-		<Message Text="Packing Common: %(_CommonDll.Identity)" Importance="High" Condition="'@(_CommonDll)' != ''" />
 	</Target>
-
 
 </Project>

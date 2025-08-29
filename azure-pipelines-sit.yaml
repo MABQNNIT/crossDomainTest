@@ -67,6 +67,7 @@ stages:
     parameters:
       SolutionFilePath: Source/Star.CrossDomainTest.sln
       Services: ${{ parameters.Services }}
+      Packages: ${{ parameters.Packages }}
       Charts: ${{ parameters.Charts }}
 
   - template: ./azure-pipelines-run.yaml

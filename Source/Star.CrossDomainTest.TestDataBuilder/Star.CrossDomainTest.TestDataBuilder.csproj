@@ -45,9 +45,11 @@
 	<Target Name="IncludeCommonBinaryInPackage" DependsOnTargets="ResolveReferences">
 		<ItemGroup>
 			<!-- Tag copy-local outputs der stammer fra ProjectReference og matcher Common -->
-			<_CommonFiles Include="@(ReferenceCopyLocalPaths)"
-						  Condition="'%(_CommonFiles.ReferenceSourceTarget)' == 'ProjectReference'
-                               and $([System.String]::Copy('%(_CommonFiles.Filename)')).StartsWith('Star.CrossDomainTest.Common')" />
+			<ItemGroup>
+				<_CommonFiles Include="@(ReferenceCopyLocalPaths)"
+				              Condition="'%(_CommonFiles.ReferenceSourceTarget)' == 'ProjectReference' and
+                           '%(_CommonFiles.Filename)' == 'Star.CrossDomainTest.Common'" />
+			</ItemGroup>
 		</ItemGroup>
 
 		<!-- Debug (kan fjernes) -->

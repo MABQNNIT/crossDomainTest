@@ -1,56 +1,30 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
-	<PropertyGroup>
-		<TargetFramework>net9.0</TargetFramework>
-		<ImplicitUsings>enable</ImplicitUsings>
-		<Nullable>enable</Nullable>
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
 
-	
+  <ItemGroup>
+    <PackageReference Include="Castle.Core" Version="5.2.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite" Version="8.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.16" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.16" />
+    <PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.4.6" />
+    <PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.7" />
+    <PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.4.2" />
+    <PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.4.2" />
+    <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.3" />
+    <PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2025.4.6" />
+    <PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.2" />
+    <PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.6" />
+    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.2" />
+  </ItemGroup>
 
-		<!-- VIGTIGT: Gør alle NuGet-afhængigheder copy-local, så de figurerer i ReferenceCopyLocalPaths -->
-		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
-
-		<!-- Tillad eget build-output-target for TFM -->
-		<TargetsForTfmSpecificBuildOutput>
-			$(TargetsForTfmSpecificBuildOutput);CopyResolvedDependenciesToPackage
-		</TargetsForTfmSpecificBuildOutput>
-	</PropertyGroup>
-
-	<ItemGroup>
-		<PackageReference Include="Castle.Core" Version="5.2.1" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer.NetTopologySuite" Version="8.0.16" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.16" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.16" />
-		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.16" />
-		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.4.6" />
-		<PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.7" />
-		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.4.2" />
-		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.4.2" />
-		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.3" />
-		<PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2025.4.6" />
-		<PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.2" />
-		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.6" />
-		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.2" />
-	</ItemGroup>
-
-	<ItemGroup>
-		<ProjectReference Include="..\Star.CrossDomainTest.Common\Star.CrossDomainTest.Common.csproj" />
-	</ItemGroup>
-
-	<!-- LAVER: inkluderer ALT hvad der er copy-local (NuGet + ProjectRefs) i pakken -->
-	<Target Name="CopyResolvedDependenciesToPackage" DependsOnTargets="ResolveReferences">
-		<!-- ReferenceCopyLocalPaths indeholder assemblies som faktisk bliver kopieret til output -->
-		<ItemGroup>
-			<_AllCopyLocal Include="@(ReferenceCopyLocalPaths)" />
-		</ItemGroup>
-
-		<!-- Debug udskrift hvis du vil se hvad der kommer med -->
-		<Message Text="Packing: %(_AllCopyLocal.Filename)%(_AllCopyLocal.Extension) -> %(_AllCopyLocal.DestinationSubDirectory)" Importance="High" Condition="'@(_AllCopyLocal)' != ''" />
-
-		<!-- Læg dem i samme subfolderstruktur som build normalt ville -->
-		<ItemGroup>
-			<BuildOutputInPackage Include="@(_AllCopyLocal)" TargetPath="%(_AllCopyLocal.DestinationSubDirectory)" />
-		</ItemGroup>
-	</Target>
+  <ItemGroup>
+    <ProjectReference Include="..\Star.CrossDomainTest.Common\Star.CrossDomainTest.Common.csproj" />
+  </ItemGroup>
 
 </Project>

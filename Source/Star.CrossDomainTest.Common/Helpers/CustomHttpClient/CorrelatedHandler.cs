@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Common.Helpers.CustomHttpClient;
+﻿using Star.Foundation.Framework.Security;
+
+namespace Star.CrossDomainTest.Common.Helpers.CustomHttpClient;
 
 internal class CorrelatedHandler : DelegatingHandler, ICustomHandler
 {
@@ -11,7 +13,7 @@ internal class CorrelatedHandler : DelegatingHandler, ICustomHandler
     protected override async Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
     {
         CorrelationId = Guid.NewGuid();
-        request.Headers.Add("X-CorrelationId", CorrelationId.ToString());
+        request.Headers.Add(CommonHttpHeaders.CorrelationIdHeader, CorrelationId.ToString());
         return await base.SendAsync(request, cancellationToken);
     }
 }

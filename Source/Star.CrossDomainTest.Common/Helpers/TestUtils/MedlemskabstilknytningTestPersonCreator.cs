@@ -1,4 +1,5 @@
 ﻿using Microsoft.Data.SqlClient;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.Security;
 
@@ -8,9 +9,9 @@ public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTe
 {
     private readonly string _connectionString;
     private int? _jobCenterCode = null;
-    private int _personStatusId = 1;
-    private readonly List<UnemploymentFundMembership> _unemploymentFundMemberships = new List<UnemploymentFundMembership>();
-    private readonly List<ExternalOperatorRun> _externalOperatorRuns = new List<ExternalOperatorRun>();
+    private readonly int _personStatusId = 1;
+    private readonly List<UnemploymentFundMembership> _unemploymentFundMemberships = new();
+    private readonly List<ExternalOperatorRun> _externalOperatorRuns = new();
 
     public MedlemskabstilknytningTestPersonCreator(string connectionString)
     {

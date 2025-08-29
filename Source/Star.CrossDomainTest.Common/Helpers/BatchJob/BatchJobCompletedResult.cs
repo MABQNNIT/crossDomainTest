@@ -3,7 +3,7 @@ using Star.Foundation.Framework.Cqs.BatchJob;
 
 namespace Star.CrossDomainTest.Common.Helpers.BatchJob;
 
-internal class BatchJobCompletedResult : IBatchJobResult
+public class BatchJobCompletedResult : IBatchJobResult
 {
     //private readonly IEventMonitor _eventMonitor;
     //private readonly IContainerEnvironment _environment;

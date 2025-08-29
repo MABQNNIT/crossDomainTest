@@ -1,19 +1,9 @@
-﻿using System.Text.Json;
-using System.Text.RegularExpressions;
-using Star.Borgerindsats.DataAccess;
+﻿using Star.Borgerindsats.DataAccess;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Event;
-using Star.Foundation.Framework.Security;
+using Star.CrossDomainTest.Infrastructure;
 
 namespace Star.CrossDomainTest.Common.Helpers.EventMonitor;
-
-//THIS IS ONLY FOR TEMP PURPOSES
-public interface IContainer
-{
-    Task<(string Stdout, string Stderr)> GetLogsAsync(bool timestampsEnabled);
-    Task<byte[]> ReadFileAsync(string s);
-    string Name { get; set; }
-}
 
 public class EventMonitorBase
 {

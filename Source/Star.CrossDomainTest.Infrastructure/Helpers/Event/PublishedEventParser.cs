@@ -1,8 +1,4 @@
-﻿using System.Text.Json;
-using System.Text.RegularExpressions;
-using Star.Foundation.Framework.EventBroker.Events;
-
-namespace Star.CrossDomainTest.Common.Helpers.Event;
+﻿namespace Star.CrossDomainTest.Common.Helpers.Event;
 
 public static class PublishedEventParser
 {

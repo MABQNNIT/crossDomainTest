@@ -2,7 +2,7 @@
 using Star.CrossDomainTest.Common.Helpers;
 using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.CrossDomainTest.Common.Helpers.TestUtils;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtil;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.Framework.CodeListEnums;
 using TestPerson = Star.CrossDomainTest.Common.Helpers.TestUtils.TestPerson;

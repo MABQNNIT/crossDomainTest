@@ -74,7 +74,6 @@
 	</ItemGroup>
 	<ItemGroup>
 		<Folder Include="Facades\Komposit\" />
-		<Folder Include="Helpers\" />
 	</ItemGroup>
 	<ItemGroup>
 	  <ProjectReference Include="..\Star.CrossDomainTest.Common\Star.CrossDomainTest.Common.csproj" />

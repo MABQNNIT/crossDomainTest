@@ -1,7 +1,7 @@
 ﻿using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.Security;
 
-namespace Star.CrossDomainTest.Common.Helpers.TestUtils
+namespace Star.CrossDomainTest.Common.Helpers.Interfaces
 {
     public interface IMedlemskabstilknytningTestPersonCreator : ITestPersonCreator
     {

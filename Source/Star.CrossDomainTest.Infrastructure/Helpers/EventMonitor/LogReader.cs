@@ -1,5 +1,4 @@
-﻿using System.Text;
-using Star.CrossDomainTest.Common.Helpers.Container;
+﻿using Star.CrossDomainTest.Common.Helpers.Container;
 
 namespace Star.CrossDomainTest.Common.Helpers.EventMonitor;
 

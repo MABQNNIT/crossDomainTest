@@ -26,13 +26,7 @@ internal static class Extensions
         return memoryStream.ToArray();
     }
 
-    internal static string[] GetLines(this string input)
-    {
-        return input.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
-    }
-
-
-
+  
     //public static ITestIdentityCreator WithAccessRoleStar(this ITestIdentityCreator creator)
     //{
     //    foreach (StarApplication starApplication in Enum.GetValues<StarApplication>())

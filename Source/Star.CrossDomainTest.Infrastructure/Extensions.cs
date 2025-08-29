@@ -43,5 +43,10 @@ namespace Star.CrossDomainTest.Infrastructure
             var label = page.Locator($"label[for='{checkboxId}']");
             await label.ClickAsync();
         }
+
+        internal static string[] GetLines(this string input)
+        {
+            return input.Split(new[] { "\r\n", "\n" }, StringSplitOptions.None);
+        }
     }
 }

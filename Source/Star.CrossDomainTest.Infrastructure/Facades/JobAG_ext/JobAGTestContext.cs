@@ -1,6 +1,4 @@
-﻿using Microsoft.Extensions.Configuration;
-using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
-using Star.Foundation.Framework.Configuration;
+﻿using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext;
 

@@ -22,6 +22,6 @@ public class VisiteringOgStatusTestContext : TestContextBase<VisiteringOgStatusI
 
     protected override string GetConnectionString()
     {
-        return Environment.VisiteringOgStatus!.Database!.GetConnectionString();
+        return Environment.VisiteringOgStatus.Database.GetConnectionString();
     }
 }

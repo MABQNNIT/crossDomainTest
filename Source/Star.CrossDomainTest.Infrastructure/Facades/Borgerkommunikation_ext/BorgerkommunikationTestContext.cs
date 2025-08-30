@@ -22,6 +22,6 @@ public class BorgerkommunikationTestContext : TestContextBase<Borgerkommunikatio
 
     protected override string GetConnectionString()
     {
-        return Environment.Borgerkommunikation!.Database!.GetConnectionString();
+        return Environment.Borgerkommunikation.Database.GetConnectionString();
     }
 }

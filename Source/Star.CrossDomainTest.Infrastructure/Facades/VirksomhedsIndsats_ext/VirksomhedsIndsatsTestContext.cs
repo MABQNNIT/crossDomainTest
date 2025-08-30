@@ -22,6 +22,6 @@ public class VirksomhedsIndsatsTestContext : TestContextBase<VirksomhedsIndsatsI
 
     protected override string GetConnectionString()
     {
-        return Environment.VirksomhedsIndsats!.Database!.GetConnectionString();
+        return Environment.VirksomhedsIndsats.Database.GetConnectionString();
     }
 }

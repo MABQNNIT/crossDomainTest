@@ -15,7 +15,7 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
 
     protected sealed override string GetConnectionString()
     {
-        return Environment.EksternKommunikation!.Database!.GetConnectionString();
+        return Environment.EksternKommunikation.Database.GetConnectionString();
     }
 
     public EksternKommunikationTestContext(TestContextArgs<EksternKommunikationBatchJobFacade> args)

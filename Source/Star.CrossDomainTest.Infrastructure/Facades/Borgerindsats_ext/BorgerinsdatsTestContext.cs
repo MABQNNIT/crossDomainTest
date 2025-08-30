@@ -22,6 +22,6 @@ public class BorgerinsdatsTestContext : TestContextBase<BorgerindsatsImpersonate
 
     protected override string GetConnectionString()
     {
-        return Environment.Borgerindsats!.Database!.GetConnectionString();
+        return Environment.Borgerindsats.Database.GetConnectionString();
     }
 }

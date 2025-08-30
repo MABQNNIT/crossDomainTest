@@ -22,6 +22,6 @@ public class YdelsesudstillingTestContext : TestContextBase<YdelsesudstillingImp
 
     protected override string GetConnectionString()
     {
-        return Environment.Ydelsesudstilling!.Database!.GetConnectionString();
+        return Environment.Ydelsesudstilling.Database.GetConnectionString();
     }
 }

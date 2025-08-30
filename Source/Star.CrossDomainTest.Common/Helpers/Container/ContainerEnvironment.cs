@@ -15,7 +15,7 @@ internal class ContainerEnvironment : IContainerEnvironment
     public DockerMockedServer<AnkiroSearchMockServerEndpoint>? AnkiroSearch { get; set; }
 
     public JobSearchEnvironment JobSearch { get; internal set; } = new(new(StarApplication.JobSearch), null);
-    public EksterneDataEnvironment EksterneData { get; internal set; } = new(new DatabaseContext(StarApplication.EksterneData), new DatabaseContext("BiStaging"), null);
+    public EksterneDataEnvironment EksterneData { get; internal set; } = new(new(StarApplication.EksterneData), new("BiStaging"), null);
     public EksternKommunikationEnvironment EksternKommunikation { get; internal set; } = new(new(StarApplication.EksternKommunikation));
     public BorgerkommunikationEnvironment Borgerkommunikation { get; internal set; } = new(new(StarApplication.Borgerkommunikation));
     public VisiteringOgStatusEnvironment VisiteringOgStatus { get; internal set; } = new(new(StarApplication.VisiteringOgStatus));

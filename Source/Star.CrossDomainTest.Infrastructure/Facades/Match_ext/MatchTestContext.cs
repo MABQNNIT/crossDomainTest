@@ -23,6 +23,6 @@ public class MatchTestContext : TestContextBase<MatchImpersonatedTestContext, Ma
 
     protected override string GetConnectionString()
     {
-        return Environment.Match!.Database!.GetConnectionString();
+        return Environment.Match.Database.GetConnectionString();
     }
 }

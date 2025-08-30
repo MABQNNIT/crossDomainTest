@@ -23,6 +23,6 @@ public class KompositTestContext : TestContextBase<KompositImpersonatedTestConte
 
     protected override string GetConnectionString()
     {
-        return Environment.Match!.Database!.GetConnectionString();
+        return Environment.Match.Database.GetConnectionString();
     }
 }

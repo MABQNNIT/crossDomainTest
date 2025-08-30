@@ -21,6 +21,6 @@ public class JobSearchTestContext : TestContextBase<JobSearchImpersonatedTestCon
 
     protected override string GetConnectionString()
     {
-        return Environment.JobSearch!.Database!.GetConnectionString();
+        return Environment.JobSearch.Database.GetConnectionString();
     }
 }

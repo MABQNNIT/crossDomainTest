@@ -13,7 +13,7 @@ namespace Star.CrossDomainTest.Common.Helpers
             return GetConnectionString(context.ConnectionName, useDeployConnectionString);
         }
 
-        public static string GetConnectionString(string connectionName, bool useDeployConnectionString = false)
+        private static string GetConnectionString(string connectionName, bool useDeployConnectionString = false)
         {
             string type = useDeployConnectionString ? "DeployConnectionString" : "UserConnectionString";
             return Config.GetValue<string>($"ConnectionStrings:{connectionName}:{type}")!;

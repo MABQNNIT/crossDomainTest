@@ -11,7 +11,7 @@ public class EksterneDataTestContext : TestContextBase<EksterneDataImpersonatedT
 {
     protected override string GetConnectionString()
     {
-        return Environment.EksterneData!.Database!.GetConnectionString();
+        return Environment.EksterneData.Database.GetConnectionString();
     }
 
     public EksterneDataTestContext(TestContextArgs<EksterneDataBatchJobFacade> args)

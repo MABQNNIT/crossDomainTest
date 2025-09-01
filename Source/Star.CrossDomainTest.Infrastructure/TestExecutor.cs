@@ -5,6 +5,14 @@ using NUnit.Framework;
 using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
+using Star.CrossDomainTest.Common.Helpers;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container.EnvironmentTypes;
+using Star.CrossDomainTest.Common.Helpers.Cpr;
+using Star.CrossDomainTest.Common.Helpers.Event;
+using Star.CrossDomainTest.Common.Helpers.EventMonitor;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
+using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.CrossDomainTest.Infrastructure.Facades;
 using Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext;
@@ -38,14 +46,6 @@ using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Configuration;
 using Star.Foundation.Framework.Extensions;
 using System.Net.Http;
-using Star.CrossDomainTest.Common.Helpers;
-using Star.CrossDomainTest.Common.Helpers.Container;
-using Star.CrossDomainTest.Common.Helpers.Container.EnvironmentTypes;
-using Star.CrossDomainTest.Common.Helpers.Cpr;
-using Star.CrossDomainTest.Common.Helpers.Event;
-using Star.CrossDomainTest.Common.Helpers.EventMonitor;
-using Star.CrossDomainTest.Common.Helpers.Interfaces;
-using Star.CrossDomainTest.Common.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
@@ -138,7 +138,7 @@ public class TestExecutor : IAsyncDisposable
 
     private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, Star.CrossDomainTest.Common.ITestPersonBuilder builder)
     {
-        TestPerson testPerson = await builder.Build(environment);
+        TestPerson testPerson = await builder.Build(environment, CancellationToken.None);
 
         return new TestExecutor(environment, testPerson);
     }

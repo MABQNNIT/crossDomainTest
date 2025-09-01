@@ -347,7 +347,7 @@ public class TestPersonBuilder : ITestPersonBuilder
     //    return this;
     //}
 
-    public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment)
+    public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment, CancellationToken cancellationToken)
     {
         //_eksterneDataTestPersonCreatorActions.Add((IEksterneDataTestPersonCreator? creator) =>
         //{
@@ -391,7 +391,7 @@ public class TestPersonBuilder : ITestPersonBuilder
             where T : ITestPersonCreator
         {
             actions.ForEach(action => action(creator));
-            return creator?.Create(new BuilderInput(cpr), securityContext);
+            return creator?.Create(new BuilderInput(cpr), cancellationToken, securityContext);
         }
 
         Task?[] tasks =

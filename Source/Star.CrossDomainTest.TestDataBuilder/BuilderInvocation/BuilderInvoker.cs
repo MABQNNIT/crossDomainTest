@@ -1,5 +1,7 @@
 ﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CrossDomainTest;
+using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
@@ -11,20 +13,18 @@ using Star.VirksomhedsIndsats.CrossDomainTest;
 using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.Ydelsesudstilling.CrossDomainTest;
 using System.Reflection;
-using Star.CrossDomainTest.Common;
-using Star.CrossDomainTest.Common.Helpers.Container;
 using TestPerson = Star.CrossDomainTest.Common.Helpers.TestUtils.TestPerson;
 
 namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
 {
     internal class BuilderInvoker : IBuilderInvoker
     {
-        public Task<TestPerson> Invoke(IEnumerable<BuilderMethodInvocation> methodsCalls, IContainerEnvironment environment)
+        public Task<TestPerson> Invoke(IEnumerable<BuilderMethodInvocation> methodsCalls, IContainerEnvironment environment, CancellationToken cancellationToken)
         {
-            return InvokeBuilder(methodsCalls.ToArray(), environment);
+            return InvokeBuilder(methodsCalls.ToArray(), environment, cancellationToken);
         }
 
-        private Task<TestPerson> InvokeBuilder(ICollection<BuilderMethodInvocation> builderMethodInputs, IContainerEnvironment environment)
+        private Task<TestPerson> InvokeBuilder(ICollection<BuilderMethodInvocation> builderMethodInputs, IContainerEnvironment environment, CancellationToken cancellationToken)
         {
             ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
             foreach (BuilderMethodInvocation builderMethodInput in builderMethodInputs.Where(x => x.Application is null))
@@ -72,7 +72,7 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
                 }
             }
 
-            return builder.Build(environment);
+            return builder.Build(environment, cancellationToken);
         }
     }
 }

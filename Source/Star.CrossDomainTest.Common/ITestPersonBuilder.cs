@@ -19,7 +19,7 @@ namespace Star.CrossDomainTest.Common
 {
     public interface ITestPersonBuilder
     {
-        Task<TestPerson> Build(IContainerEnvironment containerEnvironment);
+        Task<TestPerson> Build(IContainerEnvironment containerEnvironment, CancellationToken cancellationToken);
         //ITestPersonBuilder DemoBool(bool mandatoryBool, bool? nullableBool, bool boolWithDefault = true, bool? nullableBoolWithDefault = true);
         //ITestPersonBuilder DemoCodeList(ContactGroupTypeCodeList mandatoryCodeList, ContactGroupTypeCodeList? nullableCodeList, ContactGroupTypeCodeList mandatoryCodeListWithDefaultValue = ContactGroupTypeCodeList.Kontanthjaelpsmodtager, ContactGroupTypeCodeList? nullableCodeListWithDefaultValue = ContactGroupTypeCodeList.Revalidering);
         //ITestPersonBuilder DemoDateTime(DateTime mandatoryDateTime, DateTime? nullableDateTime, DateOnly mandatoryDate, DateOnly? nullableDate);

@@ -17,7 +17,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         public async Task PublishBorgerstamdataOpdateretEvent_WithAddressChange_ExpectAdressUpdatedAtPersonsCV()
         {
             IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
-            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager().WithDefaultCv();
+            ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager().WithDefaultCv();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {

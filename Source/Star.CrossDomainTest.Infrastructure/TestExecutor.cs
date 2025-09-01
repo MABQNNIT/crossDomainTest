@@ -5,6 +5,15 @@ using NUnit.Framework;
 using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
+using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container.EnvironmentTypes;
+using Star.CrossDomainTest.Common.Helpers.Cpr;
+using Star.CrossDomainTest.Common.Helpers.Event;
+using Star.CrossDomainTest.Common.Helpers.EventMonitor;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
+using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.CrossDomainTest.Infrastructure.Facades;
 using Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext;
@@ -38,14 +47,6 @@ using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Configuration;
 using Star.Foundation.Framework.Extensions;
 using System.Net.Http;
-using Star.CrossDomainTest.Common.Helpers;
-using Star.CrossDomainTest.Common.Helpers.Container;
-using Star.CrossDomainTest.Common.Helpers.Container.EnvironmentTypes;
-using Star.CrossDomainTest.Common.Helpers.Cpr;
-using Star.CrossDomainTest.Common.Helpers.Event;
-using Star.CrossDomainTest.Common.Helpers.EventMonitor;
-using Star.CrossDomainTest.Common.Helpers.Interfaces;
-using Star.CrossDomainTest.Common.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
@@ -115,18 +116,18 @@ public class TestExecutor : IAsyncDisposable
     /// <summary>
     /// After this method has been called you have a ready-to-use environment with all the test data that you have requested by the builder.
     /// </summary>
-    public static async Task<TestExecutor> Create(Star.CrossDomainTest.Common.ITestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
+    public static async Task<TestExecutor> Create(ICrossDomainTestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
         IContainerEnvironment environment = await StartReusableEnvironment(environmentBuilder);
         return await CreateFromExistingEnvironmentInternal(environment, builder);
     }
 
-    public static async Task<TestExecutor> CreateForMiljoesikring(Star.CrossDomainTest.Common.ITestPersonBuilder builder)
+    public static async Task<TestExecutor> CreateForMiljoesikring(ICrossDomainTestPersonBuilder builder)
     {
         return await Create(builder, ContainerEnvironmentBuilderFactory.Create());
     }
 
-    public static Task<TestExecutor> CreateFromExistingEnvironment(Star.CrossDomainTest.Common.ITestPersonBuilder builder, IContainerEnvironment? environment)
+    public static Task<TestExecutor> CreateFromExistingEnvironment(ICrossDomainTestPersonBuilder builder, IContainerEnvironment? environment)
     {
         if (environment is null)
         {
@@ -136,9 +137,9 @@ public class TestExecutor : IAsyncDisposable
         return CreateFromExistingEnvironmentInternal(environment, builder);
     }
 
-    private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, Star.CrossDomainTest.Common.ITestPersonBuilder builder)
+    private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, ICrossDomainTestPersonBuilder builder)
     {
-        TestPerson testPerson = await builder.Build(environment);
+        TestPerson testPerson = await builder.Build(environment, new DummyCancellationTokenProvider());
 
         return new TestExecutor(environment, testPerson);
     }

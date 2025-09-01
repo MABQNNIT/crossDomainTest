@@ -1,8 +1,11 @@
 ﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CrossDomainTest;
+using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
+using Star.Foundation.Framework.CancellationTokenHandling;
 using Star.Foundation.Framework.Security;
 using Star.JobSearch.CrossDomainTest;
 using Star.Kontaktforloeb.CrossDomainTest;
@@ -11,22 +14,28 @@ using Star.VirksomhedsIndsats.CrossDomainTest;
 using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.Ydelsesudstilling.CrossDomainTest;
 using System.Reflection;
-using Star.CrossDomainTest.Common;
-using Star.CrossDomainTest.Common.Helpers.Container;
 using TestPerson = Star.CrossDomainTest.Common.Helpers.TestUtils.TestPerson;
 
 namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
 {
     internal class BuilderInvoker : IBuilderInvoker
     {
-        public Task<TestPerson> Invoke(IEnumerable<BuilderMethodInvocation> methodsCalls, IContainerEnvironment environment)
+        private readonly ICancellationTokenManager _cancellationTokenManager;
+
+        public BuilderInvoker(ICancellationTokenManager cancellationTokenManager)
         {
-            return InvokeBuilder(methodsCalls.ToArray(), environment);
+            _cancellationTokenManager = cancellationTokenManager;
         }
 
-        private Task<TestPerson> InvokeBuilder(ICollection<BuilderMethodInvocation> builderMethodInputs, IContainerEnvironment environment)
+        public Task<TestPerson> Invoke(IEnumerable<BuilderMethodInvocation> methodsCalls, IContainerEnvironment environment, CancellationToken cancellationToken)
         {
-            ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+            return InvokeBuilder(methodsCalls.ToArray(), environment, cancellationToken);
+        }
+
+        private Task<TestPerson> InvokeBuilder(ICollection<BuilderMethodInvocation> builderMethodInputs, IContainerEnvironment environment, CancellationToken cancellationToken)
+        {
+            _cancellationTokenManager.SetCancellationToken(cancellationToken);
+            ICrossDomainTestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
             foreach (BuilderMethodInvocation builderMethodInput in builderMethodInputs.Where(x => x.Application is null))
             {
                 MethodInfo method = builder.GetType().GetMethods().Single(x => x.ToString()!.Hash() == builderMethodInput.MethodId);
@@ -71,8 +80,8 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
                         break;
                 }
             }
-
-            return builder.Build(environment);
+            
+            return builder.Build(environment, _cancellationTokenManager);
         }
     }
 }

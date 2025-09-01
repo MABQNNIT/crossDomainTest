@@ -18,6 +18,7 @@
 		<PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.9" />
 		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.4.3" />
 		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.4.2" />
+		<PackageReference Include="Star.Foundation.Framework" Version="2025.4.4" />
 		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.4" />
 		<PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2025.4.6" />
 		<PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.3" />

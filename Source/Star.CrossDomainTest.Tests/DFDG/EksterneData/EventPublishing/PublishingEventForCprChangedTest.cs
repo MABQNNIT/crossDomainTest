@@ -23,7 +23,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         public async Task PublishBorgerstamdataOpdateretEvent_WithCprChange_ExpectAccessToPersonsCvWithNewCpr()
         {
             IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
-            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
+            ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
                 // VisiteringOgStatus
                 .InVisiteringOgStatus(x => x?.WithActivitySupplement(DateTime.Now.AddYears(-1)))
                 // Kontaktforløb

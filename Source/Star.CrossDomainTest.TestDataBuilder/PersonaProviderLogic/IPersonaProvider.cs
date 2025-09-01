@@ -4,7 +4,7 @@ namespace Star.CrossDomainTest.TestDataBuilder.PersonaProviderLogic
 {
     public interface IPersonaProvider
     {
-        Persona GetPersona(Func<DataCatalog, ITestPersonBuilder> func);
+        Persona GetPersona(Func<DataCatalog, ICrossDomainTestPersonBuilder> func);
         //IEnumerable<Persona> GetPersonas();
     }
 }

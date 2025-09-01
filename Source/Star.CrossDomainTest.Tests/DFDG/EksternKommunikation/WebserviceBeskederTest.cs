@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json.Linq;
+﻿#pragma warning disable CS8602
+using Newtonsoft.Json.Linq;
 using Star.CrossDomainTest.Common;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
@@ -28,7 +29,7 @@ public class WebserviceBeskederTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithJobSearch();
 
-        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
         const Star.EksternKommunikation.CodeLists.EntityTypeCodeList entityType = Star.EksternKommunikation.CodeLists.EntityTypeCodeList.Cv;
         const string systemName = "System 1";
@@ -61,7 +62,7 @@ public class WebserviceBeskederTest : TestBase
         const string systemName = "System 1";
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
-        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager(jobCenter: jobcenterId, municipality: "530");
+        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager(jobCenter: jobcenterId, municipality: "530");
 
         await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
 
@@ -96,7 +97,7 @@ public class WebserviceBeskederTest : TestBase
     public async Task ReceivedEvent_WithKnownCertificate_ExpectWsmMetadataToContainSystemInfo()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithJobSearch();
-        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -126,7 +127,7 @@ public class WebserviceBeskederTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithJobSearch();
 
-        ITestPersonBuilder builder = TestPersonBuilder
+        ICrossDomainTestPersonBuilder builder = TestPersonBuilder
              .Create()
              .WithMunicipality("101")
              .WithJobCenter("10100")
@@ -164,7 +165,7 @@ public class WebserviceBeskederTest : TestBase
         const string systemName1 = "System 1";
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
-        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(jobCenter: jobcenterId, municipality: "530");
+        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(jobCenter: jobcenterId, municipality: "530");
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -245,7 +246,7 @@ public class WebserviceBeskederTest : TestBase
         const string systemName = "System 0";
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
-        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(jobCenter: jobcenterId, municipality: "530");
+        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(jobCenter: jobcenterId, municipality: "530");
 
         await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
 
@@ -392,3 +393,4 @@ public class WebserviceBeskederTest : TestBase
         public string? Systemnavn { get; set; }
     }
 }
+#pragma warning restore CS8602

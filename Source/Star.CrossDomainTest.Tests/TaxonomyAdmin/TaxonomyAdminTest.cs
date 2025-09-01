@@ -21,7 +21,7 @@ public class TaxonomyAdminTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
-        ITestPersonBuilder builder = TestPersonBuilder.CreateFromCpr(cprs.First());
+        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.CreateFromCpr(cprs.First());
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {

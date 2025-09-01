@@ -37,7 +37,7 @@ public class DemoApp : TestBase
         // Second: define the test person you need.
         // The framework natively supports use of one person as 95% of all business is centric around single persons.
         // Other use cases might require adds of features
-        ITestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true);
+        ICrossDomainTestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true);
 
         // Create environment with above data and wait for it to be ready. The TestExecutor will manage the execution.
         await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
@@ -55,7 +55,7 @@ public class DemoApp : TestBase
     public async Task Example2_GuiVerifyCprShownInLss()
     {
         IContainerEnvironmentBuilder environmentBuilder = MyEnvironmentBuilder();
-        ITestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true);
+        ICrossDomainTestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true);
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -76,7 +76,7 @@ public class DemoApp : TestBase
             .WithEksterneData()
             .WithBorgerkommunikation();
 
-        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager().WithDefaultCv();
+        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager().WithDefaultCv();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -159,7 +159,7 @@ public class DemoApp : TestBase
     }
 
     /// <param name="doReturnPerson">This argument is only to demonstrate that the TestPersonBuilder can also execute test cases with no persons involved</param>
-    private ITestPersonBuilder MyTestPersonBuilder(bool doReturnPerson)
+    private ICrossDomainTestPersonBuilder MyTestPersonBuilder(bool doReturnPerson)
     {
         if (doReturnPerson)
         {

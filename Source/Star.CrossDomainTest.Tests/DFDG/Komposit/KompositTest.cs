@@ -12,7 +12,7 @@ public class KompositTest : ReusableEnvironmentTestBase
     [JiraIssue("TODO")]
     public async Task Komposit_GetAllCodeLists_ExpectSuccess()
     {
-        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment);
 
@@ -24,7 +24,7 @@ public class KompositTest : ReusableEnvironmentTestBase
     [JiraIssue("TODO")]
     public async Task Komposit_GetAllErrorCodes_ExpectSuccess()
     {
-        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment))
         {
@@ -39,7 +39,7 @@ public class KompositTest : ReusableEnvironmentTestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
         Guid identifier = Guid.NewGuid();
 

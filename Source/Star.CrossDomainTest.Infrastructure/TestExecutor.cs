@@ -46,6 +46,7 @@ using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Configuration;
 using Star.Foundation.Framework.Extensions;
 using System.Net.Http;
+using Star.CrossDomainTest.Common;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 

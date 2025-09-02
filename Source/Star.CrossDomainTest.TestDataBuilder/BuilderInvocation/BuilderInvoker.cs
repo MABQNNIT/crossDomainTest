@@ -5,7 +5,6 @@ using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
-using Star.Foundation.Framework.CancellationTokenHandling;
 using Star.Foundation.Framework.Security;
 using Star.JobSearch.CrossDomainTest;
 using Star.Kontaktforloeb.CrossDomainTest;
@@ -27,7 +26,6 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
 
         private Task<TestPerson> InvokeBuilder(ICollection<BuilderMethodInvocation> builderMethodInputs, IContainerEnvironment environment, CancellationToken cancellationToken)
         {
-            _cancellationTokenManager.SetCancellationToken(cancellationToken);
             ICrossDomainTestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
             foreach (BuilderMethodInvocation builderMethodInput in builderMethodInputs.Where(x => x.Application is null))
             {

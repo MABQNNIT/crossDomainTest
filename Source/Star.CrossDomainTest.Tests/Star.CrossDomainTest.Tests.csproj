@@ -17,7 +17,7 @@
     <PackageReference Include="Star.EksternKommunikation.Events" Version="2025.4.2" />
     <PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2025.4.6" />
     <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.2" />
-    <PackageReference Include="Star.Foundation.WebApiCore.TestSuite" Version="2025.4.4" />
+    <PackageReference Include="Star.Foundation.WebApiCore.TestSuite" Version="2025.4.8" />
     <PackageReference Include="Star.Borgerkommunikation.Events" Version="2025.4.9" />
   </ItemGroup>
   <ItemGroup>

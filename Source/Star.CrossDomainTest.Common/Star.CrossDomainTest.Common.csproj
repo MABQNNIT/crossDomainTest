@@ -17,5 +17,6 @@
     <PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2025.4.15" />
     <PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.7" />
     <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.2" />
+    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.8" />
   </ItemGroup>
 </Project>

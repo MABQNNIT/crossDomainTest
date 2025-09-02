@@ -5,7 +5,6 @@ using NUnit.Framework;
 using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
-using Star.CrossDomainTest.Common;
 using Star.CrossDomainTest.Common.Helpers;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Container.EnvironmentTypes;
@@ -139,7 +138,7 @@ public class TestExecutor : IAsyncDisposable
 
     private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, ICrossDomainTestPersonBuilder builder)
     {
-        TestPerson testPerson = await builder.Build(environment, new DummyCancellationTokenProvider());
+        TestPerson testPerson = await builder.Build(environment, CancellationToken.None);
 
         return new TestExecutor(environment, testPerson);
     }

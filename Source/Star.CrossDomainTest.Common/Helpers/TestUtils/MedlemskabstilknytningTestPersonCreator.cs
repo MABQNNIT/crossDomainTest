@@ -36,28 +36,28 @@ public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTe
         return this;
     }
 
-    public async Task Create(IBuilderInput testPerson, ISecurityContext? securityContext = null)
+    public async Task Create(IBuilderInput testPerson, CancellationToken cancellationToken, ISecurityContext? securityContext = null)
     {
         using (SqlConnection connection = new SqlConnection(_connectionString))
         {
-            connection.Open();
+            await connection.OpenAsync(cancellationToken);
             int personId = await AddPerson(connection);
 
             await AddCivilRegistrationIdentifierArchive(testPerson, connection, personId);
 
             if (_jobCenterCode is not null)
             {
-                await AddJobCenter(connection, personId);
+                await AddJobCenter(connection, personId, cancellationToken);
             }
 
             foreach (var run in _externalOperatorRuns)
             {
-                await AddExternalOperatorRun(connection, personId, run);
+                await AddExternalOperatorRun(connection, personId, run, cancellationToken);
             }
 
             foreach (var membership in _unemploymentFundMemberships)
             {
-                await AddUnemploymentFundMembership(connection, personId, membership);
+                await AddUnemploymentFundMembership(connection, personId, membership, cancellationToken);
             }
         }
     }
@@ -67,7 +67,7 @@ public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTe
         return Task.FromResult(false);
     }
 
-    private static async Task AddUnemploymentFundMembership(SqlConnection connection, int personId, UnemploymentFundMembership membership)
+    private static async Task AddUnemploymentFundMembership(SqlConnection connection, int personId, UnemploymentFundMembership membership, CancellationToken cancellationToken)
     {
         using (SqlCommand command = connection.CreateCommand())
         {
@@ -85,11 +85,11 @@ public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTe
                 command.Parameters.AddWithValue("MembershipEndDate", DBNull.Value);
             }
 
-            await command.ExecuteNonQueryAsync();
+            await command.ExecuteNonQueryAsync(cancellationToken);
         }
     }
 
-    private static async Task AddExternalOperatorRun(SqlConnection connection, int personId, ExternalOperatorRun run)
+    private static async Task AddExternalOperatorRun(SqlConnection connection, int personId, ExternalOperatorRun run, CancellationToken cancellationToken)
     {
         using (SqlCommand command = connection.CreateCommand())
         {
@@ -102,11 +102,11 @@ public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTe
             command.Parameters.AddWithValue("EndDate", run.EndDate);
             command.Parameters.AddWithValue("ExternalOperatorReferralIdentifier", Guid.NewGuid());
 
-            await command.ExecuteNonQueryAsync();
+            await command.ExecuteNonQueryAsync(cancellationToken);
         }
     }
 
-    private async Task AddJobCenter(SqlConnection connection, int personId)
+    private async Task AddJobCenter(SqlConnection connection, int personId, CancellationToken cancellationToken)
     {
         using (SqlCommand command = connection.CreateCommand())
         {
@@ -116,7 +116,7 @@ public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTe
             command.Parameters.AddWithValue("JobCenterCode", _jobCenterCode.Value);
             command.Parameters.AddWithValue("MunicipalityCode", _jobCenterCode.Value % 100); //TODO: Fix MunicipalityCode later
 
-            await command.ExecuteNonQueryAsync();
+            await command.ExecuteNonQueryAsync(cancellationToken);
         }
     }
 

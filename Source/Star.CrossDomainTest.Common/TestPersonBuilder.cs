@@ -1,6 +1,5 @@
 ﻿//using Star.AuthAccessEngine.CrossDomainTest;
 
-using System.ComponentModel;
 using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CodeLists;
 using Star.Borgerkommunikation.CrossDomainTest;
@@ -22,6 +21,7 @@ using Star.VirksomhedsIndsats.CrossDomainTest;
 using Star.VisiteringOgStatus.CodeLists;
 using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.Ydelsesudstilling.CrossDomainTest;
+using System.ComponentModel;
 using TestPerson = Star.CrossDomainTest.Common.Helpers.TestUtils.TestPerson;
 
 namespace Star.CrossDomainTest.Common;
@@ -348,7 +348,7 @@ public class TestPersonBuilder : ICrossDomainTestPersonBuilder
     //    return this;
     //}
 
-    public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment, ICancellationTokenProvider cancellationTokenProvider)
+    public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment, CancellationToken cancellationToken)
     {
         //_eksterneDataTestPersonCreatorActions.Add((IEksterneDataTestPersonCreator? creator) =>
         //{
@@ -367,6 +367,9 @@ public class TestPersonBuilder : ICrossDomainTestPersonBuilder
         //ICprGenerator cprGenerator = new FakeCprGenerator();
         ICprGenerator cprGenerator = new RandomCprGenerator();
         string cpr = _cpr ?? cprGenerator.Generate(_minAge ?? 15, _maxAge ?? 150, _ => false);
+
+
+
         ISecurityContext securityContext = GetSecurityContext();
         //initialize all test person creators. If eg. the ''JobSearch domain is not initialized during this test the 'IJobSearchTestPersonCreator' will be null and will ignored during data creation
         IJobSearchTestPersonCreator? jobSearchTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasJobSearch ? null : new JobSearchTestPersonCreatorFactory().Create(containerEnvironment.JobSearch.Database.GetConnectionString(true));
@@ -382,11 +385,13 @@ public class TestPersonBuilder : ICrossDomainTestPersonBuilder
         //ITestIdentityCreator? testIdentityCreator = !containerEnvironment.ActiveEnvironments.HasAuthAccessEngine ? null : new TestIdentityCreatorFactory().Create(containerEnvironment.AuthAccessEngine.Database.GetConnectionString(true));
         IMedlemskabstilknytningTestPersonCreator? medlemskabstilknytningTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasMedlemskabstilknytning ? null : new MedlemskabstilknytningTestPersonCreator(containerEnvironment.Medlemskabstilknytning.Database.GetConnectionString(true));
 
+        await ValidatePersonDoesNotAlreadyExist(cpr, [jobSearchTestPersonCreator, eksternKommunikationTestPersonCreator, eksterneDataTestPersonCreator, borgerKommunikationTestPersonCreator, visiteringOgStatusTestPersonCreator, kontaktforloebTestPersonCreator, borgerindsatsTestPersonCreator, virksomhedsIndsatsTestPersonCreator, matchTestPersonCreator, ydelsesudstillingTestPersonCreator, medlemskabstilknytningTestPersonCreator]);
+
         Task? CreateTask<T>(T? creator, List<Action<T?>> actions)
             where T : ITestPersonCreator
         {
             actions.ForEach(action => action(creator));
-            return creator?.Create(new BuilderInput(cpr), securityContext);
+            return creator?.Create(new BuilderInput(cpr), cancellationToken, securityContext);
         }
 
         Task?[] tasks =
@@ -412,6 +417,18 @@ public class TestPersonBuilder : ICrossDomainTestPersonBuilder
 
         //await Task.WhenAll(tasks.Where(x => x is not null).Select(x => x!));
         return new TestPerson(cpr, _jobCenterCode, _unemploymentFundCode);
+    }
+
+    private static async Task ValidatePersonDoesNotAlreadyExist(string cpr, IEnumerable<ITestPersonCreator?> creators)
+    {
+        Parallel.ForEach(creators.Where(c => c is not null), creator =>
+        {
+            bool personAlreadyExists = creator!.PersonExists(cpr).GetAwaiter().GetResult();
+            if (personAlreadyExists)
+            {
+                throw new InvalidOperationException($"Person with cpr {cpr} already exists in {creator.GetType().Name}. Cannot create test person.");
+            }
+        });
     }
 
     private static ISecurityContext GetSecurityContext()

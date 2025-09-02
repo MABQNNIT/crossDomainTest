@@ -20,13 +20,6 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
 {
     internal class BuilderInvoker : IBuilderInvoker
     {
-        private readonly ICancellationTokenManager _cancellationTokenManager;
-
-        public BuilderInvoker(ICancellationTokenManager cancellationTokenManager)
-        {
-            _cancellationTokenManager = cancellationTokenManager;
-        }
-
         public Task<TestPerson> Invoke(IEnumerable<BuilderMethodInvocation> methodsCalls, IContainerEnvironment environment, CancellationToken cancellationToken)
         {
             return InvokeBuilder(methodsCalls.ToArray(), environment, cancellationToken);
@@ -80,8 +73,8 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
                         break;
                 }
             }
-            
-            return builder.Build(environment, _cancellationTokenManager);
+
+            return builder.Build(environment, cancellationToken);
         }
     }
 }

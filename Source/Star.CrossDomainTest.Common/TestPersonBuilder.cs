@@ -266,6 +266,7 @@ public class TestPersonBuilder : ITestPersonBuilder
     public ITestPersonBuilder WithPersonName(string givenName = "John", string? middleName = null, string surname = "Doe")
     {
         _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonName(givenName, middleName, surname));
+        _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithMasterData(null, null, givenName, middleName, surname));
         return this;
     }
 

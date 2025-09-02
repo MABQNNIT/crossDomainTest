@@ -7,16 +7,16 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.4.12" />
-    <PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.14" />
-    <PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.4.7" />
-    <PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.4.4" />
-    <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.6" />
-    <PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2025.4.10" />
-    <PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.6" />
+    <PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.4.13" />
+    <PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.16" />
+    <PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.4.8" />
+    <PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.4.5" />
+    <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.7" />
+    <PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2025.4.11" />
+    <PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.7" />
     <PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2025.4.19" />
-    <PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.11" />
-    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.4" />
-    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.9" />
+    <PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.12" />
+    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.5" />
+    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.10" />
   </ItemGroup>
 </Project>

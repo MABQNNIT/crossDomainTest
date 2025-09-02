@@ -191,7 +191,7 @@ certificates:
     starUiCertificate:
       name: starUiCertificate
       certificateRef: sf-ui-pfx
-
+      passwordRef: sf-ui-pfx-pw
 ######### APM VALUES #########
 apm:
   external:

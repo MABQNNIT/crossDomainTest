@@ -14,7 +14,7 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]
-[Category("UiTest")]
+[Category("UiTest"), Category("Jobnet")]
 
 public class JobnetTest : TestBase{
     

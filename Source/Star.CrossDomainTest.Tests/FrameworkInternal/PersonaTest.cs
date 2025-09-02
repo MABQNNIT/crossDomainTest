@@ -161,11 +161,11 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             return BuildPerson(TestPersonBuilder.DataCatalog.GetOvergangsydelsesmodtager);
         }
 
-        private async Task BuildPerson(Func<string, string, ITestPersonBuilder> getPersonBuilder)
+        private async Task BuildPerson(Func<string, string, ICrossDomainTestPersonBuilder> getPersonBuilder)
         {
             string jobCenter = "10100";
             string municipality = "101";
-            ITestPersonBuilder builder = getPersonBuilder(jobCenter, municipality);
+            ICrossDomainTestPersonBuilder builder = getPersonBuilder(jobCenter, municipality);
 
             await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment))
             {

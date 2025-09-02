@@ -38,7 +38,7 @@ public class JobnetClassicTest : TestBase
         }
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             try

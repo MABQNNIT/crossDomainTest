@@ -26,7 +26,7 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
 
         private Task<TestPerson> InvokeBuilder(ICollection<BuilderMethodInvocation> builderMethodInputs, IContainerEnvironment environment, CancellationToken cancellationToken)
         {
-            ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+            ICrossDomainTestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
             foreach (BuilderMethodInvocation builderMethodInput in builderMethodInputs.Where(x => x.Application is null))
             {
                 MethodInfo method = builder.GetType().GetMethods().Single(x => x.ToString()!.Hash() == builderMethodInput.MethodId);

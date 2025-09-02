@@ -21,7 +21,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
             Guid indkaldelseIdentifier = Guid.NewGuid();
             DateTime moedeStart = DateTime.Now.AddDays(10);
 
-            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
+            ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
                 .InVisiteringOgStatus(x => x.WithAbsence(DateTime.Now.AddDays(-20), null, null, AbsenceTypeCodeList.Deltidsbeskaeftigelse))
                 .InKontaktforloeb(x => x?.WithCustomIndkaldelse(y => y.WithIdentifier(indkaldelseIdentifier)
                     .WithOprindeligeIndkaldendeMyndighed(Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.JobCenter, 10101)
@@ -96,7 +96,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
             Guid indkaldelseIdentifier = Guid.NewGuid();
             DateTime moedeStart = DateTime.Now.AddDays(10);
 
-            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+            ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
             await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
 

@@ -11,7 +11,7 @@ schedules:
   #       - "2025-2/master"
   #   always: true
   - cron: "15 * * * *" # Every hour at 20 minutes
-    displayName: t1,t2,t7,t8,t12,t13
+    displayName: t2,t13
     branches:
       include:
         - "2025-2/master"

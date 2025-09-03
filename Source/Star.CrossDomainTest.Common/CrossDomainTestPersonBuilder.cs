@@ -11,7 +11,6 @@ using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.CrossDomainTestFramework;
-using Star.Foundation.Framework.CancellationTokenHandling;
 using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Security;
 using Star.JobSearch.CrossDomainTest;
@@ -26,8 +25,10 @@ using TestPerson = Star.CrossDomainTest.Common.Helpers.TestUtils.TestPerson;
 
 namespace Star.CrossDomainTest.Common;
 
-public class TestPersonBuilder : ICrossDomainTestPersonBuilder
+public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
 {
+    public event EventHandler<string>? OnCprGenerated;
+
     public static readonly DataCatalog DataCatalog = new();
     private string? _jobCenterCode = null;
     private string? _unemploymentFundCode = null;
@@ -47,18 +48,18 @@ public class TestPersonBuilder : ICrossDomainTestPersonBuilder
     //private readonly List<Action<ITestIdentityCreator?>> _testIdentityCreatorActions = new();
     private readonly List<Action<IMedlemskabstilknytningTestPersonCreator?>> _medlemskabstilknytningTestPersonCreatorActions = new();
 
-    private TestPersonBuilder()
+    private CrossDomainTestPersonBuilder()
     {
     }
 
     public static ICrossDomainTestPersonBuilder Create()
     {
-        return new TestPersonBuilder();
+        return new CrossDomainTestPersonBuilder();
     }
 
     public static ICrossDomainTestPersonBuilder CreateFromCpr(string cpr)
     {
-        return new TestPersonBuilder().WithCpr(cpr);
+        return new CrossDomainTestPersonBuilder().WithCpr(cpr);
     }
 
 
@@ -249,7 +250,7 @@ public class TestPersonBuilder : ICrossDomainTestPersonBuilder
         _kontaktforloebTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(unemploymentFund, startDate, endDate));
         _virksomhedsIndsatsTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(unemploymentFund, startDate, endDate));
         _ydelsesudstillingTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(int.Parse(unemploymentFund), startDate, endDate));
-        //_borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.InUnemploymentFund(int.Parse(unemploymentFund)));
+        _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(unemploymentFund));
         _borgerindsatsTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(unemploymentFund, startDate, endDate));
         _medlemskabstilknytningTestPersonCreatorActions.Add(creator => creator?.WithUnemploymentFund(unemploymentFund, startDate, endDate));
 
@@ -275,6 +276,7 @@ public class TestPersonBuilder : ICrossDomainTestPersonBuilder
     public ICrossDomainTestPersonBuilder WithPersonAddress(string coName = "C/O", string mailDeliverySublocationIdentifier = "Rundetårn", string streetName = "Købmagergade", string streetNameAbbreviated = "Gågade", string streetBuildingIdentifier = "52A", string floorIdentifier = "ST", string suiteIdentifier = "th", string districtSubdivisionIdentifier = "Hovedstaden", short? postOfficeBoxIdentifier = 9999, string postCodeIdentifier = "1150", string districtName = "København K", short municipalityCode = 101, DateTime? protectedStartDate = null, DateTime? protectedEndDate = null, double? latitude = null, double? longitude = null)
     {
         _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonAddress(coName, mailDeliverySublocationIdentifier, streetName, streetNameAbbreviated, streetBuildingIdentifier, floorIdentifier, suiteIdentifier, districtSubdivisionIdentifier, postOfficeBoxIdentifier, postCodeIdentifier, districtName, municipalityCode, latitude, longitude, protectedStartDate, protectedEndDate));
+        _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithMigrationAddress(streetName, streetBuildingIdentifier, int.Parse(postCodeIdentifier), districtName, floorIdentifier, suiteIdentifier, false, coName, null, null, null, null, null, null, null, null));
         return this;
     }
 
@@ -282,6 +284,7 @@ public class TestPersonBuilder : ICrossDomainTestPersonBuilder
     public ICrossDomainTestPersonBuilder WithPersonAddress(string streetName, string streetBuildingIdentifier, string postCodeIdentifier, string districtName)
     {
         _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonAddress(streetName: streetName, streetBuildingIdentifier: streetBuildingIdentifier, postCodeIdentifier: postCodeIdentifier, districtName: districtName));
+        _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithMigrationAddress(streetName, streetBuildingIdentifier, int.Parse(postCodeIdentifier), districtName, null, null, false, null, null, null, null, null, null, null, null, null));
         return this;
     }
 
@@ -364,13 +367,6 @@ public class TestPersonBuilder : ICrossDomainTestPersonBuilder
         //    new BorgerindsatsStaticTestDataCreatorFactory().Create(containerEnvironment.Borgerindsats.Database.GetConnectionString()).Create(GetSecurityContext());
         //});
 
-
-        //ICprGenerator cprGenerator = new FakeCprGenerator();
-        ICprGenerator cprGenerator = new RandomCprGenerator();
-        string cpr = _cpr ?? cprGenerator.Generate(_minAge ?? 15, _maxAge ?? 150, _ => false);
-
-
-
         ISecurityContext securityContext = GetSecurityContext();
         //initialize all test person creators. If eg. the ''JobSearch domain is not initialized during this test the 'IJobSearchTestPersonCreator' will be null and will ignored during data creation
         IJobSearchTestPersonCreator? jobSearchTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasJobSearch ? null : new JobSearchTestPersonCreatorFactory().Create(containerEnvironment.JobSearch.Database.GetConnectionString(true));
@@ -386,7 +382,10 @@ public class TestPersonBuilder : ICrossDomainTestPersonBuilder
         //ITestIdentityCreator? testIdentityCreator = !containerEnvironment.ActiveEnvironments.HasAuthAccessEngine ? null : new TestIdentityCreatorFactory().Create(containerEnvironment.AuthAccessEngine.Database.GetConnectionString(true));
         IMedlemskabstilknytningTestPersonCreator? medlemskabstilknytningTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasMedlemskabstilknytning ? null : new MedlemskabstilknytningTestPersonCreator(containerEnvironment.Medlemskabstilknytning.Database.GetConnectionString(true));
 
-        await ValidatePersonDoesNotAlreadyExist(cpr, [jobSearchTestPersonCreator, eksternKommunikationTestPersonCreator, eksterneDataTestPersonCreator, borgerKommunikationTestPersonCreator, visiteringOgStatusTestPersonCreator, kontaktforloebTestPersonCreator, borgerindsatsTestPersonCreator, virksomhedsIndsatsTestPersonCreator, matchTestPersonCreator, ydelsesudstillingTestPersonCreator, medlemskabstilknytningTestPersonCreator]);
+        //ICprGenerator cprGenerator = new FakeCprGenerator();
+        IEnumerable<ITestPersonCreator?> creators = [jobSearchTestPersonCreator, eksternKommunikationTestPersonCreator, eksterneDataTestPersonCreator, borgerKommunikationTestPersonCreator, visiteringOgStatusTestPersonCreator, kontaktforloebTestPersonCreator, borgerindsatsTestPersonCreator, virksomhedsIndsatsTestPersonCreator, matchTestPersonCreator, ydelsesudstillingTestPersonCreator, medlemskabstilknytningTestPersonCreator];
+        ICprGenerator cprGenerator = new RandomCprGenerator();
+        string cpr = _cpr ?? await cprGenerator.Generate(_minAge ?? 15, _maxAge ?? 70, async x => await DoesPersonAlreadyExist(x, creators));
 
         Task? CreateTask<T>(T? creator, List<Action<T?>> actions)
             where T : ITestPersonCreator
@@ -414,22 +413,17 @@ public class TestPersonBuilder : ICrossDomainTestPersonBuilder
         foreach (Task t in tasks.Where(x => x != null))
         {
             await t!;
+
         }
 
         //await Task.WhenAll(tasks.Where(x => x is not null).Select(x => x!));
         return new TestPerson(cpr, _jobCenterCode, _unemploymentFundCode);
     }
 
-    private static async Task ValidatePersonDoesNotAlreadyExist(string cpr, IEnumerable<ITestPersonCreator?> creators)
+    private static async Task<bool> DoesPersonAlreadyExist(string cpr, IEnumerable<ITestPersonCreator?> creators)
     {
-        Parallel.ForEach(creators.Where(c => c is not null), creator =>
-        {
-            bool personAlreadyExists = creator!.PersonExists(cpr).GetAwaiter().GetResult();
-            if (personAlreadyExists)
-            {
-                throw new InvalidOperationException($"Person with cpr {cpr} already exists in {creator.GetType().Name}. Cannot create test person.");
-            }
-        });
+        var results = await Task.WhenAll(creators.Where(c => c != null).Select(c => c!.PersonExists(cpr)));
+        return results.Any(x => x); // if any creator finds the person, we consider that the person exists
     }
 
     private static ISecurityContext GetSecurityContext()

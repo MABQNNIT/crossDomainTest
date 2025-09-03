@@ -15,7 +15,7 @@ public class SecurityTests : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.Create()
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.Create()
             .WithJobCenter()
             .WithUnemploymentFund()
             .WithExternalOperatorRun();
@@ -35,7 +35,7 @@ public class SecurityTests : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.Create()
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.Create()
             .WithJobCenter()
             .WithUnemploymentFund()
             .WithExternalOperatorRun();
@@ -54,7 +54,7 @@ public class SecurityTests : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.Create()
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.Create()
             .WithJobCenter()
             .WithUnemploymentFund()
             .WithExternalOperatorRun();

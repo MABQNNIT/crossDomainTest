@@ -14,7 +14,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Ydelsesudstilling
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-            ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+            ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {

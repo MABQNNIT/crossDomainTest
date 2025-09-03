@@ -29,7 +29,7 @@ public class LssTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.CreateFromCpr(cprs.First());
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.CreateFromCpr(cprs.First());
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -87,7 +87,7 @@ public class LssTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.CreateFromCpr(cprs.First());
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.CreateFromCpr(cprs.First());
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -117,7 +117,7 @@ public class LssTest : TestBase
             .WithBorgerkommunikation()
             .WithJobSearch();
 
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog
             .GetDagpengeModtager()
             .WithDefaultCv();
 
@@ -141,7 +141,7 @@ public class LssTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog
             .GetDagpengeModtager()
             .WithDefaultCv();
 
@@ -175,7 +175,7 @@ public class LssTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog
             .GetDagpengeModtager()
             .WithDefaultCv();
 

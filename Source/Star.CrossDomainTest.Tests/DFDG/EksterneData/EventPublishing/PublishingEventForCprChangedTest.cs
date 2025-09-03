@@ -23,7 +23,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         public async Task PublishBorgerstamdataOpdateretEvent_WithCprChange_ExpectAccessToPersonsCvWithNewCpr()
         {
             IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
-            ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
+            ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager()
                 // VisiteringOgStatus
                 .InVisiteringOgStatus(x => x?.WithActivitySupplement(DateTime.Now.AddYears(-1)))
                 // Kontaktforløb
@@ -46,7 +46,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 
             // Opdatér CPR i BI og afvikl EventPublisher
             string oldCivilRegistrationIdentifier = executor.TestPerson.CivilRegistrationIdentifier;
-            string newCivilRegistrationIdentifier = executor.SwitchCpr().Value;
+            string newCivilRegistrationIdentifier = (await executor.SwitchCpr()).Value;
             await executor.InEksterneData().ExecuteDbOperationInStagingAsync((db, _) => InsertCprChange(oldCivilRegistrationIdentifier, newCivilRegistrationIdentifier, db));
             IBatchJobResult handle = await executor.InEksterneData().RunBatchJob(x => x.EventPublisherWithBorgerstamdataOpdateretEventV2);
 

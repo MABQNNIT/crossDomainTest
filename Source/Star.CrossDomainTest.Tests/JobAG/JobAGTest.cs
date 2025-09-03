@@ -34,7 +34,7 @@ public class JobAGTest : TestBase
     public async Task SearchCVs()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobAGTestContext context = await executor.CreateJobAGContext();
@@ -60,7 +60,7 @@ public class JobAGTest : TestBase
     public async Task CreateJobAd()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobAGTestContext context = await executor.CreateJobAGContext();
@@ -86,7 +86,7 @@ public class JobAGTest : TestBase
     public async Task CreateJobOrder()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobAGTestContext context = await executor.CreateJobAGContext();

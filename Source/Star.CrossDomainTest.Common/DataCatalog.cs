@@ -1,5 +1,4 @@
-﻿using Star.Borgerkommunikation.CodeLists;
-using Star.VisiteringOgStatus.CodeLists;
+﻿using Star.VisiteringOgStatus.CodeLists;
 
 namespace Star.CrossDomainTest.Common
 {
@@ -13,8 +12,7 @@ namespace Star.CrossDomainTest.Common
 
         public ICrossDomainTestPersonBuilder GetKontanthjaelpsmodtager(string jobCenter = "20100", string municipality = "201")
         {
-            return CreateDefaultPersonaBuilder("Konnie", "Kontanthjælp", ContactGroupTypeCodeList.Kontanthjaelpsmodtager, jobCenter, municipality)
-                .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null); //TODO: Skal denne property være med?
+            return CreateDefaultPersonaBuilder("Konnie", "Kontanthjælp", ContactGroupTypeCodeList.Kontanthjaelpsmodtager, jobCenter, municipality);
         }
 
         public ICrossDomainTestPersonBuilder GetKontanthjaelpsmodtagerIkkeVisiteret(string jobCenter = "10100", string municipality = "101")
@@ -133,10 +131,9 @@ namespace Star.CrossDomainTest.Common
                 .WithMunicipality(municipality)
                 .WithPersonName(firstName, null, lastName)
                 .WithPersonAddress()
-                .WithContactGroup(contactGroup, DateTime.Today.AddDays(-30), null)
-                .InBorgerkommunikation(x => x.WithMasterData(PersonCivilRegistrationStatusTypeCodeList.RegistreretMedBopaelIDanskFolkeregister));
+                .WithContactGroup(contactGroup, DateTime.Today.AddDays(-30), null);
         }
 
-        protected virtual ICrossDomainTestPersonBuilder CreateBuilder() => TestPersonBuilder.Create();
+        protected virtual ICrossDomainTestPersonBuilder CreateBuilder() => CrossDomainTestPersonBuilder.Create();
     }
 }

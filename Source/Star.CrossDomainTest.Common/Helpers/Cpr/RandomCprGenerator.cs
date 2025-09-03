@@ -4,12 +4,12 @@ namespace Star.CrossDomainTest.Common.Helpers.Cpr;
 
 public class RandomCprGenerator : ICprGenerator
 {
-    public string Generate(int age, Func<string, bool> checkIfPersonAlreadyExists, int maxRetries = 10)
+    public async Task<string> Generate(int age, Func<string, Task<bool>> checkIfPersonAlreadyExists, int maxRetries = 10)
     {
         for (int i = 0; i < maxRetries; i++)
         {
             string cpr = GenerateCprWithAge(age);
-            if (!checkIfPersonAlreadyExists(cpr))
+            if (!await checkIfPersonAlreadyExists(cpr))
             {
                 return cpr;
             }
@@ -17,13 +17,13 @@ public class RandomCprGenerator : ICprGenerator
         throw new Exception("Unable to generate random cpr");
     }
 
-    public string Generate(int minAge, int maxAge, Func<string, bool> checkIfPersonAlreadyExists, int maxRetries = 10)
+    public async Task<string> Generate(int minAge, int maxAge, Func<string, Task<bool>> checkIfPersonAlreadyExists, int maxRetries = 10)
     {
         for (int i = 0; i < maxRetries; i++)
         {
             int age = Random.Shared.Next(minAge, maxAge);
             string cpr = GenerateCprWithAge(age);
-            if (!checkIfPersonAlreadyExists(cpr))
+            if (!await checkIfPersonAlreadyExists(cpr))
             {
                 return cpr;
             }

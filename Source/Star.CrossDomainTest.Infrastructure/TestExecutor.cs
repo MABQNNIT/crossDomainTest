@@ -5,6 +5,7 @@ using NUnit.Framework;
 using Polly;
 using Polly.Extensions.Http;
 using Polly.Retry;
+using Star.CrossDomainTest.Common;
 using Star.CrossDomainTest.Common.Helpers;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Container.EnvironmentTypes;
@@ -46,7 +47,6 @@ using Star.Foundation.Framework.CodeListEnums;
 using Star.Foundation.Framework.Configuration;
 using Star.Foundation.Framework.Extensions;
 using System.Net.Http;
-using Star.CrossDomainTest.Common;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
@@ -98,12 +98,12 @@ public class TestExecutor : IAsyncDisposable
     /// Change the CPR number of the TestPerson to new CPR number. The generated CPR number will be a test-CPR and will be GDPR-compliant
     /// </summary>
     /// <returns>The new CPR of the TestPerson.</returns>
-    public CivilRegistrationIdentifier SwitchCpr()
+    public async Task<CivilRegistrationIdentifier> SwitchCpr()
     {
         CivilRegistrationIdentifier cpr = new(TestPerson.CivilRegistrationIdentifier);
         for (int i = 0; i < 3; i++)
         {
-            string newCpr = new RandomCprGenerator().Generate(cpr.GetAge(), _ => false);
+            string newCpr = await new RandomCprGenerator().Generate(cpr.GetAge(), _ => Task.FromResult(false));
             if (newCpr != cpr.Value)
             {
                 TestPerson.CivilRegistrationIdentifier = newCpr;

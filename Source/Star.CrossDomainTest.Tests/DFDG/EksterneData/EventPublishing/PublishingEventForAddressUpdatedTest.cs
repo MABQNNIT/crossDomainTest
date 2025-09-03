@@ -17,7 +17,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         {
             IContainerEnvironmentBuilder environmentBuilder = CreateEnvironmentBuilder();
 
-            ICrossDomainTestPersonBuilder builder = TestPersonBuilder.Create()
+            ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.Create()
                 .WithJobCenter("10100")
                 .WithPersonName()
                 .WithPersonAddress("Vermundsgade", "38", "2100", "København Ø")

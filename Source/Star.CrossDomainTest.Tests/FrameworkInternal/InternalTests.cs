@@ -13,7 +13,7 @@ public class InternalTests : TestBase
     [Owner(Team.Faellesteknisk)]
     public void VerifyDescriptionAttributeOnAllWithMethodsInTestPersonBuilder()
     {
-        var methodsMissingADescription = typeof(TestPersonBuilder)
+        var methodsMissingADescription = typeof(CrossDomainTestPersonBuilder)
             .GetMethods()
             .Where(x => x.Name.StartsWith("With"))
             .Where(x => x.GetCustomAttribute<System.ComponentModel.DescriptionAttribute>() is null)
@@ -22,7 +22,7 @@ public class InternalTests : TestBase
 
         if (methodsMissingADescription.Any())
         {
-            string errorMsg = $"Please add a [DescriptionAttribute] to these public With-methods in {nameof(TestPersonBuilder)}: " + string.Join(", ", methodsMissingADescription);
+            string errorMsg = $"Please add a [DescriptionAttribute] to these public With-methods in {nameof(CrossDomainTestPersonBuilder)}: " + string.Join(", ", methodsMissingADescription);
             Assert.Fail(errorMsg);
         }
     }

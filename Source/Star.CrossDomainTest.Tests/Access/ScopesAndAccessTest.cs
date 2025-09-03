@@ -14,7 +14,7 @@ public class ScopesAndAccessTest : ReusableEnvironmentTestBase
     [TestCaseSource(typeof(TaxonomyAccessTestSource), nameof(TaxonomyAccessTestSource.TaxonomyTestCases)), Owner(Team.Jobsoegning)]
     public async Task TestAccessAndScopes(ScopesAndAccessTestData data)
     {
-        var builder = TestPersonBuilder.NoTestPerson();
+        var builder = CrossDomainTestPersonBuilder.NoTestPerson();
         await using TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment);
         
         // Execute test action

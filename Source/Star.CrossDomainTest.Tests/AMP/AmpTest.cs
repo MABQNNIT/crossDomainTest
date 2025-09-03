@@ -20,7 +20,7 @@ public class AmpTest : TestBase
     public async Task VerifyAmpPortalPageLoads()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {

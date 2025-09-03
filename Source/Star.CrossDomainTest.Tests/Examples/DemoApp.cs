@@ -76,7 +76,7 @@ public class DemoApp : TestBase
             .WithEksterneData()
             .WithBorgerkommunikation();
 
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager().WithDefaultCv();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager().WithDefaultCv();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -167,7 +167,7 @@ public class DemoApp : TestBase
                 //Here we take a starting point in one of the predefined persona. The framework will populate
                 //the person to all components in the environment and assign him a fictive cpr number. 
                 //That is typically sufficient for a test case...
-                TestPersonBuilder.DataCatalog.GetDagpengeModtager()
+                CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager()
                     .InBorgerkommunikation(x => x.WithMasterData(PersonCivilRegistrationStatusTypeCodeList.AendretPersonnummer))
                 //...but in case you need more specific setup you can optionally specify
                 //test person further. Let's give him a default CV
@@ -176,7 +176,7 @@ public class DemoApp : TestBase
         else
         {
             //No test person is defined in this example. 
-            return TestPersonBuilder.NoTestPerson();
+            return CrossDomainTestPersonBuilder.NoTestPerson();
         }
     }
 

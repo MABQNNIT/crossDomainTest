@@ -25,7 +25,7 @@ public class JobnetTest : TestBase{
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -43,7 +43,7 @@ public class JobnetTest : TestBase{
     public async Task TestJobnetCvOplysninger()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -69,7 +69,7 @@ public class JobnetTest : TestBase{
     public async Task TestJobnetJoblog()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
@@ -111,7 +111,7 @@ public class JobnetTest : TestBase{
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -135,7 +135,7 @@ public class JobnetTest : TestBase{
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -157,7 +157,7 @@ public class JobnetTest : TestBase{
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -185,7 +185,7 @@ public class JobnetTest : TestBase{
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -204,7 +204,7 @@ public class JobnetTest : TestBase{
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -247,7 +247,7 @@ public class JobnetTest : TestBase{
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -267,7 +267,7 @@ public class JobnetTest : TestBase{
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -288,7 +288,7 @@ public class JobnetTest : TestBase{
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -309,7 +309,7 @@ public class JobnetTest : TestBase{
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -328,7 +328,7 @@ public class JobnetTest : TestBase{
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -348,7 +348,7 @@ public class JobnetTest : TestBase{
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -368,7 +368,7 @@ public class JobnetTest : TestBase{
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -389,7 +389,7 @@ public class JobnetTest : TestBase{
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();        
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             LssTestContext lssContext = await executor.CreateLssContext();
@@ -421,7 +421,7 @@ public class JobnetTest : TestBase{
     public async Task TestJobnetTilmeld(SearchOptions testCase)
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -455,7 +455,7 @@ public class JobnetTest : TestBase{
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();        
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             //usikker på om det er nødvendigt med data driven login
@@ -486,7 +486,7 @@ public class JobnetTest : TestBase{
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
         //.WithJobnet();        
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             //usikker på om det er nødvendigt med data driven login
@@ -518,7 +518,7 @@ public class JobnetTest : TestBase{
     public async Task TestJobnetDineOpgaver(SearchOptions testCase)
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -549,7 +549,7 @@ public class JobnetTest : TestBase{
     public async Task TestRaskmelding()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        TestPersonBuilder builder = (TestPersonBuilder)TestPersonBuilder.NoTestPerson();
+        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {

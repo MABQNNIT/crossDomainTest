@@ -24,7 +24,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             DateTime andenAktoerInitialStartDato = DateTime.Today.AddDays(-100);
             DateTime andenAktoerInitialSlutDato = DateTime.Today.AddDays(100);
 
-            ICrossDomainTestPersonBuilder builder = TestPersonBuilder.Create()
+            ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.Create()
                 // Fælles opsætning
                 .WithJobCenter("10101")
                 .WithMunicipality("101")

@@ -30,7 +30,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             int newMunicipality = 530;
             int newJobcenter = newMunicipality * 100 + 1;
 
-            ICrossDomainTestPersonBuilder builder = TestPersonBuilder.Create()
+            ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.Create()
                 .WithJobCenter("10101")
                 .WithMunicipality("101")
                 .InBorgerkommunikation(x => x.WithMasterData())

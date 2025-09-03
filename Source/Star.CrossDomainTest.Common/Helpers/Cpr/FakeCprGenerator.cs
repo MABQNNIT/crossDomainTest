@@ -1,6 +1,6 @@
-﻿using System.Globalization;
-using Star.CrossDomainTest.Common.Helpers.Interfaces;
+﻿using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.Foundation.Framework.Utilities;
+using System.Globalization;
 
 namespace Star.CrossDomainTest.Common.Helpers.Cpr
 {
@@ -8,12 +8,12 @@ namespace Star.CrossDomainTest.Common.Helpers.Cpr
     {
         private static readonly CprDataItem[] CprDataItems = GetCprData();
 
-        public string Generate(int age, Func<string, bool> checkIfPersonAlreadyExists, int maxRetries = 10)
+        public Task<string> Generate(int age, Func<string, Task<bool>> checkIfPersonAlreadyExists, int maxRetries = 10)
         {
             return Generate(age, age, checkIfPersonAlreadyExists);
         }
 
-        public string Generate(int minAge, int maxAge, Func<string, bool> checkIfPersonAlreadyExists, int maxRetries = 10)
+        public Task<string> Generate(int minAge, int maxAge, Func<string, Task<bool>> checkIfPersonAlreadyExists, int maxRetries = 10)
         {
             ICollection<string> matchingCprs = GetCprsWithAge(minAge, maxAge);
 
@@ -22,13 +22,13 @@ namespace Star.CrossDomainTest.Common.Helpers.Cpr
                 throw new Exception($"Unable to find cpr with age that meets age requirements");
             }
 
-            string? unusedCpr = matchingCprs.FirstOrDefault(x => !checkIfPersonAlreadyExists(x));
+            string? unusedCpr = matchingCprs.FirstOrDefault(x => !checkIfPersonAlreadyExists(x).GetAwaiter().GetResult());
             if (unusedCpr is null)
             {
                 throw new Exception("Unable to generate random cpr");
             }
 
-            return unusedCpr;
+            return Task.FromResult(unusedCpr);
         }
 
         private static ICollection<string> GetCprsWithAge(int minAge, int maxAge)

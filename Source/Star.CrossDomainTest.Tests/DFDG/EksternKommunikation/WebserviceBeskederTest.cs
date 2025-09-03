@@ -29,7 +29,7 @@ public class WebserviceBeskederTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithJobSearch();
 
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
         const Star.EksternKommunikation.CodeLists.EntityTypeCodeList entityType = Star.EksternKommunikation.CodeLists.EntityTypeCodeList.Cv;
         const string systemName = "System 1";
@@ -62,7 +62,7 @@ public class WebserviceBeskederTest : TestBase
         const string systemName = "System 1";
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager(jobCenter: jobcenterId, municipality: "530");
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager(jobCenter: jobcenterId, municipality: "530");
 
         await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
 
@@ -97,7 +97,7 @@ public class WebserviceBeskederTest : TestBase
     public async Task ReceivedEvent_WithKnownCertificate_ExpectWsmMetadataToContainSystemInfo()
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithJobSearch();
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -127,7 +127,7 @@ public class WebserviceBeskederTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentWithJobSearch();
 
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder
              .Create()
              .WithMunicipality("101")
              .WithJobCenter("10100")
@@ -165,7 +165,7 @@ public class WebserviceBeskederTest : TestBase
         const string systemName1 = "System 1";
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(jobCenter: jobcenterId, municipality: "530");
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager(jobCenter: jobcenterId, municipality: "530");
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -246,7 +246,7 @@ public class WebserviceBeskederTest : TestBase
         const string systemName = "System 0";
         const ClientSystemTypeCodeList clientSystem = ClientSystemTypeCodeList.DFDG;
 
-        ICrossDomainTestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager(jobCenter: jobcenterId, municipality: "530");
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager(jobCenter: jobcenterId, municipality: "530");
 
         await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
 

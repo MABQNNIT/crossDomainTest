@@ -6,10 +6,22 @@ using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.Helpers;
 using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
-using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.JobAG;
+
+public static class JobAGTestConfig
+{
+    public static string GetJobAGUsername()
+    {
+        return "Thordis732" ?? throw new ApplicationException("JobAG:Username not found in configuration");
+    }
+
+    public static string GetJobAGPassword()
+    {
+        return "Test1234" ?? throw new ApplicationException("JobAG:Username not found in configuration"); ;
+    }
+}
 
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]
@@ -110,8 +122,8 @@ public class JobAGTest : TestBase
         await nemLogIndPage.OpenTestLogin();
 
         // Step 5: Enter credentials (now on the simulator form)
-        var username = CrossDomainConfigurationExtensions.GetJobAGUsername();
-        var password = CrossDomainConfigurationExtensions.GetJobAGPassword();
+        var username = JobAGTestConfig.GetJobAGUsername();
+        var password = JobAGTestConfig.GetJobAGPassword();
         TestUser user = new TestUser(username, password);
         await nemLogIndPage.UdfyldloginOplysninger(user);
         await nemLogIndPage.SubmitLogInd();

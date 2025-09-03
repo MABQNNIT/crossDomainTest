@@ -15,7 +15,7 @@ appsettings: |-
     },
     "StarUiCert": {
       "CertificateFileName": "{{ .Values.volume.pfxCertificates.mountPath }}/{{ $StarUiCertificate.name }}.pfx",
-      "CertificatePassword": "{{ `{{ .dfdgCertificatePassword }}` }}"
+      "CertificatePassword": "{{ `{{ .starUiCertificatePassword }}` }}"
     },
     "TestUsersCprNumbers": "{{ `{{ .testUsersCprNumbers }}` }}",
     "UseNullEventMonitor": true,
@@ -37,6 +37,9 @@ secrets:
   - secretKey: dfdgCertificatePassword
     remoteRef:
       key: {{ $SysOrgDfdgCertificate.passwordRef }}
+  - secretKey: starUiCertificatePassword
+    remoteRef:
+      key: {{ $StarUiCertificate.passwordRef }}
   - secretKey: testUsersCprNumbers
     remoteRef:
       key: {{ .App.settings.custom.variables.usersCPRNumbersRef }}

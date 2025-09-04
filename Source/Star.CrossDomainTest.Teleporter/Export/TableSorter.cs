@@ -32,6 +32,10 @@ namespace Star.CrossDomainTest.Teleporter.Export
                 var child = r.ReferencingTable;
                 var parent = r.ParentTable;
 
+                // IGNORÉR selvreferencer (T -> T), de påvirker ikke tabelrækkefølgen
+                if (ReferenceEquals(child, parent) || child.Equals(parent))
+                    continue;
+
                 // Undgå dubletkanter
                 if (adj[child].Add(parent))
                 {

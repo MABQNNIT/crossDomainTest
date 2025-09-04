@@ -27,6 +27,28 @@ namespace Star.CrossDomainTest.Common;
 
 public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
 {
+    private PersonName _personName = new PersonName { GivenName = "John", Surname = "Doe" };
+    private PersonAddress _personAddress = new PersonAddress
+    {
+        CoName = "C/O",
+        MailDeliverySublocationIdentifier = "Rundetårn",
+        StreetName = "Købmagergade",
+        StreetNameAbbreviated = "Gågade",
+        StreetBuildingIdentifier = "52A",
+        FloorIdentifier = "ST",
+        SuiteIdentifier = "th",
+        DistrictSubdivisionIdentifier = "Hovedstaden",
+        PostOfficeBoxIdentifier = 9999,
+        PostCodeIdentifier = "1150",
+        DistrictName = "København K",
+        MunicipalityCode = 101,
+        ProtectedStartDate = null,
+        ProtectedEndDate = null,
+        Latitude = null,
+        Longitude = null
+    };
+
+
     public event EventHandler<string>? OnCprGenerated;
 
     public static readonly DataCatalog DataCatalog = new();
@@ -35,6 +57,9 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     private string? _cpr = null;
     private int? _minAge = null;
     private int? _maxAge = null;
+    private string _municipalityCode = "101";
+    private PersonCivilRegistrationStatusTypeCodeList _personCivilRegistrationStatus = PersonCivilRegistrationStatusTypeCodeList.RegistreretMedBopaelIDanskFolkeregister;
+
     private readonly List<Action<IJobSearchTestPersonCreator?>> _jobSearchTestPersonCreatorActions = new();
     private readonly List<Action<IEksternKommunikationTestPersonCreator?>> _eksternKommunikationTestPersonCreatorActions = new();
     private readonly List<Action<IEksterneDataTestPersonCreator?>> _eksterneDataTestPersonCreatorActions = new();
@@ -61,7 +86,6 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     {
         return new CrossDomainTestPersonBuilder().WithCpr(cpr);
     }
-
 
     //This factory is only made to improve readability in the test.
     public static ICrossDomainTestPersonBuilder NoTestPerson()
@@ -93,6 +117,8 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     [Description("Kommunetilknytning")]
     public ICrossDomainTestPersonBuilder WithMunicipality(string municipality = "101")
     {
+        _municipalityCode = municipality;
+
         _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithMunicipality(municipality));
         _eksternKommunikationTestPersonCreatorActions.Add(creator => creator?.WithMunicipality(municipality));
 
@@ -267,25 +293,48 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     [Description("Borgerens navn")]
     public ICrossDomainTestPersonBuilder WithPersonName(string givenName = "John", string? middleName = null, string surname = "Doe")
     {
-        _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonName(givenName, middleName, surname));
-        _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithMasterData(null, null, givenName, middleName, surname));
+        _personName = new PersonName
+        {
+            GivenName = givenName,
+            MiddleName = middleName,
+            Surname = surname
+        };
+
         return this;
     }
 
     [Description("Adresse")]
     public ICrossDomainTestPersonBuilder WithPersonAddress(string coName = "C/O", string mailDeliverySublocationIdentifier = "Rundetårn", string streetName = "Købmagergade", string streetNameAbbreviated = "Gågade", string streetBuildingIdentifier = "52A", string floorIdentifier = "ST", string suiteIdentifier = "th", string districtSubdivisionIdentifier = "Hovedstaden", short? postOfficeBoxIdentifier = 9999, string postCodeIdentifier = "1150", string districtName = "København K", short municipalityCode = 101, DateTime? protectedStartDate = null, DateTime? protectedEndDate = null, double? latitude = null, double? longitude = null)
     {
-        _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonAddress(coName, mailDeliverySublocationIdentifier, streetName, streetNameAbbreviated, streetBuildingIdentifier, floorIdentifier, suiteIdentifier, districtSubdivisionIdentifier, postOfficeBoxIdentifier, postCodeIdentifier, districtName, municipalityCode, latitude, longitude, protectedStartDate, protectedEndDate));
-        _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithMigrationAddress(streetName, streetBuildingIdentifier, int.Parse(postCodeIdentifier), districtName, floorIdentifier, suiteIdentifier, false, coName, null, null, null, null, null, null, null, null));
+        _personAddress = new PersonAddress
+        {
+            CoName = coName,
+            MailDeliverySublocationIdentifier = mailDeliverySublocationIdentifier,
+            StreetName = streetName,
+            StreetNameAbbreviated = streetNameAbbreviated,
+            StreetBuildingIdentifier = streetBuildingIdentifier,
+            FloorIdentifier = floorIdentifier,
+            SuiteIdentifier = suiteIdentifier,
+            DistrictSubdivisionIdentifier = districtSubdivisionIdentifier,
+            PostOfficeBoxIdentifier = postOfficeBoxIdentifier,
+            PostCodeIdentifier = postCodeIdentifier,
+            DistrictName = districtName,
+            MunicipalityCode = municipalityCode,
+            ProtectedStartDate = protectedStartDate,
+            ProtectedEndDate = protectedEndDate,
+            Latitude = latitude,
+            Longitude = longitude
+        };
+
+        //_jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonAddress(coName, mailDeliverySublocationIdentifier, streetName, streetNameAbbreviated, streetBuildingIdentifier, floorIdentifier, suiteIdentifier, districtSubdivisionIdentifier, postOfficeBoxIdentifier, postCodeIdentifier, districtName, municipalityCode, latitude, longitude, protectedStartDate, protectedEndDate));
+        //_borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithMigrationAddress(streetName, streetBuildingIdentifier, int.Parse(postCodeIdentifier), districtName, floorIdentifier, suiteIdentifier, false, coName, null, null, null, null, null, null, null, null));
         return this;
     }
 
     [Description("Adresse")]
     public ICrossDomainTestPersonBuilder WithPersonAddress(string streetName, string streetBuildingIdentifier, string postCodeIdentifier, string districtName)
     {
-        _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonAddress(streetName: streetName, streetBuildingIdentifier: streetBuildingIdentifier, postCodeIdentifier: postCodeIdentifier, districtName: districtName));
-        _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithMigrationAddress(streetName, streetBuildingIdentifier, int.Parse(postCodeIdentifier), districtName, null, null, false, null, null, null, null, null, null, null, null, null));
-        return this;
+        return WithPersonAddress(streetName: streetName, streetBuildingIdentifier: streetBuildingIdentifier, postCodeIdentifier: postCodeIdentifier, districtName: districtName);
     }
 
     [Description("Kontaktgruppe")]
@@ -354,6 +403,10 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
 
     public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment, CancellationToken cancellationToken)
     {
+        _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonName(_personName.GivenName, _personName.MiddleName, _personName.Surname));
+        _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonAddress(_personAddress.CoName, _personAddress.MailDeliverySublocationIdentifier, _personAddress.StreetName, _personAddress.StreetNameAbbreviated, _personAddress.StreetBuildingIdentifier, _personAddress.FloorIdentifier, _personAddress.SuiteIdentifier, _personAddress.DistrictSubdivisionIdentifier, _personAddress.PostOfficeBoxIdentifier, _personAddress.PostCodeIdentifier, _personAddress.DistrictName, _personAddress.MunicipalityCode, _personAddress.Latitude, _personAddress.Longitude, _personAddress.ProtectedStartDate, _personAddress.ProtectedEndDate));
+        _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithMasterData(_personCivilRegistrationStatus, int.Parse(_municipalityCode), 5100, _personName.GivenName, _personName.Surname, null, _personName.MiddleName, _personAddress.StreetBuildingIdentifier, _personAddress.StreetName, _personAddress.StreetBuildingIdentifier, _personAddress.DistrictName, _personAddress.Latitude, _personAddress.Longitude, null, true));
+
         //_eksterneDataTestPersonCreatorActions.Add((IEksterneDataTestPersonCreator? creator) =>
         //{
         //    new EksterneDataStaticTestDataCreatorFactory().Create(containerEnvironment.EksterneData.Database.GetConnectionString()).Create(GetSecurityContext());
@@ -434,4 +487,32 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
             .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
             .Build();
     }
+
+    private record PersonName
+    {
+        public required string GivenName { get; init; }
+        public string? MiddleName { get; init; }
+        public required string Surname { get; init; }
+    }
+
+    private record PersonAddress
+    {
+        public required string CoName { get; init; }
+        public required string MailDeliverySublocationIdentifier { get; init; }
+        public required string StreetName { get; init; }
+        public required string StreetNameAbbreviated { get; init; }
+        public required string StreetBuildingIdentifier { get; init; }
+        public required string FloorIdentifier { get; init; }
+        public required string SuiteIdentifier { get; init; }
+        public required string DistrictSubdivisionIdentifier { get; init; }
+        public short? PostOfficeBoxIdentifier { get; init; }
+        public required string PostCodeIdentifier { get; init; }
+        public required string DistrictName { get; init; }
+        public required short MunicipalityCode { get; init; }
+        public DateTime? ProtectedStartDate { get; init; }
+        public DateTime? ProtectedEndDate { get; init; }
+        public double? Latitude { get; init; }
+        public double? Longitude { get; init; }
+    }
+
 }

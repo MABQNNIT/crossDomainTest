@@ -1,8 +1,8 @@
-﻿using System.Runtime.CompilerServices;
-using Microsoft.Data.SqlClient;
+﻿using Microsoft.Data.SqlClient;
 using Star.CrossDomainTest.Teleporter.DomainModel;
 using Star.CrossDomainTest.Teleporter.Export.Domain;
 using Star.CrossDomainTest.Teleporter.Export.Events;
+using System.Runtime.CompilerServices;
 
 namespace Star.CrossDomainTest.Teleporter.Export
 {
@@ -50,12 +50,12 @@ namespace Star.CrossDomainTest.Teleporter.Export
             }
         }
 
-        public async Task ExecuteDeleteScripts(string cpr, string databaseName, IEnumerable<QueryDefinition> queryDefinitions, List<Table> deleteOrder, IEnumerable<SystemVersionedTable> systemVersionedTables)
+        public async Task ExecuteDeleteScripts(string cpr, string databaseName, IEnumerable<QueryDefinition> queryDefinitions, List<Table> deleteOrder, IEnumerable<SystemVersionedTable> systemVersionedTables, CancellationToken cancellationToken)
         {
             var connectionString = _connectionStringProvider.GetConnectionString(databaseName);
 
             await using SqlConnection connection = new SqlConnection(connectionString);
-            await connection.OpenAsync();
+            await connection.OpenAsync(cancellationToken);
             await using var transaction = connection.BeginTransaction();
 
             foreach (var table in deleteOrder)
@@ -66,18 +66,18 @@ namespace Star.CrossDomainTest.Teleporter.Export
 
                     if (historyTable.HasValue)
                     {
-                        await DisableSystemVersioning(connection, transaction, queryDefinition.Table);
+                        await DisableSystemVersioning(connection, transaction, queryDefinition.Table, cancellationToken);
                         var historyQueryDefinition = queryDefinition with { Table = historyTable.Value };
 
                         // Slet fra fact og historik
-                        await ExecuteDeleteScript(connection, transaction, cpr, queryDefinition);
-                        await ExecuteDeleteScript(connection, transaction, cpr, historyQueryDefinition);
+                        await ExecuteDeleteScript(connection, transaction, cpr, queryDefinition, cancellationToken);
+                        await ExecuteDeleteScript(connection, transaction, cpr, historyQueryDefinition, cancellationToken);
 
-                        await EnableSystemVersioning(connection, transaction, queryDefinition.Table, historyTable.Value);
+                        await EnableSystemVersioning(connection, transaction, queryDefinition.Table, historyTable.Value, cancellationToken);
                     }
                     else
                     {
-                        await ExecuteDeleteScript(connection, transaction, cpr, queryDefinition);
+                        await ExecuteDeleteScript(connection, transaction, cpr, queryDefinition, cancellationToken);
                     }
                 }
             }
@@ -154,7 +154,7 @@ namespace Star.CrossDomainTest.Teleporter.Export
             };
         }
 
-        private async Task ExecuteDeleteScript(SqlConnection connection, SqlTransaction transaction, string cpr, QueryDefinition queryDefinition)
+        private async Task ExecuteDeleteScript(SqlConnection connection, SqlTransaction transaction, string cpr, QueryDefinition queryDefinition, CancellationToken cancellationToken)
         {
             Console.WriteLine("Executing script");
             string sql = queryDefinition.GetScript(QueryType.Delete);
@@ -168,27 +168,27 @@ namespace Star.CrossDomainTest.Teleporter.Export
             command.Transaction = transaction;
             command.Parameters.AddWithValue("Cpr", cpr);
             command.CommandText = sql;
-            int numberOfAffectedRows = await command.ExecuteNonQueryAsync();
+            int numberOfAffectedRows = await command.ExecuteNonQueryAsync(cancellationToken);
 
             OnScriptExecuted?.Invoke(this, new ScriptExecutedEventArgs { Table = queryDefinition.Table, NumberOfRows = numberOfAffectedRows, Duration = DateTime.Now - startTime });
 
             Console.WriteLine();
         }
 
-        private static async Task EnableSystemVersioning(SqlConnection connection, SqlTransaction transaction, Table table, Table historyTable)
+        private static async Task EnableSystemVersioning(SqlConnection connection, SqlTransaction transaction, Table table, Table historyTable, CancellationToken cancellationToken)
         {
             await using var command = connection.CreateCommand();
             command.Transaction = transaction;
             command.CommandText = $"ALTER TABLE {table.ToStringWithBrackets()} SET(SYSTEM_VERSIONING = ON (HISTORY_TABLE = {historyTable.ToStringWithBrackets()}, DATA_CONSISTENCY_CHECK = OFF))";
-            await command.ExecuteNonQueryAsync();
+            await command.ExecuteNonQueryAsync(cancellationToken);
         }
 
-        private static async Task DisableSystemVersioning(SqlConnection connection, SqlTransaction transaction, Table table)
+        private static async Task DisableSystemVersioning(SqlConnection connection, SqlTransaction transaction, Table table, CancellationToken cancellationToken)
         {
             await using var command = connection.CreateCommand();
             command.Transaction = transaction;
             command.CommandText = $"ALTER TABLE {table.ToStringWithBrackets()} SET(SYSTEM_VERSIONING = OFF)";
-            await command.ExecuteNonQueryAsync();
+            await command.ExecuteNonQueryAsync(cancellationToken);
         }
 
 

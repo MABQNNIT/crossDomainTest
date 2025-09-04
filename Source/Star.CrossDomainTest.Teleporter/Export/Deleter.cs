@@ -51,7 +51,7 @@ namespace Star.CrossDomainTest.Teleporter.Export
 
             var queryDefinitions = _scriptAssembler.GetQueryDefinitions(hierarchy);
 
-            await _scriptExecutor.ExecuteDeleteScripts(cpr, databaseName, queryDefinitions, deleteOrder, systemVersionedTables);
+            await _scriptExecutor.ExecuteDeleteScripts(cpr, databaseName, queryDefinitions, deleteOrder, systemVersionedTables, cancellationToken);
         }
     }
 }

@@ -38,7 +38,7 @@ public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTe
 
     public async Task Create(IBuilderInput testPerson, CancellationToken cancellationToken, ISecurityContext? securityContext = null)
     {
-        using (SqlConnection connection = new SqlConnection(_connectionString))
+        await using (SqlConnection connection = new SqlConnection(_connectionString))
         {
             await connection.OpenAsync(cancellationToken);
             int personId = await AddPerson(connection);
@@ -69,7 +69,7 @@ public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTe
 
     private static async Task AddUnemploymentFundMembership(SqlConnection connection, int personId, UnemploymentFundMembership membership, CancellationToken cancellationToken)
     {
-        using (SqlCommand command = connection.CreateCommand())
+        await using (SqlCommand command = connection.CreateCommand())
         {
             command.CommandText = "INSERT INTO [UnemploymentFundMembershipPeriod] ([PersonId], [UnemploymentFundCode], [MembershipStartDate], [MembershipEndDate], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])\r\nSELECT @PersonId, @UnemploymentFundCode, @MembershipStartDate, @MembershipEndDate, GETDATE(), GETDATE(), NEWID(), '{\"version\":0}'";
 
@@ -91,7 +91,7 @@ public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTe
 
     private static async Task AddExternalOperatorRun(SqlConnection connection, int personId, ExternalOperatorRun run, CancellationToken cancellationToken)
     {
-        using (SqlCommand command = connection.CreateCommand())
+        await using (SqlCommand command = connection.CreateCommand())
         {
             command.CommandText = "INSERT INTO [ExternalOperatorAccessWindow] ([PersonId], [JobcenterCode], [CvrNumberIdentifier], [StartDate], [EndDate], [ExternalOperatorReferralIdentifier], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])\r\nSELECT @PersonId, @JobCenterCode, @Cvr, @StartDate, @EndDate, @ExternalOperatorReferralIdentifier, GETDATE(), GETDATE(), NEWID(), '{\"version\":0}'";
 
@@ -108,7 +108,7 @@ public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTe
 
     private async Task AddJobCenter(SqlConnection connection, int personId, CancellationToken cancellationToken)
     {
-        using (SqlCommand command = connection.CreateCommand())
+        await using (SqlCommand command = connection.CreateCommand())
         {
             command.CommandText = "INSERT INTO [dbo].[JobcenterMunicipalityAuthorities](\r\n[PersonId], [JobcenterCode], [MunicipalityCode], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])\r\nSELECT @PersonId, @JobCenterCode, @MunicipalityCode, GETDATE(), GETDATE(), NEWID(), '{\"version\":0}'";
 
@@ -122,11 +122,11 @@ public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTe
 
     private static async Task<int> AddPerson(SqlConnection connection)
     {
-        using (SqlCommand command = connection.CreateCommand())
+        await using (SqlCommand command = connection.CreateCommand())
         {
             command.CommandText = "INSERT INTO Person ([CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson]) \r\nSELECT GETDATE(), GETDATE(), NEWID(), '{\"version\":0}'\r\nSELECT CAST(SCOPE_IDENTITY() AS int) AS PersonId";
 
-            using var reader = await command.ExecuteReaderAsync();
+            await using var reader = await command.ExecuteReaderAsync();
             reader.Read();
             return (int)reader["PersonId"];
         }
@@ -134,14 +134,14 @@ public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTe
 
     private async Task AddCivilRegistrationIdentifierArchive(IBuilderInput testPerson, SqlConnection connection, int personId)
     {
-        using (SqlCommand command = connection.CreateCommand())
+        await using (SqlCommand command = connection.CreateCommand())
         {
             command.CommandText = "INSERT INTO [CivilRegistrationIdentifierArchive] ([CivilRegistrationIdentifier],[PersonId],[PersonStatus],[CreatedDateTime],[UpdatedDateTime],[ExternalVersionIdentifier],[MetadataJson])\r\nSELECT @Cpr, @PersonId, @PersonStatusId, GETDATE(), GETDATE(), NEWID(), '{\"version\":0}'";
             command.Parameters.AddWithValue("Cpr", testPerson.CivilRegistrationIdentifier);
             command.Parameters.AddWithValue("PersonId", personId);
             command.Parameters.AddWithValue("PersonStatusId", _personStatusId);
 
-            using var reader = await command.ExecuteReaderAsync();
+            await using var reader = await command.ExecuteReaderAsync();
             reader.Read();
         }
     }

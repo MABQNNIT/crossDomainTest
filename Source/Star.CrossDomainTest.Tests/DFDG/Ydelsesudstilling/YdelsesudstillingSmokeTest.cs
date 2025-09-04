@@ -24,7 +24,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Ydelsesudstilling
 
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
-            return ContainerEnvironmentBuilderFactory.Create()
+            return ContainerEnvironmentBuilderFactory.CreateEmpty()
                 .WithYdelsesudstilling();
         }
     }

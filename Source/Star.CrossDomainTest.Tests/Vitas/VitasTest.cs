@@ -20,7 +20,7 @@ public class VitasTest : TestBase
     [JiraIssue("TODO")]
     public async Task TestVitasLoginAndCheckCounters()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {

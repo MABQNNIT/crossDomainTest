@@ -70,7 +70,7 @@ public class SecurityTests : TestBase
 
     private IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
-        return ContainerEnvironmentBuilderFactory.Create()
+        return ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithJobSearch();
     }
 }

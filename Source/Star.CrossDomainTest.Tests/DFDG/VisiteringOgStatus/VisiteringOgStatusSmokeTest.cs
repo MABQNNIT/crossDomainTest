@@ -74,7 +74,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
 
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
-            return ContainerEnvironmentBuilderFactory.Create()
+            return ContainerEnvironmentBuilderFactory.CreateEmpty()
                 .WithVisiteringOgStatus();
         }
     }

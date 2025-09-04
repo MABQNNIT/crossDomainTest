@@ -71,7 +71,7 @@ public class DemoApp : TestBase
     public async Task Example3_StopAndRestartContainers()
     {
         throw new NotSupportedException("No support for stopping services anymore");
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithJobSearch()
             .WithEksterneData()
             .WithBorgerkommunikation();
@@ -227,7 +227,7 @@ public class DemoApp : TestBase
     private static IContainerEnvironmentBuilder MyEnvironmentBuilder()
     {
         return ContainerEnvironmentBuilderFactory
-            .Create()
+            .CreateEmpty()
             .WithJobSearch()
             //.WithLss()
             .WithMockServerDawa(scriptSubFolder: "Simple1") //.\crossDomainTest\Source\Star.CrossDomainTest.Tests\Mappings\Dawa\Simple1\.

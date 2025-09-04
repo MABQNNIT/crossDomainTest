@@ -113,7 +113,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
-            return ContainerEnvironmentBuilderFactory.Create()
+            return ContainerEnvironmentBuilderFactory.CreateEmpty()
                 //.WithMockServerDfdg("Simple1")
                 .WithBorgerindsats();
         }

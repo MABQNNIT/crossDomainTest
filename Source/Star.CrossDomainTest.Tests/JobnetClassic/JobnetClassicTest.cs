@@ -37,7 +37,7 @@ public class JobnetClassicTest : TestBase
             Assert.Ignore($"Test skipped on environment {env} (only runs on t3, t4, t9, t11)");
         }
 
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {

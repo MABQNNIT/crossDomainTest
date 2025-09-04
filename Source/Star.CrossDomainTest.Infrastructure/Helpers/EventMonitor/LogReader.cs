@@ -61,7 +61,7 @@ internal static class LogReader
         StringBuilder builder = new StringBuilder();
         foreach (FileInfo logFile in containerLogDirectory.GetFiles())
         {
-            using (var stream = logFile.Open(FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
+            await using (var stream = logFile.Open(FileMode.Open, FileAccess.Read, FileShare.ReadWrite))
             using (var reader = new StreamReader(stream))
             {
                 builder.AppendLine(await reader.ReadToEndAsync());

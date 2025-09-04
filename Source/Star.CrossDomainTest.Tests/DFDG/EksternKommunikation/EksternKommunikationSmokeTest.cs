@@ -24,7 +24,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.EksternKommunikation
 
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
-            return ContainerEnvironmentBuilderFactory.Create()
+            return ContainerEnvironmentBuilderFactory.CreateEmpty()
                 .WithEksternKommunikation();
         }
     }

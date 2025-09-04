@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Kontaktforloeb
     public class KontaktforloebSmokeTest : TestBase
     {
         [Test, Owner(Team.Kontaktforloeb)]
-        [JiraIssue("TODO"), Ignore("To improve pipeline performance")]
+        [JiraIssue("TODO")]
         public async Task KontatkforloebSimpleTest()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

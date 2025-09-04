@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Tests.Komposit;
 public class KompositTest : ReusableEnvironmentTestBase
 {
     [Test, Owner(Team.Plan)]
-    [JiraIssue("TODO"), Ignore("To improve pipeline performance")]
+    [JiraIssue("TODO")]
     public async Task Komposit_GetAllCodeLists_ExpectSuccess()
     {
         ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
@@ -19,7 +19,7 @@ public class KompositTest : ReusableEnvironmentTestBase
     }
 
     [Test, Owner(Team.Plan)]
-    [JiraIssue("TODO"), Ignore("To improve pipeline performance")]
+    [JiraIssue("TODO")]
     public async Task Komposit_GetAllErrorCodes_ExpectSuccess()
     {
         ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();

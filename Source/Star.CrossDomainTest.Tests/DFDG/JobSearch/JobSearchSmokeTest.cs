@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.JobSearch;
 public class JobSearchSmokeTest : TestBase
 {
     [Test, Owner(Team.Jobsoegning)]
-    [JiraIssue("TODO"), Ignore("To improve pipeline performance")]
+    [JiraIssue("TODO")]
     public async Task JobSearchSimpleTest()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()

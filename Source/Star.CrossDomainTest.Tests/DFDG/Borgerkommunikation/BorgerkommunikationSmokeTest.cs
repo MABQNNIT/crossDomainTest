@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerkommunikation
     public class BorgerkommunikationSmokeTest : TestBase
     {
         [Test, Owner(Team.Kontaktforloeb)]
-        [JiraIssue("TODO"), Ignore("To improve pipeline performance")]
+        [JiraIssue("TODO")]
         public async Task BorgerkommunikationSimpleTest()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

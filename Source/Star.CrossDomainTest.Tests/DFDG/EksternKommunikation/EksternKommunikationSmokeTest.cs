@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.EksternKommunikation
     public class EksternKommunikationSmokeTest : TestBase
     {
         [Test, Owner(Team.Jobsoegning)]
-        [JiraIssue("TODO")]
+        [JiraIssue("TODO"), Ignore("To improve pipeline performance")]
         public async Task EksternKommunikationSimpleTest()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

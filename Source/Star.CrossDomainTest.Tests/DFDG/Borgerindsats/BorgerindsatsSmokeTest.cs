@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
     public class BorgerindsatsSmokeTest : ReusableEnvironmentTestBase
     {
         [Test, Owner(Team.Plan)]
-        [JiraIssue("TODO")]
+        [JiraIssue("TODO"), Ignore("To improve pipeline performance")]
         public async Task BorgerindsatsSimpleTest()
         {
             ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();

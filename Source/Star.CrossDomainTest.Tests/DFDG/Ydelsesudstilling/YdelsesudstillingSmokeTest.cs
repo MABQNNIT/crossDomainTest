@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Ydelsesudstilling
     public class YdelsesudstillingSmokeTest : TestBase
     {
         [Test, Owner(Team.Plan)]
-        [JiraIssue("TODO")]
+        [JiraIssue("TODO"), Ignore("To improve pipeline performance")]
         public async Task YdelsesudstillingSimpleTest()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

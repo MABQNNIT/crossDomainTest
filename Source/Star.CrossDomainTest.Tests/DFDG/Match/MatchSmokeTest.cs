@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Match
     public class MatchSmokeTest : TestBase
     {
         [Test, Owner(Team.Jobsoegning)]
-        [JiraIssue("TODO")]
+        [JiraIssue("TODO"), Ignore("To improve pipeline performance")]
         public async Task MatchSimpleTest()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();

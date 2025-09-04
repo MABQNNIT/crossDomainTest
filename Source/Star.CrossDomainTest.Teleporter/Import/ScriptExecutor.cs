@@ -81,7 +81,7 @@ namespace Star.CrossDomainTest.Teleporter.Import
 
             string connectionString = _configuration.GetConnectionString(databaseName) ?? throw new InvalidOperationException("ConnectionString not found");
 
-            using SqlConnection connection = new SqlConnection(connectionString);
+            await using SqlConnection connection = new SqlConnection(connectionString);
             connection.Open();
 
             var primaryKeys = await GetPrimaryKeys(connection);
@@ -123,9 +123,9 @@ namespace Star.CrossDomainTest.Teleporter.Import
                 var primaryKeys = allPrimaryKeys[table.ToString()];
                 string sql = $"SELECT 1 FROM {table.ToString().Bracketize()} WHERE {string.Join(" AND ", primaryKeys.Select(x => $"[{x}] = '{row[x].Value}'"))}";
 
-                using var command = connection.CreateCommand();
+                await using var command = connection.CreateCommand();
                 command.CommandText = sql;
-                using var reader = await command.ExecuteReaderAsync();
+                await using var reader = await command.ExecuteReaderAsync();
                 return reader.Read();
             }
 
@@ -142,7 +142,7 @@ namespace Star.CrossDomainTest.Teleporter.Import
                     continue;
                 }
 
-                using SqlCommand command = connection.CreateCommand();
+                await using SqlCommand command = connection.CreateCommand();
 
                 string sql = $"INSERT INTO {tableData.Table.ToString().Bracketize()} ({string.Join(", ", row.Keys.Select(x => x.Bracketize()))}) SELECT {string.Join(", ", row.Keys.Select(x => $"@{x}"))}";
 
@@ -221,7 +221,7 @@ namespace Star.CrossDomainTest.Teleporter.Import
 
         private static async Task ExecuteCommand(SqlConnection connection, string sql, params SqlParameter[] parameters)
         {
-            using (var command = new SqlCommand(sql, connection))
+            await using (var command = new SqlCommand(sql, connection))
             {
                 command.Parameters.AddRange(parameters);
 
@@ -233,7 +233,7 @@ namespace Star.CrossDomainTest.Teleporter.Import
         {
             string sql = $"SELECT CAST(temporal_type AS INT) FROM sys.tables WHERE object_id = OBJECT_ID('{tableName}', 'u')";
 
-            using (var command = new SqlCommand(sql, connection))
+            await using (var command = new SqlCommand(sql, connection))
             {
                 int temporalType = (int)await command.ExecuteScalarAsync();
                 return temporalType == 2;
@@ -244,9 +244,9 @@ namespace Star.CrossDomainTest.Teleporter.Import
         {
             string sql = $"select 1 FROM sys.columns c join sys.tables t on t.object_id = c.object_id WHERE SCHEMA_NAME(t.schema_id) + '.' + t.name = '{table.ToString()}' AND c.is_identity = 1";
 
-            using (var command = new SqlCommand(sql, connection))
+            await using (var command = new SqlCommand(sql, connection))
             {
-                using var reader = await command.ExecuteReaderAsync();
+                await using var reader = await command.ExecuteReaderAsync();
                 return reader.Read();
             }
         }
@@ -262,8 +262,8 @@ namespace Star.CrossDomainTest.Teleporter.Import
                 WHERE i.is_primary_key = 1
                 """;
 
-            using var command = new SqlCommand(sql, connection);
-            using var reader = await command.ExecuteReaderAsync();
+            await using var command = new SqlCommand(sql, connection);
+            await using var reader = await command.ExecuteReaderAsync();
 
             Dictionary<string, IList<string>> result = new Dictionary<string, IList<string>>();
 

@@ -53,7 +53,7 @@ public class ScopesAndAccessTest : ReusableEnvironmentTestBase
 
     protected override IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
-        return ContainerEnvironmentBuilderFactory.Create()
+        return ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithMockServerDfdg("Simple1")
             .WithKomposit()
             .WithJobSearch()

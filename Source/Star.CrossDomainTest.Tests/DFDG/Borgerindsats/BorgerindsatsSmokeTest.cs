@@ -22,7 +22,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 
         protected override IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
-            return ContainerEnvironmentBuilderFactory.Create()
+            return ContainerEnvironmentBuilderFactory.CreateEmpty()
                 .WithBorgerindsats();
         }
     }

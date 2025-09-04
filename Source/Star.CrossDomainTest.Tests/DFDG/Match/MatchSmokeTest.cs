@@ -24,7 +24,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Match
 
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
-            return ContainerEnvironmentBuilderFactory.Create()
+            return ContainerEnvironmentBuilderFactory.CreateEmpty()
                 .WithMatch();
         }
     }

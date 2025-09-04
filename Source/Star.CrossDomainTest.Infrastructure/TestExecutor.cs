@@ -124,7 +124,7 @@ public class TestExecutor : IAsyncDisposable
 
     public static async Task<TestExecutor> CreateForMiljoesikring(ICrossDomainTestPersonBuilder builder)
     {
-        return await Create(builder, ContainerEnvironmentBuilderFactory.Create());
+        return await Create(builder, ContainerEnvironmentBuilderFactory.CreateFull());
     }
 
     public static Task<TestExecutor> CreateFromExistingEnvironment(ICrossDomainTestPersonBuilder builder, IContainerEnvironment? environment)

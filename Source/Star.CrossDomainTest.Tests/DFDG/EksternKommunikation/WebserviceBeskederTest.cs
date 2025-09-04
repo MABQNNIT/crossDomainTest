@@ -354,7 +354,7 @@ public class WebserviceBeskederTest : TestBase
 
     private static IContainerEnvironmentBuilder GetEnvironmentWithJobSearch()
     {
-        return ContainerEnvironmentBuilderFactory.Create()
+        return ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithJobSearch()
             .WithEksternKommunikation()
             .WithMockServerWebHook("Success");
@@ -362,14 +362,14 @@ public class WebserviceBeskederTest : TestBase
 
     private static IContainerEnvironmentBuilder GetEnvironmentWithKontaktforloeb()
     {
-        return ContainerEnvironmentBuilderFactory.Create()
+        return ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithKontaktforloeb()
             .WithEksternKommunikation();
     }
 
     private static IContainerEnvironmentBuilder GetEnvironmentWithVisiteringOgStatus()
     {
-        return ContainerEnvironmentBuilderFactory.Create()
+        return ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithVisiteringOgStatus()
             .WithEksternKommunikation();
     }

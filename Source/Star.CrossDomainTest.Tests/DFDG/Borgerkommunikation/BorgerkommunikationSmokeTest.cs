@@ -24,7 +24,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerkommunikation
 
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
-            return ContainerEnvironmentBuilderFactory.Create()
+            return ContainerEnvironmentBuilderFactory.CreateEmpty()
                 .WithBorgerkommunikation();
         }
     }

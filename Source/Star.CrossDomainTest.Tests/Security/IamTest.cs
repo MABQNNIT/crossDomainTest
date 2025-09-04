@@ -45,6 +45,6 @@ internal class IamTest : TestBase
 
     private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
-        return ContainerEnvironmentBuilderFactory.Create().WithJobSearch(); //just pick any component that will start up rabbit mq
+        return ContainerEnvironmentBuilderFactory.CreateEmpty().WithJobSearch(); //just pick any component that will start up rabbit mq
     }
 }

@@ -12,7 +12,7 @@ public class JobSearchSmokeTest : TestBase
     [JiraIssue("TODO")]
     public async Task JobSearchSimpleTest()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithJobSearch();
 
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
@@ -29,7 +29,7 @@ public class JobSearchSmokeTest : TestBase
     [Ignore("TODO: Fix senere")]
     public async Task JobSearch_ExecuteBatchJob_AssertBatchLogServiceIsCalledTwice()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithMockServerDfdg(scriptSubFolder: "Simple1")
             .WithJobSearch();
 
@@ -48,7 +48,7 @@ public class JobSearchSmokeTest : TestBase
     [JiraIssue("TODO")]
     public async Task CallFritekstsoegningInJobSearch_TriggersCallsToAnkiroAndDawa()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithMockServerDawa(scriptSubFolder: "Simple1")
             .WithMockServerAnkiroManagement(scriptSubFolder: "Simple1")
             .WithMockServerAnkiroSearch(scriptSubFolder: "Simple1")

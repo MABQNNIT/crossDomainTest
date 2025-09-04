@@ -33,7 +33,7 @@ public class JobAGTest : TestBase
     [Category("Miljoesikring")]
     public async Task SearchCVs()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -59,7 +59,7 @@ public class JobAGTest : TestBase
     [Category("Miljoesikring")]
     public async Task CreateJobAd()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -85,7 +85,7 @@ public class JobAGTest : TestBase
     [Category("Miljoesikring")]
     public async Task CreateJobOrder()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {

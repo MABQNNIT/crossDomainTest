@@ -27,7 +27,7 @@ public class LssTest : TestBase
     [Category("Miljoesikring")]
     public async Task CompleteEnrollmentAndCvFlow()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.CreateFromCpr(cprs.First());
 
@@ -85,7 +85,7 @@ public class LssTest : TestBase
     [Category("Miljoesikring")]
     public async Task LoginToLssWithCertificateAndSearchPersons()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.CreateFromCpr(cprs.First());
 
@@ -113,7 +113,7 @@ public class LssTest : TestBase
     [JiraIssue("TODO")]
     public async Task EventTest()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithBorgerkommunikation()
             .WithJobSearch();
 
@@ -201,7 +201,7 @@ public class LssTest : TestBase
 
     private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
-        return ContainerEnvironmentBuilderFactory.Create()
+        return ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithMockServerDfdg(scriptSubFolder: "Simple1")
             .WithMockServerJobnet(scriptSubFolder: "Simple1")
             .WithMockServerLegacy(scriptSubFolder: "Simple1")

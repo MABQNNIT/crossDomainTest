@@ -19,7 +19,7 @@ public class TaxonomyAdminTest : TestBase
     [Category("Miljoesikring")]
     public async Task LoginToTaxonomyAdminWithCertificateAndSearchPositions()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.CreateFromCpr(cprs.First());
 

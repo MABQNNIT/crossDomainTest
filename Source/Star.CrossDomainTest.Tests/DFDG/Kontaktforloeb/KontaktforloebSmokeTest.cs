@@ -24,7 +24,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Kontaktforloeb
 
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
-            return ContainerEnvironmentBuilderFactory.Create()
+            return ContainerEnvironmentBuilderFactory.CreateEmpty()
                 .WithKontaktforloeb();
         }
     }

@@ -174,7 +174,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
 
         protected override IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
-            return ContainerEnvironmentBuilderFactory.Create()
+            return ContainerEnvironmentBuilderFactory.CreateEmpty()
                 .WithJobSearch()
                 .WithVisiteringOgStatus()
                 .WithKontaktforloeb()

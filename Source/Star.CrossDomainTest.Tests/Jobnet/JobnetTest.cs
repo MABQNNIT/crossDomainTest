@@ -68,8 +68,7 @@ public class JobnetTest : TestBase{
     [JiraIssue("TODO")]
     public async Task TestJobnetJoblog()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
@@ -131,8 +130,6 @@ public class JobnetTest : TestBase{
     [JiraIssue("JOBS-6524")]
     public async Task TestDitJobmatchJSJS()
     {
-
-
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
         CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();

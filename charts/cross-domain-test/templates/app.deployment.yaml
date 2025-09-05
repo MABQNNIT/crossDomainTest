@@ -3,9 +3,22 @@
 {{- $BaseValues := dict "App" $App "Release" .Release "Values" .Values "Chart" .Chart -}}
 
 {{- define "appsettings.secret" -}}
+{{- $MssqlServer := include "common.mssql.server" . }}
+{{- $BorgerindsatsDatabase := .Values.mssql.databases.borgerindsats }}
+{{- $BorgerkommunikationDatabase := .Values.mssql.databases.borgerkommunikation }}
+{{- $EksternkommunikationDatabase := .Values.mssql.databases.eksternkommunikation }}
+{{- $EksternedataDatabase := .Values.mssql.databases.eksternedata }}
+{{- $JobsearchDatabase := .Values.mssql.databases.jobsearch }}
+{{- $KontaktforloebDatabase := .Values.mssql.databases.kontaktforloeb }}
+{{- $MatchDatabase := .Values.mssql.databases.match }}
+{{- $VisiteringogstatusDatabase := .Values.mssql.databases.visiteringogstatus }}
+{{- $YdelsesudstillingDatabase := .Values.mssql.databases.ydelsesudstilling }}
+{{- $MedlemskabsTilknytningDatabase := .Values.mssql.databases.medlemskabstilknytning }}
+{{- $VirksomhedsindsatsDatabase := .Values.mssql.databases.virksomhedsindsats }}
+
 {{- $NetworkEndpoints := include "common.network.endpoints" . | fromYaml }}
 {{- $SysOrgDfdgCertificate := .Values.certificates.pfxs.sysOrgDfdgCert }}
-{{- $StarUiCertificate := .Values.certificates.pfxs.starUiCertificate }}
+{{- $SysOrgStarCertificate := .Values.certificates.pfxs.sysOrgStarCert }}
 
 appsettings: |-
   {
@@ -17,7 +30,41 @@ appsettings: |-
       "CertificateFileName": "{{ .Values.volume.pfxCertificates.mountPath }}/{{ $StarUiCertificate.name }}.pfx",
       "CertificatePassword": "{{ `{{ .starUiCertificatePassword }}` }}"
     },
-    "TestUsersCprNumbers": "{{ `{{ .testUsersCprNumbers }}` }}",
+    "ConnectionStrings": {
+      "Borgerindsats": {
+        "DeployConnectionString": "Server={{ $MssqlServer }};Database={{ $BorgerindsatsDatabase.name }};User Id={{ $BorgerindsatsDatabase.users.deploy.name }};Password={{ `{{ .borgerindsatsDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
+      },
+      "Borgerkommunikation": {
+        "DeployConnectionString": "Server={{ $MssqlServer }};Database={{ $BorgerkommunikationDatabase.name }};User Id={{ $BorgerkommunikationDatabase.users.deploy.name }};Password={{ `{{ .borgerkommunikationDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
+      },
+      "Eksternkommunikation": {
+        "DeployConnectionString": "Server={{ $MssqlServer }};Database={{ $EksternkommunikationDatabase.name }};User Id={{ $EksternkommunikationDatabase.users.deploy.name }};Password={{ `{{ .eksternkommunikationDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
+      },
+      "EksterneData": {
+        "DeployConnectionString": "Server={{ $MssqlServer }};Database={{ $EksternedataDatabase.name }};User Id={{ $EksternedataDatabase.users.deploy.name }};Password={{ `{{ .eksterneDataDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
+      },
+      "Jobsearch": {
+        "DeployConnectionString": "Server={{ $MssqlServer }};Database={{ $JobsearchDatabase.name }};User Id={{ $JobsearchDatabase.users.deploy.name }};Password={{ `{{ .jobsearchDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
+      },
+      "Kontaktforloeb": {
+        "DeployConnectionString": "Server={{ $MssqlServer }};Database={{ $KontaktforloebDatabase.name }};User Id={{ $KontaktforloebDatabase.users.deploy.name }};Password={{ `{{ .kontaktforloebDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
+      },
+      "Match": {
+        "DeployConnectionString": "Server={{ $MssqlServer }};Database={{ $MatchDatabase.name }};User Id={{ $MatchDatabase.users.deploy.name }};Password={{ `{{ .matchDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
+      },
+      "Visiteringogstatus": {
+        "DeployConnectionString": "Server={{ $MssqlServer }};Database={{ $VisiteringogstatusDatabase.name }};User Id={{ $VisiteringogstatusDatabase.users.deploy.name }};Password={{ `{{ .visiteringogstatusDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
+      },
+      "Ydelsesudstilling": {
+        "DeployConnectionString": "Server={{ $MssqlServer }};Database={{ $YdelsesudstillingDatabase.name }};User Id={{ $YdelsesudstillingDatabase.users.deploy.name }};Password={{ `{{ .ydelsesudstillingDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
+      },
+      "Virksomhedsindsats": {
+        "DeployConnectionString": "Server={{ $MssqlServer }};Database={{ $VirksomhedsindsatsDatabase.name }};User Id={{ $VirksomhedsindsatsDatabase.users.deploy.name }};Password={{ `{{ .virksomhedsindsatsDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
+      },
+      "Medlemskabstilknytning": {      
+        "DeployConnectionString": "Server={{ $MssqlServer }};Database={{ $MedlemskabsTilknytningDatabase.name }};User Id={{ $MedlemskabsTilknytningDatabase.users.deploy.name }};Password={{ `{{ .medlemskabstilknytningDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
+      }            
+    },
     "UseNullEventMonitor": true,
     "Network": {
       {{- range $EndpointName, $Endpoint := $NetworkEndpoints }}
@@ -40,9 +87,39 @@ secrets:
   - secretKey: starUiCertificatePassword
     remoteRef:
       key: {{ $StarUiCertificate.passwordRef }}
-  - secretKey: testUsersCprNumbers
+  - secretKey: borgerindsatsDatabasePassword
     remoteRef:
-      key: {{ .App.settings.custom.variables.usersCPRNumbersRef }}
+      key: {{ $BorgerindsatsDatabase.users.deploy.passwordRef }}
+  - secretKey: borgerkommunikationDatabasePassword
+    remoteRef:
+      key: {{ $BorgerkommunikationDatabase.users.deploy.passwordRef }}  
+  - secretKey: eksterneDataDatabasePassword
+    remoteRef:
+      key: {{ $EksternedataDatabase.users.deploy.passwordRef }}      
+  - secretKey: eksternkommunikationDatabasePassword
+    remoteRef:
+      key: {{ $EksternkommunikationDatabase.users.deploy.passwordRef }}
+  - secretKey: jobsearchDatabasePassword
+    remoteRef:
+      key: {{ $JobsearchDatabase.users.deploy.passwordRef }}
+  - secretKey: kontaktforloebDatabasePassword
+    remoteRef:
+      key: {{ $KontaktforloebDatabase.users.deploy.passwordRef }}
+  - secretKey: matchDatabasePassword
+    remoteRef:
+      key: {{ $MatchDatabase.users.deploy.passwordRef }}
+  - secretKey: visiteringogstatusDatabasePassword
+    remoteRef:
+      key: {{ $VisiteringogstatusDatabase.users.deploy.passwordRef }}
+  - secretKey: ydelsesudstillingDatabasePassword
+    remoteRef:
+      key: {{ $YdelsesudstillingDatabase.users.deploy.passwordRef }}
+  - secretKey: virksomhedsindsatsDatabasePassword
+    remoteRef:
+      key: {{ $VirksomhedsindsatsDatabase.users.deploy.passwordRef }}
+  - secretKey: medlemskabstilknytningDatabasePassword
+    remoteRef:
+      key: {{ $MedlemskabsTilknytningDatabase.users.deploy.passwordRef }}
 {{- end -}}
 
 {{- $Custom := include "appsettings.secret" $BaseValues -}}

@@ -1,12 +1,9 @@
 ﻿using Star.CrossDomainTest.Common;
-using Star.CrossDomainTest.Common.Helpers;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
-using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.AdvanvedSearchBuilder;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
-using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.ClientApi.Shared;
 
@@ -27,19 +24,16 @@ public class LssTest : TestBase
     [Category("Miljoesikring")]
     public async Task CompleteEnrollmentAndCvFlow()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
-        var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
-        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.CreateFromCpr(cprs.First());
-
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.Create();
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             LssTestContext context = await executor.CreateLssContext();
 
             // Step 1: Navigate to LSS front page (handles certificate login)
             FrontPage frontPage = await context.GotoFrontPage();
 
-            // Step 2: Search for person using CPR (uses the configured test CPR)
-            StatusPage statusPage = await frontPage.LookupPerson("1311961884");
+            // Step 2: Search for the test person
+            StatusPage statusPage = await frontPage.LookupPerson();
 
             // Step 3: CLEANUP - Ensure clean slate by canceling any existing enrollments
             await statusPage.CleanupExistingEnrollments();
@@ -85,11 +79,9 @@ public class LssTest : TestBase
     [Category("Miljoesikring")]
     public async Task LoginToLssWithCertificateAndSearchPersons()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
-        var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
-        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.CreateFromCpr(cprs.First());
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetIntegrationsKontrakt(); //vilkårlig persona
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             // Use the existing LSS context creation which handles certificate authentication
             LssTestContext context = await executor.CreateLssContext();

@@ -184,12 +184,12 @@ stages:
                   testResultsFormat: "VSTest"
                   testResultsFiles: "$(Agent.TempDirectory)/${{ Environment }}/**/*.trx"
 
-              - task: PublishPipelineArtifact@1
-                displayName: "Playwright Videos ${{ Environment }}"
-                inputs:
-                  publishLocation: "pipeline"
-                  targetPath: "$(Agent.TempDirectory)/${{ Environment }}/videos"
-                  artifact: ${{ Environment }}
+              # - task: PublishPipelineArtifact@1
+              #   displayName: "Playwright Videos ${{ Environment }}"
+              #   inputs:
+              #     publishLocation: "pipeline"
+              #     targetPath: "$(Agent.TempDirectory)/${{ Environment }}/videos"
+              #     artifact: ${{ Environment }}
 
           - ${{ if eq(parameters.IsScheduled, true) }}:
               - bash: |

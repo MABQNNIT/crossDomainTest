@@ -9,7 +9,7 @@ namespace Star.CrossDomainTest.Teleporter.Cmd
     {
         static async Task Main(string[] args)
         {
-            //await ExportPerson("0101016323", "VisiteringOgStatus");
+            //await ExportPerson("0000000000", "VisiteringOgStatus");
             await DeletePerson("0000000000", "VisiteringOgStatus");
         }
 

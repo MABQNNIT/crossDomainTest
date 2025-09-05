@@ -19,6 +19,13 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
 {
     internal class BuilderInvoker : IBuilderInvoker
     {
+        public event EventHandler<TestPersonCreatorStartedEventArgs>? TestPersonCreatorStarted;
+        public event EventHandler<TestPersonCreatorCompletedEventArgs>? TestPersonCreatorCompleted;
+
+        protected virtual void OnTestPersonCreatorStarted(TestPersonCreatorStartedEventArgs args) => TestPersonCreatorStarted?.Invoke(this, args);
+        protected virtual void OnTestPersonCreatorCompleted(TestPersonCreatorCompletedEventArgs args) => TestPersonCreatorCompleted?.Invoke(this, args);
+
+
         public Task<TestPerson> Invoke(IEnumerable<BuilderMethodInvocation> methodsCalls, IContainerEnvironment environment, CancellationToken cancellationToken)
         {
             return InvokeBuilder(methodsCalls.ToArray(), environment, cancellationToken);
@@ -27,6 +34,9 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
         private Task<TestPerson> InvokeBuilder(ICollection<BuilderMethodInvocation> builderMethodInputs, IContainerEnvironment environment, CancellationToken cancellationToken)
         {
             ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
+            builder.TestPersonCreatorStarted += (s, e) => OnTestPersonCreatorStarted(e);
+            builder.TestPersonCreatorCompleted += (s, e) => OnTestPersonCreatorCompleted(e);
+
             foreach (BuilderMethodInvocation builderMethodInput in builderMethodInputs.Where(x => x.Application is null))
             {
                 MethodInfo method = builder.GetType().GetMethods().Single(x => x.ToString()!.Hash() == builderMethodInput.MethodId);

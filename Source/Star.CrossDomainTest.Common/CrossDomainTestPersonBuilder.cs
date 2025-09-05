@@ -21,6 +21,7 @@ using Star.VisiteringOgStatus.CodeLists;
 using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.Ydelsesudstilling.CrossDomainTest;
 using System.ComponentModel;
+using System.Diagnostics;
 using TestPerson = Star.CrossDomainTest.Common.Helpers.TestUtils.TestPerson;
 
 namespace Star.CrossDomainTest.Common;
@@ -48,8 +49,13 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
         Longitude = null
     };
 
+    public event EventHandler<TestPersonCreatorStartedEventArgs>? TestPersonCreatorStarted;
+    public event EventHandler<TestPersonCreatorCompletedEventArgs>? TestPersonCreatorCompleted;
 
-    public event EventHandler<string>? OnCprGenerated;
+    protected virtual void OnTestPersonCreatorStarted(string creatorName, string cpr) => TestPersonCreatorStarted?.Invoke(this, new TestPersonCreatorStartedEventArgs(creatorName, cpr));
+    protected virtual void OnTestPersonCreatorCompleted(string creatorName, string cpr, TimeSpan duration) => TestPersonCreatorCompleted?.Invoke(this, new TestPersonCreatorCompletedEventArgs(creatorName, cpr, duration));
+
+
 
     public static readonly DataCatalog DataCatalog = new();
     private string? _jobCenterCode = null;
@@ -401,77 +407,131 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     //    return this;
     //}
 
+    // Eksempel på meget enkel eventkontrakt
+    public interface IEventPublisher
+    {
+        Task PublishAsync<T>(T @event, CancellationToken ct);
+    }
+
+
+
     public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment, CancellationToken cancellationToken)
     {
-        _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonName(_personName.GivenName, _personName.MiddleName, _personName.Surname));
-        _jobSearchTestPersonCreatorActions.Add(creator => creator?.WithPersonAddress(_personAddress.CoName, _personAddress.MailDeliverySublocationIdentifier, _personAddress.StreetName, _personAddress.StreetNameAbbreviated, _personAddress.StreetBuildingIdentifier, _personAddress.FloorIdentifier, _personAddress.SuiteIdentifier, _personAddress.DistrictSubdivisionIdentifier, _personAddress.PostOfficeBoxIdentifier, _personAddress.PostCodeIdentifier, _personAddress.DistrictName, _personAddress.MunicipalityCode, _personAddress.Latitude, _personAddress.Longitude, _personAddress.ProtectedStartDate, _personAddress.ProtectedEndDate));
-        _borgerKommunikationTestPersonCreatorActions.Add(creator => creator?.WithMasterData(personstatusId: _personCivilRegistrationStatus, bopaelskommunekode: int.Parse(_municipalityCode), fornavne: _personName.GivenName, efternavn: _personName.Surname, mellemnavn: _personName.MiddleName, husnummer: _personAddress.StreetBuildingIdentifier, vejnavn: _personAddress.StreetName, bygningsnummer: _personAddress.StreetBuildingIdentifier, bynavn: _personAddress.DistrictName, breddegrad: _personAddress.Latitude, laengdegrad: _personAddress.Longitude, landekode: null, nordiskBorger: true, postnummer: _personAddress.PostCodeIdentifier, postdistrikt: _personAddress.DistrictName));
+        // --- Forudsætninger og standard-actions (holdes samlet for overblik) ---
+        // Tilføj basis-opsætning kun ét sted
+        _jobSearchTestPersonCreatorActions.Add(c =>
+            c?.WithPersonName(_personName.GivenName, _personName.MiddleName, _personName.Surname));
 
-        //_eksterneDataTestPersonCreatorActions.Add((IEksterneDataTestPersonCreator? creator) =>
-        //{
-        //    new EksterneDataStaticTestDataCreatorFactory().Create(containerEnvironment.EksterneData.Database.GetConnectionString()).Create(GetSecurityContext());
-        //});
-        //_borgerKommunikationTestPersonCreatorActions.Add((creator) =>
-        //{
-        //    new BorgerkommunikationStaticTestDataCreatorFactory().Create(containerEnvironment.Borgerkommunikation.Database.GetConnectionString()).Create(GetSecurityContext());
-        //});
-        //_borgerindsatsTestPersonCreatorActions.Add((creator) =>
-        //{
-        //    new BorgerindsatsStaticTestDataCreatorFactory().Create(containerEnvironment.Borgerindsats.Database.GetConnectionString()).Create(GetSecurityContext());
-        //});
+        _jobSearchTestPersonCreatorActions.Add(c =>
+            c?.WithPersonAddress(
+                _personAddress.CoName,
+                _personAddress.MailDeliverySublocationIdentifier,
+                _personAddress.StreetName,
+                _personAddress.StreetNameAbbreviated,
+                _personAddress.StreetBuildingIdentifier,
+                _personAddress.FloorIdentifier,
+                _personAddress.SuiteIdentifier,
+                _personAddress.DistrictSubdivisionIdentifier,
+                _personAddress.PostOfficeBoxIdentifier,
+                _personAddress.PostCodeIdentifier,
+                _personAddress.DistrictName,
+                _personAddress.MunicipalityCode,
+                _personAddress.Latitude,
+                _personAddress.Longitude,
+                _personAddress.ProtectedStartDate,
+                _personAddress.ProtectedEndDate));
 
+        var municipalityCodeParsed = int.Parse(_municipalityCode);
+        _borgerKommunikationTestPersonCreatorActions.Add(c =>
+            c?.WithMasterData(
+                personstatusId: _personCivilRegistrationStatus,
+                bopaelskommunekode: municipalityCodeParsed,
+                fornavne: _personName.GivenName,
+                efternavn: _personName.Surname,
+                mellemnavn: _personName.MiddleName,
+                husnummer: _personAddress.StreetBuildingIdentifier,
+                vejnavn: _personAddress.StreetName,
+                bygningsnummer: _personAddress.StreetBuildingIdentifier,
+                bynavn: _personAddress.DistrictName,
+                breddegrad: _personAddress.Latitude,
+                laengdegrad: _personAddress.Longitude,
+                landekode: null,
+                nordiskBorger: true,
+                postnummer: _personAddress.PostCodeIdentifier,
+                postdistrikt: _personAddress.DistrictName));
+
+        // --- Security context ---
         ISecurityContext securityContext = GetSecurityContext();
-        //initialize all test person creators. If eg. the ''JobSearch domain is not initialized during this test the 'IJobSearchTestPersonCreator' will be null and will ignored during data creation
-        IJobSearchTestPersonCreator? jobSearchTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasJobSearch ? null : new JobSearchTestPersonCreatorFactory().Create(containerEnvironment.JobSearch);
-        IEksternKommunikationTestPersonCreator? eksternKommunikationTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasEksternKommunikation ? null : new EksternKommunikationTestPersonCreatorFactory().Create(containerEnvironment.EksternKommunikation);
-        IEksterneDataTestPersonCreator? eksterneDataTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasEksterneData ? null : new EksterneDataTestPersonCreatorFactory().Create(containerEnvironment.EksterneData);
-        IBorgerkommunikationTestPersonCreator? borgerKommunikationTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasBorgerkommunikation ? null : new BorgerkommunikationTestPersonCreatorFactory().Create(containerEnvironment.Borgerkommunikation);
-        IVisiteringOgStatusTestPersonCreator? visiteringOgStatusTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasVisiteringOgStatus ? null : new VisiteringOgStatusTestPersonCreatorFactory().Create(containerEnvironment.VisiteringOgStatus);
-        IKontaktforloebTestPersonCreator? kontaktforloebTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasKontaktforloeb ? null : new KontaktforloebTestPersonCreatorFactory().Create(containerEnvironment.Kontaktforloeb);
-        IBorgerindsatsTestPersonCreator? borgerindsatsTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasBorgerindsats ? null : new BorgerindsatsTestPersonCreatorFactory().Create(containerEnvironment.Borgerindsats);
-        IVirksomhedsIndsatsTestPersonCreator? virksomhedsIndsatsTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasVirksomhedsIndsats ? null : new VirksomhedsIndsatsTestPersonCreatorFactory().Create(containerEnvironment.VirksomhedsIndsats);
-        IMatchTestPersonCreator? matchTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasMatch ? null : new MatchTestPersonCreatorFactory().Create(containerEnvironment.Match);
-        IYdelsesudstillingTestPersonCreator? ydelsesudstillingTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasYdelsesudstilling ? null : new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironment.Ydelsesudstilling);
-        //ITestIdentityCreator? testIdentityCreator = !containerEnvironment.ActiveEnvironments.HasAuthAccessEngine ? null : new TestIdentityCreatorFactory().Create(containerEnvironment.AuthAccessEngine.Database.GetConnectionString(true));
-        IMedlemskabstilknytningTestPersonCreator? medlemskabstilknytningTestPersonCreator = !containerEnvironment.ActiveEnvironments.HasMedlemskabstilknytning ? null : new MedlemskabstilknytningTestPersonCreator(containerEnvironment.Medlemskabstilknytning.Database.GetConnectionString(true));
 
-        //ICprGenerator cprGenerator = new FakeCprGenerator();
-        IEnumerable<ITestPersonCreator?> creators = [jobSearchTestPersonCreator, eksternKommunikationTestPersonCreator, eksterneDataTestPersonCreator, borgerKommunikationTestPersonCreator, visiteringOgStatusTestPersonCreator, kontaktforloebTestPersonCreator, borgerindsatsTestPersonCreator, virksomhedsIndsatsTestPersonCreator, matchTestPersonCreator, ydelsesudstillingTestPersonCreator, medlemskabstilknytningTestPersonCreator];
+        // --- Opret creators (kun hvis miljøet er aktivt) ---
+        static T? InitializeCreator<T>(bool enabled, Func<T> factory) where T : class => enabled ? factory() : null;
+
+        var jobSearch = InitializeCreator(containerEnvironment.ActiveEnvironments.HasJobSearch, () => new JobSearchTestPersonCreatorFactory().Create(containerEnvironment.JobSearch));
+        var eksternKommunikation = InitializeCreator(containerEnvironment.ActiveEnvironments.HasEksternKommunikation, () => new EksternKommunikationTestPersonCreatorFactory().Create(containerEnvironment.EksternKommunikation));
+        var eksterneData = InitializeCreator(containerEnvironment.ActiveEnvironments.HasEksterneData, () => new EksterneDataTestPersonCreatorFactory().Create(containerEnvironment.EksterneData));
+        var borgerKommunikation = InitializeCreator(containerEnvironment.ActiveEnvironments.HasBorgerkommunikation, () => new BorgerkommunikationTestPersonCreatorFactory().Create(containerEnvironment.Borgerkommunikation));
+        var visiteringOgStatus = InitializeCreator(containerEnvironment.ActiveEnvironments.HasVisiteringOgStatus, () => new VisiteringOgStatusTestPersonCreatorFactory().Create(containerEnvironment.VisiteringOgStatus));
+        var kontaktforloeb = InitializeCreator(containerEnvironment.ActiveEnvironments.HasKontaktforloeb, () => new KontaktforloebTestPersonCreatorFactory().Create(containerEnvironment.Kontaktforloeb));
+        var borgerindsats = InitializeCreator(containerEnvironment.ActiveEnvironments.HasBorgerindsats, () => new BorgerindsatsTestPersonCreatorFactory().Create(containerEnvironment.Borgerindsats));
+        var virksomhedsIndsats = InitializeCreator(containerEnvironment.ActiveEnvironments.HasVirksomhedsIndsats, () => new VirksomhedsIndsatsTestPersonCreatorFactory().Create(containerEnvironment.VirksomhedsIndsats));
+        var match = InitializeCreator(containerEnvironment.ActiveEnvironments.HasMatch, () => new MatchTestPersonCreatorFactory().Create(containerEnvironment.Match));
+        var ydelsesudstilling = InitializeCreator(containerEnvironment.ActiveEnvironments.HasYdelsesudstilling, () => new YdelsesudstillingTestPersonCreatorFactory().Create(containerEnvironment.Ydelsesudstilling));
+        var medlemskabstilknytning = InitializeCreator(containerEnvironment.ActiveEnvironments.HasMedlemskabstilknytning, () => new MedlemskabstilknytningTestPersonCreator(containerEnvironment.Medlemskabstilknytning.Database.GetConnectionString(true)));
+
+        // Liste over creators bruges til CPR-tjek
+        IEnumerable<ITestPersonCreator?> allCreators = [jobSearch, eksternKommunikation, eksterneData, borgerKommunikation, visiteringOgStatus, kontaktforloeb, borgerindsats, virksomhedsIndsats, match, ydelsesudstilling, medlemskabstilknytning];
+
+        // --- CPR-generation ---
         ICprGenerator cprGenerator = new RandomCprGenerator();
-        string cpr = _cpr ?? await cprGenerator.Generate(_minAge ?? 15, _maxAge ?? 70, async x => await DoesPersonAlreadyExist(x, creators));
+        string cpr = _cpr ?? await cprGenerator.Generate(_minAge ?? 15, _maxAge ?? 70, async x => await DoesPersonAlreadyExist(x, allCreators));
 
-        Task? CreateTask<T>(T? creator, List<Action<T?>> actions)
-            where T : ITestPersonCreator
+        // --- Start alle creators parallelt (kun de aktive) ---
+        var tasks = new List<Task>
         {
-            actions.ForEach(action => action(creator));
-            return creator?.Create(new BuilderInput(cpr), cancellationToken, securityContext);
+            RunCreatorAsync(jobSearch, _jobSearchTestPersonCreatorActions, nameof(IJobSearchTestPersonCreator), cancellationToken, securityContext, cpr),
+            RunCreatorAsync(eksternKommunikation, _eksternKommunikationTestPersonCreatorActions, nameof(IEksternKommunikationTestPersonCreator), cancellationToken, securityContext, cpr),
+            RunCreatorAsync(eksterneData, _eksterneDataTestPersonCreatorActions, nameof(IEksterneDataTestPersonCreator), cancellationToken, securityContext, cpr),
+            RunCreatorAsync(borgerKommunikation, _borgerKommunikationTestPersonCreatorActions, nameof(IBorgerkommunikationTestPersonCreator), cancellationToken, securityContext, cpr),
+            RunCreatorAsync(visiteringOgStatus, _visiteringOgStatusTestPersonCreatorActions, nameof(IVisiteringOgStatusTestPersonCreator), cancellationToken, securityContext, cpr),
+            RunCreatorAsync(kontaktforloeb, _kontaktforloebTestPersonCreatorActions, nameof(IKontaktforloebTestPersonCreator), cancellationToken, securityContext, cpr),
+            RunCreatorAsync(borgerindsats, _borgerindsatsTestPersonCreatorActions, nameof(IBorgerindsatsTestPersonCreator), cancellationToken, securityContext, cpr),
+            RunCreatorAsync(virksomhedsIndsats, _virksomhedsIndsatsTestPersonCreatorActions, nameof(IVirksomhedsIndsatsTestPersonCreator), cancellationToken, securityContext, cpr),
+            RunCreatorAsync(match, _matchTestPersonCreatorActions, nameof(IMatchTestPersonCreator), cancellationToken, securityContext, cpr),
+            RunCreatorAsync(ydelsesudstilling, _ydelsesudstillingTestPersonCreatorActions, nameof(IYdelsesudstillingTestPersonCreator), cancellationToken, securityContext, cpr),
+            RunCreatorAsync(medlemskabstilknytning, _medlemskabstilknytningTestPersonCreatorActions, nameof(IMedlemskabstilknytningTestPersonCreator), cancellationToken, securityContext, cpr),
+            // RunCreatorAsync(testIdentityCreator, _testIdentityCreatorActions, nameof(ITestIdentityCreator))
         }
+        .Where(t => t is not null)!
+        .ToList();
 
-        Task?[] tasks =
-        {
-            CreateTask(jobSearchTestPersonCreator, _jobSearchTestPersonCreatorActions),
-            CreateTask(eksternKommunikationTestPersonCreator, _eksternKommunikationTestPersonCreatorActions),
-            CreateTask(eksterneDataTestPersonCreator, _eksterneDataTestPersonCreatorActions),
-            CreateTask(borgerKommunikationTestPersonCreator, _borgerKommunikationTestPersonCreatorActions),
-            CreateTask(visiteringOgStatusTestPersonCreator, _visiteringOgStatusTestPersonCreatorActions),
-            CreateTask(kontaktforloebTestPersonCreator, _kontaktforloebTestPersonCreatorActions),
-            CreateTask(borgerindsatsTestPersonCreator, _borgerindsatsTestPersonCreatorActions),
-            CreateTask(virksomhedsIndsatsTestPersonCreator, _virksomhedsIndsatsTestPersonCreatorActions),
-            CreateTask(matchTestPersonCreator, _matchTestPersonCreatorActions),
-            CreateTask(ydelsesudstillingTestPersonCreator, _ydelsesudstillingTestPersonCreatorActions),
-            CreateTask(medlemskabstilknytningTestPersonCreator, _medlemskabstilknytningTestPersonCreatorActions),
-            //CreateTask(testIdentityCreator, _testIdentityCreatorActions)
-        };
+        await Task.WhenAll(tasks);
 
-        foreach (Task t in tasks.Where(x => x != null))
-        {
-            await t!;
-
-        }
-
-        //await Task.WhenAll(tasks.Where(x => x is not null).Select(x => x!));
         return new TestPerson(cpr, _jobCenterCode, _unemploymentFundCode);
     }
+
+    private async Task RunCreatorAsync<T>(T? creator, List<Action<T?>> actions, string creatorName, CancellationToken cancellationToken, ISecurityContext securityContext, string cpr) where T : class, ITestPersonCreator
+    {
+        if (creator is null)
+        {
+            return;
+        }
+
+        Stopwatch stopwatch = Stopwatch.StartNew();
+        OnTestPersonCreatorStarted(creatorName, cpr);
+
+        // Konfigurer
+        foreach (var action in actions)
+        {
+            action(creator);
+        }
+
+        // Kør
+        await creator.Create(new BuilderInput(cpr), cancellationToken, securityContext);
+
+        // Publicér event når færdig
+        OnTestPersonCreatorCompleted(creatorName, cpr, stopwatch.Elapsed);
+    }
+
 
     private static async Task<bool> DoesPersonAlreadyExist(string cpr, IEnumerable<ITestPersonCreator?> creators)
     {

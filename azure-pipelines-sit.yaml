@@ -18,6 +18,8 @@ variables:
     value: starplatform
   - name: SonarOrganization
     value: starplatform
+  - name: NO_SONAR
+    value: "true"
   - name: BranchType
     value: |
       SourceBranch=$(echo "$(Build.SourceBranch)" | sed 's/refs\/heads\///g');
@@ -33,7 +35,7 @@ resources:
     - repository: Templates
       type: git
       name: pipelineTemplates
-      ref: refs/heads/none-sonarcloud
+      ref: refs/heads/new-versioning-no-sonar
 
 parameters:
   - name: Charts

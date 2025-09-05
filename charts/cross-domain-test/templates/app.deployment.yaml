@@ -19,6 +19,7 @@
 {{- $NetworkEndpoints := include "common.network.endpoints" . | fromYaml }}
 {{- $SysOrgDfdgCertificate := .Values.certificates.pfxs.sysOrgDfdgCert }}
 {{- $SysOrgStarCertificate := .Values.certificates.pfxs.sysOrgStarCert }}
+{{- $StarUiCertificate := .Values.certificates.pfxs.starUiCertificate }}
 
 appsettings: |-
   {

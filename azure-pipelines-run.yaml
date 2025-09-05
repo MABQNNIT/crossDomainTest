@@ -9,9 +9,9 @@ parameters:
     type: string
     default: ""
   - name: Environments
-    type: object
-    default:
-      - t6
+    displayName: 'Environments (comma-separated, no spaces)'
+    type: string
+    default: 't6'
 
 stages:
   - stage: Deploy
@@ -173,10 +173,10 @@ stages:
             displayName: Deploy
             continueOnError: true
             env:
-              Environments: ${{ join(' ', parameters.Environments) }}
+              Environments: ${{ parameters.Environments }}
               VersionRange: ${{ parameters.VersionRange }}
 
-          - ${{ each Environment in parameters.Environments }}:
+          - ${{ each Environment in split(parameters.Environments, ',') }}:
               - task: PublishTestResults@2
                 displayName: "Test Results ${{ Environment }}"
                 inputs:
@@ -207,4 +207,4 @@ stages:
                 name: NotifySlack
                 displayName: Notify Slack
                 env:
-                  Environments: ${{ join(',', parameters.Environments) }}
+                  Environments: ${{ parameters.Environments }}

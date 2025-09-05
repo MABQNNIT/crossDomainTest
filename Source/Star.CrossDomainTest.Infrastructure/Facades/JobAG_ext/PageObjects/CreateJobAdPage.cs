@@ -71,6 +71,7 @@ public class CreateJobAdPage : JobAGPageObjectBase<CreateJobAdPage>
 
             // Form - Step 7 - Send til godkendelse
             var submitButton = args.Page.Locator("button.button-primary[type='submit']");
+            await submitButton.WaitForAsync(new() { Timeout = 10000 });
             await ClickAndWait(() => submitButton.ClickAsync(), 1, 8000);
 
             // Confirm Job Ad is created 
@@ -83,7 +84,7 @@ public class CreateJobAdPage : JobAGPageObjectBase<CreateJobAdPage>
     private async Task NavigateToNextStep(UiTestArguments args)
     {
         await _nextButton.WaitForAsync(new() { Timeout = 10000 });
-        await ClickAndWait(() =>  _nextButton.ClickAsync(), 1, 2500);
+        await ClickAndWait(() => _nextButton.ClickAsync(), 1, 2500);
         await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
     }
 }

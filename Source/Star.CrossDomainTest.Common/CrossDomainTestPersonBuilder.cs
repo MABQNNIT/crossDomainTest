@@ -52,8 +52,8 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     public event EventHandler<TestPersonCreatorStartedEventArgs>? TestPersonCreatorStarted;
     public event EventHandler<TestPersonCreatorCompletedEventArgs>? TestPersonCreatorCompleted;
 
-    protected virtual void OnTestPersonCreatorStarted(string creatorName, string cpr) => TestPersonCreatorStarted?.Invoke(this, new TestPersonCreatorStartedEventArgs(creatorName, cpr));
-    protected virtual void OnTestPersonCreatorCompleted(string creatorName, string cpr, TimeSpan duration) => TestPersonCreatorCompleted?.Invoke(this, new TestPersonCreatorCompletedEventArgs(creatorName, cpr, duration));
+    protected virtual void OnTestPersonCreatorStarted(StarApplication application, string cpr) => TestPersonCreatorStarted?.Invoke(this, new TestPersonCreatorStartedEventArgs(application, cpr));
+    protected virtual void OnTestPersonCreatorCompleted(StarApplication application, string cpr, TimeSpan duration) => TestPersonCreatorCompleted?.Invoke(this, new TestPersonCreatorCompletedEventArgs(application, cpr, duration));
 
 
 
@@ -516,8 +516,9 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
             return;
         }
 
+        StarApplication application = CreateApplicationMapper.GetApplicationForCreatorType<T>();
         Stopwatch stopwatch = Stopwatch.StartNew();
-        OnTestPersonCreatorStarted(creatorName, cpr);
+        OnTestPersonCreatorStarted(application, cpr);
 
         // Konfigurer
         foreach (var action in actions)
@@ -529,7 +530,7 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
         await creator.Create(new BuilderInput(cpr), cancellationToken, securityContext);
 
         // Publicér event når færdig
-        OnTestPersonCreatorCompleted(creatorName, cpr, stopwatch.Elapsed);
+        OnTestPersonCreatorCompleted(application, cpr, stopwatch.Elapsed);
     }
 
 

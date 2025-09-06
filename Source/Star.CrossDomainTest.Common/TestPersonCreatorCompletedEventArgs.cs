@@ -1,16 +1,16 @@
-﻿//using Star.AuthAccessEngine.CrossDomainTest;
+﻿using Star.Foundation.Framework.Security;
 
 namespace Star.CrossDomainTest.Common;
 
 public sealed class TestPersonCreatorCompletedEventArgs : EventArgs
 {
-    public string CreatorName { get; }
+    public StarApplication Application { get; }
     public string Cpr { get; }
     public TimeSpan Duration { get; }
 
-    public TestPersonCreatorCompletedEventArgs(string creatorName, string cpr, TimeSpan duration)
+    public TestPersonCreatorCompletedEventArgs(StarApplication application, string cpr, TimeSpan duration)
     {
-        CreatorName = creatorName;
+        Application = application;
         Cpr = cpr;
         Duration = duration;
     }

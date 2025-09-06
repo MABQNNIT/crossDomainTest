@@ -88,11 +88,6 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
         return new CrossDomainTestPersonBuilder();
     }
 
-    public static ICrossDomainTestPersonBuilder CreateFromCpr(string cpr)
-    {
-        return new CrossDomainTestPersonBuilder().WithCpr(cpr);
-    }
-
     //This factory is only made to improve readability in the test.
     public static ICrossDomainTestPersonBuilder NoTestPerson()
     {

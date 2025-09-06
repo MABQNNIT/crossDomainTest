@@ -26,16 +26,6 @@ namespace Star.CrossDomainTest.Common.Helpers
             return externalEnvironmentUrl;
         }
 
-        public static IEnumerable<string> GetTestCprNumbers()
-        {
-            var cprs = Config.GetValue<string>("TestUsersCprNumbers")!.Split(',');
-            if (cprs.Any())
-            {
-                return cprs;
-            }
-            throw new ApplicationException("TestUsersCprNumbers");
-        }
-
         public static (string Username, string Password) GetVitasCredentials()
         {
             var username = GetVitasUsername();

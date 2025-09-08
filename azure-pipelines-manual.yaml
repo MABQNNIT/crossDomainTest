@@ -1,0 +1,26 @@
+trigger: none
+pr: none
+
+parameters:
+  - name: NotifySlack
+    type: boolean
+    default: false
+  - name: Version
+    type: string
+    default: ~2025.3.1
+  - name: VersionRange
+    type: string
+    default: ">=2025.3.0 <2025.4.0-0"
+  - name: Environments
+    displayName: 'Environments (comma-separated, no spaces)'
+    type: string
+    default: 't6,t7'
+
+stages:
+  - template: ./azure-pipelines-template.yaml
+    parameters:
+      NotifySlack: ${{ parameters.NotifySlack }}
+      Version: ${{ parameters.Version }}
+      VersionRange: ${{ parameters.VersionRange }}
+      Environments: ${{ parameters.Environments }}
+      DependsOnBuildStages: false

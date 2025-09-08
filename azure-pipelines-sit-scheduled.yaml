@@ -18,7 +18,7 @@ variables:
     value: starplatform ACR
 
 stages:
-  - template: ./azure-pipelines-run.yaml
+  - template: ./azure-pipelines-template.yaml
     parameters:
       NotifySlack: true
       Environments: ${{ variables['Build.CronSchedule.DisplayName'] }}

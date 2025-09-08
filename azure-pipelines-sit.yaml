@@ -1,3 +1,4 @@
+# This pipeline builds and runs the CrossDomainTest tests in specified environments, it's triggered on changes to the 2025-3 branch.
 pool:
   vmImage: ubuntu-22.04
 
@@ -64,6 +65,6 @@ stages:
 
   - template: ./azure-pipelines-run.yaml
     parameters:
-      IsScheduled: false
-      VersionRange: ">=2025.3.0 <2025.4.0-0"
+      NotifySlack: false
+      DependsOnBuildStages: true
       Environments: "t10,t11"

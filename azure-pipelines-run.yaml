@@ -1,10 +1,10 @@
 parameters:
-  - name: IsScheduled
+  - name: NotifySlack
     type: boolean
     default: false
   - name: Version
     type: string
-    default: ~2025.2.1
+    default: ~2025.3.1
   - name: VersionRange
     type: string
     default: ">=2025.3.0 <2025.4.0-0"
@@ -12,11 +12,15 @@ parameters:
     displayName: 'Environments (comma-separated, no spaces)'
     type: string
     default: 't6,t7'
+  - name: DependsOnBuildStages
+    type: boolean
+    default: false
 
 stages:
   - stage: Deploy
     pool: Cross-Domain-Test
-    ${{ if eq(parameters.IsScheduled, false) }}:
+    # Only depend on build stages when explicitly requested
+    ${{ if eq(parameters.DependsOnBuildStages, true) }}:
       dependsOn:
         - InitializePipeline
         - PushCharts
@@ -25,9 +29,11 @@ stages:
       - group: lib-service-connections
       - name: ContainerRegistry
         value: starplatform ACR
-      - ${{ if eq(parameters.IsScheduled, false) }}:
+      # When depending on build stages, get version from InitializePipeline
+      - ${{ if eq(parameters.DependsOnBuildStages, true) }}:
         - name: Version
           value: $[ stageDependencies.InitializePipeline.InitBranchVersion.outputs['GetVersion.NextVersion'] ]
+      # Otherwise use the parameter version
       - ${{ else }}:
         - name: Version
           value: ${{ parameters.Version }}
@@ -196,7 +202,7 @@ stages:
                   targetPath: "$(Agent.TempDirectory)/${{ Environment }}/videos"
                   artifact: ${{ Environment }}
 
-          - ${{ if eq(parameters.IsScheduled, true) }}:
+          - ${{ if eq(parameters.NotifySlack, true) }}:
               - bash: |
                   cd Source/Star.CrossDomainTest.Notify.Slack
                   npm install

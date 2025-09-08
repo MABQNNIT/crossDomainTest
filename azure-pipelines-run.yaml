@@ -7,11 +7,15 @@ parameters:
     default: ~2025.2.1
   - name: VersionRange
     type: string
-    default: ""
+    default: ">=2025.3.0 <2025.4.0-0"
   - name: Environments
     displayName: 'Environments (comma-separated, no spaces)'
     type: string
-    default: 't6'
+    default: 't6,t7'
+variables:
+  - group: lib-service-connections
+  - name: ContainerRegistry
+    value: starplatform ACR
 
 stages:
   - stage: Deploy

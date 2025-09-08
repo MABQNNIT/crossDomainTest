@@ -12,10 +12,6 @@ parameters:
     displayName: 'Environments (comma-separated, no spaces)'
     type: string
     default: 't6,t7'
-variables:
-  - group: lib-service-connections
-  - name: ContainerRegistry
-    value: starplatform ACR
 
 stages:
   - stage: Deploy
@@ -26,10 +22,15 @@ stages:
         - PushCharts
 
     variables:
-      ${{ if eq(parameters.IsScheduled, false) }}:
-        Version: $[ stageDependencies.InitializePipeline.InitBranchVersion.outputs['GetVersion.NextVersion'] ]
-      ${{ else }}:
-        Version: ${{ parameters.Version }}
+      - group: lib-service-connections
+      - name: ContainerRegistry
+        value: starplatform ACR
+      - ${{ if eq(parameters.IsScheduled, false) }}:
+        - name: Version
+          value: $[ stageDependencies.InitializePipeline.InitBranchVersion.outputs['GetVersion.NextVersion'] ]
+      - ${{ else }}:
+        - name: Version
+          value: ${{ parameters.Version }}
 
     jobs:
       - job: Testing

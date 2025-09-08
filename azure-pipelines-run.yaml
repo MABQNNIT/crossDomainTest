@@ -14,6 +14,8 @@ parameters:
     default: 't6,t7'
 variables:
   - group: lib-service-connections
+  - name: ContainerRegistry
+    value: starplatform ACR
 
 stages:
   - stage: Deploy

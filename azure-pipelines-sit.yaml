@@ -1,7 +1,4 @@
 # This pipeline builds and runs the CrossDomainTest tests in specified environments, it's triggered on changes to the 2025-3 branch.
-pool:
-  vmImage: ubuntu-22.04
-
 trigger:
   batch: true
   branches:

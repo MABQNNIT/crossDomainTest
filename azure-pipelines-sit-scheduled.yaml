@@ -1,7 +1,4 @@
 # This pipeline runs the CrossDomainTest tests on a scheduled basis and posts results to Slack.
-pool:
-  vmImage: ubuntu-22.04
-
 trigger: none
 
 schedules:

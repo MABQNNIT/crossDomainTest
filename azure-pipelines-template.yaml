@@ -67,7 +67,10 @@ stages:
               skaffold version
               Jobs=""
 
-              for Environment in $Environments; do
+              # Split comma-separated environments into array
+              IFS=',' read -ra ENVIRONMENT_ARRAY <<< "$Environments"
+
+              for Environment in "${ENVIRONMENT_ARRAY[@]}"; do
                 # Create random prefix for the namespace
                 RANDOM_PREFIX=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 8 | head -n 1 | tr '[:upper:]' '[:lower:]')
 

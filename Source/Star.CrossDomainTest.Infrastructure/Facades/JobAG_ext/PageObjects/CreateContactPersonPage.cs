@@ -1,0 +1,81 @@
+﻿using Microsoft.Playwright;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
+public class CreateContactPersonPage : JobAGPageObjectBase<CreateContactPersonPage>
+{
+    private readonly string Path = "/kontaktpersoner/opret";
+
+    public CreateContactPersonPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
+    {
+
+    }
+
+    public override async Task Goto()
+    {
+        await Arguments.Page.GotoAsync($"{Arguments.BaseUri.ToString()}{Path}");
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
+    }
+
+    public async Task<bool> CreateContactPerson()
+    {
+        var result = Task.FromResult(false);
+
+        await Execute(async args =>
+        {
+            var nameField = args.Page.Locator("input[name='firstNames']");
+            await nameField.WaitForAsync(new() { Timeout = 1000 });
+
+            var lastNameField = args.Page.Locator("input[name='lastName']");
+            await lastNameField.WaitForAsync(new() { Timeout = 1000 });
+
+            var positionField = args.Page.Locator("input[name='title']");
+            await positionField.WaitForAsync(new() { Timeout = 1000 });
+
+            var phoneField = args.Page.Locator("input[name='phoneNumber']");
+            await phoneField.WaitForAsync(new() { Timeout = 1000 });
+
+            var emailField = args.Page.Locator("input[name='emailField']");
+            await emailField.WaitForAsync(new() { Timeout = 1000 });
+
+            await ClickAndWait(() => nameField.ClickAsync(), 1);
+            await InputTextAndWait(nameField, "Marley");
+
+            await ClickAndWait(() => lastNameField.ClickAsync(), 1);
+            await InputTextAndWait(lastNameField, "Nissen");
+
+            await ClickAndWait(() => positionField.ClickAsync(), 1);
+            await InputTextAndWait(positionField, "Tester");
+
+            await ClickAndWait(() => phoneField.ClickAsync(), 1);
+            await InputTextAndWait(phoneField, "12345678");
+
+            await ClickAndWait(() => emailField.ClickAsync(), 1);
+            await InputTextAndWait(emailField, "test@star.dk");
+
+            var pUnitSelector = args.Page.Locator(".css-1jqq78o-placeholder");
+
+            if (await pUnitSelector.InnerTextAsync() == "Vælg")
+            {
+                await ClickAndWait(() => pUnitSelector.ClickAsync(), 1);
+
+                var pUnit = args.Page.GetByRole(AriaRole.Option).Nth(0);
+
+                await ClickAndWait(() => pUnit.ClickAsync(), 1);
+
+                //Click random section to close pUnit selector
+                var section = args.Page.Locator(".text-allow-newline");
+
+                await ClickAndWait(() => section.ClickAsync(), 1);
+            }
+
+            var submitButton = args.Page.Locator("button.button-primary[type='submit']");
+            await submitButton.WaitForAsync(new() { Timeout = 10000 });
+            await ClickAndWait(() => submitButton.ClickAsync(), 1, 8000);
+
+            // Confirm Job Ad is created 
+            result = GetFormResult(args);
+        });
+
+        return await result;
+    }
+}

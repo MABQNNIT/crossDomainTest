@@ -138,4 +138,10 @@ public class JobAGTest : TestBase
 
         return frontPage;
     }
+
+    private static async Task CreateContactPersonIfNewUser()
+    {
+
+         await Task.CompletedTask;
+    }
 }

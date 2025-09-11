@@ -33,7 +33,7 @@ resources:
     - repository: Templates
       type: git
       name: pipelineTemplates
-      ref: refs/heads/new-versioning-no-sonar
+      ref: refs/heads/main
 
 parameters:
   - name: Charts

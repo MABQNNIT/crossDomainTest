@@ -1,10 +1,10 @@
 parameters:
-  - name: IsScheduled
+  - name: NotifySlack
     type: boolean
     default: false
   - name: Version
     type: string
-    default: ~2025.2.1
+    default: ~2025.3.1
   - name: VersionRange
     type: string
     default: ">=2025.3.0 <2025.4.0-0"
@@ -12,24 +12,31 @@ parameters:
     displayName: 'Environments (comma-separated, no spaces)'
     type: string
     default: 't6,t7'
-variables:
-  - group: lib-service-connections
-  - name: ContainerRegistry
-    value: starplatform ACR
+  - name: DependsOnBuildStages
+    type: boolean
+    default: false
 
 stages:
   - stage: Deploy
     pool: Cross-Domain-Test
-    ${{ if eq(parameters.IsScheduled, false) }}:
+    # Only depend on build stages when explicitly requested
+    ${{ if eq(parameters.DependsOnBuildStages, true) }}:
       dependsOn:
         - InitializePipeline
         - PushCharts
 
     variables:
-      ${{ if eq(parameters.IsScheduled, false) }}:
-        Version: $[ stageDependencies.InitializePipeline.InitBranchVersion.outputs['GetVersion.NextVersion'] ]
-      ${{ else }}:
-        Version: ${{ parameters.Version }}
+      - group: lib-service-connections
+      - name: ContainerRegistry
+        value: starplatform ACR
+      # When depending on build stages, get version from InitializePipeline
+      - ${{ if eq(parameters.DependsOnBuildStages, true) }}:
+        - name: Version
+          value: $[ stageDependencies.InitializePipeline.InitBranchVersion.outputs['GetVersion.NextVersion'] ]
+      # Otherwise use the parameter version
+      - ${{ else }}:
+        - name: Version
+          value: ${{ parameters.Version }}
 
     jobs:
       - job: Testing
@@ -60,7 +67,10 @@ stages:
               skaffold version
               Jobs=""
 
-              for Environment in $Environments; do
+              # Split comma-separated environments into array
+              IFS=',' read -ra ENVIRONMENT_ARRAY <<< "$Environments"
+
+              for Environment in "${ENVIRONMENT_ARRAY[@]}"; do
                 # Create random prefix for the namespace
                 RANDOM_PREFIX=$(cat /dev/urandom | tr -dc 'a-zA-Z0-9' | fold -w 8 | head -n 1 | tr '[:upper:]' '[:lower:]')
 
@@ -195,7 +205,7 @@ stages:
                   targetPath: "$(Agent.TempDirectory)/${{ Environment }}/videos"
                   artifact: ${{ Environment }}
 
-          - ${{ if eq(parameters.IsScheduled, true) }}:
+          - ${{ if eq(parameters.NotifySlack, true) }}:
               - bash: |
                   cd Source/Star.CrossDomainTest.Notify.Slack
                   npm install

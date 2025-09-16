@@ -1,6 +1,4 @@
-pool:
-  vmImage: ubuntu-22.04
-
+# This pipeline builds and runs the CrossDomainTest tests in specified environments, it's triggered on changes to the 2025-3 branch.
 trigger:
   batch: true
   branches:
@@ -18,6 +16,8 @@ variables:
     value: starplatform
   - name: SonarOrganization
     value: starplatform
+  - name: NO_SONAR
+    value: "false"
   - name: BranchType
     value: |
       SourceBranch=$(echo "$(Build.SourceBranch)" | sed 's/refs\/heads\///g');
@@ -33,7 +33,7 @@ resources:
     - repository: Templates
       type: git
       name: pipelineTemplates
-      ref: refs/heads/none-sonarcloud
+      ref: refs/heads/main
 
 parameters:
   - name: Packages
@@ -73,8 +73,8 @@ stages:
       Packages: ${{ parameters.Packages }}
       Charts: ${{ parameters.Charts }}
 
-  - template: ./azure-pipelines-run.yaml
+  - template: ./azure-pipelines-template.yaml
     parameters:
-      IsScheduled: false
-      VersionRange: ">=2025.3.0 <2025.4.0-0"
+      NotifySlack: false
+      DependsOnBuildStages: true
       Environments: "t10,t11"

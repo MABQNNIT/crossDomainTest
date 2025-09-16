@@ -43,7 +43,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext;
 using Star.Foundation.CrossDomainTestFramework;
-using Star.Foundation.Framework.CodeListEnums;
+using Star.Foundation.CodeLists;
 using Star.Foundation.Framework.Configuration;
 using Star.Foundation.Framework.Extensions;
 using System.Net.Http;

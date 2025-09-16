@@ -5,7 +5,7 @@ using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
-using Star.JobSearch.ClientApi.Shared;
+using Star.JobSearch.CodeLists;
 
 namespace Star.CrossDomainTest.Tests.LSS;
 
@@ -100,7 +100,7 @@ public class LssTest : TestBase
             Assert.That(cprCount, Is.GreaterThan(0), "Should find CPR numbers in search results");
         }
     }
-    
+
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     public async Task EventTest()

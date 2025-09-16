@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus_ext
+﻿using Star.VisiteringOgStatus.CodeLists;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus_ext
 {
     internal class VisiteringOgStatusDefaultDataProvider : IVisiteringOgStatusDefaultDataProvider
     {
@@ -41,14 +43,14 @@
         {
             PersonVisiteringV1Facade.CreateKontaktgruppeRequestDtoWrapper wrapper = new PersonVisiteringV1Facade.CreateKontaktgruppeRequestDtoWrapper();
             wrapper.ContactGroupIdentifier = null;
-            //wrapper.ContactGroupTypeIdentifier = Star.VisiteringOgStatus.ClientApi.Shared.ContactGroupTypeCodeList.Kontanthjaelpsmodtager;
+            //wrapper.ContactGroupTypeIdentifier = ContactGroupTypeCodeList.Kontanthjaelpsmodtager;
             wrapper.ContactGroupEventTime = DateTime.Now;
             wrapper.ContactGroupStartTime = DateTime.Now;
             wrapper.ContactGroupEndTime = null;
             return wrapper;
-    }
+        }
 
-    public PersonVisiteringV1Facade.CreatePersonkategoriRequestDtoWrapper GetDefaultDataForCreatePersonkategoriInPersonVisiteringV1Facade()
+        public PersonVisiteringV1Facade.CreatePersonkategoriRequestDtoWrapper GetDefaultDataForCreatePersonkategoriInPersonVisiteringV1Facade()
         {
             throw new NotImplementedException();
         }
@@ -59,7 +61,7 @@
             wrapper.ContactGroupEndTime = DateTime.Now;
             wrapper.CorrectionComment = "Afmeldes";
             return wrapper;
-         }
+        }
 
         public PersonVisiteringV1Facade.UpdatePersonkategoriRequestDtoWrapper GetDefaultDataForUpdatePersonkategoriInPersonVisiteringV1Facade()
         {
@@ -130,9 +132,9 @@
         {
             EnrollmentV1Facade.CreateEnrollmentRequestDtoWrapper wrapper = new EnrollmentV1Facade.CreateEnrollmentRequestDtoWrapper();
             wrapper.EnrollmentIdentifier = Guid.NewGuid();
-            wrapper.ClientCategoryTypeIdentifier = Star.VisiteringOgStatus.ClientApi.Shared.ClientCategoryTypeCodeList.Dagpengemodtager;
+            wrapper.ClientCategoryTypeIdentifier = ClientCategoryTypeCodeList.Dagpengemodtager;
             wrapper.EnrollmentDate = DateTime.Now;
-            wrapper.CurrentUnemploymentStatus = Star.VisiteringOgStatus.ClientApi.Shared.CurrentUnemploymentStatusTypeCodeList.FuldLedig;
+            wrapper.CurrentUnemploymentStatus = CurrentUnemploymentStatusTypeCodeList.FuldLedig;
             wrapper.EnrollmentEventDate = DateTime.Now;
             return wrapper;
         }
@@ -143,24 +145,19 @@
             wrapper.CurrentUnemploymentStatusType = null;
             wrapper.ClientCategoryType = null;
             DateTime removalDate = DateTime.Now;
-            Star.VisiteringOgStatus.ClientApi.Shared.CauseTypeCodeList removalCauseTypeId = Star.VisiteringOgStatus.ClientApi.Shared.CauseTypeCodeList.Iarbejde;
+            CauseTypeCodeList removalCauseTypeId = CauseTypeCodeList.Iarbejde;
             wrapper.UpdateEnrollmentType = new Star.VisiteringOgStatus.ClientApi.V1.Enrollment.UpdateEnrollmentTypeDto(removalDate, removalCauseTypeId);
             wrapper.EnrollmentEventDate = null;
             wrapper.CorrectionComment = null;
             return wrapper;
-    }
+        }
 
-    public ScreeningV1Facade.GetNextGroupOfQuestionsRequestDtoWrapper GetDefaultDataForSaveAnswersAndGetNextGroupOfQuestionsInScreeningV1Facade()
+        public ScreeningV1Facade.GetNextGroupOfQuestionsRequestDtoWrapper GetDefaultDataForSaveAnswersAndGetNextGroupOfQuestionsInScreeningV1Facade()
         {
             throw new NotImplementedException();
         }
 
         public ScreeningV1Facade.SaveScreeningRegistrationsRequestDtoWrapper GetDefaultDataForSaveScreeningRegistrationsInScreeningV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public UnemploymentEnrollmentV1Facade.CreateTilmeldingRequestDtoWrapper GetDefaultDataForCreateUnemploymentEnrollmentInUnemploymentEnrollmentV1Facade()
         {
             throw new NotImplementedException();
         }

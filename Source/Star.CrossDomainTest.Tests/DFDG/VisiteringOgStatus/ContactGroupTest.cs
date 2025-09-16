@@ -1,12 +1,12 @@
-﻿using Star.CrossDomainTest.Common;
+﻿using Star.Borgerindsats.CodeLists;
+using Star.CrossDomainTest.Common;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Attributes;
+using Star.Foundation.CodeLists;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
-using Star.Kontaktforloeb.ClientApi.Shared;
+using Star.Kontaktforloeb.CodeLists;
 using Star.VisiteringOgStatus.ClientApi.V1.PersonVisitering;
-using PlanVersionHaendelsesTypeCodeList = Star.Borgerindsats.ClientApi.Shared.PlanVersionHaendelsesTypeCodeList;
-using ContactGroupTypeCodeList = Star.VisiteringOgStatus.ClientApi.Shared.ContactGroupTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
 {
@@ -24,7 +24,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
             ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager()
                 .InVisiteringOgStatus(x => x.WithAbsence(DateTime.Now.AddDays(-20), null, null, AbsenceTypeCodeList.Deltidsbeskaeftigelse))
                 .InKontaktforloeb(x => x?.WithCustomIndkaldelse(y => y.WithIdentifier(indkaldelseIdentifier)
-                    .WithOprindeligeIndkaldendeMyndighed(Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.JobCenter, 10101)
+                    .WithOprindeligeIndkaldendeMyndighed(OrganisationTypeCodeList.JobCenter, 10101)
                     .WithMoedeTid(moedeStart, moedeStart.AddMinutes(30))
                     .WithSamtaleType(Star.Kontaktforloeb.CodeLists.SamtaleTypeCodeList.CVSamtale)));
 
@@ -48,7 +48,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
             // Check at alt er sat korrekt op
             var absencesBefore = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Absence.V1.GetAbsence());
             var absenceBefore = absencesBefore.ReturnValue.Absences.Single();
-            Assert.That(absenceBefore.AbsenceType, Is.EqualTo(Star.VisiteringOgStatus.ClientApi.Shared.AbsenceTypeCodeList.Deltidsbeskaeftigelse));
+            Assert.That(absenceBefore.AbsenceType, Is.EqualTo(AbsenceTypeCodeList.Deltidsbeskaeftigelse));
             Assert.That(absenceBefore.EndDate, Is.Null);
 
             var historicBookingsBefore = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V2.GetBookingHistory());
@@ -70,7 +70,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
             // Assert
             var absencesAfter = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Absence.V1.GetAbsence());
             var absenceAfter = absencesAfter.ReturnValue.Absences.Single();
-            Assert.That(absenceAfter.AbsenceType, Is.EqualTo(Star.VisiteringOgStatus.ClientApi.Shared.AbsenceTypeCodeList.Deltidsbeskaeftigelse));
+            Assert.That(absenceAfter.AbsenceType, Is.EqualTo(AbsenceTypeCodeList.Deltidsbeskaeftigelse));
             Assert.That(absenceAfter.EndDate!.Value.Date, Is.EqualTo(DateTime.Today));
 
             var historicBookingsAfter = await executor.InKontaktforloeb().AsStar().Call(x => x.Indkaldelse.V2.GetBookingHistory());

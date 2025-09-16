@@ -96,9 +96,14 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
             builder.AppendLine("#nullable enable");
             builder.AppendLine("#pragma warning disable CS8618 //Non-nullable property");
             builder.AppendLine("using Microsoft.Extensions.DependencyInjection;");
-            builder.AppendLine("using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;");
+            builder.AppendLine("using Star.CrossDomainTest.Common.Helpers.TestUtils;");
             builder.AppendLine("using Star.Foundation.Framework.Security;");
-            builder.AppendLine($"using {clientApiNamespace}.Shared;");
+
+            foreach (var codeListType in service.ReferencedCodeListTypes)
+            {
+                builder.AppendLine($"using {codeListType.Namespace};");
+            }
+
             builder.AppendLine($"using {clientApiNamespace}.V{service.Version}.{service.Name};");
             builder.AppendLine("using System;");
             builder.AppendLine("using System.Collections.Generic;");
@@ -106,6 +111,9 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
             builder.AppendLine("using System.Threading.Tasks;");
             builder.AppendLine("using System.CodeDom.Compiler;");
             builder.AppendLine("using Star.Foundation.Framework.Extensions;");
+            builder.AppendLine("using Star.CrossDomainTest.Common.Helpers;");
+            builder.AppendLine("using Star.Foundation.ClientApi;");
+            builder.AppendLine("using Star.Foundation.CodeLists;");
             builder.AppendLine();
             builder.AppendLine($"namespace Star.CrossDomainTest.Infrastructure.Facades.{catalogName}");
             builder.AppendLine("{");
@@ -218,13 +226,13 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
 
             builder.AppendLine("        private static ActiveOrganisationDto CreateActiveOrganisation(ISecurityContext securityContext)");
             builder.AppendLine("        {");
-            builder.AppendLine("            return new ActiveOrganisationDto(securityContext.Actor.Authority.OrganisationCode, (OrganisationTypeCodeList)securityContext.Actor.Authority.OrganisationType);");
+            builder.AppendLine("            return new ActiveOrganisationDto(securityContext.Actor.Authority.OrganisationCode, securityContext.Actor.Authority.OrganisationType);");
             builder.AppendLine("        }");
             builder.AppendLine();
             builder.AppendLine("        private static RequestUserMetadataDto CreateRequestUserMetadata(ISecurityContext securityContext)");
             builder.AppendLine("        {");
-            builder.AppendLine("            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.GetOriginalActor().Authority.OrganisationCode, (OrganisationTypeCodeList)securityContext.GetOriginalActor().Authority.OrganisationType);");
-            builder.AppendLine("            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Actor.Caller.CallerType, securityContext.Actor.Caller.Email, securityContext.Actor.Caller.Identifier, securityContext.Actor.Caller.FullName);");
+            builder.AppendLine("            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.GetOriginalActor().Authority.OrganisationCode, securityContext.GetOriginalActor().Authority.OrganisationType);");
+            builder.AppendLine("            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto(securityContext.Actor.Caller.CallerType, securityContext.Actor.Caller.Email, securityContext.Actor.Caller.Identifier, securityContext.Actor.Caller.FullName);");
             builder.AppendLine("            return new RequestUserMetadataDto(DateTime.Now, requestOrganisationStructure, requestUserStructure);");
             builder.AppendLine("        }");
             builder.AppendLine("    }");
@@ -257,7 +265,7 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
         private static GeneratedCode GenerateServiceFacadeWrapper(string catalogName, ICollection<int> versions, string serviceName)
         {
             StringBuilder builder = new StringBuilder();
-            builder.AppendLine("using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;");
+            builder.AppendLine("using Star.CrossDomainTest.Common.Helpers.TestUtils;");
             builder.AppendLine("using Star.Foundation.Framework.Security;");
             builder.AppendLine("using System;");
             builder.AppendLine("using System.CodeDom.Compiler;");
@@ -295,7 +303,7 @@ namespace Star.CrossDomainTest.CodeGenerator.CodeGeneration
         {
             StringBuilder builder = new StringBuilder();
 
-            builder.AppendLine("using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;");
+            builder.AppendLine("using Star.CrossDomainTest.Common.Helpers.TestUtils;");
             builder.AppendLine("using Star.Foundation.Framework.Security;");
             builder.AppendLine("using System;");
             builder.AppendLine("using System.CodeDom.Compiler;");

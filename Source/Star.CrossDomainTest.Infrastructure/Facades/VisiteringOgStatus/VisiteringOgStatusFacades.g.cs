@@ -1,8 +1,7 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+﻿using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using System;
 using System.CodeDom.Compiler;
-using Star.CrossDomainTest.Common.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 {
@@ -25,7 +24,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             Screening = new ScreeningFacades(testPerson, securityContext, serviceProvider);
             SocialAid = new SocialAidFacades(testPerson, securityContext, serviceProvider);
             Underretning = new UnderretningFacades(testPerson, securityContext, serviceProvider);
-            UnemploymentEnrollment = new UnemploymentEnrollmentFacades(testPerson, securityContext, serviceProvider);
             VisiteringOgStatusStatus = new VisiteringOgStatusStatusFacades(testPerson, securityContext, serviceProvider);
         }
 
@@ -43,7 +41,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
         public ScreeningFacades Screening { get; }
         public SocialAidFacades SocialAid { get; }
         public UnderretningFacades Underretning { get; }
-        public UnemploymentEnrollmentFacades UnemploymentEnrollment { get; }
         public VisiteringOgStatusStatusFacades VisiteringOgStatusStatus { get; }
     }
 }

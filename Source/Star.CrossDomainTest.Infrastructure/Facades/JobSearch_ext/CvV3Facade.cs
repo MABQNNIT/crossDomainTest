@@ -1,5 +1,5 @@
 ﻿using Star.CrossDomainTest.Common.Helpers;
-using Star.JobSearch.ClientApi.Shared;
+using Star.Foundation.ClientApi;
 using Star.JobSearch.ClientApi.V3.Cv;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch

@@ -3,7 +3,7 @@ using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.EksternKommunikation.Events.Security.V1;
-using Star.Foundation.Framework.CodeListEnums;
+using Star.Foundation.CodeLists;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.Security;

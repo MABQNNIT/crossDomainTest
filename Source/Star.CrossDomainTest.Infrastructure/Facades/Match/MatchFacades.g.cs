@@ -1,8 +1,7 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+﻿using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using System;
 using System.CodeDom.Compiler;
-using Star.CrossDomainTest.Common.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Match
 {
@@ -13,6 +12,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
         {
             Automatch = new AutomatchFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
+            DynamicText = new DynamicTextFacades(testPerson, securityContext, serviceProvider);
             Jobannonce = new JobannonceFacades(testPerson, securityContext, serviceProvider);
             JobannonceKlassificering = new JobannonceKlassificeringFacades(testPerson, securityContext, serviceProvider);
             PersonJobAd = new PersonJobAdFacades(testPerson, securityContext, serviceProvider);
@@ -21,6 +21,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
 
         public AutomatchFacades Automatch { get; }
         public CodeListsFacades CodeLists { get; }
+        public DynamicTextFacades DynamicText { get; }
         public JobannonceFacades Jobannonce { get; }
         public JobannonceKlassificeringFacades JobannonceKlassificering { get; }
         public PersonJobAdFacades PersonJobAd { get; }

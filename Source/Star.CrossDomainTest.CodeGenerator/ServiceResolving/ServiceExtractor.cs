@@ -82,8 +82,6 @@ namespace Star.CrossDomainTest.CodeGenerator.ServiceResolving
                 if (operation.Arguments.LastOrDefault()?.Type != typeof(CancellationToken)
                     && operation.Arguments.Any(x => x.Name == "activeOrganisation"))
                 {
-
-
                     yield return operation;
                 }
             }
@@ -96,17 +94,30 @@ namespace Star.CrossDomainTest.CodeGenerator.ServiceResolving
                 .Select(x => new Argument(x.Name, x.ParameterType))
                 .ToList();
 
-            return new Operation(name, method.ReturnType, arguments);
+            var referencedCodeListTypes = ExtractCodeListTypes(arguments, method.ReturnType).ToList();
+
+            return new Operation(name, method.ReturnType, arguments, referencedCodeListTypes);
         }
 
         private static int ExtractVersionNumber(Type clientType)
         {
-            Match match = Regex.Match(clientType.Namespace!, @"\.V(\d+)\.");
+            var match = Regex.Match(clientType.Namespace!, @"\.V(\d+)\.");
             if (!match.Success)
             {
                 throw new Exception($"Unable to resolve version number for {clientType.FullName}");
             }
             return int.Parse(match.Groups[1].Value);
+        }
+
+        private static IEnumerable<Type> ExtractCodeListTypes(IEnumerable<Argument> aarguments, Type returnType)
+        {
+            List<Type> codeListTypes = new List<Type>();
+            foreach (var argument in aarguments)
+            {
+                codeListTypes.AddRange(CodeListResolver.GetCodeListTypes(argument.Type));
+            }
+            codeListTypes.AddRange(CodeListResolver.GetCodeListTypes(returnType));
+            return codeListTypes.Distinct().ToList();
         }
     }
 }

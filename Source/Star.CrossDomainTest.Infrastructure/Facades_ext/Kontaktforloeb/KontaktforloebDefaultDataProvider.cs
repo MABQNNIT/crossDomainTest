@@ -1,5 +1,6 @@
-﻿using Star.Kontaktforloeb.ClientApi.Shared;
+﻿using Star.Foundation.CodeLists;
 using Star.Kontaktforloeb.ClientApi.V1.AfholdtSamtale;
+using Star.Kontaktforloeb.CodeLists;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 {

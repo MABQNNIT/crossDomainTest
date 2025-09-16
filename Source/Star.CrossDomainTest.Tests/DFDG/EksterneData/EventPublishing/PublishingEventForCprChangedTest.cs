@@ -1,14 +1,16 @@
 ﻿using Star.Borgerindsats.ClientApi.V1.Rehabiliteringsforloeb;
+using Star.Borgerindsats.CodeLists;
 using Star.CrossDomainTest.Common;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Common.Helpers.Exceptions;
 using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.CrossDomainTest.Infrastructure.Attributes;
+using Star.EksternKommunikation.CodeLists;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.ClientApi.V3.Cv;
-using Star.Kontaktforloeb.ClientApi.Shared;
 using Star.Kontaktforloeb.ClientApi.V1.Frist;
+using Star.Kontaktforloeb.CodeLists;
 using Star.VisiteringOgStatus.ClientApi.V1.Aktivitetstillaeg;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.EksterneDataTestContext;
 
@@ -80,7 +82,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             // Check kald til Borgerindsats
             var rehabiliteringsforloeb = await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.GetRehabiliteringsforloeb(oldCivilRegistrationIdentifier, rehabiliteringsforloebId));
             Assert.That(rehabiliteringsforloeb.ReturnValue, Is.Not.Null);
-            UpdateRehabiliteringsforloebRequestDto updateRehabiliteringsforloeb = new("Kommentar", null, Borgerindsats.ClientApi.Shared.RehabiliteringsforloebStatusCodeList.ForloebAfsluttet);
+            UpdateRehabiliteringsforloebRequestDto updateRehabiliteringsforloeb = new("Kommentar", null, RehabiliteringsforloebStatusCodeList.ForloebAfsluttet);
             Assert.ThrowsAsync<ServiceCallFailedException>(async () =>
             {
                 await executor.InBorgerindsats().AsStar().Call(x => x.Rehabiliteringsforloeb.V1.UpdateRehabiliteringsforloeb(oldCivilRegistrationIdentifier, rehabiliteringsforloebId, updateRehabiliteringsforloeb));
@@ -116,10 +118,10 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             await executor.InYdelsesudstilling().AsStar().Call(x => x.Feriedagpenge.V1.DeleteFeriedagpengeperiode(newCivilRegistrationIdentifier, feriedagpengeId));
 
             // Check kald til EksternKommunikation
-            var beskeder = await executor.InEksternKommunikation().AsStar().Call(x => x.Besked.V1.GetBeskeder(oldCivilRegistrationIdentifier, DateTime.Now.AddDays(-20), DateTime.Now.AddDays(-10), EksternKommunikation.ClientApi.Shared.EntityTypeCodeList.CvStatus, 10));
+            var beskeder = await executor.InEksternKommunikation().AsStar().Call(x => x.Besked.V1.GetBeskeder(oldCivilRegistrationIdentifier, DateTime.Now.AddDays(-20), DateTime.Now.AddDays(-10), EntityTypeCodeList.CvStatus, 10));
             Assert.That(beskeder.ReturnValue, Is.Not.Null);
 
-            beskeder = await executor.InEksternKommunikation().AsStar().Call(x => x.Besked.V1.GetBeskeder(newCivilRegistrationIdentifier, DateTime.Now.AddDays(-20), DateTime.Now.AddDays(-10), EksternKommunikation.ClientApi.Shared.EntityTypeCodeList.CvStatus, 10));
+            beskeder = await executor.InEksternKommunikation().AsStar().Call(x => x.Besked.V1.GetBeskeder(newCivilRegistrationIdentifier, DateTime.Now.AddDays(-20), DateTime.Now.AddDays(-10), EntityTypeCodeList.CvStatus, 10));
             Assert.That(beskeder.ReturnValue, Is.Not.Null);
         }
 

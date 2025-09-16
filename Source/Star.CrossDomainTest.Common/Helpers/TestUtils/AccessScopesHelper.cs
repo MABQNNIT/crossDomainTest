@@ -1,6 +1,6 @@
 //using Star.AuthAccessEngine.CodeLists;
 //using Star.AuthAccessEngine.CrossDomainTest;
-//using Star.Foundation.Framework.CodeListEnums;
+//using Star.Foundation.CodeLists;
 
 //namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 

@@ -4,7 +4,7 @@ using Star.CrossDomainTest.Common.Helpers.BatchJob;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.CrossDomainTest.Common.Helpers.TestUtils;
-using Star.Foundation.Framework.CodeListEnums;
+using Star.Foundation.CodeLists;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtil;
 

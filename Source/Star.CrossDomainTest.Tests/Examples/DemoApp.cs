@@ -149,7 +149,9 @@ public class DemoApp : TestBase
             ClientSystemTypeId = 2,
             Displayname = "whatever",
             Key = "anything",
-            Organisations = new List<Organisation>(0)
+            Organisations = new List<Organisation>(0),
+            Active = true,
+            IsOrganisationCertificate = false,
         };
 
         //Publish the event in the event broker.

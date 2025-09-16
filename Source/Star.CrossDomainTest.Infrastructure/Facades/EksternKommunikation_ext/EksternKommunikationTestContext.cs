@@ -4,7 +4,7 @@ using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.CrossDomainTest.Infrastructure.Helpers.TestUtil;
 using Star.EksternKommunikation.CrossDomainTest;
-using Star.Foundation.Framework.CodeListEnums;
+using Star.Foundation.CodeLists;
 using TestPerson = Star.CrossDomainTest.Common.Helpers.TestUtils.TestPerson;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation_ext;

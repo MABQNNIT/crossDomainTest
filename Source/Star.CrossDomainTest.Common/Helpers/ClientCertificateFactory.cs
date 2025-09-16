@@ -1,8 +1,8 @@
-﻿using System.Security.Cryptography.X509Certificates;
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Common.Helpers.Interfaces;
-using Star.Foundation.Framework.CodeListEnums;
+using Star.Foundation.CodeLists;
 using Star.Foundation.Framework.Security;
+using System.Security.Cryptography.X509Certificates;
 
 namespace Star.CrossDomainTest.Common.Helpers;
 

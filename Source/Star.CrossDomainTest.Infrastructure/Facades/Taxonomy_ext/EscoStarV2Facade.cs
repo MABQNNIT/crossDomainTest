@@ -1,7 +1,7 @@
 ﻿#nullable enable
 #pragma warning disable CS8618 //Non-nullable property
 using Star.CrossDomainTest.Common.Helpers;
-using Star.Taxonomy.Esco.Services.ClientApi.Shared;
+using Star.Foundation.ClientApi;
 using Star.Taxonomy.Esco.Services.ClientApi.V2.EscoStar;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy

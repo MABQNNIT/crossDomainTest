@@ -70,8 +70,8 @@ public class KompositTest : ReusableEnvironmentTestBase
         var request = new Star.Komposit.ClientApi.V1.Enrollment.CreateEnrollmentRequestDto(
             businessEventDate: DateTime.Now,
             jobTargets: jobs,
-            clientCategoryTypeIdentifier: Star.Komposit.ClientApi.Shared.ClientCategoryTypeCodeList.Dagpengemodtager,
-            currentUnemploymentStatusTypeIdentifier: Star.Komposit.ClientApi.Shared.CurrentUnemploymentStatusTypeCodeList.FuldLedig,
+            clientCategoryTypeIdentifier: ClientCategoryTypeCodeList.Dagpengemodtager,
+            currentUnemploymentStatusTypeIdentifier: CurrentUnemploymentStatusTypeCodeList.FuldLedig,
             enrollmentIdentifier: identifier,
             enrollmentDate: DateTime.Now
             );

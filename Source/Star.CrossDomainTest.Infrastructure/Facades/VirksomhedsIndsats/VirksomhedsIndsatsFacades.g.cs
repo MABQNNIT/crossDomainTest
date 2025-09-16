@@ -1,8 +1,7 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+﻿using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using System;
 using System.CodeDom.Compiler;
-using Star.CrossDomainTest.Common.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
 {
@@ -15,7 +14,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             Company = new CompanyFacades(testPerson, securityContext, serviceProvider);
             CompanyLogin = new CompanyLoginFacades(testPerson, securityContext, serviceProvider);
             ContactPerson = new ContactPersonFacades(testPerson, securityContext, serviceProvider);
-            Cv = new CvFacades(testPerson, securityContext, serviceProvider);
             CvArchive = new CvArchiveFacades(testPerson, securityContext, serviceProvider);
             CvNote = new CvNoteFacades(testPerson, securityContext, serviceProvider);
             CvSearchProfile = new CvSearchProfileFacades(testPerson, securityContext, serviceProvider);
@@ -28,7 +26,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             JobAd = new JobAdFacades(testPerson, securityContext, serviceProvider);
             JobAdProcessing = new JobAdProcessingFacades(testPerson, securityContext, serviceProvider);
             JobOrder = new JobOrderFacades(testPerson, securityContext, serviceProvider);
-            Jv = new JvFacades(testPerson, securityContext, serviceProvider);
             PersonStatus = new PersonStatusFacades(testPerson, securityContext, serviceProvider);
             ProductionUnit = new ProductionUnitFacades(testPerson, securityContext, serviceProvider);
             ViewedCv = new ViewedCvFacades(testPerson, securityContext, serviceProvider);
@@ -39,7 +36,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         public CompanyFacades Company { get; }
         public CompanyLoginFacades CompanyLogin { get; }
         public ContactPersonFacades ContactPerson { get; }
-        public CvFacades Cv { get; }
         public CvArchiveFacades CvArchive { get; }
         public CvNoteFacades CvNote { get; }
         public CvSearchProfileFacades CvSearchProfile { get; }
@@ -52,7 +48,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         public JobAdFacades JobAd { get; }
         public JobAdProcessingFacades JobAdProcessing { get; }
         public JobOrderFacades JobOrder { get; }
-        public JvFacades Jv { get; }
         public PersonStatusFacades PersonStatus { get; }
         public ProductionUnitFacades ProductionUnit { get; }
         public ViewedCvFacades ViewedCv { get; }

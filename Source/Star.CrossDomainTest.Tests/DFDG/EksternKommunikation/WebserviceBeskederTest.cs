@@ -4,20 +4,13 @@ using Star.CrossDomainTest.Common;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.EksternKommunikation.ClientApi.Shared;
 using Star.EksternKommunikation.ClientApi.V1.Abonnement;
+using Star.EksternKommunikation.CodeLists;
+using Star.Foundation.CodeLists;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.Kontaktforloeb.ClientApi.V1.Indkaldelse;
 using Star.Kontaktforloeb.CodeLists;
 using Star.VisiteringOgStatus.ClientApi.V1.Underretning;
-using ChangeTypeCodeList = Star.Foundation.Framework.CodeListEnums.ChangeTypeCodeList;
-using ClientSystemTypeCodeListKontaktforloeb = Star.Kontaktforloeb.ClientApi.Shared.ClientSystemTypeCodeList;
-using DeltagerrolleTypeCodeList = Star.Kontaktforloeb.ClientApi.Shared.DeltagerrolleTypeCodeList;
-using EntityTypeCodeList = Star.EksternKommunikation.ClientApi.Shared.EntityTypeCodeList;
-using IdentificationTypeCodeList = Star.Foundation.Framework.CodeListEnums.IdentificationTypeCodeList;
-using MoedeGruppeTypeCodeList = Star.Kontaktforloeb.ClientApi.Shared.MoedeGruppeTypeCodeList;
-using SamtaleformTypeCodeList = Star.Kontaktforloeb.ClientApi.Shared.SamtaleformTypeCodeList;
-using SamtaleTypeCodeList = Star.Kontaktforloeb.ClientApi.Shared.SamtaleTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests.DFDG.EksternKommunikation;
 
@@ -38,8 +31,8 @@ public class WebserviceBeskederTest : TestBase
         await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
 
         string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
-        await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription((int)entityType, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, baseUrl);
-        await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription((int)entityType, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, "/webhook");
+        await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription((int)entityType, OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, baseUrl);
+        await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription((int)entityType, OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, "/webhook");
         await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).CallWithWait(x => x.Cv.V3.CreateCv());
         await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).CallWithWait(x => x.Cv.V3.CreateDriversLicense());
 
@@ -102,7 +95,7 @@ public class WebserviceBeskederTest : TestBase
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             // Assign the certifcate used in CrossDomainTests as belonging to the client system 'EdoraJobTech'
-            var clientSystemType = Foundation.Framework.CodeListEnums.ClientSystemTypeCodeList.EdoraJobTech;
+            var clientSystemType = ClientSystemTypeCodeList.EdoraJobTech;
             await executor.InEksternKommunikation().StoreClientSystemCertificate(Constants.StarClientCert.SubjectName, clientSystemType);
 
             string baseUrl = executor.Environment.Webhooks[0].ToDockerHttpEndpoint();
@@ -142,7 +135,7 @@ public class WebserviceBeskederTest : TestBase
         await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
         {
             var wsm = JsonSerializer.Deserialize<WebServiceMessageModel>(x.Requests.Single().Request.Body)!;
-            var defaultClientSystemType = Foundation.Framework.CodeListEnums.ClientSystemTypeCodeList.Andet;
+            var defaultClientSystemType = ClientSystemTypeCodeList.Andet;
             wsm.Metadata!.Oprindelse!.SystemId.Should().Be((int)defaultClientSystemType);
             wsm.Metadata.Oprindelse.Systemnavn.Should().Be(defaultClientSystemType.ToString());
         });
@@ -193,7 +186,7 @@ public class WebserviceBeskederTest : TestBase
             var createRequestAbonnement1 = new SyncAbonnementRequestDto(subscriptions1, systemIdentifier1);
             await executor.InEksternKommunikation().AsStar().CallWithWait(x => x.Abonnement.V1.SyncAbonnementer(createRequestAbonnement1));
 
-            var createUnderretningRequestDto = new CreateUnderretningRequestDto(null, DateTime.Today, null, "Underretning i Tværgående test", null, Star.VisiteringOgStatus.ClientApi.Shared.NUPHTypeCodeList.AfslagEllerOphoerPaaHenvistJob);
+            var createUnderretningRequestDto = new CreateUnderretningRequestDto(null, DateTime.Today, null, "Underretning i Tværgående test", null, NUPHTypeCodeList.AfslagEllerOphoerPaaHenvistJob);
             var handle = await executor.InVisiteringOgStatus().AsJobCenter().Call(x => x.Underretning.V1.CreateUnderretning(createUnderretningRequestDto));
 
             // Act
@@ -277,7 +270,7 @@ public class WebserviceBeskederTest : TestBase
         await executor.InCustomMockServer(executor.Environment.Webhooks[0]).ClearRequestLog();
 
         // Act
-        await executor.InKontaktforloeb().AsJobCenter().CallWithWait(x => x.Indkaldelse.V1.DeleteIndkaldelse(indkaldelseId, Star.Kontaktforloeb.ClientApi.Shared.AflysningsaarsagTypeCodeList.MyndighedAflyserSamtalen, "Møde ønskes ikke"));
+        await executor.InKontaktforloeb().AsJobCenter().CallWithWait(x => x.Indkaldelse.V1.DeleteIndkaldelse(indkaldelseId, AflysningsaarsagTypeCodeList.MyndighedAflyserSamtalen, "Møde ønskes ikke"));
 
         // Assert
         await executor.InCustomMockServer(executor.Environment.Webhooks[0]).Verify(x =>
@@ -321,7 +314,7 @@ public class WebserviceBeskederTest : TestBase
                 new MyndighedsdeltagerDto(null, null, Guid.NewGuid(), DeltagerrolleTypeCodeList.Sundhedskoordinator, "EksterntId", "test@test.dk", "Coach",
                 false, "Bodil", "12345678")
             };
-        var createIndkaldelseRequestDto = new CreateIndkaldelseRequestDto(afholdendeSagsbehandler, false, null, ClientSystemTypeCodeListKontaktforloeb.DFDG, Guid.NewGuid(),
+        var createIndkaldelseRequestDto = new CreateIndkaldelseRequestDto(afholdendeSagsbehandler, false, null, ClientSystemTypeCodeList.DFDG, Guid.NewGuid(),
             kontaktinformationDto, "Beskrivelse af møde om job", MoedeGruppeTypeCodeList.IndividueltMoede, moedeLokationDto,
             DateTime.Today.AddDays(20).AddHours(10), DateTime.Today.AddDays(20).AddHours(9), "Møde om job", null, myndighedsdeltagere, null,
             false, SamtaleformTypeCodeList.DigitaltMoede, SamtaleTypeCodeList.JobSamtale, false, false);
@@ -345,8 +338,8 @@ public class WebserviceBeskederTest : TestBase
         const string systemName = "System 1";
         const string unemploymentFundId = "15";
 
-        await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription((int)externalMessageTypeId, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, baseUrl);
-        await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription((int)externalMessageTypeId, Foundation.Framework.CodeListEnums.OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, webhook);
+        await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupPermittedSubscription((int)externalMessageTypeId, OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, baseUrl);
+        await executor.InEksternKommunikation().GetSubscriptionBuilder().SetupSubscription((int)externalMessageTypeId, OrganisationTypeCodeList.AKasse, unemploymentFundId, systemName, webhook);
 
         await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.Cv.V3.CreateCv());
         await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.Cv.V3.CreateDriversLicense());

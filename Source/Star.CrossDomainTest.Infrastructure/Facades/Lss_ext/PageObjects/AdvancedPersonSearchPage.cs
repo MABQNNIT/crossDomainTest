@@ -48,7 +48,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
             {
                 lastException = ex;
                 Console.WriteLine($"ExpandSearchAccordionSafely attempt {attempt}/{maxRetries} failed: {ex.Message}");
-                
+
                 if (attempt < maxRetries)
                 {
                     // Wait before retry with exponential backoff
@@ -195,7 +195,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
                 await helpPage.Locator("#hasNoAbsence").First.CheckAsync();
                 await SelectDropdownIfProvided(options.Absence, "absenceType");
 
-            }           
+            }
 
             await CheckCheckboxIfProvided(options.EnrollmentValue, "enrollment");
             await CheckCheckboxIfProvided(options.InsuredValue, "insured");
@@ -267,7 +267,7 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
 
                 addressIsUnknown = true;
                 await helpPage.GotoAsync(baseUrl + "/PersonAdvancedSearch/PersonAdvancedSearch");
-                
+
                 // If we have reached the maximum number of retries, throw an exception
                 if (attempt >= maxRetries)
                 {
@@ -277,9 +277,9 @@ public class AdvancedPersonSearchPage : LssPageObjectBase<AdvancedPersonSearchPa
                 {
                     attempt++;
                     goto RETRY_LOOP;
-                    
+
                 }
-                    
+
             }
 
             await helpPage.GotoAsync("https://mitidsimulator.test-devtest4-nemlog-in.dk/");

@@ -51,7 +51,7 @@ public class FindJobPage : JobnetPageObjectWithMenuBase<FindJobPage>
             //var txt2 = await saveButton.TextContentAsync();
             string id = saveButtonDataTestId.ToString();
             await saveButton.ClickAsync();
-            return id!;
+            return id;
         });
     }
 

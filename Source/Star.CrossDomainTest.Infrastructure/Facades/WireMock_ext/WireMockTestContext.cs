@@ -1,6 +1,7 @@
 ﻿using Star.CrossDomainTest.Infrastructure.Facades.WireMock.ApiClient;
 using System.Net.Http;
 using System.Net.Http.Json;
+using Star.CrossDomainTest.Common.Helpers.Container.EnvironmentTypes;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.WireMock_ext;
 

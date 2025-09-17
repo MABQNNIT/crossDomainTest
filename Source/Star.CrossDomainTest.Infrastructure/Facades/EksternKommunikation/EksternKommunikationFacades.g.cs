@@ -1,4 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+﻿using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using System;
 using System.CodeDom.Compiler;
@@ -16,7 +16,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
             ContactInformationVerification = new ContactInformationVerificationFacades(testPerson, securityContext, serviceProvider);
             ExternalCommunicationStatus = new ExternalCommunicationStatusFacades(testPerson, securityContext, serviceProvider);
-            Genafsendelse = new GenafsendelseFacades(testPerson, securityContext, serviceProvider);
         }
 
         public AbonnementFacades Abonnement { get; }
@@ -25,6 +24,5 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
         public CodeListsFacades CodeLists { get; }
         public ContactInformationVerificationFacades ContactInformationVerification { get; }
         public ExternalCommunicationStatusFacades ExternalCommunicationStatus { get; }
-        public GenafsendelseFacades Genafsendelse { get; }
     }
 }

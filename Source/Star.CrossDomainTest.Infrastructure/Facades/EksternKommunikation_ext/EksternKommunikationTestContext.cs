@@ -1,9 +1,11 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+using Star.CrossDomainTest.Common.Helpers;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
+using Star.CrossDomainTest.Common.Helpers.TestUtils;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtil;
 using Star.EksternKommunikation.CrossDomainTest;
-using Star.Foundation.Framework.CodeListEnums;
-using TestPerson = Star.CrossDomainTest.Infrastructure.Helpers.TestUtils.TestPerson;
+using Star.Foundation.CodeLists;
+using TestPerson = Star.CrossDomainTest.Common.Helpers.TestUtils.TestPerson;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation_ext;
 
@@ -13,7 +15,7 @@ public class EksternKommunikationTestContext : TestContextBase<EksternKommunikat
 
     protected sealed override string GetConnectionString()
     {
-        return Environment.EksternKommunikation!.Database!.GetConnectionString();
+        return Environment.EksternKommunikation.Database.GetConnectionString();
     }
 
     public EksternKommunikationTestContext(TestContextArgs<EksternKommunikationBatchJobFacade> args)

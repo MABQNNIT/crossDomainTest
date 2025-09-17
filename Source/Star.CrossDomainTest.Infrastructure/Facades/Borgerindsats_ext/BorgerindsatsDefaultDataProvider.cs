@@ -1,9 +1,11 @@
-﻿using Star.Borgerindsats.ClientApi.Shared;
-using Star.Borgerindsats.ClientApi.V1.Aktivitet;
+﻿using Star.Borgerindsats.ClientApi.V1.Aktivitet;
 using Star.Borgerindsats.ClientApi.V1.Integrationslov;
 using Star.Borgerindsats.ClientApi.V1.KravTilJobsoegning;
 using Star.Borgerindsats.ClientApi.V2.Plan;
+using Star.Borgerindsats.CodeLists;
 using Star.Borgerindsats.CrossDomainTest;
+using Star.Foundation.CodeLists;
+using Star.JobSearch.CodeLists;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
 {

@@ -1,7 +1,8 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.Event;
-using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+﻿using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Event;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
+namespace Star.CrossDomainTest.Common.Helpers.EventMonitor;
 
 internal class EventMonitorScope : EventMonitorBase, IEventMonitorScope
 {

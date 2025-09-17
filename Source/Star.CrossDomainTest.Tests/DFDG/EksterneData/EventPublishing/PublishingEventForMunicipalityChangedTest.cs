@@ -1,7 +1,9 @@
 ﻿using Star.Borgerkommunikation.ClientApi.V1.Jobcentertilknytning;
+using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
-using Star.Foundation.Framework.CodeListEnums;
+using Star.Foundation.CodeLists;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.EksterneDataTestContext;
 
@@ -28,7 +30,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             int newMunicipality = 530;
             int newJobcenter = newMunicipality * 100 + 1;
 
-            ITestPersonBuilder builder = TestPersonBuilder.Create()
+            ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.Create()
                 .WithJobCenter("10101")
                 .WithMunicipality("101")
                 .InBorgerkommunikation(x => x.WithMasterData())
@@ -91,7 +93,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 
         private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
         {
-            return ContainerEnvironmentBuilderFactory.Create()
+            return ContainerEnvironmentBuilderFactory.CreateEmpty()
                 .WithKontaktforloeb()
                 .WithBorgerkommunikation()
                 .WithEksterneData();

@@ -1,9 +1,18 @@
 ﻿#nullable enable
 #pragma warning disable CS8618 //Non-nullable property
 using Microsoft.Extensions.DependencyInjection;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
-using Star.Match.ClientApi.Shared;
+using Star.Foundation.CodeLists;
+using Star.Foundation.CodeLists;
+using Star.Match.CodeLists;
+using Star.Match.CodeLists;
+using Star.EksterneData.CodeLists;
+using Star.Match.CodeLists;
+using Star.Match.CodeLists;
+using Star.EksterneData.CodeLists;
+using Star.EksterneData.CodeLists;
+using Star.Match.CodeLists;
 using Star.Match.ClientApi.V1.Jobannonce;
 using System;
 using System.Collections.Generic;
@@ -11,6 +20,9 @@ using System.Net.Http;
 using System.Threading.Tasks;
 using System.CodeDom.Compiler;
 using Star.Foundation.Framework.Extensions;
+using Star.CrossDomainTest.Common.Helpers;
+using Star.Foundation.ClientApi;
+using Star.Foundation.CodeLists;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Match
 {
@@ -67,13 +79,20 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
              public JobAnnouncementTypeCodeList? JobAnnouncementType { get; set; }
              public DistanceSearchDto DistanceSearch { get; set; }
              public AnkiroSearchProfileTypeCodeList SearchProfileType { get; set; }
-             public Boolean SearchWithSimilarOccupations { get; set; }
              public AnkiroSearchCodeList WorkPlaceStatic { get; set; }
 
              public GetJobAdSearchRequestDto Build()
              {
-                 return new GetJobAdSearchRequestDto(DistanceSearch, AliasIdentifiers, OccupationAreas, ParttimeJob, OccupationGroups, WorkPlaceStatic, RemoveFillerWords, WorkHourMax, HotJob, JobAnnouncementType, CountryNames, WorkHourMin, PostalCodes, RegionNames, ResultsPerPage, PageNumber, SearchProfileType, SearchString, SearchWithSimilarOccupations, SortValue, Occupations, EmploymentType, IdsToExclude);
+                 return new GetJobAdSearchRequestDto(DistanceSearch, AliasIdentifiers, OccupationAreas, ParttimeJob, OccupationGroups, WorkPlaceStatic, RemoveFillerWords, WorkHourMax, HotJob, JobAnnouncementType, CountryNames, WorkHourMin, PostalCodes, RegionNames, ResultsPerPage, PageNumber, SearchProfileType, SearchString, SortValue, Occupations, EmploymentType, IdsToExclude);
              }
+        }
+
+        public async Task<GetJobAdsCountResponseDto> GetJobAdsCount(int pageNumber, int resultsPerPage, string searchString, Boolean removeFillerWords, SortTypeCodeList sortValue, IEnumerable<string> idsToExclude, AnkiroSearchCodeList hotJob, int? workHourMin, int? workHourMax, IEnumerable<string> regionNames, IEnumerable<string> countryNames, IEnumerable<PostalDistrictTypeCodeList> postalCodes, IEnumerable<string> occupationAreas, IEnumerable<string> occupationGroups, IEnumerable<string> occupations, IEnumerable<string> aliasIdentifiers, AnkiroSearchCodeList employmentType, AnkiroSearchCodeList parttimeJob, JobAnnouncementTypeCodeList? jobAnnouncementType, double longitude, double latitude, double searchInGeoDistance, AnkiroSearchProfileTypeCodeList searchProfileType, AnkiroSearchCodeList workPlaceStatic)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetJobAdsCountAsync(pageNumber, resultsPerPage, searchString, removeFillerWords, sortValue, idsToExclude, hotJob, workHourMin, workHourMax, regionNames, countryNames, postalCodes, occupationAreas, occupationGroups, occupations, aliasIdentifiers, employmentType, parttimeJob, jobAnnouncementType, longitude, latitude, searchInGeoDistance, searchProfileType, workPlaceStatic, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetJobAdUrlDto> GetJobAdUrl(string jobAdExternalIdentifier)
@@ -84,19 +103,27 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
             return await Execute(x => x.GetJobAdUrlAsync(jobAdExternalIdentifier, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task<GetTypeaheadSuggestionsResponseDto> GetTypeaheadSuggestions(string searchText, int maxSuggestions, AnkiroSearchProfileTypeCodeList searchProfileType)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetTypeaheadSuggestionsAsync(searchText, maxSuggestions, searchProfileType, activeOrganisation, requestUserMetadata));
+        }
+
         protected override JobannonceClient GetServiceClient(HttpClient httpClient) => new JobannonceClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
 
         private static ActiveOrganisationDto CreateActiveOrganisation(ISecurityContext securityContext)
         {
-            return new ActiveOrganisationDto(securityContext.Actor.Authority.OrganisationCode, (OrganisationTypeCodeList)securityContext.Actor.Authority.OrganisationType);
+            return new ActiveOrganisationDto(securityContext.Actor.Authority.OrganisationCode, securityContext.Actor.Authority.OrganisationType);
         }
 
         private static RequestUserMetadataDto CreateRequestUserMetadata(ISecurityContext securityContext)
         {
-            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.GetOriginalActor().Authority.OrganisationCode, (OrganisationTypeCodeList)securityContext.GetOriginalActor().Authority.OrganisationType);
-            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto((RequestUserTypeCodeList)securityContext.Actor.Caller.CallerType, securityContext.Actor.Caller.Email, securityContext.Actor.Caller.Identifier, securityContext.Actor.Caller.FullName);
+            RequestOrganisationStructureDto requestOrganisationStructure = new RequestOrganisationStructureDto(securityContext.GetOriginalActor().Authority.OrganisationCode, securityContext.GetOriginalActor().Authority.OrganisationType);
+            RequestUserStructureDto requestUserStructure = new RequestUserStructureDto(securityContext.Actor.Caller.CallerType, securityContext.Actor.Caller.Email, securityContext.Actor.Caller.Identifier, securityContext.Actor.Caller.FullName);
             return new RequestUserMetadataDto(DateTime.Now, requestOrganisationStructure, requestUserStructure);
         }
     }

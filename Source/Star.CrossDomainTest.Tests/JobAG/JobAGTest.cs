@@ -1,4 +1,7 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.Helpers;
 using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
@@ -30,8 +33,8 @@ public class JobAGTest : TestBase
     [Category("Miljoesikring")]
     public async Task SearchCVs()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobAGTestContext context = await executor.CreateJobAGContext();
@@ -56,8 +59,8 @@ public class JobAGTest : TestBase
     [Ignore("Test is not ready yet")]
     public async Task CreateJobAd()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobAGTestContext context = await executor.CreateJobAGContext();
@@ -82,8 +85,8 @@ public class JobAGTest : TestBase
     [Ignore("Test is not ready yet")]
     public async Task CreateJobOrder()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             JobAGTestContext context = await executor.CreateJobAGContext();

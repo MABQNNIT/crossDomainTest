@@ -1,7 +1,10 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
-using Star.Foundation.Framework.CodeListEnums;
+﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
+using Star.CrossDomainTest.Infrastructure.Attributes;
+using Star.Foundation.CodeLists;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
+using Star.Kontaktforloeb.CodeLists;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.EksterneDataTestContext;
 
 namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
@@ -22,7 +25,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             DateTime andenAktoerInitialStartDato = DateTime.Today.AddDays(-100);
             DateTime andenAktoerInitialSlutDato = DateTime.Today.AddDays(100);
 
-            ITestPersonBuilder builder = TestPersonBuilder.Create()
+            ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.Create()
                 // Fælles opsætning
                 .WithJobCenter("10101")
                 .WithMunicipality("101")
@@ -59,7 +62,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             Assert.That(1, Is.EqualTo(indkaldelserBefore.ReturnValue.Indkaldelser.Count));
 
             var fristBefore = await executor.InKontaktforloeb().AsStar().Call(x => x.Frist.V1.GetFrist());
-            Assert.That(Kontaktforloeb.ClientApi.Shared.FriststatusTypeCodeList.AktivFrist, Is.EqualTo(fristBefore.ReturnValue.Frister.ElementAt(0).FriststatusType));
+            Assert.That(FriststatusTypeCodeList.AktivFrist, Is.EqualTo(fristBefore.ReturnValue.Frister.ElementAt(0).FriststatusType));
 
             var cvBefore = await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.Cv.V3.GetCv());
             Assert.That(cvBefore.ReturnValue.CvCoreInfo.IsActive, Is.True);
@@ -84,7 +87,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
             Assert.That(0, Is.EqualTo(indkaldelserAfter.ReturnValue.Indkaldelser.Count));
 
             var fristAfter = await executor.InKontaktforloeb().AsStar().Call(x => x.Frist.V1.GetFrist());
-            Assert.That(Kontaktforloeb.ClientApi.Shared.FriststatusTypeCodeList.AdministrativtLukketFrist, Is.EqualTo(fristAfter.ReturnValue.Frister.ElementAt(0).FriststatusType));
+            Assert.That(FriststatusTypeCodeList.AdministrativtLukketFrist, Is.EqualTo(fristAfter.ReturnValue.Frister.ElementAt(0).FriststatusType));
 
             await executor.InJobSearch().RunBatchJob(x => x.HandleDeceasedPersons);
             var cvAfter = await executor.InJobSearch().AsCitizen(StarApplication.JobSearch).Call(x => x.Cv.V3.GetCv());
@@ -93,7 +96,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
 
         private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
         {
-            return ContainerEnvironmentBuilderFactory.Create()
+            return ContainerEnvironmentBuilderFactory.CreateEmpty()
                 .WithMockServerDfdg("Simple1")
                 .WithBorgerkommunikation()
                 .WithVisiteringOgStatus()

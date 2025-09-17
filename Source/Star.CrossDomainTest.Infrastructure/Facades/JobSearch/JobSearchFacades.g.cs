@@ -1,4 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+﻿using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using System;
 using System.CodeDom.Compiler;
@@ -13,9 +13,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
             Cv = new CvFacades(testPerson, securityContext, serviceProvider);
             CvPresentation = new CvPresentationFacades(testPerson, securityContext, serviceProvider);
-            CvSearch = new CvSearchFacades(testPerson, securityContext, serviceProvider);
             CvSoege = new CvSoegeFacades(testPerson, securityContext, serviceProvider);
-            CvSoegeService = new CvSoegeServiceFacades(testPerson, securityContext, serviceProvider);
             CvWorkflow = new CvWorkflowFacades(testPerson, securityContext, serviceProvider);
             Joblog = new JoblogFacades(testPerson, securityContext, serviceProvider);
             Joboenske = new JoboenskeFacades(testPerson, securityContext, serviceProvider);
@@ -27,9 +25,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch
         public CodeListsFacades CodeLists { get; }
         public CvFacades Cv { get; }
         public CvPresentationFacades CvPresentation { get; }
-        public CvSearchFacades CvSearch { get; }
         public CvSoegeFacades CvSoege { get; }
-        public CvSoegeServiceFacades CvSoegeService { get; }
         public CvWorkflowFacades CvWorkflow { get; }
         public JoblogFacades Joblog { get; }
         public JoboenskeFacades Joboenske { get; }

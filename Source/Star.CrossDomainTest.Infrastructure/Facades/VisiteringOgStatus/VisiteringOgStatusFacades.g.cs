@@ -1,4 +1,4 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+﻿using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using System;
 using System.CodeDom.Compiler;
@@ -18,12 +18,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             Helbredsbegraensning = new HelbredsbegraensningFacades(testPerson, securityContext, serviceProvider);
             IllnessRecoveryInformation = new IllnessRecoveryInformationFacades(testPerson, securityContext, serviceProvider);
             IllnessRegistration = new IllnessRegistrationFacades(testPerson, securityContext, serviceProvider);
+            PersonSearch = new PersonSearchFacades(testPerson, securityContext, serviceProvider);
             PersonVisitering = new PersonVisiteringFacades(testPerson, securityContext, serviceProvider);
             Sanktion = new SanktionFacades(testPerson, securityContext, serviceProvider);
             Screening = new ScreeningFacades(testPerson, securityContext, serviceProvider);
             SocialAid = new SocialAidFacades(testPerson, securityContext, serviceProvider);
             Underretning = new UnderretningFacades(testPerson, securityContext, serviceProvider);
-            UnemploymentEnrollment = new UnemploymentEnrollmentFacades(testPerson, securityContext, serviceProvider);
             VisiteringOgStatusStatus = new VisiteringOgStatusStatusFacades(testPerson, securityContext, serviceProvider);
         }
 
@@ -35,12 +35,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
         public HelbredsbegraensningFacades Helbredsbegraensning { get; }
         public IllnessRecoveryInformationFacades IllnessRecoveryInformation { get; }
         public IllnessRegistrationFacades IllnessRegistration { get; }
+        public PersonSearchFacades PersonSearch { get; }
         public PersonVisiteringFacades PersonVisitering { get; }
         public SanktionFacades Sanktion { get; }
         public ScreeningFacades Screening { get; }
         public SocialAidFacades SocialAid { get; }
         public UnderretningFacades Underretning { get; }
-        public UnemploymentEnrollmentFacades UnemploymentEnrollment { get; }
         public VisiteringOgStatusStatusFacades VisiteringOgStatusStatus { get; }
     }
 }

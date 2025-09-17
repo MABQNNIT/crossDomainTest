@@ -32,40 +32,33 @@
 		<PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
 		<!--<PackageReference Include="Star.AuthAccessEngine.CodeLists" Version="2025.3.12" />
 		<PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="2025.3.12" />-->
-		<PackageReference Include="Star.Borgerindsats.ClientApi" Version="2025.3.34" />
-		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.3.34" />
-		<PackageReference Include="Star.Borgerkommunikation.ClientApi" Version="2025.3.31" />
-		<PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.3.31" />
-		<PackageReference Include="Star.EksterneData.ClientApi" Version="2025.3.22" />
-		<PackageReference Include="Star.EksterneData.CodeLists" Version="2025.3.22" />
-		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.3.22" />
-		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2025.3.21" />
-		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.3.21" />
-		<PackageReference Include="Star.EksternKommunikation.Events" Version="2025.3.21" />
-		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.3.14" />
-		<PackageReference Include="Star.Foundation.DynamicText" Version="2025.3.14" />
-		<PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2025.3.14" />
-		<PackageReference Include="Star.Foundation.Framework" Version="2025.3.14" />
-		<PackageReference Include="Star.Foundation.Security" Version="2025.3.14" />
-		<PackageReference Include="Star.Foundation.DataAccess" Version="2025.3.14" />
-		<PackageReference Include="Star.Foundation.WebApiCore" Version="2025.3.14" />
-		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.3.19" />
-		<PackageReference Include="Star.JobSearch.ClientApi" Version="2025.3.19" />
-		<PackageReference Include="Star.Kontaktforloeb.ClientApi" Version="2025.3.9" />
-		<PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2025.3.9" />
-		<PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2025.3.9" />
-		<PackageReference Include="Star.Match.ClientApi" Version="2025.3.12" />
-		<PackageReference Include="Star.Match.CrossDomainTest" Version="2025.3.12" />
-		<PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2025.3.15" />
-		<PackageReference Include="Star.VirksomhedsIndsats.ClientApi" Version="2025.3.15" />
-		<PackageReference Include="Star.VirksomhedsIndsats.CodeLists" Version="2025.3.15" />
-		<PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2025.3.15" />
-		<PackageReference Include="Star.VirksomhedsIndsats.Events" Version="2025.3.15" />
-		<PackageReference Include="Star.VisiteringOgStatus.ClientApi" Version="2025.3.17" />
-		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.3.17" />
-		<PackageReference Include="Star.Ydelsesudstilling.ClientApi" Version="2025.3.10" />
-		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.3.10" />
-		<PackageReference Include="Star.Komposit.ClientApi" Version="2025.3.11" />
+    <PackageReference Include="Star.Borgerindsats.ClientApi" Version="2025.4.21" />
+    <PackageReference Include="Star.Borgerindsats.CodeLists" Version="2025.4.21" />
+		<PackageReference Include="Star.Borgerkommunikation.ClientApi" Version="2025.4.33" />
+		<PackageReference Include="Star.EksterneData.ClientApi" Version="2025.4.15" />
+		<PackageReference Include="Star.EksterneData.CodeLists" Version="2025.4.15" />
+		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2025.4.13" />
+		<PackageReference Include="Star.EksternKommunikation.Events" Version="2025.4.13" />
+		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.29" />
+		<PackageReference Include="Star.Foundation.DynamicText" Version="2025.4.29" />
+		<PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2025.4.29" />
+		<PackageReference Include="Star.Foundation.Framework" Version="2025.4.29" />
+		<PackageReference Include="Star.Foundation.Security" Version="2025.4.29" />
+		<PackageReference Include="Star.Foundation.DataAccess" Version="2025.4.29" />
+		<PackageReference Include="Star.Foundation.WebApiCore" Version="2025.4.29" />
+		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.14" />
+		<PackageReference Include="Star.JobSearch.ClientApi" Version="2025.4.14" />
+		<PackageReference Include="Star.Kontaktforloeb.ClientApi" Version="2025.4.21" />
+		<PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2025.4.21" />
+		<PackageReference Include="Star.Match.ClientApi" Version="2025.4.12" />
+		<PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.12" />
+		<PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2025.4.12" />
+		<PackageReference Include="Star.VirksomhedsIndsats.ClientApi" Version="2025.4.37" />
+		<PackageReference Include="Star.VirksomhedsIndsats.CodeLists" Version="2025.4.37" />
+		<PackageReference Include="Star.VirksomhedsIndsats.Events" Version="2025.4.37" />
+		<PackageReference Include="Star.VisiteringOgStatus.ClientApi" Version="2025.4.20" />
+		<PackageReference Include="Star.Ydelsesudstilling.ClientApi" Version="2025.4.10" />
+		<PackageReference Include="Star.Komposit.ClientApi" Version="2025.4.14" />
 	</ItemGroup>
 	<ItemGroup>
 		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
@@ -82,5 +75,8 @@
 	</ItemGroup>
 	<ItemGroup>
 		<Folder Include="Facades\Komposit\" />
+	</ItemGroup>
+	<ItemGroup>
+	  <ProjectReference Include="..\Star.CrossDomainTest.Common\Star.CrossDomainTest.Common.csproj" />
 	</ItemGroup>
 </Project>

@@ -1,5 +1,6 @@
-﻿using Star.Kontaktforloeb.ClientApi.Shared;
+﻿using Star.Foundation.CodeLists;
 using Star.Kontaktforloeb.ClientApi.V1.AfholdtSamtale;
+using Star.Kontaktforloeb.CodeLists;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
 {
@@ -95,6 +96,16 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
         }
 
         public BorgerBookingTestSetupV1Facade.UpdateTestMoedeRequestDtoWrapper GetDefaultDataForUpdateTestMoedeInBorgerBookingTestSetupV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade()
         {
             throw new NotImplementedException();
         }

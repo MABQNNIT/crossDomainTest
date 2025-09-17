@@ -1,5 +1,7 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.Komposit;
@@ -10,7 +12,7 @@ public class KompositTest : ReusableEnvironmentTestBase
     [JiraIssue("TODO")]
     public async Task Komposit_GetAllCodeLists_ExpectSuccess()
     {
-        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment);
 
@@ -22,7 +24,7 @@ public class KompositTest : ReusableEnvironmentTestBase
     [JiraIssue("TODO")]
     public async Task Komposit_GetAllErrorCodes_ExpectSuccess()
     {
-        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment))
         {
@@ -37,7 +39,7 @@ public class KompositTest : ReusableEnvironmentTestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
         Guid identifier = Guid.NewGuid();
 
@@ -68,8 +70,8 @@ public class KompositTest : ReusableEnvironmentTestBase
         var request = new Star.Komposit.ClientApi.V1.Enrollment.CreateEnrollmentRequestDto(
             businessEventDate: DateTime.Now,
             jobTargets: jobs,
-            clientCategoryTypeIdentifier: Star.Komposit.ClientApi.Shared.ClientCategoryTypeCodeList.Dagpengemodtager,
-            currentUnemploymentStatusTypeIdentifier: Star.Komposit.ClientApi.Shared.CurrentUnemploymentStatusTypeCodeList.FuldLedig,
+            clientCategoryTypeIdentifier: ClientCategoryTypeCodeList.Dagpengemodtager,
+            currentUnemploymentStatusTypeIdentifier: CurrentUnemploymentStatusTypeCodeList.FuldLedig,
             enrollmentIdentifier: identifier,
             enrollmentDate: DateTime.Now
             );
@@ -80,7 +82,7 @@ public class KompositTest : ReusableEnvironmentTestBase
 
     protected override IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
-        return ContainerEnvironmentBuilderFactory.Create()
+        return ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithMockServerDfdg("Simple1")
             .WithKomposit()
             .WithJobSearch()

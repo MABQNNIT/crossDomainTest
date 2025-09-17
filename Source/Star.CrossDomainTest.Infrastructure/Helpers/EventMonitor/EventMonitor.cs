@@ -1,10 +1,11 @@
-﻿using MassTransit.Internals;
-using Star.CrossDomainTest.Infrastructure.Helpers.Event;
-using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
+﻿using Star.Borgerindsats.DataAccess;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Event;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
+namespace Star.CrossDomainTest.Common.Helpers.EventMonitor;
 
-internal class EventMonitor : EventMonitorBase, IEventMonitor
+public class EventMonitor : EventMonitorBase, IEventMonitor
 {
     private readonly EventWaiter _eventWaiter;
 

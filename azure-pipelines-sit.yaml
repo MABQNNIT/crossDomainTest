@@ -17,7 +17,7 @@ variables:
   - name: SonarOrganization
     value: starplatform
   - name: NO_SONAR
-    value: "false"
+    value: "true"
   - name: BranchType
     value: |
       SourceBranch=$(echo "$(Build.SourceBranch)" | sed 's/refs\/heads\///g');

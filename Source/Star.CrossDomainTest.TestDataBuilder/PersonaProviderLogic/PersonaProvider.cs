@@ -1,5 +1,7 @@
 ﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CrossDomainTest;
+using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.CrossDomainTest.TestDataBuilder.BuilderInvocation;
 using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 using Star.EksterneData.CrossDomainTest;
@@ -13,8 +15,6 @@ using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.Ydelsesudstilling.CrossDomainTest;
 using System.ComponentModel;
 using System.Reflection;
-using Star.CrossDomainTest.Common;
-using Star.CrossDomainTest.Common.Helpers.Interfaces;
 
 namespace Star.CrossDomainTest.TestDataBuilder.PersonaProviderLogic;
 
@@ -120,7 +120,7 @@ internal class PersonaProvider : IPersonaProvider
                 Name = parameters[i].Name,
                 Type = parameters[i].ParameterType,
                 Value = GetValue(x),
-                Required = parameters[i].IsNullable()
+                Required = !parameters[i].IsNullable()
             })
             .ToArray()
         };

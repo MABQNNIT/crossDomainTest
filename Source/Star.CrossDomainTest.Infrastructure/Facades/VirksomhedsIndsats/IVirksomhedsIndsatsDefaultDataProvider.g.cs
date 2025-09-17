@@ -32,6 +32,9 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         JobAdProcessingV2Facade.ParkJobAdRequestDtoWrapper GetDefaultDataForParkJobAdInJobAdProcessingV2Facade();
         JobAdProcessingV2Facade.StartProcessingRequestDtoWrapper GetDefaultDataForStartProcessingInJobAdProcessingV2Facade();
         JobAdProcessingV2Facade.UpdateJobAdApprovalStatusRequestDtoWrapper GetDefaultDataForUpdateJobAdApprovalStatusInJobAdProcessingV2Facade();
+        JobAdProcessingV3Facade.ParkJobAdRequestDtoWrapper GetDefaultDataForParkJobAdInJobAdProcessingV3Facade();
+        JobAdProcessingV3Facade.StartProcessingRequestDtoWrapper GetDefaultDataForStartProcessingInJobAdProcessingV3Facade();
+        JobAdProcessingV3Facade.UpdateJobAdApprovalStatusRequestDtoWrapper GetDefaultDataForUpdateJobAdApprovalStatusInJobAdProcessingV3Facade();
         JobOrderV2Facade.CreateJobOrderRequestDtoWrapper GetDefaultDataForCreateJobOrderInJobOrderV2Facade();
         JobOrderV2Facade.CreateJobOrderMediationRequestDtoWrapper GetDefaultDataForCreateJobOrderMediationInJobOrderV2Facade();
         JobOrderV2Facade.UpdateJobOrderRequestDtoWrapper GetDefaultDataForUpdateJobOrderInJobOrderV2Facade();

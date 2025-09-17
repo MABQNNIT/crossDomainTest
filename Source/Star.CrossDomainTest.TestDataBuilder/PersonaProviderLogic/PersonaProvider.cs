@@ -1,7 +1,5 @@
 ﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CrossDomainTest;
-using Star.CrossDomainTest.Infrastructure;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 using Star.CrossDomainTest.TestDataBuilder.BuilderInvocation;
 using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 using Star.EksterneData.CrossDomainTest;
@@ -15,14 +13,16 @@ using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.Ydelsesudstilling.CrossDomainTest;
 using System.ComponentModel;
 using System.Reflection;
+using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
 
 namespace Star.CrossDomainTest.TestDataBuilder.PersonaProviderLogic;
 
 internal class PersonaProvider : IPersonaProvider
 {
-    public Persona GetPersona(Func<DataCatalog, ITestPersonBuilder> func)
+    public Persona GetPersona(Func<DataCatalog, ICrossDomainTestPersonBuilder> func)
     {
-        IMockWithInvocations<ITestPersonBuilder> mock = FakeBuilderGenerator.Generate<ITestPersonBuilder>();
+        IMockWithInvocations<ICrossDomainTestPersonBuilder> mock = FakeBuilderGenerator.Generate<ICrossDomainTestPersonBuilder>();
 
         func.Invoke(new FakeDataCatalog(mock.Instance));
 
@@ -143,14 +143,14 @@ internal class PersonaProvider : IPersonaProvider
 
     private class FakeDataCatalog : DataCatalog
     {
-        private readonly ITestPersonBuilder _testPersonBuilder;
+        private readonly ICrossDomainTestPersonBuilder _testPersonBuilder;
 
-        public FakeDataCatalog(ITestPersonBuilder testPersonBuilder)
+        public FakeDataCatalog(ICrossDomainTestPersonBuilder testPersonBuilder)
         {
             _testPersonBuilder = testPersonBuilder;
         }
 
-        protected override ITestPersonBuilder CreateBuilder()
+        protected override ICrossDomainTestPersonBuilder CreateBuilder()
         {
             return _testPersonBuilder;
         }

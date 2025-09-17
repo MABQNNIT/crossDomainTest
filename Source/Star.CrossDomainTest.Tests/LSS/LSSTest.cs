@@ -1,11 +1,11 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
-using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.AdvanvedSearchBuilder;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
-using Star.CrossDomainTest.Infrastructure.Helpers;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
-using Star.JobSearch.ClientApi.Shared;
+using Star.JobSearch.CodeLists;
 
 namespace Star.CrossDomainTest.Tests.LSS;
 
@@ -24,19 +24,16 @@ public class LssTest : TestBase
     [Category("Miljoesikring")]
     public async Task CompleteEnrollmentAndCvFlow()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
-        ITestPersonBuilder builder = TestPersonBuilder.CreateFromCpr(cprs.First());
-
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.Create();
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             LssTestContext context = await executor.CreateLssContext();
 
             // Step 1: Navigate to LSS front page (handles certificate login)
             FrontPage frontPage = await context.GotoFrontPage();
 
-            // Step 2: Search for person using CPR (uses the configured test CPR)
-            StatusPage statusPage = await frontPage.LookupPerson("1311961884");
+            // Step 2: Search for the test person
+            StatusPage statusPage = await frontPage.LookupPerson();
 
             // Step 3: CLEANUP - Ensure clean slate by canceling any existing enrollments
             await statusPage.CleanupExistingEnrollments();
@@ -82,11 +79,9 @@ public class LssTest : TestBase
     [Category("Miljoesikring")]
     public async Task LoginToLssWithCertificateAndSearchPersons()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
-        ITestPersonBuilder builder = TestPersonBuilder.CreateFromCpr(cprs.First());
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetIntegrationsKontrakt(); //vilkårlig persona
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             // Use the existing LSS context creation which handles certificate authentication
             LssTestContext context = await executor.CreateLssContext();
@@ -105,16 +100,16 @@ public class LssTest : TestBase
             Assert.That(cprCount, Is.GreaterThan(0), "Should find CPR numbers in search results");
         }
     }
-    
+
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     public async Task EventTest()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithBorgerkommunikation()
             .WithJobSearch();
 
-        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog
             .GetDagpengeModtager()
             .WithDefaultCv();
 
@@ -131,8 +126,6 @@ public class LssTest : TestBase
         }
     }
 
-
-
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     [Ignore("Kan ikke køre i pipeline endnu")]
@@ -140,7 +133,7 @@ public class LssTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog
             .GetDagpengeModtager()
             .WithDefaultCv();
 
@@ -174,7 +167,7 @@ public class LssTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog
             .GetDagpengeModtager()
             .WithDefaultCv();
 
@@ -200,7 +193,7 @@ public class LssTest : TestBase
 
     private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
-        return ContainerEnvironmentBuilderFactory.Create()
+        return ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithMockServerDfdg(scriptSubFolder: "Simple1")
             .WithMockServerJobnet(scriptSubFolder: "Simple1")
             .WithMockServerLegacy(scriptSubFolder: "Simple1")

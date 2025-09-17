@@ -1,5 +1,6 @@
-﻿using Star.Ydelsesudstilling.ClientApi.Shared;
+﻿using Star.Borgerkommunikation.CodeLists;
 using Star.Ydelsesudstilling.ClientApi.V1.Dagpenge;
+using Star.Ydelsesudstilling.CodeLists;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext
 {
@@ -25,7 +26,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext
             wrapper.Karantaenetimer = 11;
             wrapper.TimerFrivilligtUloennetArbejde = 5;
             wrapper.FradragForUdbetaltElevloen = 3000;
-            TimebelaegningDto timebelaegningDto = new TimebelaegningDto(Star.Ydelsesudstilling.ClientApi.Shared.DagpengebelaegningTypeCodeList.BelaegningIndtaegter, 10);
+            TimebelaegningDto timebelaegningDto = new TimebelaegningDto(DagpengebelaegningTypeCodeList.BelaegningIndtaegter, 10);
             IList<TimebelaegningDto> timebelaegningssamling = new List<TimebelaegningDto>() { timebelaegningDto };
             wrapper.DageMedBelaegning = new List<DagMedBelaegningDto>() { new DagMedBelaegningDto(new DateTime(2024, 2, 12), timebelaegningssamling) };
             wrapper.PrimoMaanedssats = 4000;

@@ -1,5 +1,7 @@
+using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.JobSearch;
@@ -10,10 +12,10 @@ public class JobSearchSmokeTest : TestBase
     [JiraIssue("TODO")]
     public async Task JobSearchSimpleTest()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithJobSearch();
 
-        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -27,11 +29,11 @@ public class JobSearchSmokeTest : TestBase
     [Ignore("TODO: Fix senere")]
     public async Task JobSearch_ExecuteBatchJob_AssertBatchLogServiceIsCalledTwice()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithMockServerDfdg(scriptSubFolder: "Simple1")
             .WithJobSearch();
 
-        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager()
             .WithDefaultCv();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
@@ -46,13 +48,13 @@ public class JobSearchSmokeTest : TestBase
     [JiraIssue("TODO")]
     public async Task CallFritekstsoegningInJobSearch_TriggersCallsToAnkiroAndDawa()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithMockServerDawa(scriptSubFolder: "Simple1")
             .WithMockServerAnkiroManagement(scriptSubFolder: "Simple1")
             .WithMockServerAnkiroSearch(scriptSubFolder: "Simple1")
             .WithJobSearch();
 
-        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager()
             .WithDefaultCv();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))

@@ -78,6 +78,17 @@
             throw new NotImplementedException();
         }
 
+        public ExternalCommunicationStatusV1Facade.NotificationStatusEmailRequestDtoWrapper
+            GetDefaultDataForNotificationStatusEmailInExternalCommunicationStatusV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public ExternalCommunicationStatusV1Facade.NotificationStatusSmsRequestDtoWrapper GetDefaultDataForNotificationStatusSmsInExternalCommunicationStatusV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
         public AbonnementV3Facade.CreateSubscriberSystemRequestDtoWrapper GetDefaultDataForCreateSubscriberSystemInAbonnementV3Facade()
         {
             throw new NotImplementedException();

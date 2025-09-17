@@ -1,6 +1,8 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+using Star.CrossDomainTest.Common.Helpers;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
+using Star.CrossDomainTest.Common.Helpers.TestUtils;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtil;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb_ext;
 
@@ -20,6 +22,6 @@ public class KontaktforloebTestContext : TestContextBase<KontaktforloebImpersona
 
     protected override string GetConnectionString()
     {
-        return Environment.Kontaktforloeb!.Database!.GetConnectionString();
+        return Environment.Kontaktforloeb.Database.GetConnectionString();
     }
 }

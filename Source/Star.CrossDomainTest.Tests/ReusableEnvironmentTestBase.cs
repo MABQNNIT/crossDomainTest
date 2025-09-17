@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Tests;
+﻿using Star.CrossDomainTest.Common.Helpers.Container;
+
+namespace Star.CrossDomainTest.Tests;
 
 public abstract class ReusableEnvironmentTestBase : TestBase
 {

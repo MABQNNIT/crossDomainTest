@@ -1,4 +1,6 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext.PageObjects;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
@@ -18,8 +20,8 @@ public class VitasTest : TestBase
     [JiraIssue("TODO")]
     public async Task TestVitasLoginAndCheckCounters()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        ITestPersonBuilder builder = TestPersonBuilder.NoTestPerson();
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             VitasTestContext context = await executor.CreateVitasContext();

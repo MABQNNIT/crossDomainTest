@@ -1,4 +1,7 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Helpers;
@@ -16,11 +19,9 @@ public class TaxonomyAdminTest : TestBase
     [Category("Miljoesikring")]
     public async Task LoginToTaxonomyAdminWithCertificateAndSearchPositions()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create();
-        var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
-        ITestPersonBuilder builder = TestPersonBuilder.CreateFromCpr(cprs.First());
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             TaxonomyAdminTestContext context = await executor.CreateTaxonomyAdminContext();
 

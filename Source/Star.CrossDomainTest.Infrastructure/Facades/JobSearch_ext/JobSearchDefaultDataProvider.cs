@@ -1,4 +1,4 @@
-﻿using Star.JobSearch.ClientApi.Shared;
+﻿using Star.JobSearch.CodeLists;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobSearch_ext;
 public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider

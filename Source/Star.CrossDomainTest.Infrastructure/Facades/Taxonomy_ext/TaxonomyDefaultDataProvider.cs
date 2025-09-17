@@ -1,6 +1,6 @@
 ﻿#nullable disable
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
-using Star.Taxonomy.Esco.Services.ClientApi.Shared;
+using Star.Taxonomy.CodeLists;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Taxonomy_ext;
 

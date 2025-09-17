@@ -1,7 +1,10 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
+using Star.CrossDomainTest.Common.Helpers.Container.LogValidation.Ecs;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
-using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 
 namespace Star.CrossDomainTest.Tests.Access;
 
@@ -11,7 +14,7 @@ public class ScopesAndAccessTest : ReusableEnvironmentTestBase
     [TestCaseSource(typeof(TaxonomyAccessTestSource), nameof(TaxonomyAccessTestSource.TaxonomyTestCases)), Owner(Team.Jobsoegning)]
     public async Task TestAccessAndScopes(ScopesAndAccessTestData data)
     {
-        var builder = TestPersonBuilder.NoTestPerson();
+        var builder = CrossDomainTestPersonBuilder.NoTestPerson();
         await using TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment);
         
         // Execute test action
@@ -50,7 +53,7 @@ public class ScopesAndAccessTest : ReusableEnvironmentTestBase
 
     protected override IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
-        return ContainerEnvironmentBuilderFactory.Create()
+        return ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithMockServerDfdg("Simple1")
             .WithKomposit()
             .WithJobSearch()

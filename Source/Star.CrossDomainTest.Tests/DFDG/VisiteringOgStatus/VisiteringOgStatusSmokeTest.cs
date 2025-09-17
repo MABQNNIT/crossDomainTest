@@ -1,5 +1,7 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.VisiteringOgStatus.ClientApi.V1.Absence;
 using Star.VisiteringOgStatus.ClientApi.V1.IllnessRegistration;
@@ -14,7 +16,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+            ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
@@ -29,7 +31,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager()
+            ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager()
                 .WithContactGroup(ContactGroupTypeCodeList.Dagpengemodtager, DateTime.Now.AddDays(-10), DateTime.Now.AddDays(30));
 
             await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
@@ -37,9 +39,9 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
             var createAbsenceRequest = new CreateAbsenceRequestDto(
                 notificationDate: DateTime.Now,
                 absenceIdentifier: Guid.NewGuid(),
-                (Star.VisiteringOgStatus.ClientApi.Shared.AbsenceCauseTypeCodeList?)AbsenceCauseTypeCodeList.Ikke_relevant,
+                AbsenceCauseTypeCodeList.Ikke_relevant,
                 "Kommentar på mindst 20 tegn",
-                (Star.VisiteringOgStatus.ClientApi.Shared.AbsenceTypeCodeList)AbsenceTypeCodeList.Sorgorlov,
+                AbsenceTypeCodeList.Sorgorlov,
                 DateTime.Now.AddDays(14),
                 DateTime.Now);
 
@@ -48,7 +50,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
 
             UpdateEnrollmentTypeDto updateEnrollment = new UpdateEnrollmentTypeDto(
                 removalDate: DateTime.Now.AddDays(-10),
-                removalCauseTypeIdentifier: Star.VisiteringOgStatus.ClientApi.Shared.CauseTypeCodeList.Sygdom
+                removalCauseTypeIdentifier: CauseTypeCodeList.Sygdom
                 );
 
             CreateIllnessRegistrationRequestDto illnessRequest =
@@ -57,10 +59,10 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
                     notificationDate: DateTime.Now.AddDays(-10),
                     employer: new Star.VisiteringOgStatus.ClientApi.V1.IllnessRegistration.EmployerDto("12345678", "1234567890"),
                     absenceIdentifier: Guid.NewGuid(),
-                    absenceCauseType: Star.VisiteringOgStatus.ClientApi.Shared.AbsenceCauseTypeCodeList.AfslutningEfter60Dage,
+                    absenceCauseType: AbsenceCauseTypeCodeList.AfslutningEfter60Dage,
                     absenceComment: "En rask sygemelding",
-                    absenceType: Star.VisiteringOgStatus.ClientApi.Shared.AbsenceTypeCodeList.SygdomSygemelding,
-                    currentUnemploymentStatusType: Star.VisiteringOgStatus.ClientApi.Shared.CurrentUnemploymentStatusTypeCodeList.FuldLedig,
+                    absenceType: AbsenceTypeCodeList.SygdomSygemelding,
+                    currentUnemploymentStatusType: CurrentUnemploymentStatusTypeCodeList.FuldLedig,
                     endDate: DateTime.Now.AddDays(10),
                     startDate: DateTime.Now.AddDays(-10)
                     );
@@ -72,7 +74,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus
 
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
-            return ContainerEnvironmentBuilderFactory.Create()
+            return ContainerEnvironmentBuilderFactory.CreateEmpty()
                 .WithVisiteringOgStatus();
         }
     }

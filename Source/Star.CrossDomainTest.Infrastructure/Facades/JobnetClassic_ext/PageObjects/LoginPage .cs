@@ -1,7 +1,4 @@
-﻿using Microsoft.Extensions.Configuration;
-using Microsoft.Playwright;
-using Star.Foundation.Framework.Configuration;
-using Star.Foundation.Framework.Extensions;
+﻿using Microsoft.Playwright;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobnetClassic_ext.PageObjects;
 

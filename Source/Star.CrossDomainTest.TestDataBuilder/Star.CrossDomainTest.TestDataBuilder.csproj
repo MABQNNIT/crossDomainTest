@@ -25,7 +25,6 @@
 		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.20" />
     <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.10" />
     <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.14" />
-    <PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2025.4.12" />
 	</ItemGroup>
 
 	<ItemGroup>

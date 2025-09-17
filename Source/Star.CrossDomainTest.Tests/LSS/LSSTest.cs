@@ -79,7 +79,7 @@ public class LssTest : TestBase
     [Category("Miljoesikring")]
     public async Task LoginToLssWithCertificateAndSearchPersons()
     {
-        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetIntegrationsKontrakt(); //vilkårlig persona
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager(); //vilkårlig persona
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {

@@ -1,5 +1,5 @@
 # FROM starplatform.azurecr.io/star-dotnet-sdk:1.0.1 AS build
-FROM mcr.microsoft.com/playwright/dotnet:v1.52.0-jammy AS build
+FROM mcr.microsoft.com/playwright/dotnet:v1.55.0-jammy AS build
 
 # Install .NET 9 SDK
 RUN wget https://packages.microsoft.com/config/ubuntu/22.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb \

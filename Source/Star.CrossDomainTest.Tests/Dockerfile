@@ -8,6 +8,13 @@ RUN wget https://packages.microsoft.com/config/ubuntu/22.04/packages-microsoft-p
     && apt-get update \
     && apt-get install -y dotnet-sdk-9.0 curl
 
+# Ensure .NET 9 is used by default
+ENV DOTNET_ROOT=/usr/share/dotnet
+ENV PATH="/usr/share/dotnet:${PATH}"
+
+# Verify .NET version (optional - can be removed in production)
+RUN dotnet --version
+
 ARG Starplatform_Nuget_Apikey
 ARG BUILD_CONFIG=Release
 
@@ -17,15 +24,16 @@ COPY ["Star.CrossDomainTest.Analysis/Star.CrossDomainTest.Analysis.csproj", "Sta
 COPY ["Star.CrossDomainTest.CodeGenerator/Star.CrossDomainTest.CodeGenerator.csproj", "Star.CrossDomainTest.CodeGenerator/"]
 COPY ["Star.CrossDomainTest.Infrastructure/Star.CrossDomainTest.Infrastructure.csproj", "Star.CrossDomainTest.Infrastructure/"]
 
-# Restore the NuGet packages
-RUN dotnet restore "Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj"
+# Restore the NuGet packages using .NET 9 explicitly
+RUN /usr/share/dotnet/dotnet restore "Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj"
 
 # Copy the rest of the source code
 COPY . .
 
 ENV SkipStarFoundationClientApiGeneration="true"
 
-RUN dotnet publish "Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj" -c ${BUILD_CONFIG} -o /app /p:UseAppHost=false
+# Use .NET 9 explicitly for publish
+RUN /usr/share/dotnet/dotnet publish "Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj" -c ${BUILD_CONFIG} -o /app /p:UseAppHost=false
 
 WORKDIR /app
 

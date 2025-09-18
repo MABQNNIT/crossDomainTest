@@ -1,7 +1,9 @@
 ﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CrossDomainTest;
 using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Audit;
 using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.TestDataBuilder.Audit;
 using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
@@ -19,16 +21,25 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
 {
     internal class BuilderInvoker : IBuilderInvoker
     {
+        private readonly IAuditLogger _auditLogger;
         public event EventHandler<TestPersonCreatorStartedEventArgs>? TestPersonCreatorStarted;
         public event EventHandler<TestPersonCreatorCompletedEventArgs>? TestPersonCreatorCompleted;
+
+        public BuilderInvoker(IAuditLogger auditLogger)
+        {
+            _auditLogger = auditLogger;
+        }
 
         protected virtual void OnTestPersonCreatorStarted(TestPersonCreatorStartedEventArgs args) => TestPersonCreatorStarted?.Invoke(this, args);
         protected virtual void OnTestPersonCreatorCompleted(TestPersonCreatorCompletedEventArgs args) => TestPersonCreatorCompleted?.Invoke(this, args);
 
 
-        public Task<TestPerson> Invoke(IEnumerable<BuilderMethodInvocation> methodsCalls, IContainerEnvironment environment, CancellationToken cancellationToken)
+        public async Task<TestPerson> Invoke(IEnumerable<BuilderMethodInvocation> methodsCalls, IContainerEnvironment environment, CancellationToken cancellationToken)
         {
-            return InvokeBuilder(methodsCalls.ToArray(), environment, cancellationToken);
+            _auditLogger.Audit(TestdatabuilderStarted.Instance, new AuditMessage<string>(null, "No context"));
+            var testPerson = await InvokeBuilder(methodsCalls.ToArray(), environment, cancellationToken);
+            _auditLogger.Audit(TestdatabuilderComplete.Instance, new AuditMessage<string>(testPerson.CivilRegistrationIdentifier, "Success"));
+            return testPerson;
         }
 
         private Task<TestPerson> InvokeBuilder(ICollection<BuilderMethodInvocation> builderMethodInputs, IContainerEnvironment environment, CancellationToken cancellationToken)

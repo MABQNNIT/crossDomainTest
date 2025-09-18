@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Star.CrossDomainTest.Common.Audit;
 
 namespace Star.CrossDomainTest.Teleporter.Import
 {
@@ -8,7 +9,8 @@ namespace Star.CrossDomainTest.Teleporter.Import
         {
             return services
                 .AddTransient<ITeleporterEngine, TeleporterEngine>()
-                .AddTransient<IScriptExecutor, ScriptExecutor>();
+                .AddTransient<IScriptExecutor, ScriptExecutor>()
+                .AddAudit(); ;
         }
     }
 }

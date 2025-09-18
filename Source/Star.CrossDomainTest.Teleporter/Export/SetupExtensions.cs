@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Star.CrossDomainTest.Common.Audit;
 
 namespace Star.CrossDomainTest.Teleporter.Export
 {
@@ -16,7 +17,8 @@ namespace Star.CrossDomainTest.Teleporter.Export
                 .AddTransient<ScriptExecutor>()
                 .AddTransient<TemporalTableFetcher>()
                 .AddTransient<IExporter, Exporter>()
-                .AddTransient<IDeleter, Deleter>();
+                .AddTransient<IDeleter, Deleter>()
+                .AddAudit();
         }
     }
 }

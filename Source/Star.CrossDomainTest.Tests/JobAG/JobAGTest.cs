@@ -14,12 +14,12 @@ public static class JobAGTestConfig
 {
     public static string GetJobAGUsername()
     {
-        return "Thordis732" ?? throw new ApplicationException("JobAG:Username not found in configuration");
+        return "Marley16779" ?? throw new ApplicationException("JobAG:Username not found in configuration");
     }
 
     public static string GetJobAGPassword()
     {
-        return "Test1234" ?? throw new ApplicationException("JobAG:Username not found in configuration"); ;
+        return "StarTester1234!" ?? throw new ApplicationException("JobAG:Username not found in configuration"); ;
     }
 }
 
@@ -136,12 +136,21 @@ public class JobAGTest : TestBase
         bool isLoggedIn = await frontPage.IsLoggedIn();
         Assert.That(isLoggedIn, Is.True, "Should be logged in as 'Log ud' button is not present");
 
+        await Task.Delay(2000); // Small delay to load DOM
+
+        // Step 8: Handle contact person creation, if MitId user is not assigned.
+        if (frontPage.shouldCreateContactPerson())
+        {
+            var createContactPersonPage = await frontPage.CreateContactPerson();
+            await createContactPersonPage.Goto();
+            bool canCreateContactPerson = await createContactPersonPage.CreateContactPerson();
+            
+            Assert.That(canCreateContactPerson, Is.True, "Creating MitId user as a contact person was not possible");
+
+            await frontPage.Goto();
+        }
+
+        // Step 9: We have now properly landed on the front page and are ready to run tests.
         return frontPage;
-    }
-
-    private static async Task CreateContactPersonIfNewUser()
-    {
-
-         await Task.CompletedTask;
     }
 }

@@ -21,7 +21,7 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
     {
         return await Execute(async args =>
         {
-            var logIndLink = args.Page.GetByRole(AriaRole.Link, new() { Name = "Log ind", Exact = true }); // Add better exact
+            var logIndLink = args.Page.Locator("a[href='/auth/duendebff/login?returnUrl=']");
             await logIndLink.ClickAsync();
             await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
             var nemLogIndPage = new NemLogIndPage(args);
@@ -47,11 +47,12 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
         await Execute(async args =>
         {
             await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-            await args.Page.WaitForSelectorAsync("h1.h1:has-text('Vælg organisation')");
             await Task.Delay(1000); // Small delay
-
+            
             if (args.Page.Url.Contains("choose-organisation"))
             {
+                await args.Page.WaitForSelectorAsync("h1.h1:has-text('Vælg organisation')");
+
                 var orgSubmitButton = args.Page.Locator("button:has-text('Login med valgte organisation')");
 
                 await orgSubmitButton.WaitForAsync(new() { Timeout = 15000 });
@@ -108,6 +109,18 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
     public async Task<bool> IsLoggedIn()
     {
         return await _logOutButton.IsVisibleAsync();
+    }
+
+    public bool shouldCreateContactPerson()
+    {
+        return Arguments.Page.Url.ToString().Contains("tilknyt-kontaktperson");
+    }
+
+    public async Task<CreateContactPersonPage> CreateContactPerson()
+    {
+        var contactPersonPage = new CreateContactPersonPage(Arguments);
+        await contactPersonPage.Goto();
+        return contactPersonPage;
     }
 
     public async Task<SearchCvsPage> NavigateToCvSearch()

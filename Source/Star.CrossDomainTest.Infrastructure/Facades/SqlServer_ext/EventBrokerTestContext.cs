@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Infrastructure.Facades.SqlServer_ext;
+﻿using Star.CrossDomainTest.Common.Helpers.Container.SqlServer;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.SqlServer_ext;
 
 public class SqlServerTestContext
 {

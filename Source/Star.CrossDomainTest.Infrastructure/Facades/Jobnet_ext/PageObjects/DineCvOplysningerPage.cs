@@ -1,5 +1,5 @@
 ﻿using Microsoft.Playwright;
-using Star.JobSearch.ClientApi.Shared;
+using Star.JobSearch.CodeLists;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
@@ -193,15 +193,15 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
         });
     }
 
-   /* public async Task TjekCvStatus()
-    {
-        var attribute = await _cvStatus.GetAttributeAsync("data-approval-status");
+    /* public async Task TjekCvStatus()
+     {
+         var attribute = await _cvStatus.GetAttributeAsync("data-approval-status");
 
-        if (attribute != "godkendt" && attribute != "klar-til-godkendelse")
-        {
-            throw new Exception("Elementet har hverken attributten 'godkendt' eller 'klar-til-godkendelse'.");
-        }
-    }*/
+         if (attribute != "godkendt" && attribute != "klar-til-godkendelse")
+         {
+             throw new Exception("Elementet har hverken attributten 'godkendt' eller 'klar-til-godkendelse'.");
+         }
+     }*/
 
     public Task TjekArbejdserfaringStatus()
     {

@@ -1,0 +1,49 @@
+﻿using System.Reflection;
+
+namespace Star.CrossDomainTest.Common.Helpers;
+
+internal static class Extensions
+{
+
+    private const string BaseResourcePath = "Star.CrossDomainTest.Infrastructure.Resources.";
+
+    //internal static byte[] GetJobnetUiSecrets() => GetResource("jobnet-ui-secrets.json");
+    internal static byte[] GetLocalCertificate() => GetResource("wildcard.star.localhost_20260916.pfx");
+    internal static byte[] GetAKasseCertificate() => GetResource("MOD-TvaergaaendeTest-AKasse.pfx");
+    internal static byte[] GetJobCenterCertificate() => GetResource("MOD-TvaergaaendeTest-Jobcenter.pfx");
+    //internal static byte[] GetStarCertificate() => GetResource("MOD-TvaergaaendeTest-STAR.pfx");
+    //internal static byte[] GetLssClientCertificate() => GetResource("Landsupport - Tx og PP.pfx");
+    //internal static byte[] GetRedisConfiguration() => GetResource("redis.conf");
+    //internal static byte[] GetRedisStartupbash() => GetResource("start_redis.sh");
+
+    private static byte[] GetResource(string name)
+    {
+        var fullPath = $"{BaseResourcePath}{name}";
+        using var stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(fullPath) ??
+                           throw new ApplicationException($"Unable to find resource: {fullPath}");
+        using var memoryStream = new MemoryStream();
+        stream.CopyTo(memoryStream);
+        return memoryStream.ToArray();
+    }
+
+  
+    //public static ITestIdentityCreator WithAccessRoleStar(this ITestIdentityCreator creator)
+    //{
+    //    foreach (StarApplication starApplication in Enum.GetValues<StarApplication>())
+    //    {
+    //        creator = creator.WithAccessRole(AccessRoleCodeList.STAR, OrganisationTypeCodeList.STAR, ((int)starApplication).ToString());
+    //    }
+
+    //    return creator;
+    //}
+
+    //public static ITestIdentityCreator WithAccessRole(this ITestIdentityCreator creator, AccessRoleCodeList accessRole, OrganisationTypeCodeList organisationType, IEnumerable<string> organisationCodes)
+    //{
+    //    foreach (string organisationCode in organisationCodes)
+    //    {
+    //        creator = creator.WithAccessRole(accessRole, organisationType, organisationCode);
+    //    }
+
+    //    return creator;
+    //}
+}

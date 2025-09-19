@@ -22,5 +22,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match_ext
         {
             throw new NotImplementedException();
         }
+
+        public Match.DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public Match.DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

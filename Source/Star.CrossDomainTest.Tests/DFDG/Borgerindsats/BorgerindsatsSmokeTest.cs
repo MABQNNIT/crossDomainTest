@@ -1,5 +1,7 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
@@ -10,7 +12,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
         [JiraIssue("TODO")]
         public async Task BorgerindsatsSimpleTest()
         {
-            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+            ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
             await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment))
             {
@@ -20,7 +22,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 
         protected override IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
-            return ContainerEnvironmentBuilderFactory.Create()
+            return ContainerEnvironmentBuilderFactory.CreateEmpty()
                 .WithBorgerindsats();
         }
     }

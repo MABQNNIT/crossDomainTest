@@ -1,7 +1,9 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Star.CrossDomainTest.Common.Helpers;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
+using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.CrossDomainTest.Infrastructure.Facades.Komposit;
-using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+using Star.CrossDomainTest.Infrastructure.Helpers.TestUtil;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Komposit_ext;
 
@@ -21,6 +23,6 @@ public class KompositTestContext : TestContextBase<KompositImpersonatedTestConte
 
     protected override string GetConnectionString()
     {
-        return Environment.Match!.Database!.GetConnectionString();
+        return Environment.Match.Database.GetConnectionString();
     }
 }

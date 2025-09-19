@@ -1,9 +1,10 @@
-﻿using Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
-using Star.CrossDomainTest.Infrastructure.Helpers.Exceptions;
+﻿using Star.CrossDomainTest.Common.Helpers.EventMonitor;
+using Star.CrossDomainTest.Common.Helpers.Exceptions;
+using Star.CrossDomainTest.Infrastructure;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Event;
+namespace Star.CrossDomainTest.Common.Helpers.Event;
 
-internal class EventWaiter
+public class EventWaiter
 {
     public EventWaiter(ILogger<EventWaiter> logger)
     {

@@ -1,5 +1,7 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.Foundation.Framework.ErrorHandling;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
@@ -13,7 +15,7 @@ public class SecurityTests : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        ITestPersonBuilder builder = TestPersonBuilder.Create()
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.Create()
             .WithJobCenter()
             .WithUnemploymentFund()
             .WithExternalOperatorRun();
@@ -33,7 +35,7 @@ public class SecurityTests : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        ITestPersonBuilder builder = TestPersonBuilder.Create()
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.Create()
             .WithJobCenter()
             .WithUnemploymentFund()
             .WithExternalOperatorRun();
@@ -52,7 +54,7 @@ public class SecurityTests : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder();
 
-        ITestPersonBuilder builder = TestPersonBuilder.Create()
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.Create()
             .WithJobCenter()
             .WithUnemploymentFund()
             .WithExternalOperatorRun();
@@ -68,7 +70,7 @@ public class SecurityTests : TestBase
 
     private IContainerEnvironmentBuilder GetEnvironmentBuilder()
     {
-        return ContainerEnvironmentBuilderFactory.Create()
+        return ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithJobSearch();
     }
 }

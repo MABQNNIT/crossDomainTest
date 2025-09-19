@@ -1,8 +1,9 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
+﻿using Star.Borgerindsats.CodeLists;
+using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
-using ContactGroupTypeCodeList = Star.VisiteringOgStatus.ClientApi.Shared.ContactGroupTypeCodeList;
-using PlanVersionHaendelsesTypeCodeList = Star.Borgerindsats.ClientApi.Shared.PlanVersionHaendelsesTypeCodeList;
 
 namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 {
@@ -14,7 +15,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
         public async Task Citizen_WithPlanAndResettingInterview_ExpectNewMinPlan()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithKontaktforloeb();
-            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+            ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
             await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
             await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
@@ -35,7 +36,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
         public async Task Citizen_WithPlanAndCloseContactGroup_ExpectErValidFlagSetToFalse()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithVisiteringOgStatus();
-            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+            ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
             await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
             await executor.InBorgerindsats().AsStar().Call(x => x.Plan.V2.CreatePlan());
@@ -70,7 +71,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
         public async Task GetPdfWithGetMinPlan()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithKomposit().WithBorgerkommunikation().WithKontaktforloeb().WithTaxonomy();
-            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager();
+            ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
@@ -92,7 +93,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
         public async Task Citizen_WithKG7AndFlexjob_ExpectChangeToKG10()
         {
             IContainerEnvironmentBuilder environmentBuilder = GetEnvironmentBuilder().WithVisiteringOgStatus();
-            ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetFleksJobVisiteret();
+            ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetFleksJobVisiteret();
 
             await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
             {
@@ -111,7 +112,7 @@ namespace Star.CrossDomainTest.Tests.DFDG.Borgerindsats
 
         private static IContainerEnvironmentBuilder GetEnvironmentBuilder()
         {
-            return ContainerEnvironmentBuilderFactory.Create()
+            return ContainerEnvironmentBuilderFactory.CreateEmpty()
                 //.WithMockServerDfdg("Simple1")
                 .WithBorgerindsats();
         }

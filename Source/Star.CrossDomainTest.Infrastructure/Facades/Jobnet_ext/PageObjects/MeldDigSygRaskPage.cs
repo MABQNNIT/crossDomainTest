@@ -1,7 +1,4 @@
 ﻿using Microsoft.Playwright;
-using FluentAssertions;
-using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.AdvanvedSearchBuilder;
-using static Microsoft.Playwright.Assertions;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 

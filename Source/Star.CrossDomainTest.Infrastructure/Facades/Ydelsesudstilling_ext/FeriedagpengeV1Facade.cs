@@ -1,6 +1,7 @@
 ﻿#nullable enable
 #pragma warning disable CS8618 //Non-nullable property
-using Star.Ydelsesudstilling.ClientApi.Shared;
+using Star.CrossDomainTest.Common.Helpers;
+using Star.Foundation.ClientApi;
 using Star.Ydelsesudstilling.ClientApi.V1.Feriedagpenge;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling

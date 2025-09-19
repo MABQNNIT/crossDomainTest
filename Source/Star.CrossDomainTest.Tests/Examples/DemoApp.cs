@@ -1,10 +1,12 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 using Star.Borgerkommunikation.CodeLists;
+using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
+using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
-using Star.CrossDomainTest.Infrastructure.Helpers.Container.BuilderExtensions;
-using Star.CrossDomainTest.Infrastructure.Helpers.Interfaces;
 using Star.EksternKommunikation.Events.Security.V1;
 using Star.Foundation.EventCore;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
@@ -35,7 +37,7 @@ public class DemoApp : TestBase
         // Second: define the test person you need.
         // The framework natively supports use of one person as 95% of all business is centric around single persons.
         // Other use cases might require adds of features
-        ITestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true);
+        ICrossDomainTestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true);
 
         // Create environment with above data and wait for it to be ready. The TestExecutor will manage the execution.
         await using TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder);
@@ -53,7 +55,7 @@ public class DemoApp : TestBase
     public async Task Example2_GuiVerifyCprShownInLss()
     {
         IContainerEnvironmentBuilder environmentBuilder = MyEnvironmentBuilder();
-        ITestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true);
+        ICrossDomainTestPersonBuilder builder = MyTestPersonBuilder(doReturnPerson: true);
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -69,12 +71,12 @@ public class DemoApp : TestBase
     public async Task Example3_StopAndRestartContainers()
     {
         throw new NotSupportedException("No support for stopping services anymore");
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.Create()
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty()
             .WithJobSearch()
             .WithEksterneData()
             .WithBorgerkommunikation();
 
-        ITestPersonBuilder builder = TestPersonBuilder.DataCatalog.GetDagpengeModtager().WithDefaultCv();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager().WithDefaultCv();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -147,7 +149,9 @@ public class DemoApp : TestBase
             ClientSystemTypeId = 2,
             Displayname = "whatever",
             Key = "anything",
-            Organisations = new List<Organisation>(0)
+            Organisations = new List<Organisation>(0),
+            Active = true,
+            IsOrganisationCertificate = false,
         };
 
         //Publish the event in the event broker.
@@ -157,7 +161,7 @@ public class DemoApp : TestBase
     }
 
     /// <param name="doReturnPerson">This argument is only to demonstrate that the TestPersonBuilder can also execute test cases with no persons involved</param>
-    private ITestPersonBuilder MyTestPersonBuilder(bool doReturnPerson)
+    private ICrossDomainTestPersonBuilder MyTestPersonBuilder(bool doReturnPerson)
     {
         if (doReturnPerson)
         {
@@ -165,7 +169,7 @@ public class DemoApp : TestBase
                 //Here we take a starting point in one of the predefined persona. The framework will populate
                 //the person to all components in the environment and assign him a fictive cpr number. 
                 //That is typically sufficient for a test case...
-                TestPersonBuilder.DataCatalog.GetDagpengeModtager()
+                CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager()
                     .InBorgerkommunikation(x => x.WithMasterData(PersonCivilRegistrationStatusTypeCodeList.AendretPersonnummer))
                 //...but in case you need more specific setup you can optionally specify
                 //test person further. Let's give him a default CV
@@ -174,7 +178,7 @@ public class DemoApp : TestBase
         else
         {
             //No test person is defined in this example. 
-            return TestPersonBuilder.NoTestPerson();
+            return CrossDomainTestPersonBuilder.NoTestPerson();
         }
     }
 
@@ -225,7 +229,7 @@ public class DemoApp : TestBase
     private static IContainerEnvironmentBuilder MyEnvironmentBuilder()
     {
         return ContainerEnvironmentBuilderFactory
-            .Create()
+            .CreateEmpty()
             .WithJobSearch()
             //.WithLss()
             .WithMockServerDawa(scriptSubFolder: "Simple1") //.\crossDomainTest\Source\Star.CrossDomainTest.Tests\Mappings\Dawa\Simple1\.

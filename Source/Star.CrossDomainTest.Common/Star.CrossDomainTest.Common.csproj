@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.4.21" />
+    <PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.33" />
+    <PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.4.15" />
+    <PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.4.13" />
+    <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.14" />
+    <PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2025.4.21" />
+    <PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.12" />
+    <PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2025.4.37" />
+    <PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.20" />
+    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.10" />
+    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.29" />
+  </ItemGroup>
+</Project>

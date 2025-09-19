@@ -1,4 +1,5 @@
-﻿using Elasticsearch.Net.Specification.WatcherApi;
+﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.Helpers;
@@ -142,7 +143,7 @@ public class JobAGTest : TestBase
             var createContactPersonPage = await frontPage.CreateContactPerson();
             await createContactPersonPage.Goto();
             bool canCreateContactPerson = await createContactPersonPage.CreateContactPerson();
-            
+
             Assert.That(canCreateContactPerson, Is.True, "Creating MitId user as a contact person was not possible");
 
             await frontPage.Goto();

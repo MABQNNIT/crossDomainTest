@@ -9,6 +9,9 @@
 		<None Remove="Resources\wildcard.star.localhost_20260916.pfx" />
 		<None Remove="start_redis.sh" />
 	</ItemGroup>
+	<PropertyGroup>
+		<NoWarn>$(NoWarn);CS0105</NoWarn>
+	</PropertyGroup>
 	<ItemGroup>
 		<EmbeddedResource Include="Resources\jobnet-ui-secrets.json" />
 		<EmbeddedResource Include="Resources\Landsupport - Tx og PP.pfx" />
@@ -46,8 +49,8 @@
 		<PackageReference Include="Star.Foundation.Security" Version="2025.4.29" />
 		<PackageReference Include="Star.Foundation.DataAccess" Version="2025.4.29" />
 		<PackageReference Include="Star.Foundation.WebApiCore" Version="2025.4.29" />
-		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.14" />
-		<PackageReference Include="Star.JobSearch.ClientApi" Version="2025.4.14" />
+		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.18" />
+		<PackageReference Include="Star.JobSearch.ClientApi" Version="2025.4.18" />
 		<PackageReference Include="Star.Kontaktforloeb.ClientApi" Version="2025.4.21" />
 		<PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2025.4.21" />
 		<PackageReference Include="Star.Match.ClientApi" Version="2025.4.12" />

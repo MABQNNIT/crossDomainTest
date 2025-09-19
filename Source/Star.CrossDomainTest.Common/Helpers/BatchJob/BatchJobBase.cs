@@ -20,7 +20,7 @@ public abstract class BatchJobBase : IBatchJob
 
     public Guid CorrelationId { get; } = Guid.NewGuid();
 
-    public async Task<BatchJobExecutionResult> Execute(IContainerEnvironment environment)
+    public Task<BatchJobExecutionResult> Execute(IContainerEnvironment environment)
     {
         _correlationIdCollector.AddCorrelationId(CorrelationId);
 

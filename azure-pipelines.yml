@@ -1,0 +1,36 @@
+# https://aka.ms/yaml
+
+pool: SIT Pipelines
+
+trigger: none
+  
+variables:
+  - group: SIG
+  - group: lib-service-connections
+  - name: ProjectVersion
+    value: "" 
+
+resources:
+  repositories:
+  - repository: Templates
+    type: git
+    name: pipelineTemplates
+    #ref: adhb-add-solution    
+
+stages:
+- stage: BuildAndTest
+  displayName: Build, Test and Create Artifact
+  jobs:
+  - template: Jobs/Dotnet/BuildAndTest.yml@Templates
+    parameters:
+      Project: crossDomainTest
+      BuildSolutionPath: Source/Star.CrossDomainTest.sln
+      IntTestCSProjPath: Source/Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj
+      IgnoreIntegrationTestFail: false
+      SnykOrganization: starplatform
+      SnykAllowIssues: false
+      ProjectFilePath: Source/Star.CrossDomainTest.sln
+      SonarProjectKey: 'starplatform_crossdomaintest'
+      SonarProjectName: 'crossDomainTest'
+      DotnetSDKContainerVersion: "7.0"
+      ContainerRegistry: 'starplatform ACR'

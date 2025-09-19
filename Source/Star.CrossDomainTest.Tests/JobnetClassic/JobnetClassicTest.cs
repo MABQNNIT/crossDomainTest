@@ -18,7 +18,7 @@ public class JobnetClassicTest : TestBase
     /// <returns></returns>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
+    //[Category("Miljoesikring")]
     public async Task LoginToJobnetClassic_CompleteUnemploymentRegistration()
     {
         // Temporary fix to not run this test in 25-2 where we dynamically detect the environment from the JobnetClassic URL in config.

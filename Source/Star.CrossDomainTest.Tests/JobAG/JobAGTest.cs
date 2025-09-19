@@ -30,7 +30,7 @@ public class JobAGTest : TestBase
 {
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Category("Miljoesikring")]
+    //[Category("Miljoesikring")]
     public async Task SearchCVs()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();

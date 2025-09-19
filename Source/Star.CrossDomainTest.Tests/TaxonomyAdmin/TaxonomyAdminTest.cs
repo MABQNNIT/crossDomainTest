@@ -16,7 +16,7 @@ public class TaxonomyAdminTest : TestBase
 {
     [Test, Owner(Team.Plan)] 
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
+    //[Category("Miljoesikring")]
     public async Task LoginToTaxonomyAdminWithCertificateAndSearchPositions()
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();

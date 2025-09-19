@@ -21,7 +21,7 @@ public class LssTest : TestBase
     /// 
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
+    //[Category("Miljoesikring")]
     public async Task CompleteEnrollmentAndCvFlow()
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.Create();
@@ -76,7 +76,7 @@ public class LssTest : TestBase
     /// <returns></returns>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
+    //[Category("Miljoesikring")]
     public async Task LoginToLssWithCertificateAndSearchPersons()
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager(); //vilkårlig persona

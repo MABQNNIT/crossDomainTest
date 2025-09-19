@@ -12,6 +12,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
         [Test, Owner(Team.Faellesteknisk)]
         [JiraIssue("TODO")]
         [Sequential]
+        [Category("Miljoesikring")]
         public Task PersonaTest_GetDagpengeModtager_ExpectNoError()
         {
             return BuildPerson((x, y) => CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager(null));

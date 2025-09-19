@@ -16,7 +16,7 @@ public class AmpTest : TestBase
     /// </summary>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
+    //[Category("Miljoesikring")]
     public async Task VerifyAmpPortalPageLoads()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();

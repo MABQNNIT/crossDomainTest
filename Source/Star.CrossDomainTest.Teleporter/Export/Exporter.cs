@@ -1,8 +1,8 @@
-﻿using Star.CrossDomainTest.Common.Audit;
-using Star.CrossDomainTest.Teleporter.Audit;
+﻿using Star.CrossDomainTest.Teleporter.Audit;
 using Star.CrossDomainTest.Teleporter.DomainModel;
 using Star.CrossDomainTest.Teleporter.Export.Domain;
 using Star.CrossDomainTest.Teleporter.Export.Events;
+using Star.Foundation.Framework.Logging.Audit;
 
 namespace Star.CrossDomainTest.Teleporter.Export
 {

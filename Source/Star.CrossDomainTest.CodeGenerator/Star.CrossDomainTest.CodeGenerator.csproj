@@ -6,9 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Star.Foundation.ClientApi" Version="2025.4.29" />
-    <PackageReference Include="Star.Foundation.CodeLists" Version="2025.4.29" />
-    <PackageReference Include="Star.Foundation.Communication" Version="2025.4.29" />
+    <PackageReference Include="Star.Foundation.ClientApi" Version="2025.4.35" />
+    <PackageReference Include="Star.Foundation.CodeLists" Version="2025.4.35" />
+    <PackageReference Include="Star.Foundation.Communication" Version="2025.4.35" />
     <PackageReference Include="Star.Borgerindsats.CodeLists" Version="2025.4.21" />
     <PackageReference Include="Star.Borgerkommunikation.CodeLists" Version="2025.4.33" />
     <PackageReference Include="Star.EksterneData.CodeLists" Version="2025.4.15" />

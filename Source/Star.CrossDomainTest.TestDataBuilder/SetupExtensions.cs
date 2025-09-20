@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using Star.CrossDomainTest.Common.Audit;
 using Star.CrossDomainTest.TestDataBuilder.BuilderInvocation;
 using Star.CrossDomainTest.TestDataBuilder.BuilderMethodExtraction;
 using Star.CrossDomainTest.TestDataBuilder.PersonaProviderLogic;
@@ -15,8 +14,7 @@ namespace Star.CrossDomainTest.TestDataBuilder
                 .AddScoped<ICancellationTokenManager, CancellationTokenManager>()
                 .AddTransient<IBuilderMethodExtractor, BuilderMethodExtractor>()
                 .AddTransient<IBuilderInvoker, BuilderInvoker>()
-                .AddTransient<IPersonaProvider, PersonaProvider>()
-                .AddAudit();
+                .AddTransient<IPersonaProvider, PersonaProvider>();
         }
     }
 }

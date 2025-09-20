@@ -1,11 +1,11 @@
-﻿using Star.CrossDomainTest.Common.Audit;
+﻿using Star.Foundation.Framework.Logging.Audit;
 
 namespace Star.CrossDomainTest.Teleporter.Audit
 {
     public sealed class TeleporterExport : IAuditAction
     {
         public static readonly TeleporterExport Instance = new();
-        public string ActionName { get; } = nameof(TeleporterExport);
+        public string ActionName => nameof(TeleporterExport);
         private TeleporterExport() { }
     }
 }

@@ -1,12 +1,11 @@
 ﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CrossDomainTest;
 using Star.CrossDomainTest.Common;
-using Star.CrossDomainTest.Common.Audit;
 using Star.CrossDomainTest.Common.Helpers.Container;
-using Star.CrossDomainTest.TestDataBuilder.Audit;
 using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
+using Star.Foundation.Framework.Logging.Audit;
 using Star.Foundation.Framework.Security;
 using Star.JobSearch.CrossDomainTest;
 using Star.Kontaktforloeb.CrossDomainTest;
@@ -36,10 +35,7 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
 
         public async Task<TestPerson> Invoke(IEnumerable<BuilderMethodInvocation> methodsCalls, IContainerEnvironment environment, CancellationToken cancellationToken)
         {
-            _auditLogger.Audit(TestdatabuilderStarted.Instance, new AuditMessage<string>(null, "No context"));
-            var testPerson = await InvokeBuilder(methodsCalls.ToArray(), environment, cancellationToken);
-            _auditLogger.Audit(TestdatabuilderComplete.Instance, new AuditMessage<string>(testPerson.CivilRegistrationIdentifier, "Success"));
-            return testPerson;
+            return await InvokeBuilder(methodsCalls.ToArray(), environment, cancellationToken);
         }
 
         private Task<TestPerson> InvokeBuilder(ICollection<BuilderMethodInvocation> builderMethodInputs, IContainerEnvironment environment, CancellationToken cancellationToken)
@@ -93,7 +89,7 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
                 }
             }
 
-            return builder.Build(environment, cancellationToken);
+            return builder.Build(environment, _auditLogger, cancellationToken);
         }
     }
 }

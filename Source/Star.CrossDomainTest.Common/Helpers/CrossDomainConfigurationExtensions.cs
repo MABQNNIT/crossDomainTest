@@ -16,7 +16,9 @@ namespace Star.CrossDomainTest.Common.Helpers
         private static string GetConnectionString(string connectionName, bool useDeployConnectionString = false)
         {
             string type = useDeployConnectionString ? "DeployConnectionString" : "UserConnectionString";
-            return Config.GetValue<string>($"ConnectionStrings:{connectionName}:{type}")!;
+            string key = $"ConnectionStrings:{connectionName}:{type}";
+            var connectionString = Config.GetValue<string>(key)!;
+            throw new Exception(key + connectionString);
         }
 
         public static string GetExternalEnvironmentUrl(this string applicationName)

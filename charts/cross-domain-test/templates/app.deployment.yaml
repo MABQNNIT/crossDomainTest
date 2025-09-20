@@ -64,7 +64,7 @@ appsettings: |-
       },
       "Medlemskabstilknytning": {      
         "DeployConnectionString": "Server={{ $MssqlServer }};Database={{ $MedlemskabsTilknytningDatabase.name }};User Id={{ $MedlemskabsTilknytningDatabase.users.deploy.name }};Password={{ `{{ .medlemskabstilknytningDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
-      }            
+      }
     },
     "UseNullEventMonitor": true,
     "Network": {

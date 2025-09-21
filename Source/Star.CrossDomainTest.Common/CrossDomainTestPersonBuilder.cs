@@ -1,8 +1,7 @@
-﻿//using Star.AuthAccessEngine.CrossDomainTest;
-
-using Star.Borgerindsats.CrossDomainTest;
+﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CodeLists;
 using Star.Borgerkommunikation.CrossDomainTest;
+using Star.CrossDomainTest.Common.DataAccess;
 using Star.CrossDomainTest.Common.Helpers;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Cpr;
@@ -10,7 +9,6 @@ using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
-using Star.Foundation.CodeLists;
 using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.Security;
 using Star.JobSearch.CrossDomainTest;
@@ -402,15 +400,7 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     //    return this;
     //}
 
-    // Eksempel på meget enkel eventkontrakt
-    public interface IEventPublisher
-    {
-        Task PublishAsync<T>(T @event, CancellationToken ct);
-    }
-
-
-
-    public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment, CancellationToken cancellationToken)
+    public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment, ISecurityContext securityContext, DateTime expiryDateTime, CancellationToken cancellationToken)
     {
         // --- Forudsætninger og standard-actions (holdes samlet for overblik) ---
         // Tilføj basis-opsætning kun ét sted
@@ -455,9 +445,6 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
                 postnummer: _personAddress.PostCodeIdentifier,
                 postdistrikt: _personAddress.DistrictName));
 
-        // --- Security context ---
-        ISecurityContext securityContext = GetSecurityContext();
-
         // --- Opret creators (kun hvis miljøet er aktivt) ---
         static T? InitializeCreator<T>(bool enabled, Func<T> factory) where T : class => enabled ? factory() : null;
 
@@ -479,6 +466,8 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
         // --- CPR-generation ---
         ICprGenerator cprGenerator = new RandomCprGenerator();
         string cpr = _cpr ?? await cprGenerator.Generate(_minAge ?? 15, _maxAge ?? 70, async x => await DoesPersonAlreadyExist(x, allCreators));
+
+        await SavePersonInStarToolsDb(containerEnvironment, securityContext, expiryDateTime, cpr, cancellationToken);
 
         // --- Start alle creators parallelt (kun de aktive) ---
         var tasks = new List<Task>
@@ -502,6 +491,21 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
         await Task.WhenAll(tasks);
 
         return new TestPerson(cpr, _jobCenterCode, _unemploymentFundCode);
+    }
+
+    private static async Task SavePersonInStarToolsDb(IContainerEnvironment containerEnvironment, ISecurityContext securityContext, DateTime expiryDateTime, string cpr, CancellationToken cancellationToken)
+    {
+        string connectionString = containerEnvironment.StarTools.Database.GetConnectionString(false);
+        ISyntheticPersonStorage syntheticPersonStorage = SyntheticPersonStorageFactory.Create(connectionString);
+
+        await syntheticPersonStorage
+            .CreatePerson(new SyntheticPerson
+            {
+                CivilRegistrationIdentifier = cpr,
+                CreatedBy = securityContext,
+                CreatedDateTime = DateTime.Now,
+                ExpiryDateTime = expiryDateTime
+            }, cancellationToken);
     }
 
     private async Task RunCreatorAsync<T>(T? creator, List<Action<T?>> actions, string creatorName, CancellationToken cancellationToken, ISecurityContext securityContext, string cpr) where T : class, ITestPersonCreator
@@ -533,15 +537,6 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     {
         var results = await Task.WhenAll(creators.Where(c => c != null).Select(c => c!.PersonExists(cpr)));
         return results.Any(x => x); // if any creator finds the person, we consider that the person exists
-    }
-
-    private static ISecurityContext GetSecurityContext()
-    {
-        return new SecurityContextBuilder()
-            .WithCallingAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
-            .WithImpersonatedAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
-            .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
-            .Build();
     }
 
     private record PersonName

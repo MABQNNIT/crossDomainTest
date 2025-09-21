@@ -19,6 +19,12 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Star.CrossDomainTest.Telepo
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Star.CrossDomainTest.Teleporter.Cmd", "Star.CrossDomainTest.Teleporter.Cmd\Star.CrossDomainTest.Teleporter.Cmd.csproj", "{222AC800-D784-4E60-918E-53E68CDBF7BB}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Star.CrossDomainTest.Migrations.Runner", "Star.CrossDomainTest.Migrations.Runner\Star.CrossDomainTest.Migrations.Runner.csproj", "{6BCA26F0-96E1-44A1-8926-D4D79346C066}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Migrations", "Migrations", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Star.CrossDomainTest.Migrations", "Star.CrossDomainTest.Migrations\Star.CrossDomainTest.Migrations.csproj", "{F4534046-E45D-4312-9B41-B221AAD49469}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -57,9 +63,21 @@ Global
 		{222AC800-D784-4E60-918E-53E68CDBF7BB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{222AC800-D784-4E60-918E-53E68CDBF7BB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{222AC800-D784-4E60-918E-53E68CDBF7BB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6BCA26F0-96E1-44A1-8926-D4D79346C066}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6BCA26F0-96E1-44A1-8926-D4D79346C066}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6BCA26F0-96E1-44A1-8926-D4D79346C066}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6BCA26F0-96E1-44A1-8926-D4D79346C066}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F4534046-E45D-4312-9B41-B221AAD49469}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F4534046-E45D-4312-9B41-B221AAD49469}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F4534046-E45D-4312-9B41-B221AAD49469}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F4534046-E45D-4312-9B41-B221AAD49469}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{6BCA26F0-96E1-44A1-8926-D4D79346C066} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{F4534046-E45D-4312-9B41-B221AAD49469} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {35F8AD50-B2C7-43B3-B3FA-F4A67C68DB90}

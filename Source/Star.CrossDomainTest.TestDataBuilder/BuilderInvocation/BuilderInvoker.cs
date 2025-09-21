@@ -25,13 +25,12 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
         protected virtual void OnTestPersonCreatorStarted(TestPersonCreatorStartedEventArgs args) => TestPersonCreatorStarted?.Invoke(this, args);
         protected virtual void OnTestPersonCreatorCompleted(TestPersonCreatorCompletedEventArgs args) => TestPersonCreatorCompleted?.Invoke(this, args);
 
-
-        public Task<TestPerson> Invoke(IEnumerable<BuilderMethodInvocation> methodsCalls, IContainerEnvironment environment, CancellationToken cancellationToken)
+        public Task<TestPerson> Invoke(IEnumerable<BuilderMethodInvocation> methodsCalls, IContainerEnvironment environment, DateTime expiryDateTime, ISecurityContext securityContext, CancellationToken cancellationToken)
         {
-            return InvokeBuilder(methodsCalls.ToArray(), environment, cancellationToken);
+            return InvokeBuilder(methodsCalls.ToArray(), environment, expiryDateTime, securityContext, cancellationToken);
         }
 
-        private Task<TestPerson> InvokeBuilder(ICollection<BuilderMethodInvocation> builderMethodInputs, IContainerEnvironment environment, CancellationToken cancellationToken)
+        private async Task<TestPerson> InvokeBuilder(ICollection<BuilderMethodInvocation> builderMethodInputs, IContainerEnvironment environment, DateTime expiryDateTime, ISecurityContext securityContext, CancellationToken cancellationToken)
         {
             ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
             builder.TestPersonCreatorStarted += (s, e) => OnTestPersonCreatorStarted(e);
@@ -82,7 +81,7 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
                 }
             }
 
-            return builder.Build(environment, cancellationToken);
+            return await builder.Build(environment, securityContext, expiryDateTime, cancellationToken);
         }
     }
 }

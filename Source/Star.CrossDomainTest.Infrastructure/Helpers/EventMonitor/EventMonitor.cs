@@ -1,5 +1,4 @@
-﻿using Star.Borgerindsats.DataAccess;
-using Star.CrossDomainTest.Common.Helpers.Container;
+﻿using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Event;
 using Star.CrossDomainTest.Common.Helpers.Interfaces;
 

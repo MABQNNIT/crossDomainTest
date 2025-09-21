@@ -34,6 +34,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Match;
 using Star.CrossDomainTest.Infrastructure.Facades.Match_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.SqlServer_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.StarTools;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext;
@@ -42,8 +43,10 @@ using Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext;
-using Star.Foundation.CrossDomainTestFramework;
+using Star.CrossDomainTest.Teleporter.Export;
+using Star.CrossDomainTest.TestDataBuilder;
 using Star.Foundation.CodeLists;
+using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.Configuration;
 using Star.Foundation.Framework.Extensions;
 using System.Net.Http;
@@ -118,8 +121,11 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public static async Task<TestExecutor> Create(ICrossDomainTestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
+        ISecurityContext securityContext = BuildDefaultSecurityContext();
+        DateTime expiryDateTime = GetExpiryDate();
+
         IContainerEnvironment environment = await StartReusableEnvironment(environmentBuilder);
-        return await CreateFromExistingEnvironmentInternal(environment, builder);
+        return await CreateFromExistingEnvironmentInternal(environment, securityContext, expiryDateTime, builder);
     }
 
     public static async Task<TestExecutor> CreateForMiljoesikring(ICrossDomainTestPersonBuilder builder)
@@ -134,14 +140,32 @@ public class TestExecutor : IAsyncDisposable
             throw new ArgumentNullException(nameof(environment));
         }
 
-        return CreateFromExistingEnvironmentInternal(environment, builder);
+        ISecurityContext securityContext = BuildDefaultSecurityContext();
+        DateTime expiryDateTime = GetExpiryDate();
+
+        return CreateFromExistingEnvironmentInternal(environment, securityContext, expiryDateTime, builder);
     }
 
-    private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, ICrossDomainTestPersonBuilder builder)
+    private static DateTime GetExpiryDate()
     {
-        TestPerson testPerson = await builder.Build(environment, CancellationToken.None);
+        //TODO: Hvad skal vi sætte expiryDateTime til, når vi kører test?
+        return DateTime.Now.AddHours(1);
+    }
+
+    private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, ISecurityContext securityContext, DateTime expiryDateTime, ICrossDomainTestPersonBuilder builder)
+    {
+        TestPerson testPerson = await builder.Build(environment, securityContext, expiryDateTime, CancellationToken.None);
 
         return new TestExecutor(environment, testPerson);
+    }
+
+    private static ISecurityContext BuildDefaultSecurityContext()
+    {
+        return new SecurityContextBuilder()
+            .WithCallingAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
+            .WithImpersonatedAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
+            .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.System)
+            .Build();
     }
 
     //TODO: move to a separate helper class
@@ -168,6 +192,11 @@ public class TestExecutor : IAsyncDisposable
             .WithImpersonatedAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
             .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
             .Build();
+
+        //TODO: Dette step skal kun køres på tom database
+        //await new Star.Borgerkommunikation.CrossDomainTest.BorgerkommunikationStaticTestDataCreatorFactory()
+        //    .Create(environment.Borgerkommunikation.Database.GetConnectionString(true))
+        //    .Create(securityContext);
 
         //var starIdentityFactory = new AuthAccessEngine.CrossDomainTest.TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString());
         //starIdentityFactory
@@ -240,6 +269,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<VisiteringOgStatusBatchJobFacade>();
         services.AddTransient<YdelsesudstillingBatchJobFacade>();
         services.AddTransient<NoBatchJobFacade>();
+        services.AddTransient<StarToolsBatchJobFacade>();
 
         services.AddTransient<IBorgerindsatsDefaultDataProvider, BorgerindsatsDefaultDataProvider>();
         services.AddTransient<IBorgerkommunikationDefaultDataProvider, BorgerkommunikationDefaultDataProvider>();
@@ -274,6 +304,8 @@ public class TestExecutor : IAsyncDisposable
         services.AddCertificateLoader(ClientCertificateFactory.StarClientCertificate.CertificateKey, con.GetSection("DFDGCertInfo"));
         services.AddCertificateLoader(ClientCertificateFactory.AKasseClientCertificate.CertificateKey, con.GetSection("DFDGCertInfo")); //TODO: correct path
         services.AddCertificateLoader(ClientCertificateFactory.JobCenterClientCertificate.CertificateKey, con.GetSection("DFDGCertInfo")); //TODO: correct path
+        services.AddTestDataBuilder();
+        services.AddTeleporterExport();
         return services.BuildServiceProvider();
     }
 
@@ -432,6 +464,12 @@ public class TestExecutor : IAsyncDisposable
     {
         var args = TestContextArgs<EksterneDataBatchJobFacade>.Create<EksterneDataBatchJobFacade>(TestPerson, ServiceProvider, Environment);
         return new EksterneDataTestContext(args);
+    }
+
+    public StarToolsTestContext InStarTools()
+    {
+        var args = TestContextArgs<StarToolsBatchJobFacade>.Create<StarToolsBatchJobFacade>(TestPerson, ServiceProvider, Environment);
+        return new StarToolsTestContext(args);
     }
 
     /// <summary>

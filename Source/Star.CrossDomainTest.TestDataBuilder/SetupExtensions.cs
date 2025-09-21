@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
+using Star.CrossDomainTest.Common;
 using Star.CrossDomainTest.TestDataBuilder.BuilderInvocation;
 using Star.CrossDomainTest.TestDataBuilder.BuilderMethodExtraction;
 using Star.CrossDomainTest.TestDataBuilder.PersonaProviderLogic;
@@ -14,19 +15,9 @@ namespace Star.CrossDomainTest.TestDataBuilder
                 .AddScoped<ICancellationTokenManager, CancellationTokenManager>()
                 .AddTransient<IBuilderMethodExtractor, BuilderMethodExtractor>()
                 .AddTransient<IBuilderInvoker, BuilderInvoker>()
-                .AddTransient<IPersonaProvider, PersonaProvider>();
-        }
-    }
-
-    internal class CancellationTokenManager : ICancellationTokenManager
-    {
-        private CancellationToken _cancellationToken = CancellationToken.None;
-
-        public CancellationToken GetCancellationToken() => _cancellationToken;
-
-        public void SetCancellationToken(CancellationToken cancellationToken)
-        {
-            _cancellationToken = cancellationToken;
+                .AddTransient<IPersonaProvider, PersonaProvider>()
+                .AddTransient<ISyntheticPersonProvider, SyntheticPersonProvider>()
+                .AddSyntheticPersonStorage();
         }
     }
 }

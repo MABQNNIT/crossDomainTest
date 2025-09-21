@@ -2,7 +2,7 @@
 
 namespace Star.CrossDomainTest.Teleporter.Export
 {
-    internal interface IConnectionStringProvider
+    public interface IConnectionStringProvider
     {
         string GetConnectionString(string databaseName);
     }

@@ -9,6 +9,9 @@
 		<None Remove="Resources\wildcard.star.localhost_20260916.pfx" />
 		<None Remove="start_redis.sh" />
 	</ItemGroup>
+	<PropertyGroup>
+		<NoWarn>$(NoWarn);CS0105</NoWarn>
+	</PropertyGroup>
 	<ItemGroup>
 		<EmbeddedResource Include="Resources\jobnet-ui-secrets.json" />
 		<EmbeddedResource Include="Resources\Landsupport - Tx og PP.pfx" />

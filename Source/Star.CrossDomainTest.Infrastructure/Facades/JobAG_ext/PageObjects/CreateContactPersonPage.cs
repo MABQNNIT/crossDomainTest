@@ -54,11 +54,11 @@ public class CreateContactPersonPage : JobAGPageObjectBase<CreateContactPersonPa
             await ClickAndWait(() => emailField.ClickAsync(), 1);
             await InputTextAndWait(emailField, "test@star.dk");
 
-            var pUnitSelector = args.Page.Locator(".css-1jqq78o-placeholder");
+            var pUnitSelector = args.Page.GetByTestId("testId-MultiSelect");
 
-            if (await pUnitSelector.InnerTextAsync() == "Vælg")
+            if (pUnitSelector.AllInnerTextsAsync().Result.Contains("Vælg"))
             {
-                await ClickAndWait(() => pUnitSelector.ClickAsync(), 1);
+                await ClickAndWait(() => pUnitSelector.Locator("div.select__control").ClickAsync(), 1);
 
                 var pUnit = args.Page.GetByRole(AriaRole.Option).Nth(0);
 
@@ -70,7 +70,7 @@ public class CreateContactPersonPage : JobAGPageObjectBase<CreateContactPersonPa
                 await ClickAndWait(() => section.ClickAsync(), 1);
             }
 
-            var consentMark = args.Page.Locator("#main-content > div > section:nth-child(2) > form > div:nth-child(6) > div > label");
+            var consentMark = args.Page.Locator("div.form-group.form-limit.form-group-checkbox > label");
             await consentMark.WaitForAsync(new() { Timeout = 3000 });
             await ClickAndWait(() => consentMark.ClickAsync(), 1, 1000);
 

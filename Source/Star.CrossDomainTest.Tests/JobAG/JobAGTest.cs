@@ -138,7 +138,7 @@ public class JobAGTest : TestBase
         await Task.Delay(2000); // Small delay to load DOM
 
         // Step 8: Handle contact person creation, if MitId user is not assigned.
-        if (frontPage.shouldCreateContactPerson())
+        if (frontPage.ShouldCreateContactPerson())
         {
             var createContactPersonPage = await frontPage.CreateContactPerson();
             await createContactPersonPage.Goto();

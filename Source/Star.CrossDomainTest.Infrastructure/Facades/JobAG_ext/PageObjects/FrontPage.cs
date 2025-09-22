@@ -111,7 +111,7 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
         return await _logOutButton.IsVisibleAsync();
     }
 
-    public bool shouldCreateContactPerson()
+    public bool ShouldCreateContactPerson()
     {
         return Arguments.Page.Url.ToString().Contains("tilknyt-kontaktperson");
     }

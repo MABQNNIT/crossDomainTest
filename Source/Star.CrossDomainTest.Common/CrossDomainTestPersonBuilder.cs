@@ -79,7 +79,9 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     private readonly List<Action<IYdelsesudstillingTestPersonCreator?>> _ydelsesudstillingTestPersonCreatorActions = new();
     //private readonly List<Action<ITestIdentityCreator?>> _testIdentityCreatorActions = new();
     private readonly List<Action<IMedlemskabstilknytningTestPersonCreator?>> _medlemskabstilknytningTestPersonCreatorActions = new();
-
+    private CrossDomainTestPersonBuilder()
+    {
+    }
     public static ICrossDomainTestPersonBuilder Create()
     {
         return new CrossDomainTestPersonBuilder();

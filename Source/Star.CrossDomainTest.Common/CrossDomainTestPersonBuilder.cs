@@ -3,15 +3,18 @@
 using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CodeLists;
 using Star.Borgerkommunikation.CrossDomainTest;
+using Star.CrossDomainTest.Common.Audit;
 using Star.CrossDomainTest.Common.Helpers;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Cpr;
 using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.CrossDomainTest.Common.Helpers.TestUtils;
+using Star.CrossDomainTest.TestDataBuilder.Audit;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.CodeLists;
 using Star.Foundation.CrossDomainTestFramework;
+using Star.Foundation.Framework.Logging.Audit;
 using Star.Foundation.Framework.Security;
 using Star.JobSearch.CrossDomainTest;
 using Star.Kontaktforloeb.CrossDomainTest;
@@ -55,8 +58,6 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     protected virtual void OnTestPersonCreatorStarted(StarApplication application, string cpr) => TestPersonCreatorStarted?.Invoke(this, new TestPersonCreatorStartedEventArgs(application, cpr));
     protected virtual void OnTestPersonCreatorCompleted(StarApplication application, string cpr, TimeSpan duration) => TestPersonCreatorCompleted?.Invoke(this, new TestPersonCreatorCompletedEventArgs(application, cpr, duration));
 
-
-
     public static readonly DataCatalog DataCatalog = new();
     private string? _jobCenterCode = null;
     private string? _unemploymentFundCode = null;
@@ -78,11 +79,9 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     private readonly List<Action<IYdelsesudstillingTestPersonCreator?>> _ydelsesudstillingTestPersonCreatorActions = new();
     //private readonly List<Action<ITestIdentityCreator?>> _testIdentityCreatorActions = new();
     private readonly List<Action<IMedlemskabstilknytningTestPersonCreator?>> _medlemskabstilknytningTestPersonCreatorActions = new();
-
     private CrossDomainTestPersonBuilder()
     {
     }
-
     public static ICrossDomainTestPersonBuilder Create()
     {
         return new CrossDomainTestPersonBuilder();
@@ -410,8 +409,9 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
 
 
 
-    public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment, CancellationToken cancellationToken)
+    public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment, IAuditLogger auditLogger, CancellationToken cancellationToken)
     {
+        auditLogger.Audit(TestdatabuilderStarted.Instance, new AuditMessage<string>(null, "No context"));
         // --- Forudsætninger og standard-actions (holdes samlet for overblik) ---
         // Tilføj basis-opsætning kun ét sted
         _jobSearchTestPersonCreatorActions.Add(c =>
@@ -501,7 +501,9 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
 
         await Task.WhenAll(tasks);
 
-        return new TestPerson(cpr, _jobCenterCode, _unemploymentFundCode);
+        var testPerson = new TestPerson(cpr, _jobCenterCode, _unemploymentFundCode);
+        auditLogger.Audit(TestdatabuilderComplete.Instance, new AuditMessage<string>(testPerson.CivilRegistrationIdentifier, "Success"));
+        return testPerson;
     }
 
     private async Task RunCreatorAsync<T>(T? creator, List<Action<T?>> actions, string creatorName, CancellationToken cancellationToken, ISecurityContext securityContext, string cpr) where T : class, ITestPersonCreator

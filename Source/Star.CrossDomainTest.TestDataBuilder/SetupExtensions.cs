@@ -17,16 +17,4 @@ namespace Star.CrossDomainTest.TestDataBuilder
                 .AddTransient<IPersonaProvider, PersonaProvider>();
         }
     }
-
-    internal class CancellationTokenManager : ICancellationTokenManager
-    {
-        private CancellationToken _cancellationToken = CancellationToken.None;
-
-        public CancellationToken GetCancellationToken() => _cancellationToken;
-
-        public void SetCancellationToken(CancellationToken cancellationToken)
-        {
-            _cancellationToken = cancellationToken;
-        }
-    }
 }

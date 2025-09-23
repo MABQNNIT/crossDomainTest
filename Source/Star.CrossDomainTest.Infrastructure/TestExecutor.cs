@@ -42,10 +42,12 @@ using Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext;
-using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.CodeLists;
+using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.Configuration;
 using Star.Foundation.Framework.Extensions;
+using Star.Foundation.Framework.Logging.Audit;
+using Star.Foundation.WebApiCore.Audit;
 using System.Net.Http;
 
 namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
@@ -82,7 +84,7 @@ public class TestExecutor : IAsyncDisposable
     private IBrowserContext? _context;
     public const bool ShowRunningBrowser = false;
 
-    private const int DEFAULT_UI_TIMEOUT_SECONDS = 120;
+    public const int DEFAULT_UI_TIMEOUT_SECONDS = 120;
 
     /// <summary>
     /// Clients should use TestExecutor.Create(...) to create a new instance of TestExecutor.
@@ -139,20 +141,10 @@ public class TestExecutor : IAsyncDisposable
 
     private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, ICrossDomainTestPersonBuilder builder)
     {
-        TestPerson testPerson = await builder.Build(environment, CancellationToken.None);
+        await using var sp = BuildServiceProvider();
+        TestPerson testPerson = await builder.Build(environment, sp.GetRequiredService<IAuditLogger>(), CancellationToken.None);
 
         return new TestExecutor(environment, testPerson);
-    }
-
-    //TODO: move to a separate helper class
-    public static string ExtractGuid(string inputString)
-    {
-        string guidPattern = "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}";
-        Guid guid = Regex.Match(inputString, guidPattern).Success
-            ? new Guid(Regex.Match(inputString, guidPattern).Value)
-            : throw new Exception("GUID not found in the input string.");
-
-        return guid.ToString();
     }
 
     /// <summary>
@@ -212,7 +204,7 @@ public class TestExecutor : IAsyncDisposable
     /// Sets up the DI-container for the test.
     /// Add here if you need to add more services to the service provider.
     /// </summary>
-    private IServiceProvider BuildServiceProvider()
+    private static ServiceProvider BuildServiceProvider()
     {
         IServiceCollection services = new ServiceCollection();
         AddFeatureManagementDependencies(services);
@@ -274,6 +266,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddCertificateLoader(ClientCertificateFactory.StarClientCertificate.CertificateKey, con.GetSection("DFDGCertInfo"));
         services.AddCertificateLoader(ClientCertificateFactory.AKasseClientCertificate.CertificateKey, con.GetSection("DFDGCertInfo")); //TODO: correct path
         services.AddCertificateLoader(ClientCertificateFactory.JobCenterClientCertificate.CertificateKey, con.GetSection("DFDGCertInfo")); //TODO: correct path
+        services.AddAuditLogger<CrossDomainAuditLogger>();
         return services.BuildServiceProvider();
     }
 
@@ -644,5 +637,17 @@ public class TestExecutor : IAsyncDisposable
     public static async Task<IContainerEnvironment> StartReusableEnvironment(IContainerEnvironmentBuilder environmentBuilder)
     {
         return await environmentBuilder.StartEnvironment(OnAfterDatabaseStartup);
+    }
+
+    public class CrossDomainAuditLogger : AuditLoggerBase<CrossDomainAuditLogger>
+    {
+        public CrossDomainAuditLogger(ILogger<CrossDomainAuditLogger> logger) : base(logger)
+        {
+        }
+
+        protected override string GetUser()
+        {
+            return "CrossDomainTest-app";
+        }
     }
 }

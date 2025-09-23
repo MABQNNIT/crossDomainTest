@@ -5,6 +5,7 @@ using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
+using Star.Foundation.Framework.Logging.Audit;
 using Star.Foundation.Framework.Security;
 using Star.JobSearch.CrossDomainTest;
 using Star.Kontaktforloeb.CrossDomainTest;
@@ -19,16 +20,22 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
 {
     internal class BuilderInvoker : IBuilderInvoker
     {
+        private readonly IAuditLogger _auditLogger;
         public event EventHandler<TestPersonCreatorStartedEventArgs>? TestPersonCreatorStarted;
         public event EventHandler<TestPersonCreatorCompletedEventArgs>? TestPersonCreatorCompleted;
+
+        public BuilderInvoker(IAuditLogger auditLogger)
+        {
+            _auditLogger = auditLogger;
+        }
 
         protected virtual void OnTestPersonCreatorStarted(TestPersonCreatorStartedEventArgs args) => TestPersonCreatorStarted?.Invoke(this, args);
         protected virtual void OnTestPersonCreatorCompleted(TestPersonCreatorCompletedEventArgs args) => TestPersonCreatorCompleted?.Invoke(this, args);
 
 
-        public Task<TestPerson> Invoke(IEnumerable<BuilderMethodInvocation> methodsCalls, IContainerEnvironment environment, CancellationToken cancellationToken)
+        public async Task<TestPerson> Invoke(IEnumerable<BuilderMethodInvocation> methodsCalls, IContainerEnvironment environment, CancellationToken cancellationToken)
         {
-            return InvokeBuilder(methodsCalls.ToArray(), environment, cancellationToken);
+            return await InvokeBuilder(methodsCalls.ToArray(), environment, cancellationToken);
         }
 
         private Task<TestPerson> InvokeBuilder(ICollection<BuilderMethodInvocation> builderMethodInputs, IContainerEnvironment environment, CancellationToken cancellationToken)
@@ -82,7 +89,7 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
                 }
             }
 
-            return builder.Build(environment, cancellationToken);
+            return builder.Build(environment, _auditLogger, cancellationToken);
         }
     }
 }

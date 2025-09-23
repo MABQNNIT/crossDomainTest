@@ -48,6 +48,9 @@ parameters:
       - pipelineServiceName: CrossDomainTestTeleporter
         appType: dotnet
         projectFilePath: Source/Star.CrossDomainTest.Teleporter/Star.CrossDomainTest.Teleporter.csproj
+      - pipelineServiceName: CrossDomainTestCommon
+        appType: dotnet
+        projectFilePath: Source/Star.CrossDomainTest.Common/Star.CrossDomainTest.Common.csproj
 
   - name: Charts
     type: object

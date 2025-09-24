@@ -3,6 +3,11 @@ network:
     environment:
       extend: true
       name: t2
+######### MSSQL VALUES #########
+mssql:
+  external:
+    enabled: true
+    server: "10.10.61.3,1436"
 
 # The pod configuration
 pod:

@@ -3,76 +3,22 @@ trigger: none
 
 schedules:
   - cron: "15 * * * *" # Every hour at 15 minutes
-    displayName: t1
+    displayName: t4
     branches:
       include:
-        - "2025-3/master"
+        - "2025-4/master"
     always: true
   - cron: "15 * * * *" # Every hour at 15 minutes
-    displayName: t2
+    displayName: t12
     branches:
       include:
-        - "2025-3/master"
+        - "2025-4/master"
     always: true
   - cron: "15 * * * *" # Every hour at 15 minutes
-    displayName: t3
+    displayName: t13
     branches:
       include:
-        - "2025-3/master"
-    always: true
-  - cron: "15 * * * *" # Every hour at 15 minutes
-    displayName: t5
-    branches:
-      include:
-        - "2025-3/master"
-    always: true
-  - cron: "15 * * * *" # Every hour at 15 minutes
-    displayName: t6
-    branches:
-      include:
-        - "2025-3/master"
-    always: true
-  - cron: "15 * * * *" # Every hour at 15 minutes
-    displayName: t7
-    branches:
-      include:
-        - "2025-3/master"
-    always: true
-  - cron: "15 * * * *" # Every hour at 15 minutes
-    displayName: t8
-    branches:
-      include:
-        - "2025-3/master"
-    always: true
-  - cron: "15 * * * *" # Every hour at 15 minutes
-    displayName: t9
-    branches:
-      include:
-        - "2025-3/master"
-    always: true
-  - cron: "15 * * * *" # Every hour at 15 minutes
-    displayName: t10
-    branches:
-      include:
-        - "2025-3/master"
-    always: true
-  - cron: "15 * * * *" # Every hour at 15 minutes
-    displayName: t11
-    branches:
-      include:
-        - "2025-3/master"
-    always: true
-  - cron: "15 * * * *" # Every hour at 15 minutes
-    displayName: t14
-    branches:
-      include:
-        - "2025-3/master"
-    always: true
-  - cron: "15 * * * *" # Every hour at 15 minutes
-    displayName: t15
-    branches:
-      include:
-        - "2025-3/master"
+        - "2025-4/master"
     always: true
 
 variables:

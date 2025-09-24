@@ -25,6 +25,6 @@ public static class ContainerEnvironmentBuilderFactory
             .WithMatch()
             .WithYdelsesudstilling()
             .WithMedlemskabstilknytning()
-            .WithAuthAccessEngine(); ;
+            .WithAuthAccessEngine();
     }
 }

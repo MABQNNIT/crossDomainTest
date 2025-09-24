@@ -11,7 +11,7 @@ namespace Star.CrossDomainTest.TestDataBuilder
         public static string Serialize(Persona persona)
         {
             var originalCulture = Thread.CurrentThread.CurrentCulture;
-            Thread.CurrentThread.CurrentCulture = new CultureInfo("fr-FR");
+            Thread.CurrentThread.CurrentCulture = new CultureInfo("da-dk");
 
             try
             {
@@ -44,10 +44,10 @@ namespace Star.CrossDomainTest.TestDataBuilder
 
         public static Persona Deserialize(string json)
         {
-            var model = JsonSerializer.Deserialize<PersonaItem>(json);
+            var model = JsonSerializer.Deserialize<PersonaItem>(json, new JsonSerializerOptions { });
 
             var originalCulture = Thread.CurrentThread.CurrentCulture;
-            Thread.CurrentThread.CurrentCulture = new CultureInfo("fr-FR");
+            Thread.CurrentThread.CurrentCulture = new CultureInfo("da-dk");
 
             try
             {
@@ -83,11 +83,21 @@ namespace Star.CrossDomainTest.TestDataBuilder
                 return null;
             }
 
-            Type type = Type.GetType(typeString);
+            Type type = Type.GetType(typeString)!;
 
             TypeConverter typeConverter = TypeDescriptor.GetConverter(type);
 
             object? resolvedValue = typeConverter.ConvertFromString(value);
+
+            if (resolvedValue?.GetType().IsEnum == true)
+            {
+                resolvedValue = (int)resolvedValue;
+            }
+
+            if (type == typeof(Guid) || type == typeof(Guid?))
+            {
+                return resolvedValue?.ToString();
+            }
 
             return resolvedValue;
         }

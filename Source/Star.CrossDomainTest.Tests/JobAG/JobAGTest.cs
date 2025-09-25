@@ -14,12 +14,12 @@ public static class JobAGTestConfig
 {
     public static string GetJobAGUsername()
     {
-        return "Thordis732" ?? throw new ApplicationException("JobAG:Username not found in configuration");
+        return "" ?? throw new ApplicationException("JobAG:Username not found in configuration");
     }
 
     public static string GetJobAGPassword()
     {
-        return "Test1234" ?? throw new ApplicationException("JobAG:Username not found in configuration"); ;
+        return "" ?? throw new ApplicationException("JobAG:Username not found in configuration"); ;
     }
 }
 
@@ -30,7 +30,7 @@ public class JobAGTest : TestBase
 {
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Category("Miljoesikring")]
+    [Ignore("Test user is not deployed to 2025-3")]
     public async Task SearchCVs()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -56,7 +56,7 @@ public class JobAGTest : TestBase
 
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Ignore("Test is not ready yet")]
+    [Ignore("Test user is not deployed to 2025-3")]
     public async Task CreateJobAd()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -82,7 +82,7 @@ public class JobAGTest : TestBase
 
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Ignore("Test is not ready yet")]
+    [Ignore("Test user is not deployed to 2025-3")]
     public async Task CreateJobOrder()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();

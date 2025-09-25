@@ -3,3 +3,8 @@ network:
     environment:
       extend: true
       name: t10
+######### MSSQL VALUES #########
+mssql:
+  external:
+    enabled: true
+    server: "10.10.61.4,1439"

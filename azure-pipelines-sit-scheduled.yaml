@@ -3,10 +3,22 @@ trigger: none
 
 schedules:
   - cron: "15 * * * *" # Every hour at 15 minutes
-    displayName: t1,t3,t4,t5,t6,t7,t8,t9,t10,t11,t12,t14,t15
+    displayName: t4
     branches:
       include:
-        - "2025-3/master"
+        - "2025-4/master"
+    always: true
+  - cron: "15 * * * *" # Every hour at 15 minutes
+    displayName: t12
+    branches:
+      include:
+        - "2025-4/master"
+    always: true
+  - cron: "15 * * * *" # Every hour at 15 minutes
+    displayName: t13
+    branches:
+      include:
+        - "2025-4/master"
     always: true
 
 variables:

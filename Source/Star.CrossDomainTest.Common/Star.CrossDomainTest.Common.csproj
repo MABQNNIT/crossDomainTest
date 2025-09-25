@@ -1,22 +1,37 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<TargetFramework>net9.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
 
-  <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
-    <ImplicitUsings>enable</ImplicitUsings>
-    <Nullable>enable</Nullable>
-  </PropertyGroup>
+	<ItemGroup>
+		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.4.21" />
+		<PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.33" />
+		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.4.15" />
+		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.4.13" />
+		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.18" />
+		<PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2025.4.21" />
+		<PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.12" />
+		<PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2025.4.37" />
+		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.20" />
+		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.10" />
+		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.35" />
+	</ItemGroup>
 
-  <ItemGroup>
-    <PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.4.21" />
-    <PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.33" />
-    <PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.4.15" />
-    <PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.4.13" />
-    <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.18" />
-    <PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2025.4.21" />
-    <PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.12" />
-    <PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2025.4.37" />
-    <PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.20" />
-    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.10" />
-    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.29" />
-  </ItemGroup>
+	<PropertyGroup>
+		<TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);CopyProjectReferencesToPackage</TargetsForTfmSpecificBuildOutput>
+	</PropertyGroup>
+	<Target Name="CopyProjectReferencesToPackage" DependsOnTargets="BuildOnlySettings;ResolveReferences">
+		<ItemGroup>
+			<!-- Filter out unnecessary files -->
+			<_ReferenceCopyLocalPaths Include="@(ReferenceCopyLocalPaths-&gt;WithMetadataValue('ReferenceSourceTarget', 'ProjectReference')-&gt;WithMetadataValue('PrivateAssets', 'All'))" />
+		</ItemGroup>
+		<!-- Print batches for debug purposes -->
+		<Message Text="Batch for .nupkg: ReferenceCopyLocalPaths = @(_ReferenceCopyLocalPaths), ReferenceCopyLocalPaths.DestinationSubDirectory = %(_ReferenceCopyLocalPaths.DestinationSubDirectory) Filename = %(_ReferenceCopyLocalPaths.Filename) Extension = %(_ReferenceCopyLocalPaths.Extension)" Importance="High" Condition="'@(_ReferenceCopyLocalPaths)' != ''" />
+		<ItemGroup>
+			<!-- Add file to package with consideration of sub folder. If empty, the root folder is chosen. -->
+			<BuildOutputInPackage Include="@(_ReferenceCopyLocalPaths)" TargetPath="%(_ReferenceCopyLocalPaths.DestinationSubDirectory)" />
+		</ItemGroup>
+	</Target>
 </Project>

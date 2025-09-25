@@ -543,7 +543,6 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("KON-8637")]
-    [Category("Miljoesikring")]
     public async Task TestRaskmelding()
     {
         var builder = CrossDomainTestPersonBuilder.DataCatalog

@@ -107,6 +107,9 @@ public class BrugeradministrationTest : TestBase
             // Verify the page loaded successfully
             await frontPage.VerifyPageLoadedSuccessfully();
 
+            // Verify we can find the "Log ind" link to proceed
+            Assert.That(await frontPage.HasLoginLink(), Is.True, "Log ind link should be present");
+
             Console.WriteLine("Successfully loaded Brugeradministration page - ready for login flow");
         }
     }

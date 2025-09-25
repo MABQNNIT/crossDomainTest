@@ -20,8 +20,11 @@ public class LoginRedirectPage : BrugeradministrationPageObjectBase<LoginRedirec
     /// </summary>
     public async Task<TestIdpPage> ClickTestIdpButton()
     {
-        await Task.Delay(5000); // Wait for page to fully load
-        
+        // Wait for the Test IDP button to be visible and clickable
+        var testIdpButton = Arguments.Page.Locator("button[data-testid='login-button-idp']");
+        await testIdpButton.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 10000 });
+        Console.WriteLine("Test IDP button is ready");
+
         // On the login page, click the "Test IDP" button
         await Arguments.Page.ClickAsync("button[data-testid='login-button-idp']");
         Console.WriteLine("Clicked Test IDP button");

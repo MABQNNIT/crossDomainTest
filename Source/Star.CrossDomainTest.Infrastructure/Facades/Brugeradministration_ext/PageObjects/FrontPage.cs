@@ -14,21 +14,18 @@ public class FrontPage : BrugeradministrationPageObjectBase<FrontPage>
         // Navigate to the URL (from config)
         await Arguments.Page.GotoAsync(Arguments.BaseUri.ToString());
 
-        // Wait for the main page to load and the login link to be available
-        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 40000 });
-        // Wait for either the explicit login anchor or the header text to appear
-        var loginAnchor = Arguments.Page.Locator("a[href*='/bff/duendebff/login']");
+        // Wait for the main page to load efficiently
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 30000 });
+
+        // Wait for key elements to be ready - use the most reliable one
+        var loginLink = Arguments.Page.Locator("a[href*='/bff/duendebff/login']").First;
+        await loginLink.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 15000 });
+
+        // Alternative: wait for body to be present and check for header text
         var header = Arguments.Page.GetByText("STAR Brugeradministration");
-        try
+        if (await header.CountAsync() == 0)
         {
-            await Task.WhenAny(
-                loginAnchor.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 20000 }),
-                header.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 20000 })
-            );
-        }
-        catch
-        {
-            // Best-effort, continue; validation happens in VerifyPageLoadedSuccessfully
+            await Arguments.Page.WaitForSelectorAsync("body", new() { Timeout = 5000 });
         }
     }
 
@@ -38,6 +35,15 @@ public class FrontPage : BrugeradministrationPageObjectBase<FrontPage>
     public async Task<string> GetPageTitle()
     {
         return await Arguments.Page.TitleAsync();
+    }
+
+    /// <summary>
+    /// Checks if the login link is present (for test verification)
+    /// </summary>
+    public async Task<bool> HasLoginLink()
+    {
+        var loginLinks = Arguments.Page.Locator("a[href*='/bff/duendebff/login']");
+        return await loginLinks.CountAsync() > 0;
     }
 
     private async Task<bool> IsPageLoaded()
@@ -77,41 +83,19 @@ public class FrontPage : BrugeradministrationPageObjectBase<FrontPage>
     /// </summary>
     public async Task<LoginRedirectPage> ClickLogIndLink()
     {
+        // Wait for the login link to be visible and clickable (use first to avoid strict mode issues)
+        var loginLink = Arguments.Page.Locator("a[href*='/bff/duendebff/login']").First;
+        await loginLink.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 10000 });
+
         // Click the "Log ind" link on the main page
-        var clicked = false;
-        try
-        {
-            await Arguments.Page.ClickAsync("a[href*='/bff/duendebff/login']");
-            clicked = true;
-        }
-        catch
-        {
-            // Try alternative locators
-            var linkByText = Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Log ind" });
-            if (await linkByText.CountAsync() > 0)
-            {
-                await linkByText.First.ClickAsync();
-                clicked = true;
-            }
-            else
-            {
-                // Try the arrow image link
-                var arrowLink = Arguments.Page.Locator("a[aria-label='Log ind']");
-                if (await arrowLink.CountAsync() > 0)
-                {
-                    await arrowLink.First.ClickAsync();
-                    clicked = true;
-                }
-            }
-        }
-        if (!clicked)
-        {
-            throw new Exception("Could not find 'Log ind' link on front page");
-        }
+        await loginLink.ClickAsync();
         Console.WriteLine("Clicked Log ind link");
 
         // Wait for navigation to complete and the login page to load
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+
+        // Additional wait for any redirects to complete
+        await Arguments.Page.WaitForURLAsync(url => url.Contains("login") || url.Contains("bff"), new() { Timeout = 10000 });
 
         return new LoginRedirectPage(Arguments);
     }

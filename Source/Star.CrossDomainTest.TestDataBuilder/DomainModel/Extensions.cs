@@ -1,6 +1,4 @@
 ﻿using System.Reflection;
-using System.Security.Cryptography;
-using System.Text;
 
 namespace Star.CrossDomainTest.TestDataBuilder.DomainModel
 {
@@ -40,22 +38,6 @@ namespace Star.CrossDomainTest.TestDataBuilder.DomainModel
                 {
                     yield return new CodeListItem(item.ToString()!, (int)item);
                 }
-            }
-        }
-
-        public static string Hash(this string input)
-        {
-            using (MD5 hash = MD5.Create())
-            {
-                return string.Join
-                (
-                    "",
-                    from ba in hash.ComputeHash
-                    (
-                        Encoding.UTF8.GetBytes(input)
-                    )
-                    select ba.ToString("x2")
-                );
             }
         }
 

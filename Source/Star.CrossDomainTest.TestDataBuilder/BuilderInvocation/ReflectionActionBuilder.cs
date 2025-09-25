@@ -1,13 +1,14 @@
-﻿using Star.CrossDomainTest.TestDataBuilder.DomainModel;
+﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.BuilderInvocation;
 
 namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
 {
     internal static class ReflectionActionBuilder
     {
-        public static Action<T> BuildAction<T>(BuilderMethodInvocation methodCall) where T : class
+        public static Action<T> BuildAction<T>(BuilderInstruction builderInstruction) where T : class
         {
-            var method = typeof(T).GetInterfaces().SelectMany(x => x.GetMethods()).Single(x => x.ToString()!.Hash() == methodCall.MethodId);
-            var parameters = ArgumentBuilder.BuildArguments(methodCall.Parameters.ToArray(), method.GetParameters());
+            var method = typeof(T).GetInterfaces().SelectMany(x => x.GetMethods()).Single(x => x.ToString()!.Hash() == builderInstruction.MethodId);
+            var parameters = ArgumentBuilder.BuildArguments(builderInstruction.Parameters.ToArray(), method.GetParameters());
 
             return builder =>
             {

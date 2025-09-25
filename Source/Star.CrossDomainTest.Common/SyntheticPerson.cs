@@ -1,4 +1,5 @@
-﻿using Star.Foundation.Framework.Security;
+﻿using Star.CrossDomainTest.Common.BuilderInvocation;
+using Star.Foundation.Framework.Security;
 
 namespace Star.CrossDomainTest.Common
 {
@@ -7,6 +8,7 @@ namespace Star.CrossDomainTest.Common
         public required string CivilRegistrationIdentifier { get; init; }
         public required DateTime CreatedDateTime { get; init; }
         public required DateTime ExpiryDateTime { get; init; }
+        public required IEnumerable<BuilderInstruction> BuilderInstructions { get; init; }
         public required ISecurityContext CreatedBy { get; init; }
     }
 }

@@ -13,6 +13,7 @@ namespace Star.CrossDomainTest.Migrations.Migrations._2025_4
             Create.Table("SyntheticPerson").WithDescription("Indeholder genererede borgere fra CrossDomainTest og TestDataBuilder").InSchema(schemaName)
                 .WithColumnId()
                 .WithColumn("CivilRegistrationIdentifier").AsString(10).NotNullable().WithColumnDescription("Borgers CPR")
+                .WithColumn("Instructions").AsString(int.MaxValue).NotNullable().WithColumnDescription("Instruktioner")
                 .WithColumn("ExpiryDateTime").AsDateTime2().Nullable().WithColumnDescription("Udløbsdato hvor borger skal slettes igen")
                 .WithAuditableDataModel(allowColumnsCreatedAndUpdatedToBeNull: false);
         }

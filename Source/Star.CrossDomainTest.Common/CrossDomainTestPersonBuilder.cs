@@ -1,12 +1,14 @@
 ﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CodeLists;
 using Star.Borgerkommunikation.CrossDomainTest;
+using Star.CrossDomainTest.Common.BuilderInvocation;
 using Star.CrossDomainTest.Common.DataAccess;
 using Star.CrossDomainTest.Common.Helpers;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Cpr;
 using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.CrossDomainTest.Common.Helpers.TestUtils;
+using Star.CrossDomainTest.Common.PersonaProviderLogic;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.CrossDomainTestFramework;
@@ -20,6 +22,7 @@ using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.Ydelsesudstilling.CrossDomainTest;
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Text.Json;
 using TestPerson = Star.CrossDomainTest.Common.Helpers.TestUtils.TestPerson;
 
 namespace Star.CrossDomainTest.Common;
@@ -81,9 +84,13 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     {
     }
 
+    private readonly List<MethodInvocation> _invocations = new();
+
     public static ICrossDomainTestPersonBuilder Create()
     {
-        return new CrossDomainTestPersonBuilder();
+        CrossDomainTestPersonBuilder implementation = new CrossDomainTestPersonBuilder();
+        ICrossDomainTestPersonBuilder recorder = InvocationRecorder.Create<ICrossDomainTestPersonBuilder>(implementation, implementation._invocations);
+        return recorder;
     }
 
     //This factory is only made to improve readability in the test.
@@ -333,7 +340,7 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     [Description("Adresse")]
     public ICrossDomainTestPersonBuilder WithPersonAddress(string streetName, string streetBuildingIdentifier, string postCodeIdentifier, string districtName)
     {
-        return WithPersonAddress(streetName: streetName, streetBuildingIdentifier: streetBuildingIdentifier, postCodeIdentifier: postCodeIdentifier, districtName: districtName);
+        return WithPersonAddress(streetName: streetName, streetBuildingIdentifier: streetBuildingIdentifier, postCodeIdentifier: postCodeIdentifier, districtName: districtName, municipalityCode: short.Parse(_municipalityCode));
     }
 
     [Description("Kontaktgruppe")]
@@ -371,8 +378,6 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     {
         return this;
     }
-
-
     public ICrossDomainTestPersonBuilder DemoString(string mandatoryString, string? nullableString, string mandatoryStringWithDefaultValue = "test", string? nullablemStringWithDefaultValue = "test")
     {
         return this;
@@ -402,6 +407,10 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
 
     public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment, ISecurityContext securityContext, DateTime expiryDateTime, CancellationToken cancellationToken)
     {
+        var invocations = _invocations.ToList();
+        var builderInstructions = BuilderInstructionExtractor.ExtractInstructions(invocations);
+        string json = JsonSerializer.Serialize(builderInstructions, new JsonSerializerOptions { WriteIndented = true });
+
         // --- Forudsætninger og standard-actions (holdes samlet for overblik) ---
         // Tilføj basis-opsætning kun ét sted
         _jobSearchTestPersonCreatorActions.Add(c =>
@@ -467,7 +476,7 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
         ICprGenerator cprGenerator = new RandomCprGenerator();
         string cpr = _cpr ?? await cprGenerator.Generate(_minAge ?? 15, _maxAge ?? 70, async x => await DoesPersonAlreadyExist(x, allCreators));
 
-        await SavePersonInStarToolsDb(containerEnvironment, securityContext, expiryDateTime, cpr, cancellationToken);
+        await SavePersonInStarToolsDb(containerEnvironment, securityContext, expiryDateTime, cpr, builderInstructions, cancellationToken);
 
         // --- Start alle creators parallelt (kun de aktive) ---
         var tasks = new List<Task>
@@ -488,12 +497,14 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
         .Where(t => t is not null)!
         .ToList();
 
+
+
         await Task.WhenAll(tasks);
 
         return new TestPerson(cpr, _jobCenterCode, _unemploymentFundCode);
     }
 
-    private static async Task SavePersonInStarToolsDb(IContainerEnvironment containerEnvironment, ISecurityContext securityContext, DateTime expiryDateTime, string cpr, CancellationToken cancellationToken)
+    private static async Task SavePersonInStarToolsDb(IContainerEnvironment containerEnvironment, ISecurityContext securityContext, DateTime expiryDateTime, string cpr, IEnumerable<BuilderInstruction> builderInstructions, CancellationToken cancellationToken)
     {
         string connectionString = containerEnvironment.StarTools.Database.GetConnectionString(false);
         ISyntheticPersonStorage syntheticPersonStorage = SyntheticPersonStorageFactory.Create(connectionString);
@@ -504,7 +515,8 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
                 CivilRegistrationIdentifier = cpr,
                 CreatedBy = securityContext,
                 CreatedDateTime = DateTime.Now,
-                ExpiryDateTime = expiryDateTime
+                ExpiryDateTime = expiryDateTime,
+                BuilderInstructions = builderInstructions
             }, cancellationToken);
     }
 
@@ -516,6 +528,7 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
         }
 
         StarApplication application = CreateApplicationMapper.GetApplicationForCreatorType<T>();
+        Console.WriteLine($"Starting {application} for CPR: {cpr}");
         Stopwatch stopwatch = Stopwatch.StartNew();
         OnTestPersonCreatorStarted(application, cpr);
 

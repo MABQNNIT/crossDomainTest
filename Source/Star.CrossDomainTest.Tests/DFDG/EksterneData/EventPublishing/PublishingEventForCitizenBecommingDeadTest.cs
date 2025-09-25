@@ -97,7 +97,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.CreateEmpty()
-                .WithMockServerDfdg("Simple1")
+                //.WithMockServerDfdg("Simple1")
                 .WithBorgerkommunikation()
                 .WithVisiteringOgStatus()
                 .WithKontaktforloeb()

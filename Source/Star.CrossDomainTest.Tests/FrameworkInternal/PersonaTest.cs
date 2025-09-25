@@ -166,6 +166,7 @@ namespace Star.CrossDomainTest.Tests.FrameworkInternal
             string jobCenter = "10100";
             string municipality = "101";
             ICrossDomainTestPersonBuilder builder = getPersonBuilder(jobCenter, municipality);
+            builder.InBorgerindsats(x => x.WithAbsence(AbsenceTypeCodeList.AktiveringJobrotation).WithAsylumTransition(DateTime.Now, 101));
 
             await using (TestExecutor executor = await TestExecutor.CreateFromExistingEnvironment(builder, Environment))
             {

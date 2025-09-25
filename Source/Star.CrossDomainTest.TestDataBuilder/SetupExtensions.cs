@@ -2,7 +2,6 @@
 using Star.CrossDomainTest.Common;
 using Star.CrossDomainTest.TestDataBuilder.BuilderInvocation;
 using Star.CrossDomainTest.TestDataBuilder.BuilderMethodExtraction;
-using Star.CrossDomainTest.TestDataBuilder.PersonaProviderLogic;
 using Star.Foundation.Framework.CancellationTokenHandling;
 
 namespace Star.CrossDomainTest.TestDataBuilder
@@ -15,9 +14,9 @@ namespace Star.CrossDomainTest.TestDataBuilder
                 .AddScoped<ICancellationTokenManager, CancellationTokenManager>()
                 .AddTransient<IBuilderMethodExtractor, BuilderMethodExtractor>()
                 .AddTransient<IBuilderInvoker, BuilderInvoker>()
-                .AddTransient<IPersonaProvider, PersonaProvider>()
                 .AddTransient<ISyntheticPersonProvider, SyntheticPersonProvider>()
-                .AddSyntheticPersonStorage();
+                .AddSyntheticPersonStorage()
+                .AddPersonaProvider();
         }
     }
 }

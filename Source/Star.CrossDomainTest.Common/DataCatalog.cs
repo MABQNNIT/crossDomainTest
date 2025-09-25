@@ -37,7 +37,7 @@ namespace Star.CrossDomainTest.Common
         public ICrossDomainTestPersonBuilder GetSygedagpengemodtagerFraBeskaeftigelse(string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Søren", "Sygedagpengemodtager", ContactGroupTypeCodeList.SygedagpengemodtagerFraBeskaeftigelse, jobCenter, municipality)
-                .InVisiteringOgStatus(x => x.WithAbsence(DateTime.Today.AddDays(-30), DateTime.Today.AddDays(10), Guid.NewGuid(), AbsenceTypeCodeList.SygdomSygemelding));
+                .InVisiteringOgStatus(x => x.WithAbsence(DateTime.Today.AddDays(-30), DateTime.Today.AddDays(10), null, AbsenceTypeCodeList.SygdomSygemelding));
             //TODO: Der mangler NemRefusionIdentifier - dette findes ikke i builderen endnu
         }
 

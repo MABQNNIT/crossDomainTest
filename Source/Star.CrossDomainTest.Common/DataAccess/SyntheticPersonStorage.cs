@@ -1,7 +1,9 @@
 ﻿using Microsoft.Data.SqlClient;
+using Star.CrossDomainTest.Common.BuilderInvocation;
 using Star.CrossDomainTest.Teleporter.Export;
 using Star.Foundation.DataAccess;
 using Star.Foundation.DataAccess.Metadata;
+using System.Text.Json;
 
 namespace Star.CrossDomainTest.Common.DataAccess
 {
@@ -26,8 +28,11 @@ namespace Star.CrossDomainTest.Common.DataAccess
             using SqlCommand command = connection.CreateCommand();
 
             string metadataJson = person.CreatedBy.ToMetadataJson(Guid.NewGuid(), person.CreatedDateTime, person.CreatedDateTime, null);
-            command.CommandText = "INSERT INTO xdt.SyntheticPerson (CivilRegistrationIdentifier, ExpiryDateTime, CreatedDateTime, UpdatedDateTime, ExternalVersionIdentifier, MetadataJson) SELECT @CivilRegistrationIdentifier, @ExpiryDateTime, @CreatedDateTime, @UpdatedDateTime, @ExternalVersionIdentifier, @MetadataJson";
+            string instructionsJson = JsonSerializer.Serialize(person.BuilderInstructions);
+
+            command.CommandText = "INSERT INTO xdt.SyntheticPerson (CivilRegistrationIdentifier, Instructions, ExpiryDateTime, CreatedDateTime, UpdatedDateTime, ExternalVersionIdentifier, MetadataJson) SELECT @CivilRegistrationIdentifier, @Instructions, @ExpiryDateTime, @CreatedDateTime, @UpdatedDateTime, @ExternalVersionIdentifier, @MetadataJson";
             command.Parameters.AddWithValue("CivilRegistrationIdentifier", person.CivilRegistrationIdentifier);
+            command.Parameters.AddWithValue("Instructions", instructionsJson);
             command.Parameters.Add(new SqlParameter("ExpiryDateTime", person.ExpiryDateTime) { DbType = System.Data.DbType.DateTime2 });
             command.Parameters.Add(new SqlParameter("CreatedDateTime", person.CreatedDateTime) { DbType = System.Data.DbType.DateTime2 });
             command.Parameters.Add(new SqlParameter("UpdatedDateTime", person.CreatedDateTime) { DbType = System.Data.DbType.DateTime2 });
@@ -43,7 +48,7 @@ namespace Star.CrossDomainTest.Common.DataAccess
             connection.Open();
             using SqlCommand command = connection.CreateCommand();
 
-            command.CommandText = "SELECT CivilRegistrationIdentifier, CreatedDateTime, ExpiryDateTime, MetadataJson FROM xdt.SyntheticPerson";
+            command.CommandText = "SELECT CivilRegistrationIdentifier, Instructions, CreatedDateTime, ExpiryDateTime, MetadataJson FROM xdt.SyntheticPerson";
 
             using var reader = command.ExecuteReader();
 
@@ -59,7 +64,7 @@ namespace Star.CrossDomainTest.Common.DataAccess
             connection.Open();
             using SqlCommand command = connection.CreateCommand();
 
-            command.CommandText = "SELECT CivilRegistrationIdentifier, CreatedDateTime, ExpiryDateTime, MetadataJson FROM xdt.SyntheticPerson WHERE CivilRegistrationIdentifier = @CivilRegistrationIdentifier";
+            command.CommandText = "SELECT CivilRegistrationIdentifier, Instructions, CreatedDateTime, ExpiryDateTime, MetadataJson FROM xdt.SyntheticPerson WHERE CivilRegistrationIdentifier = @CivilRegistrationIdentifier";
             command.Parameters.AddWithValue("CivilRegistrationIdentifier", civilRegistrationIdentifier);
 
             using var reader = command.ExecuteReader();
@@ -89,13 +94,14 @@ namespace Star.CrossDomainTest.Common.DataAccess
         private static SyntheticPerson Map(SqlDataReader reader)
         {
             string metadataJson = (string)reader["MetadataJson"];
-
+            string instructionsJson = (string)reader["Instructions"];
             return new SyntheticPerson
             {
                 CivilRegistrationIdentifier = (string)reader["CivilRegistrationIdentifier"],
                 CreatedDateTime = (DateTime)reader["CreatedDateTime"],
                 ExpiryDateTime = (DateTime)reader["ExpiryDateTime"],
-                CreatedBy = metadataJson.ToFullyPopulatedMetadata().ToSecurityContext()
+                CreatedBy = metadataJson.ToFullyPopulatedMetadata().ToSecurityContext(),
+                BuilderInstructions = JsonSerializer.Deserialize<IEnumerable<BuilderInstruction>>(instructionsJson) ?? throw new InvalidOperationException("Failed to deserialize BuilderInstructions")
             };
         }
     }

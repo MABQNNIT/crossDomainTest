@@ -1,6 +1,7 @@
 ﻿//using Star.AuthAccessEngine.CrossDomainTest;
 using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CrossDomainTest;
+using Star.CrossDomainTest.Common;
 using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;

@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 
-namespace Star.CrossDomainTest.TestDataBuilder.PersonaProviderLogic;
+namespace Star.CrossDomainTest.Common.PersonaProviderLogic;
 
 internal class MethodInvocation
 {

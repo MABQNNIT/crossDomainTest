@@ -1,11 +1,10 @@
 ﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CrossDomainTest;
-using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.BuilderInvocation;
 using Star.CrossDomainTest.Common.Helpers.Interfaces;
-using Star.CrossDomainTest.TestDataBuilder.BuilderInvocation;
-using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
+using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.Security;
 using Star.JobSearch.CrossDomainTest;
 using Star.Kontaktforloeb.CrossDomainTest;
@@ -14,19 +13,13 @@ using Star.VirksomhedsIndsats.CrossDomainTest;
 using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.Ydelsesudstilling.CrossDomainTest;
 
-namespace Star.CrossDomainTest.TestDataBuilder.PersonaProviderLogic;
+namespace Star.CrossDomainTest.Common.PersonaProviderLogic;
 
-internal class PersonaProviderV2 : IPersonaProviderV2
+internal class BuilderInstructionExtractor
 {
-    public PersonaV2 GetPersona(Func<DataCatalog, ICrossDomainTestPersonBuilder> func)
+    public static IEnumerable<BuilderInstruction> ExtractInstructions(IEnumerable<MethodInvocation> invocations)
     {
-        IMockWithInvocations<ICrossDomainTestPersonBuilder> mock = FakeBuilderGenerator.Generate<ICrossDomainTestPersonBuilder>();
-
-        func.Invoke(new FakeDataCatalog(mock.Instance));
-
         List<BuilderInstruction> builderInstructions = new();
-
-        List<MethodInvocation> invocations = mock.GetMethodInvocations();
 
         foreach (var invocation in invocations)
         {
@@ -40,7 +33,7 @@ internal class PersonaProviderV2 : IPersonaProviderV2
             }
         }
 
-        return PersonaBuilderV2.BuildPersona(builderInstructions);
+        return builderInstructions;
     }
 
     private static bool TryGetSubBuilderInvocations(MethodInvocation invocation, out IEnumerable<BuilderInstruction>? subBuilderMethodInvocations)
@@ -50,37 +43,37 @@ internal class PersonaProviderV2 : IPersonaProviderV2
             switch (invocation.Arguments[0])
             {
                 case Action<IBorgerindsatsTestPersonCreator> action:
-                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.Borgerindsats);
+                    subBuilderMethodInvocations = GetBuilderInstructions(action, StarApplication.Borgerindsats);
                     return true;
                 case Action<IJobSearchTestPersonCreator> action:
-                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.JobSearch);
+                    subBuilderMethodInvocations = GetBuilderInstructions(action, StarApplication.JobSearch);
                     return true;
                 case Action<IBorgerkommunikationTestPersonCreator> action:
-                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.Borgerkommunikation);
+                    subBuilderMethodInvocations = GetBuilderInstructions(action, StarApplication.Borgerkommunikation);
                     return true;
                 case Action<IEksternKommunikationTestPersonCreator> action:
-                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.EksternKommunikation);
+                    subBuilderMethodInvocations = GetBuilderInstructions(action, StarApplication.EksternKommunikation);
                     return true;
                 case Action<IEksterneDataTestPersonCreator> action:
-                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.EksterneData);
+                    subBuilderMethodInvocations = GetBuilderInstructions(action, StarApplication.EksterneData);
                     return true;
                 case Action<IKontaktforloebTestPersonCreator> action:
-                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.Kontaktforloeb);
+                    subBuilderMethodInvocations = GetBuilderInstructions(action, StarApplication.Kontaktforloeb);
                     return true;
                 case Action<IVisiteringOgStatusTestPersonCreator> action:
-                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.VisiteringOgStatus);
+                    subBuilderMethodInvocations = GetBuilderInstructions(action, StarApplication.VisiteringOgStatus);
                     return true;
                 case Action<IMatchTestPersonCreator> action:
-                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.Match);
+                    subBuilderMethodInvocations = GetBuilderInstructions(action, StarApplication.Match);
                     return true;
                 case Action<IVirksomhedsIndsatsTestPersonCreator> action:
-                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.Virksomhedsindsats);
+                    subBuilderMethodInvocations = GetBuilderInstructions(action, StarApplication.Virksomhedsindsats);
                     return true;
                 case Action<IYdelsesudstillingTestPersonCreator> action:
-                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.Ydelsesudstilling);
+                    subBuilderMethodInvocations = GetBuilderInstructions(action, StarApplication.Ydelsesudstilling);
                     return true;
                 case Action<IMedlemskabstilknytningTestPersonCreator> action:
-                    subBuilderMethodInvocations = GetBuilderMethodInvocations(action, StarApplication.Medlemskabstilknytning);
+                    subBuilderMethodInvocations = GetBuilderInstructions(action, StarApplication.Medlemskabstilknytning);
                     break;
             }
         }
@@ -89,15 +82,14 @@ internal class PersonaProviderV2 : IPersonaProviderV2
         return false;
     }
 
-
-    private static IEnumerable<BuilderInstruction> GetBuilderMethodInvocations<T>(Action<T> action1, StarApplication starApplication) where T : class
+    private static IEnumerable<BuilderInstruction> GetBuilderInstructions<T>(Action<T> action, StarApplication starApplication) where T : class, ITestPersonCreator
     {
-        var subBuilderMock = FakeBuilderGenerator.Generate<T>();
-        action1.Invoke(subBuilderMock.Instance);
+        var invocations = new List<MethodInvocation>();
+        //var mock = new ProxyGenerator().CreateInterfaceProxyWithoutTarget<T>();
+        var subBuilderMock = InvocationRecorder.Create<T>(null, invocations);
+        action.Invoke(subBuilderMock);
 
-        var subBuilderInvocations = subBuilderMock.GetMethodInvocations();
-
-        foreach (var subBuilderinvocation in subBuilderInvocations)
+        foreach (var subBuilderinvocation in invocations)
         {
             yield return GetBuilderMethodInvocation(subBuilderinvocation, starApplication);
         }
@@ -112,23 +104,13 @@ internal class PersonaProviderV2 : IPersonaProviderV2
             MethodName = invocation.Method.Name,
             MethodId = invocation.Method.ToString().Hash(),
             Application = application,
-            Parameters = invocation.Arguments.Select((x, i) => new Parameter
+            Parameters = invocation.Arguments.Select((x, i) => new ParameterValue
             {
                 Name = parameters[i].Name,
-                Value = GetValue(x),
+                Value = ValueConverter.ConvertToString(x),
             })
             .ToArray()
         };
-    }
-
-    private static string? GetValue(object? input)
-    {
-        if (input is null)
-        {
-            return null;
-        }
-
-        return input.ToString();
     }
 
     private class FakeDataCatalog : DataCatalog

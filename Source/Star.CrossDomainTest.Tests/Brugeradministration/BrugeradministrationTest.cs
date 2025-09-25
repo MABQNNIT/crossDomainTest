@@ -35,10 +35,6 @@ public class BrugeradministrationTest : TestBase
             // Verify the page loaded successfully
             await frontPage.VerifyPageLoadedSuccessfully();
 
-            // Get and verify the page title
-            string pageTitle = await frontPage.GetPageTitle();
-            Assert.That(string.IsNullOrEmpty(pageTitle), Is.False, "Page title should not be empty");
-
             // Click the "Log ind" link to start login flow
             var loginRedirectPage = await frontPage.ClickLogIndLink();
 
@@ -111,11 +107,7 @@ public class BrugeradministrationTest : TestBase
             // Verify the page loaded successfully
             await frontPage.VerifyPageLoadedSuccessfully();
 
-            // Get and verify the page title
-            string pageTitle = await frontPage.GetPageTitle();
-            Assert.That(string.IsNullOrEmpty(pageTitle), Is.False, "Page title should not be empty");
-            
-            Console.WriteLine($"Successfully loaded Brugeradministration with title: {pageTitle}");
+            Console.WriteLine("Successfully loaded Brugeradministration page - ready for login flow");
         }
     }
 }

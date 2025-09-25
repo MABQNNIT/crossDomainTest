@@ -55,7 +55,7 @@ public class JobAGTest : TestBase
 
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Ignore("Test is not ready yet")]
+    [Category("Miljoesikring")]
     public async Task CreateJobAd()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -81,7 +81,7 @@ public class JobAGTest : TestBase
 
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Ignore("Test is not ready yet")]
+    [Category("Miljoesikring")]
     public async Task CreateJobOrder()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();

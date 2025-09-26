@@ -7,16 +7,9 @@ using Star.Foundation.Framework.Configuration;
 using System.Text.RegularExpressions;
 
 namespace Star.CrossDomainTest.Tests.Brugeradministration;
-
-/// <summary>
-/// Brugeradministration UI tests
-/// These tests are restricted to T8 environment only for security and data consistency reasons.
-/// Tests automatically detect the environment from the brugeradministration URL in appsettings.json
-/// and skip execution if not running on T8.
-/// </summary>
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]
-[Category("UiTest")]
+[Category("Miljoesikring")]
 public class BrugeradministrationTest : TestBase
 {
     /// <summary>

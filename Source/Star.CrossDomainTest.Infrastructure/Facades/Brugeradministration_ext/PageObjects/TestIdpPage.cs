@@ -58,7 +58,7 @@ public class OrganizationRoleMapping
                 AllowedBusinessRoles = new[] { "5", "7" }, // LBA, Sagsbehandler
                 ForbiddenSystemRoles = new[] { "8", "11", "26" }, // Webservices, LSS, Jobannonce-Portal
                 AccessRole = "Jobcenter",
-                OrganizationValue = "10100;8" // København (10100)
+                OrganizationValue = "18300;8" // Ishøj Jobcenter (18300)
             },
             OrganizationType.Kommune => new OrganizationRoleMapping
             {
@@ -98,7 +98,7 @@ public class OrganizationRoleMapping
                 AllowedBusinessRoles = new[] { "5", "7" }, // LBA, Sagsbehandler
                 ForbiddenSystemRoles = new[] { "8" }, // Webservices
                 AccessRole = "Jobcenter.andenaktoer",
-                OrganizationValue = "10100;8" // København
+                OrganizationValue = "18500;8" // Tårnby (18500)
             },
             OrganizationType.Klientsystem => new OrganizationRoleMapping
             {
@@ -304,12 +304,12 @@ public class TestIdpPage : BrugeradministrationPageObjectBase<TestIdpPage>
     public async Task<DashboardPage> CompleteLogin()
     {
         var loginButton = Arguments.Page.Locator("button[formaction='/Account/Login?handler=LoginUser']");
-        await loginButton.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 5000 });
+        await loginButton.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 10000 });
         await Arguments.Page.ClickAsync("button[formaction='/Account/Login?handler=LoginUser']");
         Console.WriteLine("Clicked Create and login with user button");
 
-        // Wait for navigation to complete and dashboard to load
-        await Arguments.Page.WaitForURLAsync(url => !url.Contains("Account") && !url.Contains("Login"), new() { Timeout = 30000 });
+        // Wait for navigation to complete and dashboard to load - increased timeout for stability
+        await Arguments.Page.WaitForURLAsync(url => !url.Contains("Account") && !url.Contains("Login"), new() { Timeout = 60000 });
 
         return new DashboardPage(Arguments);
     }

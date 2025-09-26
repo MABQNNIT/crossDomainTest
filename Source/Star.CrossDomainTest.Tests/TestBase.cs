@@ -13,11 +13,14 @@ namespace Star.CrossDomainTest.Tests
             OwnerAttribute? testClassOwner = GetType().GetCustomAttributes<OwnerAttribute>(false).SingleOrDefault();
             TestContext.WriteLine($"Owner: {testOwner?.Team.ToString() ?? testClassOwner?.Team.ToString() ?? "Unknown"}");
 
+            // Always output logs so we can see what's happening even if test succeeds or gets stuck
+            await TestLogOutput.WriteToConsole(TestContext.CurrentContext.Test.FullName);
+
             if (TestContext.CurrentContext.Result.Outcome.Status != NUnit.Framework.Interfaces.TestStatus.Passed
                 && TestContext.CurrentContext.Result.Outcome.Status != NUnit.Framework.Interfaces.TestStatus.Skipped)
             {
                 // Azure DevOps automatically attaches StdOut as a log file for failed tests
-                await TestLogOutput.WriteToConsole(TestContext.CurrentContext.Test.FullName);
+                TestContext.WriteLine($"Test failed or skipped: {TestContext.CurrentContext.Result.Outcome.Status}");
             }
         }
     }

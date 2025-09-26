@@ -1,6 +1,6 @@
 ﻿using System.Reflection;
 
-namespace Star.CrossDomainTest.TestDataBuilder.DomainModel
+namespace Star.CrossDomainTest.TestDataBuilder
 {
     public static class Extensions
     {
@@ -27,18 +27,6 @@ namespace Star.CrossDomainTest.TestDataBuilder.DomainModel
         public static Type GetUnderlyingType(this Type type)
         {
             return Nullable.GetUnderlyingType(type) ?? type;
-        }
-
-        public static IEnumerable<CodeListItem> GetCodeListItems(this Type type)
-        {
-            Type actualType = type.GetUnderlyingType();
-            if (actualType.IsEnum)
-            {
-                foreach (object item in Enum.GetValues(actualType))
-                {
-                    yield return new CodeListItem(item.ToString()!, (int)item);
-                }
-            }
         }
 
         public static void Replace<T>(this List<T> list, T item, T replacement)

@@ -3,7 +3,6 @@ using Star.Borgerkommunikation.CrossDomainTest;
 using Star.CrossDomainTest.Common;
 using Star.CrossDomainTest.Common.BuilderInvocation;
 using Star.CrossDomainTest.Common.Helpers.Container;
-using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.Framework.Security;
@@ -26,7 +25,15 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
         protected virtual void OnTestPersonCreatorStarted(TestPersonCreatorStartedEventArgs args) => TestPersonCreatorStarted?.Invoke(this, args);
         protected virtual void OnTestPersonCreatorCompleted(TestPersonCreatorCompletedEventArgs args) => TestPersonCreatorCompleted?.Invoke(this, args);
 
-        public async Task<TestPerson> Invoke(IEnumerable<BuilderInstruction> builderInstructions, IContainerEnvironment environment, DateTime expiryDateTime, ISecurityContext securityContext, CancellationToken cancellationToken)
+        public async Task<TestPerson> Invoke(IEnumerable<BuilderInstruction> builderInstructions, DateTime expiryDateTime, ISecurityContext securityContext, CancellationToken cancellationToken)
+        {
+            var environmentBuilder = ContainerEnvironmentBuilderFactory.CreateFull();
+            IContainerEnvironment environment = await environmentBuilder.StartEnvironment(x => Task.CompletedTask);
+
+            return await Invoke(builderInstructions, environment, expiryDateTime, securityContext, cancellationToken);
+        }
+
+        private async Task<TestPerson> Invoke(IEnumerable<BuilderInstruction> builderInstructions, IContainerEnvironment environment, DateTime expiryDateTime, ISecurityContext securityContext, CancellationToken cancellationToken)
         {
             ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
             builder.TestPersonCreatorStarted += (s, e) => OnTestPersonCreatorStarted(e);

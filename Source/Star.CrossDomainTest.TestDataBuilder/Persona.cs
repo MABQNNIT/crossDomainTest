@@ -1,5 +1,4 @@
 ﻿using Star.CrossDomainTest.Common.BuilderInvocation;
-using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 using Star.CrossDomainTest.TestDataBuilder.PersonaProviderLogic;
 using System.Text;
 using System.Text.Json;

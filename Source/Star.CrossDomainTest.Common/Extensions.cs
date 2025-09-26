@@ -29,5 +29,10 @@ namespace Star.CrossDomainTest.Common
                 );
             }
         }
+
+        public static string Wrap(this string input, string prefix, string suffix)
+        {
+            return $"{prefix}{input}{suffix}";
+        }
     }
 }

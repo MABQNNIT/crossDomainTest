@@ -13,6 +13,7 @@ namespace Star.CrossDomainTest.TestDataBuilder
             return services
                 .AddScoped<ICancellationTokenManager, CancellationTokenManager>()
                 .AddTransient<IBuilderMethodExtractor, BuilderMethodExtractor>()
+                .AddTransient<IBuilderMethodDefinitionProvider, BuilderMethodDefinitionProvider>()
                 .AddTransient<IBuilderInvoker, BuilderInvoker>()
                 .AddTransient<ISyntheticPersonProvider, SyntheticPersonProvider>()
                 .AddSyntheticPersonStorage()

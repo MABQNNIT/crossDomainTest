@@ -103,6 +103,9 @@ public static class ValueConverter
             case DateTimeOffset dto:
                 return dto.ToString("o", Culture);
 
+            case DateOnly dateOnly:
+                return dateOnly.ToString("o", Culture);
+
             case IFormattable formattable:
                 // Brug altid InvariantCulture for at undgå komma/punktum-problemer
                 return formattable.ToString(null, Culture);

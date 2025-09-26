@@ -1,5 +1,4 @@
-﻿using Microsoft.OpenApi.Validations;
-using Microsoft.Playwright;
+﻿using Microsoft.Playwright;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
 public class CreateContactPersonPage : JobAGPageObjectBase<CreateContactPersonPage>

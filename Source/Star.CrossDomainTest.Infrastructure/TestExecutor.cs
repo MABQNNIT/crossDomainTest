@@ -18,6 +18,7 @@ using Star.CrossDomainTest.Infrastructure.Facades;
 using Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.Brugeradministration_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation_ext;
@@ -471,6 +472,18 @@ public class TestExecutor : IAsyncDisposable
         var page = await browserContext.NewPageAsync();
 
         return new AmpPortalTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("amportal")));
+    }
+
+    /// <summary>
+    /// Gives access to Brugeradministration for making UI tests in a strongly typed manner.
+    /// Requires that the Brugeradministration web app is accessible from the environment.
+    /// </summary>
+    public async Task<BrugeradministrationTestContext> CreateBrugeradministrationContext()
+    {
+        var browserContext = await GetBrowserContext(addSfUiCert: true);
+        var page = await browserContext.NewPageAsync();
+
+        return new BrugeradministrationTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("brugeradministration")));
     }
 
     /// <summary>

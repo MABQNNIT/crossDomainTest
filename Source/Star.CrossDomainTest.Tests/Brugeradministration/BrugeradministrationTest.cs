@@ -170,7 +170,7 @@ public class BrugeradministrationTest : TestBase
     }
 
     /// <summary>
-    /// Test CBA login for STAR organization (since STAR doesn't have LBA)
+    /// Test CBA login for STAR organization
     /// </summary>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]

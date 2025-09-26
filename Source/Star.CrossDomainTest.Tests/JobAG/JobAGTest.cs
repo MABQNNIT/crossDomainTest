@@ -1,5 +1,4 @@
 ﻿using Star.CrossDomainTest.Common;
-using Star.CrossDomainTest.Common.Helpers;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext;
@@ -14,12 +13,12 @@ public static class JobAGTestConfig
 {
     public static string GetJobAGUsername()
     {
-        return "" ?? throw new ApplicationException("JobAG:Username not found in configuration");
+        return "Marley16779" ?? throw new ApplicationException("JobAG:Username not found in configuration");
     }
 
     public static string GetJobAGPassword()
     {
-        return "" ?? throw new ApplicationException("JobAG:Username not found in configuration"); ;
+        return "StarTester1234!" ?? throw new ApplicationException("JobAG:Username not found in configuration"); ;
     }
 }
 
@@ -30,7 +29,7 @@ public class JobAGTest : TestBase
 {
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Ignore("Test user is not deployed to 2025-3")]
+    [Category("Miljoesikring")]
     public async Task SearchCVs()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -56,7 +55,7 @@ public class JobAGTest : TestBase
 
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Ignore("Test user is not deployed to 2025-3")]
+    [Category("Miljoesikring")]
     public async Task CreateJobAd()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -82,7 +81,7 @@ public class JobAGTest : TestBase
 
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Ignore("Test user is not deployed to 2025-3")]
+    [Category("Miljoesikring")]
     public async Task CreateJobOrder()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -130,12 +129,26 @@ public class JobAGTest : TestBase
 
         // Step 6: Handle organization selection if present (after submit)
         await frontPage.HandleOrganizationSelectionIfPresent(asUser);
-        await frontPage.WaitForLoggedInState();
 
         // Step 7: Assert we are logged in
-        bool isLoggedIn = await frontPage.IsLoggedIn();
+        bool isLoggedIn = await frontPage.WaitForLoggedInState();
         Assert.That(isLoggedIn, Is.True, "Should be logged in as 'Log ud' button is not present");
 
+        await Task.Delay(2000); // Small delay to load DOM
+
+        // Step 8: Handle contact person creation, if MitId user is not assigned.
+        if (frontPage.ShouldCreateContactPerson())
+        {
+            var createContactPersonPage = await frontPage.CreateContactPerson();
+            await createContactPersonPage.Goto();
+            bool canCreateContactPerson = await createContactPersonPage.CreateContactPerson();
+
+            Assert.That(canCreateContactPerson, Is.True, "Creating MitId user as a contact person was not possible");
+
+            await frontPage.Goto();
+        }
+
+        // Step 9: We have now properly landed on the front page and are ready to run tests.
         return frontPage;
     }
 }

@@ -97,19 +97,7 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
         });
     }
 
-    public async Task WaitForLoggedInState()
-    {
-        await Execute(async args =>
-        {
-            await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
-            await _logOutButton.WaitForAsync(new() { Timeout = 15000 });
-        });
-    }
 
-    public async Task<bool> IsLoggedIn()
-    {
-        return await _logOutButton.IsVisibleAsync();
-    }
 
     public bool ShouldCreateContactPerson()
     {

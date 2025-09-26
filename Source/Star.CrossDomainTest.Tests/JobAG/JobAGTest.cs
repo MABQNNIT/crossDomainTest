@@ -129,10 +129,9 @@ public class JobAGTest : TestBase
 
         // Step 6: Handle organization selection if present (after submit)
         await frontPage.HandleOrganizationSelectionIfPresent(asUser);
-        await frontPage.WaitForLoggedInState();
 
         // Step 7: Assert we are logged in
-        bool isLoggedIn = await frontPage.IsLoggedIn();
+        bool isLoggedIn = await frontPage.WaitForLoggedInState();
         Assert.That(isLoggedIn, Is.True, "Should be logged in as 'Log ud' button is not present");
 
         await Task.Delay(2000); // Small delay to load DOM

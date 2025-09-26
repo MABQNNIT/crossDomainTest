@@ -1,4 +1,5 @@
-﻿using Microsoft.Playwright;
+﻿using Microsoft.OpenApi.Validations;
+using Microsoft.Playwright;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
 public class CreateContactPersonPage : JobAGPageObjectBase<CreateContactPersonPage>
@@ -12,7 +13,8 @@ public class CreateContactPersonPage : JobAGPageObjectBase<CreateContactPersonPa
 
     public override async Task Goto()
     {
-        await Arguments.Page.GotoAsync($"{Arguments.BaseUri.ToString()}{Path}");
+        var url = TrimUrl(Path);
+        await Arguments.Page.GotoAsync(url);
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
     }
 

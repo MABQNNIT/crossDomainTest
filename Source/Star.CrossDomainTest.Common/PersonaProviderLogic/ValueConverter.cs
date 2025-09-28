@@ -84,7 +84,9 @@ public static class ValueConverter
     public static string? ConvertToString(object? value)
     {
         if (value == null)
+        {
             return null;
+        }
 
         switch (value)
         {
@@ -92,7 +94,7 @@ public static class ValueConverter
                 return s;
 
             case Enum e:
-                return e.ToString();
+                return Convert.ChangeType(e, Enum.GetUnderlyingType(e.GetType()))?.ToString();
 
             case Guid g:
                 return g.ToString();

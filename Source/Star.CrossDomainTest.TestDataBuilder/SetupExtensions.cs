@@ -15,7 +15,7 @@ namespace Star.CrossDomainTest.TestDataBuilder
                 .AddTransient<IBuilderMethodExtractor, BuilderMethodExtractor>()
                 .AddTransient<IBuilderMethodDefinitionProvider, BuilderMethodDefinitionProvider>()
                 .AddTransient<IBuilderInvoker, BuilderInvoker>()
-                .AddTransient<ISyntheticPersonProvider, SyntheticPersonProvider>()
+                .AddTransient<ISyntheticPersonManager, SyntheticPersonManager>()
                 .AddSyntheticPersonStorage()
                 .AddPersonaProvider();
         }

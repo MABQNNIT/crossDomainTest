@@ -2,7 +2,7 @@
 
 namespace Star.CrossDomainTest.TestDataBuilder
 {
-    public interface ISyntheticPersonProvider
+    public interface ISyntheticPersonManager
     {
         Task<SyntheticPerson?> GetPerson(string civilRegistrationIdentifier, CancellationToken cancellationToken);
         IAsyncEnumerable<SyntheticPerson> GetAllPersons(CancellationToken cancellationToken);

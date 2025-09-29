@@ -27,7 +27,7 @@ public class TestDataBuilderTest
         IServiceProvider serviceProvider = BuildServiceProvider();
         IBuilderInvoker builderInvoker = serviceProvider.GetRequiredService<IBuilderInvoker>();
 
-        var syntheticPersonProvider = serviceProvider.GetRequiredService<ISyntheticPersonProvider>();
+        var syntheticPersonProvider = serviceProvider.GetRequiredService<ISyntheticPersonManager>();
 
         DateTime expiryDateTime = DateTime.Now.AddDays(1);
         ISecurityContext securityContext = BuildSecurityContext();
@@ -51,7 +51,7 @@ public class TestDataBuilderTest
         IServiceProvider serviceProvider = BuildServiceProvider();
         IBuilderInvoker builderInvoker = serviceProvider.GetRequiredService<IBuilderInvoker>();
 
-        var syntheticPersonProvider = serviceProvider.GetRequiredService<ISyntheticPersonProvider>();
+        var syntheticPersonProvider = serviceProvider.GetRequiredService<ISyntheticPersonManager>();
 
         DateTime expiryDateTime = DateTime.Now.AddDays(1);
         ISecurityContext securityContext = BuildSecurityContext();
@@ -75,7 +75,7 @@ public class TestDataBuilderTest
         IServiceProvider serviceProvider = BuildServiceProvider();
         IBuilderInvoker builderInvoker = serviceProvider.GetRequiredService<IBuilderInvoker>();
 
-        var syntheticPersonProvider = serviceProvider.GetRequiredService<ISyntheticPersonProvider>();
+        var syntheticPersonProvider = serviceProvider.GetRequiredService<ISyntheticPersonManager>();
 
         DateTime expiryDateTime = DateTime.Now.AddDays(1);
         ISecurityContext securityContext = BuildSecurityContext();
@@ -101,7 +101,7 @@ public class TestDataBuilderTest
         IServiceProvider serviceProvider = BuildServiceProvider();
         IBuilderInvoker builderInvoker = serviceProvider.GetRequiredService<IBuilderInvoker>();
 
-        var syntheticPersonProvider = serviceProvider.GetRequiredService<ISyntheticPersonProvider>();
+        var syntheticPersonProvider = serviceProvider.GetRequiredService<ISyntheticPersonManager>();
 
         DateTime expiryDateTime = DateTime.Now.AddDays(1);
         ISecurityContext securityContext = BuildSecurityContext();
@@ -130,7 +130,7 @@ public class TestDataBuilderTest
 
         await using (TestExecutor executor = await TestExecutor.Create(testPersonBuilder, containerEnvironmentBuilder))
         {
-            var provider = executor.ServiceProvider.GetRequiredService<ISyntheticPersonProvider>();
+            var provider = executor.ServiceProvider.GetRequiredService<ISyntheticPersonManager>();
 
             var syntheticPerson = await provider.GetPerson(executor.TestPerson.CivilRegistrationIdentifier, CancellationToken.None);
             syntheticPerson.Should().NotBeNull();

@@ -10,12 +10,12 @@ schedules:
   #     include:
   #       - "2025-2/master"
   #   always: true
-  - cron: "15 * * * *" # Every hour at 20 minutes
-    displayName: t2,t13
-    branches:
-      include:
-        - "2025-2/master"
-    always: true
+  # - cron: "15 * * * *" # Every hour at 20 minutes
+  #   displayName: t2,t13
+  #   branches:
+  #     include:
+  #       - "2025-2/master"
+  #  always: true
   # - cron: "05 5 * * *" # 5 minutes past 5am
   #   displayName: t7,t11,t12
   #   branches:

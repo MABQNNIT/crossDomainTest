@@ -3,7 +3,7 @@ using System.Text;
 
 namespace Star.CrossDomainTest.Common.BuilderInvocation
 {
-    public class BuilderInstruction : ICloneable<BuilderInstruction>
+    public class BuilderInstruction
     {
         public required StarApplication? Application { get; init; }
 
@@ -11,17 +11,6 @@ namespace Star.CrossDomainTest.Common.BuilderInvocation
         public required string MethodId { get; init; }
 
         public required IEnumerable<ParameterValue> Parameters { get; init; }
-
-        public BuilderInstruction Clone()
-        {
-            return new BuilderInstruction
-            {
-                Application = Application,
-                MethodName = MethodName,
-                MethodId = MethodId,
-                Parameters = Parameters.Select(p => p.Clone()).ToList()
-            };
-        }
 
         public override string ToString()
         {

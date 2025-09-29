@@ -1,5 +1,4 @@
-﻿//using Star.AuthAccessEngine.CrossDomainTest;
-using Star.CrossDomainTest.Common;
+﻿using Star.CrossDomainTest.Common;
 using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 
 namespace Star.CrossDomainTest.TestDataBuilder.BuilderMethodExtraction

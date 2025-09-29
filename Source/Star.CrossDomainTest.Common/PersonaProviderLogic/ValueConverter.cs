@@ -8,14 +8,20 @@ public static class ValueConverter
 {
     private static readonly IFormatProvider Culture = CultureInfo.InvariantCulture;
 
-    public static object? ConvertFromString<T>(this string? value)
+    public static T? ConvertFromString<T>(this string? value)
     {
-        return ConvertFromString(value, typeof(T));
+        var result = ConvertFromString(value, typeof(T));
+        if (result is null)
+        {
+            return default;
+        }
+
+        return (T?)ConvertFromString(value, typeof(T));
     }
 
     public static object? ConvertFromString(this string? value, Type targetType)
     {
-        if (value is null)
+        if (value is null || string.IsNullOrEmpty(value))
         {
             return null;
         }

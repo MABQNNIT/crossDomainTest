@@ -85,7 +85,6 @@ internal class BuilderInstructionExtractor
     private static IEnumerable<BuilderInstruction> GetBuilderInstructions<T>(Action<T> action, StarApplication starApplication) where T : class, ITestPersonCreator
     {
         var invocations = new List<MethodInvocation>();
-        //var mock = new ProxyGenerator().CreateInterfaceProxyWithoutTarget<T>();
         var subBuilderMock = InvocationRecorder.Create<T>(null, invocations);
         action.Invoke(subBuilderMock);
 

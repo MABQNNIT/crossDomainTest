@@ -6,5 +6,6 @@ namespace Star.CrossDomainTest.TestDataBuilder
     {
         Task<SyntheticPerson?> GetPerson(string civilRegistrationIdentifier, CancellationToken cancellationToken);
         IAsyncEnumerable<SyntheticPerson> GetAllPersons(CancellationToken cancellationToken);
+        Task DeletePerson(string civilRegistrationIdentifier, CancellationToken cancellationToken);
     }
 }

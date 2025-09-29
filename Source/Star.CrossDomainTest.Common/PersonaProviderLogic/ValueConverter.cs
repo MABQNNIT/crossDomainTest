@@ -8,6 +8,11 @@ public static class ValueConverter
 {
     private static readonly IFormatProvider Culture = CultureInfo.InvariantCulture;
 
+    public static object? ConvertFromString<T>(string? value)
+    {
+        return ConvertFromString(value, typeof(T));
+    }
+
     public static object? ConvertFromString(string? value, Type targetType)
     {
         if (value is null)
@@ -92,6 +97,9 @@ public static class ValueConverter
         {
             case string s:
                 return s;
+
+            case byte[] s:
+                return Convert.ToBase64String(s);
 
             case Enum e:
                 return Convert.ChangeType(e, Enum.GetUnderlyingType(e.GetType()))?.ToString();

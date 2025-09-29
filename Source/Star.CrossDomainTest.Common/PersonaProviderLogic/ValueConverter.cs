@@ -8,12 +8,12 @@ public static class ValueConverter
 {
     private static readonly IFormatProvider Culture = CultureInfo.InvariantCulture;
 
-    public static object? ConvertFromString<T>(string? value)
+    public static object? ConvertFromString<T>(this string? value)
     {
         return ConvertFromString(value, typeof(T));
     }
 
-    public static object? ConvertFromString(string? value, Type targetType)
+    public static object? ConvertFromString(this string? value, Type targetType)
     {
         if (value is null)
         {
@@ -86,7 +86,7 @@ public static class ValueConverter
         return typeConverter.ConvertFromString(value);
     }
 
-    public static string? ConvertToString(object? value)
+    public static string? ConvertToString(this object? value)
     {
         if (value == null)
         {

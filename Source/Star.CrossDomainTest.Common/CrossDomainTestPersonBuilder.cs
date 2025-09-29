@@ -384,7 +384,7 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     }
 
     [Description("Personkategori")]
-    public ICrossDomainTestPersonBuilder WithPersonCategory(PersonCategoryTypeCodeList personCategory, ContactGroupTypeCodeList? contactGroup = ContactGroupTypeCodeList.Kontanthjaelpsmodtager, DateTime? incidentDate = null, Guid? externalIdentifier = null, string correctionComment = "Personkategori rettet", bool deleteMe = true, bool? deleteMe2 = true, Guid? myGuid = null, DateOnly? myDateOnly = null, byte[]? myByteArray = null)
+    public ICrossDomainTestPersonBuilder WithPersonCategory(PersonCategoryTypeCodeList personCategory, ContactGroupTypeCodeList? contactGroup = ContactGroupTypeCodeList.Kontanthjaelpsmodtager, DateTime? incidentDate = null, Guid? externalIdentifier = null, string correctionComment = "Personkategori rettet")
     {
         _kontaktforloebTestPersonCreatorActions.Add(creator => creator?.WithPersonkategori(personCategory, incidentDate, externalIdentifier));
         _borgerindsatsTestPersonCreatorActions.Add(creator => creator?.WithPersonkategori(personCategory, incidentDate, externalIdentifier));

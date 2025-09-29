@@ -10,6 +10,7 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
         event EventHandler<TestPersonCreatorStartedEventArgs>? TestPersonCreatorStarted;
         event EventHandler<TestPersonCreatorCompletedEventArgs>? TestPersonCreatorCompleted;
 
+        IEnumerable<StarApplication> GetActiveApplications();
         Task<TestPerson> Invoke(IEnumerable<BuilderInstruction> builderInstructions, DateTime expiryDateTime, ISecurityContext securityContext, CancellationToken cancellationToken);
     }
 }

@@ -5,6 +5,7 @@ using Star.CrossDomainTest.Common.BuilderInvocation;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
+using Star.Foundation.Framework.CancellationTokenHandling;
 using Star.Foundation.Framework.Security;
 using Star.JobSearch.CrossDomainTest;
 using Star.Kontaktforloeb.CrossDomainTest;
@@ -19,18 +20,88 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
 {
     internal class BuilderInvoker : IBuilderInvoker
     {
+        private readonly ICancellationTokenManager _cancellationTokenManager;
+
         public event EventHandler<TestPersonCreatorStartedEventArgs>? TestPersonCreatorStarted;
         public event EventHandler<TestPersonCreatorCompletedEventArgs>? TestPersonCreatorCompleted;
 
         protected virtual void OnTestPersonCreatorStarted(TestPersonCreatorStartedEventArgs args) => TestPersonCreatorStarted?.Invoke(this, args);
         protected virtual void OnTestPersonCreatorCompleted(TestPersonCreatorCompletedEventArgs args) => TestPersonCreatorCompleted?.Invoke(this, args);
 
+        public BuilderInvoker(ICancellationTokenManager cancellationTokenManager)
+        {
+            _cancellationTokenManager = cancellationTokenManager;
+        }
+
         public async Task<TestPerson> Invoke(IEnumerable<BuilderInstruction> builderInstructions, DateTime expiryDateTime, ISecurityContext securityContext, CancellationToken cancellationToken)
         {
+            _cancellationTokenManager.SetCancellationToken(cancellationToken);
+
             var environmentBuilder = ContainerEnvironmentBuilderFactory.CreateFull();
             IContainerEnvironment environment = await environmentBuilder.StartEnvironment(x => Task.CompletedTask);
 
             return await Invoke(builderInstructions, environment, expiryDateTime, securityContext, cancellationToken);
+        }
+
+        public IEnumerable<StarApplication> GetActiveApplications()
+        {
+            var environmentBuilder = ContainerEnvironmentBuilderFactory.CreateFull();
+
+            if (environmentBuilder.ActiveEnvironments.HasBorgerkommunikation)
+            {
+                yield return StarApplication.Borgerkommunikation;
+            }
+
+            if (environmentBuilder.ActiveEnvironments.HasBorgerindsats)
+            {
+                yield return StarApplication.Borgerindsats;
+            }
+
+            if (environmentBuilder.ActiveEnvironments.HasKontaktforloeb)
+            {
+                yield return StarApplication.Kontaktforloeb;
+            }
+
+            if (environmentBuilder.ActiveEnvironments.HasMatch)
+            {
+                yield return StarApplication.Match;
+            }
+
+            if (environmentBuilder.ActiveEnvironments.HasVirksomhedsIndsats)
+            {
+                yield return StarApplication.Virksomhedsindsats;
+            }
+
+            if (environmentBuilder.ActiveEnvironments.HasVisiteringOgStatus)
+            {
+                yield return StarApplication.VisiteringOgStatus;
+            }
+
+            if (environmentBuilder.ActiveEnvironments.HasYdelsesudstilling)
+            {
+                yield return StarApplication.Ydelsesudstilling;
+            }
+
+            if (environmentBuilder.ActiveEnvironments.HasMedlemskabstilknytning)
+            {
+                yield return StarApplication.Medlemskabstilknytning;
+            }
+
+            if (environmentBuilder.ActiveEnvironments.HasEksterneData)
+            {
+                yield return StarApplication.EksterneData;
+            }
+
+            if (environmentBuilder.ActiveEnvironments.HasEksternKommunikation)
+            {
+                yield return StarApplication.EksternKommunikation;
+            }
+
+            if (environmentBuilder.ActiveEnvironments.HasJobSearch)
+            {
+                yield return StarApplication.JobSearch;
+            }
+            // NOTE: AuthAccess og Taxonomy udelades fra denne liste, da der ikke dannes borgere i disse
         }
 
         private async Task<TestPerson> Invoke(IEnumerable<BuilderInstruction> builderInstructions, IContainerEnvironment environment, DateTime expiryDateTime, ISecurityContext securityContext, CancellationToken cancellationToken)

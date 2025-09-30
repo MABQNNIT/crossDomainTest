@@ -14,7 +14,7 @@ using Star.Kontaktforloeb.CodeLists;
 using Star.VisiteringOgStatus.ClientApi.V1.Aktivitetstillaeg;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.EksterneDataTestContext;
 
-namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
+namespace Star.CrossDomainTest.Tests.DFDG.EksterneData.EventPublishing
 {
     [TestFixture]
     public class PublishingEventForCprChangedTest : TestBase

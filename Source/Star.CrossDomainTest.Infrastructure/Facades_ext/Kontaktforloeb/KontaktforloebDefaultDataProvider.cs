@@ -2,7 +2,7 @@
 using Star.Kontaktforloeb.ClientApi.V1.AfholdtSamtale;
 using Star.Kontaktforloeb.CodeLists;
 
-namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
+namespace Star.CrossDomainTest.Infrastructure.Facades_ext.Kontaktforloeb
 {
     internal class KontaktforloebDefaultDataProvider : IKontaktforloebDefaultDataProvider
     {
@@ -100,16 +100,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
             throw new NotImplementedException();
         }
 
-        public DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
         public FristV1Facade.CreateFristRequestDtoWrapper GetDefaultDataForCreateFristInFristV1Facade()
         {
             throw new NotImplementedException();
@@ -201,5 +191,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Kontaktforloeb
         public IndkaldelseV2Facade.UpdateAuthorityParticipantRequestDtoWrapper GetDefaultDataForUpdateAuthorityParticipantInIndkaldelseV2Facade() => throw new NotImplementedException();
 
         public IndkaldelseV2Facade.UpdateBookingRequestDtoWrapper GetDefaultDataForUpdateBookingInIndkaldelseV2Facade() => throw new NotImplementedException();
+
+        public Facades.Kontaktforloeb.DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public Facades.Kontaktforloeb.DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

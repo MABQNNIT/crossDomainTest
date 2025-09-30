@@ -1,7 +1,7 @@
 ﻿using Star.Foundation.Framework.Security;
 using System.Text;
 
-namespace Star.CrossDomainTest.Common.BuilderInvocation
+namespace Star.CrossDomainTest.Common.PersonaProviderLogic
 {
     public class BuilderInstruction
     {

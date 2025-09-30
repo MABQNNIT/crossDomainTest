@@ -1,6 +1,6 @@
 ﻿using Star.CrossDomainTest.Common.Helpers.Container;
 
-namespace Star.CrossDomainTest.Common.Helpers.EventMonitor;
+namespace Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
 
 internal static class LogReader
 {

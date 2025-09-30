@@ -1,4 +1,6 @@
-﻿namespace Star.CrossDomainTest.Common.Helpers.Event;
+﻿using Star.CrossDomainTest.Common.Helpers.Event;
+
+namespace Star.CrossDomainTest.Infrastructure.Helpers.Event;
 
 public static class PublishedEventParser
 {

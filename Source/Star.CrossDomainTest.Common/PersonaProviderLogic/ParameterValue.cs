@@ -1,4 +1,4 @@
-﻿namespace Star.CrossDomainTest.Common.BuilderInvocation
+﻿namespace Star.CrossDomainTest.Common.PersonaProviderLogic
 {
     public class ParameterValue
     {

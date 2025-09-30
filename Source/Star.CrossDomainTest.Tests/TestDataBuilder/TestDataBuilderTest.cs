@@ -1,12 +1,12 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Star.CrossDomainTest.Common;
-using Star.CrossDomainTest.Common.BuilderInvocation;
 using Star.CrossDomainTest.Common.DataAccess;
 using Star.CrossDomainTest.Common.Features.BatchJobs;
 using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.PersonaProviderLogic;
+using Star.CrossDomainTest.Common.Teleporter.Export;
 using Star.CrossDomainTest.Infrastructure.Attributes;
-using Star.CrossDomainTest.Teleporter.Export;
 using Star.CrossDomainTest.TestDataBuilder;
 using Star.CrossDomainTest.TestDataBuilder.BuilderInvocation;
 using Star.Foundation.CodeLists;

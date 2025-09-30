@@ -1,5 +1,5 @@
 ﻿using Star.CrossDomainTest.Common;
-using Star.CrossDomainTest.Common.BuilderInvocation;
+using Star.CrossDomainTest.Common.PersonaProviderLogic;
 
 namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
 {

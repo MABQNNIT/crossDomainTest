@@ -1,5 +1,4 @@
-﻿using Star.CrossDomainTest.Common.BuilderInvocation;
-using Star.CrossDomainTest.Common.PersonaProviderLogic;
+﻿using Star.CrossDomainTest.Common.PersonaProviderLogic;
 using System.Reflection;
 
 namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation

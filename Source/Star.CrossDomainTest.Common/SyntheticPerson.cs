@@ -1,4 +1,4 @@
-﻿using Star.CrossDomainTest.Common.BuilderInvocation;
+﻿using Star.CrossDomainTest.Common.PersonaProviderLogic;
 using Star.Foundation.Framework.Security;
 
 namespace Star.CrossDomainTest.Common

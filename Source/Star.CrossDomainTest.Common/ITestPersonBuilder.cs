@@ -7,6 +7,7 @@ using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.Framework.Security;
+using Star.Foundation.Framework.Logging.Audit;
 using Star.JobSearch.CrossDomainTest;
 using Star.Kontaktforloeb.CrossDomainTest;
 using Star.Match.CrossDomainTest;
@@ -23,7 +24,7 @@ namespace Star.CrossDomainTest.Common
         event EventHandler<TestPersonCreatorStartedEventArgs>? TestPersonCreatorStarted;
         event EventHandler<TestPersonCreatorCompletedEventArgs>? TestPersonCreatorCompleted;
 
-        Task<TestPerson> Build(IContainerEnvironment containerEnvironment, ISecurityContext securityContext, DateTime expiryDateTime, CancellationToken cancellationToken);
+        Task<TestPerson> Build(IContainerEnvironment containerEnvironment, ISecurityContext securityContext, DateTime expiryDateTime, IAuditLogger auditLogger, CancellationToken cancellationToken);
         //ICrossDomainTestPersonBuilder DemoBool(bool mandatoryBool, bool? nullableBool, bool boolWithDefault = true, bool? nullableBoolWithDefault = true);
         //ICrossDomainTestPersonBuilder DemoCodeList(ContactGroupTypeCodeList mandatoryCodeList, ContactGroupTypeCodeList? nullableCodeList, ContactGroupTypeCodeList mandatoryCodeListWithDefaultValue = ContactGroupTypeCodeList.Kontanthjaelpsmodtager, ContactGroupTypeCodeList? nullableCodeListWithDefaultValue = ContactGroupTypeCodeList.Revalidering);
         //ICrossDomainTestPersonBuilder DemoDateTime(DateTime mandatoryDateTime, DateTime? nullableDateTime, DateOnly mandatoryDate, DateOnly? nullableDate);

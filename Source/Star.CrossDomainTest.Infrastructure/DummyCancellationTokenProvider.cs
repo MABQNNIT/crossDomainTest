@@ -1,6 +1,6 @@
 ﻿using Star.Foundation.Framework.CancellationTokenHandling;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+namespace Star.CrossDomainTest.Infrastructure;
 
 internal class DummyCancellationTokenProvider : ICancellationTokenProvider
 {

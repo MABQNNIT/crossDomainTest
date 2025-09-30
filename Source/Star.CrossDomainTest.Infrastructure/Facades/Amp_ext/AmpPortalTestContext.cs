@@ -1,6 +1,7 @@
-﻿using Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext.PageObjects;
+﻿using Star.CrossDomainTest.Infrastructure.Facades.Amp_ext.PageObjects;
+using Star.CrossDomainTest.Infrastructure.Ui;
 
-namespace Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext;
+namespace Star.CrossDomainTest.Infrastructure.Facades.Amp_ext;
 
 public class AmpPortalTestContext : UiTestContextBase
 {

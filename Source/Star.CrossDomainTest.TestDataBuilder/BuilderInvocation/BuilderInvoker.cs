@@ -1,11 +1,12 @@
 ﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CrossDomainTest;
 using Star.CrossDomainTest.Common;
-using Star.CrossDomainTest.Common.BuilderInvocation;
 using Star.CrossDomainTest.Common.Helpers.Container;
+using Star.CrossDomainTest.Common.PersonaProviderLogic;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.Framework.CancellationTokenHandling;
+using Star.Foundation.Framework.Logging.Audit;
 using Star.Foundation.Framework.Security;
 using Star.JobSearch.CrossDomainTest;
 using Star.Kontaktforloeb.CrossDomainTest;
@@ -21,16 +22,17 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
     internal class BuilderInvoker : IBuilderInvoker
     {
         private readonly ICancellationTokenManager _cancellationTokenManager;
-
+        private readonly IAuditLogger _auditLogger;
         public event EventHandler<TestPersonCreatorStartedEventArgs>? TestPersonCreatorStarted;
         public event EventHandler<TestPersonCreatorCompletedEventArgs>? TestPersonCreatorCompleted;
 
         protected virtual void OnTestPersonCreatorStarted(TestPersonCreatorStartedEventArgs args) => TestPersonCreatorStarted?.Invoke(this, args);
         protected virtual void OnTestPersonCreatorCompleted(TestPersonCreatorCompletedEventArgs args) => TestPersonCreatorCompleted?.Invoke(this, args);
 
-        public BuilderInvoker(ICancellationTokenManager cancellationTokenManager)
+        public BuilderInvoker(ICancellationTokenManager cancellationTokenManager, IAuditLogger auditLogger)
         {
             _cancellationTokenManager = cancellationTokenManager;
+            _auditLogger = auditLogger;
         }
 
         public async Task<TestPerson> Invoke(IEnumerable<BuilderInstruction> builderInstructions, DateTime expiryDateTime, ISecurityContext securityContext, CancellationToken cancellationToken)
@@ -155,7 +157,7 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
                 }
             }
 
-            return await builder.Build(environment, securityContext, expiryDateTime, cancellationToken);
+            return await builder.Build(environment, securityContext, expiryDateTime, _auditLogger, cancellationToken);
         }
     }
 }

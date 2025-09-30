@@ -1,6 +1,5 @@
 ﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CrossDomainTest;
-using Star.CrossDomainTest.Common.BuilderInvocation;
 using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;

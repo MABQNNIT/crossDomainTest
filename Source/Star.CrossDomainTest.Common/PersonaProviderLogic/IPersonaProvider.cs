@@ -1,6 +1,4 @@
-﻿using Star.CrossDomainTest.Common.BuilderInvocation;
-
-namespace Star.CrossDomainTest.Common.PersonaProviderLogic
+﻿namespace Star.CrossDomainTest.Common.PersonaProviderLogic
 {
     public interface IPersonaProvider
     {

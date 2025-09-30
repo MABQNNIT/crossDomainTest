@@ -1,6 +1,6 @@
 ﻿using Star.CrossDomainTest.Common;
-using Star.CrossDomainTest.Common.BuilderInvocation;
 using Star.CrossDomainTest.Common.Helpers.TestUtils;
+using Star.CrossDomainTest.Common.PersonaProviderLogic;
 using Star.Foundation.Framework.Security;
 
 namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation

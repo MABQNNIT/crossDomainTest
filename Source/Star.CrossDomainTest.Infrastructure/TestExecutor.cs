@@ -10,14 +10,14 @@ using Star.CrossDomainTest.Common.Helpers;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Common.Helpers.Cpr;
-using Star.CrossDomainTest.Common.Helpers.Event;
-using Star.CrossDomainTest.Common.Helpers.EventMonitor;
 using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.CrossDomainTest.Common.Helpers.TestUtils;
+using Star.CrossDomainTest.Common.Teleporter.Export;
 using Star.CrossDomainTest.Infrastructure.Facades;
-using Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.Amp_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.Brugeradministration_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData;
 using Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation_ext;
@@ -43,22 +43,26 @@ using Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext;
-using Star.CrossDomainTest.Teleporter.Export;
+using Star.CrossDomainTest.Infrastructure.Facades_ext.Kontaktforloeb;
+using Star.CrossDomainTest.Infrastructure.Helpers.Event;
+using Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
 using Star.CrossDomainTest.TestDataBuilder;
 using Star.Foundation.CodeLists;
 using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.Configuration;
 using Star.Foundation.Framework.Extensions;
+using Star.Foundation.Framework.Logging.Audit;
+using Star.Foundation.WebApiCore.Audit;
 using System.Net.Http;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+namespace Star.CrossDomainTest.Infrastructure;
 
 /// <summary>
 /// TestExecutor is responsible for creating a test environment which has all the necessary test data and dependencies
 /// Each test should create exactly one new instance of TestExecutor and use it to execute the test.
 ///
 /// Remember to surround TestExecutor with an 'await using' statement to ensure that the environment is disposed after the test has run.
-/// Sample usage: See <seealso cref="Star.CrossDomainTest.Tests.Examples.DemoApp"/>
+/// Sample usage: See <seealso cref="CrossDomainTest.Tests.Examples.DemoApp"/>
 /// </summary>
 public class TestExecutor : IAsyncDisposable
 {
@@ -85,7 +89,7 @@ public class TestExecutor : IAsyncDisposable
     private IBrowserContext? _context;
     public const bool ShowRunningBrowser = false;
 
-    private const int DEFAULT_UI_TIMEOUT_SECONDS = 120;
+    public const int DEFAULT_UI_TIMEOUT_SECONDS = 120;
 
     /// <summary>
     /// Clients should use TestExecutor.Create(...) to create a new instance of TestExecutor.
@@ -154,7 +158,8 @@ public class TestExecutor : IAsyncDisposable
 
     private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, ISecurityContext securityContext, DateTime expiryDateTime, ICrossDomainTestPersonBuilder builder)
     {
-        TestPerson testPerson = await builder.Build(environment, securityContext, expiryDateTime, CancellationToken.None);
+        await using var sp = BuildServiceProvider();
+        TestPerson testPerson = await builder.Build(environment, securityContext, expiryDateTime, sp.GetRequiredService<IAuditLogger>(), CancellationToken.None);
 
         return new TestExecutor(environment, testPerson);
     }
@@ -241,7 +246,7 @@ public class TestExecutor : IAsyncDisposable
     /// Sets up the DI-container for the test.
     /// Add here if you need to add more services to the service provider.
     /// </summary>
-    private IServiceProvider BuildServiceProvider()
+    private static ServiceProvider BuildServiceProvider()
     {
         IServiceCollection services = new ServiceCollection();
         AddFeatureManagementDependencies(services);
@@ -300,12 +305,13 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<ISecurityContextProvider, SecurityContextProvider>();
 
         IConfiguration con = ConfigurationHelper.GetStarConfigurationRoot();
-        services.AddSingleton<IConfiguration>(x => con);
+        services.AddSingleton(x => con);
         services.AddCertificateLoader(ClientCertificateFactory.StarClientCertificate.CertificateKey, con.GetSection("DFDGCertInfo"));
         services.AddCertificateLoader(ClientCertificateFactory.AKasseClientCertificate.CertificateKey, con.GetSection("DFDGCertInfo")); //TODO: correct path
         services.AddCertificateLoader(ClientCertificateFactory.JobCenterClientCertificate.CertificateKey, con.GetSection("DFDGCertInfo")); //TODO: correct path
         services.AddTestDataBuilder();
         services.AddTeleporterExport();
+        services.AddAuditLogger<CrossDomainAuditLogger>();
         return services.BuildServiceProvider();
     }
 
@@ -519,6 +525,18 @@ public class TestExecutor : IAsyncDisposable
     }
 
     /// <summary>
+    /// Gives access to Brugeradministration for making UI tests in a strongly typed manner.
+    /// Requires that the Brugeradministration web app is accessible from the environment.
+    /// </summary>
+    public async Task<BrugeradministrationTestContext> CreateBrugeradministrationContext()
+    {
+        var browserContext = await GetBrowserContext(addSfUiCert: true);
+        var page = await browserContext.NewPageAsync();
+
+        return new BrugeradministrationTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("brugeradministration")));
+    }
+
+    /// <summary>
     /// Gives access to LSS for making UI tests in a strongly typed manner.
     /// Requires that the LSS web app is added to the environment.
     /// </summary>
@@ -682,5 +700,17 @@ public class TestExecutor : IAsyncDisposable
     public static async Task<IContainerEnvironment> StartReusableEnvironment(IContainerEnvironmentBuilder environmentBuilder)
     {
         return await environmentBuilder.StartEnvironment(OnAfterDatabaseStartup);
+    }
+
+    public class CrossDomainAuditLogger : AuditLoggerBase<CrossDomainAuditLogger>
+    {
+        public CrossDomainAuditLogger(ILogger<CrossDomainAuditLogger> logger) : base(logger)
+        {
+        }
+
+        protected override string GetUser()
+        {
+            return "CrossDomainTest-app";
+        }
     }
 }

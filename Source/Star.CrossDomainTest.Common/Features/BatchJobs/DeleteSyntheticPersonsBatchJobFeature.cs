@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using Star.CrossDomainTest.Common.DataAccess;
-using Star.CrossDomainTest.Teleporter.Export;
+using Star.CrossDomainTest.Common.Teleporter.Export;
 using Star.Foundation.Framework.Cqs;
 
 namespace Star.CrossDomainTest.Common.Features.BatchJobs

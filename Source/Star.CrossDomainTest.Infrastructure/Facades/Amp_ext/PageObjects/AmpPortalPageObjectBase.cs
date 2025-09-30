@@ -1,6 +1,6 @@
 ﻿using Microsoft.Playwright;
 
-namespace Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext.PageObjects;
+namespace Star.CrossDomainTest.Infrastructure.Facades.Amp_ext.PageObjects;
 
 public class AmpPortalPageObjectBase<T> : PageObjectBase<T> where T : PageObjectBase<T>
 {

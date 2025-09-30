@@ -7,7 +7,7 @@ namespace Star.CrossDomainTest.Migrations.Runner
     {
         static int Main(string[] args)
         {
-            return new StarMigrationRunner().Run(migrationAssembly: typeof(AddTables).Assembly);
+            return new StarMigrationRunner().Run(migrationAssembly: typeof(AddInitialTablesForCrossDomainTest).Assembly);
         }
     }
 }

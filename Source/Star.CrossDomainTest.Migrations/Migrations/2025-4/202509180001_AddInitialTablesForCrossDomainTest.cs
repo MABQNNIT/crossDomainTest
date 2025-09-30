@@ -4,7 +4,7 @@ using Star.Foundation.Migrations.Framework;
 namespace Star.CrossDomainTest.Migrations.Migrations._2025_4
 {
     [Migration(202509180001)]
-    public class AddTables : StarMigrationBase
+    public class AddInitialTablesForCrossDomainTest : StarMigrationBase
     {
         public override void Up()
         {

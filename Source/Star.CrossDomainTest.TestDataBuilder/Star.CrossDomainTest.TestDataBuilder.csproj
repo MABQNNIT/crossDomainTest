@@ -30,6 +30,7 @@
 	<ItemGroup>
 		<!-- Byg imod Common, men gør den privat så den ikke bliver en dependency -->
 		<ProjectReference Include="..\Star.CrossDomainTest.Common\Star.CrossDomainTest.Common.csproj" PrivateAssets="all" />
+		<ProjectReference Include="..\Star.CrossDomainTest.Migrations\Star.CrossDomainTest.Migrations.csproj" PrivateAssets="all"  />
 	</ItemGroup>
 	<PropertyGroup>
 		<TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);CopyProjectReferencesToPackage</TargetsForTfmSpecificBuildOutput>

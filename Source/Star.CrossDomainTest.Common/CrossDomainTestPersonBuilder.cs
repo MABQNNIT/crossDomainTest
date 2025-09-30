@@ -358,31 +358,6 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
         return this;
     }
 
-    public ICrossDomainTestPersonBuilder DemoCodeList(ContactGroupTypeCodeList mandatoryCodeList, ContactGroupTypeCodeList? nullableCodeList, ContactGroupTypeCodeList mandatoryCodeListWithDefaultValue = ContactGroupTypeCodeList.Kontanthjaelpsmodtager, ContactGroupTypeCodeList? nullableCodeListWithDefaultValue = ContactGroupTypeCodeList.Revalidering)
-    {
-        return this;
-    }
-
-
-    public ICrossDomainTestPersonBuilder DemoGuid(Guid mandatoryGuid, Guid? nullableGuid)
-    {
-        return this;
-    }
-
-    public ICrossDomainTestPersonBuilder DemoBool(bool mandatoryBool, bool? nullableBool, bool boolWithDefault = true, bool? nullableBoolWithDefault = true)
-    {
-        return this;
-    }
-
-    public ICrossDomainTestPersonBuilder DemoDateTime(DateTime mandatoryDateTime, DateTime? nullableDateTime, DateOnly mandatoryDate, DateOnly? nullableDate)
-    {
-        return this;
-    }
-    public ICrossDomainTestPersonBuilder DemoString(string mandatoryString, string? nullableString, string mandatoryStringWithDefaultValue = "test", string? nullablemStringWithDefaultValue = "test")
-    {
-        return this;
-    }
-
     [Description("Personkategori")]
     public ICrossDomainTestPersonBuilder WithPersonCategory(PersonCategoryTypeCodeList personCategory, ContactGroupTypeCodeList? contactGroup = ContactGroupTypeCodeList.Kontanthjaelpsmodtager, DateTime? incidentDate = null, Guid? externalIdentifier = null, string correctionComment = "Personkategori rettet")
     {
@@ -497,8 +472,6 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
         .Where(t => t is not null)!
         .ToList();
 
-
-
         await Task.WhenAll(tasks);
 
         return new TestPerson(cpr, _jobCenterCode, _unemploymentFundCode);
@@ -578,5 +551,4 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
         public double? Latitude { get; init; }
         public double? Longitude { get; init; }
     }
-
 }

@@ -16,7 +16,7 @@
 		<PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2025.4.37" />
 		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.20" />
 		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.10" />
-		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.35" />
+		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.39" />
     <PackageReference Include="Castle.Core" Version="5.2.1" />
     <PackageReference Include="System.Linq.Async" Version="6.0.3" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1" />

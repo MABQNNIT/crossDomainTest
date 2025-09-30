@@ -51,7 +51,7 @@ parameters:
 
   - name: Charts
     type: object
-    default:
+    default: 
       - pipelineChartName: CrossDomainTest
         chartName: cross-domain-test
         chartPath: charts/cross-domain-test

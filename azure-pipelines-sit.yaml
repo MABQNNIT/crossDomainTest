@@ -45,9 +45,6 @@ parameters:
       - pipelineServiceName: CrossDomainTestTestDataBuilder
         appType: dotnet
         projectFilePath: Source/Star.CrossDomainTest.TestDataBuilder/Star.CrossDomainTest.TestDataBuilder.csproj
-      - pipelineServiceName: CrossDomainTestTeleporter
-        appType: dotnet
-        projectFilePath: Source/Star.CrossDomainTest.Common/Star.CrossDomainTest.Common.csproj
       - pipelineServiceName: CrossDomainTestMigrations
         appType: dotnet
         projectFilePath: Source/Star.CrossDomainTest.Migrations/Star.CrossDomainTest.Migrations.csproj

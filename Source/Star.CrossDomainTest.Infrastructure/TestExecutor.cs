@@ -83,7 +83,7 @@ public class TestExecutor : IAsyncDisposable
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
-    public const bool ShowRunningBrowser = false;
+    public const bool ShowRunningBrowser = true;
 
     public const int DEFAULT_UI_TIMEOUT_SECONDS = 120;
 
@@ -537,7 +537,7 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public async Task<JobnetTestContext> CreateExternalJobnetContext()
     {
-        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 60);
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 30);
         IPage page = await browserContext.NewPageAsync();
         return new JobnetTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("jobnetUi")));
     }

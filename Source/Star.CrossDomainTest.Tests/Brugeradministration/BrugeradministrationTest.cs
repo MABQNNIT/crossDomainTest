@@ -2,14 +2,14 @@ using Star.CrossDomainTest.Common;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Brugeradministration_ext.PageObjects;
-using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.Foundation.Framework.Configuration;
+using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using System.Text.RegularExpressions;
 
 namespace Star.CrossDomainTest.Tests.Brugeradministration;
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]
-[Category("Miljoesikring")]
+//[Category("Miljoesikring")]
 public class BrugeradministrationTest : TestBase
 {
     /// <summary>

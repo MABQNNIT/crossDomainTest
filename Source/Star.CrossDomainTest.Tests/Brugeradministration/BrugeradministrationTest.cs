@@ -9,7 +9,6 @@ using System.Text.RegularExpressions;
 namespace Star.CrossDomainTest.Tests.Brugeradministration;
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]
-//[Category("Miljoesikring")]
 public class BrugeradministrationTest : TestBase
 {
     /// <summary>
@@ -43,7 +42,7 @@ public class BrugeradministrationTest : TestBase
     /// </summary>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
+    //[Category("Miljoesikring")]
     [TestCase(OrganizationType.AKasse)]
     [TestCase(OrganizationType.JobCenter)]
     [TestCase(OrganizationType.Kommune)]
@@ -100,7 +99,7 @@ public class BrugeradministrationTest : TestBase
     /// </summary>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
+    //[Category("Miljoesikring")]
     [TestCase(OrganizationType.STAR)]
     public async Task Perform_CBA_Login_Flow_For_STAR(OrganizationType orgType)
     {

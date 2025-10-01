@@ -608,7 +608,14 @@ public class TestExecutor : IAsyncDisposable
         TestContext testContext = TestContext.CurrentContext;
 
         string prefix = ServiceProvider.GetRequiredService<IConfiguration>().GetValue<string>("TestResultsPath") ?? "/app/playwright/";
-        string outputFolder = prefix + $"videos/{testContext.Test.ClassName}/{testContext.Test.Name}/";
+        string videoFolder = Path.Combine(prefix, "videos");
+
+        if (!Directory.Exists(videoFolder))
+        {
+            Directory.CreateDirectory(videoFolder);
+        }
+
+        string outputFolder = videoFolder + $"/{testContext.Test.ClassName}/{testContext.Test.Name}/";
 
         _playwright ??= await Playwright.CreateAsync();
         _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()

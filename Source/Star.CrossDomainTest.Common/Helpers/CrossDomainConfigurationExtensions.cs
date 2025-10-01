@@ -10,8 +10,7 @@ namespace Star.CrossDomainTest.Common.Helpers
 
         public static string GetConnectionString(this DatabaseContext context, bool useDeployConnectionString = false)
         {
-            var v = GetConnectionString(context.ConnectionName, useDeployConnectionString);
-            throw new NotSupportedException(v);
+            return GetConnectionString(context.ConnectionName, useDeployConnectionString);
         }
 
         private static string GetConnectionString(string connectionName, bool useDeployConnectionString = false)

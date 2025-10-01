@@ -25,7 +25,6 @@ using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext.Publisher;
 using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
-using Star.CrossDomainTest.Infrastructure.Facades.JobnetClassic_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Komposit;
 using Star.CrossDomainTest.Infrastructure.Facades.Komposit_ext;
@@ -506,18 +505,6 @@ public class TestExecutor : IAsyncDisposable
         return new TaxonomyAdminTestContext(CreateArguments(page, url));
     }
 
-    /// <summary>
-    /// Gives access to Jobnet Classic for making UI tests in a strongly typed manner.
-    /// Requires that the Jobnet Classic web app is added to the environment.
-    /// </summary>
-    public async Task<JobnetClassicTestContext> CreateJobnetClassicContext()
-    {
-        // Use 10 minute timeout for JobnetClassic due to slow deployment environments
-        var browserContext = await GetBrowserContext(addSfUiCert: false, timeoutSeconds: 600);
-        var page = await browserContext.NewPageAsync();
-
-        return new JobnetClassicTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("jobnetClassic")));
-    }
     /// <summary>
     /// Gives access to Jobnet for making UI tests in a strongly typed manner.
     /// Requires that the Jobnet web app is added to the environment.

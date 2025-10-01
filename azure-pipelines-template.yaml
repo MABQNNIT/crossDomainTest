@@ -138,6 +138,9 @@ stages:
                 TestResultsHostPath="$(Agent.TempDirectory)/$(Build.BuildId)/$Environment"
                 HostName=$(hostname)
 
+                # Ensure the test results directory exists
+                mkdir -p "$TestResultsHostPath"
+
                 yq -i '
                   .deploy.helm.releases += [{
                     "name": "cross-domain-test-'"$Environment"'",

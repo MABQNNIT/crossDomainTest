@@ -15,7 +15,6 @@ using Star.CrossDomainTest.Common.Helpers.EventMonitor;
 using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.CrossDomainTest.Infrastructure.Facades;
-using Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Brugeradministration_ext;
@@ -460,18 +459,6 @@ public class TestExecutor : IAsyncDisposable
         string url = CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("vitasWeb");
 
         return new VitasTestContext(CreateArguments(page, url));
-    }
-
-    /// <summary>
-    /// Gives access to AMP Portal for making UI tests in a strongly typed manner.
-    /// Requires that the AMP Portal web app is added to the environment.
-    /// </summary>
-    public async Task<AmpPortalTestContext> CreateAmpPortalContext()
-    {
-        var browserContext = await GetBrowserContext(addSfUiCert: true);
-        var page = await browserContext.NewPageAsync();
-
-        return new AmpPortalTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("amportal")));
     }
 
     /// <summary>

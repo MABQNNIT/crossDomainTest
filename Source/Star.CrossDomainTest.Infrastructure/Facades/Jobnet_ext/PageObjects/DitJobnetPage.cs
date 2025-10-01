@@ -6,13 +6,14 @@ public class DitJobnetPage : JobnetPageObjectWithMenuBase<DitJobnetPage>
 {
     private readonly ILocator _yourJobnetTopmenu, _yourCvInformationSidemenu, _yourPlansAndAgreementSidemenu, 
                               _yourJobmatchSidemenu, _registerAndUnregisterSidemenu, _calenderAndMeetingsSidemenu, 
-                              _yourTasksSidemenu, _enrollmentAndDisenrollmentSideMenu, _meldDigSygRask;
+                              _yourTasksSidemenu, _enrollmentAndDisenrollmentSideMenu, _meldDigSygRask, _ferieSideMenu;
     public DitJobnetPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         _yourJobnetTopmenu = Arguments.Page.GetByTestId("link-ditjobnet-topmenu");
         _yourCvInformationSidemenu = Arguments.Page.GetByTestId("link-dine-cv-oplysninger-sidemenu");
         _yourPlansAndAgreementSidemenu = Arguments.Page.GetByTestId("subnav-link-dine-planer-og-aftaler-sidemenu");
         _yourJobmatchSidemenu = Arguments.Page.GetByTestId("link-dit-jobmatch-sidemenu");
+        _ferieSideMenu = Arguments.Page.GetByTestId("link-ferie-sidemenu");
         _registerAndUnregisterSidemenu = Arguments.Page.GetByTestId("link-tilmeld-og-afmeld-sidemenu");
         _calenderAndMeetingsSidemenu = Arguments.Page.GetByTestId("link-kalender-og-moeder-sub-sidemenu");
         _yourTasksSidemenu = Arguments.Page.GetByTestId("link-dine-opgaver-sub-sidemenu");
@@ -76,6 +77,16 @@ public class DitJobnetPage : JobnetPageObjectWithMenuBase<DitJobnetPage>
             await _meldDigSygRask.WaitForAsync();
             await _meldDigSygRask.ClickAsync();
             return new MeldDigSygRaskPage(Arguments);
+        });
+    }
+
+    public Task<FeriePage> OpenFerie()
+    {
+        return Execute(async arguments =>
+        {
+            await _yourJobnetTopmenu.ClickAsync();
+            await _ferieSideMenu.ClickAsync();
+            return new FeriePage(Arguments);
         });
     }
 }

@@ -80,6 +80,7 @@
 		<Folder Include="Facades\Komposit\" />
 	</ItemGroup>
 	<ItemGroup>
-		<ProjectReference Include="..\Star.CrossDomainTest.Common\Star.CrossDomainTest.Common.csproj" />
+    <ProjectReference Include="..\Star.CrossDomainTest.Common\Star.CrossDomainTest.Common.csproj" />
+    <ProjectReference Include="..\Star.CrossDomainTest.TestDataBuilder\Star.CrossDomainTest.TestDataBuilder.csproj" />
 	</ItemGroup>
 </Project>

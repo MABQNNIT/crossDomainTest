@@ -140,6 +140,7 @@ stages:
 
                 # Ensure the test results directory exists
                 mkdir -p "$TestResultsHostPath/videos"
+                chmod -R 777 "$TestResultsHostPath"
 
                 yq -i '
                   .deploy.helm.releases += [{

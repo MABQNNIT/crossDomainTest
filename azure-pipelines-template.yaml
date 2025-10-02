@@ -139,7 +139,7 @@ stages:
                 HostName=$(hostname)
 
                 # Ensure the test results directory exists
-                mkdir -p "$TestResultsHostPath"/videos
+                mkdir -p "$TestResultsHostPath/videos"
 
                 yq -i '
                   .deploy.helm.releases += [{

@@ -141,6 +141,12 @@ database:
     userDeployId: JobAg_deploy
     passwordRef: jobag-db-user-pw
     passwordDeployRef: jobag-db-deploy-pw
+  startools:
+    name: StarTools
+    userId: StarTools_user
+    userDeployId: StarTools_deploy
+    passwordRef: startools-db-user-pw
+    passwordDeployRef: startools-db-deploy-pw
 
 # Configuration
 configMap:

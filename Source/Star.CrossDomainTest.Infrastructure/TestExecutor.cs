@@ -14,7 +14,6 @@ using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.CrossDomainTest.Common.Teleporter.Export;
 using Star.CrossDomainTest.Infrastructure.Facades;
-using Star.CrossDomainTest.Infrastructure.Facades.Amp_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Brugeradministration_ext;
@@ -25,7 +24,6 @@ using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext.Publisher;
 using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
-using Star.CrossDomainTest.Infrastructure.Facades.JobnetClassic_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Komposit;
 using Star.CrossDomainTest.Infrastructure.Facades.Komposit_ext;
@@ -513,18 +511,6 @@ public class TestExecutor : IAsyncDisposable
     }
 
     /// <summary>
-    /// Gives access to AMP Portal for making UI tests in a strongly typed manner.
-    /// Requires that the AMP Portal web app is added to the environment.
-    /// </summary>
-    public async Task<AmpPortalTestContext> CreateAmpPortalContext()
-    {
-        var browserContext = await GetBrowserContext(addSfUiCert: true);
-        var page = await browserContext.NewPageAsync();
-
-        return new AmpPortalTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("amportal")));
-    }
-
-    /// <summary>
     /// Gives access to Brugeradministration for making UI tests in a strongly typed manner.
     /// Requires that the Brugeradministration web app is accessible from the environment.
     /// </summary>
@@ -570,24 +556,12 @@ public class TestExecutor : IAsyncDisposable
     }
 
     /// <summary>
-    /// Gives access to Jobnet Classic for making UI tests in a strongly typed manner.
-    /// Requires that the Jobnet Classic web app is added to the environment.
-    /// </summary>
-    public async Task<JobnetClassicTestContext> CreateJobnetClassicContext()
-    {
-        // Use 10 minute timeout for JobnetClassic due to slow deployment environments
-        var browserContext = await GetBrowserContext(addSfUiCert: false, timeoutSeconds: 600);
-        var page = await browserContext.NewPageAsync();
-
-        return new JobnetClassicTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("jobnetClassic")));
-    }
-    /// <summary>
     /// Gives access to Jobnet for making UI tests in a strongly typed manner.
     /// Requires that the Jobnet web app is added to the environment.
     /// </summary>
     public async Task<JobnetTestContext> CreateExternalJobnetContext()
     {
-        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 60);
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 30);
         IPage page = await browserContext.NewPageAsync();
         return new JobnetTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("jobnetUi")));
     }
@@ -658,7 +632,14 @@ public class TestExecutor : IAsyncDisposable
         TestContext testContext = TestContext.CurrentContext;
 
         string prefix = ServiceProvider.GetRequiredService<IConfiguration>().GetValue<string>("TestResultsPath") ?? "/app/playwright/";
-        string outputFolder = prefix + $"videos/{testContext.Test.ClassName}/{testContext.Test.Name}/";
+        string videoFolder = Path.Combine(prefix, "videos");
+
+        if (!Directory.Exists(videoFolder))
+        {
+            Directory.CreateDirectory(videoFolder);
+        }
+
+        string outputFolder = videoFolder + $"/{testContext.Test.ClassName}/{testContext.Test.Name}/";
 
         _playwright ??= await Playwright.CreateAsync();
         _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()

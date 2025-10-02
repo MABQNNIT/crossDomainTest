@@ -138,7 +138,7 @@ stages:
                 TestResultsHostPath="$(Agent.TempDirectory)/$(Build.BuildId)/$Environment"
                 HostName=$(hostname)
 
-                # Ensure the test results directory exist
+                # Ensure the test results directory exists
                 mkdir -p "$TestResultsHostPath/videos"
 
                 yq -i '

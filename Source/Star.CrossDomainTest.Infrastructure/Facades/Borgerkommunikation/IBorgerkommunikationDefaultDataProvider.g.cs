@@ -39,6 +39,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         GaesteadgangV1Facade.CreateGaesteadgangRequestDtoWrapper GetDefaultDataForCreateGaesteadgangInGaesteadgangV1Facade();
         GaesteadgangV1Facade.CreateGaesteadgangLegacyRequestDtoWrapper GetDefaultDataForCreateGaesteadgangLegacyInGaesteadgangV1Facade();
         JobcentertilknytningV1Facade.UpdateJobcentertilknytningRequestDtoWrapper GetDefaultDataForUpdateJobcentertilknytningInJobcentertilknytningV1Facade();
+        JobnetUserLogonV1Facade.CreateJobnetUserLogonDtoWrapper GetDefaultDataForCreateJobnetUserLogonInJobnetUserLogonV1Facade();
         PersonContactInformationV1Facade.CreatePersonContactDataDtoWrapper GetDefaultDataForCreatePersonContactDataInPersonContactInformationV1Facade();
         PersonGroupProjectV1Facade.CreateGroupProjectParticipatingAuthoritiesRequestDtoWrapper GetDefaultDataForCreateGroupProjectParticipatingAuthoritiesInPersonGroupProjectV1Facade();
         PersonGroupProjectV1Facade.CreatePersonGroupMarkingRequestDtoWrapper GetDefaultDataForCreatePersonGroupMarkingInPersonGroupProjectV1Facade();

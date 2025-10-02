@@ -8,9 +8,9 @@ using Star.Foundation.CodeLists;
 using Star.Match.CodeLists;
 using Star.Match.CodeLists;
 using Star.EksterneData.CodeLists;
-using Star.Match.CodeLists;
-using Star.Match.CodeLists;
 using Star.EksterneData.CodeLists;
+using Star.Match.CodeLists;
+using Star.Match.CodeLists;
 using Star.EksterneData.CodeLists;
 using Star.Match.CodeLists;
 using Star.Match.ClientApi.V1.Jobannonce;
@@ -67,13 +67,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
              public AnkiroSearchCodeList HotJob { get; set; }
              public int? WorkHourMin { get; set; }
              public int? WorkHourMax { get; set; }
-             public ICollection<string> RegionNames { get; set; }
-             public ICollection<string> CountryNames { get; set; }
+             public ICollection<RegionTypeCodeList> RegionTypes { get; set; }
+             public ICollection<string> CountryCodes { get; set; }
              public ICollection<PostalDistrictTypeCodeList> PostalCodes { get; set; }
-             public ICollection<string> OccupationAreas { get; set; }
-             public ICollection<string> OccupationGroups { get; set; }
-             public ICollection<string> Occupations { get; set; }
-             public ICollection<string> AliasIdentifiers { get; set; }
+             public ICollection<string> OccupationAreaIds { get; set; }
+             public ICollection<string> OccupationGroupIds { get; set; }
+             public ICollection<string> ConceptUrisDa { get; set; }
+             public ICollection<Guid> AliasIdentifiers { get; set; }
              public AnkiroSearchCodeList EmploymentType { get; set; }
              public AnkiroSearchCodeList ParttimeJob { get; set; }
              public JobAnnouncementTypeCodeList? JobAnnouncementType { get; set; }
@@ -83,16 +83,16 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
 
              public GetJobAdSearchRequestDto Build()
              {
-                 return new GetJobAdSearchRequestDto(DistanceSearch, AliasIdentifiers, OccupationAreas, ParttimeJob, OccupationGroups, WorkPlaceStatic, RemoveFillerWords, WorkHourMax, HotJob, JobAnnouncementType, CountryNames, WorkHourMin, PostalCodes, RegionNames, ResultsPerPage, PageNumber, SearchProfileType, SearchString, SortValue, Occupations, EmploymentType, IdsToExclude);
+                 return new GetJobAdSearchRequestDto(DistanceSearch, AliasIdentifiers, OccupationAreaIds, ConceptUrisDa, ParttimeJob, OccupationGroupIds, WorkPlaceStatic, RemoveFillerWords, WorkHourMax, HotJob, JobAnnouncementType, CountryCodes, WorkHourMin, PostalCodes, RegionTypes, ResultsPerPage, PageNumber, SearchProfileType, SearchString, SortValue, EmploymentType, IdsToExclude);
              }
         }
 
-        public async Task<GetJobAdsCountResponseDto> GetJobAdsCount(int pageNumber, int resultsPerPage, string searchString, Boolean removeFillerWords, SortTypeCodeList sortValue, IEnumerable<string> idsToExclude, AnkiroSearchCodeList hotJob, int? workHourMin, int? workHourMax, IEnumerable<string> regionNames, IEnumerable<string> countryNames, IEnumerable<PostalDistrictTypeCodeList> postalCodes, IEnumerable<string> occupationAreas, IEnumerable<string> occupationGroups, IEnumerable<string> occupations, IEnumerable<string> aliasIdentifiers, AnkiroSearchCodeList employmentType, AnkiroSearchCodeList parttimeJob, JobAnnouncementTypeCodeList? jobAnnouncementType, double longitude, double latitude, double searchInGeoDistance, AnkiroSearchProfileTypeCodeList searchProfileType, AnkiroSearchCodeList workPlaceStatic)
+        public async Task<GetJobAdsCountResponseDto> GetJobAdsCount(int pageNumber, int resultsPerPage, string searchString, Boolean removeFillerWords, SortTypeCodeList sortValue, IEnumerable<string> idsToExclude, AnkiroSearchCodeList hotJob, int? workHourMin, int? workHourMax, IEnumerable<RegionTypeCodeList> regionTypes, IEnumerable<string> countryCodes, IEnumerable<PostalDistrictTypeCodeList> postalCodes, IEnumerable<string> occupationAreaIds, IEnumerable<string> occupationGroupIds, IEnumerable<string> conceptUrisDa, IEnumerable<Guid> aliasIdentifiers, AnkiroSearchCodeList employmentType, AnkiroSearchCodeList parttimeJob, JobAnnouncementTypeCodeList? jobAnnouncementType, double longitude, double latitude, double searchInGeoDistance, AnkiroSearchProfileTypeCodeList searchProfileType, AnkiroSearchCodeList workPlaceStatic)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetJobAdsCountAsync(pageNumber, resultsPerPage, searchString, removeFillerWords, sortValue, idsToExclude, hotJob, workHourMin, workHourMax, regionNames, countryNames, postalCodes, occupationAreas, occupationGroups, occupations, aliasIdentifiers, employmentType, parttimeJob, jobAnnouncementType, longitude, latitude, searchInGeoDistance, searchProfileType, workPlaceStatic, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetJobAdsCountAsync(pageNumber, resultsPerPage, searchString, removeFillerWords, sortValue, idsToExclude, hotJob, workHourMin, workHourMax, regionTypes, countryCodes, postalCodes, occupationAreaIds, occupationGroupIds, conceptUrisDa, aliasIdentifiers, employmentType, parttimeJob, jobAnnouncementType, longitude, latitude, searchInGeoDistance, searchProfileType, workPlaceStatic, activeOrganisation, requestUserMetadata));
         }
 
         public async Task<GetJobAdUrlDto> GetJobAdUrl(string jobAdExternalIdentifier)

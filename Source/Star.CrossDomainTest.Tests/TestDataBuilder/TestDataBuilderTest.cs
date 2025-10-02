@@ -10,8 +10,10 @@ using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.TestDataBuilder;
 using Star.CrossDomainTest.TestDataBuilder.BuilderInvocation;
 using Star.Foundation.CodeLists;
+using Star.Foundation.WebApiCore.Audit;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using System.Threading;
+using static Star.CrossDomainTest.Infrastructure.TestExecutor;
 
 namespace Star.CrossDomainTest.Tests.TestDataBuilder;
 
@@ -166,7 +168,8 @@ public class TestDataBuilderTest
         services.AddTestDataBuilder();
         services.AddTeleporterExport();
         services.AddTransient(x => GetConfiguration());
-
+        services.AddAuditLogger<CrossDomainAuditLogger>();
+        services.AddLogging();
         IServiceProvider serviceProvider = services.BuildServiceProvider();
         return serviceProvider;
     }

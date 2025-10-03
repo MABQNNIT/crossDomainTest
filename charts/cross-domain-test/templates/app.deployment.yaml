@@ -15,6 +15,7 @@
 {{- $YdelsesudstillingDatabase := .Values.mssql.databases.ydelsesudstilling }}
 {{- $MedlemskabsTilknytningDatabase := .Values.mssql.databases.medlemskabstilknytning }}
 {{- $VirksomhedsindsatsDatabase := .Values.mssql.databases.virksomhedsindsats }}
+{{- $StarToolsDatabase := .Values.mssql.databases.startools }}
 
 {{- $NetworkEndpoints := include "common.network.endpoints" . | fromYaml }}
 {{- $SysOrgDfdgCertificate := .Values.certificates.pfxs.sysOrgDfdgCert }}
@@ -64,6 +65,9 @@ appsettings: |-
       },
       "Medlemskabstilknytning": {      
         "DeployConnectionString": "Server={{ $MssqlServer }};Database={{ $MedlemskabsTilknytningDatabase.name }};User Id={{ $MedlemskabsTilknytningDatabase.users.deploy.name }};Password={{ `{{ .medlemskabstilknytningDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
+      },
+      "StarTools": {      
+        "UserConnectionString": "Server={{ $MssqlServer }};Database={{ $StarToolsDatabase.name }};User Id={{ $StarToolsDatabase.users.user.name }};Password={{ `{{ .startoolsDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
       }
     },
     "UseNullEventMonitor": true,
@@ -121,6 +125,9 @@ secrets:
   - secretKey: medlemskabstilknytningDatabasePassword
     remoteRef:
       key: {{ $MedlemskabsTilknytningDatabase.users.deploy.passwordRef }}
+  - secretKey: startoolsDatabasePassword
+    remoteRef:
+      key: {{ $StarToolsDatabase.users.user.passwordRef }}
 {{- end -}}
 
 {{- $Custom := include "appsettings.secret" $BaseValues -}}

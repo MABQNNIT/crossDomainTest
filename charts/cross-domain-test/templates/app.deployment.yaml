@@ -67,7 +67,7 @@ appsettings: |-
         "DeployConnectionString": "Server={{ $MssqlServer }};Database={{ $MedlemskabsTilknytningDatabase.name }};User Id={{ $MedlemskabsTilknytningDatabase.users.deploy.name }};Password={{ `{{ .medlemskabstilknytningDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
       },
       "StarTools": {      
-        "UserConnectionString": "Server={{ $MssqlServer }};Database={{ $StarToolsDatabase.name }};User Id={{ $StarToolsDatabase.users.user.name }};Password={{ `{{ .startoolsDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
+        "DeployConnectionString": "Server={{ $MssqlServer }};Database={{ $StarToolsDatabase.name }};User Id={{ $StarToolsDatabase.users.deploy.name }};Password={{ `{{ .startoolsDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
       }
     },
     "UseNullEventMonitor": true,
@@ -127,7 +127,7 @@ secrets:
       key: {{ $MedlemskabsTilknytningDatabase.users.deploy.passwordRef }}
   - secretKey: startoolsDatabasePassword
     remoteRef:
-      key: {{ $StarToolsDatabase.users.user.passwordRef }}
+      key: {{ $StarToolsDatabase.users.deploy.passwordRef }}
 {{- end -}}
 
 {{- $Custom := include "appsettings.secret" $BaseValues -}}

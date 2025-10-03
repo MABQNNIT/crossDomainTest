@@ -2,7 +2,7 @@
 
 namespace Star.CrossDomainTest.TestDataBuilder.BuilderMethodExtraction
 {
-    public interface IBuilderMethodExtractor
+    internal interface IBuilderMethodExtractor
     {
         IEnumerable<BuilderMethodDefinition> Extract(Type builderType);
     }

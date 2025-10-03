@@ -4,7 +4,7 @@ using Star.CrossDomainTest.Common.Helpers.Container.BuilderExtensions;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
-namespace Star.CrossDomainTest.Tests.Komposit;
+namespace Star.CrossDomainTest.Tests.DFDG.Komposit;
 
 public class KompositTest : ReusableEnvironmentTestBase
 {

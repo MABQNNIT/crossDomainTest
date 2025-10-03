@@ -1,15 +1,14 @@
-﻿using Star.CrossDomainTest.TestDataBuilder.BuilderInvocation;
-using Star.CrossDomainTest.TestDataBuilder.DomainModel;
+﻿using Star.CrossDomainTest.Common.PersonaProviderLogic;
 
 namespace Star.CrossDomainTest.TestDataBuilder.PersonaProviderLogic;
 
 public class PersonaBuilder
 {
-    public static Persona BuildPersona(IEnumerable<BuilderMethodInvocation> builderMethodInputs)
+    public static Persona BuildPersona(IEnumerable<BuilderInstruction> builderInstructions)
     {
-        var givenName = GetParameterValue(builderMethodInputs, "WithPersonName", "givenName")?.ToString();
-        var middleName = GetParameterValue(builderMethodInputs, "WithPersonName", "middleName")?.ToString();
-        var surname = GetParameterValue(builderMethodInputs, "WithPersonName", "surname")?.ToString();
+        var givenName = GetParameterValue(builderInstructions, "WithPersonName", "givenName")?.ToString();
+        var middleName = GetParameterValue(builderInstructions, "WithPersonName", "middleName")?.ToString();
+        var surname = GetParameterValue(builderInstructions, "WithPersonName", "surname")?.ToString();
 
         string name = new[] { givenName, middleName, surname }.Where(x => x is not null).StringJoin(" ");
 
@@ -21,13 +20,13 @@ public class PersonaBuilder
         return new Persona
         {
             Name = name,
-            BuilderMethodInvocations = builderMethodInputs.ToArray()
+            BuilderInstructions = builderInstructions.ToArray()
         };
     }
 
-    private static object? GetParameterValue(IEnumerable<BuilderMethodInvocation> builderMethodInputs, string methodName, string parameterName)
+    private static object? GetParameterValue(IEnumerable<BuilderInstruction> builderInstructions, string methodName, string parameterName)
     {
-        var builderMethodInput = builderMethodInputs.FirstOrDefault(x => x.MethodName == methodName);
+        var builderMethodInput = builderInstructions.FirstOrDefault(x => x.MethodName == methodName);
 
         if (builderMethodInput == null)
         {

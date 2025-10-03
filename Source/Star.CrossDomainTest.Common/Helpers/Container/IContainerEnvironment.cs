@@ -33,6 +33,7 @@ public interface IContainerEnvironment
     IdentityServerEnvironment IdentityServer { get; }
     //StarLoginCertificateOidcEnvironment StarLoginCertificateOidc { get; }
     StarLoginUiEnvironment StarLoginUi { get; }
+    StarToolsEnvironment StarTools { get; }
     IActiveEnvironments ActiveEnvironments { get; set; }
     //DatabaseServer DatabaseServer { get; }
     IEnumerable<IBusinessDomainEnvironment> GetBusinessDomains();

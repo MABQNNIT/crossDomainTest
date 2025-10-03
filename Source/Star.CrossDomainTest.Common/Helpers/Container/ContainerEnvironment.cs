@@ -36,6 +36,7 @@ internal class ContainerEnvironment : IContainerEnvironment
     public AuthAccessEngineEnvironment AuthAccessEngine { get; internal set; } = new(new("AuthAccessEngineDb"));
     public MedlemskabstilknytningEnvironment Medlemskabstilknytning { get; internal set; } = new(new("Medlemskabstilknytning"));
     public ApiGatewayEnvironment ApiGateway { get; internal set; } = new();
+    public StarToolsEnvironment StarTools { get; internal set; } = new(new(StarApplication.StarTools));
 
     public IEnumerable<IBusinessDomainEnvironment> GetBusinessDomains()
     {

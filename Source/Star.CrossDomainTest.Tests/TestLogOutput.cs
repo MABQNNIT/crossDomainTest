@@ -2,7 +2,7 @@
 using System.Collections.Concurrent;
 using System.IO;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+namespace Star.CrossDomainTest.Tests;
 
 public static class TestLogOutput
 {

@@ -1,40 +1,85 @@
-﻿using Star.CrossDomainTest.TestDataBuilder.DomainModel;
+﻿using Star.CrossDomainTest.Common.PersonaProviderLogic;
+using Star.Foundation.Framework.Codelists;
+using System.Reflection;
 
 namespace Star.CrossDomainTest.TestDataBuilder.BuilderMethodExtraction
 {
-    public class DefaultValueProvider
+    internal class DefaultValueProvider
     {
-        public static object? GetDefaultValue(ParameterDefinitionModel parameterValue)
+        public static string? GetDefaultStringValue(ParameterInfo parameter)
         {
-            if (!parameterValue.IsNullable && parameterValue.DefaultValue == DBNull.Value)
+            return ValueConverter.ConvertToString(GetDefaultValue(parameter));
+        }
+
+        public static object? GetDefaultValue(ParameterInfo parameter)
+        {
+            if (!parameter.IsNullable() && parameter.DefaultValue == DBNull.Value)
             {
-                if (parameterValue.ParameterType.IsEnum)
+                if (parameter.ParameterType.IsCodeList())
                 {
-                    return parameterValue.ParameterType.GetCodeListItems().FirstOrDefault()?.Value;
+                    return parameter.ParameterType.GetCodeList().Items.FirstOrDefault()?.Value;
                 }
 
-                if (parameterValue.ParameterType == typeof(Guid))
+                if (parameter.ParameterType.IsEnum)
                 {
-                    return Guid.NewGuid().ToString();
+                    return 1;
                 }
 
-                if (parameterValue.ParameterType == typeof(bool))
+                if (parameter.ParameterType == typeof(Guid))
+                {
+                    return Guid.NewGuid();
+                }
+
+                if (parameter.ParameterType == typeof(bool))
                 {
                     return false;
                 }
 
-                if (parameterValue.ParameterType == typeof(DateTime))
+                if (parameter.ParameterType == typeof(DateTime))
                 {
                     return DateTime.Now;
                 }
 
-                if (parameterValue.ParameterType == typeof(DateOnly))
+                if (parameter.ParameterType == typeof(DateOnly))
                 {
                     return DateOnly.FromDateTime(DateTime.Now);
                 }
             }
 
-            return parameterValue.DefaultValue;
+            return parameter.DefaultValue;
         }
+
+        //public static object? GetDefaultValue(ParameterDefinition parameterValue)
+        //{
+        //    if (!parameterValue.IsNullable && parameterValue.DefaultValue == DBNull.Value)
+        //    {
+        //        if (parameterValue.ParameterType.IsEnum)
+        //        {
+        //            return parameterValue.ParameterType.GetCodeListItems().FirstOrDefault()?.Value;
+        //        }
+
+        //        if (parameterValue.ParameterType == typeof(Guid))
+        //        {
+        //            return Guid.NewGuid().ToString();
+        //        }
+
+        //        if (parameterValue.ParameterType == typeof(bool))
+        //        {
+        //            return false;
+        //        }
+
+        //        if (parameterValue.ParameterType == typeof(DateTime))
+        //        {
+        //            return DateTime.Now;
+        //        }
+
+        //        if (parameterValue.ParameterType == typeof(DateOnly))
+        //        {
+        //            return DateOnly.FromDateTime(DateTime.Now);
+        //        }
+        //    }
+
+        //    return parameterValue.DefaultValue;
+        //}
     }
 }

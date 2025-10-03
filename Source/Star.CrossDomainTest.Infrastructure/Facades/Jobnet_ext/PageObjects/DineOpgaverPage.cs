@@ -1,7 +1,6 @@
 ﻿using FluentAssertions;
 using Microsoft.Playwright;
 using NUnit.Framework;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 

@@ -18,10 +18,11 @@
     <PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2025.4.21" />
     <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.10" />
     <PackageReference Include="Star.Borgerkommunikation.Events" Version="2025.4.33" />-->
-    <PackageReference Include="Star.Foundation.WebApiCore.TestSuite" Version="2025.4.35" />
+    <PackageReference Include="Star.Foundation.WebApiCore.TestSuite" Version="2025.4.39" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Star.CrossDomainTest.Infrastructure\Star.CrossDomainTest.Infrastructure.csproj" />
+    <ProjectReference Include="..\Star.CrossDomainTest.TestDataBuilder\Star.CrossDomainTest.TestDataBuilder.csproj" />
   </ItemGroup>
   <ItemGroup>
     <None Update="appsettings.json">

@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Star.CrossDomainTest.Teleporter.Export;
+using Star.CrossDomainTest.Common.Teleporter.Export;
 using System.Text.Json;
 
 namespace Star.CrossDomainTest.Teleporter.Cmd

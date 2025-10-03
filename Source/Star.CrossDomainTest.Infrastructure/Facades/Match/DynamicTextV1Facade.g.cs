@@ -77,6 +77,14 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
             return await Execute(x => x.GetAllGroupsAsync(activeOrganisation, requestUserMetadata));
         }
 
+        public async Task<ICollection<string>> GetReplacementKeys()
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetReplacementKeysAsync(activeOrganisation, requestUserMetadata));
+        }
+
         public async Task<GetDynamicTextDto> GetText(Guid externalIdentifier)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);

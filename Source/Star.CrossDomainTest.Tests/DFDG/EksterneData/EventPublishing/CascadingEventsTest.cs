@@ -7,7 +7,7 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.ClientApi.V3.Cv;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.EksterneDataTestContext;
 
-namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
+namespace Star.CrossDomainTest.Tests.DFDG.EksterneData.EventPublishing
 {
     [TestFixture]
     public class CascadingEventsTest : TestBase

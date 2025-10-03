@@ -10,6 +10,7 @@ using Star.EksterneData.CodeLists;
 using Star.EksterneData.CodeLists;
 using Star.EksterneData.CodeLists;
 using Star.Match.CodeLists;
+using Star.Match.CodeLists;
 using Star.Match.ClientApi.V1.Automatch;
 using System;
 using System.Collections.Generic;

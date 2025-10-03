@@ -1,5 +1,4 @@
 ﻿using Microsoft.Extensions.Configuration;
-using Star.Foundation.Framework.Configuration;
 
 namespace Star.CrossDomainTest.Common.Teleporter.Export
 {
@@ -19,7 +18,14 @@ namespace Star.CrossDomainTest.Common.Teleporter.Export
 
         public string GetConnectionString(string databaseName)
         {
-            return ConnectionString.GetDeployConnectionString(_configuration);
+            var key = $"ConnectionStrings:{databaseName}:DeployConnectionString";
+            string? value = _configuration[key]; // svarer til GetValue<string>(key)
+
+            if (string.IsNullOrWhiteSpace(value))
+            {
+                throw new ArgumentException($"Missing configuration value for '{key}'. ");
+            }
+            return value;
         }
     }
 }

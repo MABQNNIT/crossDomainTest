@@ -478,7 +478,7 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
 
     private static async Task SavePersonInStarToolsDb(IContainerEnvironment containerEnvironment, ISecurityContext securityContext, DateTime expiryDateTime, string cpr, IEnumerable<BuilderInstruction> builderInstructions, CancellationToken cancellationToken)
     {
-        string connectionString = containerEnvironment.StarTools.Database.GetConnectionString(false);
+        string connectionString = containerEnvironment.StarTools.Database.GetConnectionString(useDeployConnectionString: true);
         ISyntheticPersonStorage syntheticPersonStorage = SyntheticPersonStorageFactory.Create(connectionString);
 
         await syntheticPersonStorage

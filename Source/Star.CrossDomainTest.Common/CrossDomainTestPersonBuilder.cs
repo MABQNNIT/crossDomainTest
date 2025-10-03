@@ -1,8 +1,8 @@
 ﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CodeLists;
 using Star.Borgerkommunikation.CrossDomainTest;
-using Star.CrossDomainTest.Common.DataAccess;
 using Star.CrossDomainTest.Common.Audit;
+using Star.CrossDomainTest.Common.DataAccess;
 using Star.CrossDomainTest.Common.Helpers;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Cpr;
@@ -23,7 +23,6 @@ using Star.VisiteringOgStatus.CrossDomainTest;
 using Star.Ydelsesudstilling.CrossDomainTest;
 using System.ComponentModel;
 using System.Diagnostics;
-using System.Text.Json;
 using TestPerson = Star.CrossDomainTest.Common.Helpers.TestUtils.TestPerson;
 
 namespace Star.CrossDomainTest.Common;
@@ -382,7 +381,6 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     {
         var invocations = _invocations.ToList();
         var builderInstructions = BuilderInstructionExtractor.ExtractInstructions(invocations);
-        string json = JsonSerializer.Serialize(builderInstructions, new JsonSerializerOptions { WriteIndented = true });
 
         auditLogger.Audit(TestdatabuilderStarted.Instance, new AuditMessage<string>(null, "No context"));
         // --- Forudsætninger og standard-actions (holdes samlet for overblik) ---
@@ -480,7 +478,7 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
 
     private static async Task SavePersonInStarToolsDb(IContainerEnvironment containerEnvironment, ISecurityContext securityContext, DateTime expiryDateTime, string cpr, IEnumerable<BuilderInstruction> builderInstructions, CancellationToken cancellationToken)
     {
-        string connectionString = containerEnvironment.StarTools.Database.GetConnectionString(false);
+        string connectionString = containerEnvironment.StarTools.Database.GetConnectionString(useDeployConnectionString: true);
         ISyntheticPersonStorage syntheticPersonStorage = SyntheticPersonStorageFactory.Create(connectionString);
 
         await syntheticPersonStorage

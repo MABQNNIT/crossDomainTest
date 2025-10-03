@@ -15,6 +15,7 @@ namespace Star.CrossDomainTest.Common.Teleporter.Export
         {
             _configuration = configuration;
         }
+
         public string GetConnectionString(string databaseName)
         {
             var key = $"ConnectionStrings:{databaseName}:DeployConnectionString";

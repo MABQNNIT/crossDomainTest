@@ -208,13 +208,13 @@ stages:
                   publishLocation: "pipeline"
                   targetPath: "$(Agent.TempDirectory)/$(Build.BuildId)/${{ Environment }}/videos"
                   artifact: ${{ Environment }}
-
-          - task: DeleteFiles@1
-            displayName: "Cleanup Temp Directory"
-            inputs:
-              SourceFolder: "$(Agent.TempDirectory)"
-              Contents: "**"
-              RemoveSourceFolder: false
+          # Cleanup temporary director is currently handled by a cron job in /etc/cron.daily/rm-azure-tmp - the cron job runs at 03:05 every night
+          #- task: DeleteFiles@1
+          #  displayName: "Cleanup Temp Directory"
+          #  inputs:
+          #    SourceFolder: "$(Agent.TempDirectory)"
+          #    Contents: "**"
+          #    RemoveSourceFolder: false
 
           - ${{ if eq(parameters.NotifySlack, true) }}:
               - bash: |

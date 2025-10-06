@@ -643,12 +643,6 @@ public class TestExecutor : IAsyncDisposable
 
         string outputFolder = videoFolder + $"/{testContext.Test.ClassName}/{testContext.Test.Name}/";
 
-        // Set Unix permissions for video output folder on Unix-based systems
-        if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux) || RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
-        {
-            SetUnixPermissions(outputFolder);
-        }
-
         _playwright ??= await Playwright.CreateAsync();
         _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()
         {
@@ -700,42 +694,6 @@ public class TestExecutor : IAsyncDisposable
         protected override string GetUser()
         {
             return "CrossDomainTest-app";
-        }
-    }
-
-    /// <summary>
-    /// Sets Unix file permissions to 777 for the specified directory.
-    /// This method should only be called on Unix-based operating systems.
-    /// </summary>
-    /// <param name="directoryPath">The directory path to set permissions for</param>
-    private static void SetUnixPermissions(string directoryPath)
-    {
-        try
-        {
-            // Create the directory if it doesn't exist
-            if (!Directory.Exists(directoryPath))
-            {
-                Directory.CreateDirectory(directoryPath);
-            }
-
-            // Set permissions to 777 using chmod
-            var chmodProcess = new Process
-            {
-                StartInfo = new ProcessStartInfo
-                {
-                    FileName = "chmod",
-                    Arguments = $"-R 777 \"{directoryPath}\"",
-                    UseShellExecute = false,
-                    CreateNoWindow = true
-                }
-            };
-            chmodProcess.Start();
-            chmodProcess.WaitForExit();
-        }
-        catch (Exception ex)
-        {
-            // Log the exception but don't fail the test
-            Console.WriteLine($"Warning: Failed to set permissions on {directoryPath}: {ex.Message}");
         }
     }
 }

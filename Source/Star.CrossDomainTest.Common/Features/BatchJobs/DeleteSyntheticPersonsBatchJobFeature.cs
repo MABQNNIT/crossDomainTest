@@ -42,7 +42,7 @@ namespace Star.CrossDomainTest.Common.Features.BatchJobs
 
             var now = _timeProvider.GetLocalNow();
 
-            return persons.Where(x => x.ExpiryDateTime > now).ToList();
+            return persons.Where(x => x.ExpiryDateTime < now).ToList();
         }
     }
 }

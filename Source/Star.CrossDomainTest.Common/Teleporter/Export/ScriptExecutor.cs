@@ -156,10 +156,7 @@ namespace Star.CrossDomainTest.Common.Teleporter.Export
 
         private async Task ExecuteDeleteScript(SqlConnection connection, SqlTransaction transaction, string cpr, QueryDefinition queryDefinition, CancellationToken cancellationToken)
         {
-            Console.WriteLine("Executing script");
             string sql = queryDefinition.GetScript(QueryType.Delete);
-
-            Console.WriteLine(sql);
 
             DateTime startTime = DateTime.Now;
             OnScriptExecuting?.Invoke(this, new ScriptExecutingEventArgs { Table = queryDefinition.Table, Query = sql });
@@ -171,8 +168,6 @@ namespace Star.CrossDomainTest.Common.Teleporter.Export
             int numberOfAffectedRows = await command.ExecuteNonQueryAsync(cancellationToken);
 
             OnScriptExecuted?.Invoke(this, new ScriptExecutedEventArgs { Table = queryDefinition.Table, NumberOfRows = numberOfAffectedRows, Duration = DateTime.Now - startTime });
-
-            Console.WriteLine();
         }
 
         private static async Task EnableSystemVersioning(SqlConnection connection, SqlTransaction transaction, Table table, Table historyTable, CancellationToken cancellationToken)
@@ -190,7 +185,6 @@ namespace Star.CrossDomainTest.Common.Teleporter.Export
             command.CommandText = $"ALTER TABLE {table.ToStringWithBrackets()} SET(SYSTEM_VERSIONING = OFF)";
             await command.ExecuteNonQueryAsync(cancellationToken);
         }
-
 
         private static Table? GetHistoryTable(Table table, IEnumerable<SystemVersionedTable> systemVersionedTables)
         {

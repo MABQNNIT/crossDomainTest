@@ -23,7 +23,6 @@ public class TestDataBuilderTest
 {
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
     public async Task TestDataBuilder_CreateEmptyPerson_ExpectSyntheticPersonInsertedInStarToolsDb()
     {
         IServiceProvider serviceProvider = BuildServiceProvider();

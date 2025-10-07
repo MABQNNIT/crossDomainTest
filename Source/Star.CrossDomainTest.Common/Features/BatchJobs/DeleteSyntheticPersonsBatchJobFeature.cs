@@ -24,10 +24,12 @@ namespace Star.CrossDomainTest.Common.Features.BatchJobs
 
         protected override async Task OnExecuteItem(SyntheticPerson item, CancellationToken cancellationToken)
         {
-            foreach (var databaseName in _databaseNameProvider.GetDatabaseNames())
+            var databaseNames = _databaseNameProvider.GetDatabaseNames();
+
+            await Parallel.ForEachAsync(databaseNames, async (databaseName, cancellationToken) =>
             {
                 await _deleter.DeletePerson(item.CivilRegistrationIdentifier, databaseName, true, cancellationToken);
-            }
+            });
 
             await _syntheticPersonStorage.DeletePerson(item.CivilRegistrationIdentifier, cancellationToken);
         }

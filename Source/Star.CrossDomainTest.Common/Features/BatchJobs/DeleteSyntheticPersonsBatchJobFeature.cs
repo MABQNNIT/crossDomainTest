@@ -22,6 +22,8 @@ namespace Star.CrossDomainTest.Common.Features.BatchJobs
 
         public override string GetName() => "DeleteSyntheticPersons";
 
+        protected override bool UseTransactions => false;
+
         protected override async Task OnExecuteItem(SyntheticPerson item, CancellationToken cancellationToken)
         {
             var databaseNames = _databaseNameProvider.GetDatabaseNames();

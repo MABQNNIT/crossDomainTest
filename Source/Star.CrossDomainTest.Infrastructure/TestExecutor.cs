@@ -80,7 +80,7 @@ public class TestExecutor : IAsyncDisposable
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
-    public const bool ShowRunningBrowser = true;
+    public const bool ShowRunningBrowser = false;
 
     private const int DEFAULT_UI_TIMEOUT_SECONDS = 120;
 

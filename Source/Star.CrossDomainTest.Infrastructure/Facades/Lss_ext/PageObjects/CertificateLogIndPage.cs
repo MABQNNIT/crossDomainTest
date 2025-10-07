@@ -28,9 +28,9 @@ public class CertificateLogIndPage : LssPageObjectBase<NemLogIndPage>
         });
         
         await certificateSelector.ClickAsync();
-        
+
         // Wait for organization combobox to be available and fill it
-        var orgCombobox = page.GetByRole(AriaRole.Combobox, new() { Name = "Organisationskode*" });
+        var orgCombobox = page.GetByRole(AriaRole.Combobox, new() { Name = "Organisation*" });
         await orgCombobox.WaitForAsync(new LocatorWaitForOptions
         {
             State = WaitForSelectorState.Visible,

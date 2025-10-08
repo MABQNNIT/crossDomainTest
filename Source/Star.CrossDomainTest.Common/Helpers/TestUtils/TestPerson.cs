@@ -2,6 +2,8 @@
 
 public class TestPerson
 {
+    public static readonly TestPerson NullPerson = new TestPerson("not set", null, null);
+
     public TestPerson(string civilRegistrationIdentifier, string? jobCenter, string? unemploymentFund)
     {
         CivilRegistrationIdentifier = civilRegistrationIdentifier;

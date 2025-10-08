@@ -68,13 +68,13 @@ public class LssTest : TestBase
     /// <summary>
     /// TEK-4223
     /// </summary>
-    /// <returns></returns>
+    /// <returns></returns  >
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
     public async Task LoginToLssWithCertificateAndSearchPersons()
     {
-        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager(); //vilkårlig persona
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {

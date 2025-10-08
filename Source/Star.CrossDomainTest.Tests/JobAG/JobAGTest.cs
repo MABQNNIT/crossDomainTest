@@ -1,5 +1,4 @@
 ﻿using Star.CrossDomainTest.Common;
-using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.Helpers;
@@ -32,9 +31,8 @@ public class JobAGTest : TestBase
     [Category("Miljoesikring")]
     public async Task SearchCVs()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             JobAGTestContext context = await executor.CreateJobAGContext();
 
@@ -58,9 +56,8 @@ public class JobAGTest : TestBase
     [Category("Miljoesikring")]
     public async Task CreateJobAd()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             JobAGTestContext context = await executor.CreateJobAGContext();
 
@@ -84,9 +81,8 @@ public class JobAGTest : TestBase
     [Category("Miljoesikring")]
     public async Task CreateJobOrder()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             JobAGTestContext context = await executor.CreateJobAGContext();
 
@@ -102,7 +98,6 @@ public class JobAGTest : TestBase
 
             // Step 4: Logout
             await createJobOrderPage.LogOut();
-
         }
     }
 

@@ -33,6 +33,8 @@ public class EnrollPage : LssPageObjectBase<EnrollPage>
                 // Fill out the enrollment form
                 await arguments.Page.GetById("clientCategoryChoice").SelectOptionAsync(new SelectOptionValue { Value = ((int)clientCategory).ToString() });
                 await arguments.Page.GetById("unemploymentStatusChoice").SelectOptionAsync(new SelectOptionValue { Value = unemploymentDegree.ToString() });
+                await arguments.Page.GetByRole(AriaRole.Cell, new() { Name = "Tilmelding Personoplysninger" }).Locator("a").ClickAsync();
+                await arguments.Page.Locator("#jobDesignations_chosen").GetByText("Account manager", new() { Exact = true }).ClickAsync();
                 await arguments.Page.GetById("enrollmentDate").FillAsync(DateTime.Today.ToString("dd-MM-yyyy"));
 
                 // Submit the enrollment
@@ -50,31 +52,31 @@ public class EnrollPage : LssPageObjectBase<EnrollPage>
                 // Handle post-enrollment navigation robustly
                 // After enrollment, LSS may redirect us to different pages (/home, confirmation, etc.)
                 Console.WriteLine($"📍 Post-enrollment: Current URL is {arguments.Page.Url}");
-                
+
                 // Handle different post-enrollment scenarios
                 if (arguments.Page.Url.Contains("/home"))
                 {
                     Console.WriteLine("🏠 Detected redirect to /home - Status link should be in navigation");
-                    
+
                     // On home page, Status link is in the main navigation
                     var statusLink = arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Status" });
-                    
+
                     // Wait for the page to be fully loaded before looking for Status link
                     await arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded, new()
                     {
                         Timeout = 45000
                     });
-                    
+
                     // Wait for Status link to be available
                     await statusLink.WaitForAsync(new LocatorWaitForOptions
                     {
                         State = WaitForSelectorState.Visible,
                         Timeout = 45000
                     });
-                    
+
                     // Click Status to navigate to status page
                     await statusLink.ClickAsync();
-                    
+
                     // Wait for navigation to complete
                     await arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
                     {
@@ -84,7 +86,7 @@ public class EnrollPage : LssPageObjectBase<EnrollPage>
                 else
                 {
                     Console.WriteLine("📄 On different page - using standard Status navigation");
-                    
+
                     // Try standard Status link approach
                     const int maxRetries = 3;
                     Exception? lastException = null;
@@ -112,7 +114,7 @@ public class EnrollPage : LssPageObjectBase<EnrollPage>
                         {
                             lastException = ex;
                             Console.WriteLine($"Status navigation attempt {attempt}/{maxRetries} failed: {ex.Message}");
-                            
+
                             if (attempt < maxRetries)
                             {
                                 await arguments.Page.WaitForTimeoutAsync(2000 * attempt);

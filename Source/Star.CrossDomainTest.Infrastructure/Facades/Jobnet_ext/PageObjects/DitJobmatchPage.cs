@@ -15,7 +15,8 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
                                _updateStartOfEmploymentFast, _updateStartOfEmploymentAgreement, _updateFormOfEmploymentPermanent, _updateLatestYearOfWorkExperience,
                                _updateFormOfEmploymentTimeLimited, _updateTermsOfEmployment, _updateSaveTermsOfEmployment, _updateCancelTermsOfEmployment,
                                _updateSaveOccupationJsjs, _updateCancelOccupationJsjs, _updateTermsOfEmploymentPensionersAndSeniors, _selectSiblingLabelPartTime,
-                               _selectSiblingLabelEmploymentAgreement, _selectSiblingLabelFormOfEmploymentTimeLimited, _selectSiblingLabeTermsOfEmploymentPensionersAndSeniors;
+                               _selectSiblingLabelEmploymentAgreement, _selectSiblingLabelFormOfEmploymentTimeLimited, _selectSiblingLabeTermsOfEmploymentPensionersAndSeniors
+                               ,_toastCloseButton;
 
     private readonly Task      _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponse200BFF;
 
@@ -71,7 +72,9 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
         _waitCallResponse200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/OccupationSearch?searchString") && response.Status == 200);
-
+                
+        //Toast luk
+        _toastCloseButton = Arguments.Page.Locator("button[class='toast-close']");
     }
 
     public Task TilfoejRedigerSletJegSoegerJobSom(string stillingsbetegnelse = "bager", string datoLaengdeAr = "2", string dato = "2023")
@@ -94,6 +97,8 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
             {
                 await allJsjsElements[i].ClickAsync();
                 await _confirmDeleteOkJsjs.ClickAsync();
+                await _toastCloseButton.IsVisibleAsync();
+                await _toastCloseButton.ClickAsync();
             }
 
         });
@@ -113,6 +118,8 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
             await _createExperienceYearOfExperienc.FillAsync(datoLaengdeAr);
             await _createLatestYearOfWorkExperience.FillAsync(dato);
             await _createSaveOccupationJsjs.ClickAsync();
+            await _toastCloseButton.IsVisibleAsync();
+            await _toastCloseButton.ClickAsync();
         });
     }
 
@@ -125,6 +132,8 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
             await _updateEducationWithinSubjectNo.ClickAsync();
             await _updateExperienceWithinSubjectNo.ClickAsync();
             await _updateSaveOccupationJsjs.ClickAsync();
+            await _toastCloseButton.IsVisibleAsync();
+            await _toastCloseButton.ClickAsync();
         });
     }
 
@@ -136,6 +145,8 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
             var firstElementdeleteOccupation = _deleteOccupationJsjs.First;
             await firstElementdeleteOccupation.ClickAsync();
             await _confirmDeleteOkJsjs.ClickAsync();
+            await _toastCloseButton.IsVisibleAsync();
+            await _toastCloseButton.ClickAsync();
         });
     }
 

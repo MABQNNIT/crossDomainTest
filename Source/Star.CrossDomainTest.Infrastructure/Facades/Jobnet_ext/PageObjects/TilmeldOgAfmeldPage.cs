@@ -9,7 +9,7 @@ public class TilmeldOgAfmeldPage : JobnetPageObjectWithMenuBase<TilmeldOgAfmeldP
 {
     private readonly ILocator _enrollmentStatus, _enrollmentCard, _enrollAndDisenrollButton, _enrollmentModal,
         _jsJsHasEducation, _jsJsHasWorkExperience, _jsJsWorkExperienceYears, _jsJsWorkExperienceMonths, _jsJsLastYearWorked
-        , _modalCloseButton;
+        , _modalCloseButton, _toastCloseButton;
 
     private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, 
         _waitCallResponseOccupationSearch200BFF, _waitCallResponseGetPostalDistricy200BFF,
@@ -33,6 +33,8 @@ public class TilmeldOgAfmeldPage : JobnetPageObjectWithMenuBase<TilmeldOgAfmeldP
         //Modal luk
         _modalCloseButton = Arguments.Page.Locator("button:has([aria-hidden='false'])"); ;
 
+        //Toast luk
+        _toastCloseButton = Arguments.Page.Locator("button[class='toast-close']");
 
         //waits
         _waitLoadStateLoad = Arguments.Page.WaitForLoadStateAsync(LoadState.Load);
@@ -76,17 +78,17 @@ public class TilmeldOgAfmeldPage : JobnetPageObjectWithMenuBase<TilmeldOgAfmeldP
             }
             //await _enrollmentModal.Locator("input[type='radio'][value='dagpenge']").ClickAsync();
             await _enrollmentModal.GetByRole(AriaRole.Button, new() { Name = "Gem og fortsæt" }).ClickAsync();
-            var headerLocator = this.Arguments.Page.Locator("h1.mt-6:has-text('Hvilke job søger du?')");
+            var headerLocator = _enrollmentModal.Locator("h1.mt-6:has-text('Hvilke job søger du?')");
             if (await headerLocator.IsVisibleAsync())
             {
+                await _enrollmentModal.GetByTestId("btn-toggle-search-mode").ClickAsync();
 
+                var inputLocator = _enrollmentModal.Locator("[role='combobox']");
 
-                var inputLocator = Arguments.Page.Locator("[role='combobox']");
-
-                inputLocator.FillAsync("Personalekonsulent");
+                await inputLocator.FillAsync("Personalekonsulent");
                 await _waitCallResponseOccupationSearch200BFF;
                 await Arguments.Page.WaitForSelectorAsync("[role='option']", new() { State = WaitForSelectorState.Attached });
-                await Arguments.Page.Keyboard.PressAsync("Tab");
+                await Arguments.Page.Keyboard.PressAsync("Enter");    
                 
                 /*Arguments.Page.Locator("[role='option']").Filter(new LocatorFilterOptions
                 {
@@ -95,6 +97,7 @@ public class TilmeldOgAfmeldPage : JobnetPageObjectWithMenuBase<TilmeldOgAfmeldP
                 await _waitDOMContentLoaded;
 
                 await Arguments.Page.WaitForSelectorAsync("[data-testid='input-EnrollmentJsJsStep_hasEducation']", new() { State = WaitForSelectorState.Attached });
+                await _jsJsHasEducation.IsVisibleAsync();
 
                 _jsJsHasEducation.Locator("input[name='_hasEducation'][value='yes']").CheckAsync();
                 Expect(_jsJsHasEducation.Locator("input[name='_hasEducation'][value='yes']")).ToBeCheckedAsync();
@@ -106,9 +109,11 @@ public class TilmeldOgAfmeldPage : JobnetPageObjectWithMenuBase<TilmeldOgAfmeldP
                 await _waitLoadStateLoad;
                 await _jsJsLastYearWorked.FillAsync("2001");
                 await _waitLoadStateLoad;
-                await _jsJsLastYearWorked.PressAsync("Enter");
+                //await _jsJsLastYearWorked.PressAsync("Enter");
 
-                await _enrollmentModal.GetByRole(AriaRole.Button, new() { Name = "Tilføj stilling" }).ClickAsync();
+                await _enrollmentModal.GetByTestId("btn-EnrollmentJsJsStep_addPosition").ClickAsync();
+
+                //await _enrollmentModal.GetByRole(AriaRole.Button, new() { Name = "Tilføj stilling" }).ClickAsync();
 
                 await _enrollmentModal.GetByRole(AriaRole.Button, new() { Name = "Gem og fortsæt" }).ClickAsync();
                 await _waitLoadStateLoad;

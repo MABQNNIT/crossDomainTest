@@ -17,6 +17,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         AndenAktoerHenvisningV2Facade.UpdateHenvisningRequestDtoWrapper GetDefaultDataForUpdateHenvisningInAndenAktoerHenvisningV2Facade();
         BorgerFlytteV1Facade.CreateFraflytningsbekraeftelseRequestDtoWrapper GetDefaultDataForCreateFraflytningsbekraeftelseInBorgerFlytteV1Facade();
         BorgerFlytteV1Facade.CreateTilflytningsbekraeftelseRequestDtoWrapper GetDefaultDataForCreateTilflytningsbekraeftelseInBorgerFlytteV1Facade();
+        CitizenDeletionRequestV1Facade.UpdateCitizenDeletionRequestRequestDtoWrapper GetDefaultDataForUpdateDeleteRequestInCitizenDeletionRequestV1Facade();
         CitizenMessageV1Facade.CreateCitizenMessageRequestDtoWrapper GetDefaultDataForCreateCitizenMessageInCitizenMessageV1Facade();
         CitizenMessageV1Facade.CreateCitizenMessageReplyRequestDtoWrapper GetDefaultDataForCreateCitizenMessageReplyInCitizenMessageV1Facade();
         CitizenMessageV1Facade.UpdateCitizenMessageMarkRequestDtoWrapper GetDefaultDataForUpdateCitizenMessageMarkInCitizenMessageV1Facade();

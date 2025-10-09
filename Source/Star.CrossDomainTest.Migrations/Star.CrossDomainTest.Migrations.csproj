@@ -25,7 +25,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Star.Foundation.Migrations" Version="2025.4.39" />
+    <PackageReference Include="Star.Foundation.Migrations" Version="2025.4.44" />
   </ItemGroup>
   
 </Project>

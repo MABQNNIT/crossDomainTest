@@ -10,7 +10,9 @@
 
 	<ItemGroup>
 		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.4.37" />
-		<PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.50" />
+    <PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.50" />
+    <PackageReference Include="Star.Borgerkommunikation.Events" Version="2025.4.50" />
+    <PackageReference Include="Star.Borgerkommunikation.CodeLists" Version="2025.4.50" />
 		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.4.22" />
 		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.4.31" />
 		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.30" />

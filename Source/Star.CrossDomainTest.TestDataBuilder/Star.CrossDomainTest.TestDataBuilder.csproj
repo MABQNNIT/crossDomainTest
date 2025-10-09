@@ -14,16 +14,16 @@
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.16" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="8.0.16" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="8.0.16" />
-		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.4.29" />
-		<PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.40" />
-		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.4.18" />
-		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.4.28" />
-		<PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2025.4.33" />
-		<PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.16" />
-		<PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2025.4.50" />
-		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.30" />
-		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.13" />
-		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.27" />
+		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.4.37" />
+		<PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.50" />
+		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.4.22" />
+		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.4.31" />
+		<PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2025.4.42" />
+		<PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.20" />
+		<PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2025.4.67" />
+		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.37" />
+		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.17" />
+		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.30" />
 	</ItemGroup>
 
 	<ItemGroup>

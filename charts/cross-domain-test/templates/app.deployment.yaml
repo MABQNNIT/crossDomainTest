@@ -71,6 +71,7 @@ appsettings: |-
       }
     },
     "UseNullEventMonitor": true,
+    "AllowManipulationOfSystemVersioning": false,
     "Network": {
       {{- range $EndpointName, $Endpoint := $NetworkEndpoints }}
       "{{ $EndpointName }}": {

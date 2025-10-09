@@ -14,6 +14,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
         AktivitetV3Facade.UpdateAktivitetRequestDtoWrapper GetDefaultDataForUpdateAktivitetInAktivitetV3Facade();
         AsylovergivelseV1Facade.CreateAsylovergivelseRequestDtoWrapper GetDefaultDataForCreateAsylovergivelseInAsylovergivelseV1Facade();
         AsylovergivelseV1Facade.UpdateAsylovergivelseRequestDtoWrapper GetDefaultDataForUpdateAsylovergivelseInAsylovergivelseV1Facade();
+        DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade();
+        DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade();
         IntegrationslovV1Facade.AfslutKontraktRequestDtoWrapper GetDefaultDataForAfslutKontraktInIntegrationslovV1Facade();
         IntegrationslovV1Facade.AfslutKontraktRequestDtoWrapper GetDefaultDataForAfslutSenesteKontraktInIntegrationslovV1Facade();
         IntegrationslovV1Facade.CreateIntegrationslovsdataRequestDtoWrapper GetDefaultDataForCreateIntegrationslovsdataInIntegrationslovV1Facade();

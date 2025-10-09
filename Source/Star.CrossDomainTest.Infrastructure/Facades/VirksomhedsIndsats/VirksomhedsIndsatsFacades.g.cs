@@ -20,8 +20,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
             DynamicText = new DynamicTextFacades(testPerson, securityContext, serviceProvider);
             EuresCv = new EuresCvFacades(testPerson, securityContext, serviceProvider);
             EuresJv = new EuresJvFacades(testPerson, securityContext, serviceProvider);
-            EuresNdcpCv = new EuresNdcpCvFacades(testPerson, securityContext, serviceProvider);
-            EuresNdcpJv = new EuresNdcpJvFacades(testPerson, securityContext, serviceProvider);
             ForbiddenWord = new ForbiddenWordFacades(testPerson, securityContext, serviceProvider);
             JobAd = new JobAdFacades(testPerson, securityContext, serviceProvider);
             JobAdProcessing = new JobAdProcessingFacades(testPerson, securityContext, serviceProvider);
@@ -42,8 +40,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
         public DynamicTextFacades DynamicText { get; }
         public EuresCvFacades EuresCv { get; }
         public EuresJvFacades EuresJv { get; }
-        public EuresNdcpCvFacades EuresNdcpCv { get; }
-        public EuresNdcpJvFacades EuresNdcpJv { get; }
         public ForbiddenWordFacades ForbiddenWord { get; }
         public JobAdFacades JobAd { get; }
         public JobAdProcessingFacades JobAdProcessing { get; }

@@ -284,5 +284,10 @@
         {
             throw new NotImplementedException();
         }
+
+        public CitizenDeletionRequestV1Facade.UpdateCitizenDeletionRequestRequestDtoWrapper GetDefaultDataForUpdateDeleteRequestInCitizenDeletionRequestV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

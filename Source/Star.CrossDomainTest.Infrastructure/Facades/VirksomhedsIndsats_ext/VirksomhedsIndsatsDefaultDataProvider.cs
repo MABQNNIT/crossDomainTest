@@ -178,25 +178,5 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats_ext
         {
             throw new NotImplementedException();
         }
-
-        public EuresNdcpCvV1Facade.InsertRequestDtoWrapper GetDefaultDataForAddCvInEuresNdcpCvV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public EuresNdcpCvV1Facade.UpdateRequestDtoWrapper GetDefaultDataForUpdateCvInEuresNdcpCvV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public EuresNdcpJvV1Facade.InsertRequestDtoWrapper GetDefaultDataForAddJobInEuresNdcpJvV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
-        public EuresNdcpJvV1Facade.UpdateRequestDtoWrapper GetDefaultDataForUpdateJobInEuresNdcpJvV1Facade()
-        {
-            throw new NotImplementedException();
-        }
     }
 }

@@ -1,0 +1,18 @@
+﻿using Star.CrossDomainTest.Common.Helpers.TestUtils;
+using Star.Foundation.Framework.Security;
+using System;
+using System.CodeDom.Compiler;
+
+namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
+{
+    [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
+    public partial class CitizenDeletionRequestFacades
+    {
+        public CitizenDeletionRequestFacades(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider)
+        {
+            V1 = new CitizenDeletionRequestV1Facade(testPerson, securityContext, serviceProvider);
+        }
+
+        public CitizenDeletionRequestV1Facade V1 { get; }
+    }
+}

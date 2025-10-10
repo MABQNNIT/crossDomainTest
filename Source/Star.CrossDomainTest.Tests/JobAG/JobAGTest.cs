@@ -73,10 +73,7 @@ public class JobAGTest : TestBase
             CreateJobAdPage createJobAdPage = await frontPage.NavigateToCreateJobAd();
 
             // Step 3: Validate Search Results and save JobID
-
             var jobId = await createJobAdPage.CreateJobAdByForm();
-
-            Assert.That(!string.IsNullOrEmpty(jobId), Is.True, "Reciept from created job ad should have been recieved");
 
             // Step 4: Logout
             await createJobAdPage.LogOut();

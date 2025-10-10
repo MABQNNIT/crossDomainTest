@@ -1,4 +1,8 @@
 ﻿using Microsoft.Playwright;
+using NUnit.Framework;
+using static Microsoft.Playwright.Assertions;
+
+
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
 public class CreateJobAdPage : JobAGPageObjectBase<CreateJobAdPage>
@@ -80,15 +84,15 @@ public class CreateJobAdPage : JobAGPageObjectBase<CreateJobAdPage>
             await ClickAndWait(() => submitButton.ClickAsync(), 1, 8000);
 
             //Form - step 8 - Gem JobId til brug i andre tests
-            jobIdResult = await args.Page.Locator("table > tbody > tr:nth-child(1) > td:nth-child(5)").TextContentAsync();
+            var jobAdLocator = args.Page.Locator("table > tbody > tr:nth-child(1) > td:nth-child(5)");
+            jobIdResult = await jobAdLocator.TextContentAsync();
 
             // Confirm Job Ad is created 
             formResult = GetFormResult(args);
-
+            await Expect(jobAdLocator).Not.ToBeEmptyAsync();
+            
         });
-
         return jobIdResult;
-
     }
 
     private async Task NavigateToNextStep(UiTestArguments args)

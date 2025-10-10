@@ -57,6 +57,8 @@ public class JobAGTest : TestBase
     [JiraIssue("VIRK-14559")]
     [Category("Miljoesikring")]
     public async Task CreateJobAd()
+    //public async Task<string> CreateJobAd(string Contry)
+
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -70,13 +72,16 @@ public class JobAGTest : TestBase
             // Step 2: Navigate to Create Job Ad
             CreateJobAdPage createJobAdPage = await frontPage.NavigateToCreateJobAd();
 
-            // Step 3: Validate Search Results
-            bool createJobAd = await createJobAdPage.CreateJobAdByForm();
-            Assert.That(createJobAd, Is.True, "Reciept from created job ad should have been recieved");
+            // Step 3: Validate Search Results and save JobID
+
+            var jobId = await createJobAdPage.CreateJobAdByForm();
+
+            Assert.That(!string.IsNullOrEmpty(jobId), Is.True, "Reciept from created job ad should have been recieved");
 
             // Step 4: Logout
             await createJobAdPage.LogOut();
         }
+        return;
     }
 
     [Test, Owner(Team.Virksomhed)]

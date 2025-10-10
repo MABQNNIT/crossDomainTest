@@ -1,5 +1,4 @@
 ﻿using Microsoft.Playwright;
-using Star.CrossDomainTest.Infrastructure.UiTest;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
 public class CreateJobAdPage : JobAGPageObjectBase<CreateJobAdPage>
@@ -17,15 +16,19 @@ public class CreateJobAdPage : JobAGPageObjectBase<CreateJobAdPage>
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
     }
 
-    public async Task<bool> CreateJobAdByForm()
+    public async Task<string> CreateJobAdByForm(string country = "DK")
     {
         Task<bool> formResult = Task.FromResult(false);
+        var jobIdResult = string.Empty;
 
         await Execute(async args =>
         {
             // Form - Step 1 - Arbejdsstedet
             await args.Page.GetByText("Statslig administrativ enhed").ClickAsync();
             await Task.Delay(2500);
+
+            // Form - Step 1 - Arbejdsstedet Land
+            var countryDropdown = args.Page.Locator("select[name='job.address.countryCode']").SelectOptionAsync(country);
             await NavigateToNextStep(args);
 
             // Form - Step 2 - International rekruttering
@@ -76,19 +79,25 @@ public class CreateJobAdPage : JobAGPageObjectBase<CreateJobAdPage>
             await submitButton.WaitForAsync(new() { Timeout = 10000 });
             await ClickAndWait(() => submitButton.ClickAsync(), 1, 8000);
 
+            //Form - step 8 - Gem JobId til brug i andre tests
+            jobIdResult = await args.Page.Locator("table > tbody > tr:nth-child(1) > td:nth-child(5)").TextContentAsync();
+
             // Confirm Job Ad is created 
             formResult = GetFormResult(args);
+
         });
 
-        return await formResult;
+        return jobIdResult;
+
     }
 
     private async Task NavigateToNextStep(UiTestArguments args)
     {
-        var nextButton =  args.Page.Locator("a.button.button-primary[href]");
+        var nextButton = args.Page.Locator("a.button.button-primary[href]");
 
         await nextButton.WaitForAsync(new() { Timeout = 5000 });
         await ClickAndWait(() => nextButton.ClickAsync(), 1, 2500);
         await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
     }
+
 }

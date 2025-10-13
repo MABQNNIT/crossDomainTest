@@ -29,7 +29,7 @@ public class JobAGTest : TestBase
 {
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Category("Miljoesikring")]
+    [Category("MiniVirkUiTest")]
     public async Task SearchCVs()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -55,7 +55,7 @@ public class JobAGTest : TestBase
 
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Category("Miljoesikring")]
+    [Category("MiniVirkUiTest")]
     public async Task CreateJobAd()
     //public async Task<string> CreateJobAd(string Contry)
 
@@ -83,7 +83,7 @@ public class JobAGTest : TestBase
 
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Category("Miljoesikring")]
+    [Category("MiniVirkUiTest")]
     public async Task CreateJobOrder()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();

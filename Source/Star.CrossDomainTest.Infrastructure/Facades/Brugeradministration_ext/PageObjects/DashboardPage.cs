@@ -151,4 +151,15 @@ public class DashboardPage : BrugeradministrationPageObjectBase<DashboardPage>
         Console.WriteLine($"Logged in as: {userInfo}");
         return userInfo;
     }
+
+    /// <summary>
+    /// Navigates to a user's details page by clicking on their name in search results
+    /// </summary>
+    public async Task<UserDetailsPage> NavigateToUserDetails(string userName)
+    {
+        await ClickUserByName(userName);
+        var userDetailsPage = new UserDetailsPage(Arguments);
+        await userDetailsPage.VerifyPageLoadedSuccessfully();
+        return userDetailsPage;
+    }
 }

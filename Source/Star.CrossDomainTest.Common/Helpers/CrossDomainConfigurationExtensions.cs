@@ -21,24 +21,6 @@ namespace Star.CrossDomainTest.Common.Helpers
 
         public static string GetExternalEnvironmentUrl(this string applicationName)
         {
-            // Temporary hardcoded T8 URLs for Brugeradministration testing (T1 for Jobnet)
-            if (applicationName == "brugeradministration")
-            {
-                return "https://brugeradministrationt8.starcloud.dk/";
-            }
-            if (applicationName == "jobnetUi")
-            {
-                return "https://jobnetT1.starcloud.dk/";
-            }
-            if (applicationName == "jobnetclassic")
-            {
-                return "https://jobT1.jobnettest.dk/";
-            }
-            if (applicationName == "lss")
-            {
-                return "https://landssupportT1.starcloud.dk/";
-            }
-
             string key = $"Network__{applicationName}__ExternalUrl";
             string externalEnvironmentUrl = Config.GetSection("Network").GetSection(applicationName).GetValue<string>("ExternalUrl") ?? throw new ApplicationException(key);
             return externalEnvironmentUrl;

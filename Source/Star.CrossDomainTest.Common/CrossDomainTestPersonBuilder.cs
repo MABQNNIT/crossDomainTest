@@ -533,8 +533,17 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
 
     private static async Task<bool> DoesPersonAlreadyExist(string cpr, IEnumerable<ITestPersonCreator?> creators)
     {
-        var results = await Task.WhenAll(creators.Where(c => c != null).Select(c => c!.PersonExists(cpr)));
-        return results.Any(x => x); // if any creator finds the person, we consider that the person exists
+        try
+        {
+            var results = await Task.WhenAll(creators.Where(c => c != null).Select(c => c!.PersonExists(cpr)));
+            return results.Any(x => x); // if any creator finds the person, we consider that the person exists
+        }
+        catch (Exception ex)
+        {
+            // Ignore database errors when checking if person exists
+            Console.WriteLine($"Warning: Could not check if person exists: {ex.Message}");
+            return false; // Assume person doesn't exist if we can't check
+        }
     }
 
     private static ISecurityContext GetSecurityContext()

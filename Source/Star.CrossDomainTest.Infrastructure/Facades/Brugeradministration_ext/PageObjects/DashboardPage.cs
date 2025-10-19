@@ -66,4 +66,89 @@ public class DashboardPage : BrugeradministrationPageObjectBase<DashboardPage>
             return false;
         }
     }
+
+    /// <summary>
+    /// Performs a basic search by name
+    /// </summary>
+    public async Task SearchByName(string name)
+    {
+        await Arguments.Page.FillAsync("input[placeholder*='Søg på brugerens']", name);
+        await Arguments.Page.ClickAsync("button:has-text('Søg')");
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        Console.WriteLine($"Searched for name: {name}");
+    }
+
+    /// <summary>
+    /// Performs a basic search by email
+    /// </summary>
+    public async Task SearchByEmail(string email)
+    {
+        await Arguments.Page.FillAsync("input[placeholder*='Søg efter e-mail']", email);
+        await Arguments.Page.ClickAsync("button:has-text('Søg')");
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        Console.WriteLine($"Searched for email: {email}");
+    }
+
+    /// <summary>
+    /// Clicks the "Show advanced search" button
+    /// </summary>
+    public async Task ShowAdvancedSearch()
+    {
+        await Arguments.Page.ClickAsync("button:has-text('Vis avanceret søgning')");
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        Console.WriteLine("Opened advanced search");
+    }
+
+    /// <summary>
+    /// Gets the number of search results
+    /// </summary>
+    public async Task<int> GetSearchResultCount()
+    {
+        var rows = await Arguments.Page.Locator("table tbody tr").CountAsync();
+        Console.WriteLine($"Found {rows} search results");
+        return rows;
+    }
+
+    /// <summary>
+    /// Verifies that search results contain expected text
+    /// </summary>
+    public async Task VerifySearchResultsContain(string expectedText)
+    {
+        var tableContent = await Arguments.Page.Locator("table").InnerTextAsync();
+        if (!tableContent.Contains(expectedText, StringComparison.OrdinalIgnoreCase))
+        {
+            throw new Exception($"Search results do not contain expected text: {expectedText}");
+        }
+        Console.WriteLine($"Verified search results contain: {expectedText}");
+    }
+
+    /// <summary>
+    /// Clicks the reset button to clear search
+    /// </summary>
+    public async Task ResetSearch()
+    {
+        await Arguments.Page.ClickAsync("button:has-text('Nulstil')");
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        Console.WriteLine("Reset search");
+    }
+
+    /// <summary>
+    /// Clicks on a user in the search results by name
+    /// </summary>
+    public async Task ClickUserByName(string userName)
+    {
+        await Arguments.Page.ClickAsync($"a:has-text('{userName}')");
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        Console.WriteLine($"Clicked on user: {userName}");
+    }
+
+    /// <summary>
+    /// Verifies the logged-in user information in the header
+    /// </summary>
+    public async Task<string> GetLoggedInUserInfo()
+    {
+        var userInfo = await Arguments.Page.Locator("nav[aria-label='Brugerinformation'] p").InnerTextAsync();
+        Console.WriteLine($"Logged in as: {userInfo}");
+        return userInfo;
+    }
 }

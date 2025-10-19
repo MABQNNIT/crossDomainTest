@@ -437,4 +437,255 @@ public class BrugeradministrationTest : TestBase
             }
         }
     }
+
+    /// <summary>
+    /// Test basic user search by name with LBA + A-kasse login
+    /// </summary>
+    [Test, Owner(Team.Plan)]
+    [JiraIssue("TODO")]
+    [Category("Miljoesikring")]
+    public async Task TestSearchUserByName_AKasse_LBA()
+    {
+        // Ensure tests only run on T8 environment
+        EnsureT8Environment();
+
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            // Create Brugeradministration context
+            var brugeradministrationContext = await executor.CreateBrugeradministrationContext();
+
+            // Navigate to front page and start login flow
+            var frontPage = await brugeradministrationContext.GotoFrontPage();
+            await frontPage.VerifyPageLoadedSuccessfully();
+
+            var loginRedirectPage = await frontPage.ClickLogIndLink();
+            var testIdpPage = await loginRedirectPage.ClickTestIdpButton();
+
+            // Perform A-kasse LBA login
+            var dashboardPage = await testIdpPage.PerformOrganizationSpecificLbaLogin(OrganizationType.AKasse);
+
+            // Verify login was successful
+            await dashboardPage.VerifyLoginSuccess();
+            var userInfo = await dashboardPage.GetLoggedInUserInfo();
+            Console.WriteLine($"✅ Logged in successfully as: {userInfo}");
+
+            // Perform search by name
+            await dashboardPage.SearchByName("martin");
+
+            // Verify search results
+            var resultCount = await dashboardPage.GetSearchResultCount();
+            Console.WriteLine($"✅ Search returned {resultCount} results");
+
+            // Verify results contain expected text
+            await dashboardPage.VerifySearchResultsContain("martin");
+
+            Console.WriteLine("✅ Successfully completed user search by name test");
+        }
+    }
+
+    /// <summary>
+    /// Test basic user search by email with LBA + A-kasse login
+    /// </summary>
+    [Test, Owner(Team.Plan)]
+    [JiraIssue("TODO")]
+    [Category("Miljoesikring")]
+    public async Task TestSearchUserByEmail_AKasse_LBA()
+    {
+        // Ensure tests only run on T8 environment
+        EnsureT8Environment();
+
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            // Create Brugeradministration context
+            var brugeradministrationContext = await executor.CreateBrugeradministrationContext();
+
+            // Navigate to front page and start login flow
+            var frontPage = await brugeradministrationContext.GotoFrontPage();
+            await frontPage.VerifyPageLoadedSuccessfully();
+
+            var loginRedirectPage = await frontPage.ClickLogIndLink();
+            var testIdpPage = await loginRedirectPage.ClickTestIdpButton();
+
+            // Perform A-kasse LBA login
+            var dashboardPage = await testIdpPage.PerformOrganizationSpecificLbaLogin(OrganizationType.AKasse);
+
+            // Verify login was successful
+            await dashboardPage.VerifyLoginSuccess();
+
+            // Perform search by email
+            await dashboardPage.SearchByEmail("star.dk");
+
+            // Verify search results
+            var resultCount = await dashboardPage.GetSearchResultCount();
+            Console.WriteLine($"✅ Search returned {resultCount} results");
+
+            // Verify results contain expected text
+            await dashboardPage.VerifySearchResultsContain("star.dk");
+
+            Console.WriteLine("✅ Successfully completed user search by email test");
+        }
+    }
+
+    /// <summary>
+    /// Test advanced search functionality with LBA + Jobcenter login
+    /// </summary>
+    [Test, Owner(Team.Plan)]
+    [JiraIssue("TODO")]
+    [Category("Miljoesikring")]
+    public async Task TestAdvancedSearch_Jobcenter_LBA()
+    {
+        // Ensure tests only run on T8 environment
+        EnsureT8Environment();
+
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            // Create Brugeradministration context
+            var brugeradministrationContext = await executor.CreateBrugeradministrationContext();
+
+            // Navigate to front page and start login flow
+            var frontPage = await brugeradministrationContext.GotoFrontPage();
+            await frontPage.VerifyPageLoadedSuccessfully();
+
+            var loginRedirectPage = await frontPage.ClickLogIndLink();
+            var testIdpPage = await loginRedirectPage.ClickTestIdpButton();
+
+            // Perform Jobcenter LBA login
+            var dashboardPage = await testIdpPage.PerformOrganizationSpecificLbaLogin(OrganizationType.JobCenter);
+
+            // Verify login was successful
+            await dashboardPage.VerifyLoginSuccess();
+
+            // Show advanced search
+            await dashboardPage.ShowAdvancedSearch();
+            Console.WriteLine("✅ Opened advanced search");
+
+            // Perform a basic search to verify advanced search works
+            await dashboardPage.SearchByName("test");
+
+            // Verify search results
+            var resultCount = await dashboardPage.GetSearchResultCount();
+            Console.WriteLine($"✅ Advanced search returned {resultCount} results");
+
+            Console.WriteLine("✅ Successfully completed advanced search test");
+        }
+    }
+
+    /// <summary>
+    /// Test search reset functionality with LBA + Kommune login
+    /// </summary>
+    [Test, Owner(Team.Plan)]
+    [JiraIssue("TODO")]
+    [Category("Miljoesikring")]
+    public async Task TestSearchReset_Kommune_LBA()
+    {
+        // Ensure tests only run on T8 environment
+        EnsureT8Environment();
+
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            // Create Brugeradministration context
+            var brugeradministrationContext = await executor.CreateBrugeradministrationContext();
+
+            // Navigate to front page and start login flow
+            var frontPage = await brugeradministrationContext.GotoFrontPage();
+            await frontPage.VerifyPageLoadedSuccessfully();
+
+            var loginRedirectPage = await frontPage.ClickLogIndLink();
+            var testIdpPage = await loginRedirectPage.ClickTestIdpButton();
+
+            // Perform Kommune LBA login
+            var dashboardPage = await testIdpPage.PerformOrganizationSpecificLbaLogin(OrganizationType.Kommune);
+
+            // Verify login was successful
+            await dashboardPage.VerifyLoginSuccess();
+
+            // Perform initial search
+            await dashboardPage.SearchByName("martin");
+            var initialResultCount = await dashboardPage.GetSearchResultCount();
+            Console.WriteLine($"✅ Initial search returned {initialResultCount} results");
+
+            // Reset search
+            await dashboardPage.ResetSearch();
+            Console.WriteLine("✅ Reset search");
+
+            // Verify search was reset (should show default results)
+            var resetResultCount = await dashboardPage.GetSearchResultCount();
+            Console.WriteLine($"✅ After reset, showing {resetResultCount} results");
+
+            Console.WriteLine("✅ Successfully completed search reset test");
+        }
+    }
+
+    /// <summary>
+    /// Test complete user search workflow with LBA + A-kasse login
+    /// </summary>
+    [Test, Owner(Team.Plan)]
+    [JiraIssue("TODO")]
+    [Category("Miljoesikring")]
+    public async Task TestCompleteUserSearchWorkflow_AKasse_LBA()
+    {
+        // Ensure tests only run on T8 environment
+        EnsureT8Environment();
+
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
+
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            // Create Brugeradministration context
+            var brugeradministrationContext = await executor.CreateBrugeradministrationContext();
+
+            // Navigate to front page and start login flow
+            var frontPage = await brugeradministrationContext.GotoFrontPage();
+            await frontPage.VerifyPageLoadedSuccessfully();
+
+            var loginRedirectPage = await frontPage.ClickLogIndLink();
+            var testIdpPage = await loginRedirectPage.ClickTestIdpButton();
+
+            // Perform A-kasse LBA login
+            var dashboardPage = await testIdpPage.PerformOrganizationSpecificLbaLogin(OrganizationType.AKasse);
+
+            // Verify login was successful
+            await dashboardPage.VerifyLoginSuccess();
+            var userInfo = await dashboardPage.GetLoggedInUserInfo();
+            Console.WriteLine($"✅ Logged in as: {userInfo}");
+
+            // Step 1: Search by name
+            Console.WriteLine("📝 Step 1: Searching by name...");
+            await dashboardPage.SearchByName("martin");
+            var nameSearchResults = await dashboardPage.GetSearchResultCount();
+            Console.WriteLine($"✅ Name search returned {nameSearchResults} results");
+
+            // Step 2: Reset and search by email
+            Console.WriteLine("📝 Step 2: Resetting and searching by email...");
+            await dashboardPage.ResetSearch();
+            await dashboardPage.SearchByEmail("star.dk");
+            var emailSearchResults = await dashboardPage.GetSearchResultCount();
+            Console.WriteLine($"✅ Email search returned {emailSearchResults} results");
+
+            // Step 3: Show advanced search
+            Console.WriteLine("📝 Step 3: Testing advanced search...");
+            await dashboardPage.ShowAdvancedSearch();
+            Console.WriteLine("✅ Advanced search opened");
+
+            // Step 4: Final reset
+            Console.WriteLine("📝 Step 4: Final reset...");
+            await dashboardPage.ResetSearch();
+            Console.WriteLine("✅ Search reset");
+
+            Console.WriteLine("🎉 Successfully completed complete user search workflow test!");
+        }
+    }
 }

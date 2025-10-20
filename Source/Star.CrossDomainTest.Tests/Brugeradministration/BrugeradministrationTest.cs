@@ -950,7 +950,7 @@ public class BrugeradministrationTest : TestBase
     {
         EnsureT8Environment();
 
-        const string testEmail = "ext-martin.hedelin@twoday.com";
+        const string testEmail = "testadmin@test.com";
         const string testPassword = "Test1234";
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();

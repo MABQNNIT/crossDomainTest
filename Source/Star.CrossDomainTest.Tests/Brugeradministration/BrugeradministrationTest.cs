@@ -518,8 +518,6 @@ public class BrugeradministrationTest : TestBase
     /// </summary>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
-    [Ignore("Complex role management - needs UI refinement")]
     public async Task TestRemoveAndReAddLbaRole_AKasse()
     {
         // Ensure tests only run on T8 environment
@@ -593,7 +591,6 @@ public class BrugeradministrationTest : TestBase
     /// </summary>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
     public async Task TestRemoveOrganization_AKasse()
     {
         // Ensure tests only run on T8 environment
@@ -657,7 +654,6 @@ public class BrugeradministrationTest : TestBase
     /// </summary>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
     public async Task TestCompleteOrgManagementWorkflow_AKasse()
     {
         // Ensure tests only run on T8 environment
@@ -729,7 +725,6 @@ public class BrugeradministrationTest : TestBase
     /// </summary>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
     public async Task TestManageMultipleRoles_AKasse()
     {
         // Ensure tests only run on T8 environment

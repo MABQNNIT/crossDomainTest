@@ -14,7 +14,7 @@ public class SearchCvsPage : JobAGPageObjectBase<SearchCvsPage>
     {
         var url = TrimUrl(Path);
         await Arguments.Page.GotoAsync(url);
-        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 10000 });
     }
 
     public async Task<bool> CanSearchCvs()

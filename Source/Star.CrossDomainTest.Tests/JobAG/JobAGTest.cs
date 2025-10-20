@@ -57,7 +57,6 @@ public class JobAGTest : TestBase
     [JiraIssue("VIRK-14559")]
     [Category("MiniVirkUiTest")]
     public async Task CreateJobAd()
-    //public async Task<string> CreateJobAd(string Contry)
 
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -78,7 +77,6 @@ public class JobAGTest : TestBase
             // Step 4: Logout
             await createJobAdPage.LogOut();
         }
-        return;
     }
 
     [Test, Owner(Team.Virksomhed)]

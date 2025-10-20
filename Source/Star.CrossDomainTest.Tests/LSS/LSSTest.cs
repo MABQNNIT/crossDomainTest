@@ -96,23 +96,6 @@ public class LssTest : TestBase
         }
     }
 
-    /// <summary>
-    /// TEK-4223
-    /// </summary>
-    /// <returns></returns>
-    [Test, Owner(Team.Plan)]
-    [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
-    public async Task Test()
-    {
-        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.Create().WithDefaultCv();
-
-        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
-        {
-
-        }
-    }
-
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     public async Task EventTest()

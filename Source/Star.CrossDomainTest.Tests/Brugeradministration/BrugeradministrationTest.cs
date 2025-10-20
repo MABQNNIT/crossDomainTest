@@ -963,6 +963,10 @@ public class BrugeradministrationTest : TestBase
             
             await testPortalPage.CreateTestOrganization(testEmail, testPassword);
             var (username, password, cvr) = await testPortalPage.ExtractOrganizationData();
+            
+            Assert.That(username, Is.Not.Null.And.Not.Empty, "Username should be generated");
+            Assert.That(password, Is.Not.Null.And.Not.Empty, "Password should be generated");
+            Assert.That(cvr, Is.Not.Null.And.Not.Empty, "CVR should be generated");
 
             var jobagUrl = "https://jobagt8.starcloud.dk/";
             await brugeradministrationContext.GetPage().GotoAsync(jobagUrl);
@@ -981,6 +985,7 @@ public class BrugeradministrationTest : TestBase
             await Task.Delay(3000);
 
             var currentUrl = brugeradministrationContext.GetPage().Url;
+            Assert.That(currentUrl, Does.Contain("jobag"), "Should be on JobAG after login");
 
             if (currentUrl.Contains("access-request") || currentUrl.Contains("adgangsanmodning"))
             {
@@ -1021,6 +1026,9 @@ public class BrugeradministrationTest : TestBase
             
             await brugeradministrationContext.GetPage().ClickAsync("button:has-text('Create and login with user')");
             await Task.Delay(3000);
+            
+            currentUrl = brugeradministrationContext.GetPage().Url;
+            Assert.That(currentUrl, Does.Contain("brugeradministration"), "Should be logged in to Brugeradministration as CBA");
 
             await brugeradministrationContext.GetPage().ClickAsync("a:has-text('Anmodninger')");
             await Task.Delay(2000);
@@ -1122,10 +1130,11 @@ public class BrugeradministrationTest : TestBase
             currentUrl = brugeradministrationContext.GetPage().Url;
             var pageTitle = await brugeradministrationContext.GetPage().TitleAsync();
             
-            if (currentUrl.Contains("brugeradministration") && !currentUrl.Contains("login"))
-            {
-                var hasSoegLink = await brugeradministrationContext.GetPage().Locator("text=Søg").CountAsync() > 0;
-            }
+            Assert.That(currentUrl, Does.Contain("brugeradministration"), "Should be on Brugeradministration after final login");
+            Assert.That(currentUrl, Does.Not.Contain("login"), "Should not be on login page");
+            
+            var hasSoegLink = await brugeradministrationContext.GetPage().Locator("text=Søg").CountAsync() > 0;
+            Assert.That(hasSoegLink, Is.True, "User should be able to see the 'Søg' link on main page");
         }
     }
 }

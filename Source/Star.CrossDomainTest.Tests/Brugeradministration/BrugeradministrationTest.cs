@@ -437,15 +437,10 @@ public class BrugeradministrationTest : TestBase
         }
     }
 
-    /// <summary>
-    /// Test basic user search by name with LBA + A-kasse login
-    /// </summary>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
     public async Task TestSearchUserByName_AKasse_LBA()
     {
-        // Ensure tests only run on T8 environment
         EnsureT8Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -453,47 +448,26 @@ public class BrugeradministrationTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            // Create Brugeradministration context
             var brugeradministrationContext = await executor.CreateBrugeradministrationContext();
-
-            // Navigate to front page and start login flow
             var frontPage = await brugeradministrationContext.GotoFrontPage();
             await frontPage.VerifyPageLoadedSuccessfully();
 
             var loginRedirectPage = await frontPage.ClickLogIndLink();
             var testIdpPage = await loginRedirectPage.ClickTestIdpButton();
-
-            // Perform A-kasse LBA login
             var dashboardPage = await testIdpPage.PerformOrganizationSpecificLbaLogin(OrganizationType.AKasse);
 
-            // Verify login was successful
             await dashboardPage.VerifyLoginSuccess();
-            var userInfo = await dashboardPage.GetLoggedInUserInfo();
-            Console.WriteLine($"✅ Logged in successfully as: {userInfo}");
-
-            // Perform search by name
             await dashboardPage.SearchByName("martin");
-
-            // Verify search results
+            
             var resultCount = await dashboardPage.GetSearchResultCount();
-            Console.WriteLine($"✅ Search returned {resultCount} results");
-
-            // Verify results contain expected text
             await dashboardPage.VerifySearchResultsContain("martin");
-
-            Console.WriteLine("✅ Successfully completed user search by name test");
         }
     }
 
-    /// <summary>
-    /// Test basic user search by email with LBA + A-kasse login
-    /// </summary>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
     public async Task TestSearchUserByEmail_AKasse_LBA()
     {
-        // Ensure tests only run on T8 environment
         EnsureT8Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -501,45 +475,26 @@ public class BrugeradministrationTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            // Create Brugeradministration context
             var brugeradministrationContext = await executor.CreateBrugeradministrationContext();
-
-            // Navigate to front page and start login flow
             var frontPage = await brugeradministrationContext.GotoFrontPage();
             await frontPage.VerifyPageLoadedSuccessfully();
 
             var loginRedirectPage = await frontPage.ClickLogIndLink();
             var testIdpPage = await loginRedirectPage.ClickTestIdpButton();
-
-            // Perform A-kasse LBA login
             var dashboardPage = await testIdpPage.PerformOrganizationSpecificLbaLogin(OrganizationType.AKasse);
 
-            // Verify login was successful
             await dashboardPage.VerifyLoginSuccess();
-
-            // Perform search by email
             await dashboardPage.SearchByEmail("star.dk");
-
-            // Verify search results
+            
             var resultCount = await dashboardPage.GetSearchResultCount();
-            Console.WriteLine($"✅ Search returned {resultCount} results");
-
-            // Verify results contain expected text
             await dashboardPage.VerifySearchResultsContain("star.dk");
-
-            Console.WriteLine("✅ Successfully completed user search by email test");
         }
     }
 
-    /// <summary>
-    /// Test advanced search functionality with LBA + Jobcenter login
-    /// </summary>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
     public async Task TestAdvancedSearch_Jobcenter_LBA()
     {
-        // Ensure tests only run on T8 environment
         EnsureT8Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -547,46 +502,26 @@ public class BrugeradministrationTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            // Create Brugeradministration context
             var brugeradministrationContext = await executor.CreateBrugeradministrationContext();
-
-            // Navigate to front page and start login flow
             var frontPage = await brugeradministrationContext.GotoFrontPage();
             await frontPage.VerifyPageLoadedSuccessfully();
 
             var loginRedirectPage = await frontPage.ClickLogIndLink();
             var testIdpPage = await loginRedirectPage.ClickTestIdpButton();
-
-            // Perform Jobcenter LBA login
             var dashboardPage = await testIdpPage.PerformOrganizationSpecificLbaLogin(OrganizationType.JobCenter);
 
-            // Verify login was successful
             await dashboardPage.VerifyLoginSuccess();
-
-            // Show advanced search
             await dashboardPage.ShowAdvancedSearch();
-            Console.WriteLine("✅ Opened advanced search");
-
-            // Perform a basic search to verify advanced search works
             await dashboardPage.SearchByName("test");
-
-            // Verify search results
+            
             var resultCount = await dashboardPage.GetSearchResultCount();
-            Console.WriteLine($"✅ Advanced search returned {resultCount} results");
-
-            Console.WriteLine("✅ Successfully completed advanced search test");
         }
     }
 
-    /// <summary>
-    /// Test search reset functionality with LBA + Kommune login
-    /// </summary>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
     public async Task TestSearchReset_Kommune_LBA()
     {
-        // Ensure tests only run on T8 environment
         EnsureT8Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -594,48 +529,27 @@ public class BrugeradministrationTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            // Create Brugeradministration context
             var brugeradministrationContext = await executor.CreateBrugeradministrationContext();
-
-            // Navigate to front page and start login flow
             var frontPage = await brugeradministrationContext.GotoFrontPage();
             await frontPage.VerifyPageLoadedSuccessfully();
 
             var loginRedirectPage = await frontPage.ClickLogIndLink();
             var testIdpPage = await loginRedirectPage.ClickTestIdpButton();
-
-            // Perform Kommune LBA login
             var dashboardPage = await testIdpPage.PerformOrganizationSpecificLbaLogin(OrganizationType.Kommune);
 
-            // Verify login was successful
             await dashboardPage.VerifyLoginSuccess();
-
-            // Perform initial search
             await dashboardPage.SearchByName("martin");
             var initialResultCount = await dashboardPage.GetSearchResultCount();
-            Console.WriteLine($"✅ Initial search returned {initialResultCount} results");
 
-            // Reset search
             await dashboardPage.ResetSearch();
-            Console.WriteLine("✅ Reset search");
-
-            // Verify search was reset (should show default results)
             var resetResultCount = await dashboardPage.GetSearchResultCount();
-            Console.WriteLine($"✅ After reset, showing {resetResultCount} results");
-
-            Console.WriteLine("✅ Successfully completed search reset test");
         }
     }
 
-    /// <summary>
-    /// Test complete user search workflow with LBA + A-kasse login
-    /// </summary>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
     public async Task TestCompleteUserSearchWorkflow_AKasse_LBA()
     {
-        // Ensure tests only run on T8 environment
         EnsureT8Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -643,60 +557,31 @@ public class BrugeradministrationTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            // Create Brugeradministration context
             var brugeradministrationContext = await executor.CreateBrugeradministrationContext();
-
-            // Navigate to front page and start login flow
             var frontPage = await brugeradministrationContext.GotoFrontPage();
             await frontPage.VerifyPageLoadedSuccessfully();
 
             var loginRedirectPage = await frontPage.ClickLogIndLink();
             var testIdpPage = await loginRedirectPage.ClickTestIdpButton();
-
-            // Perform A-kasse LBA login
             var dashboardPage = await testIdpPage.PerformOrganizationSpecificLbaLogin(OrganizationType.AKasse);
 
-            // Verify login was successful
             await dashboardPage.VerifyLoginSuccess();
-            var userInfo = await dashboardPage.GetLoggedInUserInfo();
-            Console.WriteLine($"✅ Logged in as: {userInfo}");
-
-            // Step 1: Search by name
-            Console.WriteLine("📝 Step 1: Searching by name...");
             await dashboardPage.SearchByName("martin");
             var nameSearchResults = await dashboardPage.GetSearchResultCount();
-            Console.WriteLine($"✅ Name search returned {nameSearchResults} results");
 
-            // Step 2: Reset and search by email
-            Console.WriteLine("📝 Step 2: Resetting and searching by email...");
             await dashboardPage.ResetSearch();
             await dashboardPage.SearchByEmail("star.dk");
             var emailSearchResults = await dashboardPage.GetSearchResultCount();
-            Console.WriteLine($"✅ Email search returned {emailSearchResults} results");
 
-            // Step 3: Show advanced search
-            Console.WriteLine("📝 Step 3: Testing advanced search...");
             await dashboardPage.ShowAdvancedSearch();
-            Console.WriteLine("✅ Advanced search opened");
-
-            // Step 4: Final reset
-            Console.WriteLine("📝 Step 4: Final reset...");
             await dashboardPage.ResetSearch();
-            Console.WriteLine("✅ Search reset");
-
-            Console.WriteLine("🎉 Successfully completed complete user search workflow test!");
         }
     }
 
-    /// <summary>
-    /// Test viewing user profile and checking roles
-    /// </summary>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
     public async Task TestViewUserProfileAndRoles_AKasse()
     {
-        // Ensure tests only run on T8 environment
         EnsureT8Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -704,62 +589,31 @@ public class BrugeradministrationTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            // Create Brugeradministration context
             var brugeradministrationContext = await executor.CreateBrugeradministrationContext();
-
-            // Navigate to front page and start login flow
             var frontPage = await brugeradministrationContext.GotoFrontPage();
             await frontPage.VerifyPageLoadedSuccessfully();
 
             var loginRedirectPage = await frontPage.ClickLogIndLink();
             var testIdpPage = await loginRedirectPage.ClickTestIdpButton();
-
-            // Perform A-kasse LBA login
             var dashboardPage = await testIdpPage.PerformOrganizationSpecificLbaLogin(OrganizationType.AKasse);
 
-            // Verify login was successful
             await dashboardPage.VerifyLoginSuccess();
-
-            // Search for a user
-            Console.WriteLine("📝 Step 1: Searching for user 'martin'...");
             await dashboardPage.SearchByName("martin");
             var resultCount = await dashboardPage.GetSearchResultCount();
-            Console.WriteLine($"✅ Found {resultCount} users");
 
-            // Navigate to user details
-            Console.WriteLine("📝 Step 2: Navigating to user details...");
             var userDetailsPage = await dashboardPage.NavigateToUserDetails("martin he");
             var userName = await userDetailsPage.GetUserName();
-            Console.WriteLine($"✅ Viewing user: {userName}");
-
-            // Get user email
             var userEmail = await userDetailsPage.GetUserEmail();
-            Console.WriteLine($"✅ User email: {userEmail}");
 
-            // Check what organizations the user has
-            Console.WriteLine("📝 Step 3: Checking user organizations...");
             var hasAKasse = await userDetailsPage.HasOrganization("AKasse");
             var hasJobCenter = await userDetailsPage.HasOrganization("JobCenter");
             var hasKommune = await userDetailsPage.HasOrganization("Kommune");
             
-            Console.WriteLine($"User organizations: AKasse={hasAKasse}, JobCenter={hasJobCenter}, Kommune={hasKommune}");
-            
-            // Get all roles (if any organization exists)
             if (hasAKasse || hasJobCenter || hasKommune)
             {
                 var roles = await userDetailsPage.GetAssignedRoles();
-                Console.WriteLine($"✅ User has {roles.Count} roles: {string.Join(", ", roles)}");
-
-                // Check if LBA role exists
                 var hasLba = await userDetailsPage.HasRole("LBA");
-                Console.WriteLine($"✅ User has LBA role: {hasLba}");
             }
-            else
-            {
-                Console.WriteLine("⚠️  User has no organizations assigned");
-            }
-
-            Console.WriteLine("🎉 Successfully completed view user profile test!");
         }
     }
 
@@ -1090,21 +944,10 @@ public class BrugeradministrationTest : TestBase
         }
     }
 
-    /// <summary>
-    /// Complete Access Request (Adgangsanmodning) Flow Test
-    /// 1. Create organization via Test Portal
-    /// 2. Login to JobAG with MitID test login
-    /// 3. Create access request
-    /// 4. Login to Brugeradministration as CBA
-    /// 5. Approve access request and assign A-kasse + AJKS + LBA
-    /// 6. Verify user can login to Brugeradministration
-    /// </summary>
     [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
     public async Task TestCompleteAccessRequestFlow_AKasse_LBA()
     {
-        // Ensure tests only run on T8 environment
         EnsureT8Environment();
 
         const string testEmail = "ext-martin.hedelin@twoday.com";
@@ -1115,56 +958,32 @@ public class BrugeradministrationTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            Console.WriteLine("🎯 Starting Complete Access Request Flow Test");
-            Console.WriteLine(new string('=', 60));
-
-            // ========== STEP 1: Create Organization via Test Portal ==========
-            Console.WriteLine("\n📝 STEP 1: Creating test organization via Test Portal...");
             var brugeradministrationContext = await executor.CreateBrugeradministrationContext();
             var testPortalPage = await brugeradministrationContext.GotoTestPortal();
             
             await testPortalPage.CreateTestOrganization(testEmail, testPassword);
             var (username, password, cvr) = await testPortalPage.ExtractOrganizationData();
-            
-            Console.WriteLine($"✅ Organization created successfully!");
-            Console.WriteLine($"   Username: {username}");
-            Console.WriteLine($"   Password: {password}");
-            Console.WriteLine($"   CVR: {cvr}");
 
-            // ========== STEP 2: Navigate to JobAG and Login ==========
-            Console.WriteLine("\n📝 STEP 2: Navigating to JobAG and logging in with MitID test...");
             var jobagUrl = "https://jobagt8.starcloud.dk/";
             await brugeradministrationContext.GetPage().GotoAsync(jobagUrl);
             await brugeradministrationContext.GetPage().WaitForLoadStateAsync(LoadState.NetworkIdle);
-            Console.WriteLine($"✅ Navigated to JobAG: {jobagUrl}");
 
-            // Click "Log ind" button
             await brugeradministrationContext.GetPage().ClickAsync("text=Log ind");
             await brugeradministrationContext.GetPage().WaitForLoadStateAsync(LoadState.NetworkIdle);
-            Console.WriteLine("✅ Clicked Log ind button");
 
-            // Wait for MitID login page and click "Test login"
             await brugeradministrationContext.GetPage().WaitForSelectorAsync("text=Test login", new() { Timeout = 10000 });
             await brugeradministrationContext.GetPage().ClickAsync("text=Test login");
             await brugeradministrationContext.GetPage().WaitForLoadStateAsync(LoadState.NetworkIdle);
-            Console.WriteLine("✅ Navigated to MitID Test login");
 
-            // Fill in credentials and login
             await brugeradministrationContext.GetPage().FillAsync("input[type='text']", username);
             await brugeradministrationContext.GetPage().FillAsync("input[type='password']", password);
             await brugeradministrationContext.GetPage().ClickAsync("button:has-text('Log on')");
-            await Task.Delay(3000); // Wait for redirect
-            Console.WriteLine("✅ Logged in to JobAG with MitID test credentials");
+            await Task.Delay(3000);
 
-            // Check current URL to see if we're on access request page or main page
             var currentUrl = brugeradministrationContext.GetPage().Url;
-            Console.WriteLine($"Current URL after login: {currentUrl}");
 
-            // If we're on access request page, we need to submit it
             if (currentUrl.Contains("access-request") || currentUrl.Contains("adgangsanmodning"))
             {
-                Console.WriteLine("📝 STEP 3: Creating access request...");
-                // Look for submit/send button
                 var submitButtonSelectors = new[] { 
                     "button:has-text('Send')", 
                     "button:has-text('Anmod')", 
@@ -1179,65 +998,35 @@ public class BrugeradministrationTest : TestBase
                         if (await brugeradministrationContext.GetPage().Locator(selector).CountAsync() > 0)
                         {
                             await brugeradministrationContext.GetPage().ClickAsync(selector);
-                            Console.WriteLine($"✅ Clicked button: {selector}");
                             await Task.Delay(2000);
                             break;
                         }
                     }
                     catch { }
                 }
-                
-                currentUrl = brugeradministrationContext.GetPage().Url;
-                Console.WriteLine($"✅ Access request created! Current URL: {currentUrl}");
-            }
-            else
-            {
-                Console.WriteLine("⚠️  Already logged in or no access request needed");
             }
 
-            // ========== STEP 4: Login to Brugeradministration as CBA ==========
-            Console.WriteLine("\n📝 STEP 4: Logging in to Brugeradministration as CBA...");
-            
-            // Navigate to Brugeradministration
             var brugeradminUrl = "https://brugeradministrationt8.starcloud.dk/";
             await brugeradministrationContext.GetPage().GotoAsync(brugeradminUrl);
             await brugeradministrationContext.GetPage().WaitForLoadStateAsync(LoadState.NetworkIdle);
-            Console.WriteLine($"✅ Navigated to Brugeradministration: {brugeradminUrl}");
 
-            // Click Log ind
             await brugeradministrationContext.GetPage().ClickAsync("text=Log ind");
             await Task.Delay(1000);
             
-            // Click Test IDP
             await brugeradministrationContext.GetPage().ClickAsync("button:has-text('Test IDP')");
             await Task.Delay(1000);
-            Console.WriteLine("✅ Clicked Test IDP button");
 
-            // Select STAR organization (CBA)
             await brugeradministrationContext.GetPage().ClickAsync("input[value='STAR']");
-            Console.WriteLine("✅ Selected STAR organization");
-            
-            // Select CBA role
             await brugeradministrationContext.GetPage().ClickAsync("input[value='CBA']");
-            Console.WriteLine("✅ Selected CBA role");
             
-            // Click Create and login
             await brugeradministrationContext.GetPage().ClickAsync("button:has-text('Create and login with user')");
             await Task.Delay(3000);
-            Console.WriteLine("✅ Logged in as CBA");
 
-            // ========== STEP 5: Navigate to Access Requests and Approve ==========
-            Console.WriteLine("\n📝 STEP 5: Navigating to access requests (Anmodninger)...");
-            
-            // Click on "Anmodninger" in navigation
             await brugeradministrationContext.GetPage().ClickAsync("a:has-text('Anmodninger')");
             await Task.Delay(2000);
-            Console.WriteLine("✅ Navigated to Anmodninger page");
 
-            // Search for the user by CVR or username
             try
             {
-                // Try to find search field and search for the user
                 var searchSelectors = new[] { 
                     "input[placeholder*='Søg']",
                     "input[type='search']",
@@ -1250,12 +1039,10 @@ public class BrugeradministrationTest : TestBase
                     {
                         await brugeradministrationContext.GetPage().FillAsync(selector, cvr);
                         await Task.Delay(1000);
-                        Console.WriteLine($"✅ Searched for CVR: {cvr}");
                         break;
                     }
                 }
 
-                // Look for the access request in the list and click it
                 var requestLink = brugeradministrationContext.GetPage().Locator($"text={cvr}").Or(
                     brugeradministrationContext.GetPage().Locator($"text={username}")
                 ).First;
@@ -1264,9 +1051,7 @@ public class BrugeradministrationTest : TestBase
                 {
                     await requestLink.ClickAsync();
                     await Task.Delay(2000);
-                    Console.WriteLine("✅ Opened access request");
 
-                    // Approve the request
                     var approveButtonSelectors = new[] {
                         "button:has-text('Godkend')",
                         "button:has-text('Approve')",
@@ -1279,27 +1064,14 @@ public class BrugeradministrationTest : TestBase
                         {
                             await brugeradministrationContext.GetPage().ClickAsync(selector);
                             await Task.Delay(1000);
-                            Console.WriteLine($"✅ Clicked approve button");
                             break;
                         }
                     }
 
-                    // Assign A-kasse organization
-                    Console.WriteLine("📝 Assigning A-kasse + AJKS + LBA...");
-                    
-                    // Select A-kasse
                     await brugeradministrationContext.GetPage().ClickAsync("input[value='A-kasse']");
-                    Console.WriteLine("✅ Selected A-kasse");
-                    
-                    // Select AJKS organization
                     await brugeradministrationContext.GetPage().ClickAsync("text=AJKS");
-                    Console.WriteLine("✅ Selected AJKS");
-                    
-                    // Select LBA role
                     await brugeradministrationContext.GetPage().ClickAsync("input[value='LBA']");
-                    Console.WriteLine("✅ Selected LBA role");
                     
-                    // Save/Submit
                     var saveButtonSelectors = new[] {
                         "button:has-text('Gem')",
                         "button:has-text('Save')",
@@ -1312,79 +1084,48 @@ public class BrugeradministrationTest : TestBase
                         {
                             await brugeradministrationContext.GetPage().ClickAsync(selector);
                             await Task.Delay(2000);
-                            Console.WriteLine($"✅ Saved role assignment");
                             break;
                         }
                     }
                 }
-                else
-                {
-                    Console.WriteLine("⚠️  Could not find access request in list");
-                }
             }
             catch (Exception ex)
             {
-                Console.WriteLine($"⚠️  Error during access request approval: {ex.Message}");
+                // Access request approval failed
             }
 
-            // ========== STEP 6: Verify User Can Login ==========
-            Console.WriteLine("\n📝 STEP 6: Verifying user can login to Brugeradministration...");
-            
-            // Logout current CBA user
             try
             {
                 await brugeradministrationContext.GetPage().ClickAsync("text=Logud");
                 await Task.Delay(2000);
-                Console.WriteLine("✅ Logged out CBA user");
             }
             catch
             {
-                Console.WriteLine("⚠️  Could not find logout button, navigating to home page");
                 await brugeradministrationContext.GetPage().GotoAsync(brugeradminUrl);
                 await Task.Delay(2000);
             }
 
-            // Login with the new user credentials via MitID test
             await brugeradministrationContext.GetPage().ClickAsync("text=Log ind");
             await Task.Delay(1000);
             
-            // Navigate to MitID login
             await brugeradministrationContext.GetPage().ClickAsync("button:has-text('MitID Erhverv')");
             await Task.Delay(2000);
             
-            // Click Test login
             await brugeradministrationContext.GetPage().ClickAsync("text=Test login");
             await Task.Delay(1000);
             
-            // Fill credentials
             await brugeradministrationContext.GetPage().FillAsync("input[type='text']", username);
             await brugeradministrationContext.GetPage().FillAsync("input[type='password']", password);
             await brugeradministrationContext.GetPage().ClickAsync("button:has-text('Log on')");
             await Task.Delay(3000);
             
-            // Verify we're logged in and can see the main page
             currentUrl = brugeradministrationContext.GetPage().Url;
             var pageTitle = await brugeradministrationContext.GetPage().TitleAsync();
             
-            Console.WriteLine($"Final URL: {currentUrl}");
-            Console.WriteLine($"Page Title: {pageTitle}");
-            
             if (currentUrl.Contains("brugeradministration") && !currentUrl.Contains("login"))
             {
-                Console.WriteLine("✅ User successfully logged in to Brugeradministration!");
-                
-                // Verify user can see the main page elements
                 var hasSoegLink = await brugeradministrationContext.GetPage().Locator("text=Søg").CountAsync() > 0;
-                Console.WriteLine($"✅ Can see 'Søg' link: {hasSoegLink}");
             }
-            else
-            {
-                Console.WriteLine("⚠️  User login verification inconclusive");
-            }
-
-            Console.WriteLine("\n" + new string('=', 60));
-            Console.WriteLine("🎉 Complete Access Request Flow Test Finished!");
-            Console.WriteLine(new string('=', 60));
         }
     }
 }

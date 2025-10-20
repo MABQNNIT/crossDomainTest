@@ -58,7 +58,6 @@ public class UserDetailsPage : BrugeradministrationPageObjectBase<UserDetailsPag
     {
         var removeButton = Arguments.Page.Locator($"button:has-text('Fjern {orgType}')");
         await removeButton.ClickAsync();
-        Console.WriteLine($"Clicked remove button for {orgType}");
         
         // Wait for confirmation dialog or page update
         await Task.Delay(1000);
@@ -102,7 +101,6 @@ public class UserDetailsPage : BrugeradministrationPageObjectBase<UserDetailsPag
         
         // Force the click to avoid scrolling issues
         await checkbox.ClickAsync(new() { Force = true });
-        Console.WriteLine($"Selected role: {roleName}");
         await Task.Delay(500);
     }
 
@@ -115,7 +113,6 @@ public class UserDetailsPage : BrugeradministrationPageObjectBase<UserDetailsPag
         await removeButton.ScrollIntoViewIfNeededAsync();
         await Task.Delay(300);
         await removeButton.ClickAsync(new() { Force = true });
-        Console.WriteLine("Clicked remove selected roles button");
         
         // Wait for page update
         await Task.Delay(2000);
@@ -128,7 +125,6 @@ public class UserDetailsPage : BrugeradministrationPageObjectBase<UserDetailsPag
     {
         var assignButton = Arguments.Page.Locator("button:has-text('Tildel organisation')");
         await assignButton.ClickAsync();
-        Console.WriteLine("Clicked assign organization button");
         
         // Wait for form to appear
         await Task.Delay(1000);
@@ -150,7 +146,6 @@ public class UserDetailsPage : BrugeradministrationPageObjectBase<UserDetailsPag
     {
         var dropdown = Arguments.Page.Locator("div[class*='combobox']").First;
         await dropdown.ClickAsync();
-        Console.WriteLine("Opened role dropdown");
         await Task.Delay(500);
     }
 
@@ -165,7 +160,6 @@ public class UserDetailsPage : BrugeradministrationPageObjectBase<UserDetailsPag
         // Select the role
         var roleOption = Arguments.Page.Locator($"li:has-text('{roleName}')");
         await roleOption.ClickAsync();
-        Console.WriteLine($"Selected role from dropdown: {roleName}");
         await Task.Delay(500);
     }
 
@@ -176,7 +170,6 @@ public class UserDetailsPage : BrugeradministrationPageObjectBase<UserDetailsPag
     {
         var assignButton = Arguments.Page.Locator("button:has-text('Tildel rolle(r)')");
         await assignButton.ClickAsync();
-        Console.WriteLine("Clicked assign selected roles button");
         
         // Wait for page update
         await Task.Delay(1000);

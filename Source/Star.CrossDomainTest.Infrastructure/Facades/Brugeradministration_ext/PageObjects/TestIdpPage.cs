@@ -222,31 +222,26 @@ public class TestIdpPage : BrugeradministrationPageObjectBase<TestIdpPage>
         var businessRoleCheckbox = Arguments.Page.Locator("input[name='Input.SelectedBusinessRoles'][value='5']");
         await businessRoleCheckbox.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 5000 });
         await Arguments.Page.CheckAsync("input[name='Input.SelectedBusinessRoles'][value='5']"); // LBA
-        Console.WriteLine("Selected Business Roles");
 
         // Select an Access Role (radio button) - wait for element to be ready
         var accessRoleRadio = Arguments.Page.Locator("input[name='Input.SelectedAccessRoles'][value='STAR']");
         await accessRoleRadio.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 5000 });
         await Arguments.Page.CheckAsync("input[name='Input.SelectedAccessRoles'][value='STAR']");
-        Console.WriteLine("Selected Access Role: STAR");
 
         // Select an Organization (radio button) - wait for element to be ready
         var organizationRadio = Arguments.Page.Locator("input[name='Input.SelectedOrganisations'][value='10;5']");
         await organizationRadio.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 5000 });
         await Arguments.Page.CheckAsync("input[name='Input.SelectedOrganisations'][value='10;5']");
-        Console.WriteLine("Selected Organization: JobAG");
 
         // Select NemLogin Logon Type from dropdown - wait for element to be ready
         var nemLoginDropdown = Arguments.Page.Locator("select#Input_NemLoginLogonType");
         await nemLoginDropdown.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 5000 });
         await Arguments.Page.SelectOptionAsync("select#Input_NemLoginLogonType", "professional");
-        Console.WriteLine("Selected NemLogin Logon Type: Professional");
 
         // Click the "Create and login with user" button - wait for it to be ready
         var loginButton = Arguments.Page.Locator("button[formaction='/Account/Login?handler=LoginUser']");
         await loginButton.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 5000 });
         await Arguments.Page.ClickAsync("button[formaction='/Account/Login?handler=LoginUser']");
-        Console.WriteLine("Clicked Create and login with user button");
 
         // Wait for navigation to complete and dashboard to load
         await Arguments.Page.WaitForURLAsync(url => !url.Contains("Account") && !url.Contains("Login"), new() { Timeout = 30000 });
@@ -262,7 +257,6 @@ public class TestIdpPage : BrugeradministrationPageObjectBase<TestIdpPage>
         var checkbox = Arguments.Page.Locator($"input[name='Input.SelectedBusinessRoles'][value='{roleValue}']");
         await checkbox.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 3000 });
         await Arguments.Page.CheckAsync($"input[name='Input.SelectedBusinessRoles'][value='{roleValue}']");
-        Console.WriteLine($"Selected Business Role: {roleValue}");
     }
 
     /// <summary>
@@ -273,7 +267,6 @@ public class TestIdpPage : BrugeradministrationPageObjectBase<TestIdpPage>
         var radio = Arguments.Page.Locator($"input[name='Input.SelectedAccessRoles'][value='{roleValue}']");
         await radio.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 3000 });
         await Arguments.Page.CheckAsync($"input[name='Input.SelectedAccessRoles'][value='{roleValue}']");
-        Console.WriteLine($"Selected Access Role: {roleValue}");
     }
 
     /// <summary>
@@ -284,7 +277,6 @@ public class TestIdpPage : BrugeradministrationPageObjectBase<TestIdpPage>
         var radio = Arguments.Page.Locator($"input[name='Input.SelectedOrganisations'][value='{orgValue}']");
         await radio.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 3000 });
         await Arguments.Page.CheckAsync($"input[name='Input.SelectedOrganisations'][value='{orgValue}']");
-        Console.WriteLine($"Selected Organization: {orgValue}");
     }
 
     /// <summary>
@@ -295,7 +287,6 @@ public class TestIdpPage : BrugeradministrationPageObjectBase<TestIdpPage>
         var dropdown = Arguments.Page.Locator("select#Input_NemLoginLogonType");
         await dropdown.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 3000 });
         await Arguments.Page.SelectOptionAsync("select#Input_NemLoginLogonType", logonType);
-        Console.WriteLine($"Selected NemLogin Logon Type: {logonType}");
     }
 
     /// <summary>
@@ -306,7 +297,6 @@ public class TestIdpPage : BrugeradministrationPageObjectBase<TestIdpPage>
         var loginButton = Arguments.Page.Locator("button[formaction='/Account/Login?handler=LoginUser']");
         await loginButton.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 10000 });
         await Arguments.Page.ClickAsync("button[formaction='/Account/Login?handler=LoginUser']");
-        Console.WriteLine("Clicked Create and login with user button");
 
         // Wait for navigation to complete and dashboard to load - increased timeout for stability
         await Arguments.Page.WaitForURLAsync(url => !url.Contains("Account") && !url.Contains("Login"), new() { Timeout = 60000 });
@@ -323,7 +313,6 @@ public class TestIdpPage : BrugeradministrationPageObjectBase<TestIdpPage>
 
         var mapping = OrganizationRoleMapping.GetMapping(orgType);
 
-        Console.WriteLine($"Performing login for {orgType} with access role: {mapping.AccessRole}");
 
         // Select business roles based on organization type
         foreach (var roleValue in mapping.AllowedBusinessRoles)
@@ -366,6 +355,5 @@ public class TestIdpPage : BrugeradministrationPageObjectBase<TestIdpPage>
             }
         }
 
-        Console.WriteLine($"Verified that all forbidden system roles are not visible for {orgType}");
     }
 }

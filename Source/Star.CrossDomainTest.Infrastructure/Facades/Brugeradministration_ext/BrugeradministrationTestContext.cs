@@ -25,16 +25,6 @@ public class BrugeradministrationTestContext : UiTestContextBase
         return testPortalPage;
     }
 
-    public async Task<LandssupportLoginPage> GotoLandssupportLogin()
-    {
-        // Navigate directly to the Landssupport login page
-        var landssupportUrl = CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("landssupport");
-        await Arguments.Page.GotoAsync(landssupportUrl);
-        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 30000 });
-
-        LandssupportLoginPage landssupportPage = new LandssupportLoginPage(Arguments);
-        return landssupportPage;
-    }
 
     public async Task<MitIdLoginPage> GotoMitIdLogin()
     {

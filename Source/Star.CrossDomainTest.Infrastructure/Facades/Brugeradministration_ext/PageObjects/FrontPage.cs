@@ -89,7 +89,6 @@ public class FrontPage : BrugeradministrationPageObjectBase<FrontPage>
 
         // Click the "Log ind" link on the main page
         await loginLink.ClickAsync();
-        Console.WriteLine("Clicked Log ind link");
 
         // Wait for navigation to complete and the login page to load
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);

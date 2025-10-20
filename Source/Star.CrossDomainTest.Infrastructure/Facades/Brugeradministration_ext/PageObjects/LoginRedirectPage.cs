@@ -23,11 +23,9 @@ public class LoginRedirectPage : BrugeradministrationPageObjectBase<LoginRedirec
         // Wait for the Test IDP button to be visible and clickable
         var testIdpButton = Arguments.Page.Locator("button[data-testid='login-button-idp']");
         await testIdpButton.WaitForAsync(new() { State = WaitForSelectorState.Visible, Timeout = 10000 });
-        Console.WriteLine("Test IDP button is ready");
 
         // On the login page, click the "Test IDP" button
         await Arguments.Page.ClickAsync("button[data-testid='login-button-idp']");
-        Console.WriteLine("Clicked Test IDP button");
 
         // Wait for the test IDP page to load
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);

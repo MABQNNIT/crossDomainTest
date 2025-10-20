@@ -73,7 +73,6 @@ public class DashboardPage : BrugeradministrationPageObjectBase<DashboardPage>
         await Arguments.Page.FillAsync("input[placeholder*='Søg på brugerens']", name);
         await Arguments.Page.ClickAsync("button:has-text('Søg')");
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-        Console.WriteLine($"Searched for name: {name}");
     }
 
     /// <summary>
@@ -84,7 +83,6 @@ public class DashboardPage : BrugeradministrationPageObjectBase<DashboardPage>
         await Arguments.Page.FillAsync("input[placeholder*='Søg efter e-mail']", email);
         await Arguments.Page.ClickAsync("button:has-text('Søg')");
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-        Console.WriteLine($"Searched for email: {email}");
     }
 
     /// <summary>
@@ -94,7 +92,6 @@ public class DashboardPage : BrugeradministrationPageObjectBase<DashboardPage>
     {
         await Arguments.Page.ClickAsync("button:has-text('Vis avanceret søgning')");
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-        Console.WriteLine("Opened advanced search");
     }
 
     /// <summary>
@@ -103,7 +100,6 @@ public class DashboardPage : BrugeradministrationPageObjectBase<DashboardPage>
     public async Task<int> GetSearchResultCount()
     {
         var rows = await Arguments.Page.Locator("table tbody tr").CountAsync();
-        Console.WriteLine($"Found {rows} search results");
         return rows;
     }
 
@@ -117,7 +113,6 @@ public class DashboardPage : BrugeradministrationPageObjectBase<DashboardPage>
         {
             throw new Exception($"Search results do not contain expected text: {expectedText}");
         }
-        Console.WriteLine($"Verified search results contain: {expectedText}");
     }
 
     /// <summary>
@@ -127,7 +122,6 @@ public class DashboardPage : BrugeradministrationPageObjectBase<DashboardPage>
     {
         await Arguments.Page.ClickAsync("button:has-text('Nulstil')");
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-        Console.WriteLine("Reset search");
     }
 
     /// <summary>
@@ -137,7 +131,6 @@ public class DashboardPage : BrugeradministrationPageObjectBase<DashboardPage>
     {
         await Arguments.Page.ClickAsync($"a:has-text('{userName}')");
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-        Console.WriteLine($"Clicked on user: {userName}");
     }
 
     /// <summary>
@@ -146,7 +139,6 @@ public class DashboardPage : BrugeradministrationPageObjectBase<DashboardPage>
     public async Task<string> GetLoggedInUserInfo()
     {
         var userInfo = await Arguments.Page.Locator("nav[aria-label='Brugerinformation'] p").InnerTextAsync();
-        Console.WriteLine($"Logged in as: {userInfo}");
         return userInfo;
     }
 

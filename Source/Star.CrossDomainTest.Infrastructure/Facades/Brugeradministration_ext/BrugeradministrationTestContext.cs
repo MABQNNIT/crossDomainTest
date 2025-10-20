@@ -25,18 +25,6 @@ public class BrugeradministrationTestContext : UiTestContextBase
         return testPortalPage;
     }
 
-
-    public async Task<MitIdLoginPage> GotoMitIdLogin()
-    {
-        // Navigate directly to the MitID login URL from configuration
-        var mitIdUrl = CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("landssupport") + "/login/mitid";
-        await Arguments.Page.GotoAsync(mitIdUrl);
-        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 30000 });
-
-        MitIdLoginPage mitIdPage = new MitIdLoginPage(Arguments);
-        return mitIdPage;
-    }
-
     public IPage GetPage()
     {
         return Arguments.Page;

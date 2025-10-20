@@ -21,7 +21,6 @@ public class UserDetailsPage : BrugeradministrationPageObjectBase<UserDetailsPag
     public async Task VerifyPageLoadedSuccessfully()
     {
         await Arguments.Page.WaitForSelectorAsync("h1:has-text('Detajler bruger')", new() { Timeout = 10000 });
-        Console.WriteLine("User details page loaded successfully");
     }
 
     /// <summary>
@@ -214,7 +213,6 @@ public class UserDetailsPage : BrugeradministrationPageObjectBase<UserDetailsPag
         {
             throw new Exception($"Role '{roleName}' still exists after removal");
         }
-        Console.WriteLine($"✅ Verified role '{roleName}' was removed");
     }
 
     /// <summary>
@@ -227,7 +225,6 @@ public class UserDetailsPage : BrugeradministrationPageObjectBase<UserDetailsPag
         {
             throw new Exception($"Role '{roleName}' was not added");
         }
-        Console.WriteLine($"✅ Verified role '{roleName}' was added");
     }
 
     /// <summary>
@@ -240,7 +237,6 @@ public class UserDetailsPage : BrugeradministrationPageObjectBase<UserDetailsPag
         {
             throw new Exception($"Organization '{orgType}' still exists after removal");
         }
-        Console.WriteLine($"✅ Verified organization '{orgType}' was removed");
     }
 
     /// <summary>
@@ -253,7 +249,6 @@ public class UserDetailsPage : BrugeradministrationPageObjectBase<UserDetailsPag
         {
             throw new Exception($"Organization '{orgType}' does not exist");
         }
-        Console.WriteLine($"✅ Verified organization '{orgType}' exists");
     }
 
     /// <summary>

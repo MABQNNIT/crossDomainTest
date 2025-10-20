@@ -398,6 +398,7 @@ public class BrugeradministrationTest : TestBase
             await dashboardPage.SearchByName("test");
             
             var resultCount = await dashboardPage.GetSearchResultCount();
+            Assert.That(resultCount, Is.GreaterThan(0), "Advanced search should return results");
         }
     }
 
@@ -426,6 +427,9 @@ public class BrugeradministrationTest : TestBase
 
             await dashboardPage.ResetSearch();
             var resetResultCount = await dashboardPage.GetSearchResultCount();
+            
+            Assert.That(initialResultCount, Is.GreaterThan(0), "Search should return results");
+            Assert.That(resetResultCount, Is.Not.EqualTo(initialResultCount), "Reset should change result count");
         }
     }
 
@@ -458,6 +462,9 @@ public class BrugeradministrationTest : TestBase
 
             await dashboardPage.ShowAdvancedSearch();
             await dashboardPage.ResetSearch();
+            
+            Assert.That(nameSearchResults, Is.GreaterThan(0), "Name search should return results");
+            Assert.That(emailSearchResults, Is.GreaterThan(0), "Email search should return results");
         }
     }
 
@@ -492,10 +499,15 @@ public class BrugeradministrationTest : TestBase
             var hasJobCenter = await userDetailsPage.HasOrganization("JobCenter");
             var hasKommune = await userDetailsPage.HasOrganization("Kommune");
             
+            Assert.That(userName, Is.Not.Null.And.Not.Empty, "User name should be displayed");
+            Assert.That(userEmail, Is.Not.Null.And.Not.Empty, "User email should be displayed");
+            Assert.That(hasAKasse || hasJobCenter || hasKommune, Is.True, "User should have at least one organization");
+            
             if (hasAKasse || hasJobCenter || hasKommune)
             {
                 var roles = await userDetailsPage.GetAssignedRoles();
                 var hasLba = await userDetailsPage.HasRole("LBA");
+                Assert.That(roles, Is.Not.Null.And.Not.Empty, "User should have roles assigned");
             }
         }
     }
@@ -552,6 +564,7 @@ public class BrugeradministrationTest : TestBase
 
                 // Verify role was removed
                 var roles = await userDetailsPage.GetAssignedRoles();
+                Assert.That(roles, Does.Not.Contain("LBA"), "LBA role should be removed");
 
                 // Re-add LBA role
                 await userDetailsPage.SelectRoleFromDropdown("LBA");
@@ -560,12 +573,16 @@ public class BrugeradministrationTest : TestBase
 
                 // Verify role was re-added
                 roles = await userDetailsPage.GetAssignedRoles();
+                Assert.That(roles, Does.Contain("LBA"), "LBA role should be re-added");
             }
             else
             {
                 await userDetailsPage.SelectRoleFromDropdown("LBA");
                 await userDetailsPage.AssignSelectedRoles();
                 await userDetailsPage.VerifyRoleAdded("LBA");
+                
+                var roles = await userDetailsPage.GetAssignedRoles();
+                Assert.That(roles, Does.Contain("LBA"), "LBA role should be added");
             }
         }
     }
@@ -617,6 +634,7 @@ public class BrugeradministrationTest : TestBase
             {
                 // Get roles before removal
                 var rolesBefore = await userDetailsPage.GetAssignedRoles();
+                Assert.That(rolesBefore, Is.Not.Null.And.Not.Empty, "User should have roles before removal");
 
                 // Remove AKasse organization
                 await userDetailsPage.RemoveOrganization("AKasse");
@@ -624,9 +642,11 @@ public class BrugeradministrationTest : TestBase
 
                 // Verify "Tildel organisation" button is now enabled
                 var isEnabled = await userDetailsPage.IsAssignOrganizationEnabled();
+                Assert.That(isEnabled, Is.True, "Assign organization button should be enabled after removing organization");
             }
             else
             {
+                Assert.Warn("User does not have AKasse organization to test removal");
             }
         }
     }
@@ -673,10 +693,12 @@ public class BrugeradministrationTest : TestBase
 
             // Step 3: Verify initial state
             var hasAKasse = await userDetailsPage.HasOrganization("AKasse");
+            Assert.That(hasAKasse, Is.True, "User should have AKasse organization");
             
             if (hasAKasse)
             {
                 var initialRoles = await userDetailsPage.GetAssignedRoles();
+                Assert.That(initialRoles, Is.Not.Null.And.Not.Empty, "User should have initial roles");
             }
 
             // Step 4: Test role management
@@ -697,6 +719,7 @@ public class BrugeradministrationTest : TestBase
 
             // Step 5: Verify final state
             var finalRoles = await userDetailsPage.GetAssignedRoles();
+            Assert.That(finalRoles, Is.Not.Null.And.Not.Empty, "User should have final roles");
         }
     }
 
@@ -742,6 +765,7 @@ public class BrugeradministrationTest : TestBase
 
             // Get initial roles
             var initialRoles = await userDetailsPage.GetAssignedRoles();
+            Assert.That(initialRoles, Is.Not.Null.And.Not.Empty, "User should have initial roles");
 
             foreach (var role in initialRoles)
             {
@@ -758,10 +782,11 @@ public class BrugeradministrationTest : TestBase
 
             // Verify final state matches initial state
             var finalRoles = await userDetailsPage.GetAssignedRoles();
-
-            if (initialRoles.Count != finalRoles.Count)
+            Assert.That(finalRoles.Count, Is.EqualTo(initialRoles.Count), $"Role count should match. Initial: {initialRoles.Count}, Final: {finalRoles.Count}");
+            
+            foreach (var role in initialRoles)
             {
-                throw new Exception($"Role count mismatch! Initial: {initialRoles.Count}, Final: {finalRoles.Count}");
+                Assert.That(finalRoles, Does.Contain(role), $"Final roles should contain {role}");
             }
         }
     }

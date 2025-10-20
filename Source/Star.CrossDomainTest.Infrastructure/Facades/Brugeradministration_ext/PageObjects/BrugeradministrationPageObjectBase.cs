@@ -24,7 +24,6 @@ public class BrugeradministrationPageObjectBase<T> : PageObjectBase<T> where T :
         catch (Exception ex)
         {
             await Console.Out.WriteLineAsync($"Warning: Could not find main container: {ex.Message}");
-            // Continue anyway for simple page load verification
         }
     }
 

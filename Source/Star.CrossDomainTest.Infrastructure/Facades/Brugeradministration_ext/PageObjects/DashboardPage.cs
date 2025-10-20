@@ -47,8 +47,6 @@ public class DashboardPage : BrugeradministrationPageObjectBase<DashboardPage>
         }
 
         string title = await GetPageTitle();
-        Console.WriteLine($"Login successful! Current page title: {title}");
-        Console.WriteLine($"Current URL: {currentUrl}");
     }
 
     /// <summary>

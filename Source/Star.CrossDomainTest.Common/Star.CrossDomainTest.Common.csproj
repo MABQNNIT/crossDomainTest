@@ -3,20 +3,30 @@
 		<TargetFramework>net9.0</TargetFramework>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
+		<DebugType>embedded</DebugType>
+		<EmbedAllSources>true</EmbedAllSources>
+		<DebugSymbols>true</DebugSymbols>
 	</PropertyGroup>
 
 	<ItemGroup>
-		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.4.21" />
-		<PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.33" />
-		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.4.15" />
-		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.4.13" />
-		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.18" />
-		<PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2025.4.21" />
-		<PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.12" />
-		<PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2025.4.37" />
-		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.20" />
-		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.10" />
-		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.35" />
+		<PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.4.37" />
+    <PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.50" />
+    <PackageReference Include="Star.Borgerkommunikation.Events" Version="2025.4.50" />
+    <PackageReference Include="Star.Borgerkommunikation.CodeLists" Version="2025.4.50" />
+		<PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.4.22" />
+		<PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.4.31" />
+		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.30" />
+		<PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2025.4.42" />
+		<PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.20" />
+		<PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2025.4.67" />
+		<PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.37" />
+		<PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.17" />
+		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.44" />
+		<PackageReference Include="Star.Foundation.Framework" Version="2025.4.44" />
+		<PackageReference Include="Castle.Core" Version="5.2.1" />
+		<PackageReference Include="System.Linq.Async" Version="6.0.3" />
+		<PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1" />
+		<PackageReference Include="Microsoft.SqlServer.Types" Version="160.1000.6" />
 	</ItemGroup>
 
 	<PropertyGroup>

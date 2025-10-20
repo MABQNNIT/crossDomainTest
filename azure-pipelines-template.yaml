@@ -4,10 +4,10 @@ parameters:
     default: false
   - name: Version
     type: string
-    default: ~2025.3.1
+    default: ~2025.4.1
   - name: VersionRange
     type: string
-    default: ">=2025.3.0 <2025.4.0-0"
+    default: ">=2025.4.0 <2026.1.0-0"
   - name: Environments
     displayName: 'Environments (comma-separated, no spaces)'
     type: string
@@ -135,8 +135,12 @@ stages:
                 Namespace=$(echo $Job | cut -d':' -f2)
                 Version=$(Version)
                 VersionRange=$VersionRange
-                TestResultsHostPath="$(Agent.TempDirectory)/$Environment"
+                TestResultsHostPath="$(Agent.TempDirectory)/$(Build.BuildId)/$Environment"
                 HostName=$(hostname)
+
+                # Ensure the test results directory exists
+                mkdir -p "$TestResultsHostPath/videos"
+                chmod -R 777 "$TestResultsHostPath"
 
                 yq -i '
                   .deploy.helm.releases += [{
@@ -196,14 +200,21 @@ stages:
                 inputs:
                   testRunTitle: "${{ Environment }}"
                   testResultsFormat: "VSTest"
-                  testResultsFiles: "$(Agent.TempDirectory)/${{ Environment }}/**/*.trx"
+                  testResultsFiles: "$(Agent.TempDirectory)/$(Build.BuildId)/${{ Environment }}/**/*.trx"
 
               - task: PublishPipelineArtifact@1
                 displayName: "Playwright Videos ${{ Environment }}"
                 inputs:
                   publishLocation: "pipeline"
-                  targetPath: "$(Agent.TempDirectory)/${{ Environment }}/videos"
+                  targetPath: "$(Agent.TempDirectory)/$(Build.BuildId)/${{ Environment }}/videos"
                   artifact: ${{ Environment }}
+          # Cleanup temporary director is currently handled by a cron job in /etc/cron.daily/rm-azure-tmp - the cron job runs at 03:05 every night
+          #- task: DeleteFiles@1
+          #  displayName: "Cleanup Temp Directory"
+          #  inputs:
+          #    SourceFolder: "$(Agent.TempDirectory)"
+          #    Contents: "**"
+          #    RemoveSourceFolder: false
 
           - ${{ if eq(parameters.NotifySlack, true) }}:
               - bash: |
@@ -211,7 +222,7 @@ stages:
                   npm install
 
                   export ENVIRONMENTS="$Environments"
-                  export TEST_RESULTS_PATH="$(Agent.TempDirectory)"
+                  export TEST_RESULTS_PATH="$(Agent.TempDirectory)/$(Build.BuildId)"
                   export SLACK_TOKEN="$(SLACK_TOKEN)"
                   export SLACK_CHANNEL_ID="C091FKLKDAL"
                   export AZURE_PIPELINE_URL="https://dev.azure.com/STARPLATFORM/STAR/_build/results?buildId=$(Build.BuildId)&view=results"

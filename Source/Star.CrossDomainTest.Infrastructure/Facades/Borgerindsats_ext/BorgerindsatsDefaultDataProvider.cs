@@ -365,5 +365,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext
         {
             throw new NotImplementedException();
         }
+
+        public Borgerindsats.DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public Borgerindsats.DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

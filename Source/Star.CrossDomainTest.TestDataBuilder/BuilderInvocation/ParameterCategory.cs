@@ -2,18 +2,15 @@
 {
     public enum ParameterCategory
     {
-        Int,
-        Short,
-        Double,
-        Decimal,
+        IntegerNumber,
+        FloatingPointNumber,
+        String,
         DateTime,
         DateOnly,
-        String,
         Enum,
         Bool,
         Guid,
         ByteArray,
-        Unsupported,
-        Float
+        Unsupported
     }
 }

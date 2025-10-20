@@ -221,5 +221,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus_ext
         {
             throw new NotImplementedException();
         }
+
+        public VisiteringOgStatus.DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public VisiteringOgStatus.DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

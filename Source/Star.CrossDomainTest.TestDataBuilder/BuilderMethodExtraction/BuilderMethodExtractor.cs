@@ -1,10 +1,12 @@
-﻿//using Star.AuthAccessEngine.CrossDomainTest;
-using Star.Borgerindsats.CrossDomainTest;
+﻿using Star.Borgerindsats.CrossDomainTest;
 using Star.Borgerkommunikation.CrossDomainTest;
+using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.TestDataBuilder.BuilderInvocation;
 using Star.CrossDomainTest.TestDataBuilder.DomainModel;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.CrossDomainTestFramework;
+using Star.Foundation.Framework.Codelists;
 using Star.Foundation.Framework.Extensions;
 using Star.Foundation.Framework.Security;
 using Star.JobSearch.CrossDomainTest;
@@ -32,12 +34,13 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderMethodExtraction
             foreach (MethodInfo method in methods)
             {
                 var parameters = method.GetParameters()
-                    .Select(p => new ParameterDefinitionModel
+                    .Select(p => new ParameterDefinition
                     {
                         Name = p.Name!,
-                        DefaultValue = p.DefaultValue,
-                        ParameterType = p.ParameterType,
-                        IsNullable = p.IsNullable()
+                        DefaultValue = DefaultValueProvider.GetDefaultStringValue(p),
+                        IsNullable = p.IsNullable(),
+                        Category = ParameterCategorizer.Categorize(p.ParameterType),
+                        CodeList = p.ParameterType.IsCodeList() ? p.ParameterType.GetCodeList() : null
                     })
                     .ToArray();
 
@@ -63,7 +66,7 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderMethodExtraction
                         Description = comment,
                         FullName = method.ToString()!,
                         Parameters = parameters,
-                        UniqueId = method.ToString()!.Hash(),
+                        MethodId = method.ToString()!.Hash(),
                         ParentDomain = application
                     };
                 }
@@ -119,32 +122,5 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderMethodExtraction
 
             return null;
         }
-
-
-        //private static bool IsParameterNullable(ParameterInfo parameter)
-        //{
-        //    var type = parameter.ParameterType;
-
-        //    // ✅ 1. Nullable value type (int?, DateTime?, etc.)
-        //    if (Nullable.GetUnderlyingType(type) != null)
-        //        return true;
-
-        //    // ✅ 2. Reference type
-        //    if (!type.IsValueType)
-        //    {
-        //        var nullableAttr = parameter.CustomAttributes
-        //            .FirstOrDefault(a => a.AttributeType.FullName == "System.Runtime.CompilerServices.NullableAttribute");
-
-        //        if (nullableAttr != null)
-        //        {
-        //            var arg = nullableAttr.ConstructorArguments.FirstOrDefault();
-
-        //            if (arg.ArgumentType == typeof(byte) && (byte)arg.Value == 2)
-        //                return true; // nullable reference type
-        //        }
-        //    }
-
-        //    return false; // Not nullable
-        //}
     }
 }

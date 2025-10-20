@@ -41,6 +41,7 @@ public class FindJobPage : JobnetPageObjectWithMenuBase<FindJobPage>
     {
         return await Execute(async () =>
         {
+            await SoegningFindJob(stilling, by);
             var firstElementVisibleFindJobCard = _findJobCard.First;
             await firstElementVisibleFindJobCard.IsVisibleAsync();
             await _waitNetworkIdle;

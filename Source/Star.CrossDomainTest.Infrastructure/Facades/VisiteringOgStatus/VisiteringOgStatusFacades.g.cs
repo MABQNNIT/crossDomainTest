@@ -13,6 +13,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             Absence = new AbsenceFacades(testPerson, securityContext, serviceProvider);
             Aktivitetstillaeg = new AktivitetstillaegFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
+            DynamicText = new DynamicTextFacades(testPerson, securityContext, serviceProvider);
             Enrollment = new EnrollmentFacades(testPerson, securityContext, serviceProvider);
             Exemption = new ExemptionFacades(testPerson, securityContext, serviceProvider);
             Helbredsbegraensning = new HelbredsbegraensningFacades(testPerson, securityContext, serviceProvider);
@@ -30,6 +31,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
         public AbsenceFacades Absence { get; }
         public AktivitetstillaegFacades Aktivitetstillaeg { get; }
         public CodeListsFacades CodeLists { get; }
+        public DynamicTextFacades DynamicText { get; }
         public EnrollmentFacades Enrollment { get; }
         public ExemptionFacades Exemption { get; }
         public HelbredsbegraensningFacades Helbredsbegraensning { get; }

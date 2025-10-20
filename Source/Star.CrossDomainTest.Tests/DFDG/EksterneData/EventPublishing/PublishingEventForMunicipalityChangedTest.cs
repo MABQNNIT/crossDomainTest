@@ -7,7 +7,7 @@ using Star.Foundation.CodeLists;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.EksterneDataTestContext;
 
-namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
+namespace Star.CrossDomainTest.Tests.DFDG.EksterneData.EventPublishing
 {
     [TestFixture]
     public class PublishingEventForMunicipalityChangedTest : TestBase

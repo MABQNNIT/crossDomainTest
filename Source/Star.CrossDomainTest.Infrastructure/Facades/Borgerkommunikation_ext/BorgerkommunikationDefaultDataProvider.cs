@@ -279,5 +279,15 @@
         {
             throw new NotImplementedException();
         }
+
+        public JobnetUserLogonV1Facade.CreateJobnetUserLogonDtoWrapper GetDefaultDataForCreateJobnetUserLogonInJobnetUserLogonV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public CitizenDeletionRequestV1Facade.UpdateCitizenDeletionRequestRequestDtoWrapper GetDefaultDataForUpdateDeleteRequestInCitizenDeletionRequestV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

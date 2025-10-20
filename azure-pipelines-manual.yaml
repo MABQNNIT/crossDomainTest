@@ -7,10 +7,10 @@ parameters:
     default: false
   - name: Version
     type: string
-    default: ~2025.3.1
+    default: ~2025.4.1
   - name: VersionRange
     type: string
-    default: ">=2025.3.0 <2025.4.0-0"
+    default: ">=2025.4.0 <2026.1.0-0"
   - name: Environments
     displayName: 'Environments (comma-separated, no spaces)'
     type: string

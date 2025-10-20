@@ -1,5 +1,4 @@
 ﻿using Microsoft.Playwright;
-using Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
 
 namespace Star.CrossDomainTest.Infrastructure.UiTest;
 

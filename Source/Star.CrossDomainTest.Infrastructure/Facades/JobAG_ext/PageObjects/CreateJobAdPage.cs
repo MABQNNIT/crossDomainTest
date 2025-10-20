@@ -1,31 +1,38 @@
 ﻿using Microsoft.Playwright;
+using NUnit.Framework;
+using static Microsoft.Playwright.Assertions;
+
+
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.PageObjects;
 public class CreateJobAdPage : JobAGPageObjectBase<CreateJobAdPage>
 {
     private readonly string Path = "/jobannoncer/opret/arbejdsstedet";
 
-    private readonly ILocator _nextButton;
     public CreateJobAdPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _nextButton = uiTestArguments.Page.Locator("a.button.button-primary[href]");
     }
 
     public override async Task Goto()
     {
-        await Arguments.Page.GotoAsync($"{Arguments.BaseUri.ToString()}{Path}");
+        var url = TrimUrl(Path);
+        await Arguments.Page.GotoAsync(url);
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
     }
 
-    public async Task<bool> CreateJobAdByForm()
+    public async Task<string> CreateJobAdByForm(string country = "DK")
     {
         Task<bool> formResult = Task.FromResult(false);
+        var jobIdResult = string.Empty;
 
         await Execute(async args =>
         {
             // Form - Step 1 - Arbejdsstedet
             await args.Page.GetByText("Statslig administrativ enhed").ClickAsync();
             await Task.Delay(2500);
+
+            // Form - Step 1 - Arbejdsstedet Land
+            var countryDropdown = args.Page.Locator("select[name='job.address.countryCode']").SelectOptionAsync(country);
             await NavigateToNextStep(args);
 
             // Form - Step 2 - International rekruttering
@@ -51,6 +58,7 @@ public class CreateJobAdPage : JobAGPageObjectBase<CreateJobAdPage>
 
             // Form - Step 5 - Kontaktpersoner
             var contactPerson = args.Page.Locator("form .button.button-secondary[type=button]:not(._stack_1y5va_1 button)"); // Add contact person
+
             await ClickAndWait(() => contactPerson.ClickAsync(), 1);
             await NavigateToNextStep(args);
 
@@ -71,20 +79,29 @@ public class CreateJobAdPage : JobAGPageObjectBase<CreateJobAdPage>
 
             // Form - Step 7 - Send til godkendelse
             var submitButton = args.Page.Locator("button.button-primary[type='submit']");
+
             await submitButton.WaitForAsync(new() { Timeout = 10000 });
             await ClickAndWait(() => submitButton.ClickAsync(), 1, 8000);
 
+            //Form - step 8 - Gem JobId til brug i andre tests
+            var jobAdLocator = args.Page.Locator("table > tbody > tr:nth-child(1) > td:nth-child(5)");
+            jobIdResult = await jobAdLocator.TextContentAsync();
+
             // Confirm Job Ad is created 
             formResult = GetFormResult(args);
+            await Expect(jobAdLocator).Not.ToBeEmptyAsync();
+            
         });
-
-        return await formResult;
+        return jobIdResult;
     }
 
     private async Task NavigateToNextStep(UiTestArguments args)
     {
-        await _nextButton.WaitForAsync(new() { Timeout = 10000 });
-        await ClickAndWait(() => _nextButton.ClickAsync(), 1, 2500);
+        var nextButton = args.Page.Locator("a.button.button-primary[href]");
+
+        await nextButton.WaitForAsync(new() { Timeout = 5000 });
+        await ClickAndWait(() => nextButton.ClickAsync(), 1, 2500);
         await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
     }
+
 }

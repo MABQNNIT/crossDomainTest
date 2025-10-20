@@ -10,12 +10,10 @@ using Star.CrossDomainTest.Common.Helpers;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Container.EnvironmentTypes;
 using Star.CrossDomainTest.Common.Helpers.Cpr;
-using Star.CrossDomainTest.Common.Helpers.Event;
-using Star.CrossDomainTest.Common.Helpers.EventMonitor;
 using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.CrossDomainTest.Common.Helpers.TestUtils;
+using Star.CrossDomainTest.Common.Teleporter.Export;
 using Star.CrossDomainTest.Infrastructure.Facades;
-using Star.CrossDomainTest.Infrastructure.Facades.AmpPortal_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Brugeradministration_ext;
@@ -26,7 +24,6 @@ using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Eventbroker_ext.Publisher;
 using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
-using Star.CrossDomainTest.Infrastructure.Facades.JobnetClassic_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.JobSearch_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Komposit;
 using Star.CrossDomainTest.Infrastructure.Facades.Komposit_ext;
@@ -35,6 +32,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Match;
 using Star.CrossDomainTest.Infrastructure.Facades.Match_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.SqlServer_ext;
+using Star.CrossDomainTest.Infrastructure.Facades.StarTools;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy;
 using Star.CrossDomainTest.Infrastructure.Facades.Taxonomy_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext;
@@ -43,6 +41,10 @@ using Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.WireMock_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext;
+using Star.CrossDomainTest.Infrastructure.Facades_ext.Kontaktforloeb;
+using Star.CrossDomainTest.Infrastructure.Helpers.Event;
+using Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
+using Star.CrossDomainTest.TestDataBuilder;
 using Star.Foundation.CodeLists;
 using Star.Foundation.CrossDomainTestFramework;
 using Star.Foundation.Framework.Configuration;
@@ -50,15 +52,17 @@ using Star.Foundation.Framework.Extensions;
 using Star.Foundation.Framework.Logging.Audit;
 using Star.Foundation.WebApiCore.Audit;
 using System.Net.Http;
+using System.Diagnostics;
+using System.Runtime.InteropServices;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.TestUtils;
+namespace Star.CrossDomainTest.Infrastructure;
 
 /// <summary>
 /// TestExecutor is responsible for creating a test environment which has all the necessary test data and dependencies
 /// Each test should create exactly one new instance of TestExecutor and use it to execute the test.
 ///
 /// Remember to surround TestExecutor with an 'await using' statement to ensure that the environment is disposed after the test has run.
-/// Sample usage: See <seealso cref="Star.CrossDomainTest.Tests.Examples.DemoApp"/>
+/// Sample usage: See <seealso cref="CrossDomainTest.Tests.Examples.DemoApp"/>
 /// </summary>
 public class TestExecutor : IAsyncDisposable
 {
@@ -121,8 +125,11 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     public static async Task<TestExecutor> Create(ICrossDomainTestPersonBuilder builder, IContainerEnvironmentBuilder environmentBuilder)
     {
+        ISecurityContext securityContext = BuildDefaultSecurityContext();
+        DateTime expiryDateTime = GetExpiryDate();
+
         IContainerEnvironment environment = await StartReusableEnvironment(environmentBuilder);
-        return await CreateFromExistingEnvironmentInternal(environment, builder);
+        return await CreateFromExistingEnvironmentInternal(environment, securityContext, expiryDateTime, builder);
     }
 
     public static async Task<TestExecutor> CreateForMiljoesikring(ICrossDomainTestPersonBuilder builder)
@@ -137,15 +144,44 @@ public class TestExecutor : IAsyncDisposable
             throw new ArgumentNullException(nameof(environment));
         }
 
-        return CreateFromExistingEnvironmentInternal(environment, builder);
+        ISecurityContext securityContext = BuildDefaultSecurityContext();
+        DateTime expiryDateTime = GetExpiryDate();
+
+        return CreateFromExistingEnvironmentInternal(environment, securityContext, expiryDateTime, builder);
     }
 
-    private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, ICrossDomainTestPersonBuilder builder)
+    private static DateTime GetExpiryDate()
+    {
+        //TODO: Hvad skal vi sætte expiryDateTime til, når vi kører test?
+        return DateTime.Now.AddHours(1);
+    }
+
+    private static async Task<TestExecutor> CreateFromExistingEnvironmentInternal(IContainerEnvironment environment, ISecurityContext securityContext, DateTime expiryDateTime, ICrossDomainTestPersonBuilder builder)
     {
         await using var sp = BuildServiceProvider();
-        TestPerson testPerson = await builder.Build(environment, sp.GetRequiredService<IAuditLogger>(), CancellationToken.None);
+        TestPerson testPerson = await builder.Build(environment, securityContext, expiryDateTime, sp.GetRequiredService<IAuditLogger>(), CancellationToken.None);
 
         return new TestExecutor(environment, testPerson);
+    }
+
+    private static ISecurityContext BuildDefaultSecurityContext()
+    {
+        return new SecurityContextBuilder()
+            .WithCallingAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
+            .WithImpersonatedAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
+            .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.System)
+            .Build();
+    }
+
+    //TODO: move to a separate helper class
+    public static string ExtractGuid(string inputString)
+    {
+        string guidPattern = "[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}";
+        Guid guid = Regex.Match(inputString, guidPattern).Success
+            ? new Guid(Regex.Match(inputString, guidPattern).Value)
+            : throw new Exception("GUID not found in the input string.");
+
+        return guid.ToString();
     }
 
     /// <summary>
@@ -161,6 +197,11 @@ public class TestExecutor : IAsyncDisposable
             .WithImpersonatedAuthority(OrganisationTypeCodeList.STAR, StarApplication.DFDG)
             .WithCaller("CrossDomainTest", "CrossDomainTest", null, RequestUserTypeCodeList.Caseworker)
             .Build();
+
+        //TODO: Dette step skal kun køres på tom database
+        //await new Star.Borgerkommunikation.CrossDomainTest.BorgerkommunikationStaticTestDataCreatorFactory()
+        //    .Create(environment.Borgerkommunikation.Database.GetConnectionString(true))
+        //    .Create(securityContext);
 
         //var starIdentityFactory = new AuthAccessEngine.CrossDomainTest.TestIdentityCreatorFactory().Create(environment.AuthAccessEngine.Database.GetConnectionString());
         //starIdentityFactory
@@ -233,6 +274,7 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<VisiteringOgStatusBatchJobFacade>();
         services.AddTransient<YdelsesudstillingBatchJobFacade>();
         services.AddTransient<NoBatchJobFacade>();
+        services.AddTransient<StarToolsBatchJobFacade>();
 
         services.AddTransient<IBorgerindsatsDefaultDataProvider, BorgerindsatsDefaultDataProvider>();
         services.AddTransient<IBorgerkommunikationDefaultDataProvider, BorgerkommunikationDefaultDataProvider>();
@@ -263,10 +305,12 @@ public class TestExecutor : IAsyncDisposable
         services.AddTransient<ISecurityContextProvider, SecurityContextProvider>();
 
         IConfiguration con = ConfigurationHelper.GetStarConfigurationRoot();
-        services.AddSingleton<IConfiguration>(x => con);
+        services.AddSingleton(x => con);
         services.AddCertificateLoader(ClientCertificateFactory.StarClientCertificate.CertificateKey, con.GetSection("DFDGCertInfo"));
         services.AddCertificateLoader(ClientCertificateFactory.AKasseClientCertificate.CertificateKey, con.GetSection("DFDGCertInfo")); //TODO: correct path
         services.AddCertificateLoader(ClientCertificateFactory.JobCenterClientCertificate.CertificateKey, con.GetSection("DFDGCertInfo")); //TODO: correct path
+        services.AddTestDataBuilder();
+        services.AddTeleporterExport();
         services.AddAuditLogger<CrossDomainAuditLogger>();
         return services.BuildServiceProvider();
     }
@@ -428,6 +472,12 @@ public class TestExecutor : IAsyncDisposable
         return new EksterneDataTestContext(args);
     }
 
+    public StarToolsTestContext InStarTools()
+    {
+        var args = TestContextArgs<StarToolsBatchJobFacade>.Create<StarToolsBatchJobFacade>(TestPerson, ServiceProvider, Environment);
+        return new StarToolsTestContext(args);
+    }
+
     /// <summary>
     /// Gives access to the Custom mock server (wiremock) for an external dependency.
     /// </summary>
@@ -460,18 +510,6 @@ public class TestExecutor : IAsyncDisposable
         string url = CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("vitasWeb");
 
         return new VitasTestContext(CreateArguments(page, url));
-    }
-
-    /// <summary>
-    /// Gives access to AMP Portal for making UI tests in a strongly typed manner.
-    /// Requires that the AMP Portal web app is added to the environment.
-    /// </summary>
-    public async Task<AmpPortalTestContext> CreateAmpPortalContext()
-    {
-        var browserContext = await GetBrowserContext(addSfUiCert: true);
-        var page = await browserContext.NewPageAsync();
-
-        return new AmpPortalTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("amportal")));
     }
 
     /// <summary>
@@ -520,24 +558,12 @@ public class TestExecutor : IAsyncDisposable
     }
 
     /// <summary>
-    /// Gives access to Jobnet Classic for making UI tests in a strongly typed manner.
-    /// Requires that the Jobnet Classic web app is added to the environment.
-    /// </summary>
-    public async Task<JobnetClassicTestContext> CreateJobnetClassicContext()
-    {
-        // Use 10 minute timeout for JobnetClassic due to slow deployment environments
-        var browserContext = await GetBrowserContext(addSfUiCert: false, timeoutSeconds: 600);
-        var page = await browserContext.NewPageAsync();
-
-        return new JobnetClassicTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("jobnetClassic")));
-    }
-    /// <summary>
     /// Gives access to Jobnet for making UI tests in a strongly typed manner.
     /// Requires that the Jobnet web app is added to the environment.
     /// </summary>
     public async Task<JobnetTestContext> CreateExternalJobnetContext()
     {
-        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 60);
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 30);
         IPage page = await browserContext.NewPageAsync();
         return new JobnetTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("jobnetUi")));
     }
@@ -608,7 +634,14 @@ public class TestExecutor : IAsyncDisposable
         TestContext testContext = TestContext.CurrentContext;
 
         string prefix = ServiceProvider.GetRequiredService<IConfiguration>().GetValue<string>("TestResultsPath") ?? "/app/playwright/";
-        string outputFolder = prefix + $"videos/{testContext.Test.ClassName}/{testContext.Test.Name}/";
+        string videoFolder = Path.Combine(prefix, "videos");
+
+        if (!Directory.Exists(videoFolder))
+        {
+            Directory.CreateDirectory(videoFolder);
+        }
+
+        string outputFolder = videoFolder + $"/{testContext.Test.ClassName}/{testContext.Test.Name}/";
 
         _playwright ??= await Playwright.CreateAsync();
         _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()

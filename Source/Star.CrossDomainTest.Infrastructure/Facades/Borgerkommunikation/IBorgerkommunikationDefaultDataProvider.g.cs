@@ -17,6 +17,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         AndenAktoerHenvisningV2Facade.UpdateHenvisningRequestDtoWrapper GetDefaultDataForUpdateHenvisningInAndenAktoerHenvisningV2Facade();
         BorgerFlytteV1Facade.CreateFraflytningsbekraeftelseRequestDtoWrapper GetDefaultDataForCreateFraflytningsbekraeftelseInBorgerFlytteV1Facade();
         BorgerFlytteV1Facade.CreateTilflytningsbekraeftelseRequestDtoWrapper GetDefaultDataForCreateTilflytningsbekraeftelseInBorgerFlytteV1Facade();
+        CitizenDeletionRequestV1Facade.UpdateCitizenDeletionRequestRequestDtoWrapper GetDefaultDataForUpdateDeleteRequestInCitizenDeletionRequestV1Facade();
         CitizenMessageV1Facade.CreateCitizenMessageRequestDtoWrapper GetDefaultDataForCreateCitizenMessageInCitizenMessageV1Facade();
         CitizenMessageV1Facade.CreateCitizenMessageReplyRequestDtoWrapper GetDefaultDataForCreateCitizenMessageReplyInCitizenMessageV1Facade();
         CitizenMessageV1Facade.UpdateCitizenMessageMarkRequestDtoWrapper GetDefaultDataForUpdateCitizenMessageMarkInCitizenMessageV1Facade();
@@ -39,6 +40,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         GaesteadgangV1Facade.CreateGaesteadgangRequestDtoWrapper GetDefaultDataForCreateGaesteadgangInGaesteadgangV1Facade();
         GaesteadgangV1Facade.CreateGaesteadgangLegacyRequestDtoWrapper GetDefaultDataForCreateGaesteadgangLegacyInGaesteadgangV1Facade();
         JobcentertilknytningV1Facade.UpdateJobcentertilknytningRequestDtoWrapper GetDefaultDataForUpdateJobcentertilknytningInJobcentertilknytningV1Facade();
+        JobnetUserLogonV1Facade.CreateJobnetUserLogonDtoWrapper GetDefaultDataForCreateJobnetUserLogonInJobnetUserLogonV1Facade();
         PersonContactInformationV1Facade.CreatePersonContactDataDtoWrapper GetDefaultDataForCreatePersonContactDataInPersonContactInformationV1Facade();
         PersonGroupProjectV1Facade.CreateGroupProjectParticipatingAuthoritiesRequestDtoWrapper GetDefaultDataForCreateGroupProjectParticipatingAuthoritiesInPersonGroupProjectV1Facade();
         PersonGroupProjectV1Facade.CreatePersonGroupMarkingRequestDtoWrapper GetDefaultDataForCreatePersonGroupMarkingInPersonGroupProjectV1Facade();

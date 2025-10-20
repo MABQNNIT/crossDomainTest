@@ -8,10 +8,11 @@ public class CreateJobOrderPage : JobAGPageObjectBase<CreateJobOrderPage>
     public CreateJobOrderPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
     }
-
+        
     public override async Task Goto()
     {
-        await Arguments.Page.GotoAsync($"{Arguments.BaseUri.ToString()}{Path}");
+        var url = TrimUrl(Path);
+        await Arguments.Page.GotoAsync(url);
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
     }
 

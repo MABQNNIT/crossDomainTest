@@ -1,9 +1,9 @@
-﻿using Star.Borgerindsats.DataAccess;
-using Star.CrossDomainTest.Common.Helpers.Container;
+﻿using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Common.Helpers.Event;
 using Star.CrossDomainTest.Infrastructure;
+using Star.CrossDomainTest.Infrastructure.Helpers.Event;
 
-namespace Star.CrossDomainTest.Common.Helpers.EventMonitor;
+namespace Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
 
 public class EventMonitorBase
 {

@@ -1,5 +1,4 @@
 ﻿using Star.CrossDomainTest.Common;
-using Star.CrossDomainTest.Common.Helpers;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext;
@@ -14,12 +13,12 @@ public static class JobAGTestConfig
 {
     public static string GetJobAGUsername()
     {
-        return "Thordis732" ?? throw new ApplicationException("JobAG:Username not found in configuration");
+        return "Marley16779" ?? throw new ApplicationException("JobAG:Username not found in configuration");
     }
 
     public static string GetJobAGPassword()
     {
-        return "Test1234" ?? throw new ApplicationException("JobAG:Username not found in configuration"); ;
+        return "StarTester1234!" ?? throw new ApplicationException("JobAG:Username not found in configuration"); ;
     }
 }
 
@@ -30,7 +29,7 @@ public class JobAGTest : TestBase
 {
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Category("Miljoesikring")]
+    [Category("MiniVirkUiTest")]
     public async Task SearchCVs()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -56,8 +55,10 @@ public class JobAGTest : TestBase
 
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Ignore("Test is not ready yet")]
+    [Category("MiniVirkUiTest")]
     public async Task CreateJobAd()
+    //public async Task<string> CreateJobAd(string Contry)
+
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -71,18 +72,18 @@ public class JobAGTest : TestBase
             // Step 2: Navigate to Create Job Ad
             CreateJobAdPage createJobAdPage = await frontPage.NavigateToCreateJobAd();
 
-            // Step 3: Validate Search Results
-            bool createJobAd = await createJobAdPage.CreateJobAdByForm();
-            Assert.That(createJobAd, Is.True, "Reciept from created job ad should have been recieved");
+            // Step 3: Validate Search Results and save JobID
+            var jobId = await createJobAdPage.CreateJobAdByForm();
 
             // Step 4: Logout
             await createJobAdPage.LogOut();
         }
+        return;
     }
 
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Ignore("Test is not ready yet")]
+    [Category("MiniVirkUiTest")]
     public async Task CreateJobOrder()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -130,12 +131,26 @@ public class JobAGTest : TestBase
 
         // Step 6: Handle organization selection if present (after submit)
         await frontPage.HandleOrganizationSelectionIfPresent(asUser);
-        await frontPage.WaitForLoggedInState();
 
         // Step 7: Assert we are logged in
-        bool isLoggedIn = await frontPage.IsLoggedIn();
+        bool isLoggedIn = await frontPage.WaitForLoggedInState();
         Assert.That(isLoggedIn, Is.True, "Should be logged in as 'Log ud' button is not present");
 
+        await Task.Delay(2000); // Small delay to load DOM
+
+        // Step 8: Handle contact person creation, if MitId user is not assigned.
+        if (frontPage.ShouldCreateContactPerson())
+        {
+            var createContactPersonPage = await frontPage.CreateContactPerson();
+            await createContactPersonPage.Goto();
+            bool canCreateContactPerson = await createContactPersonPage.CreateContactPerson();
+
+            Assert.That(canCreateContactPerson, Is.True, "Creating MitId user as a contact person was not possible");
+
+            await frontPage.Goto();
+        }
+
+        // Step 9: We have now properly landed on the front page and are ready to run tests.
         return frontPage;
     }
 }

@@ -12,13 +12,13 @@ public class CertificateLogIndPage : LssPageObjectBase<NemLogIndPage>
     public async Task LoginAsDfdg()
     {
         var page = Arguments.Page;
-        
+
         // Wait for certificate page to fully load
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
         {
             Timeout = 45000 // Extended timeout for pipeline environments
         });
-        
+
         // Wait for certificate selector to be available
         var certificateSelector = page.Locator(".css-u9a68f");
         await certificateSelector.WaitForAsync(new LocatorWaitForOptions
@@ -26,20 +26,20 @@ public class CertificateLogIndPage : LssPageObjectBase<NemLogIndPage>
             State = WaitForSelectorState.Visible,
             Timeout = 30000
         });
-        
+
         await certificateSelector.ClickAsync();
-        
+
         // Wait for organization combobox to be available and fill it
-        var orgCombobox = page.GetByRole(AriaRole.Combobox, new() { Name = "Organisationskode*" });
+        var orgCombobox = page.GetByRole(AriaRole.Combobox, new() { Name = "Organisation*" });
         await orgCombobox.WaitForAsync(new LocatorWaitForOptions
         {
             State = WaitForSelectorState.Visible,
             Timeout = 30000
         });
-        
+
         await orgCombobox.FillAsync("star dfdg");
         await orgCombobox.PressAsync("Enter");
-        
+
         // Wait for login button to be available
         var loginButton = page.GetByRole(AriaRole.Button, new() { Name = "Login med valgte organisation" });
         await loginButton.WaitForAsync(new LocatorWaitForOptions
@@ -47,9 +47,9 @@ public class CertificateLogIndPage : LssPageObjectBase<NemLogIndPage>
             State = WaitForSelectorState.Visible,
             Timeout = 30000
         });
-        
+
         await loginButton.ClickAsync();
-        
+
         // Wait for login to complete
         await page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
         {

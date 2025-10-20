@@ -7,6 +7,7 @@ trigger:
   branches:
     include:
       - "2025-3/*"
+      - "2025-4/*"
 
 variables:
   - group: SIG
@@ -45,16 +46,13 @@ parameters:
       - pipelineServiceName: CrossDomainTestTestDataBuilder
         appType: dotnet
         projectFilePath: Source/Star.CrossDomainTest.TestDataBuilder/Star.CrossDomainTest.TestDataBuilder.csproj
-      - pipelineServiceName: CrossDomainTestTeleporter
+      - pipelineServiceName: CrossDomainTestMigrations
         appType: dotnet
-        projectFilePath: Source/Star.CrossDomainTest.Teleporter/Star.CrossDomainTest.Teleporter.csproj
-      - pipelineServiceName: CrossDomainTestCommon
-        appType: dotnet
-        projectFilePath: Source/Star.CrossDomainTest.Common/Star.CrossDomainTest.Common.csproj
+        projectFilePath: Source/Star.CrossDomainTest.Migrations/Star.CrossDomainTest.Migrations.csproj
 
   - name: Charts
     type: object
-    default:
+    default: 
       - pipelineChartName: CrossDomainTest
         chartName: cross-domain-test
         chartPath: charts/cross-domain-test

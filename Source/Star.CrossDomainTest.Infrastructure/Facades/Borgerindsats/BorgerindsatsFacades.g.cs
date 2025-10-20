@@ -14,6 +14,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
             Asylovergivelse = new AsylovergivelseFacades(testPerson, securityContext, serviceProvider);
             BorgerindsatsStatus = new BorgerindsatsStatusFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
+            DynamicText = new DynamicTextFacades(testPerson, securityContext, serviceProvider);
             Integrationslov = new IntegrationslovFacades(testPerson, securityContext, serviceProvider);
             KravTilJobsoegning = new KravTilJobsoegningFacades(testPerson, securityContext, serviceProvider);
             LetasylIntegrationslov = new LetasylIntegrationslovFacades(testPerson, securityContext, serviceProvider);
@@ -28,6 +29,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerindsats
         public AsylovergivelseFacades Asylovergivelse { get; }
         public BorgerindsatsStatusFacades BorgerindsatsStatus { get; }
         public CodeListsFacades CodeLists { get; }
+        public DynamicTextFacades DynamicText { get; }
         public IntegrationslovFacades Integrationslov { get; }
         public KravTilJobsoegningFacades KravTilJobsoegning { get; }
         public LetasylIntegrationslovFacades LetasylIntegrationslov { get; }

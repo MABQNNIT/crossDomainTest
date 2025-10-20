@@ -7,7 +7,7 @@ using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.Kontaktforloeb.CodeLists;
 using static Star.CrossDomainTest.Infrastructure.Facades.EksterneData_ext.EksterneDataTestContext;
 
-namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
+namespace Star.CrossDomainTest.Tests.DFDG.EksterneData.EventPublishing
 {
     [TestFixture]
     public class PublishingEventForCitizenBecommingDeadTest : TestBase
@@ -97,7 +97,7 @@ namespace Star.CrossDomainTest.Tests.EksterneData.EventPublishing
         private static IContainerEnvironmentBuilder CreateEnvironmentBuilder()
         {
             return ContainerEnvironmentBuilderFactory.CreateEmpty()
-                .WithMockServerDfdg("Simple1")
+                //.WithMockServerDfdg("Simple1")
                 .WithBorgerkommunikation()
                 .WithVisiteringOgStatus()
                 .WithKontaktforloeb()

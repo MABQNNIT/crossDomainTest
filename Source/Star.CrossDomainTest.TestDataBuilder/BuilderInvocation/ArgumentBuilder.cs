@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+﻿using Star.CrossDomainTest.Common.PersonaProviderLogic;
 using System.Reflection;
 
 namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
@@ -19,16 +19,8 @@ namespace Star.CrossDomainTest.TestDataBuilder.BuilderInvocation
                 {
                     Type type = parameterInfos.Single(x => x.Name == parameter.Name).ParameterType;
 
-                    if (type == parameter.Value.GetType())
-                    {
-                        arguments.Add(parameter.Value);
-                    }
-                    else
-                    {
-                        TypeConverter typeConverter = TypeDescriptor.GetConverter(type);
-                        object? value = typeConverter.ConvertFromString(parameter.Value.ToString());
-                        arguments.Add(value);
-                    }
+                    object? value = ValueConverter.ConvertFromString(parameter.Value, type);
+                    arguments.Add(value);
                 }
             }
 

@@ -13,11 +13,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
             AndenAktoerHenvisning = new AndenAktoerHenvisningFacades(testPerson, securityContext, serviceProvider);
             BorgerFlytte = new BorgerFlytteFacades(testPerson, securityContext, serviceProvider);
             BorgerkommunikationStatus = new BorgerkommunikationStatusFacades(testPerson, securityContext, serviceProvider);
+            CitizenDeletionRequest = new CitizenDeletionRequestFacades(testPerson, securityContext, serviceProvider);
             CitizenMessage = new CitizenMessageFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
             FagprofessionelKontakt = new FagprofessionelKontaktFacades(testPerson, securityContext, serviceProvider);
             Gaesteadgang = new GaesteadgangFacades(testPerson, securityContext, serviceProvider);
             Jobcentertilknytning = new JobcentertilknytningFacades(testPerson, securityContext, serviceProvider);
+            JobnetUserLogon = new JobnetUserLogonFacades(testPerson, securityContext, serviceProvider);
             PersonContactInformation = new PersonContactInformationFacades(testPerson, securityContext, serviceProvider);
             PersonGroupProject = new PersonGroupProjectFacades(testPerson, securityContext, serviceProvider);
             Personkommentar = new PersonkommentarFacades(testPerson, securityContext, serviceProvider);
@@ -30,11 +32,13 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         public AndenAktoerHenvisningFacades AndenAktoerHenvisning { get; }
         public BorgerFlytteFacades BorgerFlytte { get; }
         public BorgerkommunikationStatusFacades BorgerkommunikationStatus { get; }
+        public CitizenDeletionRequestFacades CitizenDeletionRequest { get; }
         public CitizenMessageFacades CitizenMessage { get; }
         public CodeListsFacades CodeLists { get; }
         public FagprofessionelKontaktFacades FagprofessionelKontakt { get; }
         public GaesteadgangFacades Gaesteadgang { get; }
         public JobcentertilknytningFacades Jobcentertilknytning { get; }
+        public JobnetUserLogonFacades JobnetUserLogon { get; }
         public PersonContactInformationFacades PersonContactInformation { get; }
         public PersonGroupProjectFacades PersonGroupProject { get; }
         public PersonkommentarFacades Personkommentar { get; }

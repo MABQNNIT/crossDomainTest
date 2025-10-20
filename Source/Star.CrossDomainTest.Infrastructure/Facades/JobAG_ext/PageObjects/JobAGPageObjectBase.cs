@@ -6,13 +6,10 @@ public class JobAGPageObjectBase<T> : PageObjectBase<T> where T : PageObjectBase
 {
     protected override string ExpectedTitleFragment => "Forside | Jobnet for Arbejdsgivere";
 
-    public readonly ILocator _logOutButton;
-
-    public readonly int _loadStateTimeout;
+    public int _loadStateTimeout;
 
     public JobAGPageObjectBase(UiTestArguments args) : base(args)
     {
-        _logOutButton = Arguments.Page.Locator("section a.nav-link[href]");
         _loadStateTimeout = 40000;
     }
 
@@ -22,10 +19,25 @@ public class JobAGPageObjectBase<T> : PageObjectBase<T> where T : PageObjectBase
     /// <returns></returns>
     public async Task LogOut()
     {
-        await _logOutButton.ClickAsync();
+        var logOutButton = Arguments.Page.Locator("section a.nav-link[href*='/auth/duendebff/logout']");
+        await logOutButton.ClickAsync();
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
     }
 
+    public async Task<bool> WaitForLoggedInState()
+    {
+        var result = await Task.FromResult(false);
+
+        await Execute(async args =>
+        {
+            await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
+            var logOutButton = Arguments.Page.Locator("section a.nav-link[href*='/auth/duendebff/logout']");
+            await logOutButton.WaitForAsync(new() { Timeout = 15000 });
+            result = await logOutButton.IsVisibleAsync();
+        });
+
+        return result;
+    }
     /// <summary>
     /// Gets the result from submitted forms
     /// </summary>
@@ -34,5 +46,17 @@ public class JobAGPageObjectBase<T> : PageObjectBase<T> where T : PageObjectBase
     public async Task<bool> GetFormResult(UiTestArguments args)
     {
         return await args.Page.Locator("div.alert.alert-success").IsVisibleAsync();
+    }
+
+    /// <summary>
+    /// Trims URL for trailing slashes
+    /// </summary>
+    /// <param name="path"></param>
+    /// <returns>URL without trailing slashes</returns>
+    public string TrimUrl(string path)
+    {
+        var baseUrl = Arguments.BaseUri.ToString();
+        var cleanUrl = baseUrl.EndsWith('/') ? baseUrl.TrimEnd('/') : baseUrl; //Make sure we clean URL path for trailing slashes
+        return $"{cleanUrl}{path}";
     }
 }

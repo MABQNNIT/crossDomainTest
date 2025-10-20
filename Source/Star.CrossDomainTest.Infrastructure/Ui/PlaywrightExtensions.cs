@@ -1,6 +1,6 @@
 ﻿using Microsoft.Playwright;
 
-namespace Star.CrossDomainTest.Infrastructure.Helpers.Ui;
+namespace Star.CrossDomainTest.Infrastructure.Ui;
 
 public static class PlaywrightExtensions
 {

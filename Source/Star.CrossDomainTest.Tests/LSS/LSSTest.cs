@@ -24,7 +24,7 @@ public class LssTest : TestBase
     [Category("Miljoesikring")]
     public async Task CompleteEnrollmentAndCvFlow()
     {
-        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             LssTestContext context = await executor.CreateLssContext();
@@ -93,6 +93,23 @@ public class LssTest : TestBase
             // Step 4: Verify results
             int cprCount = await resultsPage.GetCprCount();
             Assert.That(cprCount, Is.GreaterThan(0), "Should find CPR numbers in search results");
+        }
+    }
+
+    /// <summary>
+    /// TEK-4223
+    /// </summary>
+    /// <returns></returns>
+    [Test, Owner(Team.Plan)]
+    [JiraIssue("TODO")]
+    [Category("Miljoesikring")]
+    public async Task Test()
+    {
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.Create().WithDefaultCv();
+
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
+        {
+
         }
     }
 

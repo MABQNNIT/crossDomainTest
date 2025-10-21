@@ -14,7 +14,7 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
     public override async Task Goto()
     {
         await Arguments.Page.GotoAsync(Arguments.BaseUri.ToString());
-        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 10000 });
     }
 
     public async Task<NemLogIndPage> ClickLogInd()
@@ -23,7 +23,7 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
         {
             var logIndLink = args.Page.Locator("a[href='/auth/duendebff/login?returnUrl=']");
             await logIndLink.ClickAsync();
-            await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
+            await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 10000 });
             var nemLogIndPage = new NemLogIndPage(args);
 
             return nemLogIndPage;
@@ -55,14 +55,14 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
 
                 var orgSubmitButton = args.Page.Locator("button:has-text('Login med valgte organisation')");
 
-                await orgSubmitButton.WaitForAsync(new() { Timeout = 15000 });
+                await orgSubmitButton.WaitForAsync(new() { Timeout = 10000 });
 
                 // 2. Click on the control to open the dropdown
                 var controlDiv = args.Page.Locator("div.css-jwdyoq-control"); // Adjust class if needed based on HTML
                 await ClickAndWait(() => controlDiv.ClickAsync(), 1, 2000); // Wait for dropdown to open
 
                 // Wait for options to appear
-                await args.Page.Locator("div[role='option']").First.WaitForAsync(new() { Timeout = 15000 });
+                await args.Page.Locator("div[role='option']").First.WaitForAsync(new() { Timeout = 10000 });
 
                 // Find and select the first option that starts with "Virksomhed CVR:"
                 var options = args.Page.Locator("div[role='option']");
@@ -92,7 +92,7 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
                 await orgSubmitButton.ClickAsync();
 
                 // Wait for authentication to complete and redirect
-                await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+                await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 10000 });
             }
         });
     }

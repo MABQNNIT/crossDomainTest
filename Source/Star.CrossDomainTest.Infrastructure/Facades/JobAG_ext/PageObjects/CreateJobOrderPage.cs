@@ -13,7 +13,7 @@ public class CreateJobOrderPage : JobAGPageObjectBase<CreateJobOrderPage>
     {
         var url = TrimUrl(Path);
         await Arguments.Page.GotoAsync(url);
-        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 10000 });
     }
 
     public async Task<bool> CreateJobOrderByForm()
@@ -22,7 +22,7 @@ public class CreateJobOrderPage : JobAGPageObjectBase<CreateJobOrderPage>
 
         await Execute(async args =>
         {
-            await args.Page.Locator(".css-u9a68f").ClickAsync(); // Input Job Role
+            await args.Page.Locator("[data-value]").Nth(0).ClickAsync(); // Input Job Role
 
             var jobRole = args.Page.GetByRole(AriaRole.Option).Nth(1);
 

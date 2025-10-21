@@ -144,10 +144,9 @@ public class BrugeradministrationTest : TestBase
         const string testEmail = "testadmin@test.dk";
         const string testPassword = "Test1234";
 
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
-
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             var context = await executor.CreateBrugeradministrationContext();
 

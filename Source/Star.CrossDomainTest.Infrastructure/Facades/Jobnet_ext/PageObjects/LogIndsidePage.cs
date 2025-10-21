@@ -49,12 +49,12 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
             await _usernamePasswordLoginButton.ClickAsync();
             /*ValgAfLogIndPage valgAfLogIndPage = new (Arguments); --> dette step er fjernet, da vi nu går direkte til NemID login
             await valgAfLogIndPage.LogIndMedNemLogin();*/
-            UsernamePassowordIndPage UAPLogIndPage = new(Arguments);            
+            UsernamePassowordIndPage UAPLogIndPage = new(Arguments);
             await UAPLogIndPage.UdfyldloginOplysninger(user);
             await UAPLogIndPage.SubmitLogInd();
             return new FindJobPage(Arguments);
         }
-        else 
+        else
         {
             await _logInButton.ClickAsync();
             await _nemIdLoginButton.ClickAsync();

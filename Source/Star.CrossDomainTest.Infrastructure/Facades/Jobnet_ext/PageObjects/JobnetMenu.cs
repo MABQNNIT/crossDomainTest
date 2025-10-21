@@ -13,7 +13,6 @@ public class JobnetMenu : JobnetPageObjectBase<JobnetMenu>
         _joblogTopmenu = Arguments.Page.GetByTestId("link-joblog-topmenu");
         _savedJobTopmenu = Arguments.Page.GetByTestId("link-gemt-topmenu");
         _findJobTopmenu = Arguments.Page.GetByTestId("link-findjob-topmenu");
-        
 
         //log ud
         _logOutButton = Arguments.Page.GetByTestId("btn-logud");
@@ -38,7 +37,7 @@ public class JobnetMenu : JobnetPageObjectBase<JobnetMenu>
     {
         return Execute(async arguments =>
         {
-            
+
             await _waitForMenu; // Ensure the menu is loaded before clicking
             await _findJobTopmenu.ClickAsync();
             await _yourJobnetTopmenu.ClickAsync();
@@ -50,7 +49,7 @@ public class JobnetMenu : JobnetPageObjectBase<JobnetMenu>
     {
         return Execute(async arguments =>
         {
-            
+
             await _waitForMenu; // Ensure the menu is loaded before clicking
             await _findJobTopmenu.ClickAsync();
             await _joblogTopmenu.ClickAsync();
@@ -62,7 +61,7 @@ public class JobnetMenu : JobnetPageObjectBase<JobnetMenu>
     {
         return Execute(async arguments =>
         {
-            
+
             await _waitForMenu; // Ensure the menu is loaded before clicking
             await _findJobTopmenu.ClickAsync();
             await _savedJobTopmenu.ClickAsync();
@@ -74,7 +73,7 @@ public class JobnetMenu : JobnetPageObjectBase<JobnetMenu>
     {
         return Execute(async arguments =>
         {
-            
+
             await _waitForMenu; // Ensure the menu is loaded before clicking
             await _findJobTopmenu.ClickAsync();
             return new DitJobnetPage(Arguments);

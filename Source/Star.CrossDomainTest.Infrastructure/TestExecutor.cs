@@ -44,6 +44,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext;
 using Star.CrossDomainTest.Infrastructure.Facades_ext.Kontaktforloeb;
 using Star.CrossDomainTest.Infrastructure.Helpers.Event;
 using Star.CrossDomainTest.Infrastructure.Helpers.EventMonitor;
+using Star.CrossDomainTest.Infrastructure.UiTest.MitIdSimulator;
 using Star.CrossDomainTest.TestDataBuilder;
 using Star.Foundation.CodeLists;
 using Star.Foundation.CrossDomainTestFramework;
@@ -52,8 +53,6 @@ using Star.Foundation.Framework.Extensions;
 using Star.Foundation.Framework.Logging.Audit;
 using Star.Foundation.WebApiCore.Audit;
 using System.Net.Http;
-using System.Diagnostics;
-using System.Runtime.InteropServices;
 
 namespace Star.CrossDomainTest.Infrastructure;
 
@@ -87,7 +86,7 @@ public class TestExecutor : IAsyncDisposable
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
-    public const bool ShowRunningBrowser = false;
+    public const bool ShowRunningBrowser = true;
 
     public const int DEFAULT_UI_TIMEOUT_SECONDS = 120;
 
@@ -537,6 +536,15 @@ public class TestExecutor : IAsyncDisposable
         var page = await browserContext.NewPageAsync();
 
         return new LssTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("lss")));
+    }
+
+    public async Task<MitIdSimulatorTestContext> CreateMitIdSimulatorContext()
+    {
+        var browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 900);
+
+        var page = await browserContext.NewPageAsync();
+
+        return new MitIdSimulatorTestContext(CreateArguments(page, "https://mitidsimulator.test-nemlog-in.dk/Home/Create"));
     }
 
     /// <summary>

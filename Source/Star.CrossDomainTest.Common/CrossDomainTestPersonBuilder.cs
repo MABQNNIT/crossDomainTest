@@ -379,6 +379,8 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
 
     public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment, ISecurityContext securityContext, DateTime expiryDateTime, IAuditLogger auditLogger, CancellationToken cancellationToken)
     {
+        return new TestPerson("1802561022", "10100", null);
+
         var invocations = _invocations.ToList();
         var builderInstructions = BuilderInstructionExtractor.ExtractInstructions(invocations);
 

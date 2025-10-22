@@ -93,8 +93,12 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     //This factory is only made to improve readability in the test.
     public static ICrossDomainTestPersonBuilder NoTestPerson()
     {
-        return Create();
+        CrossDomainTestPersonBuilder implementation = new CrossDomainTestPersonBuilder();
+        implementation.OmitPersonCreation = true;
+        return implementation;
     }
+
+    public bool OmitPersonCreation { get; private set; }
 
     [Description("Cpr")]
     public ICrossDomainTestPersonBuilder WithCpr(string cpr)
@@ -379,6 +383,11 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
 
     public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment, ISecurityContext securityContext, DateTime expiryDateTime, IAuditLogger auditLogger, CancellationToken cancellationToken)
     {
+        if (OmitPersonCreation)
+        {
+            return TestPerson.NullPerson;
+        }
+
         var invocations = _invocations.ToList();
         var builderInstructions = BuilderInstructionExtractor.ExtractInstructions(invocations);
 

@@ -516,9 +516,10 @@ public class TestExecutor : IAsyncDisposable
     /// Gives access to Brugeradministration for making UI tests in a strongly typed manner.
     /// Requires that the Brugeradministration web app is accessible from the environment.
     /// </summary>
-    public async Task<BrugeradministrationTestContext> CreateBrugeradministrationContext()
+    /// <param name="enableCbaAccess">If true, modifies User-Agent to enable CBA options in Test IDP</param>
+    public async Task<BrugeradministrationTestContext> CreateBrugeradministrationContext(bool enableCbaAccess = false)
     {
-        var browserContext = await GetBrowserContext(addSfUiCert: true);
+        var browserContext = await GetBrowserContext(addSfUiCert: true, enableCbaAccess: enableCbaAccess);
         var page = await browserContext.NewPageAsync();
 
         return new BrugeradministrationTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("brugeradministration")));
@@ -628,7 +629,7 @@ public class TestExecutor : IAsyncDisposable
     /// <summary>
     /// If you need to support more that the chromium browser, then you need to extend this method
     /// </summary>
-    private async Task<IBrowserContext> GetBrowserContext(bool addSfUiCert, int timeoutSeconds = DEFAULT_UI_TIMEOUT_SECONDS)
+    private async Task<IBrowserContext> GetBrowserContext(bool addSfUiCert, int timeoutSeconds = DEFAULT_UI_TIMEOUT_SECONDS, bool enableCbaAccess = false)
     {
         //consider to handle more browser types: _playwright.Chromium (IBrowserType)
         TestContext testContext = TestContext.CurrentContext;
@@ -646,7 +647,7 @@ public class TestExecutor : IAsyncDisposable
         _playwright ??= await Playwright.CreateAsync();
         _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()
         {
-            Headless = !ShowRunningBrowser
+            Headless = false //!ShowRunningBrowser
         });
         var contextOptions = new BrowserNewContextOptions()
         {
@@ -654,6 +655,20 @@ public class TestExecutor : IAsyncDisposable
             RecordVideoDir = outputFolder,
             HttpCredentials = null, // Ingen basic auth
         };
+        
+        // Apply User-Agent trick to enable CBA in Test IDP
+        if (enableCbaAccess)
+        {
+            // Get the default User-Agent and append Playwright/12.0 to enable CBA
+            var tempContext = await _browser.NewContextAsync();
+            var tempPage = await tempContext.NewPageAsync();
+            var defaultUserAgent = await tempPage.EvaluateAsync<string>("navigator.userAgent");
+            await tempPage.CloseAsync();
+            await tempContext.CloseAsync();
+            
+            contextOptions.UserAgent = $"{defaultUserAgent} Playwright/12.0";
+        }
+        
         if (addSfUiCert)
         {
             var origins = new[]

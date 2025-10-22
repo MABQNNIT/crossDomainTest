@@ -448,7 +448,8 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
         ICprGenerator cprGenerator = new RandomCprGenerator();
         string cpr = _cpr ?? await cprGenerator.Generate(_minAge ?? 15, _maxAge ?? 70, async x => await DoesPersonAlreadyExist(x, allCreators));
 
-        await SavePersonInStarToolsDb(containerEnvironment, securityContext, expiryDateTime, cpr, builderInstructions, cancellationToken);
+        // Database storage skipped for NoTestPerson scenarios
+        // await SavePersonInStarToolsDb(containerEnvironment, securityContext, expiryDateTime, cpr, builderInstructions, cancellationToken);
 
         // --- Start alle creators parallelt (kun de aktive) ---
         var tasks = new List<Task>

@@ -544,7 +544,7 @@ public class TestExecutor : IAsyncDisposable
 
         var page = await browserContext.NewPageAsync();
 
-        return new MitIdSimulatorTestContext(CreateArguments(page, "https://mitidsimulator.test-nemlog-in.dk/Home/Create"));
+        return new MitIdSimulatorTestContext(CreateArguments(page, "https://mitidsimulator.test-devtest4-nemlog-in.dk/Home/Create"));
     }
 
     /// <summary>

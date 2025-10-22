@@ -744,8 +744,8 @@ public class BrugeradministrationTest : TestBase
             const string testPortalUsername = "Timoteus001";
             const string testPortalPassword = "Test1234";
             const int targetPunitsToAdd = 500;
-            const int batchSize = 10;
-            const int delayBetweenAddMs = 500;
+            const int batchSize = 20;
+            const int delayBetweenAddMs = 200;
 
             // Test user details for Thecla Andreasen
             const string testUserCvr = "26259495";
@@ -944,12 +944,12 @@ public class BrugeradministrationTest : TestBase
 
                     // Scroll to checkbox section
                     await page.EvaluateAsync("window.scrollTo(0, 400)");
-                    await Task.Delay(500);
+                    await Task.Delay(300);
 
                     // Check the "Adgang til Vitas T08H" checkbox by ID (2623 is the privilege ID)
                     // After save, the checkbox gets unchecked, so we need to check it again for each batch
                     await page.ClickAsync("[id='2623']");
-                    await Task.Delay(500);
+                    await Task.Delay(300);
 
                     // Click "Tilføj privilegie til testbruger" button multiple times to create rows
                     for (int i = 0; i < currentBatchSize; i++)
@@ -960,7 +960,7 @@ public class BrugeradministrationTest : TestBase
 
                     // Scroll to privileges section
                     await page.EvaluateAsync("window.scrollTo(0, 800)");
-                    await Task.Delay(500);
+                    await Task.Delay(300);
 
                     // Fill in P-units for this batch
                     for (int i = 0; i < currentBatchSize; i++)
@@ -969,20 +969,20 @@ public class BrugeradministrationTest : TestBase
                         
                         // Change dropdown to P-enhed (selector based on array index)
                         await page.SelectOptionAsync($"select[name='AssignedPrivileges[{i}].ScopeId']", "P-enhed");
-                        await Task.Delay(200);
+                        await Task.Delay(100);
                         
                         // Enter P-unit number (fill replaces existing value)
                         await page.FillAsync($"input[name='AssignedPrivileges[{i}].ScopeValue']", punit);
-                        await Task.Delay(200);
+                        await Task.Delay(100);
                     }
 
                     // Scroll to bottom and save
                     await page.EvaluateAsync("window.scrollTo(0, document.body.scrollHeight)");
-                    await Task.Delay(500);
+                    await Task.Delay(300);
                     
                     await page.ClickAsync("button:has-text('Gem ændringer af testbruger')");
                     await page.WaitForLoadStateAsync();
-                    await Task.Delay(2000); // Wait for save to complete
+                    await Task.Delay(1500); // Wait for save to complete
 
                     totalAdded += currentBatchSize;
                     Console.WriteLine($"Batch {batch + 1} saved. Total added so far: {totalAdded}/{punitsToAdd.Count}");

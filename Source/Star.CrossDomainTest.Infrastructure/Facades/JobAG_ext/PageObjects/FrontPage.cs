@@ -22,6 +22,7 @@ public class FrontPage : JobAGPageObjectBase<FrontPage>
         return await Execute(async args =>
         {
             var logIndLink = args.Page.Locator("a[href='/auth/duendebff/login?returnUrl=']");
+            await logIndLink.WaitForAsync(new() { Timeout = 5000 });
             await logIndLink.ClickAsync();
             await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 10000 });
             var nemLogIndPage = new NemLogIndPage(args);

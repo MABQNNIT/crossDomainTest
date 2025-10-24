@@ -28,7 +28,7 @@ public class JobAGTest : TestBase
 {
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Category("MiniVirkUiTest")]
+    [Category("Miljoesikring")]
     public async Task SearchCVs()
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -53,7 +53,7 @@ public class JobAGTest : TestBase
 
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Category("MiniVirkUiTest")]
+    [Category("Miljoesikring")]
     public async Task CreateJobAd()
 
     {
@@ -78,7 +78,7 @@ public class JobAGTest : TestBase
 
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Category("MiniVirkUiTest")]
+    [Category("Miljoesikring")]
     public async Task CreateJobOrder()
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();

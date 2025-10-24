@@ -1,5 +1,4 @@
 ﻿using Star.CrossDomainTest.Common;
-using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.JobAG_ext.Helpers;
@@ -32,9 +31,8 @@ public class JobAGTest : TestBase
     [Category("MiniVirkUiTest")]
     public async Task SearchCVs()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             JobAGTestContext context = await executor.CreateJobAGContext();
 
@@ -57,12 +55,10 @@ public class JobAGTest : TestBase
     [JiraIssue("VIRK-14559")]
     [Category("MiniVirkUiTest")]
     public async Task CreateJobAd()
-    //public async Task<string> CreateJobAd(string Contry)
 
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             JobAGTestContext context = await executor.CreateJobAGContext();
 
@@ -78,7 +74,6 @@ public class JobAGTest : TestBase
             // Step 4: Logout
             await createJobAdPage.LogOut();
         }
-        return;
     }
 
     [Test, Owner(Team.Virksomhed)]
@@ -86,9 +81,8 @@ public class JobAGTest : TestBase
     [Category("MiniVirkUiTest")]
     public async Task CreateJobOrder()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             JobAGTestContext context = await executor.CreateJobAGContext();
 
@@ -104,7 +98,6 @@ public class JobAGTest : TestBase
 
             // Step 4: Logout
             await createJobOrderPage.LogOut();
-
         }
     }
 

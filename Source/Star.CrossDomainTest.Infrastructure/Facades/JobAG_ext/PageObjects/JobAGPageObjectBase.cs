@@ -6,11 +6,9 @@ public class JobAGPageObjectBase<T> : PageObjectBase<T> where T : PageObjectBase
 {
     protected override string ExpectedTitleFragment => "Forside | Jobnet for Arbejdsgivere";
 
-    public int _loadStateTimeout;
-
     public JobAGPageObjectBase(UiTestArguments args) : base(args)
     {
-        _loadStateTimeout = 40000;
+
     }
 
     /// <summary>
@@ -21,7 +19,7 @@ public class JobAGPageObjectBase<T> : PageObjectBase<T> where T : PageObjectBase
     {
         var logOutButton = Arguments.Page.Locator("section a.nav-link[href*='/auth/duendebff/logout']");
         await logOutButton.ClickAsync();
-        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
+        await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 10000 });
     }
 
     public async Task<bool> WaitForLoggedInState()
@@ -30,7 +28,7 @@ public class JobAGPageObjectBase<T> : PageObjectBase<T> where T : PageObjectBase
 
         await Execute(async args =>
         {
-            await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = _loadStateTimeout });
+            await args.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 10000 });
             var logOutButton = Arguments.Page.Locator("section a.nav-link[href*='/auth/duendebff/logout']");
             await logOutButton.WaitForAsync(new() { Timeout = 15000 });
             result = await logOutButton.IsVisibleAsync();

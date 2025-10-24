@@ -88,7 +88,7 @@ public class TestExecutor : IAsyncDisposable
     private IBrowserContext? _context;
     public const bool ShowRunningBrowser = false;
 
-    public const int DEFAULT_UI_TIMEOUT_SECONDS = 120;
+    public const int DEFAULT_UI_TIMEOUT_SECONDS = 30;
 
     /// <summary>
     /// Clients should use TestExecutor.Create(...) to create a new instance of TestExecutor.
@@ -531,7 +531,7 @@ public class TestExecutor : IAsyncDisposable
     {
         // Use 10 minute timeout for LSS due to slow deployment environments
 
-        var browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 900);
+        var browserContext = await GetBrowserContext(addSfUiCert: true);
 
         var page = await browserContext.NewPageAsync();
 
@@ -540,7 +540,7 @@ public class TestExecutor : IAsyncDisposable
 
     public async Task<MitIdSimulatorTestContext> CreateMitIdSimulatorContext()
     {
-        var browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 900);
+        var browserContext = await GetBrowserContext(addSfUiCert: false);
 
         var page = await browserContext.NewPageAsync();
 

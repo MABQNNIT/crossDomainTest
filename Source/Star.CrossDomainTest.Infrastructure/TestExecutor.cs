@@ -88,7 +88,7 @@ public class TestExecutor : IAsyncDisposable
     private IBrowserContext? _context;
     public const bool ShowRunningBrowser = false;
 
-    public const int DEFAULT_UI_TIMEOUT_SECONDS = 30;
+    public const int DEFAULT_UI_TIMEOUT_SECONDS = 20;
 
     /// <summary>
     /// Clients should use TestExecutor.Create(...) to create a new instance of TestExecutor.

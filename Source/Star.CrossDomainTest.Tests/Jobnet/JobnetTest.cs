@@ -1,5 +1,5 @@
-﻿using Microsoft.Playwright;
-using Star.CrossDomainTest.Common;
+﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
@@ -7,6 +7,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.AdvanvedSearchBuilder;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
+using Star.CrossDomainTest.Infrastructure.UiTest.MitIdSimulator;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.CodeLists;
 
@@ -19,22 +20,53 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 
 public class JobnetTest : TestBase
 {
+    [Test, Owner(Team.Jobsoegning)]
+    [JiraIssue("TODO")]
+    [Category("Miljoesikring")]
+    public async Task TestJobnetLogIndOgLogUdWithSyntheticPerson()
+    {
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager();
+
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
+        {
+            const string password = "Test1234";
+            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
+
+            JobnetTestContext context = await executor.CreateExternalJobnetContext();
+            LogIndsidePage loginPage = await context.GotoLoginSide();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
+            await findJobForside.WaitForPageToLoad();
+
+            // Verificer at borger er logget ind ved at tjekke efter tekst på forsiden
+            Assert.That(await findJobForside.DoesObjectWithTestIdExist("btn-logud"), Is.True);
+
+            await loginPage.Menu.LogUd();
+        }
+    }
 
     [Test, Owner(Team.Jobsoegning)]
-    //[Ignore("Not running")]
     [JiraIssue("TODO")]
-    public async Task TestJobnetLogIndOgLogUd()
+    [Category("Miljoesikring")]
+    public async Task TestJobnetLogIndOgLogUdWithFixedPerson()
     {
-        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
-        //.WithJobnet();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson(cprs.First());
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
+
+            await findJobForside.WaitForPageToLoad();
+
+            // Verificer at borger er logget ind ved at tjekke efter tekst på forsiden
+            var html = await findJobForside.GetHtml();
+            Assert.That(html, Does.Contain("Find Job - med Jobforslag"));
+            Assert.That(await findJobForside.DoesObjectWithTestIdExist("btn-logud"), Is.True);
+
             await loginPage.Menu.LogUd();
         }
     }
@@ -45,7 +77,7 @@ public class JobnetTest : TestBase
     public async Task TestJobnetCvOplysninger()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -71,7 +103,7 @@ public class JobnetTest : TestBase
     public async Task TestJobnetJoblog()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             LssTestContext lssContext = await executor.CreateLssContext();
@@ -112,7 +144,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -134,7 +166,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -156,7 +188,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -184,7 +216,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -203,7 +235,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -246,7 +278,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -266,7 +298,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -287,7 +319,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -308,7 +340,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -327,7 +359,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -347,7 +379,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -367,7 +399,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -387,7 +419,7 @@ public class JobnetTest : TestBase
     public async Task TestJobnetGemJob()
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             LssTestContext lssContext = await executor.CreateLssContext();
@@ -419,7 +451,7 @@ public class JobnetTest : TestBase
     public async Task TestJobnetTilmeld(SearchOptions testCase)
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -453,7 +485,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();        
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
             //usikker på om det er nødvendigt med data driven login
@@ -483,7 +515,7 @@ public class JobnetTest : TestBase
     public async Task TestJobnetDineOpgaver(SearchOptions testCase)
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -515,7 +547,7 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        CrossDomainTestPersonBuilder builder = (CrossDomainTestPersonBuilder)CrossDomainTestPersonBuilder.NoTestPerson();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
@@ -527,12 +559,12 @@ public class JobnetTest : TestBase
             FeriePage feriePage = await ditJobnetPage.OpenFerie();
             await feriePage.OpretFerie();
             await feriePage.VisFerieOversigt();
-            await feriePage.VisFeriedetaljer();            
+            await feriePage.VisFeriedetaljer();
             await feriePage.SletFerie();
         }
     }
 
-        [Test, Owner(Team.Kontaktforloeb)]
+    [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("KON-8637")]
     public async Task TestRaskmelding()
     {
@@ -587,7 +619,7 @@ public class JobnetTest : TestBase
                         .WithHasUnemploymentCounters("0")
                         .WithHasNoAbsence("1")
                         .WithBirthdateFrom("06-05-1990")
-                        .WithBirthdateTo("06-05-1995")                        
+                        .WithBirthdateTo("06-05-1995")
                         .Build()
                 ).SetName("TestJobnetTilmeldDagpengemodtager");
 
@@ -602,7 +634,7 @@ public class JobnetTest : TestBase
                         .WithHasUnemploymentCounters("0")
                         .WithHasNoAbsence("1")
                         .WithBirthdateFrom("06-05-1990")
-                        .WithBirthdateTo("06-05-1995")                        
+                        .WithBirthdateTo("06-05-1995")
                         .Build()
                 ).SetName("TestJobnetTilmeldKontanthjælpsmodtager");
             }
@@ -643,6 +675,24 @@ public class JobnetTest : TestBase
         }
     }
 
+    private static async Task<string> GetOrCreateMitIdSimulatorLogin(TestExecutor executor, string password)
+    {
+        MitIdSimulatorTestContext mitIdSimulatorContext = await executor.CreateMitIdSimulatorContext();
+        var homePage = await mitIdSimulatorContext.GotoHomePage();
+
+        var searchResultPage = await homePage.SearchIdentity(executor.TestPerson.CivilRegistrationIdentifier);
+        var results = await searchResultPage.GetSearchResults();
+
+        if (results.Any())
+        {
+            return results.First();
+        }
+        else
+        {
+            var createIdentityPage = await homePage.GotoCreateIdentityPage();
+            return await createIdentityPage.CreateIdentity(password);
+        }
+    }
 }
 
 

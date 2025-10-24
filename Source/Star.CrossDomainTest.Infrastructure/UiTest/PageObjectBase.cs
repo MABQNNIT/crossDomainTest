@@ -107,7 +107,7 @@ public abstract class PageObjectBase<T> where T : PageObjectBase<T>
                 await ClickAndWait(() => acceptButton.ClickAsync(), 1, 2000);
             }
         }
-        catch(TimeoutException)
+        catch (TimeoutException)
         {
             //Attempt to continue, if timeout should occur.
         }
@@ -116,5 +116,14 @@ public abstract class PageObjectBase<T> where T : PageObjectBase<T>
     public virtual async Task Goto()
     {
         await Arguments.Page.GotoAsync(Arguments.BaseUri.ToString()).WaitAsync(TimeSpan.FromSeconds(60));
+    }
+
+    public Task<string> GetHtml() => Arguments.Page.ContentAsync();
+
+    public async Task<bool> DoesObjectWithTestIdExist(string testId)
+    {
+        var element = Arguments.Page.GetByTestId(testId);
+        var count = await element.CountAsync();
+        return count > 0;
     }
 }

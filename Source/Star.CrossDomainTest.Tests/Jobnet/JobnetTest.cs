@@ -1,4 +1,5 @@
 ﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Common.Helpers;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext;
@@ -20,42 +21,37 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 public class JobnetTest : TestBase
 {
     [Test, Owner(Team.Jobsoegning)]
-    //[Ignore("Not running")]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
-    public async Task Test1()
+    public async Task TestJobnetLogIndOgLogUdWithSyntheticPerson()
     {
-        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager();
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            MitIdSimulatorTestContext mitIdSimulatorContext = await executor.CreateMitIdSimulatorContext();
-            var createIdentityPage = await mitIdSimulatorContext.GotoCreateIdentify();
-
-
-
-            string password = "Test1234";
-            string userName = await createIdentityPage.CreateIdentity(password);
+            const string password = "Test1234";
+            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
 
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
+            await findJobForside.WaitForPageToLoad();
 
-            await Task.Delay(3000);
+            // Verificer at borger er logget ind ved at tjekke efter tekst på forsiden
+            Assert.That(await findJobForside.DoesObjectWithTestIdExist("btn-logud"), Is.True);
 
             await loginPage.Menu.LogUd();
         }
     }
 
-
     [Test, Owner(Team.Jobsoegning)]
-    //[Ignore("Not running")]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
-    public async Task TestJobnetLogIndOgLogUd()
+    public async Task TestJobnetLogIndOgLogUdWithFixedPerson()
     {
-        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson(cprs.First());
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
@@ -63,6 +59,14 @@ public class JobnetTest : TestBase
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
+
+            await findJobForside.WaitForPageToLoad();
+
+            // Verificer at borger er logget ind ved at tjekke efter tekst på forsiden
+            var html = await findJobForside.GetHtml();
+            Assert.That(html, Does.Contain("Find Job - med Jobforslag"));
+            Assert.That(await findJobForside.DoesObjectWithTestIdExist("btn-logud"), Is.True);
+
             await loginPage.Menu.LogUd();
         }
     }
@@ -671,6 +675,24 @@ public class JobnetTest : TestBase
         }
     }
 
+    private static async Task<string> GetOrCreateMitIdSimulatorLogin(TestExecutor executor, string password)
+    {
+        MitIdSimulatorTestContext mitIdSimulatorContext = await executor.CreateMitIdSimulatorContext();
+        var homePage = await mitIdSimulatorContext.GotoHomePage();
+
+        var searchResultPage = await homePage.SearchIdentity(executor.TestPerson.CivilRegistrationIdentifier);
+        var results = await searchResultPage.GetSearchResults();
+
+        if (results.Any())
+        {
+            return results.First();
+        }
+        else
+        {
+            var createIdentityPage = await homePage.GotoCreateIdentityPage();
+            return await createIdentityPage.CreateIdentity(password);
+        }
+    }
 }
 
 

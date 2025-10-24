@@ -8,6 +8,16 @@ namespace Star.CrossDomainTest.Common.Helpers
     {
         private static readonly IConfigurationRoot Config = ConfigurationHelper.GetStarConfigurationRoot();
 
+        public static IEnumerable<string> GetTestCprNumbers()
+        {
+            var cprs = Config.GetValue<string>("TestUsersCprNumbers")!.Split(',');
+            if (cprs.Any())
+            {
+                return cprs;
+            }
+            throw new ApplicationException("TestUsersCprNumbers");
+        }
+
         public static string GetConnectionString(this DatabaseContext context, bool useDeployConnectionString = false)
         {
             return GetConnectionString(context.ConnectionName, useDeployConnectionString);

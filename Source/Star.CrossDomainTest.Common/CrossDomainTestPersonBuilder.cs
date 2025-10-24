@@ -77,7 +77,7 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     private readonly List<Action<IYdelsesudstillingTestPersonCreator?>> _ydelsesudstillingTestPersonCreatorActions = new();
     //private readonly List<Action<ITestIdentityCreator?>> _testIdentityCreatorActions = new();
     private readonly List<Action<IMedlemskabstilknytningTestPersonCreator?>> _medlemskabstilknytningTestPersonCreatorActions = new();
-    private CrossDomainTestPersonBuilder()
+    protected CrossDomainTestPersonBuilder()
     {
     }
 
@@ -88,6 +88,11 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
         CrossDomainTestPersonBuilder implementation = new CrossDomainTestPersonBuilder();
         ICrossDomainTestPersonBuilder recorder = InvocationRecorder.Create<ICrossDomainTestPersonBuilder>(implementation, implementation._invocations);
         return recorder;
+    }
+
+    public static ICrossDomainTestPersonBuilder FromExistingPerson(string cpr)
+    {
+        return new NoPersonBuilder(cpr);
     }
 
     //This factory is only made to improve readability in the test.
@@ -377,9 +382,9 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
     //    return this;
     //}
 
-    public async Task<TestPerson> Build(IContainerEnvironment containerEnvironment, ISecurityContext securityContext, DateTime expiryDateTime, IAuditLogger auditLogger, CancellationToken cancellationToken)
+    public virtual async Task<TestPerson> Build(IContainerEnvironment containerEnvironment, ISecurityContext securityContext, DateTime expiryDateTime, IAuditLogger auditLogger, CancellationToken cancellationToken)
     {
-        return new TestPerson("1802561022", "10100", null);
+        return new TestPerson("0507035893", "10100", null);
 
         var invocations = _invocations.ToList();
         var builderInstructions = BuilderInstructionExtractor.ExtractInstructions(invocations);

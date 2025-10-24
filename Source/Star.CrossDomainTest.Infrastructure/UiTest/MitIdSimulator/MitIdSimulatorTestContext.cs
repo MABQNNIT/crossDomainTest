@@ -9,9 +9,9 @@ namespace Star.CrossDomainTest.Infrastructure.UiTest.MitIdSimulator
         {
         }
 
-        public async Task<CreateIdentityPage> GotoCreateIdentify()
+        public async Task<MitIdSimulatorHomePage> GotoHomePage()
         {
-            CreateIdentityPage fe = new CreateIdentityPage(Arguments);
+            MitIdSimulatorHomePage fe = new MitIdSimulatorHomePage(Arguments);
             await fe.Goto();
             return fe;
         }

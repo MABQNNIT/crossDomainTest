@@ -1,10 +1,7 @@
 ﻿using Star.CrossDomainTest.Common;
-using Star.CrossDomainTest.Common.Helpers;
-using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.TaxonomyAdmin_ext.PageObjects;
-using Star.CrossDomainTest.Infrastructure.Helpers;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 
 namespace Star.CrossDomainTest.Tests.TaxonomyAdmin;
@@ -14,7 +11,7 @@ namespace Star.CrossDomainTest.Tests.TaxonomyAdmin;
 [Category("UiTest")]
 public class TaxonomyAdminTest : TestBase
 {
-    [Test, Owner(Team.Plan)] 
+    [Test, Owner(Team.Plan)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
     public async Task LoginToTaxonomyAdminWithCertificateAndSearchPositions()

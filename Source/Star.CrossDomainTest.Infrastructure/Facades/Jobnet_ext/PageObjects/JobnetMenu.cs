@@ -37,7 +37,6 @@ public class JobnetMenu : JobnetPageObjectBase<JobnetMenu>
     {
         return Execute(async arguments =>
         {
-
             await _waitForMenu; // Ensure the menu is loaded before clicking
             await _findJobTopmenu.ClickAsync();
             await _yourJobnetTopmenu.ClickAsync();

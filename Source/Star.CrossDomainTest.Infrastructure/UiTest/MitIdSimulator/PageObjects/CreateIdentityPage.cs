@@ -27,11 +27,7 @@ public class CreateIdentityPage : PageObjectBase<CreateIdentityPage>
         string userName = await Arguments.Page.GetById("Username").InputValueAsync();
 
         await Arguments.Page.GetById("Password").ClickAsync();
-        //await Arguments.Page.GetById("Password").FillAsync(password);
-        //await Arguments.Page.GetById("Password").ClickAsync();
-
-        await Arguments.Page.GetByRole(AriaRole.Textbox, new() { Name = "Password" }).ClickAsync();
-        await Arguments.Page.GetByRole(AriaRole.Textbox, new() { Name = "Password" }).FillAsync(password);
+        await Arguments.Page.GetById("Password").FillAsync(password);
 
         await Arguments.Page.GetById("cpr").ClickAsync();
         await Arguments.Page.GetById("cpr").FillAsync(Arguments.TestExecutor.TestPerson.CivilRegistrationIdentifier);

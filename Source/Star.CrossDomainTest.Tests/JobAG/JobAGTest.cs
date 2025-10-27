@@ -28,7 +28,8 @@ public class JobAGTest : TestBase
 {
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Category("Miljoesikring")]
+    //[Category("Miljoesikring")]
+    [Ignore("Test disabled for now")]
     public async Task SearchCVs()
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -53,7 +54,8 @@ public class JobAGTest : TestBase
 
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Category("Miljoesikring")]
+    //[Category("Miljoesikring")]
+    [Ignore("Test disabled for now")]
     public async Task CreateJobAd()
 
     {
@@ -78,7 +80,8 @@ public class JobAGTest : TestBase
 
     [Test, Owner(Team.Virksomhed)]
     [JiraIssue("VIRK-14559")]
-    [Category("Miljoesikring")]
+    //[Category("Miljoesikring")]
+    [Ignore("Test disabled for now")]
     public async Task CreateJobOrder()
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();

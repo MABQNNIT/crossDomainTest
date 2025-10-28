@@ -33,9 +33,6 @@ public class JobnetTest : TestBase
         {
             var userNameAndPassword = await executor.InKomposit().AsStar().Call(x => x.UsernamePassword.V1.CreateUsernamePassword());
 
-            //const string password = "Test1234";
-            //string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
-
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();

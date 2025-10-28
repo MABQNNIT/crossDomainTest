@@ -1,4 +1,5 @@
-﻿using Star.CrossDomainTest.Common;
+﻿using Microsoft.Extensions.Configuration;
+using Star.CrossDomainTest.Common;
 using Star.CrossDomainTest.Common.Helpers;
 using Star.CrossDomainTest.Common.Helpers.Container;
 using Star.CrossDomainTest.Infrastructure.Attributes;
@@ -8,6 +9,7 @@ using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.AdvanvedSearchBuilder;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.UiTest.MitIdSimulator;
+using Star.Foundation.Framework.Configuration;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.CodeLists;
 
@@ -20,6 +22,34 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 
 public class JobnetTest : TestBase
 {
+    [Test, Owner(Team.Jobsoegning)]
+    [JiraIssue("TODO")]
+    [Category("Miljoesikring")]
+    public async Task TestJobnetLogIndOgLogUdWithUserNameAndPasswordWithSyntheticPerson()
+    {
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager();
+
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
+        {
+            var userNameAndPassword = await executor.InKomposit().AsStar().Call(x => x.UsernamePassword.V1.CreateUsernamePassword());
+
+            //const string password = "Test1234";
+            //string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
+
+            JobnetTestContext context = await executor.CreateExternalJobnetContext();
+            LogIndsidePage loginPage = await context.GotoLoginSide();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userNameAndPassword.ReturnValue.Username, userNameAndPassword.ReturnValue.Password));
+            await findJobForside.WaitForPageToLoad();
+
+            // Verificer at borger er logget ind ved at tjekke efter tekst på forsiden
+            Assert.That(await findJobForside.DoesObjectWithTestIdExist("btn-logud"), Is.True);
+
+            await loginPage.Menu.LogUd();
+        }
+    }
+
+
     [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
@@ -50,6 +80,12 @@ public class JobnetTest : TestBase
     [Category("Miljoesikring")]
     public async Task TestJobnetLogIndOgLogUdWithFixedPerson()
     {
+        foreach (var v in ConfigurationHelper.GetStarConfigurationRoot().AsEnumerable())
+        {
+
+        }
+
+
         var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson(cprs.First());
 

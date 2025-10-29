@@ -68,7 +68,7 @@ appsettings: |-
       },
       "StarTools": {      
         "DeployConnectionString": "Server={{ $MssqlServer }};Database={{ $StarToolsDatabase.name }};User Id={{ $StarToolsDatabase.users.deploy.name }};Password={{ `{{ .startoolsDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
-      }
+      },
     },
     "UseNullEventMonitor": true,
     "AllowManipulationOfSystemVersioning": false,

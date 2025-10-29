@@ -1,8 +1,8 @@
-﻿using Star.CrossDomainTest.Infrastructure.Attributes;
+﻿using Star.CrossDomainTest.Common;
+using Star.CrossDomainTest.Infrastructure.Attributes;
 using Star.Foundation.Framework.Extensions;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using System.Reflection;
-using Star.CrossDomainTest.Common;
 
 namespace Star.CrossDomainTest.Tests.FrameworkInternal;
 
@@ -10,6 +10,7 @@ public class InternalTests : TestBase
 {
     [Test]
     [JiraIssue("TODO")]
+    [UnitTest]
     [Owner(Team.Faellesteknisk)]
     public void VerifyDescriptionAttributeOnAllWithMethodsInTestPersonBuilder()
     {
@@ -29,6 +30,7 @@ public class InternalTests : TestBase
 
     [Test]
     [JiraIssue("TODO")]
+    [UnitTest]
     [Owner(Team.Faellesteknisk)]
     public void VerifyAllTestMethodsHaveAnOwner()
     {

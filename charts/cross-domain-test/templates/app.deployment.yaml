@@ -69,6 +69,7 @@ appsettings: |-
       "StarTools": {      
         "DeployConnectionString": "Server={{ $MssqlServer }};Database={{ $StarToolsDatabase.name }};User Id={{ $StarToolsDatabase.users.deploy.name }};Password={{ `{{ .startoolsDatabasePassword }}` }};Trusted_Connection=False;TrustServerCertificate=True;Pooling=true;Application Name=StarTools;Connect Timeout=600"
       },
+      "TestUsersCprNumbers": "{{ `{{ .testUsersCprNumbers }}` }}",
     },
     "UseNullEventMonitor": true,
     "AllowManipulationOfSystemVersioning": false,
@@ -129,6 +130,9 @@ secrets:
   - secretKey: startoolsDatabasePassword
     remoteRef:
       key: {{ $StarToolsDatabase.users.deploy.passwordRef }}
+  - secretKey: testUsersCprNumbers
+    remoteRef:
+      key: {{ .App.settings.custom.variables.usersCPRNumbersRef }}
 {{- end -}}
 
 {{- $Custom := include "appsettings.secret" $BaseValues -}}

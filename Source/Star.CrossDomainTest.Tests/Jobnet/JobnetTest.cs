@@ -82,9 +82,8 @@ public class JobnetTest : TestBase
     {
         foreach (var v in ConfigurationHelper.GetStarConfigurationRoot().AsEnumerable())
         {
-
+            Console.WriteLine(v.Key + ": " + v.Value);
         }
-
 
         var cprs = CrossDomainConfigurationExtensions.GetTestCprNumbers();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson(cprs.First());

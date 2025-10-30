@@ -76,9 +76,3 @@ stages:
       Services: ${{ parameters.Services }}
       Packages: ${{ parameters.Packages }}
       Charts: ${{ parameters.Charts }}
-
-  - template: ./azure-pipelines-template.yaml
-    parameters:
-      NotifySlack: false
-      DependsOnBuildStages: true
-      Environments: "t10,t11"

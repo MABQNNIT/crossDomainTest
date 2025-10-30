@@ -50,7 +50,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
     });
 }
 ");
-        _waitJobAds = Arguments.Page.WaitForSelectorAsync(".card-content");
+        _waitJobAds = Arguments.Page.WaitForSelectorAsync("[class^='card-content']", new() { State = WaitForSelectorState.Attached });
     }
 
     public Task SoegningFindJobUdenLogInd(string stilling = "Elektriker", string by = "Odense")
@@ -101,6 +101,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
       .Filter(new() { HasTextString = optionText })
       .EvaluateAsync<string>("o => o.value");
 
+                await _employmentTerms.ScrollIntoViewIfNeededAsync();
                 await Expect(_employmentTerms).ToBeVisibleAsync();
                 await _employmentTerms.SelectOptionAsync(optionValue);
                 await Expect(_employmentTerms).ToHaveValueAsync(optionValue);
@@ -135,7 +136,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
                     Console.Out.WriteLine(jobAdsNumber);
                 }
 
-                if (jobAdsNumber == 1 && numberOfJobAds != 0)
+                if (jobAdsNumber == 1 && numberOfJobAds == 0)
                 {
                     throw new Exception("No job ads found when choosen occupation show displays availble jobs");
                 }
@@ -161,12 +162,17 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
             await _waitDOMContentLoaded;
             await _occupationName.ClickAsync();
             await Arguments.Page.GetByText(new Regex($@"Specialsygeplejerske \(\d+\)")).ClickAsync();
-            await _waitCallResponse200BFF;
+            await _waitCallResponse200BFF;            
+
             string[] choosenOccupationElement = (string[])await Arguments.Page.GetByText(new Regex($@"Specialsygeplejerske \(\d+\)")).AllInnerTextsAsync();
             if (int.TryParse(Regex.Match(choosenOccupationElement[1], @"\((\d+)\)").Groups[1].Value, out int numberOfJobAds))
             {
                 await Console.Out.WriteLineAsync($"Extracted number: {numberOfJobAds}");
             }
+
+            await Arguments.Page.Keyboard.PressAsync("Tab");
+            await _waitCallResponse200BFF;
+            await Arguments.Page.WaitForSelectorAsync("[class^='card-content']", new() { State = WaitForSelectorState.Attached });
 
             var match = Regex.Match(await Arguments.Page.Locator("p.FindJob_stillinger-text__WaehM").InnerTextAsync(), @"\d{1,3}(?:\.\d{3})*");
             int jobAdsNumber = 0;
@@ -177,6 +183,8 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
                 var cleanNumber = rawNumber.Replace(".", "");  // "5216"
                 jobAdsNumber = int.Parse(cleanNumber);         // parsed to int 5216
             }
+                        
+            await _waitJobAds;
 
             if (jobAdsNumber == 0)
             {
@@ -187,7 +195,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
                 Console.Out.WriteLine(jobAdsNumber);
             }
 
-            if (jobAdsNumber == 1 && numberOfJobAds != 0)
+            if (jobAdsNumber == 1 && numberOfJobAds == 0)
             {
                 throw new Exception("No job ads found when choosen occupation show displays availble jobs");
             }

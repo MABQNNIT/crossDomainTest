@@ -15,7 +15,7 @@ public class FeriePage : JobnetPageObjectWithMenuBase<FeriePage>
 
     private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, 
         _waitCallResponseOccupationSearch200BFF, _waitCallResponseGetPostalDistricy200BFF,
-        _waitLoadStateLoad;
+        _waitCallResponseVacation200BFF, _waitLoadStateLoad;
 
     public FeriePage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
@@ -44,6 +44,7 @@ public class FeriePage : JobnetPageObjectWithMenuBase<FeriePage>
         _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
         _waitCallResponseOccupationSearch200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/OccupationSearch?") && response.Status == 200);
         _waitCallResponseGetPostalDistricy200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("bff/EksterneData/GetPostalDistricts?") && response.Status == 200);
+        _waitCallResponseVacation200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/Vacation") && response.Status == 200);
     }
 
     public Task VisFerieOversigt()
@@ -149,10 +150,14 @@ public class FeriePage : JobnetPageObjectWithMenuBase<FeriePage>
             await Arguments.Page.Keyboard.PressAsync("ArrowDown");
             await Arguments.Page.Keyboard.PressAsync("ArrowDown");
             await Arguments.Page.Keyboard.PressAsync("Enter");
+
+            await _waitDOMContentLoaded;
             //check input field value
             await Expect(_vacationDatePicker).ToHaveValueAsync(dateRange);
 
             await _submitVacation.ClickAsync();
+
+            await _waitCallResponseVacation200BFF;
 
             var vacationErrors = new List<string>();            
 

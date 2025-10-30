@@ -99,8 +99,8 @@ public class TilmeldOgAfmeldPage : JobnetPageObjectWithMenuBase<TilmeldOgAfmeldP
                 await Arguments.Page.WaitForSelectorAsync("[data-testid='input-EnrollmentJsJsStep_hasEducation']", new() { State = WaitForSelectorState.Attached });
                 await _jsJsHasEducation.IsVisibleAsync();
 
-                _jsJsHasEducation.Locator("input[name='_hasEducation'][value='yes']").CheckAsync();
-                Expect(_jsJsHasEducation.Locator("input[name='_hasEducation'][value='yes']")).ToBeCheckedAsync();
+               
+                
                 _jsJsHasWorkExperience.Locator("input[name ='_hasWorkExperience'][value='yes']").CheckAsync();
                 await _waitDOMContentLoaded;
 

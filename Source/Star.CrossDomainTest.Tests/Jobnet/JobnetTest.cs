@@ -138,10 +138,10 @@ public class JobnetTest : TestBase
     [JiraIssue("TODO")]
     public async Task TestJobnetJoblog()
     {
-        //IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        ICrossDomainTestPersonBuilder builder = testCase;
-        ////ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("2305970919");
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("1403047803");
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
@@ -219,10 +219,10 @@ public class JobnetTest : TestBase
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
         //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("1403047803");
 
-        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             const string password = "Test1234";
             string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);

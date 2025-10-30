@@ -126,4 +126,6 @@ public abstract class PageObjectBase<T> where T : PageObjectBase<T>
         var count = await element.CountAsync();
         return count > 0;
     }
+
+    public string? Device => Arguments.Device;
 }

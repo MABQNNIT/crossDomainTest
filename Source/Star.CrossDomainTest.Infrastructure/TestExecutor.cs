@@ -86,7 +86,7 @@ public class TestExecutor : IAsyncDisposable
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
-    public const bool ShowRunningBrowser = false;
+    public const bool ShowRunningBrowser = true;
 
     public const int DEFAULT_UI_TIMEOUT_SECONDS = 20;
 
@@ -489,62 +489,62 @@ public class TestExecutor : IAsyncDisposable
     /// Gives access to JobAG for making UI tests in a strongly typed manner.
     /// Requires that the JobAG web app is accessible from the environment.
     /// </summary>
-    public async Task<JobAGTestContext> CreateJobAGContext()
+    public async Task<JobAGTestContext> CreateJobAGContext(string? device = null)
     {
-        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true);
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true, device);
         IPage page = await browserContext.NewPageAsync();
         string url = CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("jobagUi");
 
-        return new JobAGTestContext(CreateArguments(page, url));
+        return new JobAGTestContext(CreateArguments(page, url, device));
     }
 
     /// <summary>
     /// Gives access to VITAS for making UI tests in a strongly typed manner.
     /// Requires that the VITAS web app is accessible from the environment.
     /// </summary>
-    public async Task<VitasTestContext> CreateVitasContext()
+    public async Task<VitasTestContext> CreateVitasContext(string? device = null)
     {
-        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false, device);
         IPage page = await browserContext.NewPageAsync();
         string url = CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("vitasWeb");
 
-        return new VitasTestContext(CreateArguments(page, url));
+        return new VitasTestContext(CreateArguments(page, url, device));
     }
 
     /// <summary>
     /// Gives access to Brugeradministration for making UI tests in a strongly typed manner.
     /// Requires that the Brugeradministration web app is accessible from the environment.
     /// </summary>
-    public async Task<BrugeradministrationTestContext> CreateBrugeradministrationContext()
+    public async Task<BrugeradministrationTestContext> CreateBrugeradministrationContext(string? device = null)
     {
-        var browserContext = await GetBrowserContext(addSfUiCert: true);
+        var browserContext = await GetBrowserContext(addSfUiCert: true, device);
         var page = await browserContext.NewPageAsync();
 
-        return new BrugeradministrationTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("brugeradministration")));
+        return new BrugeradministrationTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("brugeradministration"), device));
     }
 
     /// <summary>
     /// Gives access to LSS for making UI tests in a strongly typed manner.
     /// Requires that the LSS web app is added to the environment.
     /// </summary>
-    public async Task<LssTestContext> CreateLssContext()
+    public async Task<LssTestContext> CreateLssContext(string? device = null)
     {
         // Use 10 minute timeout for LSS due to slow deployment environments
 
-        var browserContext = await GetBrowserContext(addSfUiCert: true);
+        var browserContext = await GetBrowserContext(addSfUiCert: true, device);
 
         var page = await browserContext.NewPageAsync();
 
-        return new LssTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("lss")));
+        return new LssTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("lss"), device));
     }
 
-    public async Task<MitIdSimulatorTestContext> CreateMitIdSimulatorContext()
+    public async Task<MitIdSimulatorTestContext> CreateMitIdSimulatorContext(string? device = null)
     {
-        var browserContext = await GetBrowserContext(addSfUiCert: false);
+        var browserContext = await GetBrowserContext(addSfUiCert: false, device);
 
         var page = await browserContext.NewPageAsync();
 
-        return new MitIdSimulatorTestContext(CreateArguments(page, "https://mitidsimulator.test-devtest4-nemlog-in.dk"));
+        return new MitIdSimulatorTestContext(CreateArguments(page, "https://mitidsimulator.test-devtest4-nemlog-in.dk", device));
     }
 
     /// <summary>
@@ -553,7 +553,7 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     // Update the existing CreateTaxonomyAdminContext method in TestExecutor.cs
     // to ensure it uses the same certificate authentication as LSS
-    public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext()
+    public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext(string? device = null)
     {
         // Use the same certificate setup as LSS (addSfUiCert: true)
         var browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 180);
@@ -562,18 +562,18 @@ public class TestExecutor : IAsyncDisposable
         // URL will be determined by the Network configuration, similar to LSS
         string url = CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("taxonomyAdminUi");
 
-        return new TaxonomyAdminTestContext(CreateArguments(page, url));
+        return new TaxonomyAdminTestContext(CreateArguments(page, url, device));
     }
 
     /// <summary>
     /// Gives access to Jobnet for making UI tests in a strongly typed manner.
     /// Requires that the Jobnet web app is added to the environment.
     /// </summary>
-    public async Task<JobnetTestContext> CreateExternalJobnetContext()
+    public async Task<JobnetTestContext> CreateExternalJobnetContext(string? device = null)
     {
-        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true, timeoutSeconds: 30);
+        IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: true, device, timeoutSeconds: 30);
         IPage page = await browserContext.NewPageAsync();
-        return new JobnetTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("jobnetUi")));
+        return new JobnetTestContext(CreateArguments(page, CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("jobnetUi"), device));
     }
 
     /// <summary>
@@ -619,7 +619,7 @@ public class TestExecutor : IAsyncDisposable
         GC.SuppressFinalize(this);
     }
 
-    private UiTestArguments CreateArguments(IPage page, string baseUri)
+    private UiTestArguments CreateArguments(IPage page, string baseUri, string? device)
     {
         if (_playwright is null)
         {
@@ -630,15 +630,14 @@ public class TestExecutor : IAsyncDisposable
             throw new InvalidOperationException(nameof(_browser) + " cannot be null");
         }
 
-        return new UiTestArguments(this, _playwright, _browser, page, new Uri(baseUri));
+        return new UiTestArguments(this, _playwright, _browser, page, new Uri(baseUri), device);
     }
 
     /// <summary>
     /// If you need to support more that the chromium browser, then you need to extend this method
     /// </summary>
-    private async Task<IBrowserContext> GetBrowserContext(bool addSfUiCert, int timeoutSeconds = DEFAULT_UI_TIMEOUT_SECONDS)
+    private async Task<IBrowserContext> GetBrowserContext(bool addSfUiCert, string? deviceName = null, int timeoutSeconds = DEFAULT_UI_TIMEOUT_SECONDS)
     {
-        //consider to handle more browser types: _playwright.Chromium (IBrowserType)
         TestContext testContext = TestContext.CurrentContext;
 
         string prefix = ServiceProvider.GetRequiredService<IConfiguration>().GetValue<string>("TestResultsPath") ?? "/app/playwright/";
@@ -649,42 +648,72 @@ public class TestExecutor : IAsyncDisposable
             Directory.CreateDirectory(videoFolder);
         }
 
-        string outputFolder = videoFolder + $"/{testContext.Test.ClassName}/{testContext.Test.Name}/";
+        string outputFolder = Path.Combine(videoFolder, testContext.Test.ClassName ?? "UnknownClass", testContext.Test.Name ?? "UnknownTest");
 
         _playwright ??= await Playwright.CreateAsync();
-        _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions()
+        _browser ??= await _playwright.Chromium.LaunchAsync(new BrowserTypeLaunchOptions
         {
             Headless = !ShowRunningBrowser
         });
-        var contextOptions = new BrowserNewContextOptions()
+
+        var contextOptions = new BrowserNewContextOptions
         {
             IgnoreHTTPSErrors = true,
             RecordVideoDir = outputFolder,
-            HttpCredentials = null, // Ingen basic auth
+            HttpCredentials = null // Ingen basic auth
         };
+
+        // Tilføj certifikater hvis ønsket
         if (addSfUiCert)
         {
             var origins = new[]
             {
-                "lss",
-                "amportal",
-                "taxonomyAdminUi",
-                "starLoginCertificateOidc",
-                "starloginUi"
-            };
-            contextOptions.ClientCertificates = origins.Select(Extensions.GetStarUiCertificate).ToArray();
+            "lss",
+            "amportal",
+            "taxonomyAdminUi",
+            "starLoginCertificateOidc",
+            "starloginUi"
+        };
+            contextOptions.ClientCertificates = origins
+                .Select(Extensions.GetStarUiCertificate)
+                .ToArray();
         }
+
+        // 🔹 Håndter device, hvis parameteren er angivet
+        if (!string.IsNullOrWhiteSpace(deviceName))
+        {
+            if (_playwright.Devices.TryGetValue(deviceName, out var deviceDescriptor))
+            {
+                // Brug deviceens standardindstillinger
+                contextOptions = new BrowserNewContextOptions(deviceDescriptor)
+                {
+                    IgnoreHTTPSErrors = contextOptions.IgnoreHTTPSErrors,
+                    RecordVideoDir = contextOptions.RecordVideoDir,
+                    HttpCredentials = contextOptions.HttpCredentials,
+                    ClientCertificates = contextOptions.ClientCertificates
+                };
+            }
+            else
+            {
+                Console.WriteLine($"⚠️ Device '{deviceName}' blev ikke fundet i Playwright.Devices – fortsætter uden device-profil.");
+            }
+        }
+
         _context ??= await _browser.NewContextAsync(contextOptions);
+
         _context.SetDefaultTimeout((float)TimeSpan.FromSeconds(timeoutSeconds).TotalMilliseconds);
+
         _context.RequestFailed += (_, request) =>
         {
             //Console.Error.WriteLine($"❌ Request failed: {request.Url} - {request.Failure}");
         };
+
         _context.Request += (_, req) =>
         {
             //var uri = new Uri(req.Url);
             //Console.Out.WriteLine($"➡️ Request to origin: {uri.Scheme}://{uri.Host}:{uri.Port}");
         };
+
         return _context;
     }
 

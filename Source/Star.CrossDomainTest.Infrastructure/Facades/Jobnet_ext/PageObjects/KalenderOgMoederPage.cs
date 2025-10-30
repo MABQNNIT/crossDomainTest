@@ -10,8 +10,8 @@ public class KalenderOgMoederPage : JobnetPageObjectWithMenuBase<KalenderOgMoede
 
     public KalenderOgMoederPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
-        _bookNewMeeting = Arguments.Page.GetByTestId("btn-");
-        _calenderJoblogStatusApplied = Arguments.Page.Locator("[data-testid^='btn-Interview_']");
+        _bookNewMeeting = Arguments.Page.Locator("a[href*='BookMeeting'][href*='CitizenInitiatedBooking']");
+        _calenderJoblogStatusApplied = Arguments.Page.Locator("[data-testid^='btn-']");
         _closeCurrentModal = Arguments.Page.Locator("button.modal-close:has(svg[aria-hidden='false'])");
 
         _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);

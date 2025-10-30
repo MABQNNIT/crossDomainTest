@@ -18,7 +18,8 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
                                 _updateJoblogApplicationTypeNetwork, _updateJoblogAppliedDigital, _updateJoblogAppliedPersonal, _updateJoblogAppliedByPhone,
                                 _updatelogOtherEntryDescription, _updatelogOtherEntryName, _updatelogOtherEntryPostalCode, _updatelogOtherEntryCity, _joblogCardEditButtons,
                                 _joblogCardMarkAsClosed, _joblogCardStatusNotApplied, _joblogCardStatusApplied, _joblogCardStatusInterview, _createJoblogUploadJobAdFilePdf,
-                                _createJoblogUploadCvFilePdf,_createJoblogUploadJobApplicationFilePdf, _createLogOtherEntryStatusCompleted, _createJobPostalCodeTypeAheadOption, _waitForBffResponse, _waitForSelectorRoleOption;
+                                _createJoblogUploadCvFilePdf,_createJoblogUploadJobApplicationFilePdf, _createLogOtherEntryStatusCompleted, _createJobPostalCodeTypeAheadOption, _waitForBffResponse, _waitForSelectorRoleOption
+                                , _toastCloseButton;
 
     private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponseOccupationSearch200BFF, _waitCallResponseGetPostalDistricy200BFF;
 
@@ -139,11 +140,12 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
 
         //waits
         _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
-        _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
+        _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded); 
         _waitCallResponseOccupationSearch200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/OccupationSearch?") && response.Status == 200);
         _waitCallResponseGetPostalDistricy200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("bff/EksterneData/GetPostalDistricts?") && response.Status == 200);
 
-
+        //toast close button
+        _toastCloseButton = Arguments.Page.Locator("button[class='toast-close']");
     }
 
     public Task OpretJoblogObligatoriskeFelterOgFiler(string stilling = "Bager", string dato = "25-10-2024", string virksomhedsnavn = "Novo", string postnummer = "8000",
@@ -171,7 +173,8 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             await Arguments.Page.Keyboard.PressAsync("ArrowDown");
             await Arguments.Page.Keyboard.PressAsync("Enter");
             await _waitDOMContentLoaded;
-            await _createJoblogSearchStatusApplied.ClickAsync(); 
+            await _createJoblogSearchStatusApplied.ClickAsync();
+            await Arguments.Page.WaitForSelectorAsync("[data-testid='input-opret-joblog-submissionDate']"); // lille timeout for at sikre at click er registreret
             await _createJoblogSubmissionDate.FillAsync(DateTime.Now.ToString("dd-MM-yyyy"));
             await _createJoblogApplicationTypePostedPosition.ClickAsync();
             await _createJoblogAppliedDigital.ClickAsync();
@@ -179,6 +182,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             await _createJoblogUploadCvFilePdf.ClickAsync();
             await _createJoblogUploadJobApplicationFilePdf.ClickAsync();*/
             await _createJoblogSave.ClickAsync();
+            await _toastCloseButton.ClickAsync();
         });
     }
 
@@ -209,6 +213,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             await _updateJoblogApplicationTypeUnsolicited.ClickAsync();
             await _updateJoblogAppliedPersonal.ClickAsync();
             await _updateJoblogSave.ClickAsync();
+            await _toastCloseButton.ClickAsync();
         });
     }
     public Task SletJobblog()
@@ -218,6 +223,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             var firstEditButton = _joblogCardEditButtons.First;
             await firstEditButton.ClickAsync();
             await ClickAndWait(() => _updateJoblogDelete.ClickAsync());
+            await _toastCloseButton.ClickAsync();
         });
     }
 
@@ -234,6 +240,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             await Arguments.Page.Keyboard.PressAsync("Enter");
             await _waitDOMContentLoaded;
             await _createLogOtherEntrySave.ClickAsync();
+            await _toastCloseButton.ClickAsync();
         });
     }
 
@@ -252,6 +259,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             await Arguments.Page.Keyboard.PressAsync("Enter");
             await _waitDOMContentLoaded;
             await _createLogOtherEntrySave.ClickAsync();
+            await _toastCloseButton.ClickAsync();
         });
     }
 
@@ -262,6 +270,7 @@ public class JoblogPage : JobnetPageObjectWithMenuBase<JoblogPage>
             var firstElementEditButton = _joblogCardEditButtons.First;
             await firstElementEditButton.ClickAsync();
             await ClickAndWait(() => _updateLogOtherEntryDelete.ClickAsync());
+            await _toastCloseButton.ClickAsync();
         });
     }
 

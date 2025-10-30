@@ -10,7 +10,7 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
                                _confirmDeleteOkJsjs, _updateEducationWithinSubjectYes, _updateEducationWithinSubjectNo,
                                _updateExperienceWithinSubjectYes, _updateExperienceWithinSubjectNo, _createOccupationField,
                                _createEducationWithinSubjectYes, _createEducationWithinSubjectNo, _createExperienceWithinSubjectYes,
-                               _createExperienceWithinSubjectNo, _createExperienceYearOfExperienc, _createLatestYearOfWorkExperience, _createSaveOccupationJsjs,
+                               _createExperienceWithinSubjectNo, _createExperienceYearOfExperience, _createLatestYearOfWorkExperience, _createSaveOccupationJsjs,
                                _createCancelOccupationJsjs, _updateTermsOfEmploymentOrdinary, _updateWorkingHoursFulltime, _updateWorkingHoursParttime,
                                _updateStartOfEmploymentFast, _updateStartOfEmploymentAgreement, _updateFormOfEmploymentPermanent, _updateLatestYearOfWorkExperience,
                                _updateFormOfEmploymentTimeLimited, _updateTermsOfEmployment, _updateSaveTermsOfEmployment, _updateCancelTermsOfEmployment,
@@ -18,7 +18,7 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
                                _selectSiblingLabelEmploymentAgreement, _selectSiblingLabelFormOfEmploymentTimeLimited, _selectSiblingLabeTermsOfEmploymentPensionersAndSeniors
                                ,_toastCloseButton;
 
-    private readonly Task      _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponse200BFF;
+    private readonly Task      _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponse200BFF, _waitForSelectorcreateExperienceYearOfExperienceActive;
 
 
     public DitJobmatchPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
@@ -44,7 +44,7 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         _createEducationWithinSubjectNo = Arguments.Page.GetByTestId("input-tilfoej-jsjs-hasEducation-nej");
         _createExperienceWithinSubjectYes = Arguments.Page.GetByTestId("input-tilfoej-jsjs-hasWorkExperience-ja");
         _createExperienceWithinSubjectNo = Arguments.Page.GetByTestId("input-tilfoej-jsjs-hasWorkExperience-nej");
-        _createExperienceYearOfExperienc = Arguments.Page.GetByTestId("input-tilfoej-jsjs-yearsOfExperience");
+        _createExperienceYearOfExperience = Arguments.Page.GetByTestId("input-tilfoej-jsjs-yearsOfExperience");
         _createLatestYearOfWorkExperience = Arguments.Page.GetByTestId("input-tilfoej-jsjs-yearLastUsed");
         _createSaveOccupationJsjs = Arguments.Page.GetByTestId("btn-gem-jsjs-tilfoejmodal");
         _createCancelOccupationJsjs = Arguments.Page.GetByTestId("btn-fortryd-jsjs-tilfoejmodal");
@@ -72,7 +72,8 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
         _waitCallResponse200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/OccupationSearch?searchString") && response.Status == 200);
-                
+        _waitForSelectorcreateExperienceYearOfExperienceActive = Arguments.Page.WaitForSelectorAsync($"#input-tilfoej-jsjs-yearsOfExperience", new() { State = WaitForSelectorState.Visible});
+
         //Toast luk
         _toastCloseButton = Arguments.Page.Locator("button[class='toast-close']");
     }
@@ -115,7 +116,8 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
             await _createOccupationField.PressAsync("Enter");
             await _createEducationWithinSubjectYes.ClickAsync();
             await _createExperienceWithinSubjectYes.ClickAsync();
-            await _createExperienceYearOfExperienc.FillAsync(datoLaengdeAr);
+            await _createExperienceYearOfExperience.WaitForAsync(new() { State = WaitForSelectorState.Visible });
+            await _createExperienceYearOfExperience.FillAsync(datoLaengdeAr);
             await _createLatestYearOfWorkExperience.FillAsync(dato);
             await _createSaveOccupationJsjs.ClickAsync();
             await _toastCloseButton.IsVisibleAsync();

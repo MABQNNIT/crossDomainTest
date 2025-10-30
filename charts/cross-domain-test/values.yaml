@@ -30,5 +30,5 @@ charts:
         regression:
           name: UiTest
           category: UiTest
-          enabled: false
+          enabled: true
           summary: "UiTest"

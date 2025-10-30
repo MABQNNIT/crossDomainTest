@@ -30,6 +30,11 @@ public class EnrollPage : LssPageObjectBase<EnrollPage>
         {
             try
             {
+                await arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
+                {
+                    Timeout = 5000 // Extended timeout for slow pipeline environments
+                });
+
                 // Fill out the enrollment form
                 await arguments.Page.GetById("clientCategoryChoice").SelectOptionAsync(new SelectOptionValue { Value = ((int)clientCategory).ToString() });
                 await arguments.Page.GetById("unemploymentStatusChoice").SelectOptionAsync(new SelectOptionValue { Value = unemploymentDegree.ToString() });
@@ -41,10 +46,6 @@ public class EnrollPage : LssPageObjectBase<EnrollPage>
                 await arguments.Page.GetByRole(AriaRole.Button, new() { Name = "OK" }).ClickAsync();
 
                 // Wait for the enrollment to process with extended timeout for pipeline environments
-                await arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new()
-                {
-                    Timeout = 90000 // Extended timeout for slow pipeline environments
-                });
 
                 // Extended wait to ensure backend processing is complete in slow pipeline environments
                 await arguments.Page.WaitForTimeoutAsync(5000);

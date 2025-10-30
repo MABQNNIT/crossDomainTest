@@ -19,13 +19,15 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 [Parallelizable(ParallelScope.Self)]
 [TestFixture]
 [Category("UiTest"), Category("Jobnet")]
-
 public class JobnetTest : TestBase
 {
     [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
-    public async Task TestJobnetLogIndOgLogUdWithUserNameAndPasswordWithSyntheticPerson()
+    [TestCase(Devices.IPhone15)]
+    [TestCase(Devices.GalaxyS24)]
+    [TestCase(Devices.DesktopChrome)]
+    public async Task TestJobnetLogIndOgLogUdWithUserNameAndPasswordWithSyntheticPerson(string device)
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager();
 
@@ -33,7 +35,7 @@ public class JobnetTest : TestBase
         {
             var userNameAndPassword = await executor.InKomposit().AsStar().Call(x => x.UsernamePassword.V1.CreateUsernamePassword());
 
-            JobnetTestContext context = await executor.CreateExternalJobnetContext();
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userNameAndPassword.ReturnValue.Username, userNameAndPassword.ReturnValue.Password));
@@ -151,9 +153,9 @@ public class JobnetTest : TestBase
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
-            JoblogPage joblog = await findJobForside.Menu.OpenJoblog();            
+            JoblogPage joblog = await findJobForside.Menu.OpenJoblog();
             await joblog.OpretJoblogObligatoriskeFelterOgFiler(/*stilling*/);
-         
+
             await joblog.RedigerJoblogObligatoriskeFelter();
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             KalenderOgMoederPage kalenderOgMoeder = await ditJobnetPage.OpenKalenderOgMoeder();
@@ -194,7 +196,7 @@ public class JobnetTest : TestBase
     {
         //IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();             
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
         ////ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("1403047803");
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
@@ -203,7 +205,7 @@ public class JobnetTest : TestBase
             string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
-            await loginPage.AcceptCookies();                    
+            await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             DitJobmatchPage ditJobmatchPage = await ditJobnetPage.OpenDitJobmatch();
@@ -561,7 +563,7 @@ public class JobnetTest : TestBase
             JobnetTestContext context = await executor.CreateExternalJobnetContext();
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
-            FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));            
+            FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
             DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
             //string stilling = "bager " + Guid.NewGuid();            
             DineOpgaverPage dineOpgaver = await ditJobnetPage.OpenDineOpgaver();
@@ -577,7 +579,7 @@ public class JobnetTest : TestBase
     {
         //IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();             
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
         //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("1403047803");
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))

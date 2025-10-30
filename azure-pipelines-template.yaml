@@ -162,6 +162,7 @@ stages:
 
               skaffold run
 
+              success=true
               for Job in $Jobs; do
                 Environment=$(echo $Job | cut -d':' -f1)
                 Namespace=$(echo $Job | cut -d':' -f2)
@@ -173,6 +174,7 @@ stages:
                     break
                   elif [[ "$status" == "Failed" ]]; then
                     echo "Tests in $Environment failed."
+                    success=false
                     break
                   else
                     echo "Waiting for tests to complete in $Environment..."
@@ -187,6 +189,13 @@ stages:
                 kubectl delete namespace $Namespace
               done
 
+              if [ "$success" = true ]; then
+                echo "All tests completed successfully."
+                exit 0
+              else
+                echo "Some tests failed."
+                exit 1
+              fi
             name: Deploy
             displayName: Deploy
             continueOnError: true

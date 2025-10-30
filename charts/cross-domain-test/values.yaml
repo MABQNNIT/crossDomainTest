@@ -1,5 +1,8 @@
 charts:
   crossDomainTest:
+    name: cross-domain-test
+    type: test
+    stack: cross-domain-test
     container:
       image:
         name: starplatform.azurecr.io/cross-domain-test:x.x.x

@@ -8,12 +8,17 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
 {
     private readonly ILocator _searchfieldTypeAhead, _searchfieldCityOrArea, _searchButton, _sortBy, _moreFilterOptions, _employmentType,
                                 _employmentTerms, _workHours, _workHoursSlider, _workHoursSliderRhs, _workHoursSliderLhs, _occupationArea,
-                                _occupationGroup, _occupationName, _geographicType, _markedText;
+                                _occupationGroup, _occupationName, _geographicType, _markedText, _mobileSearchfieldTypeAhead, _mobileSearchButton;
     private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponse200BFF, _waitForEmploymentTypeFiltersLoad, _waitForWorkHoursFiltersLoad, _waitJobAds;
 
 
     public FindJobUdenLogindPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
+        //Mobile locators
+        _mobileSearchfieldTypeAhead = Arguments.Page.GetByTestId("mbl-input-soegefelt-findjob");
+        _mobileSearchButton = Arguments.Page.GetByTestId("mbl-btn-soegeknap-findjob");
+
+        //Locators
         _searchfieldTypeAhead = Arguments.Page.GetByTestId("input-searchfield-stilling-eller-virksomhed").Locator("input");
         _searchButton = Arguments.Page.GetByTestId("btn-searchbutton-findjob");
         _sortBy = Arguments.Page.Locator("#findjobsortdropdown");
@@ -53,12 +58,20 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
         _waitJobAds = Arguments.Page.WaitForSelectorAsync("[class^='card-content']", new() { State = WaitForSelectorState.Attached });
     }
 
-    public Task SoegningFindJobUdenLogInd(string stilling = "Elektriker", string by = "Odense")
+    public Task SoegningFindJobUdenLogInd(string stilling = "Elektriker", string by = "Odense", string? device = null)
     {
         return Execute(async arguments =>
         {
-            await _searchfieldTypeAhead.FillAsync(stilling + " " + by);
-            await _searchButton.ClickAsync();
+            if ((!string.IsNullOrEmpty(device) && !device.Contains("Desktop")))
+            {
+                await _mobileSearchfieldTypeAhead.FillAsync(stilling + " " + by);
+                await _mobileSearchButton.ClickAsync();
+            }
+            else
+            {
+                await _searchfieldTypeAhead.FillAsync(stilling + " " + by);
+                await _searchButton.ClickAsync();
+            }
         });
     }
 

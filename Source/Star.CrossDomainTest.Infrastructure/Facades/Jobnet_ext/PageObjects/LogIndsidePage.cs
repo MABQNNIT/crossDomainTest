@@ -7,13 +7,20 @@ public record TestUser(string Username, string Password);
 public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
 {
     private readonly ILocator _findYourNewJobSearchField, _searchButton, _logInButton, _nemIdLoginButton, _usernamePasswordLoginButton, _loginSavebutton,
-                              _loginRegretButton, _contactJobcenter, _registerAsUnemployed, _supportAndHelp, _cprInputField;
+                              _loginRegretButton, _contactJobcenter, _registerAsUnemployed, _supportAndHelp, _cprInputField, _mobileFindYourNewJobSearchField
+                              , _mobileSearchButton;
     private readonly IPage _page;
 
     private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitLoadstateLoaded;
 
     public LogIndsidePage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
+
+        //Mobile locators
+        _mobileFindYourNewJobSearchField = Arguments.Page.GetByTestId("mbl-input-soegefelt-forside");
+        _mobileSearchButton = Arguments.Page.GetByTestId("mbl-btn-soegeknap-forside");
+
+        //Desktop locators
         _findYourNewJobSearchField = Arguments.Page.GetByTestId("input-soegefelt-logindside");
         _searchButton = Arguments.Page.GetByTestId("btn-soegknap-logindside");
         _logInButton = Arguments.Page.GetByTestId("btn-logindknap-logindside");
@@ -41,7 +48,7 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 40000 });
     }
 
-    public async Task<FindJobPage> LogInAs(TestUser user)
+    public async Task<FindJobPage> LogInAs(TestUser user, string? device = null)
     {
         if (user.Password.Length >= 15)
         {
@@ -62,7 +69,7 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
             await valgAfLogIndPage.LogIndMedNemLogin();*/
             NemLogIndPage nemLogIndPage = new(Arguments);
 
-            await nemLogIndPage.OpenTestLogin();
+            await nemLogIndPage.OpenTestLogin(device);
             await nemLogIndPage.UdfyldloginOplysninger(user);
             await nemLogIndPage.SubmitLogInd();
             return new FindJobPage(Arguments);
@@ -71,14 +78,31 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
 
 
 
-    public Task<FindJobUdenLogindPage> OpenFindJobUdenLogind(string stilling = "")
+    public Task<FindJobUdenLogindPage> OpenFindJobUdenLogind(string stilling = "", string? device = null) 
     {
-        return Execute(async arguments =>
+        if ((!string.IsNullOrEmpty(device) && !device.Contains("Desktop")))
         {
-            await _findYourNewJobSearchField.FillAsync(stilling);
-            await _searchButton.ClickAsync();
-            return new FindJobUdenLogindPage(Arguments);
-        });
+            return Execute(async arguments =>
+            {
+                await _waitLoadstateLoaded;
+                await _mobileFindYourNewJobSearchField.FillAsync(stilling);
+                //.First skal fjernes når den ikke brugte ekstra knap fjernes fra forsiden.
+                await _mobileSearchButton.First.ClickAsync();
+                return new FindJobUdenLogindPage(Arguments);
+            });
+        }
+
+        else
+        {
+            return Execute(async arguments =>
+            {
+                await _findYourNewJobSearchField.FillAsync(stilling);
+                await _searchButton.ClickAsync();
+                return new FindJobUdenLogindPage(Arguments);
+            });
+
+        }
+            
     }
 
     public async Task<HjaelpOgSupportPage> LogInHjælpOgSupport(TestUser user)

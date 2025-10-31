@@ -11,11 +11,23 @@ public class NemLogIndPage : JobnetPageObjectWithMenuBase<NemLogIndPage>
     }
 
     // Method to click on the "Test login" link
-    public async Task OpenTestLogin()
+    public async Task OpenTestLogin(string? device = null)
     {
-        var testLogin = Arguments.Page.GetByRole(AriaRole.Link, new PageGetByRoleOptions { Name = "Test login" });
-        await testLogin.WaitForAsync(new() { Timeout = 10000 });
-        await testLogin.ClickAsync();
+        if ((!string.IsNullOrEmpty(device) && !device.Contains("Desktop")))
+        {
+            await Arguments.Page.Locator("#menuButton").ClickAsync();
+            var mobileTestLogin = Arguments.Page.GetByRole(AriaRole.Link, new PageGetByRoleOptions { Name = "Test login" });
+            await mobileTestLogin.WaitForAsync(new() { Timeout = 10000 });
+            await mobileTestLogin.ClickAsync();
+            return;
+        }
+        else
+        {
+            var testLogin = Arguments.Page.GetByRole(AriaRole.Link, new PageGetByRoleOptions { Name = "Test login" });
+            await testLogin.WaitForAsync(new() { Timeout = 10000 });
+            await testLogin.ClickAsync();
+        }
+            
     }
 
     // Method to fill in credentials

@@ -54,7 +54,7 @@ public class JobnetTest : TestBase
         {
             var userNameAndPassword = await executor.InKomposit().AsStar().Call(x => x.UsernamePassword.V1.CreateUsernamePassword());
 
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userNameAndPassword.ReturnValue.Username, userNameAndPassword.ReturnValue.Password));
@@ -80,9 +80,9 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             const string password = "Test1234";
-            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
+            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password, browser, device);
 
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
@@ -111,7 +111,7 @@ public class JobnetTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
@@ -141,8 +141,8 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             const string password = "Test1234";
-            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password, browser, device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
@@ -172,8 +172,8 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             const string password = "Test1234";
-            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password, browser, device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
@@ -203,7 +203,7 @@ public class JobnetTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
@@ -228,8 +228,8 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             const string password = "Test1234";
-            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password, browser, device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
@@ -284,7 +284,7 @@ public class JobnetTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobPage findJobForside = await loginpage.LogInAs(TestUsers.Tore);
@@ -303,7 +303,7 @@ public class JobnetTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind("Tømrer", device);
@@ -323,7 +323,7 @@ public class JobnetTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             FindJobPage findJobForside = await loginpage.LogInAs(TestUsers.Tore); //Testbruger med straksbooking skal oprettes som testdata
             await loginpage.AcceptCookies();
@@ -345,7 +345,7 @@ public class JobnetTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind("", device);
@@ -364,7 +364,7 @@ public class JobnetTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind("", device);
@@ -384,7 +384,7 @@ public class JobnetTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind("", device);
@@ -404,7 +404,7 @@ public class JobnetTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind("", device);
@@ -422,7 +422,7 @@ public class JobnetTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind("", device);
@@ -441,7 +441,7 @@ public class JobnetTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind("", device);
@@ -460,7 +460,7 @@ public class JobnetTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind("", device);
@@ -581,8 +581,8 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             const string password = "Test1234";
-            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password, browser, device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
@@ -608,8 +608,8 @@ public class JobnetTest : TestBase
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             const string password = "Test1234";
-            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password, browser, device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));

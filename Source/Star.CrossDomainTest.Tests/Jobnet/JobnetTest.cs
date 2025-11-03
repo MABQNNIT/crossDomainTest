@@ -75,8 +75,8 @@ public class JobnetTest : TestBase
     public async Task TestJobnetLogIndOgLogUdWithSyntheticPerson(string? browser = null, string? device = null)
     {
         
-        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager();
-        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("2909670820");
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager();
+        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("");
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             const string password = "Test1234";

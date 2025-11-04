@@ -62,5 +62,10 @@ namespace Star.CrossDomainTest.Common.Helpers
         {
             return Config.GetSection("Vitas").GetValue<string>("Password") ?? throw new ApplicationException("Vitas:Password not found in configuration");
         }
+
+        public static string GetRunType()
+        {
+            return Config.GetSection("TestExecution").GetValue<string>("RunType") ?? throw new ApplicationException("TestExecution:RunType not found in configuration");
+        }
     }
 }

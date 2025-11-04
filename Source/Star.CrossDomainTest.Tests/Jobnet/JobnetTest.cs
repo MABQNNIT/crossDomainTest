@@ -1,4 +1,6 @@
 ﻿using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+using NUnit.Framework.Internal;
 using Star.CrossDomainTest.Common;
 using Star.CrossDomainTest.Common.Helpers;
 using Star.CrossDomainTest.Common.Helpers.Container;
@@ -12,6 +14,9 @@ using Star.CrossDomainTest.Infrastructure.UiTest.MitIdSimulator;
 using Star.Foundation.Framework.Configuration;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.CodeLists;
+using static Star.CrossDomainTest.Infrastructure.Browsers;
+using static Star.CrossDomainTest.Tests.Devices;
+
 
 
 namespace Star.CrossDomainTest.Tests.Jobnet;
@@ -21,21 +26,35 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 [Category("UiTest"), Category("Jobnet")]
 public class JobnetTest : TestBase
 {
+    public static string RunType = CrossDomainConfigurationExtensions.GetRunType();
+
+    public static IEnumerable<TestCaseData> CurrentRunType
+    {
+        get
+        {
+            return RunType switch
+            {
+                "Daily" => SearchOptionsTestCases.Daily,
+                "Dev" => SearchOptionsTestCases.Dev,
+                _ => Enumerable.Empty<TestCaseData>()
+            };
+        }
+    }
+
     [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]            
-    [TestCase(Devices.IPhone15)]
-    [TestCase(Devices.GalaxyS24)]    
-    public async Task TestJobnetLogIndOgLogUdWithUserNameAndPasswordWithSyntheticPerson(string? device = null)
+    [Category("Miljoesikring")]
+   [TestCaseSource(nameof(CurrentRunType))]
+    public async Task TestJobnetLogIndOgLogUdWithUserNameAndPasswordWithSyntheticPerson(string? browser = null, string? device = null)
     {
-        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
-        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("2608942764");
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("");
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             var userNameAndPassword = await executor.InKomposit().AsStar().Call(x => x.UsernamePassword.V1.CreateUsernamePassword());
 
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userNameAndPassword.ReturnValue.Username, userNameAndPassword.ReturnValue.Password));
@@ -52,17 +71,18 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
-    public async Task TestJobnetLogIndOgLogUdWithSyntheticPerson(string? device = null)
+   [TestCaseSource(nameof(CurrentRunType))]
+    public async Task TestJobnetLogIndOgLogUdWithSyntheticPerson(string? browser = null, string? device = null)
     {
         
-        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager();
-        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("2608942764");
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager();
+        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("");
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             const string password = "Test1234";
-            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
+            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password, browser, device);
 
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
@@ -78,7 +98,8 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
-    public async Task TestJobnetLogIndOgLogUdWithFixedPerson(string? device = null)
+   [TestCaseSource(nameof(CurrentRunType))]
+    public async Task TestJobnetLogIndOgLogUdWithFixedPerson(string? browser = null, string? device = null)
     {
         foreach (var v in ConfigurationHelper.GetStarConfigurationRoot().AsEnumerable())
         {
@@ -90,7 +111,7 @@ public class JobnetTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
@@ -109,18 +130,19 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("JOBS-6465")]
-    public async Task TestJobnetCvOplysninger(string? device = null)
+   [TestCaseSource(nameof(CurrentRunType))]
+    public async Task TestJobnetCvOplysninger(string? browser = null, string? device = null)
     {
         //IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
-        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("1403047803");
+        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("");
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             const string password = "Test1234";
-            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password, browser, device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
@@ -139,18 +161,19 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
-    public async Task TestJobnetJoblog(string? device = null)
+   [TestCaseSource(nameof(CurrentRunType))]
+    public async Task TestJobnetJoblog(string? browser = null, string? device = null)
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
-        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("1403047803");
+        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("");
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             const string password = "Test1234";
-            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password, browser, device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
@@ -171,7 +194,8 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
-    public async Task TestJobnetJoblogAndenAktivitet(string? device = null)
+   [TestCaseSource(nameof(CurrentRunType))]
+    public async Task TestJobnetJoblogAndenAktivitet(string? browser = null, string? device = null)
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
@@ -179,7 +203,7 @@ public class JobnetTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(TestUsers.Tore);
@@ -193,18 +217,19 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("JOBS-6524")]
-    public async Task TestDitJobmatchJSJS(string? device = null)
+   [TestCaseSource(nameof(CurrentRunType))]
+    public async Task TestDitJobmatchJSJS(string? browser = null, string? device = null)
     {
         //IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
-        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("2608942764");
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("");
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             const string password = "Test1234";
-            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password, browser, device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
@@ -218,20 +243,19 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("jobs-6525")]
-    [TestCase(Devices.IPhone15)]
-    [TestCase(Devices.GalaxyS24)]    
-    public async Task TestDitJobmatchAnsaettelsesbetingelser(string? device = null)
+   [TestCaseSource(nameof(CurrentRunType))]
+    public async Task TestDitJobmatchAnsaettelsesbetingelser(string? browser = null, string? device = null)
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
-        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
-        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("2608942764");
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("");
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             const string password = "Test1234";
-            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password, device);
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password, browser, device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password), device);
@@ -251,11 +275,8 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
-    [TestCase(Devices.IPhone15)]
-    [TestCase(Devices.GalaxyS24)]
-    [TestCase(Devices.DesktopEdge)]
-
-    public async Task TestJobnetFindJob(string? device = null)
+   [TestCaseSource(nameof(CurrentRunType))]
+    public async Task TestJobnetFindJob(string? browser = null, string? device = null)
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
@@ -263,7 +284,7 @@ public class JobnetTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobPage findJobForside = await loginpage.LogInAs(TestUsers.Tore);
@@ -274,17 +295,15 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
-    [TestCase(Devices.IPhone15)]
-    [TestCase(Devices.GalaxyS24)]
-    [TestCase(Devices.DesktopChrome)]
-    public async Task TestJobnetFindJobUdenLogind(string? device = null)
+   [TestCaseSource(nameof(CurrentRunType))]
+    public async Task TestJobnetFindJobUdenLogind(string? browser = null, string? device = null)
     {       
        
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind("Tømrer", device);
@@ -304,7 +323,7 @@ public class JobnetTest : TestBase
 
         await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             FindJobPage findJobForside = await loginpage.LogInAs(TestUsers.Tore); //Testbruger med straksbooking skal oprettes som testdata
             await loginpage.AcceptCookies();
@@ -318,15 +337,15 @@ public class JobnetTest : TestBase
     */
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
-    [TestCase(Devices.NoDevice)]
     [JiraIssue("TODO")]
-    public async Task TestJobnetFilterAnsaettelsesVarighed(string? device = null)
+   [TestCaseSource(nameof(CurrentRunType))]
+    public async Task TestJobnetFilterAnsaettelsesVarighed(string? browser = null, string? device = null)
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind("", device);
@@ -337,15 +356,15 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
-    [TestCase(Devices.NoDevice)]
     [JiraIssue("TODO")]
-    public async Task TestJobnetFilterFagområde(string? device = null)
+   [TestCaseSource(nameof(CurrentRunType))]
+    public async Task TestJobnetFilterFagområde(string? browser = null, string? device = null)
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind("", device);
@@ -357,15 +376,15 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
-    [TestCase(Devices.NoDevice)]
     [JiraIssue("TODO")]
-    public async Task TestJobnetFilterGeographicLocation(string? device = null)
+   [TestCaseSource(nameof(CurrentRunType))]
+    public async Task TestJobnetFilterGeographicLocation(string? browser = null, string? device = null)
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind("", device);
@@ -377,15 +396,15 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
-    [TestCase(Devices.NoDevice)]
+   [TestCaseSource(nameof(CurrentRunType))]
     [JiraIssue("TODO")]
-    public async Task TestJobnetFilterArbejdstidTimeangivelse(string? device = null)
+    public async Task TestJobnetFilterArbejdstidTimeangivelse(string? browser = null, string? device = null)
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind("", device);
@@ -395,15 +414,15 @@ public class JobnetTest : TestBase
     }
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
-    [TestCase(Devices.NoDevice)]
+   [TestCaseSource(nameof(CurrentRunType))]
     [JiraIssue("TODO")]
-    public async Task TestJobnetFilterAnsaettelsesVilkaar(string? device = null)
+    public async Task TestJobnetFilterAnsaettelsesVilkaar(string? browser = null, string? device = null)
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind("", device);
@@ -414,15 +433,15 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
-    [TestCase(Devices.NoDevice)]
+   [TestCaseSource(nameof(CurrentRunType))]
     [JiraIssue("TODO")]
-    public async Task TestJobnetFindJobSortering(string? device = null)
+    public async Task TestJobnetFindJobSortering(string? browser = null, string? device = null)
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind("", device);
@@ -433,15 +452,15 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
-    [TestCase(Devices.NoDevice)]
+   [TestCaseSource(nameof(CurrentRunType))]
     [JiraIssue("TODO")]
-    public async Task TestJobnetFindJobSøgningMarkeringMedFed(string? device = null)
+    public async Task TestJobnetFindJobSøgningMarkeringMedFed(string? browser = null, string? device = null)
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind("", device);
@@ -453,9 +472,9 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
-    [TestCase(Devices.NoDevice)]
+   [TestCaseSource(nameof(CurrentRunType))]
     [JiraIssue("TODO")]
-    public async Task TestJobnetGemJob(string? device = null)
+    public async Task TestJobnetGemJob(string? browser = null, string? device = null)
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -487,7 +506,7 @@ public class JobnetTest : TestBase
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
     [TestCaseSource(typeof(SearchOptionsTestCases), nameof(SearchOptionsTestCases.EnrollmentCases))]
-    public async Task TestJobnetTilmeld(SearchOptions testCase, string? device = null)
+    public async Task TestJobnetTilmeld(SearchOptions testCase, string? browser = null, string? device = null)
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -552,18 +571,18 @@ public class JobnetTest : TestBase
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
     [TestCaseSource(typeof(SearchOptionsTestCases), nameof(SearchOptionsTestCases.YourTasksCases))]
-    public async Task TestJobnetDineOpgaver(ICrossDomainTestPersonBuilder testCase, string? device = null)
+    public async Task TestJobnetDineOpgaver(ICrossDomainTestPersonBuilder testCase, string? browser = null, string? device = null)
     {
         //IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
         ICrossDomainTestPersonBuilder builder = testCase;
-        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("2305970919");
+        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("");
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             const string password = "Test1234";
-            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password, browser, device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
@@ -576,21 +595,21 @@ public class JobnetTest : TestBase
     }
 
     [Test, Owner(Team.Jobsoegning)]
-    [TestCase(Devices.NoDevice)]
+   [TestCaseSource(nameof(CurrentRunType))]
     //[Ignore("Not running")]
     [JiraIssue("JOBS-6524")]
-    public async Task TestFerie(string? device = null)
+    public async Task TestFerie(string? browser = null, string? device = null)
     {
         //IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         //.WithJobnet();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
-        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("1403047803");
+        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("");
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
             const string password = "Test1234";
-            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
-            JobnetTestContext context = await executor.CreateExternalJobnetContext(device);
+            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password, browser, device);
+            JobnetTestContext context = await executor.CreateExternalJobnetContext(browser, device);
             LogIndsidePage loginPage = await context.GotoLoginSide();
             await loginPage.AcceptCookies();
             FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
@@ -606,7 +625,7 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("KON-8637")]
-    public async Task TestRaskmelding(string? device = null)
+    public async Task TestRaskmelding(string? browser = null, string? device = null)
     {
         var builder = CrossDomainTestPersonBuilder.DataCatalog
             .GetDagpengeModtager()
@@ -673,7 +692,34 @@ public class JobnetTest : TestBase
             }
         }
 
-        public static IEnumerable<TestCaseData> Device
+        public static IEnumerable<TestCaseData> Dev
+        {
+            get
+            {
+                yield return new TestCaseData("", NoDevice);
+                               
+
+            }
+        }
+
+        public static IEnumerable<TestCaseData> Daily
+        {
+            get
+            {
+                // Desktop browsers
+                yield return new TestCaseData(Chrome, DesktopChrome);
+                yield return new TestCaseData(Firefox, DesktopFirefox);
+                yield return new TestCaseData(Safari, DesktopSafari);
+                yield return new TestCaseData(Edge, DesktopEdge);
+
+                // Mobile devices
+                yield return new TestCaseData(Safari, IPhone15);
+                yield return new TestCaseData(Chrome, GalaxyS24);
+
+            }
+        }
+
+        public static IEnumerable<TestCaseData> Browsers
         {
             get
             {
@@ -687,7 +733,7 @@ public class JobnetTest : TestBase
             }
         }
 
-        public static IEnumerable<TestCaseData> Browser
+        public static IEnumerable<TestCaseData> Devices
         {
             get
             {
@@ -702,9 +748,9 @@ public class JobnetTest : TestBase
         }
     }
 
-    private static async Task<string> GetOrCreateMitIdSimulatorLogin(TestExecutor executor, string password, string? device = null)
+    private static async Task<string> GetOrCreateMitIdSimulatorLogin(TestExecutor executor, string password, string? browser = null, string? device = null)
     {
-        MitIdSimulatorTestContext mitIdSimulatorContext = await executor.CreateMitIdSimulatorContext(device);
+        MitIdSimulatorTestContext mitIdSimulatorContext = await executor.CreateMitIdSimulatorContext(browser, device);
         var homePage = await mitIdSimulatorContext.GotoHomePage();
 
         var searchResultPage = await homePage.SearchIdentity(executor.TestPerson.CivilRegistrationIdentifier);
@@ -720,6 +766,8 @@ public class JobnetTest : TestBase
             return await createIdentityPage.CreateIdentity(password);
         }
     }
+
+    
 }
 
 

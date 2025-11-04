@@ -1,4 +1,5 @@
-﻿using Microsoft.Playwright;
+﻿using System.Text.RegularExpressions;
+using Microsoft.Playwright;
 using Star.CrossDomainTest.Infrastructure.Ui;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Vitas_ext.PageObjects;
@@ -79,6 +80,17 @@ public class FrontPage : VitasPageObjectBase<FrontPage>
             }
 
             throw new Exception($"Could not find count for 'Tillægsbevillinger'. Text found: {textContent}");
+        });
+    }
+
+    public Task<bool> IsFrontPageVisible()
+    {
+        return Execute(async arguments =>
+        {
+            await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 15000 });
+            var oversigtHeading = Arguments.Page.GetByRole(AriaRole.Heading, new() { Name = "Oversigt" });
+            await oversigtHeading.WaitForAsync(new() { Timeout = 10000 });
+            return await oversigtHeading.IsVisibleAsync();
         });
     }
 }

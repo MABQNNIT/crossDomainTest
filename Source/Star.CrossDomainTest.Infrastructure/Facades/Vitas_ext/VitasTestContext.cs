@@ -15,4 +15,11 @@ public class VitasTestContext
     {
         return LoginPage.NavigateTo(_arguments);
     }
+
+    public async Task<KorsbaekLoginPage> GotoKorsbaekLoginPage()
+    {
+        var municipalityPage = await MunicipalityPage.NavigateTo(_arguments);
+        var idpSelectionPage = await municipalityPage.ClickLogOnAsMunicipality();
+        return await idpSelectionPage.SelectKorsbaekKommune();
+    }
 }

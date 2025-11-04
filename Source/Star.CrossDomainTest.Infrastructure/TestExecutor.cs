@@ -507,7 +507,7 @@ public class TestExecutor : IAsyncDisposable
     {
         IBrowserContext browserContext = await GetBrowserContext(addSfUiCert: false);
         IPage page = await browserContext.NewPageAsync();
-        string url = CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("vitasWeb");
+        string url = CrossDomainConfigurationExtensions.GetExternalEnvironmentUrl("vitas");
 
         return new VitasTestContext(CreateArguments(page, url));
     }

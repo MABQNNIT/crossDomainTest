@@ -47,4 +47,108 @@ public class VitasTest : TestBase
             }
         }
     }
+
+    /// <summary>
+    /// Test successful login with Patrick.Swayze through municipality flow
+    /// </summary>
+    [Test, Owner(Team.Plan)]
+    [JiraIssue("TODO")]
+    public async Task TestKorsbaekLoginSuccessWithPatrickSwayze()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            VitasTestContext context = await executor.CreateVitasContext();
+            try
+            {
+                // Step 1: Navigate through municipality flow to Korsbæk login page
+                KorsbaekLoginPage loginPage = await context.GotoKorsbaekLoginPage();
+
+                // Step 2: Login with Patrick.Swayze credentials
+                FrontPage frontPage = await loginPage.LoginWithCredentials("Patrick.Swayze", "Onboarding123");
+
+                // Step 3: Verify that we're on the front page (successful login)
+                await frontPage.AcceptCookies();
+                bool isFrontPageVisible = await frontPage.IsFrontPageVisible();
+                Assert.That(isFrontPageVisible, Is.True, "Should be on the front page after successful login");
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Test successful login with Patrick.Swayze through municipality flow
+    /// </summary>
+    [Test, Owner(Team.Plan)]
+    [JiraIssue("TODO")]
+    public async Task TestKorsbaekLoginSuccessNonAdministratorWitJohnWayne()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            VitasTestContext context = await executor.CreateVitasContext();
+            try
+            {
+                // Step 1: Navigate through municipality flow to Korsbæk login page
+                KorsbaekLoginPage loginPage = await context.GotoKorsbaekLoginPage();
+
+                // Step 2: Login with Patrick.Swayze credentials
+                FrontPage frontPage = await loginPage.LoginWithCredentials("John.Wayne", "Onboarding123");
+
+                // Step 3: Verify that we're on the front page (successful login)
+                await frontPage.AcceptCookies();
+                bool isFrontPageVisible = await frontPage.IsFrontPageVisible();
+                Assert.That(isFrontPageVisible, Is.True, "Should be on the front page after successful login");
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+        }
+    }
+
+    /// <summary>
+    /// Test rejected login with Antonio.banderas through municipality flow
+    /// </summary>
+    [Test, Owner(Team.Plan)]
+    [JiraIssue("TODO")]
+    public async Task TestKorsbaekLoginRejectedWithAntonioBanderas()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            VitasTestContext context = await executor.CreateVitasContext();
+            try
+            {
+                // Step 1: Navigate through municipality flow to Korsbæk login page
+                KorsbaekLoginPage loginPage = await context.GotoKorsbaekLoginPage();
+
+                // Step 2: Login with Antonio.banderas credentials (expecting denial)
+                AccessDeniedPage accessDeniedPage = await loginPage.LoginWithCredentialsExpectingDenial("Antonio.banderas", "Onboarding123");
+
+                // Step 3: Verify that we see the access denied message
+                bool isAccessDeniedVisible = await accessDeniedPage.IsAccessDeniedMessageVisible();
+                Assert.That(isAccessDeniedVisible, Is.True, "Access denied message should be visible");
+
+                // Step 4: Verify the heading text
+                string headingText = await accessDeniedPage.GetHeadingText();
+                Assert.That(headingText, Is.EqualTo("Adgangsanmodning afvist"), "Heading should match expected denial message");
+
+                // Step 5: Verify the message text contains the expected content
+                string messageText = await accessDeniedPage.GetMessageText();
+                Assert.That(messageText, Does.Contain("Din adgangsanmodning er afvist"), "Message should contain denial text");
+                Assert.That(messageText, Does.Contain("Du skal kontakte din FKA administrator"), "Message should contain FKA administrator reference");
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+        }
+    }
 }

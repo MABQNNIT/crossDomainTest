@@ -44,7 +44,7 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestJobnetLogIndOgLogUdWithUserNameAndPasswordWithSyntheticPerson(string? browser = null, string? device = null)
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
@@ -71,10 +71,10 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestJobnetLogIndOgLogUdWithSyntheticPerson(string? browser = null, string? device = null)
     {
-        
+
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager();
         //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("");
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
@@ -98,7 +98,7 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
     [Category("Miljoesikring")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestJobnetLogIndOgLogUdWithFixedPerson(string? browser = null, string? device = null)
     {
         foreach (var v in ConfigurationHelper.GetStarConfigurationRoot().AsEnumerable())
@@ -130,7 +130,7 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("JOBS-6465")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestJobnetCvOplysninger(string? browser = null, string? device = null)
     {
         //IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -161,7 +161,7 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestJobnetJoblog(string? browser = null, string? device = null)
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -194,7 +194,7 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestJobnetJoblogAndenAktivitet(string? browser = null, string? device = null)
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -217,7 +217,7 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("JOBS-6524")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestDitJobmatchJSJS(string? browser = null, string? device = null)
     {
         //IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -243,7 +243,7 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("jobs-6525")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestDitJobmatchAnsaettelsesbetingelser(string? browser = null, string? device = null)
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -275,7 +275,7 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestJobnetFindJob(string? browser = null, string? device = null)
     {
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
@@ -295,10 +295,10 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestJobnetFindJobUdenLogind(string? browser = null, string? device = null)
-    {       
-       
+    {
+
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
@@ -307,7 +307,7 @@ public class JobnetTest : TestBase
             LogIndsidePage loginpage = await context.GotoLoginSide();
             await loginpage.AcceptCookies();
             FindJobUdenLogindPage findJobUdenLogind = await loginpage.OpenFindJobUdenLogind("Tømrer", device);
-            await findJobUdenLogind.SoegningFindJobUdenLogInd("Tømrer","Odense", device);
+            await findJobUdenLogind.SoegningFindJobUdenLogInd("Tømrer", "Odense", device);
 
         }
     }
@@ -338,7 +338,7 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestJobnetFilterAnsaettelsesVarighed(string? browser = null, string? device = null)
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -357,7 +357,7 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestJobnetFilterFagområde(string? browser = null, string? device = null)
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -377,7 +377,7 @@ public class JobnetTest : TestBase
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
     [JiraIssue("TODO")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestJobnetFilterGeographicLocation(string? browser = null, string? device = null)
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -396,7 +396,7 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     [JiraIssue("TODO")]
     public async Task TestJobnetFilterArbejdstidTimeangivelse(string? browser = null, string? device = null)
     {
@@ -414,7 +414,7 @@ public class JobnetTest : TestBase
     }
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     [JiraIssue("TODO")]
     public async Task TestJobnetFilterAnsaettelsesVilkaar(string? browser = null, string? device = null)
     {
@@ -433,7 +433,7 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     [JiraIssue("TODO")]
     public async Task TestJobnetFindJobSortering(string? browser = null, string? device = null)
     {
@@ -452,7 +452,7 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     [JiraIssue("TODO")]
     public async Task TestJobnetFindJobSøgningMarkeringMedFed(string? browser = null, string? device = null)
     {
@@ -472,7 +472,7 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Jobsoegning)]
     //[Ignore("Not running")]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     [JiraIssue("TODO")]
     public async Task TestJobnetGemJob(string? browser = null, string? device = null)
     {
@@ -595,7 +595,7 @@ public class JobnetTest : TestBase
     }
 
     [Test, Owner(Team.Jobsoegning)]
-   [TestCaseSource(nameof(CurrentRunType))]
+    [TestCaseSource(nameof(CurrentRunType))]
     //[Ignore("Not running")]
     [JiraIssue("JOBS-6524")]
     public async Task TestFerie(string? browser = null, string? device = null)
@@ -697,7 +697,7 @@ public class JobnetTest : TestBase
             get
             {
                 yield return new TestCaseData("", NoDevice);
-                               
+
 
             }
         }
@@ -767,7 +767,7 @@ public class JobnetTest : TestBase
         }
     }
 
-    
+
 }
 
 

@@ -1,6 +1,4 @@
 ﻿using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using NUnit.Framework.Internal;
 using Star.CrossDomainTest.Common;
 using Star.CrossDomainTest.Common.Helpers;
 using Star.CrossDomainTest.Common.Helpers.Container;
@@ -697,8 +695,6 @@ public class JobnetTest : TestBase
             get
             {
                 yield return new TestCaseData("", NoDevice);
-
-
             }
         }
 
@@ -716,34 +712,6 @@ public class JobnetTest : TestBase
                 yield return new TestCaseData(Safari, IPhone15);
                 yield return new TestCaseData(Chrome, GalaxyS24);
 
-            }
-        }
-
-        public static IEnumerable<TestCaseData> Browsers
-        {
-            get
-            {
-                yield return new TestCaseData(
-                    CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager()
-                ).SetName("TestJobnetDineOpgaverDagpengemodtagerFørsteGang");
-
-                yield return new TestCaseData(
-                    CrossDomainTestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager()
-                ).SetName("TestJobnetDineOpgaverKontanthjælpsmodtager");
-            }
-        }
-
-        public static IEnumerable<TestCaseData> Devices
-        {
-            get
-            {
-                yield return new TestCaseData(
-                    CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager()
-                ).SetName("TestJobnetDineOpgaverDagpengemodtagerFørsteGang");
-
-                yield return new TestCaseData(
-                    CrossDomainTestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager()
-                ).SetName("TestJobnetDineOpgaverKontanthjælpsmodtager");
             }
         }
     }
@@ -766,8 +734,6 @@ public class JobnetTest : TestBase
             return await createIdentityPage.CreateIdentity(password);
         }
     }
-
-
 }
 
 

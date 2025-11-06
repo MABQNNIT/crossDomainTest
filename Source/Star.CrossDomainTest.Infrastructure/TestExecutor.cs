@@ -86,7 +86,7 @@ public class TestExecutor : IAsyncDisposable
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
-    public const bool ShowRunningBrowser = false;
+    public readonly bool ShowRunningBrowser = OperatingSystem.IsWindows();
 
     public const int DEFAULT_UI_TIMEOUT_SECONDS = 20;
 
@@ -621,7 +621,7 @@ public class TestExecutor : IAsyncDisposable
 
     private UiTestArguments CreateArguments(IPage page, string baseUri, string? browser, string? device)
     {
-        
+
         if (_playwright is null)
         {
             throw new InvalidOperationException(nameof(_playwright) + " cannot be null");

@@ -73,6 +73,9 @@ appsettings: |-
     "UseNullEventMonitor": true,
     "TestUsersCprNumbers": "{{ `{{ .testUsersCprNumbers }}` }}",
     "AllowManipulationOfSystemVersioning": false,
+    "TestExecution": {
+      "RunType": "Daily"
+    },
     "Network": {
       {{- range $EndpointName, $Endpoint := $NetworkEndpoints }}
       "{{ $EndpointName }}": {

@@ -22,6 +22,8 @@ variables:
     value: starplatform
   - name: NO_SONAR
     value: "false"
+  - name: snyk-enabled
+    value: "false"
   - name: BranchType
     value: |
       SourceBranch=$(echo "$(Build.SourceBranch)" | sed 's/refs\/heads\///g');

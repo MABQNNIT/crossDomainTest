@@ -86,7 +86,7 @@ public class TestExecutor : IAsyncDisposable
     private IPlaywright? _playwright;
     private IBrowser? _browser;
     private IBrowserContext? _context;
-    public const bool ShowRunningBrowser = false;
+    public readonly bool ShowRunningBrowser = OperatingSystem.IsWindows();
 
     public const int DEFAULT_UI_TIMEOUT_SECONDS = 20;
 
@@ -553,7 +553,8 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     // Update the existing CreateTaxonomyAdminContext method in TestExecutor.cs
     // to ensure it uses the same certificate authentication as LSS
-    public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext(string? browser = null, string? device = null)    {
+    public async Task<TaxonomyAdminTestContext> CreateTaxonomyAdminContext(string? browser = null, string? device = null)
+    {
         // Use the same certificate setup as LSS (addSfUiCert: true)
         var browserContext = await GetBrowserContext(addSfUiCert: true, browser, device, timeoutSeconds: 180);
         var page = await browserContext.NewPageAsync();
@@ -620,7 +621,7 @@ public class TestExecutor : IAsyncDisposable
 
     private UiTestArguments CreateArguments(IPage page, string baseUri, string? browser, string? device)
     {
-        
+
         if (_playwright is null)
         {
             throw new InvalidOperationException(nameof(_playwright) + " cannot be null");
@@ -638,7 +639,7 @@ public class TestExecutor : IAsyncDisposable
     /// </summary>
     private async Task<IBrowserContext> GetBrowserContext(
     bool addSfUiCert,
-    string browser,
+    string? browser = null,
     string? deviceName = null,
     int timeoutSeconds = DEFAULT_UI_TIMEOUT_SECONDS)
     {
@@ -662,6 +663,7 @@ public class TestExecutor : IAsyncDisposable
         // 🔹 Use browser from TestCaseData
         IBrowserType browserType = browser switch
         {
+            null => _playwright.Chromium,
             Browsers.Chrome => _playwright.Chromium,
             Browsers.Firefox => _playwright.Firefox,
             Browsers.Safari => _playwright.Webkit,

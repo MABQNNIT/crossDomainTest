@@ -24,7 +24,7 @@ namespace Star.CrossDomainTest.Tests.Jobnet;
 [Category("UiTest"), Category("Jobnet")]
 public class JobnetTest : TestBase
 {
-    public static string RunType = CrossDomainConfigurationExtensions.GetRunType();
+    public static string RunType = CrossDomainConfigurationExtensions.GetRunType() ?? "Dev";
 
     public static IEnumerable<TestCaseData> CurrentRunType
     {
@@ -45,8 +45,8 @@ public class JobnetTest : TestBase
     [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestJobnetLogIndOgLogUdWithUserNameAndPasswordWithSyntheticPerson(string? browser = null, string? device = null)
     {
-        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
-        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("");
+        //ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.FromExistingPerson("2004571851");
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
@@ -694,7 +694,7 @@ public class JobnetTest : TestBase
         {
             get
             {
-                yield return new TestCaseData("", NoDevice);
+                yield return new TestCaseData(null, NoDevice);
             }
         }
 

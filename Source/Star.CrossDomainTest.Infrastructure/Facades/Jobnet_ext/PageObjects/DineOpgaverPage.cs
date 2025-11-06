@@ -85,8 +85,8 @@ public class DineOpgaverPage : JobnetPageObjectWithMenuBase<DineOpgaverPage>
     public Task FindOpgaver()
     {
         return Execute(async arguments =>
-        {           
-            
+        {
+
             await _waitCallResponseYourTasks200BFF;
             await _waitForLoadedContent;
 
@@ -96,9 +96,10 @@ public class DineOpgaverPage : JobnetPageObjectWithMenuBase<DineOpgaverPage>
             //Assert.That(taskCards.Count, Is.GreaterThan(0), "Der er ingen opgaver at finde på siden Dine Opgaver. Kontroller at der er opgaver tilgængelige i testmiljøet.");
         });
     }
+
     public Task AcceptCookies()
     {
-        if (TestExecutor.ShowRunningBrowser)
+        if (Arguments.TestExecutor.ShowRunningBrowser)
         {
         }
 

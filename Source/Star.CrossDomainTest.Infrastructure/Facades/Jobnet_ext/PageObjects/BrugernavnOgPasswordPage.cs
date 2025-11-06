@@ -65,15 +65,14 @@ public class BrugernavnOgPasswordPage : JobnetPageObjectWithMenuBase<BrugernavnO
             await _informationCvButton.ClickAsync();
         });
     }
+
     public Task AcceptCookies()
     {
-        if (TestExecutor.ShowRunningBrowser)
+        if (Arguments.TestExecutor.ShowRunningBrowser)
         {
         }
 
         return Task.CompletedTask;
     }
-
-
 }
 

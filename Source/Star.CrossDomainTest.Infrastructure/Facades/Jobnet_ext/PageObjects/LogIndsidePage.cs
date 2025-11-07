@@ -48,7 +48,7 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
         await Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle, new() { Timeout = 40000 });
     }
 
-    public async Task<FindJobPage> LogInAs(TestUser user, string? device = null)
+    public async Task<FindJobPage> LogInAs(TestUser user, string? browser = null, string? device = null)
     {
         if (user.Password.Length >= 15)
         {
@@ -61,18 +61,22 @@ public class LogIndsidePage : JobnetPageObjectWithMenuBase<LogIndsidePage>
             await UAPLogIndPage.SubmitLogInd();
             return new FindJobPage(Arguments);
         }
+
         else
         {
-            await _logInButton.ClickAsync();
-            await _nemIdLoginButton.ClickAsync();
-            /*ValgAfLogIndPage valgAfLogIndPage = new (Arguments); --> dette step er fjernet, da vi nu går direkte til NemID login
-            await valgAfLogIndPage.LogIndMedNemLogin();*/
-            NemLogIndPage nemLogIndPage = new(Arguments);
+            //Desktop login flow
+            {
+                await _logInButton.ClickAsync();
+                await _nemIdLoginButton.ClickAsync();
+                /*ValgAfLogIndPage valgAfLogIndPage = new (Arguments); --> dette step er fjernet, da vi nu går direkte til NemID login
+                await valgAfLogIndPage.LogIndMedNemLogin();*/
+                NemLogIndPage nemLogIndPage = new(Arguments);
 
-            await nemLogIndPage.OpenTestLogin(device);
-            await nemLogIndPage.UdfyldloginOplysninger(user);
-            await nemLogIndPage.SubmitLogInd();
-            return new FindJobPage(Arguments);
+                await nemLogIndPage.OpenTestLogin(device);
+                await nemLogIndPage.UdfyldloginOplysninger(user);
+                await nemLogIndPage.SubmitLogInd();
+                return new FindJobPage(Arguments);
+            }
         }
     }
 

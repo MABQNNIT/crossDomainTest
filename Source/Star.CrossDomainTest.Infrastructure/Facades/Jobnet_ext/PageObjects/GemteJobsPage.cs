@@ -1,4 +1,6 @@
 ﻿using Microsoft.Playwright;
+using NUnit.Framework;
+using static Microsoft.Playwright.Assertions;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
@@ -7,6 +9,10 @@ public class GemteJobsPage : JobnetPageObjectWithMenuBase<GemteJobsPage>
 
     private readonly ILocator _searchfieldOccupationOrFirm, _searchfieldCityOrArea, _searchButton, _acceptRequiredCookiesButton, _sortBy,
                               _findJobCard, _saveJobButton;
+
+    private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponse200BFF;
+
+
 
     public GemteJobsPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
@@ -17,6 +23,12 @@ public class GemteJobsPage : JobnetPageObjectWithMenuBase<GemteJobsPage>
         _acceptRequiredCookiesButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Accepter alle cookies" });
         _findJobCard = Arguments.Page.Locator("[class^='card-content']"); //todo sæt id i jobnet kode
         _saveJobButton = Arguments.Page.Locator("[data-testid^='btn-favorite']");
+
+        //waits
+        _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
+        _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
+        _waitCallResponse200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/OccupationSearch?searchString") && response.Status == 200);
+        
     }
 
 
@@ -37,18 +49,36 @@ public class GemteJobsPage : JobnetPageObjectWithMenuBase<GemteJobsPage>
     {
         return Execute(async arguments =>
         {
-            var savedJobAds = await _findJobCard.AllAsync(); // await the task
+            var favoriteBtn = Arguments.Page.Locator($"[data-testid='{gemteJobId}']");
+
+            await favoriteBtn.WaitForAsync(new() { State = WaitForSelectorState.Visible});
+
+            // Get all job cards
+            var savedJobAds = await _findJobCard.AllAsync();
+
+            if (savedJobAds.Count == 0)
+                Assert.Fail("No saved job ads found.");
+
+            //  Look for the correct job ID
+            bool found = false;
             foreach (var job in savedJobAds)
             {
+                var btn = job.Locator("[data-testid^='btn-favorite']");
+                await btn.WaitForAsync(new() { State = WaitForSelectorState.Visible });
 
-                var jobId = await job.Locator("[data-testid^='btn-favorite']").GetAttributeAsync("data-testid");
+                var jobId = await btn.GetAttributeAsync("data-testid");
                 if (jobId == gemteJobId)
                 {
                     await Console.Out.WriteLineAsync($"Found job with correct ID: {jobId}");
+                    found = true;
                     break;
                 }
             }
 
+            if (!found)
+            {
+                Assert.Fail($"Job with ID {gemteJobId} not found among saved jobs.");
+            }
 
         });
     }

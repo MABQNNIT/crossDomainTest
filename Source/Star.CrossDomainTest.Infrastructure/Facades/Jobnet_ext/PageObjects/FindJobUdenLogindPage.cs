@@ -8,7 +8,8 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
 {
     private readonly ILocator _searchfieldTypeAhead, _searchfieldCityOrArea, _searchButton, _sortBy, _moreFilterOptions, _employmentType,
                                 _employmentTerms, _workHours, _workHoursSlider, _workHoursSliderRhs, _workHoursSliderLhs, _occupationArea,
-                                _occupationGroup, _occupationName, _geographicType, _markedText, _mobileSearchfieldTypeAhead, _mobileSearchButton;
+                                _occupationGroup, _occupationName, _geographicType, _markedText, _mobileSearchfieldTypeAhead, _mobileSearchButton,
+                                _dynamicJobAdNumberDisplay;
     private readonly Task _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponse200BFF, _waitForEmploymentTypeFiltersLoad, _waitForWorkHoursFiltersLoad, _waitJobAds;
 
 
@@ -34,6 +35,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
         _occupationName = Arguments.Page.Locator(".select__control").Last;
         _geographicType = Arguments.Page.Locator("#geographic-type-dropdown");
         _markedText = Arguments.Page.Locator("mark");
+        _dynamicJobAdNumberDisplay = Arguments.Page.Locator("p.FindJob_stillinger-text__WaehM");
         _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
         _waitDOMContentLoaded = Arguments.Page.WaitForLoadStateAsync(LoadState.DOMContentLoaded);
         _waitCallResponse200BFF = Arguments.Page.WaitForResponseAsync(response => response.Url.Contains("/bff/FindJob/Search?") && response.Status == 200);
@@ -56,6 +58,7 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
 }
 ");
         _waitJobAds = Arguments.Page.WaitForSelectorAsync("[class^='card-content']", new() { State = WaitForSelectorState.Attached });
+
     }
 
     public Task SoegningFindJobUdenLogInd(string stilling = "Elektriker", string by = "Odense", string? device = null)
@@ -119,6 +122,8 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
                 await _employmentTerms.SelectOptionAsync(optionValue);
                 await Expect(_employmentTerms).ToHaveValueAsync(optionValue);
 
+                await Arguments.Page.WaitForSelectorAsync("[class^='card-content']", new() { State = WaitForSelectorState.Attached });
+                await _waitForEmploymentTypeFiltersLoad;
 
                 if (int.TryParse(Regex.Match(optionText, @"\((\d+)\)").Groups[1].Value, out int numberOfJobAds))
                 {
@@ -128,9 +133,12 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
                 {
                     await Console.Out.WriteLineAsync("Failed to extract a valid number.");
                 }
+
                 await Arguments.Page.WaitForSelectorAsync("[class^='card-content']", new() { State = WaitForSelectorState.Attached });
 
-                var match = Regex.Match(await Arguments.Page.Locator("p.FindJob_stillinger-text__WaehM").InnerTextAsync(), @"\d{1,3}(?:\.\d{3})*");
+                await Arguments.Page.WaitForTimeoutAsync(100);
+
+                var match = Regex.Match(await _dynamicJobAdNumberDisplay.InnerTextAsync(), @"\d{1,3}(?:\.\d{3})*");
                 int jobAdsNumber = 0;
 
                 if (match.Success)
@@ -161,10 +169,10 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
         });
     }
 
-    public Task FilterFagområdeFindJobUdenLogInd()
+    public Task FilterFagområdeFindJobUdenLogInd(string? device = null)
     {
         return Execute(async arguments =>
-        {            
+        {
             await _moreFilterOptions.ClickAsync();
             await Expect(_occupationArea).ToBeVisibleAsync();
             await _occupationArea.SelectOptionAsync("10000");
@@ -178,11 +186,16 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
             await _waitCallResponse200BFF;
             await Arguments.Page.WaitForSelectorAsync("[class^='card-content']", new() { State = WaitForSelectorState.Attached });
 
+            var text = "";
             int numberOfJobAds = 0; // <-- declare it BEFORE parsing
-
-            var text = await Arguments.Page
-                .GetByText(new Regex($@"Specialsygeplejerske \(\d+\)"))
-                .InnerTextAsync();
+            if ((!string.IsNullOrEmpty(device) && !device.Contains("Desktop")))
+            {
+                text = await Arguments.Page.GetByText(new Regex($@"Specialsygeplejerske \(\d+\)")).InnerTextAsync();
+            }
+            else             
+            {
+                text = await Arguments.Page.GetByText(new Regex($@"Specialsygeplejerske \(\d+\)")).Last.InnerTextAsync();
+            }
 
             var adsMatch = Regex.Match(text, @"\((\d+)\)");
 
@@ -357,12 +370,20 @@ public class FindJobUdenLogindPage : JobnetPageObjectWithMenuBase<FindJobUdenLog
 
     }
 
-    public Task SorteringFindJobUdenLogInd(string stilling = "Elektriker", string by = "København")
+    public Task SorteringFindJobUdenLogInd(string stilling = "Elektriker", string by = "København", string? device = null)
     {
         return Execute(async arguments =>
         {
-            await _searchfieldTypeAhead.FillAsync(stilling + " " + by);
-            await _searchButton.ClickAsync();
+            if ((!string.IsNullOrEmpty(device) && !device.Contains("Desktop")))
+            {
+                await _mobileSearchfieldTypeAhead.FillAsync(stilling + " " + by);
+                await _mobileSearchButton.ClickAsync();
+            }
+            else
+            {
+                await _searchfieldTypeAhead.FillAsync(stilling + " " + by);
+                await _searchButton.ClickAsync();
+            }
             await _waitNetworkIdle;
             await Expect(_sortBy).ToHaveValueAsync("PublicationDate");
             await _sortBy.SelectOptionAsync("BestMatch");

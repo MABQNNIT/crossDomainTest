@@ -1,4 +1,10 @@
-﻿using Microsoft.Playwright;
+﻿using Humanizer;
+using MassTransit.DependencyInjection;
+using MassTransit.Futures.Contracts;
+using Microsoft.Playwright;
+using NUnit.Framework.Internal;
+using System;
+using System.Globalization;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
@@ -21,7 +27,8 @@ public class DitJobnetPage : JobnetPageObjectWithMenuBase<DitJobnetPage>
                               , _mobileContactMunicipalityOrAkasse
                               , _mobileMyPlanSidemenu
                               , _mobileDagpengetaellere
-                              , _mobileMenuCloseButton;    
+                              , _mobileMenuCloseButton
+                              , _mobileDropdownMenu;    
 
 
 
@@ -31,6 +38,7 @@ public class DitJobnetPage : JobnetPageObjectWithMenuBase<DitJobnetPage>
         //Mobile locators
         //Mobile topmenu-punkter
         _mobileYourJobnetTopmenu = Arguments.Page.GetByTestId("link-ditjobnet-topmenu");
+        _mobileDropdownMenu = Arguments.Page.Locator("nav.nav.is-visible");
         _mobileYourCvInformationSidemenu = Arguments.Page.GetByTestId("mbl-link-cv-oplysninger-overflowmenu");
         _mobileFillOutCVSidemenu = Arguments.Page.GetByTestId("mbl-link-udfyld-cv-overflowmenu");
         _mobileYourPlansAndAgreementSidemenu = Arguments.Page.GetByTestId("mbl-link-planer-og-aftaler-overflowmenu");
@@ -59,17 +67,28 @@ public class DitJobnetPage : JobnetPageObjectWithMenuBase<DitJobnetPage>
         _yourTasksSidemenu = Arguments.Page.GetByTestId("link-dine-opgaver-sub-sidemenu");
         _meldDigSygRask = Arguments.Page.GetByRole(AriaRole.Link, new() { Name = "Meld dig syg/rask" });
     }
-    public Task<DineCvOplysningerPage> OpenDineCvOplysninger(string? device = null)
+    public Task<DineCvOplysningerPage> OpenDineCvOplysninger(string? browser = null, string? device = null)
     {
         if ((!string.IsNullOrEmpty(device) && !device.Contains("Desktop")))
         {
             return Execute(async arguments =>
             {
-                await _mobileYourJobnetTopmenu.ClickAsync();
-                await _mobileYourCvInformationSidemenu.ClickAsync();
-                await _mobileFillOutCVSidemenu.ClickAsync();
-                await _mobileMenuCloseButton.ClickAsync();
-                return new DineCvOplysningerPage(Arguments);
+                var mobileDropdownMenuCount = await _mobileDropdownMenu.CountAsync();
+                if (mobileDropdownMenuCount == 0)
+                {
+                    await _mobileYourJobnetTopmenu.ClickAsync();
+                    await _mobileYourCvInformationSidemenu.ClickAsync();
+                    await _mobileFillOutCVSidemenu.ClickAsync();
+                    await _mobileMenuCloseButton.ClickAsync();
+                    return new DineCvOplysningerPage(Arguments);
+                }
+                else
+                {
+                    await _mobileYourCvInformationSidemenu.ClickAsync();
+                    await _mobileFillOutCVSidemenu.ClickAsync();
+                    await _mobileMenuCloseButton.ClickAsync();
+                    return new DineCvOplysningerPage(Arguments);
+                }
             });
         }
 
@@ -85,7 +104,7 @@ public class DitJobnetPage : JobnetPageObjectWithMenuBase<DitJobnetPage>
         );
         }
     }
-    public Task<DitJobmatchPage> OpenDitJobmatch(string? device = null)
+    public Task<DitJobmatchPage> OpenDitJobmatch(string? browser = null, string? device = null)
     {
         if ((!string.IsNullOrEmpty(device) && !device.Contains("Desktop")))
         {

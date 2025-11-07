@@ -16,7 +16,8 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
                                _updateFormOfEmploymentTimeLimited, _updateTermsOfEmployment, _updateSaveTermsOfEmployment, _updateCancelTermsOfEmployment,
                                _updateSaveOccupationJsjs, _updateCancelOccupationJsjs, _updateTermsOfEmploymentPensionersAndSeniors, _selectSiblingLabelPartTime,
                                _selectSiblingLabelEmploymentAgreement, _selectSiblingLabelFormOfEmploymentTimeLimited, _selectSiblingLabeTermsOfEmploymentPensionersAndSeniors
-                               ,_toastCloseButton;
+                               ,_toastCloseButton, _selectSiblingLabelFullTime, _selectSiblingLabelEmploymentFast, _selectSiblingLabelFormOfEmploymentPermanent
+                               , _selectSiblingLabeTermsOfEmploymentOrdinary;
 
     private readonly Task      _waitNetworkIdle, _waitDOMContentLoaded, _waitCallResponse200BFF, _waitForSelectorcreateExperienceYearOfExperienceActive;
 
@@ -56,14 +57,18 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         _updateWorkingHoursFulltime = Arguments.Page.GetByTestId("input-fuldtid-redigermodal");
         _updateWorkingHoursParttime = Arguments.Page.GetByTestId("input-deltid-redigermodal");
         _selectSiblingLabelPartTime = _updateWorkingHoursParttime.Locator("xpath=following-sibling::label");
+        _selectSiblingLabelFullTime = _updateWorkingHoursFulltime.Locator("xpath=following-sibling::label");
         _updateStartOfEmploymentFast = Arguments.Page.GetByTestId("input-hurtigst-muligt-redigermodal");
         _updateStartOfEmploymentAgreement = Arguments.Page.GetByTestId("input-efter-aftale-redigermodal");
         _selectSiblingLabelEmploymentAgreement = _updateStartOfEmploymentAgreement.Locator("xpath=following-sibling::label");
+        _selectSiblingLabelEmploymentFast = _updateStartOfEmploymentFast.Locator("xpath=following-sibling::label");
         _updateFormOfEmploymentPermanent = Arguments.Page.GetByTestId("input-fastansaettelse-redigermodal");
         _updateFormOfEmploymentTimeLimited = Arguments.Page.GetByTestId("input-tidsbegraenset-redigermodal");
+        _selectSiblingLabelFormOfEmploymentPermanent = _updateFormOfEmploymentPermanent.Locator("xpath=following-sibling::label");
         _selectSiblingLabelFormOfEmploymentTimeLimited = _updateFormOfEmploymentTimeLimited.Locator("xpath=following-sibling::label");
         _updateTermsOfEmploymentOrdinary = Arguments.Page.GetByTestId("input-almindelige-betingelser-redigermodal");
         _updateTermsOfEmploymentPensionersAndSeniors = Arguments.Page.GetByTestId("input-job-til-efterloennere-seniorer-redigermodal");
+        _selectSiblingLabeTermsOfEmploymentOrdinary = _updateTermsOfEmploymentOrdinary.Locator("xpath=following-sibling::label");
         _selectSiblingLabeTermsOfEmploymentPensionersAndSeniors = _updateTermsOfEmploymentPensionersAndSeniors.Locator("xpath=following-sibling::label");
         _updateSaveTermsOfEmployment = Arguments.Page.GetByTestId("btn-gem-ansaettelsesbetingelser-redigermodal");
         _updateCancelTermsOfEmployment = Arguments.Page.GetByTestId("btn-fortryd-ansaettelsesbetingelser-redigermodal");
@@ -152,7 +157,7 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
         });
     }
 
-    
+
 
     ///Dette er den rigtige funktion når funktionaliteten er rettet til på JSJS
     //private Task SletJsjs()
@@ -170,15 +175,26 @@ public class DitJobmatchPage : JobnetPageObjectWithMenuBase<DitJobmatchPage>
     {
         return Execute(async arguments =>
         {
+
             await _updateTermsOfEmployment.ClickAsync();
-            await _selectSiblingLabelPartTime.ClickAsync();
-            await _selectSiblingLabelEmploymentAgreement.ClickAsync();
-            await _selectSiblingLabelFormOfEmploymentTimeLimited.ClickAsync();
-            await _selectSiblingLabeTermsOfEmploymentPensionersAndSeniors.ClickAsync();
+
+            await EnsureChecked(_selectSiblingLabelFullTime);
+            await EnsureChecked(_selectSiblingLabelEmploymentFast);
+            await EnsureChecked(_selectSiblingLabelFormOfEmploymentPermanent);
+            await EnsureChecked(_selectSiblingLabeTermsOfEmploymentOrdinary);
+
             await _updateSaveTermsOfEmployment.ClickAsync();
-            Thread.Sleep(3000);
+
+            await Task.Delay(3000);
         });
     }
+
+    private async Task EnsureChecked(ILocator checkbox)
+    {
+        if (!await checkbox.IsCheckedAsync())
+            await checkbox.CheckAsync();
+    }
+   
 
     public async Task TjekSynligeAnsættelsesbetingelser(params JobConditionTypeCodeList[] conditions)
     {

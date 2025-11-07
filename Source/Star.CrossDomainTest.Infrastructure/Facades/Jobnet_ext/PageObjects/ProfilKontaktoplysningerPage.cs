@@ -1,11 +1,14 @@
 ﻿using Microsoft.Playwright;
+using static Microsoft.Playwright.Assertions;
+
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Jobnet_ext.PageObjects;
 
 public class ProfilKontaktoplysningerPage : JobnetPageObjectWithMenuBase<ProfilKontaktoplysningerPage>
 {
     private readonly ILocator _profileNameTopBarLink, _profileContactInformationSidemenu, _usernameAndPasswordSidemenu,
-    _deletePhoneNumber, _deleteEmail, _editPhoneNumber, _editEmail, _createPhoneNumber, _createEmail, _confirmEmail;
+    _deletePhoneNumber, _deleteEmail, _editPhoneNumber, _editEmail, _createPhoneNumber, _createEmail, _confirmEmail, _insertPhoneNumberField,
+    _contactInfoMain, _savePhoneNumberButton, _toastCloseButton;
 
     private readonly Task _waitNetworkIdle, _waitDOMContentLoaded,
        _waitCallResponseOccupationSearch200BFF, _waitCallResponseGetPostalDistricy200BFF,
@@ -17,23 +20,29 @@ public class ProfilKontaktoplysningerPage : JobnetPageObjectWithMenuBase<ProfilK
         _profileContactInformationSidemenu = Arguments.Page.GetByTestId("link-profil-kontaktoplysninger");
         _usernameAndPasswordSidemenu = Arguments.Page.GetByTestId("link-profil-adgangsoplysninger");
         _profileContactInformationSidemenu = Arguments.Page.GetByTestId("link-profil-kontaktinformationer");
+        _contactInfoMain = Arguments.Page.Locator("#main-content");
 
         //Oprettelse
-        _createEmail = Arguments.Page.GetByTestId("btn-opret-email");
-        _createPhoneNumber = Arguments.Page.GetByTestId("btn-opret-telefonnummer");
+        _createEmail = Arguments.Page.GetByTestId("btn-edit-address");
+        _createPhoneNumber = Arguments.Page.GetByTestId("btn-add-phone");
+        _insertPhoneNumberField = Arguments.Page.Locator("#phoneNumber");
+        _savePhoneNumberButton = Arguments.Page.GetByTestId("btn-dialog-submit").First;
+
 
         //Redigering
         _editEmail = Arguments.Page.GetByTestId("btn-rediger-email");
-        _editPhoneNumber = Arguments.Page.GetByTestId("btn-rediger-telefonnummer");
+        _editPhoneNumber = Arguments.Page.GetByTestId("btn-edit-phone");
 
         //Sletning
-        _deletePhoneNumber = Arguments.Page.GetByTestId("btn-slet-telefonnummer");
+        _deletePhoneNumber = Arguments.Page.GetByTestId("btn-delete-phone");
         _deleteEmail = Arguments.Page.GetByTestId("btn-slet-email");
 
         //bekræftelsesdialog
         _confirmEmail = Arguments.Page.GetByTestId("btn-bekraeft-email");
 
-        //waits
+        //luk toast
+        _toastCloseButton = Arguments.Page.Locator("button[class='toast-close']");
+
         //waits
         _waitLoadStateLoad = Arguments.Page.WaitForLoadStateAsync(LoadState.Load);
         _waitNetworkIdle = Arguments.Page.WaitForLoadStateAsync(LoadState.NetworkIdle);
@@ -68,7 +77,35 @@ public class ProfilKontaktoplysningerPage : JobnetPageObjectWithMenuBase<ProfilK
         });
     }
 
-    public Task RedigerTelefonnummer()
+    public Task RedigerTelefonnummer(string telefon)
+    {
+        return Execute(async arguments =>
+        {
+            await _waitNetworkIdle;
+            var telefonTexts = await _contactInfoMain.AllInnerTextsAsync();
+
+            if (telefonTexts.Any(t => t.Contains(telefon)))            {
+                
+                await _editPhoneNumber.ClickAsync();
+                await _insertPhoneNumberField.ClearAsync();
+                await _insertPhoneNumberField.FillAsync(telefon);
+                await _savePhoneNumberButton.ClickAsync();
+                await Expect(_contactInfoMain).ToContainTextAsync(telefon);
+                await _toastCloseButton.ClickAsync();
+            }
+
+            else
+            {
+                await _createPhoneNumber.ClickAsync();
+                await _insertPhoneNumberField.FillAsync(telefon);
+                await _savePhoneNumberButton.ClickAsync();
+                await Expect(_contactInfoMain).ToContainTextAsync(telefon);
+            }
+           
+        });
+    }
+
+    public Task rRedigerEmail()
     {
         return Execute(async arguments =>
         {

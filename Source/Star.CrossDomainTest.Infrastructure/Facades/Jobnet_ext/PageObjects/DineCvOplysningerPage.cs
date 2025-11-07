@@ -15,7 +15,7 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
                               _updateDeleteEducation, _updateEducationField, _updateEndDateEducation, _contactInfoAccordion,
                               _filledOutContactInfoCV, _notFilledOutContactInfoCV, _filledOutEducation, _notFilledOutEducation,
                               _filledOutjobExperience, _notFilledjobExperience, _createEducationLevel, _updateEducationLevel,
-                              _cvStatusOk, _cvStatusNotApproved, _cvStatus;
+                              _cvStatusOk, _cvStatusNotApproved, _cvStatus, _fillContactInfo;
 
 
     public DineCvOplysningerPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
@@ -75,6 +75,8 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
 
         //kontaktinformation-accordionen
         _contactInfoAccordion = Arguments.Page.GetByTestId("btn-cv-kontaktinformation-accordion");
+        _fillContactInfo = Arguments.Page.GetByRole(AriaRole.Button, new()
+        { NameRegex = new Regex("udfyld kontaktinformationer", RegexOptions.IgnoreCase) });
         _filledOutContactInfoCV = Arguments.Page.GetByTestId("text-kontaktinformation-udfyldt");
         _notFilledOutContactInfoCV = Arguments.Page.GetByTestId("text-kontaktinformation-ikke-udfyldt");
 
@@ -86,14 +88,16 @@ public class DineCvOplysningerPage : JobnetPageObjectWithMenuBase<DineCvOplysnin
     }
 
     public Task OpretObligatoriskeDele(string stillingsbetegnelse = "Bager", string startDato = "02/2024",
-        string uddannelse = "Pædagog", string slutdato = "2022")
+        string uddannelse = "Pædagog", string slutdato = "2022", string telefonnummer = "12345678", string email = "test@email.com")
     {
-        return Execute(async arguments =>
-        {
+        return Execute(async arguments =>        {
+            
             await OpretArbejdserfaring(stillingsbetegnelse, startDato);
             await OpretUddannelse(uddannelse, slutdato);
         });
     }
+    
+
     private Task OpretArbejdserfaring(string stillingsbetegnelse, string startDato)
     {
         return Execute(async arguments =>

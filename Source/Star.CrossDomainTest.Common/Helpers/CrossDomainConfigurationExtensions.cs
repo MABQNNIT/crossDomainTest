@@ -67,5 +67,10 @@ namespace Star.CrossDomainTest.Common.Helpers
         {
             return Config.GetSection("TestExecution").GetValue<string>("RunType") ?? throw new ApplicationException("TestExecution:RunType not found in configuration");
         }
+
+        public static string GetRunEnvironment()
+        {
+            return Config.GetSection("TestExecution").GetValue<string>("RunEnvironment") ?? throw new ApplicationException("TestExecution:RunEnvironment not found in configuration");
+        }
     }
 }

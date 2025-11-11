@@ -75,6 +75,7 @@ appsettings: |-
     "AllowManipulationOfSystemVersioning": false,
     "TestExecution": {
       "RunType": "Daily"
+      "RunEnvironment": "Local"
     },
     "Network": {
       {{- range $EndpointName, $Endpoint := $NetworkEndpoints }}

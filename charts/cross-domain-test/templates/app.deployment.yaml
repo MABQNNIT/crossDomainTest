@@ -74,7 +74,7 @@ appsettings: |-
     "TestUsersCprNumbers": "{{ `{{ .testUsersCprNumbers }}` }}",
     "AllowManipulationOfSystemVersioning": false,
     "TestExecution": {
-      "RunType": "Daily"
+      "RunType": "Daily",
       "RunEnvironment": "Local"
     },
     "Network": {

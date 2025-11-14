@@ -17,6 +17,8 @@ charts:
 
         variables:
           usersCPRNumbersRef: test-users-cpr-numbers
+          testExecutionRunType: "Dev"
+          testExecutionRunEnvironment: "CI"
 
     tests:
       project: Star.CrossDomainTest.Tests.dll

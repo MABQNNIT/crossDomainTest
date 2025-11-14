@@ -151,4 +151,37 @@ public class VitasTest : TestBase
             }
         }
     }
+
+    /// <summary>
+    /// Test Virksomhed login flow via MitID test login
+    /// Step 1: Navigate through flow and attempt login
+    /// </summary>
+    [Test, Owner(Team.Plan)]
+    [JiraIssue("TODO")]
+    public async Task TestVirksomhedLoginViaMitId()
+    {
+        IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
+        await using (TestExecutor executor = await TestExecutor.Create(builder, environmentBuilder))
+        {
+            VitasTestContext context = await executor.CreateVitasContext();
+            try
+            {
+                // Step 1: Navigate through Virksomhed flow to MitID test login page
+                MitIdTestLoginPage loginPage = await context.GotoVirksomhedLoginPage();
+
+                // Step 2: Login with test credentials (Tecla772 / Test1234)
+                FrontPage frontPage = await loginPage.LoginWithCredentials("Tecla772", "Test1234");
+
+                // Step 3: Verify that we're on the front page (successful login)
+                await frontPage.AcceptCookies();
+                bool isFrontPageVisible = await frontPage.IsFrontPageVisible();
+                Assert.That(isFrontPageVisible, Is.True, "Should be on the front page after successful login");
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+        }
+    }
 }

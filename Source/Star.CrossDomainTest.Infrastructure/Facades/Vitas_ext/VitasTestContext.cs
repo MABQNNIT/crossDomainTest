@@ -22,4 +22,11 @@ public class VitasTestContext
         var idpSelectionPage = await municipalityPage.ClickLogOnAsMunicipality();
         return await idpSelectionPage.SelectKorsbaekKommune();
     }
+
+    public async Task<MitIdTestLoginPage> GotoVirksomhedLoginPage()
+    {
+        var startPage = await VirksomhedStartPage.NavigateTo(_arguments);
+        var mitIdLoginPage = await startPage.ClickLogOnMedMitId();
+        return await mitIdLoginPage.ClickTestLogin();
+    }
 }

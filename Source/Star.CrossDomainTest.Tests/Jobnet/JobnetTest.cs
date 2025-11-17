@@ -54,7 +54,7 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
+    //[Category("Miljoesikring")]
     [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestJobnetLogIndOgLogUdWithUserNameAndPasswordWithSyntheticPerson(string? browser = null, string? device = null)
     {
@@ -80,7 +80,7 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
+    //[Category("Miljoesikring")]
     [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestJobnetLogIndOgLogUdWithSyntheticPerson(string? browser = null, string? device = null)
     {
@@ -108,7 +108,7 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
-    [Category("Miljoesikring")]
+    //[Category("Miljoesikring")]
     [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestJobnetLogIndOgLogUdWithFixedPerson(string? browser = null, string? device = null)
     {

@@ -47,6 +47,7 @@ public class JobnetTest : TestBase
             {
                 "Local" => CrossDomainTestPersonBuilder.FromExistingPerson("0410961559"),
                 "CI" => CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager(),
+                "T12" => CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager(),
                 _ => null!
             };
         }
@@ -617,6 +618,7 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("KON-8637")]
+    [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestRaskmelding(string? browser = null, string? device = null)
     {
         var builder = CrossDomainTestPersonBuilder.DataCatalog
@@ -661,11 +663,15 @@ public class JobnetTest : TestBase
             get
             {
                 yield return new TestCaseData(
-                    CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager()
+                    SearchOptionsBuilder.Create().AsDagpengeModtager().WithEnrollmentValue("1").Build(),
+                    Chrome,
+                    NoDevice
                 ).SetName("TestJobnetTilmeldDagpengemodtager");
 
                 yield return new TestCaseData(
-                    CrossDomainTestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager()
+                    SearchOptionsBuilder.Create().AsKontanthjaelpsmodtager().WithEnrollmentValue("1").Build(),
+                    Chrome,
+                    NoDevice
                 ).SetName("TestJobnetTilmeldKontanthjaelpsmodtager");
             }
         }
@@ -675,11 +681,15 @@ public class JobnetTest : TestBase
             get
             {
                 yield return new TestCaseData(
-                    CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager()
+                    CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager(),
+                    Chrome,
+                    NoDevice
                 ).SetName("TestJobnetDineOpgaverDagpengemodtagerFørsteGang");
 
                 yield return new TestCaseData(
-                    CrossDomainTestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager()
+                    CrossDomainTestPersonBuilder.DataCatalog.GetKontanthjaelpsmodtager(),
+                    Chrome,
+                    NoDevice
                 ).SetName("TestJobnetDineOpgaverKontanthjælpsmodtager");
             }
         }
@@ -688,7 +698,7 @@ public class JobnetTest : TestBase
         {
             get
             {
-                yield return new TestCaseData("", NoDevice);
+                yield return new TestCaseData(Chrome, NoDevice);
             }
         }
 

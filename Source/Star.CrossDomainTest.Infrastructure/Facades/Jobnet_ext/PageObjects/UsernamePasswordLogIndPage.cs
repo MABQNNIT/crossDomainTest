@@ -11,9 +11,10 @@ public class UsernamePassowordIndPage : JobnetPageObjectWithMenuBase<UsernamePas
     {
         var page = uiTestArguments.Page;
         
-        _userIdField = page.Locator("#Input_Username");
-        _passwordField = page.Locator("#Input_Password");
-        _logOnButton = page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Login" });
+        _userIdField = page.Locator("#MitIDSimulator_InputUsername");
+        _passwordField = page.Locator("#MitIDSimulator_InputPassword");
+
+        _logOnButton = page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Log on" });
     }
     
 

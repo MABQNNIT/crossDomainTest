@@ -12,6 +12,7 @@ using Star.CrossDomainTest.Infrastructure.UiTest.MitIdSimulator;
 using Star.Foundation.Framework.Configuration;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.CodeLists;
+using Star.VisiteringOgStatus.ClientApi.V1.Absence;
 using static Star.CrossDomainTest.Infrastructure.Browsers;
 using static Star.CrossDomainTest.Tests.Devices;
 
@@ -84,8 +85,6 @@ public class JobnetTest : TestBase
     [TestCaseSource(nameof(CurrentRunType))]
     public async Task TestJobnetLogIndOgLogUdWithSyntheticPerson(string? browser = null, string? device = null)
     {
-
-
         ICrossDomainTestPersonBuilder builder = CurrentRunEnvironment;
 
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
@@ -653,6 +652,56 @@ public class JobnetTest : TestBase
             await Task.Delay(TimeSpan.FromSeconds(5));
         }
     }
+
+    [Test, Owner(Team.Kontaktforloeb)]
+    [JiraIssue("KON-10350")]
+    public async Task TestSorgorlovGiverFritagelserIVoS()
+    {
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetBorgerUdenFritagelser();
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
+        {
+            var status = await executor.InVisiteringOgStatus().AsStar().Call(x => x.VisiteringOgStatusStatus.V3.GetPersonVisiteringOgStatusStatus());
+            status.ReturnValue.Fritagelser.Count.Should().Be(0);
+
+            CreateAbsenceRequestDto body = new CreateAbsenceRequestDto(DateTime.Today, Guid.NewGuid(), null, null, AbsenceTypeCodeList.Sorgorlov, DateTime.Today.AddDays(30), DateTime.Today);
+            await executor.InVisiteringOgStatus().AsStar().Call(x => x.Absence.V1.CreateAbsence(body));
+
+            await Task.Delay(TimeSpan.FromSeconds(5));
+
+            status = await executor.InVisiteringOgStatus().AsStar().Call(x => x.VisiteringOgStatusStatus.V3.GetPersonVisiteringOgStatusStatus());
+            status.ReturnValue.Fritagelser.Count.Should().Be(5);
+
+            var cvElementRulesInfo = await executor.InJobSearch().AsCitizen().Call(x => x.PersonJobSearchStatus.V3.GetPersonJobSearchStatus());
+            cvElementRulesInfo.ReturnValue.CvElementRulesInfo.IsExemptFromCv.Should().BeTrue();
+            cvElementRulesInfo.ReturnValue.CvElementRulesInfo.IsExemptFromCvAvailability.Should().BeTrue();
+        }
+
+        builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengemodtagerWithSorgorlov();
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
+        {
+            var status = await executor.InVisiteringOgStatus().AsStar().Call(x => x.VisiteringOgStatusStatus.V3.GetPersonVisiteringOgStatusStatus());
+            status.ReturnValue.Fritagelser.Count.Should().Be(5);
+        }
+    }
+
+    [Test, Owner(Team.Kontaktforloeb)]
+    [JiraIssue("KON-10351")]
+    public async Task TestSorgorlovGiverFritagelserIJobsearch()
+    {
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
+        {
+            CreateAbsenceRequestDto body = new CreateAbsenceRequestDto(DateTime.Today, Guid.NewGuid(), null, null, AbsenceTypeCodeList.Sorgorlov, DateTime.Today.AddDays(30), DateTime.Today);
+            await executor.InVisiteringOgStatus().AsStar().Call(x => x.Absence.V1.CreateAbsence(body));
+
+            await Task.Delay(TimeSpan.FromSeconds(5));
+
+            var cv = await executor.InJobSearch().AsStar().Call(x => x.PersonJobSearchStatus.V2.GetPersonJobSearchStatus());
+            cv.ReturnValue.CvElementRulesInfo.IsExemptFromCv.Should().BeTrue();
+            cv.ReturnValue.CvElementRulesInfo.IsExemptFromCvAvailability.Should().BeTrue();
+        }
+    }
+
 
     public static class SearchOptionsTestCases
     {

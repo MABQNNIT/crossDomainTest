@@ -655,7 +655,7 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("KON-10350")]
-    public async Task TestSorgorlovGiverFritagelserIVoSOgJobsearch()
+    public async Task TestSorgorlovGiverFritagelserIVoS()
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetBorgerUdenFritagelser();
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))

@@ -2,7 +2,7 @@ FROM mcr.microsoft.com/playwright/dotnet:v1.55.0-jammy AS build
 
 # Install .NET 10 SDK
 RUN apt-get update \
-    && apt-get install -y software-properties-common \
+    && apt-get install -y software-properties-common gnupg \
     && add-apt-repository -y ppa:dotnet/backports \
     && apt-get update \
     && apt-get install -y dotnet-sdk-10.0 \

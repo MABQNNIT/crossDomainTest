@@ -1,11 +1,12 @@
 FROM mcr.microsoft.com/playwright/dotnet:v1.55.0-jammy AS build
 
-# Install .NET 9 SDK
-RUN wget https://packages.microsoft.com/config/ubuntu/22.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb \
-    && dpkg -i packages-microsoft-prod.deb \
-    && rm packages-microsoft-prod.deb \
+# Install .NET 10 SDK
+RUN apt-get update \
+    && apt-get install -y software-properties-common \
+    && add-apt-repository -y ppa:dotnet/backports \
     && apt-get update \
-    && apt-get install -y dotnet-sdk-10.0 curl
+    && apt-get install -y dotnet-sdk-10.0 \
+    && rm -rf /var/lib/apt/lists/*
 
 ARG Starplatform_Nuget_Apikey
 ARG BUILD_CONFIG=Release

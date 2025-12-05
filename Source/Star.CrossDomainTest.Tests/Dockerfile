@@ -1,4 +1,3 @@
-# FROM starplatform.azurecr.io/star-dotnet-sdk:1.0.1 AS build
 FROM mcr.microsoft.com/playwright/dotnet:v1.55.0-jammy AS build
 
 # Install .NET 9 SDK
@@ -25,7 +24,7 @@ COPY . .
 
 ENV SkipStarFoundationClientApiGeneration="true"
 
-RUN dotnet publish "Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj" -c ${BUILD_CONFIG} -o /app /p:UseAppHost=false
+RUN dotnet publish "Star.CrossDomainTest.Tests/Star.CrossDomainTest.Tests.csproj" -c "${BUILD_CONFIG}" -o /app /p:UseAppHost=false
 
 WORKDIR /app
 

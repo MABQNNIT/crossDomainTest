@@ -1,4 +1,4 @@
-FROM starplatform.azurecr.io/star-dotnet9-sdk-debug:2025.3.2 AS sdk-base
+FROM starplatform.azurecr.io/star-dotnet10-sdk-debug:2026.1.6 AS sdk-base
 # Args for the stage
 ARG Starplatform_Nuget_Apikey
 ARG BUILD_CONFIG=Release
@@ -37,7 +37,7 @@ COPY . .
 
 CMD ["dotnet", "watch", "run", "--no-hot-reload", "--property", "WarningLevel=0", "--no-launch-profile", "--project", "Star.CrossDomainTest.Migrations.Runner/Star.CrossDomainTest.Migrations.Runner.csproj"]
 
-FROM starplatform.azurecr.io/star-dotnet9-aspnet:2025.3.2 AS app-base
+FROM starplatform.azurecr.io/star-dotnet10-aspnet:2026.1.6 AS app-base
 
 FROM sdk-base as publish
 # Args for the stage
@@ -47,7 +47,7 @@ ARG BUILD_CONFIG=Release
 COPY . .
 
 ENV SkipStarFoundationClientApiGeneration="true"
-RUN dotnet publish "./Star.CrossDomainTest.Migrations.Runner/Star.CrossDomainTest.Migrations.Runner.csproj" -c ${BUILD_CONFIG} -o /app/publish /p:UseAppHost=false -property:SolutionDir="/src/"
+RUN dotnet publish "./Star.CrossDomainTest.Migrations.Runner/Star.CrossDomainTest.Migrations.Runner.csproj" -c "${BUILD_CONFIG}" -o /app/publish /p:UseAppHost=false -property:SolutionDir="/src/"
 
 FROM app-base AS debugrelease
 ARG AWAIT_FOR_DEBUGGER=0

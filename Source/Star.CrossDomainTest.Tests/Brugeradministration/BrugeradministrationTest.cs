@@ -14,9 +14,9 @@ namespace Star.CrossDomainTest.Tests.Brugeradministration;
 public class BrugeradministrationTest : TestBase
 {
     /// <summary>
-    /// Ensures Brugeradministration tests only run on T8 environment
+    /// Ensures Brugeradministration tests only run on T12 environment
     /// </summary>
-    private void EnsureT8Environment()
+    private void EnsureT12Environment()
     {
         // Detect environment from brugeradministration URL in configuration
         var configuration = ConfigurationHelper.GetStarConfigurationRoot();
@@ -32,9 +32,9 @@ public class BrugeradministrationTest : TestBase
         }
 
         string env = match.Value.ToLowerInvariant();
-        if (env != "t8")
+        if (env != "t12")
         {
-            Assert.Ignore($"Brugeradministration tests are only allowed on T8 environment. Current environment: {env}");
+            Assert.Ignore($"Brugeradministration tests are only allowed on T12 environment. Current environment: {env}");
         }
     }
 
@@ -65,8 +65,8 @@ public class BrugeradministrationTest : TestBase
     [TestCase(OrganizationType.AUB)]
     public async Task Perform_LBA_Login_Flow_For_Organization_Type(OrganizationType orgType)
     {
-        // Ensure tests only run on T8 environment
-        EnsureT8Environment();
+        // Ensure tests only run on T12 environment
+        EnsureT12Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -103,8 +103,8 @@ public class BrugeradministrationTest : TestBase
     [TestCase(OrganizationType.STAR)]
     public async Task Perform_CBA_Login_Flow_For_STAR(OrganizationType orgType)
     {
-        // Ensure tests only run on T8 environment
-        EnsureT8Environment();
+        // Ensure tests only run on T12 environment
+        EnsureT12Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -138,8 +138,8 @@ public class BrugeradministrationTest : TestBase
     [Category("Miljoesikring")]
     public async Task TestSimpleOrganizationCreation()
     {
-        // Ensure tests only run on T8 environment
-        EnsureT8Environment();
+        // Ensure tests only run on T12 environment
+        EnsureT12Environment();
 
         const string testEmail = "testadmin@test.dk";
         const string testPassword = "Test1234";
@@ -169,7 +169,7 @@ public class BrugeradministrationTest : TestBase
     [JiraIssue("TODO")]
     public async Task TestSearchUserByName_AKasse_LBA()
     {
-        EnsureT8Environment();
+        EnsureT12Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -196,7 +196,7 @@ public class BrugeradministrationTest : TestBase
     [JiraIssue("TODO")]
     public async Task TestSearchUserByEmail_AKasse_LBA()
     {
-        EnsureT8Environment();
+        EnsureT12Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -223,7 +223,7 @@ public class BrugeradministrationTest : TestBase
     [JiraIssue("TODO")]
     public async Task TestAdvancedSearch_Jobcenter_LBA()
     {
-        EnsureT8Environment();
+        EnsureT12Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -251,7 +251,7 @@ public class BrugeradministrationTest : TestBase
     [JiraIssue("TODO")]
     public async Task TestSearchReset_Kommune_LBA()
     {
-        EnsureT8Environment();
+        EnsureT12Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -282,7 +282,7 @@ public class BrugeradministrationTest : TestBase
     [JiraIssue("TODO")]
     public async Task TestCompleteUserSearchWorkflow_AKasse_LBA()
     {
-        EnsureT8Environment();
+        EnsureT12Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -317,7 +317,7 @@ public class BrugeradministrationTest : TestBase
     [JiraIssue("TODO")]
     public async Task TestViewUserProfileAndRoles_AKasse()
     {
-        EnsureT8Environment();
+        EnsureT12Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -364,8 +364,8 @@ public class BrugeradministrationTest : TestBase
     [JiraIssue("TODO")]
     public async Task TestRemoveAndReAddLbaRole_AKasse()
     {
-        // Ensure tests only run on T8 environment
-        EnsureT8Environment();
+        // Ensure tests only run on T12 environment
+        EnsureT12Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -437,8 +437,8 @@ public class BrugeradministrationTest : TestBase
     [JiraIssue("TODO")]
     public async Task TestRemoveOrganization_AKasse()
     {
-        // Ensure tests only run on T8 environment
-        EnsureT8Environment();
+        // Ensure tests only run on T12 environment
+        EnsureT12Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -500,8 +500,8 @@ public class BrugeradministrationTest : TestBase
     [JiraIssue("TODO")]
     public async Task TestCompleteOrgManagementWorkflow_AKasse()
     {
-        // Ensure tests only run on T8 environment
-        EnsureT8Environment();
+        // Ensure tests only run on T12 environment
+        EnsureT12Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -571,8 +571,8 @@ public class BrugeradministrationTest : TestBase
     [JiraIssue("TODO")]
     public async Task TestManageMultipleRoles_AKasse()
     {
-        // Ensure tests only run on T8 environment
-        EnsureT8Environment();
+        // Ensure tests only run on T12 environment
+        EnsureT12Environment();
 
         IContainerEnvironmentBuilder environmentBuilder = ContainerEnvironmentBuilderFactory.CreateEmpty();
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.NoTestPerson();
@@ -636,7 +636,7 @@ public class BrugeradministrationTest : TestBase
     [JiraIssue("TODO")]
     public async Task TestCompleteAccessRequestFlow_AKasse_LBA()
     {
-        EnsureT8Environment();
+        EnsureT12Environment();
 
         const string testEmail = "testadmin@test.com";
         const string testPassword = "Test1234";
@@ -738,8 +738,8 @@ public class BrugeradministrationTest : TestBase
     [Category("Miljoesikring")]
     public async Task TestAddPunitsToTestUser()
     {
-        // Ensure tests only run on T8 environment
-        EnsureT8Environment();
+        // Ensure tests only run on T12 environment
+        EnsureT12Environment();
 
             const string testPortalUsername = "Timoteus001";
             const string testPortalPassword = "Test1234";
@@ -1002,8 +1002,8 @@ public class BrugeradministrationTest : TestBase
     [Category("Miljoesikring")]
     public async Task TestAddCvrNumbersToTerkaSondergaard_T8H()
     {
-        // Ensure tests only run on T8 environment
-        EnsureT8Environment();
+        // Ensure tests only run on T12 environment
+        EnsureT12Environment();
 
             const string testPortalUsername = "Timoteus001";
             const string testPortalPassword = "Test1234";
@@ -1276,8 +1276,8 @@ public class BrugeradministrationTest : TestBase
     [Category("Miljoesikring")]
         public async Task TestAddCvrNumbersToTajWinther_T1H()
     {
-        // Ensure tests only run on T8 environment
-        EnsureT8Environment();
+        // Ensure tests only run on T12 environment
+        EnsureT12Environment();
 
             const string testPortalUsername = "Timoteus001";
             const string testPortalPassword = "Test1234";
@@ -1556,8 +1556,8 @@ public class BrugeradministrationTest : TestBase
     [Category("Miljoesikring")]
         public async Task TestAddPunitsToTutMathiesen_Integration()
     {
-        // Ensure tests only run on T8 environment
-        EnsureT8Environment();
+        // Ensure tests only run on T12 environment
+        EnsureT12Environment();
 
             const string testPortalUsername = "Titina2911";
             const string testPortalPassword = "Test1234";
@@ -1846,8 +1846,8 @@ public class BrugeradministrationTest : TestBase
     [Category("Miljoesikring")]
     public async Task TestAddPunitsToThildaEriksen_T1H()
     {
-        // Ensure tests only run on T8 environment
-        EnsureT8Environment();
+        // Ensure tests only run on T12 environment
+        EnsureT12Environment();
 
         const string testPortalUsername = "Timoteus001";
         const string testPortalPassword = "Test1234";

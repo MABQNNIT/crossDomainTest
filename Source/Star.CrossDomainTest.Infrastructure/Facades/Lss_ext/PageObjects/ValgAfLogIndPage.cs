@@ -17,15 +17,24 @@ public class ValgAfLogIndPage : LssPageObjectBase<ValgAfLogIndPage>
         {
             Timeout = 30000 // Extended timeout for pipeline environments
         });
-        
+
         // Wait for certificate button to be available with retry logic
         var certificateButton = Arguments.Page.GetByRole(AriaRole.Button, new() { Name = "Certifikat" });
-        await certificateButton.WaitForAsync(new LocatorWaitForOptions
+        try
         {
-            State = WaitForSelectorState.Visible,
-            Timeout = 45000 // Extended timeout for slow pipeline rendering
-        });
-        
+            await certificateButton.WaitForAsync(new()
+            {
+                State = WaitForSelectorState.Visible,
+                Timeout = 45000 // Extended timeout for slow pipeline rendering
+            });
+        }
+        catch (TimeoutException)
+        {
+            Console.WriteLine("Timeout waiting for Certifikat; current URL: " + Arguments.Page.Url);
+            await Arguments.Page.ScreenshotAsync(new() { Path = "valgaflogind-timeout.png", FullPage = true });
+            throw;
+        }
+
         // Additional safety wait for any dynamic authentication content
         await Arguments.Page.WaitForTimeoutAsync(2000);
         

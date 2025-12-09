@@ -1,4 +1,5 @@
 ﻿using Microsoft.Playwright;
+using NUnit.Framework;
 
 namespace Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 
@@ -31,7 +32,9 @@ public class ValgAfLogIndPage : LssPageObjectBase<ValgAfLogIndPage>
         catch (TimeoutException)
         {
             Console.WriteLine("Timeout waiting for Certifikat; current URL: " + Arguments.Page.Url);
-            await Arguments.Page.ScreenshotAsync(new() { Path = "valgaflogind-timeout.png", FullPage = true });
+            var html = await Arguments.Page.ContentAsync();
+            Console.WriteLine(html[..Math.Min(html.Length, 5000)]);
+            TestContext.WriteLine(html);
             throw;
         }
 

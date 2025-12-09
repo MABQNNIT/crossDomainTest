@@ -10,13 +10,12 @@ public class UsernamePassowordIndPage : JobnetPageObjectWithMenuBase<UsernamePas
     public UsernamePassowordIndPage(UiTestArguments uiTestArguments) : base(uiTestArguments)
     {
         var page = uiTestArguments.Page;
-        
-        _userIdField = page.Locator("#MitIDSimulator_InputUsername");
-        _passwordField = page.Locator("#MitIDSimulator_InputPassword");
 
-        _logOnButton = page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Log on" });
+        _userIdField = page.Locator("#Input_Username");
+        _passwordField = page.Locator("#Input_Password");
+        _logOnButton = page.GetByRole(AriaRole.Button, new PageGetByRoleOptions { Name = "Login" });
     }
-    
+
 
     // Method to fill in credentials
     public async Task UdfyldloginOplysninger(TestUser user)

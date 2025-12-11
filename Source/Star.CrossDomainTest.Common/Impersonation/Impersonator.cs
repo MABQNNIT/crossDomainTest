@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Configuration;
 using Microsoft.Win32.SafeHandles;
+using Star.CrossDomainTest.Common.Impersonation;
 using Star.Foundation.Framework.Configuration;
 using System.Runtime.InteropServices;
 using System.Security.Principal;
@@ -8,9 +9,6 @@ namespace Star.CrossDomainTest.Infrastructure.Impersonation;
 
 internal static class Impersonator
 {
-    [DllImport("advapi32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
-    public static extern bool LogonUser(string username, string domain, string password, int logonType, int logonProvider, out IntPtr token);
-
     public static T Impersonate<T>(Func<T> function)
     {
         if (!OperatingSystem.IsWindows())
@@ -27,34 +25,33 @@ internal static class Impersonator
 
         const string target = "test.ad.starcloud.dk";
         var credentials = WindowsCredentialReader.GetCredential(target);
-        using SafeAccessTokenHandle tokenHandle = LogOn(target, credentials);
-
+        using SafeAccessTokenHandle tokenHandle = Logon(target, credentials);
+#pragma warning disable CA1416 // Validate platform compatibility
         return WindowsIdentity.RunImpersonated(tokenHandle, function);
+#pragma warning restore CA1416 // Validate platform compatibility
     }
 
     private static bool ShouldUseImpersonation()
     {
-        return ConfigurationHelper.GetStarConfigurationRoot().GetValue<bool>("ImpersonateStarCloudUser") == true;
+        return ConfigurationHelper.GetStarConfigurationRoot().GetValue<bool?>("ImpersonateStarCloudUser") == true;
     }
 
-    private static SafeAccessTokenHandle LogOn(string target, Credential credentials)
+    private static SafeAccessTokenHandle Logon(string target, Credential credentials)
     {
-        IntPtr tokenPtr;
-
-        bool success = LogonUser(
+        bool success = NativeMethods.LogonUser(
             credentials.Username,
             target,
             credentials.Password,
             9,   // LOGON32_LOGON_NEW_CREDENTIALS
             0,   // LOGON32_PROVIDER_DEFAULT
-            out tokenPtr);
+            out SafeAccessTokenHandle tokenHandle);
 
         if (!success)
         {
             var error = Marshal.GetLastWin32Error();
-            throw new Exception("LogonUser failed: " + error);
+            throw new InvalidOperationException("LogonUser failed: " + error);
         }
-        var tokenHandle = new SafeAccessTokenHandle(tokenPtr);
+
         return tokenHandle;
     }
 }

@@ -1,20 +1,11 @@
-﻿using System.Runtime.InteropServices;
+﻿using Star.CrossDomainTest.Common.Impersonation;
+using System.Runtime.InteropServices;
 
 namespace Star.CrossDomainTest.Infrastructure.Impersonation;
 
 internal static class WindowsCredentialReader
 {
     public const int CRED_TYPE_GENERIC = 1;
-
-    [DllImport("advapi32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-    public static extern bool CredRead(
-        string target,
-        int type,
-        int flags,
-        out IntPtr credentialPtr);
-
-    [DllImport("advapi32.dll", SetLastError = true)]
-    public static extern void CredFree(IntPtr buffer);
 
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
     public struct CREDENTIAL
@@ -42,11 +33,7 @@ internal static class WindowsCredentialReader
     {
         IntPtr credPtr;
 
-        bool success = CredRead(
-            target,
-            CRED_TYPE_GENERIC,
-            0,
-            out credPtr);
+        bool success = NativeMethods.CredRead(target, CRED_TYPE_GENERIC, 0, out credPtr);
 
         if (!success)
         {
@@ -64,19 +51,19 @@ internal static class WindowsCredentialReader
         {
             var cred = Marshal.PtrToStructure<CREDENTIAL>(credPtr);
 
-            string username = Marshal.PtrToStringUni(cred.UserName);
-            string password = null;
+            string username = Marshal.PtrToStringUni(cred.UserName) ?? throw new InvalidOperationException("Username is null");
+            string? password = null;
 
             if (cred.CredentialBlob != IntPtr.Zero)
             {
                 password = Marshal.PtrToStringUni(cred.CredentialBlob, (int)cred.CredentialBlobSize / 2);
             }
 
-            return new Credential(username, password);
+            return new Credential(username, password ?? throw new InvalidOperationException("Password is null"));
         }
         finally
         {
-            CredFree(credPtr);
+            NativeMethods.CredFree(credPtr);
         }
     }
 }

@@ -6,9 +6,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Star.Foundation.ClientApi" Version="2025.4.59-troubleshoot-certificateloader-issue.1" />
-    <PackageReference Include="Star.Foundation.CodeLists" Version="2025.4.59-troubleshoot-certificateloader-issue.1" />
-    <PackageReference Include="Star.Foundation.Communication" Version="2025.4.59-troubleshoot-certificateloader-issue.1" />
+    <PackageReference Include="Star.Foundation.ClientApi" Version="2025.4.60" />
+    <PackageReference Include="Star.Foundation.CodeLists" Version="2025.4.60" />
+    <PackageReference Include="Star.Foundation.Communication" Version="2025.4.60" />
     <PackageReference Include="Star.Borgerindsats.CodeLists" Version="2025.4.37" />
     <PackageReference Include="Star.Borgerkommunikation.CodeLists" Version="2025.4.50" />
     <PackageReference Include="Star.EksterneData.CodeLists" Version="2025.4.22" />

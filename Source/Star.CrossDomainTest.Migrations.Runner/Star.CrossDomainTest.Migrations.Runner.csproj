@@ -14,7 +14,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Star.Foundation.Migrations" Version="2025.4.59-troubleshoot-certificateloader-issue.1" />
+    <PackageReference Include="Star.Foundation.Migrations" Version="2025.4.60" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Star.CrossDomainTest.Migrations\Star.CrossDomainTest.Migrations.csproj" />

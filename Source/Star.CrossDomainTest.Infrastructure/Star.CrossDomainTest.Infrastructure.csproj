@@ -42,13 +42,13 @@
     <PackageReference Include="Star.EksterneData.CodeLists" Version="2025.4.22" />
     <PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2025.4.31" />
     <PackageReference Include="Star.EksternKommunikation.Events" Version="2025.4.31" />
-    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.59-troubleshoot-certificateloader-issue.1" />
-    <PackageReference Include="Star.Foundation.DynamicText" Version="2025.4.59-troubleshoot-certificateloader-issue.1" />
-    <PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2025.4.59-troubleshoot-certificateloader-issue.1" />
-    <PackageReference Include="Star.Foundation.Framework" Version="2025.4.59-troubleshoot-certificateloader-issue.1" />
-    <PackageReference Include="Star.Foundation.Security" Version="2025.4.59-troubleshoot-certificateloader-issue.1" />
-    <PackageReference Include="Star.Foundation.DataAccess" Version="2025.4.59-troubleshoot-certificateloader-issue.1" />
-    <PackageReference Include="Star.Foundation.WebApiCore" Version="2025.4.59-troubleshoot-certificateloader-issue.1" />
+    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.60" />
+    <PackageReference Include="Star.Foundation.DynamicText" Version="2025.4.60" />
+    <PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2025.4.60" />
+    <PackageReference Include="Star.Foundation.Framework" Version="2025.4.60" />
+    <PackageReference Include="Star.Foundation.Security" Version="2025.4.60" />
+    <PackageReference Include="Star.Foundation.DataAccess" Version="2025.4.60" />
+    <PackageReference Include="Star.Foundation.WebApiCore" Version="2025.4.60" />
     <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.30" />
     <PackageReference Include="Star.JobSearch.ClientApi" Version="2025.4.30" />
     <PackageReference Include="Star.Kontaktforloeb.ClientApi" Version="2025.4.42" />

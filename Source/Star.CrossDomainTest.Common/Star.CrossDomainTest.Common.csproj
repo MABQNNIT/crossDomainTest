@@ -20,8 +20,8 @@
     <PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2025.4.67" />
     <PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.37" />
     <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.17" />
-    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.59-troubleshoot-certificateloader-issue.1" />
-    <PackageReference Include="Star.Foundation.Framework" Version="2025.4.59-troubleshoot-certificateloader-issue.1" />
+    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.60" />
+    <PackageReference Include="Star.Foundation.Framework" Version="2025.4.60" />
     <PackageReference Include="Castle.Core" Version="5.2.1" />
     <PackageReference Include="System.Linq.Async" Version="6.0.3" />
     <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1" />

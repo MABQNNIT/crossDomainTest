@@ -5,10 +5,10 @@ namespace Star.CrossDomainTest.Infrastructure.Impersonation;
 
 internal static class WindowsCredentialReader
 {
-    public const int CRED_TYPE_GENERIC = 1;
+    private const int CRED_TYPE_GENERIC = 1;
 
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
-    public struct CREDENTIAL
+    private struct CredentialStruct
     {
         public uint Flags;
         public uint Type;
@@ -37,8 +37,6 @@ internal static class WindowsCredentialReader
 
         if (!success)
         {
-            int error = Marshal.GetLastWin32Error();
-
             throw new InvalidOperationException($"""
                 Credentials not found in Credential Manager. 
                 Add an entry in 'Generic Credentials'. 
@@ -49,7 +47,7 @@ internal static class WindowsCredentialReader
 
         try
         {
-            var cred = Marshal.PtrToStructure<CREDENTIAL>(credPtr);
+            var cred = Marshal.PtrToStructure<CredentialStruct>(credPtr);
 
             string username = Marshal.PtrToStringUni(cred.UserName) ?? throw new InvalidOperationException("Username is null");
             string? password = null;

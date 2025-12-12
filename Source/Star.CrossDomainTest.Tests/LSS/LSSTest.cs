@@ -6,7 +6,6 @@ using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext;
 using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.CodeLists;
-using System.Security.Cryptography.X509Certificates;
 
 namespace Star.CrossDomainTest.Tests.LSS;
 
@@ -25,28 +24,9 @@ public class LssTest : TestBase
     [Category("Miljoesikring")]
     public async Task CompleteEnrollmentAndCvFlow()
     {
-        using (var store = new X509Store(StoreName.My, StoreLocation.LocalMachine))
-        {
-            store.Open(OpenFlags.ReadOnly);
-
-            var certs = store.Certificates
-                .Find(X509FindType.FindBySubjectName, "UI:DK-O:G:943CDD6F-374F-413D-AF54-6E677AB0F439", false);
-
-            if (certs.Count == 0)
-            {
-                throw new Exception($"Certificate '{""}' not found.");
-            }
-
-            var cert = certs[0];
-        }
-
-
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
         await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
         {
-
-
-
             LssTestContext context = await executor.CreateLssContext();
 
             // Step 1: Navigate to LSS front page (handles certificate login)

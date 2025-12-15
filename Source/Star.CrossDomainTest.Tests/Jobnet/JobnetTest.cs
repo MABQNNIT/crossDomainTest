@@ -23,7 +23,7 @@ public class JobnetTest : TestBase
 {
     [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
-    //[Category("Miljoesikring")]
+    [Category("Miljoesikring")]
     public async Task TestJobnetLogIndOgLogUdWithUserNameAndPasswordWithSyntheticPerson()
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();
@@ -48,7 +48,7 @@ public class JobnetTest : TestBase
 
     [Test, Owner(Team.Jobsoegning)]
     [JiraIssue("TODO")]
-    //[Category("Miljoesikring")]
+    [Category("Miljoesikring")]
     public async Task TestJobnetLogIndOgLogUdWithSyntheticPerson()
     {
         ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetDagpengeModtager();

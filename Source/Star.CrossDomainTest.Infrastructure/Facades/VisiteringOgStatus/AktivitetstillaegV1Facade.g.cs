@@ -30,36 +30,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
             _endpointProvider = serviceProvider.GetRequiredService<IVisiteringOgStatusEndpointProvider>();
         }
 
-        public async Task<Guid> CreateAktivitetstillaeg(CreateAktivitetstillaegRequestDto body)
-        {
-            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
-            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
-            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
-            string requestId = Guid.NewGuid().ToString();
-
-            return await Execute(x => x.CreateAktivitetstillaegAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata, requestId, body));
-        }
-
-        public async Task<Guid> CreateAktivitetstillaeg(Action<CreateAktivitetstillaegRequestDtoWrapper>? action = null)
-        {
-            CreateAktivitetstillaegRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForCreateAktivitetstillaegInAktivitetstillaegV1Facade();
-            action?.Invoke(input);
-            CreateAktivitetstillaegRequestDto body = input.Build();
-
-            return await CreateAktivitetstillaeg(body);
-        }
-
-        public class CreateAktivitetstillaegRequestDtoWrapper
-        {
-             public Boolean AnmodningOmAktivitetstillaeg { get; set; }
-             public DateTime Haendelsesdato { get; set; }
-
-             public CreateAktivitetstillaegRequestDto Build()
-             {
-                 return new CreateAktivitetstillaegRequestDto(AnmodningOmAktivitetstillaeg, Haendelsesdato);
-             }
-        }
-
         public async Task<GetAktivitetstillaegResponseDto> GetAktivitetstillaeg()
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;

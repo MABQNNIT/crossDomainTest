@@ -1,6 +1,6 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <DebugType>embedded</DebugType>
@@ -9,24 +9,24 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2025.4.37" />
-    <PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2025.4.50" />
-    <PackageReference Include="Star.Borgerkommunikation.Events" Version="2025.4.50" />
-    <PackageReference Include="Star.Borgerkommunikation.CodeLists" Version="2025.4.50" />
-    <PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2025.4.22" />
-    <PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2025.4.31" />
-    <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.30" />
-    <PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2025.4.42" />
-    <PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.20" />
-    <PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2025.4.67" />
-    <PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2025.4.37" />
-    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2025.4.17" />
-    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.60" />
-    <PackageReference Include="Star.Foundation.Framework" Version="2025.4.60" />
+    <PackageReference Include="Star.Borgerindsats.CrossDomainTest" Version="2026.1.15" />
+    <PackageReference Include="Star.Borgerkommunikation.CrossDomainTest" Version="2026.1.28" />
+    <PackageReference Include="Star.Borgerkommunikation.Events" Version="2026.1.28" />
+    <PackageReference Include="Star.Borgerkommunikation.CodeLists" Version="2026.1.28" />
+    <PackageReference Include="Star.EksterneData.CrossDomainTest" Version="2026.1.20" />
+    <PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2026.1.13" />
+    <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2026.1.23" />
+    <PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2026.1.15" />
+    <PackageReference Include="Star.Match.CrossDomainTest" Version="2026.1.22" />
+    <PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2026.1.15" />
+    <PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2026.1.25" />
+    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2026.1.21" />
+    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2026.1.37" />
+    <PackageReference Include="Star.Foundation.Framework" Version="2026.1.37" />
+    <PackageReference Include="Star.Foundation.DataAccess.Abstractions" Version="2026.1.37" />
     <PackageReference Include="Castle.Core" Version="5.2.1" />
-    <PackageReference Include="System.Linq.Async" Version="6.0.3" />
-    <PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1" />
-    <PackageReference Include="Microsoft.SqlServer.Types" Version="160.1000.6" />
+    <!--<PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1" />
+    <PackageReference Include="Microsoft.SqlServer.Types" Version="160.1000.6" />-->
   </ItemGroup>
   <PropertyGroup>
     <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);CopyProjectReferencesToPackage</TargetsForTfmSpecificBuildOutput>

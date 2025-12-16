@@ -24,6 +24,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksternKommunikation
         BeskedtypeV2Facade.DeleteDistributionstrategyRequestDtoWrapper GetDefaultDataForDeleteDistributionstrategyInBeskedtypeV2Facade();
         BeskedtypeV2Facade.UpdateMessagetypeRequestDtoWrapper GetDefaultDataForUpdateMessagetypeInBeskedtypeV2Facade();
         ContactInformationVerificationV1Facade.CreateVerificationCodeRequestDtoWrapper GetDefaultDataForCreateVerificationCodeInContactInformationVerificationV1Facade();
+        DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade();
+        DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade();
         ExternalCommunicationStatusV1Facade.NotificationStatusEmailRequestDtoWrapper GetDefaultDataForNotificationStatusEmailInExternalCommunicationStatusV1Facade();
         ExternalCommunicationStatusV1Facade.NotificationStatusSmsRequestDtoWrapper GetDefaultDataForNotificationStatusSmsInExternalCommunicationStatusV1Facade();
     }

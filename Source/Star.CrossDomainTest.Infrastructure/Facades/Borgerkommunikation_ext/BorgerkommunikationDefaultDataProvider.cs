@@ -289,5 +289,15 @@
         {
             throw new NotImplementedException();
         }
+
+        public Borgerkommunikation.DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public Borgerkommunikation.DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

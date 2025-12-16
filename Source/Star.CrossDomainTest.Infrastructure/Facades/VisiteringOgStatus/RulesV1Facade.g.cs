@@ -5,7 +5,10 @@ using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.Foundation.Framework.Security;
 using Star.Foundation.CodeLists;
 using Star.Foundation.CodeLists;
-using Star.VirksomhedsIndsats.ClientApi.V1.Virksomhedskonto;
+using Star.VisiteringOgStatus.CodeLists;
+using Star.VisiteringOgStatus.CodeLists;
+using Star.VisiteringOgStatus.CodeLists;
+using Star.VisiteringOgStatus.ClientApi.V1.Rules;
 using System;
 using System.Collections.Generic;
 using System.Net.Http;
@@ -16,29 +19,29 @@ using Star.CrossDomainTest.Common.Helpers;
 using Star.Foundation.ClientApi;
 using Star.Foundation.CodeLists;
 
-namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
+namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
 {
     [GeneratedCode("Star.CrossDomainTest.CodeGenerator", null)]
-    public partial class VirksomhedskontoV1Facade : ServiceFacadeBase<VirksomhedskontoClient>
+    public partial class RulesV1Facade : ServiceFacadeBase<RulesClient>
     {
-        private readonly IVirksomhedsIndsatsDefaultDataProvider _defaultDataProvider;
-        private readonly IVirksomhedsIndsatsEndpointProvider _endpointProvider;
+        private readonly IVisiteringOgStatusDefaultDataProvider _defaultDataProvider;
+        private readonly IVisiteringOgStatusEndpointProvider _endpointProvider;
 
-        public VirksomhedskontoV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
+        public RulesV1Facade(TestPerson testPerson, ISecurityContext securityContext, IServiceProvider serviceProvider) : base(testPerson, securityContext, serviceProvider)
         {
-            _defaultDataProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsDefaultDataProvider>();
-            _endpointProvider = serviceProvider.GetRequiredService<IVirksomhedsIndsatsEndpointProvider>();
+            _defaultDataProvider = serviceProvider.GetRequiredService<IVisiteringOgStatusDefaultDataProvider>();
+            _endpointProvider = serviceProvider.GetRequiredService<IVisiteringOgStatusEndpointProvider>();
         }
 
-        public async Task<GetVirksomhedskontoResponseDto> GetVirksomhedskonto(string cvrEnhedsid, string pNummer)
+        public async Task<AbsenceRuleDto> GetAbsenceRules()
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetVirksomhedskontoAsync(cvrEnhedsid, pNummer, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetAbsenceRulesAsync(activeOrganisation, requestUserMetadata));
         }
 
-        protected override VirksomhedskontoClient GetServiceClient(HttpClient httpClient) => new VirksomhedskontoClient(httpClient);
+        protected override RulesClient GetServiceClient(HttpClient httpClient) => new RulesClient(httpClient);
 
         protected override string GetEndpoint() => _endpointProvider.GetEndpoint();
 

@@ -95,6 +95,24 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match
             return await Execute(x => x.GetJobAdsCountAsync(pageNumber, resultsPerPage, searchString, removeFillerWords, sortValue, idsToExclude, hotJob, workHourMin, workHourMax, regionTypes, countryCodes, postalCodes, occupationAreaIds, occupationGroupIds, conceptUrisDa, aliasIdentifiers, employmentType, parttimeJob, jobAnnouncementType, longitude, latitude, searchInGeoDistance, searchProfileType, workPlaceStatic, activeOrganisation, requestUserMetadata));
         }
 
+        public async Task<GetJobAdSearchResponseDto> GetJobAdsElastic(GetJobAdSearchRequestDto body)
+        {
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+            string requestId = Guid.NewGuid().ToString();
+
+            return await Execute(x => x.GetJobAdsElasticAsync(activeOrganisation, requestUserMetadata, requestId, body));
+        }
+
+        public async Task<GetJobAdSearchResponseDto> GetJobAdsElastic(Action<GetJobAdSearchRequestDtoWrapper>? action = null)
+        {
+            GetJobAdSearchRequestDtoWrapper input = _defaultDataProvider.GetDefaultDataForGetJobAdsElasticInJobannonceV1Facade();
+            action?.Invoke(input);
+            GetJobAdSearchRequestDto body = input.Build();
+
+            return await GetJobAdsElastic(body);
+        }
+
         public async Task<GetJobAdUrlDto> GetJobAdUrl(string jobAdExternalIdentifier)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);

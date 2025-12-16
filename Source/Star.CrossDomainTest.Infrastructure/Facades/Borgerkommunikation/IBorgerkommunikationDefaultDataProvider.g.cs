@@ -23,6 +23,8 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         CitizenMessageV1Facade.UpdateCitizenMessageMarkRequestDtoWrapper GetDefaultDataForUpdateCitizenMessageMarkInCitizenMessageV1Facade();
         CitizenMessageV1Facade.UpdateCitizenMessageReplyStatusRequestDtoWrapper GetDefaultDataForUpdateCitizenMessageReplyStatusInCitizenMessageV1Facade();
         CitizenMessageV1Facade.UpdateCitizenMessageStatusRequestDtoWrapper GetDefaultDataForUpdateCitizenMessageStatusInCitizenMessageV1Facade();
+        DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade();
+        DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade();
         FagprofessionelKontaktV1Facade.CreateFagprofessionelKontaktRequestDtoWrapper GetDefaultDataForCreateFagprofessionelKontaktInFagprofessionelKontaktV1Facade();
         FagprofessionelKontaktV1Facade.CreateFagprofessionelKontaktForBorgerRequestDtoWrapper GetDefaultDataForCreateFagprofessionelKontaktForBorgerInFagprofessionelKontaktV1Facade();
         FagprofessionelKontaktV1Facade.OpdateringFagprofessionelleKontakterRequestDtoWrapper GetDefaultDataForCreateFagprofessionelleKontakterInFagprofessionelKontaktV1Facade();

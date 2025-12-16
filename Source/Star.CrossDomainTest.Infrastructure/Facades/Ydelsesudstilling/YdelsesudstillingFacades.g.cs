@@ -15,6 +15,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
             Borgerdashboard = new BorgerdashboardFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
             Dagpenge = new DagpengeFacades(testPerson, securityContext, serviceProvider);
+            DynamicText = new DynamicTextFacades(testPerson, securityContext, serviceProvider);
             EarlyPension = new EarlyPensionFacades(testPerson, securityContext, serviceProvider);
             Efterloensret = new EfterloensretFacades(testPerson, securityContext, serviceProvider);
             Efterloensudbetaling = new EfterloensudbetalingFacades(testPerson, securityContext, serviceProvider);
@@ -30,6 +31,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling
         public BorgerdashboardFacades Borgerdashboard { get; }
         public CodeListsFacades CodeLists { get; }
         public DagpengeFacades Dagpenge { get; }
+        public DynamicTextFacades DynamicText { get; }
         public EarlyPensionFacades EarlyPension { get; }
         public EfterloensretFacades Efterloensret { get; }
         public EfterloensudbetalingFacades Efterloensudbetaling { get; }

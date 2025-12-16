@@ -1,26 +1,26 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <TargetFramework>net9.0</TargetFramework>
+    <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Star.Foundation.ClientApi" Version="2025.4.60" />
-    <PackageReference Include="Star.Foundation.CodeLists" Version="2025.4.60" />
-    <PackageReference Include="Star.Foundation.Communication" Version="2025.4.60" />
-    <PackageReference Include="Star.Borgerindsats.CodeLists" Version="2025.4.37" />
-    <PackageReference Include="Star.Borgerkommunikation.CodeLists" Version="2025.4.50" />
-    <PackageReference Include="Star.EksterneData.CodeLists" Version="2025.4.22" />
-    <PackageReference Include="Star.EksternKommunikation.CodeLists" Version="2025.4.31" />
-    <PackageReference Include="Star.JobSearch.CodeLists" Version="2025.4.30" />
-    <PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2025.4.42" />
-    <PackageReference Include="Star.Match.CodeLists" Version="2025.4.20" />
-    <PackageReference Include="Star.Taxonomy.CodeLists" Version="2025.4.15" />
-    <PackageReference Include="Star.VirksomhedsIndsats.CodeLists" Version="2025.4.67" />
-    <PackageReference Include="Star.Virksomhedsordning.CodeLists" Version="2025.4.13" />
-    <PackageReference Include="Star.VisiteringOgStatus.CodeLists" Version="2025.4.37" />
-    <PackageReference Include="Star.Ydelsesudstilling.CodeLists" Version="2025.4.17" />
+    <PackageReference Include="Star.Foundation.ClientApi" Version="2026.1.37" />
+    <PackageReference Include="Star.Foundation.CodeLists" Version="2026.1.37" />
+    <PackageReference Include="Star.Foundation.Communication" Version="2026.1.37" />
+    <PackageReference Include="Star.Borgerindsats.CodeLists" Version="2026.1.15" />
+    <PackageReference Include="Star.Borgerkommunikation.CodeLists" Version="2026.1.28" />
+    <PackageReference Include="Star.EksterneData.CodeLists" Version="2026.1.20" />
+    <PackageReference Include="Star.EksternKommunikation.CodeLists" Version="2026.1.13" />
+    <PackageReference Include="Star.JobSearch.CodeLists" Version="2026.1.23" />
+    <PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2026.1.15" />
+    <PackageReference Include="Star.Match.CodeLists" Version="2026.1.22" />
+    <PackageReference Include="Star.Taxonomy.CodeLists" Version="2026.1.7" />
+    <PackageReference Include="Star.VirksomhedsIndsats.CodeLists" Version="2026.1.15" />
+    <PackageReference Include="Star.Virksomhedsordning.CodeLists" Version="2026.1.16" />
+    <PackageReference Include="Star.VisiteringOgStatus.CodeLists" Version="2026.1.25" />
+    <PackageReference Include="Star.Ydelsesudstilling.CodeLists" Version="2026.1.21" />
     <!--<PackageReference Include="Star.Komposit.CodeLists" Version="2025.4.14" />-->
   </ItemGroup>
 </Project>

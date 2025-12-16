@@ -637,11 +637,7 @@ public class TestExecutor : IAsyncDisposable
     /// <summary>
     /// If you need to support more that the chromium browser, then you need to extend this method
     /// </summary>
-    private async Task<IBrowserContext> GetBrowserContext(
-    bool addSfUiCert,
-    string? browser = null,
-    string? deviceName = null,
-    int timeoutSeconds = DEFAULT_UI_TIMEOUT_SECONDS)
+    private async Task<IBrowserContext> GetBrowserContext(bool addSfUiCert, string? browser = null, string? deviceName = null, int timeoutSeconds = DEFAULT_UI_TIMEOUT_SECONDS)
     {
         TestContext testContext = TestContext.CurrentContext;
 
@@ -650,13 +646,11 @@ public class TestExecutor : IAsyncDisposable
 
         string videoFolder = Path.Combine(prefix, "videos");
         if (!Directory.Exists(videoFolder))
+        {
             Directory.CreateDirectory(videoFolder);
+        }
 
-        string outputFolder = Path.Combine(
-        videoFolder,
-        testContext.Test.ClassName ?? "UnknownClass",
-        string.Concat((testContext.Test.Name ?? "UnknownTest").Where(c => !Path.GetInvalidFileNameChars().Contains(c)))
-);
+        string outputFolder = Path.Combine(videoFolder, testContext.Test.ClassName ?? "UnknownClass", string.Concat((testContext.Test.Name ?? "UnknownTest").Where(c => !Path.GetInvalidFileNameChars().Contains(c))));
 
         _playwright ??= await Playwright.CreateAsync();
 
@@ -677,7 +671,9 @@ public class TestExecutor : IAsyncDisposable
         };
 
         if (browser == Browsers.Edge)
+        {
             launchOptions.Channel = "msedge";
+        }
 
         _browser ??= await browserType.LaunchAsync(launchOptions);
 

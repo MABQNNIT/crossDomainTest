@@ -9,6 +9,7 @@ using Star.CrossDomainTest.Common.Helpers.Cpr;
 using Star.CrossDomainTest.Common.Helpers.Interfaces;
 using Star.CrossDomainTest.Common.Helpers.TestUtils;
 using Star.CrossDomainTest.Common.PersonaProviderLogic;
+using Star.CrossDomainTest.Infrastructure.Impersonation;
 using Star.EksterneData.CrossDomainTest;
 using Star.EksternKommunikation.CrossDomainTest;
 using Star.Foundation.CrossDomainTestFramework;
@@ -460,32 +461,37 @@ public class CrossDomainTestPersonBuilder : ICrossDomainTestPersonBuilder
 
         // --- CPR-generation ---
         ICprGenerator cprGenerator = new RandomCprGenerator();
-        string cpr = _cpr ?? await cprGenerator.Generate(_minAge ?? 15, _maxAge ?? 70, async x => await DoesPersonAlreadyExist(x, allCreators));
 
-        await SavePersonInStarToolsDb(containerEnvironment, securityContext, expiryDateTime, cpr, builderInstructions, cancellationToken);
-
-        // --- Start alle creators parallelt (kun de aktive) ---
-        var tasks = new List<Task>
+        TestPerson testPerson = await Impersonator.Impersonate(async () =>
         {
-            RunCreatorAsync(jobSearch, _jobSearchTestPersonCreatorActions, nameof(IJobSearchTestPersonCreator), cancellationToken, securityContext, cpr),
-            RunCreatorAsync(eksternKommunikation, _eksternKommunikationTestPersonCreatorActions, nameof(IEksternKommunikationTestPersonCreator), cancellationToken, securityContext, cpr),
-            RunCreatorAsync(eksterneData, _eksterneDataTestPersonCreatorActions, nameof(IEksterneDataTestPersonCreator), cancellationToken, securityContext, cpr),
-            RunCreatorAsync(borgerKommunikation, _borgerKommunikationTestPersonCreatorActions, nameof(IBorgerkommunikationTestPersonCreator), cancellationToken, securityContext, cpr),
-            RunCreatorAsync(visiteringOgStatus, _visiteringOgStatusTestPersonCreatorActions, nameof(IVisiteringOgStatusTestPersonCreator), cancellationToken, securityContext, cpr),
-            RunCreatorAsync(kontaktforloeb, _kontaktforloebTestPersonCreatorActions, nameof(IKontaktforloebTestPersonCreator), cancellationToken, securityContext, cpr),
-            RunCreatorAsync(borgerindsats, _borgerindsatsTestPersonCreatorActions, nameof(IBorgerindsatsTestPersonCreator), cancellationToken, securityContext, cpr),
-            RunCreatorAsync(virksomhedsIndsats, _virksomhedsIndsatsTestPersonCreatorActions, nameof(IVirksomhedsIndsatsTestPersonCreator), cancellationToken, securityContext, cpr),
-            RunCreatorAsync(match, _matchTestPersonCreatorActions, nameof(IMatchTestPersonCreator), cancellationToken, securityContext, cpr),
-            RunCreatorAsync(ydelsesudstilling, _ydelsesudstillingTestPersonCreatorActions, nameof(IYdelsesudstillingTestPersonCreator), cancellationToken, securityContext, cpr),
-            RunCreatorAsync(medlemskabstilknytning, _medlemskabstilknytningTestPersonCreatorActions, nameof(IMedlemskabstilknytningTestPersonCreator), cancellationToken, securityContext, cpr),
-            // RunCreatorAsync(testIdentityCreator, _testIdentityCreatorActions, nameof(ITestIdentityCreator))
-        }
-        .Where(t => t is not null)!
-        .ToList();
+            string cpr = _cpr ?? await cprGenerator.Generate(_minAge ?? 15, _maxAge ?? 70, async x => await DoesPersonAlreadyExist(x, allCreators));
 
-        await Task.WhenAll(tasks);
+            await SavePersonInStarToolsDb(containerEnvironment, securityContext, expiryDateTime, cpr, builderInstructions, cancellationToken);
 
-        var testPerson = new TestPerson(cpr, _jobCenterCode, _unemploymentFundCode);
+            // --- Start alle creators parallelt (kun de aktive) ---
+            var tasks = new List<Task>
+            {
+                RunCreatorAsync(jobSearch, _jobSearchTestPersonCreatorActions, nameof(IJobSearchTestPersonCreator), cancellationToken, securityContext, cpr),
+                RunCreatorAsync(eksternKommunikation, _eksternKommunikationTestPersonCreatorActions, nameof(IEksternKommunikationTestPersonCreator), cancellationToken, securityContext, cpr),
+                RunCreatorAsync(eksterneData, _eksterneDataTestPersonCreatorActions, nameof(IEksterneDataTestPersonCreator), cancellationToken, securityContext, cpr),
+                RunCreatorAsync(borgerKommunikation, _borgerKommunikationTestPersonCreatorActions, nameof(IBorgerkommunikationTestPersonCreator), cancellationToken, securityContext, cpr),
+                RunCreatorAsync(visiteringOgStatus, _visiteringOgStatusTestPersonCreatorActions, nameof(IVisiteringOgStatusTestPersonCreator), cancellationToken, securityContext, cpr),
+                RunCreatorAsync(kontaktforloeb, _kontaktforloebTestPersonCreatorActions, nameof(IKontaktforloebTestPersonCreator), cancellationToken, securityContext, cpr),
+                RunCreatorAsync(borgerindsats, _borgerindsatsTestPersonCreatorActions, nameof(IBorgerindsatsTestPersonCreator), cancellationToken, securityContext, cpr),
+                RunCreatorAsync(virksomhedsIndsats, _virksomhedsIndsatsTestPersonCreatorActions, nameof(IVirksomhedsIndsatsTestPersonCreator), cancellationToken, securityContext, cpr),
+                RunCreatorAsync(match, _matchTestPersonCreatorActions, nameof(IMatchTestPersonCreator), cancellationToken, securityContext, cpr),
+                RunCreatorAsync(ydelsesudstilling, _ydelsesudstillingTestPersonCreatorActions, nameof(IYdelsesudstillingTestPersonCreator), cancellationToken, securityContext, cpr),
+                RunCreatorAsync(medlemskabstilknytning, _medlemskabstilknytningTestPersonCreatorActions, nameof(IMedlemskabstilknytningTestPersonCreator), cancellationToken, securityContext, cpr),
+                // RunCreatorAsync(testIdentityCreator, _testIdentityCreatorActions, nameof(ITestIdentityCreator))
+            }
+            .Where(t => t is not null)!
+            .ToList();
+
+            await Task.WhenAll(tasks);
+
+            return new TestPerson(cpr, _jobCenterCode, _unemploymentFundCode);
+        });
+
         auditLogger.Audit(TestdatabuilderComplete.Instance, new AuditMessage<string>(testPerson.CivilRegistrationIdentifier, "Success"));
         return testPerson;
     }

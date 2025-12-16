@@ -1,87 +1,86 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
-	<PropertyGroup>
-		<TargetFramework>net9.0</TargetFramework>
-		<Nullable>enable</Nullable>
-	</PropertyGroup>
-	<ItemGroup>
-		<None Remove="redis.conf" />
-		<None Remove="Resources\SF - UITest.pfx" />
-		<None Remove="Resources\wildcard.star.localhost_20260916.pfx" />
-		<None Remove="start_redis.sh" />
-	</ItemGroup>
-	<PropertyGroup>
-		<NoWarn>$(NoWarn);CS0105</NoWarn>
-	</PropertyGroup>
-	<ItemGroup>
-		<EmbeddedResource Include="Resources\jobnet-ui-secrets.json" />
-		<EmbeddedResource Include="Resources\Landsupport - Tx og PP.pfx" />
-		<EmbeddedResource Include="Resources\MOD-TvaergaaendeTest-AKasse.pfx" />
-		<EmbeddedResource Include="Resources\MOD-TvaergaaendeTest-Jobcenter.pfx" />
-		<EmbeddedResource Include="Resources\MOD-TvaergaaendeTest-STAR.pfx" />
-		<EmbeddedResource Include="Resources\wildcard.star.localhost_20260916.pfx" />
-		<EmbeddedResource Include="Resources\redis.conf">
-			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
-		</EmbeddedResource>
-		<EmbeddedResource Include="Resources\start_redis.sh">
-			<CopyToOutputDirectory>Never</CopyToOutputDirectory>
-		</EmbeddedResource>
-	</ItemGroup>
-	<ItemGroup>
-		<PackageReference Include="FluentAssertions" Version="7.0.0" />
-		<PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
-		<PackageReference Include="Microsoft.Playwright.NUnit" Version="1.55.0" />
-		<PackageReference Include="Microsoft.Extensions.Http" Version="9.0.5" />
-		<PackageReference Include="Microsoft.Extensions.Http.Polly" Version="9.0.5" />
-		<PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
-		<!--<PackageReference Include="Star.AuthAccessEngine.CodeLists" Version="2025.3.12" />
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="redis.conf" />
+    <None Remove="Resources\SF - UITest.pfx" />
+    <None Remove="Resources\wildcard.star.localhost_20260916.pfx" />
+    <None Remove="start_redis.sh" />
+  </ItemGroup>
+  <PropertyGroup>
+    <NoWarn>$(NoWarn);CS0105</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\jobnet-ui-secrets.json" />
+    <EmbeddedResource Include="Resources\Landsupport - Tx og PP.pfx" />
+    <EmbeddedResource Include="Resources\MOD-TvaergaaendeTest-AKasse.pfx" />
+    <EmbeddedResource Include="Resources\MOD-TvaergaaendeTest-Jobcenter.pfx" />
+    <EmbeddedResource Include="Resources\MOD-TvaergaaendeTest-STAR.pfx" />
+    <EmbeddedResource Include="Resources\wildcard.star.localhost_20260916.pfx" />
+    <EmbeddedResource Include="Resources\redis.conf">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\start_redis.sh">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentAssertions" Version="7.0.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="Microsoft.Playwright.NUnit" Version="1.55.0" />
+    <PackageReference Include="Microsoft.Extensions.Http" Version="9.0.5" />
+    <PackageReference Include="Microsoft.Extensions.Http.Polly" Version="9.0.5" />
+    <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
+    <!--<PackageReference Include="Star.AuthAccessEngine.CodeLists" Version="2025.3.12" />
 		<PackageReference Include="Star.AuthAccessEngine.CrossDomainTest" Version="2025.3.12" />-->
-		<PackageReference Include="Star.Borgerindsats.ClientApi" Version="2025.4.37" />
-		<PackageReference Include="Star.Borgerindsats.CodeLists" Version="2025.4.37" />
-		<PackageReference Include="Star.Borgerkommunikation.ClientApi" Version="2025.4.50" />
-		<PackageReference Include="Star.EksterneData.ClientApi" Version="2025.4.22" />
-		<PackageReference Include="Star.EksterneData.CodeLists" Version="2025.4.22" />
-		<PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2025.4.31" />
-		<PackageReference Include="Star.EksternKommunikation.Events" Version="2025.4.31" />
-		<PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.44" />
-		<PackageReference Include="Star.Foundation.DynamicText" Version="2025.4.44" />
-		<PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2025.4.44" />
-		<PackageReference Include="Star.Foundation.Framework" Version="2025.4.44" />
-		<PackageReference Include="Star.Foundation.Security" Version="2025.4.44" />
-		<PackageReference Include="Star.Foundation.DataAccess" Version="2025.4.44" />
-		<PackageReference Include="Star.Foundation.WebApiCore" Version="2025.4.44" />
-		<PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.30" />
-		<PackageReference Include="Star.JobSearch.ClientApi" Version="2025.4.30" />
-		<PackageReference Include="Star.Kontaktforloeb.ClientApi" Version="2025.4.42" />
-		<PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2025.4.42" />
-		<PackageReference Include="Star.Match.ClientApi" Version="2025.4.20" />
-		<PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.20" />
-		<PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2025.4.15" />
-		<PackageReference Include="Star.VirksomhedsIndsats.ClientApi" Version="2025.4.67" />
-		<PackageReference Include="Star.VirksomhedsIndsats.CodeLists" Version="2025.4.67" />
-		<PackageReference Include="Star.VirksomhedsIndsats.Events" Version="2025.4.67" />
-		<PackageReference Include="Star.VisiteringOgStatus.ClientApi" Version="2025.4.37" />
-		<PackageReference Include="Star.Ydelsesudstilling.ClientApi" Version="2025.4.17" />
-		<PackageReference Include="Star.Komposit.ClientApi" Version="2025.4.22" />
-	</ItemGroup>
-	<ItemGroup>
-		<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
-			<_Parameter1>DynamicProxyGenAssembly2</_Parameter1>
-		</AssemblyAttribute>
-	</ItemGroup>
-	<ItemGroup>
-		<Content Include="Resources\SF - UITest.pfx">
-			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-		</Content>
-	</ItemGroup>
-	<ItemGroup>
-		<Page Include="Resources\wildcard.star.localhost_20260916.pfx" />
-	</ItemGroup>
-	<ItemGroup>
-		<Folder Include="Facades\Komposit\" />
-	</ItemGroup>
-	<ItemGroup>
+    <PackageReference Include="Star.Borgerindsats.ClientApi" Version="2025.4.37" />
+    <PackageReference Include="Star.Borgerindsats.CodeLists" Version="2025.4.37" />
+    <PackageReference Include="Star.Borgerkommunikation.ClientApi" Version="2025.4.50" />
+    <PackageReference Include="Star.EksterneData.ClientApi" Version="2025.4.22" />
+    <PackageReference Include="Star.EksterneData.CodeLists" Version="2025.4.22" />
+    <PackageReference Include="Star.EksternKommunikation.ClientApi" Version="2025.4.31" />
+    <PackageReference Include="Star.EksternKommunikation.Events" Version="2025.4.31" />
+    <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2025.4.60" />
+    <PackageReference Include="Star.Foundation.DynamicText" Version="2025.4.60" />
+    <PackageReference Include="Star.Foundation.EventBroker.Publish" Version="2025.4.60" />
+    <PackageReference Include="Star.Foundation.Framework" Version="2025.4.60" />
+    <PackageReference Include="Star.Foundation.Security" Version="2025.4.60" />
+    <PackageReference Include="Star.Foundation.DataAccess" Version="2025.4.60" />
+    <PackageReference Include="Star.Foundation.WebApiCore" Version="2025.4.60" />
+    <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2025.4.30" />
+    <PackageReference Include="Star.JobSearch.ClientApi" Version="2025.4.30" />
+    <PackageReference Include="Star.Kontaktforloeb.ClientApi" Version="2025.4.42" />
+    <PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2025.4.42" />
+    <PackageReference Include="Star.Match.ClientApi" Version="2025.4.20" />
+    <PackageReference Include="Star.Match.CrossDomainTest" Version="2025.4.20" />
+    <PackageReference Include="Star.Taxonomy.Esco.Services.ClientApi" Version="2025.4.15" />
+    <PackageReference Include="Star.VirksomhedsIndsats.ClientApi" Version="2025.4.67" />
+    <PackageReference Include="Star.VirksomhedsIndsats.CodeLists" Version="2025.4.67" />
+    <PackageReference Include="Star.VirksomhedsIndsats.Events" Version="2025.4.67" />
+    <PackageReference Include="Star.VisiteringOgStatus.ClientApi" Version="2025.4.37" />
+    <PackageReference Include="Star.Ydelsesudstilling.ClientApi" Version="2025.4.17" />
+    <PackageReference Include="Star.Komposit.ClientApi" Version="2025.4.22" />
+  </ItemGroup>
+  <ItemGroup>
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+      <_Parameter1>DynamicProxyGenAssembly2</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Resources\SF - UITest.pfx">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Page Include="Resources\wildcard.star.localhost_20260916.pfx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Facades\Komposit\" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\Star.CrossDomainTest.Common\Star.CrossDomainTest.Common.csproj" />
     <ProjectReference Include="..\Star.CrossDomainTest.TestDataBuilder\Star.CrossDomainTest.TestDataBuilder.csproj" />
-		
-	</ItemGroup>
+  </ItemGroup>
 </Project>

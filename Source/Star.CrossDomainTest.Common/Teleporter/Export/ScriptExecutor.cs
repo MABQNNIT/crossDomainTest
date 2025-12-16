@@ -8,6 +8,8 @@ namespace Star.CrossDomainTest.Common.Teleporter.Export
 {
     internal class ScriptExecutor
     {
+        private static readonly int CommandTimeout = 300;
+
         private readonly IConnectionStringProvider _connectionStringProvider;
 
         public event EventHandler<ScriptExecutingEventArgs>? OnScriptExecuting;
@@ -90,6 +92,7 @@ namespace Star.CrossDomainTest.Common.Teleporter.Export
             await using SqlCommand command = connection.CreateCommand();
             command.Transaction = transaction;
             command.Parameters.AddWithValue("Cpr", cpr);
+            command.CommandTimeout = CommandTimeout;
 
             string sql = queryDefinition.GetScript(QueryType.Select);
             command.CommandText = sql;
@@ -165,6 +168,7 @@ namespace Star.CrossDomainTest.Common.Teleporter.Export
             command.Transaction = transaction;
             command.Parameters.AddWithValue("Cpr", cpr);
             command.CommandText = sql;
+            command.CommandTimeout = CommandTimeout;
             int numberOfAffectedRows = await command.ExecuteNonQueryAsync(cancellationToken);
 
             OnScriptExecuted?.Invoke(this, new ScriptExecutedEventArgs { Table = queryDefinition.Table, NumberOfRows = numberOfAffectedRows, Duration = DateTime.Now - startTime });
@@ -175,6 +179,7 @@ namespace Star.CrossDomainTest.Common.Teleporter.Export
             await using var command = connection.CreateCommand();
             command.Transaction = transaction;
             command.CommandText = $"ALTER TABLE {table.ToStringWithBrackets()} SET(SYSTEM_VERSIONING = ON (HISTORY_TABLE = {historyTable.ToStringWithBrackets()}, DATA_CONSISTENCY_CHECK = OFF))";
+            command.CommandTimeout = CommandTimeout;
             await command.ExecuteNonQueryAsync(cancellationToken);
         }
 
@@ -183,6 +188,7 @@ namespace Star.CrossDomainTest.Common.Teleporter.Export
             await using var command = connection.CreateCommand();
             command.Transaction = transaction;
             command.CommandText = $"ALTER TABLE {table.ToStringWithBrackets()} SET(SYSTEM_VERSIONING = OFF)";
+            command.CommandTimeout = CommandTimeout;
             await command.ExecuteNonQueryAsync(cancellationToken);
         }
 

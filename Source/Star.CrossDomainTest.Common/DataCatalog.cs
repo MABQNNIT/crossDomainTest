@@ -10,6 +10,21 @@ namespace Star.CrossDomainTest.Common
                 .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null);
         }
 
+        public ICrossDomainTestPersonBuilder GetTilmeldtDagpengemodtager(ICrossDomainTestPersonBuilder? builder = null, string jobCenter = "10100", string municipality = "101")
+        {
+            return CreateDefaultPersonaBuilder("Dennis", "Dagpenge", ContactGroupTypeCodeList.Dagpengemodtager, jobCenter, municipality, builder)
+                .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
+                .InVisiteringOgStatus(x => x.WithEnrollment(ClientCategoryTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), DateTime.Today.AddDays(100), null, CurrentUnemploymentStatusTypeCodeList.Ledig));
+        }
+
+        public ICrossDomainTestPersonBuilder GetTilmeldtDagpengemodtagerWithBooking(ICrossDomainTestPersonBuilder? builder = null, string jobCenter = "10100", string municipality = "101")
+        {
+            return CreateDefaultPersonaBuilder("Dennis", "Dagpenge", ContactGroupTypeCodeList.Dagpengemodtager, jobCenter, municipality, builder)
+                .WithUnemploymentFund("15", DateTime.Now.AddDays(-10), null)
+                .InVisiteringOgStatus(x => x.WithEnrollment(ClientCategoryTypeCodeList.Dagpengemodtager, DateTime.Today.AddDays(-30), DateTime.Today.AddDays(100), null, CurrentUnemploymentStatusTypeCodeList.Ledig))
+                .InKontaktforloeb(x => x.WithDefaultIndkaldelse());
+        }
+
         public ICrossDomainTestPersonBuilder GetBorgerUdenFritagelser(ICrossDomainTestPersonBuilder? builder = null, string jobCenter = "10100", string municipality = "101")
         {
             return CreateDefaultPersonaBuilder("Dennis", "Dagpenge", ContactGroupTypeCodeList.Dagpengemodtager, jobCenter, municipality, builder)

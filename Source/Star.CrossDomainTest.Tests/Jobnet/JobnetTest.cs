@@ -10,7 +10,11 @@ using Star.CrossDomainTest.Infrastructure.Facades.Lss_ext.PageObjects;
 using Star.CrossDomainTest.Infrastructure.UiTest.MitIdSimulator;
 using Star.Foundation.WebApiCore.TestSuite.Attributes;
 using Star.JobSearch.CodeLists;
+using Star.Kontaktforloeb.ClientApi.V1.Indkaldelse;
+using Star.Kontaktforloeb.ClientApi.V2.Indkaldelse;
+using Star.Kontaktforloeb.CodeLists;
 using Star.VisiteringOgStatus.ClientApi.V1.Absence;
+using Star.VisiteringOgStatus.ClientApi.V1.IllnessRegistration;
 using static Star.CrossDomainTest.Infrastructure.Browsers;
 using static Star.CrossDomainTest.Tests.Devices;
 
@@ -528,45 +532,6 @@ public class JobnetTest : TestBase
     }
 
     [Test, Owner(Team.Kontaktforloeb)]
-    [JiraIssue("KON-8637")]
-    public async Task TestRaskmelding()
-    {
-        var builder = CrossDomainTestPersonBuilder.DataCatalog
-            .GetDagpengeModtager()
-            .InVisiteringOgStatus(x => x.WithAbsence(AbsenceTypeCodeList.SygdomSygemelding, DateTime.Now.AddDays(-1)));
-
-        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
-        {
-            LssTestContext lssContext = await executor.CreateLssContext();
-            FrontPage frontPage = await lssContext.GotoFrontPage();
-
-            //  Find person, der er Dagpengemodtager og sygemeldt (har fravaer 11)
-            //  Af hensyn til time-out, henter vi kun eet soegeresultat
-
-            AdvancedPersonSearchPage searchPage = await frontPage.GotoAdvancedPersonSearchPage();
-            var testMitIDUsername = await searchPage.GetRandomTestMitIDForTestPersonBuilder(executor.TestPerson.CivilRegistrationIdentifier);
-
-            TestUser testUser = new TestUser(testMitIDUsername, "Test1234");
-
-            JobnetTestContext jobnetContext = await executor.CreateExternalJobnetContext();
-            LogIndsidePage loginPage = await jobnetContext.GotoLoginSide();
-            await loginPage.AcceptCookies();
-            FindJobPage findJobForside = await loginPage.LogInAs(testUser);
-            DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
-            MeldDigSygRaskPage meldDigSygRaskPage = await ditJobnetPage.OpenMeldDigSygRask();
-            await Task.Delay(TimeSpan.FromSeconds(5));
-            meldDigSygRaskPage = await meldDigSygRaskPage.ClickMeldDigRaskButton();
-            await Task.Delay(TimeSpan.FromSeconds(5));
-            meldDigSygRaskPage = await meldDigSygRaskPage.ClickGemOgFortsaetButton();
-            await Task.Delay(TimeSpan.FromSeconds(5));
-            meldDigSygRaskPage = await meldDigSygRaskPage.ClickBekraeftRaskmeldingButton();
-            await Task.Delay(TimeSpan.FromSeconds(5));
-            meldDigSygRaskPage = await meldDigSygRaskPage.ClickFortsaetButton();
-            await Task.Delay(TimeSpan.FromSeconds(5));
-        }
-    }
-
-    [Test, Owner(Team.Kontaktforloeb)]
     [JiraIssue("KON-10350")]
     public async Task TestSorgorlovGiverFritagelserIVoSOgJobSearch()
     {
@@ -615,6 +580,107 @@ public class JobnetTest : TestBase
         }
     }
 
+    [Test, Owner(Team.Kontaktforloeb)]
+    [JiraIssue("KON-10520")]
+    public async Task BorgerMelderSigRaskPaaJobnet()
+    {
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetTilmeldtDagpengemodtager()
+            .InVisiteringOgStatus(x => x.WithAbsence(AbsenceTypeCodeList.SygdomSygemelding, DateTime.Now.AddDays(-2)));
+
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
+        {
+            const string password = "Test1234";
+            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
+
+            JobnetTestContext context = await executor.CreateExternalJobnetContext();
+            LogIndsidePage loginPage = await context.GotoLoginSide();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
+            await findJobForside.WaitForPageToLoad();
+            DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
+            MeldDigSygRaskPage meldDigSygRaskPage = await ditJobnetPage.OpenMeldDigSygRask();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+            meldDigSygRaskPage = await meldDigSygRaskPage.ClickMeldDigRaskButton();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+            meldDigSygRaskPage = await meldDigSygRaskPage.ClickGemOgFortsaetButton();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+            meldDigSygRaskPage = await meldDigSygRaskPage.ClickBekraeftRaskmeldingButton();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+            meldDigSygRaskPage = await meldDigSygRaskPage.ClickFortsaetButton();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+
+            Assert.That(await findJobForside.DoesObjectWithTestIdExist("btn-logud"), Is.True);
+            await loginPage.Menu.LogUd();
+
+            //Slaa op i VisiteringOgStatus og se at sidste sygedag er sat til i går i Absence 11
+            var absences = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Absence.V1.GetAbsence());
+            absences.ReturnValue.Absences.Count.Should().Be(1);
+            var absence = absences.ReturnValue.Absences.ElementAt(0);
+            absence.AbsenceType.Should().Be(AbsenceTypeCodeList.SygdomSygemelding);
+            absence.EndDate.Should().Be(DateTime.Today.AddDays(-1));
+        }
+    }
+
+    [Test, Owner(Team.Jobsoegning)]
+    [JiraIssue("KON-10519")]
+    public async Task BorgerMelderSigSygPaaJobnet()
+    {
+        ICrossDomainTestPersonBuilder builder = CrossDomainTestPersonBuilder.DataCatalog.GetTilmeldtDagpengemodtager();
+
+        await using (TestExecutor executor = await TestExecutor.CreateForMiljoesikring(builder))
+        {
+            // En tilmeldt borger, der ikke er sygemeldt, har en tilmelding i VisiteringOgStatusStatus
+            var borgerStatus = await executor.InVisiteringOgStatus().AsStar().Call(x => x.VisiteringOgStatusStatus.V2.GetPersonVisiteringOgStatusStatus());
+            var enrollment = borgerStatus.ReturnValue.Enrollment;
+            enrollment.Should().NotBeNull();
+
+            const string password = "Test1234";
+            string userName = await GetOrCreateMitIdSimulatorLogin(executor, password);
+
+            JobnetTestContext context = await executor.CreateExternalJobnetContext();
+            LogIndsidePage loginPage = await context.GotoLoginSide();
+            await loginPage.AcceptCookies();
+            FindJobPage findJobForside = await loginPage.LogInAs(new TestUser(userName, password));
+            await findJobForside.WaitForPageToLoad();
+
+            DitJobnetPage ditJobnetPage = await findJobForside.Menu.OpenDitJobnet();
+            MeldDigSygRaskPage meldDigSygRaskPage = await ditJobnetPage.OpenMeldDigSygRask();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+
+            //Meld-dig-syg-flow:
+            meldDigSygRaskPage = await meldDigSygRaskPage.ClickMeldDigSygButton();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+
+            meldDigSygRaskPage = await meldDigSygRaskPage.VaelgNejTilBeskaeftigelseButton();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+
+            meldDigSygRaskPage = await meldDigSygRaskPage.ClickMeldDigSygGemOgFortsaetButton();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+
+            meldDigSygRaskPage = await meldDigSygRaskPage.ClickMeldDigSygMeldDigSygButton();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+
+            meldDigSygRaskPage = await meldDigSygRaskPage.ClickMeldDigSygAfslutButton();
+            await Task.Delay(TimeSpan.FromSeconds(5));
+
+            // Verificer at borger er logget ind ved at tjekke efter tekst på forsiden
+            Assert.That(await findJobForside.DoesObjectWithTestIdExist("btn-logud"), Is.True);
+
+            await loginPage.Menu.LogUd();
+
+            //Slaa op i VisiteringOgStatus og se at foerste sygedag er sat til dags dato i Absence 11
+            var absences = await executor.InVisiteringOgStatus().AsStar().Call(x => x.Absence.V1.GetAbsence());
+            absences.ReturnValue.Absences.Count.Should().Be(1);
+            var absence = absences.ReturnValue.Absences.ElementAt(0);
+            absence.AbsenceType.Should().Be(AbsenceTypeCodeList.SygdomSygemelding);
+            absence.StartDate.Should().Be(DateTime.Today);
+
+            //Borger der er sygemeldt, skal ikke have en Enrollment i VisiteringOgStatusStatus
+            borgerStatus = await executor.InVisiteringOgStatus().AsStar().Call(x => x.VisiteringOgStatusStatus.V2.GetPersonVisiteringOgStatusStatus());
+            enrollment = borgerStatus.ReturnValue.Enrollment;
+            enrollment.Should().BeNull();
+        }
+    }
 
     public static class SearchOptionsTestCases
     {

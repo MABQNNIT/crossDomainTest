@@ -14,7 +14,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-    <PackageReference Include="Star.Foundation.Migrations" Version="2026.1.37" />
+    <PackageReference Include="Star.Foundation.Migrations" Version="2026.1.38" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\Star.CrossDomainTest.Migrations\Star.CrossDomainTest.Migrations.csproj" />

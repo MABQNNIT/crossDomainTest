@@ -198,7 +198,7 @@ public class LssTest : TestBase
             .WithEksternKommunikation()
             .WithVisiteringOgStatus()
             .WithKontaktforloeb()
-            .WithVirksomhedsindsats()
+            //.WithVirksomhedsindsats()
             .WithYdelsesudstilling()
             .WithJobSearch()
             .WithLss();

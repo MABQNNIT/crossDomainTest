@@ -31,22 +31,31 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
             _endpointProvider = serviceProvider.GetRequiredService<IBorgerkommunikationEndpointProvider>();
         }
 
-        public async Task CreateDeleteRequest(SletteanmodningStatusTypeCodeList sletteanmodningsType)
+        public async Task<Guid> CreateDeleteRequest(SletteanmodningStatusTypeCodeList sletteanmodningsType)
         {
             string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
             string requestId = Guid.NewGuid().ToString();
 
-            await Execute(x => x.CreateDeleteRequestAsync(civilRegistrationIdentifier, sletteanmodningsType, activeOrganisation, requestUserMetadata, requestId));
+            return await Execute(x => x.CreateDeleteRequestAsync(civilRegistrationIdentifier, sletteanmodningsType, activeOrganisation, requestUserMetadata, requestId));
         }
 
-        public async Task<ICollection<CitizenDeletionRequestDto>> GetAllDeleteRequests(Boolean fetchOnlyUnapproved)
+        public async Task<ICollection<CitizenDeletionRequestDto>> GetAllDeleteRequests(Boolean fetchOnlyUnapproved, Boolean? fetchOrderCreateAscending, int? fetchOffset, int? fetchRowCount)
         {
             ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
             RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
 
-            return await Execute(x => x.GetAllDeleteRequestsAsync(fetchOnlyUnapproved, activeOrganisation, requestUserMetadata));
+            return await Execute(x => x.GetAllDeleteRequestsAsync(fetchOnlyUnapproved, fetchOrderCreateAscending, fetchOffset, fetchRowCount, activeOrganisation, requestUserMetadata));
+        }
+
+        public async Task<ICollection<CitizenDeletionRequestDto>> GetCitizenDeleteRequests()
+        {
+            string civilRegistrationIdentifier = TestPerson.CivilRegistrationIdentifier;
+            ActiveOrganisationDto activeOrganisation = CreateActiveOrganisation(SecurityContext);
+            RequestUserMetadataDto requestUserMetadata = CreateRequestUserMetadata(SecurityContext);
+
+            return await Execute(x => x.GetCitizenDeleteRequestsAsync(civilRegistrationIdentifier, activeOrganisation, requestUserMetadata));
         }
 
         public async Task UpdateDeleteRequest(Guid deleteRequestId, UpdateCitizenDeletionRequestRequestDto body)

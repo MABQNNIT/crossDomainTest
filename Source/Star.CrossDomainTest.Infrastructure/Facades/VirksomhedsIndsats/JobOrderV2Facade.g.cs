@@ -84,16 +84,16 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
              public Boolean CreatedByCompany { get; set; }
              public int? JobAdId { get; set; }
              public Boolean WantsEmailNotification { get; set; }
-             public ResponsibleAuthorityDto RecruitmentCaseworker { get; set; }
+             public AuthorityCaseworkerDto AuthorityCaseworker { get; set; }
              public string InternalAuthorityComment { get; set; }
              public ICollection<AuthorityDto> PrimaryAuthorities { get; set; }
-             public Boolean CaseWorkerAllowed { get; set; }
+             public Boolean CaseworkerRequired { get; set; }
              public Guid? Id { get; set; }
              public EmployerDto Employer { get; set; }
 
              public CreateJobOrderRequestDto Build()
              {
-                 return new CreateJobOrderRequestDto(AliasIdentifier, ResponsibleAuthority, NumberOfPositions, WorkTimeConditions, ConceptUriDa, ExpectedStartDate, IsInternal, InternalAuthorityComment, JobAdId, Period, JobDescription, Id, Comment, Status, Position, RespondType, Title, Type, EmployerContactPerson, StandingJobOrder, MaximumNumberOfResponses, WantsEmailNotification, CreatedByCompany, PrimaryAuthorities, ValidToDate, HoursPerWeek, RecruitmentCaseworker, CaseWorkerAllowed, Employer, EmployerAddress, EmployerName, WeeklyWorkTimeType);
+                 return new CreateJobOrderRequestDto(AliasIdentifier, ResponsibleAuthority, NumberOfPositions, WorkTimeConditions, ConceptUriDa, ExpectedStartDate, IsInternal, InternalAuthorityComment, JobAdId, Period, JobDescription, Id, Comment, Status, Position, RespondType, Title, Type, EmployerContactPerson, StandingJobOrder, MaximumNumberOfResponses, WantsEmailNotification, CreatedByCompany, PrimaryAuthorities, ValidToDate, HoursPerWeek, AuthorityCaseworker, CaseworkerRequired, Employer, EmployerAddress, EmployerName, WeeklyWorkTimeType);
              }
         }
 
@@ -120,12 +120,12 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
              public Guid JobOrderId { get; set; }
              public Guid? MediationId { get; set; }
              public string Description { get; set; }
-             public ResponsibleAuthorityDto ResponsibleAuthority { get; set; }
+             public AuthorityCaseworkerDto AuthorityCaseworker { get; set; }
              public ICollection<MediationCandidateDto> Candidates { get; set; }
 
              public CreateJobOrderMediationRequestDto Build()
              {
-                 return new CreateJobOrderMediationRequestDto(ResponsibleAuthority, Description, MediationId, JobOrderId, Candidates);
+                 return new CreateJobOrderMediationRequestDto(AuthorityCaseworker, Description, MediationId, JobOrderId, Candidates);
              }
         }
 
@@ -207,15 +207,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VirksomhedsIndsats
              public Boolean CreatedByCompany { get; set; }
              public int? JobAdId { get; set; }
              public Boolean WantsEmailNotification { get; set; }
-             public ResponsibleAuthorityDto RecruitmentCaseworker { get; set; }
+             public AuthorityCaseworkerDto AuthorityCaseworker { get; set; }
              public string InternalAuthorityComment { get; set; }
              public ICollection<AuthorityDto> PrimaryAuthorities { get; set; }
-             public Boolean CaseWorkerAllowed { get; set; }
+             public Boolean CaseworkerRequired { get; set; }
              public string CorrectionComment { get; set; }
 
              public UpdateJobOrderRequestDto Build()
              {
-                 return new UpdateJobOrderRequestDto(AliasIdentifier, ResponsibleAuthority, NumberOfPositions, WorkTimeConditions, ConceptUriDa, ExpectedStartDate, IsInternal, InternalAuthorityComment, JobAdId, Period, JobDescription, Comment, Status, Position, RespondType, Title, Type, EmployerContactPerson, StandingJobOrder, MaximumNumberOfResponses, WantsEmailNotification, CorrectionComment, CreatedByCompany, PrimaryAuthorities, ValidToDate, HoursPerWeek, RecruitmentCaseworker, CaseWorkerAllowed, EmployerAddress, EmployerName, WeeklyWorkTimeType);
+                 return new UpdateJobOrderRequestDto(AliasIdentifier, ResponsibleAuthority, NumberOfPositions, WorkTimeConditions, ConceptUriDa, ExpectedStartDate, IsInternal, InternalAuthorityComment, JobAdId, Period, JobDescription, Comment, Status, Position, RespondType, Title, Type, EmployerContactPerson, StandingJobOrder, MaximumNumberOfResponses, WantsEmailNotification, CorrectionComment, CreatedByCompany, PrimaryAuthorities, ValidToDate, HoursPerWeek, AuthorityCaseworker, CaseworkerRequired, EmployerAddress, EmployerName, WeeklyWorkTimeType);
              }
         }
 

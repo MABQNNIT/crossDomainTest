@@ -21,7 +21,7 @@ public static class ContainerEnvironmentBuilderFactory
             .WithVisiteringOgStatus()
             .WithKontaktforloeb()
             .WithBorgerindsats()
-            .WithVirksomhedsindsats()
+            //.WithVirksomhedsindsats()
             .WithMatch()
             .WithYdelsesudstilling()
             .WithMedlemskabstilknytning()

@@ -1,7 +1,7 @@
 ﻿using Microsoft.Data.SqlClient;
 using Star.CrossDomainTest.Common.PersonaProviderLogic;
 using Star.CrossDomainTest.Common.Teleporter.Export;
-using Star.Foundation.DataAccess;
+using Star.Foundation.DataAccess.Abstractions.Metadata;
 using Star.Foundation.DataAccess.Metadata;
 using System.Text.Json;
 

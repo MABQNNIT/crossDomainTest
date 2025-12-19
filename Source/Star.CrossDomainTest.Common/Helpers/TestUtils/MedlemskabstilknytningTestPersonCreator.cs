@@ -71,7 +71,7 @@ public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTe
     {
         await using (SqlCommand command = connection.CreateCommand())
         {
-            command.CommandText = "INSERT INTO [UnemploymentFundMembershipPeriod] ([PersonId], [UnemploymentFundCode], [MembershipStartDate], [MembershipEndDate], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])\r\nSELECT @PersonId, @UnemploymentFundCode, @MembershipStartDate, @MembershipEndDate, GETDATE(), GETDATE(), NEWID(), '{\"version\":0}'";
+            command.CommandText = "INSERT INTO [UnemploymentFundMembershipPeriod] ([PersonId], [UnemploymentFundCode], [MembershipStartDate], [MembershipEndDate], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson], [RowValidFromUtc], [RowValidToUtc])\r\nSELECT @PersonId, @UnemploymentFundCode, @MembershipStartDate, @MembershipEndDate, GETDATE(), GETDATE(), NEWID(), '{\"version\":0}', GETDATE(), '9999-12-31 23:59:59.997'";
 
             command.Parameters.AddWithValue("PersonId", personId);
             command.Parameters.AddWithValue("UnemploymentFundCode", membership.Code);
@@ -93,7 +93,7 @@ public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTe
     {
         await using (SqlCommand command = connection.CreateCommand())
         {
-            command.CommandText = "INSERT INTO [ExternalOperatorAccessWindow] ([PersonId], [JobcenterCode], [CvrNumberIdentifier], [StartDate], [EndDate], [ExternalOperatorReferralIdentifier], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])\r\nSELECT @PersonId, @JobCenterCode, @Cvr, @StartDate, @EndDate, @ExternalOperatorReferralIdentifier, GETDATE(), GETDATE(), NEWID(), '{\"version\":0}'";
+            command.CommandText = "INSERT INTO [ExternalOperatorAccessWindow] ([PersonId], [JobcenterCode], [CvrNumberIdentifier], [StartDate], [EndDate], [ExternalOperatorReferralIdentifier], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson], [RowValidFromUtc], [RowValidToUtc])\r\nSELECT @PersonId, @JobCenterCode, @Cvr, @StartDate, @EndDate, @ExternalOperatorReferralIdentifier, GETDATE(), GETDATE(), NEWID(), '{\"version\":0}', GETDATE(), '9999-12-31 23:59:59.997'";
 
             command.Parameters.AddWithValue("PersonId", personId);
             command.Parameters.AddWithValue("JobCenterCode", run.JobCenterCode);
@@ -110,7 +110,7 @@ public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTe
     {
         await using (SqlCommand command = connection.CreateCommand())
         {
-            command.CommandText = "INSERT INTO [dbo].[JobcenterMunicipalityAuthorities](\r\n[PersonId], [JobcenterCode], [MunicipalityCode], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson])\r\nSELECT @PersonId, @JobCenterCode, @MunicipalityCode, GETDATE(), GETDATE(), NEWID(), '{\"version\":0}'";
+            command.CommandText = "INSERT INTO [dbo].[JobcenterMunicipalityAuthorities](\r\n[PersonId], [JobcenterCode], [MunicipalityCode], [CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson], [RowValidFromUtc], [RowValidToUtc])\r\nSELECT @PersonId, @JobCenterCode, @MunicipalityCode, GETDATE(), GETDATE(), NEWID(), '{\"version\":0}', GETDATE(), '9999-12-31 23:59:59.997'";
 
             command.Parameters.AddWithValue("PersonId", personId);
             command.Parameters.AddWithValue("JobCenterCode", _jobCenterCode.Value);
@@ -124,7 +124,7 @@ public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTe
     {
         await using (SqlCommand command = connection.CreateCommand())
         {
-            command.CommandText = "INSERT INTO Person ([CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson]) \r\nSELECT GETDATE(), GETDATE(), NEWID(), '{\"version\":0}'\r\nSELECT CAST(SCOPE_IDENTITY() AS int) AS PersonId";
+            command.CommandText = "INSERT INTO Person ([CreatedDateTime], [UpdatedDateTime], [ExternalVersionIdentifier], [MetadataJson], [RowValidFromUtc], [RowValidToUtc]) \r\nSELECT GETDATE(), GETDATE(), NEWID(), '{\"version\":0}', GETDATE(), '9999-12-31 23:59:59.997'\r\nSELECT CAST(SCOPE_IDENTITY() AS int) AS PersonId";
 
             await using var reader = await command.ExecuteReaderAsync();
             reader.Read();
@@ -136,7 +136,7 @@ public class MedlemskabstilknytningTestPersonCreator : IMedlemskabstilknytningTe
     {
         await using (SqlCommand command = connection.CreateCommand())
         {
-            command.CommandText = "INSERT INTO [CivilRegistrationIdentifierArchive] ([CivilRegistrationIdentifier],[PersonId],[PersonStatus],[CreatedDateTime],[UpdatedDateTime],[ExternalVersionIdentifier],[MetadataJson])\r\nSELECT @Cpr, @PersonId, @PersonStatusId, GETDATE(), GETDATE(), NEWID(), '{\"version\":0}'";
+            command.CommandText = "INSERT INTO [CivilRegistrationIdentifierArchive] ([CivilRegistrationIdentifier],[PersonId],[PersonStatus],[CreatedDateTime],[UpdatedDateTime],[ExternalVersionIdentifier],[MetadataJson], [RowValidFromUtc], [RowValidToUtc])\r\nSELECT @Cpr, @PersonId, @PersonStatusId, GETDATE(), GETDATE(), NEWID(), '{\"version\":0}', GETDATE(), '9999-12-31 23:59:59.997'";
             command.Parameters.AddWithValue("Cpr", testPerson.CivilRegistrationIdentifier);
             command.Parameters.AddWithValue("PersonId", personId);
             command.Parameters.AddWithValue("PersonStatusId", _personStatusId);

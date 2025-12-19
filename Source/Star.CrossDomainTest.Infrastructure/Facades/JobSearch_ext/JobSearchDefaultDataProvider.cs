@@ -163,4 +163,14 @@ public class JobSearchDefaultDataProvider : IJobSearchDefaultDataProvider
     public JoblogV1Facade.JoblogPersonsFilterRequestDtoWrapper GetDefaultDataForGetJoblogPersonsInJoblogV1Facade() => throw new NotImplementedException();
 
     public JoblogV1Facade.SetJobSearchEntryJobSearchStatusRequestDtoWrapper GetDefaultDataForSetJobSearchEntryJobSearchStatusInJoblogV1Facade() => throw new NotImplementedException();
+
+    public JobSearch.DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade()
+    {
+        throw new NotImplementedException();
+    }
+
+    public JobSearch.DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade()
+    {
+        throw new NotImplementedException();
+    }
 }

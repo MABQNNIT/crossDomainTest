@@ -14,6 +14,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
             Borgerstamdata = new BorgerstamdataFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
             CountryInformation = new CountryInformationFacades(testPerson, securityContext, serviceProvider);
+            DynamicText = new DynamicTextFacades(testPerson, securityContext, serviceProvider);
             EIndkomst = new EIndkomstFacades(testPerson, securityContext, serviceProvider);
             Jobcenter = new JobcenterFacades(testPerson, securityContext, serviceProvider);
             Myndighedsrelation = new MyndighedsrelationFacades(testPerson, securityContext, serviceProvider);
@@ -27,6 +28,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.EksterneData
         public BorgerstamdataFacades Borgerstamdata { get; }
         public CodeListsFacades CodeLists { get; }
         public CountryInformationFacades CountryInformation { get; }
+        public DynamicTextFacades DynamicText { get; }
         public EIndkomstFacades EIndkomst { get; }
         public JobcenterFacades Jobcenter { get; }
         public MyndighedsrelationFacades Myndighedsrelation { get; }

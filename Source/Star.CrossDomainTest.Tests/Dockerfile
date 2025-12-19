@@ -6,7 +6,13 @@ RUN wget https://packages.microsoft.com/config/ubuntu/22.04/packages-microsoft-p
     && dpkg -i packages-microsoft-prod.deb \
     && rm packages-microsoft-prod.deb \
     && apt-get update \
-    && apt-get install -y dotnet-sdk-10.0 curl
+    && apt-get install -y dotnet-sdk-9.0 curl
+
+# Download and install .NET 10 SDK manually
+RUN wget https://dot.net/v1/dotnet-install.sh -O dotnet-install.sh \
+    && chmod +x dotnet-install.sh \
+    && ./dotnet-install.sh --channel 10.0 --install-dir /usr/share/dotnet \
+    && rm dotnet-install.sh
 
 ARG Starplatform_Nuget_Apikey
 ARG BUILD_CONFIG=Release

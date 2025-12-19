@@ -6,8 +6,7 @@ trigger:
   batch: true
   branches:
     include:
-      - "2025-3/*"
-      - "2025-4/*"
+      - "2026-1/*"
 
 variables:
   - group: SIG

@@ -17,16 +17,14 @@
     <PackageReference Include="Star.EksternKommunikation.CrossDomainTest" Version="2026.1.13" />
     <PackageReference Include="Star.JobSearch.CrossDomainTest" Version="2026.1.24" />
     <PackageReference Include="Star.Kontaktforloeb.CrossDomainTest" Version="2026.1.17" />
-    <PackageReference Include="Star.Match.CrossDomainTest" Version="2026.1.25" />
+    <PackageReference Include="Star.Match.CrossDomainTest" Version="2026.1.27" />
     <PackageReference Include="Star.VirksomhedsIndsats.CrossDomainTest" Version="2026.1.17" />
     <PackageReference Include="Star.VisiteringOgStatus.CrossDomainTest" Version="2026.1.28" />
-    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2026.1.24" />
+    <PackageReference Include="Star.Ydelsesudstilling.CrossDomainTest" Version="2026.1.25" />
     <PackageReference Include="Star.Foundation.CrossDomainTestFramework" Version="2026.1.38" />
     <PackageReference Include="Star.Foundation.Framework" Version="2026.1.38" />
     <PackageReference Include="Star.Foundation.DataAccess.Abstractions" Version="2026.1.38" />
     <PackageReference Include="Castle.Core" Version="5.2.1" />
-    <!--<PackageReference Include="Microsoft.Data.SqlClient" Version="6.1.1" />
-    <PackageReference Include="Microsoft.SqlServer.Types" Version="160.1000.6" />-->
   </ItemGroup>
   <PropertyGroup>
     <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);CopyProjectReferencesToPackage</TargetsForTfmSpecificBuildOutput>

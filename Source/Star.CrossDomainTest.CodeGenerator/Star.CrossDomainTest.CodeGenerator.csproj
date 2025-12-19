@@ -15,12 +15,11 @@
     <PackageReference Include="Star.EksternKommunikation.CodeLists" Version="2026.1.13" />
     <PackageReference Include="Star.JobSearch.CodeLists" Version="2026.1.24" />
     <PackageReference Include="Star.Kontaktforloeb.CodeLists" Version="2026.1.17" />
-    <PackageReference Include="Star.Match.CodeLists" Version="2026.1.25" />
+    <PackageReference Include="Star.Match.CodeLists" Version="2026.1.27" />
     <PackageReference Include="Star.Taxonomy.CodeLists" Version="2026.1.8" />
     <PackageReference Include="Star.VirksomhedsIndsats.CodeLists" Version="2026.1.17" />
     <PackageReference Include="Star.Virksomhedsordning.CodeLists" Version="2026.1.16" />
     <PackageReference Include="Star.VisiteringOgStatus.CodeLists" Version="2026.1.28" />
-    <PackageReference Include="Star.Ydelsesudstilling.CodeLists" Version="2026.1.24" />
-    <!--<PackageReference Include="Star.Komposit.CodeLists" Version="2025.4.14" />-->
+    <PackageReference Include="Star.Ydelsesudstilling.CodeLists" Version="2026.1.25" />
   </ItemGroup>
 </Project>

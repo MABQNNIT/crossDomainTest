@@ -4,11 +4,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus_ext
 {
     internal class VisiteringOgStatusDefaultDataProvider : IVisiteringOgStatusDefaultDataProvider
     {
-        public AktivitetstillaegV1Facade.CreateAktivitetstillaegRequestDtoWrapper GetDefaultDataForCreateAktivitetstillaegInAktivitetstillaegV1Facade()
-        {
-            throw new NotImplementedException();
-        }
-
         public AktivitetstillaegV1Facade.UpdateAktivitetstillaegRequestDtoWrapper GetDefaultDataForUpdateAktivitetstillaegInAktivitetstillaegV1Facade()
         {
             throw new NotImplementedException();

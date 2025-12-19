@@ -1,12 +1,18 @@
 # FROM starplatform.azurecr.io/star-dotnet-sdk:1.0.1 AS build
-FROM mcr.microsoft.com/playwright/dotnet:v1.55.0-jammy AS build
+FROM mcr.microsoft.com/playwright/dotnet:v1.57.0-jammy AS build
 
-# Install .NET 9 SDK
+# Install .NET 10 SDK
 RUN wget https://packages.microsoft.com/config/ubuntu/22.04/packages-microsoft-prod.deb -O packages-microsoft-prod.deb \
     && dpkg -i packages-microsoft-prod.deb \
     && rm packages-microsoft-prod.deb \
     && apt-get update \
     && apt-get install -y dotnet-sdk-9.0 curl
+
+# Download and install .NET 10 SDK manually
+RUN wget https://dot.net/v1/dotnet-install.sh -O dotnet-install.sh \
+    && chmod +x dotnet-install.sh \
+    && ./dotnet-install.sh --channel 10.0 --install-dir /usr/share/dotnet \
+    && rm dotnet-install.sh
 
 ARG Starplatform_Nuget_Apikey
 ARG BUILD_CONFIG=Release
@@ -36,4 +42,4 @@ WORKDIR /app
 # Star.CrossDomainTest.Tests.EksterneData.EventPublishing.PublishingEventForAddressUpdatedTest.PublishBorgerstamdataOpdateretEvent_WithAddressChange_ExpectAdressUpdatedAtPersonsCV
 # ENTRYPOINT ["dotnet", "test", "Star.CrossDomainTest.Tests.dll", "--logger", "trx;logfilename=testResults.trx", "--results-directory", "/app/test-results", "--filter", "Star.CrossDomainTest.Tests.DFDG.VisiteringOgStatus.VisiteringOgStatusSmokeTest.VisiteringOgStatusSimpleTest" ]
 
-FROM build as debugrelease
+FROM build AS debugrelease

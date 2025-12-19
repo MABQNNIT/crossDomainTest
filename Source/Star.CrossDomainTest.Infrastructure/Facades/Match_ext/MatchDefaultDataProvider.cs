@@ -32,5 +32,10 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Match_ext
         {
             throw new NotImplementedException();
         }
+
+        public JobannonceV1Facade.GetJobAdSearchRequestDtoWrapper GetDefaultDataForGetJobAdsElasticInJobannonceV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

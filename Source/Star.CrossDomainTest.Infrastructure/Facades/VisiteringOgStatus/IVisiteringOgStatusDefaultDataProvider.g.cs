@@ -8,7 +8,6 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
     {
         AbsenceV1Facade.CreateAbsenceRequestDtoWrapper GetDefaultDataForCreateAbsenceInAbsenceV1Facade();
         AbsenceV1Facade.UpdateAbsenceRequestDtoWrapper GetDefaultDataForUpdateAbsenceInAbsenceV1Facade();
-        AktivitetstillaegV1Facade.CreateAktivitetstillaegRequestDtoWrapper GetDefaultDataForCreateAktivitetstillaegInAktivitetstillaegV1Facade();
         AktivitetstillaegV1Facade.UpdateAktivitetstillaegRequestDtoWrapper GetDefaultDataForUpdateAktivitetstillaegInAktivitetstillaegV1Facade();
         DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade();
         DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade();

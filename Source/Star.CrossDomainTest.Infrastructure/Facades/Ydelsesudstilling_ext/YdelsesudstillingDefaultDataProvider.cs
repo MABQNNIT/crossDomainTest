@@ -104,5 +104,15 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Ydelsesudstilling_ext
         {
             throw new NotImplementedException();
         }
+
+        public Ydelsesudstilling.DynamicTextV1Facade.CreateDynamicTextDtoWrapper GetDefaultDataForCreateTextInDynamicTextV1Facade()
+        {
+            throw new NotImplementedException();
+        }
+
+        public Ydelsesudstilling.DynamicTextV1Facade.UpdateDynamicTextDtoWrapper GetDefaultDataForUpdateTextInDynamicTextV1Facade()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

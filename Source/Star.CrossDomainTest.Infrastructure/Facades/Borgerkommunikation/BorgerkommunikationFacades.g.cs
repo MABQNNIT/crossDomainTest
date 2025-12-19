@@ -16,6 +16,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
             CitizenDeletionRequest = new CitizenDeletionRequestFacades(testPerson, securityContext, serviceProvider);
             CitizenMessage = new CitizenMessageFacades(testPerson, securityContext, serviceProvider);
             CodeLists = new CodeListsFacades(testPerson, securityContext, serviceProvider);
+            DynamicText = new DynamicTextFacades(testPerson, securityContext, serviceProvider);
             FagprofessionelKontakt = new FagprofessionelKontaktFacades(testPerson, securityContext, serviceProvider);
             Gaesteadgang = new GaesteadgangFacades(testPerson, securityContext, serviceProvider);
             Jobcentertilknytning = new JobcentertilknytningFacades(testPerson, securityContext, serviceProvider);
@@ -35,6 +36,7 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.Borgerkommunikation
         public CitizenDeletionRequestFacades CitizenDeletionRequest { get; }
         public CitizenMessageFacades CitizenMessage { get; }
         public CodeListsFacades CodeLists { get; }
+        public DynamicTextFacades DynamicText { get; }
         public FagprofessionelKontaktFacades FagprofessionelKontakt { get; }
         public GaesteadgangFacades Gaesteadgang { get; }
         public JobcentertilknytningFacades Jobcentertilknytning { get; }

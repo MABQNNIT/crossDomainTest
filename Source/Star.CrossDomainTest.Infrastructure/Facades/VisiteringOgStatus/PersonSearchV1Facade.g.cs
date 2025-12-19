@@ -10,6 +10,7 @@ using Star.VisiteringOgStatus.CodeLists;
 using Star.VisiteringOgStatus.CodeLists;
 using Star.VisiteringOgStatus.CodeLists;
 using Star.VisiteringOgStatus.CodeLists;
+using Star.Borgerkommunikation.CodeLists;
 using Star.VisiteringOgStatus.ClientApi.V1.PersonSearch;
 using System;
 using System.Collections.Generic;
@@ -100,10 +101,11 @@ namespace Star.CrossDomainTest.Infrastructure.Facades.VisiteringOgStatus
              public int NumberOfRows { get; set; }
              public DateTime? AgeFromDate { get; set; }
              public DateTime? AgeToDate { get; set; }
+             public PersonCivilRegistrationStatusTypeCodeList? PersonCivilRegistrationStatusType { get; set; }
 
              public PersonAdvancedSearchRequestDto Build()
              {
-                 return new PersonAdvancedSearchRequestDto(UnemploymentFund, NumberOfRows, IsInRehabilitation, Insured, AbsenceType, HasBenefitsGrading, HasNoContactGroup, HasNoAbsence, JobCenterCode, ContactGroupType, PersonCategoryType, AgeToDate, AgeFromDate, ClientCategoryType, Enrollment);
+                 return new PersonAdvancedSearchRequestDto(UnemploymentFund, NumberOfRows, IsInRehabilitation, Insured, AbsenceType, HasBenefitsGrading, HasNoContactGroup, HasNoAbsence, JobCenterCode, ContactGroupType, PersonCategoryType, PersonCivilRegistrationStatusType, AgeToDate, AgeFromDate, ClientCategoryType, Enrollment);
              }
         }
 
